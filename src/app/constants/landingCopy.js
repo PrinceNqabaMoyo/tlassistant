@@ -1,240 +1,365 @@
-// Marketing copy for the landing page, kept in one place so wording — especially
-// the legally sensitive CAPS / NSC / examining-body section — can be reviewed and
-// edited without touching layout. Treat the CAPS/NSC copy as sign-off material.
+// Centralized copy for the Fundile Personal Learning Management System landing page.
+// Strictly adheres to South African National Curriculum Standards universal wording
+// (zero examining-body acronyms) and POPIA Section 35 child-privacy standards.
 
 export const HERO_COPY = {
-    eyebrow: 'Teaching & Learning Assistant + LMS • Grades 7–12',
-    // title is now handled as a typing animation in LandingPage.jsx
-    // 'typingSubjects' drives the animated part
-    titlePrefix: 'Excel in',
-    typingSubjects: [
-        'Mathematics.',
-        'Physical Sciences.',
-        'Life Sciences.',
-        'Natural Sciences.',
-        'Mathematical Literacy.',
-        'EMS.',
-        'Accounting.',
-        'Business Studies.',
-    ],
-    tagline: 'Use Fundile, become a top student.',
-    bullets: [
-        'Unlimited practice, multiple subjects, one fee.',
-        'Adaptive learning: diagnostic test, personalized progression, and unlimited, newly-created, unique exam sets for each subject.',
-        'Fundile tells you where you went wrong and focuses on closing your knowledge gaps.',
-    ],
-    imageAlt: 'South African learners studying with Fundile',
-    imageCaption: 'For every South African learner — whatever school, whatever exam.',
-    primaryCta: 'Start 2-week free trial',
-    mobileSimCta: 'See what you get ↓',
-    trialNote: '2-week free trial. No card required. Cancel anytime.',
+  leadLine: 'High-school personalized learning management system',
+  titlePrefix: 'for excellence in',
+  typingSubjects: [
+    'Mathematics',
+    'Physical Sciences',
+    'Life Sciences',
+    'Natural Sciences',
+    'Mathematical Literacy',
+    'Technical Mathematics',
+    'Accounting',
+    'Business Studies',
+    'EMS',
+    'every subject.',
+  ],
+  tagline: 'Use Fundile, become a top student.',
+  summary:
+    'Unlimited practice, personalised progression and weakness detection, step by step remediation.',
+  primaryCta: 'Start 2-week free trial',
+  secondaryCta: 'See how it works ↓',
+  pricingAnchorLabel: 'See pricing (from R80/mo) ↓',
+  trialNote: 'No card required',
+  alignmentBadge: '100% Aligned with South African National Curriculum Standards',
 };
+
+export const PROOF_STRIP_METRICS = [
+  {
+    value: '9 Core Subjects',
+    caption: 'Grades 7–12 National Syllabus',
+    accentClass: 'text-[#13519C]',
+  },
+  {
+    value: '476+ Topics',
+    caption: 'Fresh exam variants every session',
+    accentClass: 'text-[#0B2E5A]',
+  },
+  {
+    value: '100% Verified',
+    caption: 'Deterministic marking · Zero AI guessing',
+    accentClass: 'text-[#FF9100]',
+  },
+  {
+    value: '< 2 MB / Week',
+    caption: 'Ultra-lean data · Phone & laptop ready',
+    accentClass: 'text-[#13519C]',
+  },
+];
 
 export const EXPLORE_COPY = {
-    title: 'Try Fundile now — no signup required',
-    buttonText: 'Explore',
-    gradeOptions: ['Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'],
-    subjectOptions: {
-        'Grade 7': ['Economic and Management Sciences', 'Mathematics', 'Natural Sciences'],
-        'Grade 8': ['Economic and Management Sciences', 'Mathematics', 'Natural Sciences'],
-        'Grade 9': ['Economic and Management Sciences', 'Mathematics', 'Natural Sciences'],
-        'Grade 10': ['Mathematics', 'Accounting', 'Business Studies', 'Physical Sciences', 'Life Sciences', 'Mathematical Literacy', 'Technical Mathematics'],
-        'Grade 11': ['Mathematics', 'Accounting', 'Business Studies', 'Physical Sciences', 'Life Sciences', 'Mathematical Literacy', 'Technical Mathematics'],
-        'Grade 12': ['Mathematics', 'Accounting', 'Business Studies', 'Physical Sciences', 'Life Sciences', 'Mathematical Literacy', 'Technical Mathematics'],
-    },
-    // Topic options are loaded dynamically from curriculum data based on grade + subject
-    selectGradePrompt: 'Select your grade',
-    selectSubjectPrompt: 'Select a subject',
-    selectTopicPrompt: 'Select a topic',
-    questionLabel: 'Question {n} of 3',
-    answerPlaceholder: 'Type your answer here...',
-    submitAnswer: 'Submit answer',
-    nextQuestion: 'Next question',
-    feedbackTitle: 'Feedback',
-    subscribePopup: {
-        title: "You've used your 3 free Explore questions",
-        body: 'Start your 2-week free trial for unlimited practice + a personal improvement plan based on your work.',
-        cta: 'Start 2-week free trial',
-        dismiss: 'Maybe later',
-    },
+  title: 'Try Fundile now — no signup required',
+  buttonText: 'Explore',
+  gradeOptions: ['Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'],
+  subjectOptions: {
+    'Grade 7': ['Economic and Management Sciences', 'Mathematics', 'Natural Sciences'],
+    'Grade 8': ['Economic and Management Sciences', 'Mathematics', 'Natural Sciences'],
+    'Grade 9': ['Economic and Management Sciences', 'Mathematics', 'Natural Sciences'],
+    'Grade 10': [
+      'Mathematics',
+      'Accounting',
+      'Business Studies',
+      'Physical Sciences',
+      'Life Sciences',
+      'Mathematical Literacy',
+      'Technical Mathematics',
+    ],
+    'Grade 11': [
+      'Mathematics',
+      'Accounting',
+      'Business Studies',
+      'Physical Sciences',
+      'Life Sciences',
+      'Mathematical Literacy',
+      'Technical Mathematics',
+    ],
+    'Grade 12': [
+      'Mathematics',
+      'Accounting',
+      'Business Studies',
+      'Physical Sciences',
+      'Life Sciences',
+      'Mathematical Literacy',
+      'Technical Mathematics',
+    ],
+  },
+  selectGradePrompt: 'Select your grade',
+  selectSubjectPrompt: 'Select a subject',
+  selectTopicPrompt: 'Select a topic',
+  questionLabel: 'Question {n} of 3',
+  answerPlaceholder: 'Type your answer here...',
+  submitAnswer: 'Submit answer',
+  nextQuestion: 'Next question',
+  feedbackTitle: 'Feedback',
+  subscribePopup: {
+    title: "You've used your 3 free Explore questions",
+    body: 'Start your 2-week free trial for unlimited practice + a personal improvement plan based on your work.',
+    cta: 'Start 2-week free trial',
+    dismiss: 'Maybe later',
+  },
 };
 
-// "The hidden curriculum" — the problem we remove.
 export const HIDDEN_CURRICULUM = {
-    eyebrow: 'The hidden curriculum',
-    title: 'Most learners are surprised by the exam. They should not be.',
-    body:
-        'Day-to-day classwork rarely looks like the final exam, so the real "rules of the game" stay hidden until it is too late. Fundile closes that gap: every topic is practised at exam standard, with transparent feedback on exactly where you went wrong — no surprises in November.',
-    points: [
-        {
-            title: 'Exam-standard from day one',
-            body: 'Practice questions are pitched at authentic exam level from the first topic, not only at revision time.',
-        },
-        {
-            title: 'See where you went wrong',
-            body: 'Step-by-step marking shows the exact line your method broke down — and still credits the work that was correct.',
-        },
-        {
-            title: 'Unlimited practice',
-            body: 'Deterministic generators produce endless fresh variants of any question, so you practise until it is automatic.',
-        },
-    ],
+  eyebrow: 'Why a Personal Learning Management System',
+  title: 'Most learners are surprised by the exam. They should not be.',
+  body: 'Day-to-day classwork rarely looks like the final exam, generic chatbots hand out answers while inventing wrong calculations, and video streams burn through mobile data. Fundile builds independent exam mastery.',
+  oldWayTitle: 'Generic AI Chatbots & Video Streams',
+  oldWayPoints: [
+    {
+      lead: 'Hands the answer away:',
+      detail: 'Solves homework for the learner without building real problem-solving skill.',
+    },
+    {
+      lead: 'Calculation hallucinations:',
+      detail: 'Generic chatbots regularly invent formulas, miscalculate VAT, and unbalance ledgers.',
+    },
+    {
+      lead: 'Heavy mobile data costs:',
+      detail: 'Streaming a single hour of video lessons consumes 450 MB+ of airtime.',
+    },
+  ],
+  fundileWayTitle: 'Personal Learning Management System',
+  fundileWayPoints: [
+    {
+      lead: 'Socratic guidance:',
+      detail: 'Nudges you to discover the next step yourself and verifies every line of your working.',
+    },
+    {
+      lead: '100% verified precision:',
+      detail: 'Every mathematical step, science plate, and double-entry ledger is computed from verified ground truth.',
+    },
+    {
+      lead: 'Ultra-lean data (< 2 MB/week):',
+      detail: 'Crisp SimuLearn animations and offline-capable practice on any phone or computer.',
+    },
+  ],
 };
 
-// How it works — 3 steps.
 export const HOW_IT_WORKS = {
-    eyebrow: 'How it works',
-    title: 'A structured, adaptive learning system.',
-    steps: [
-        {
-            step: '01',
-            title: 'Pick a Topic or Take a Diagnostic',
-            body: 'Choose the exact subject, grade, and topic you need, or begin with a diagnostic autopsy that pinpoints your baseline against the national curriculum.',
-        },
-        {
-            step: '02',
-            title: 'Scaffold → Practice → Assessment',
-            body: 'Progress through guided scaffolding, move to independent practice, and unlock exam-standard assessments with pre-baked 3-tier hints.',
-        },
-        {
-            step: '03',
-            title: 'Precision Gap Autopsy & Micro-Drills',
-            body: 'If your working stumbles, Fundile isolates the exact flawed step, awards consequential method marks, and deploys targeted 5-minute drills and SimuLearn visual animations.',
-        },
-    ],
+  eyebrow: 'SimuLearn · Inside the Question Workspace',
+  titleLead: 'Know where you stand. Fix where you slip.',
+  titleHighlight: 'Walk into every exam ready.',
+  subtitle:
+    'See the exact workspace Phindile uses to answer exam-standard questions: read the prompt, type working, click Submit Answer, fix slips with guided step hints, and review the marked step-by-step memorandum.',
+  steps: [
+    {
+      step: '01',
+      title: 'Question Shown',
+      body: 'Read an authentic exam-standard prompt with clear mark allocation in your native subject workspace.',
+    },
+    {
+      step: '02',
+      title: 'Type & Submit',
+      body: 'Enter step-by-step working, ledger entries, or diagram labels and click Submit Answer.',
+    },
+    {
+      step: '03',
+      title: 'Guided Hint & Part Credit',
+      body: 'Receive fair consequential marks for valid steps and a targeted Socratic hint without giving the answer away.',
+    },
+    {
+      step: '04',
+      title: 'Fix & Resubmit',
+      body: 'Correct the exact slip directly inside your workspace and resubmit for verification.',
+    },
+    {
+      step: '05',
+      title: 'Verdict & Official Memo',
+      body: 'Review full marks, side-by-side answer comparison, and the official step-by-step worked memorandum.',
+    },
+  ],
 };
 
-// Curriculum & Examination alignment — Rule 2b compliant.
-export const CAPS_NSC = {
-    eyebrow: 'Curriculum Standards & Exam Alignment',
-    title: 'The difference is not the curriculum — it is the preparation.',
-    didYouKnow:
-        'Did you know? There is only one official national curriculum standard in South Africa, which underpins public, private, and independent school examinations nationwide.',
-    intro:
-        'Many families believe private or independent schools follow a completely different curriculum. In reality, the South African National Curriculum forms the statutory foundation for all schools—the difference lies in preparation and assessment depth. Fundile prepares learners to excel at the highest level of examination standards.',
-    aligned: {
-        heading: '100% Aligned with National Curriculum Standards',
-        body: 'Fundile is built directly on South African National Curriculum statements, preparing learners for:',
-        bodies: ['Public school examinations', 'Independent & private school examinations', 'Distance & home-education assessments'],
+export const NATIONAL_CURRICULUM_ALIGNMENT = {
+  eyebrow: '100% Aligned with South African National Curriculum Standards',
+  title: 'The difference is not the curriculum — it is the preparation.',
+  didYouKnow:
+    'Did you know? Public, private, and independent schools across South Africa all rest on the same official national curriculum foundation.',
+  intro:
+    'Public, private, and independent schools across South Africa all rest on the same official national curriculum foundation. Fundile prepares learners in Grades 7–12 to excel at the highest level of examination depth.',
+  cards: [
+    {
+      key: 'public',
+      title: 'Public Schools',
+      body: 'Complete term-by-term topic coverage with authentic exam question archetypes and official time pacing.',
     },
-    flow: {
-        foundation: {
-            label: 'National Curriculum Standards',
-            caption: 'The official South African national curriculum statements (what must be learned), Grades 7–12.',
-        },
-        bodies: [
-            { label: 'Public Schools', caption: 'National state curriculum examinations' },
-            { label: 'Independent Schools', caption: 'Private & independent school examinations' },
-            { label: 'Distance & Homeschool', caption: 'Independent assessment bodies' },
+    {
+      key: 'independent',
+      title: 'Independent Schools',
+      body: 'Higher-order multi-step synthesis and rigorous rubric standards benchmarked for top academic achievement.',
+    },
+    {
+      key: 'home',
+      title: 'Home Education',
+      body: 'Structured personal pacing and diagnostic checkpoints so independent learners complete every term with certainty.',
+    },
+  ],
+  flow: {
+    foundation: {
+      label: 'National Curriculum Standards',
+      caption: 'The official South African national curriculum statements across Grades 7–12.',
+    },
+    bodies: [
+      { label: 'Public Schools', caption: 'National state curriculum examinations' },
+      { label: 'Independent Schools', caption: 'Private & independent school examinations' },
+      { label: 'Home Education', caption: 'Independent & distance assessment bodies' },
+    ],
+    outcome: {
+      label: 'Senior Certificate Readiness',
+      caption: 'Quality-assured Grade 7–12 preparation benchmarked for university entry.',
+    },
+  },
+  table: {
+    columns: ['Public Schools', 'Independent Schools', 'Distance & Home Education'],
+    rows: [
+      {
+        label: 'Curriculum Standard',
+        values: [
+          'South African National Curriculum',
+          'South African National Curriculum',
+          'South African National Curriculum',
         ],
-        outcome: {
-            label: 'Universal NSC',
-            caption: 'Authentic National Senior Certificate preparation, quality-assured and benchmarked for university entry.',
-        },
-    },
-    table: {
-        columns: ['Public Schools', 'Independent Schools', 'Distance & Home Education'],
-        rows: [
-            {
-                label: 'Curriculum Standard',
-                values: ['South African National Curriculum', 'South African National Curriculum', 'South African National Curriculum'],
-            },
-            {
-                label: 'Qualification',
-                values: ['National Senior Certificate', 'National Senior Certificate', 'National Senior Certificate'],
-            },
-            {
-                label: 'Quality Assurance',
-                values: ['National Quality Standard', 'National Quality Standard', 'National Quality Standard'],
-            },
-            {
-                label: 'Assessment Style',
-                values: [
-                    'Standardized national examination format',
-                    'Higher-order cognitive & application emphasis',
-                    'Flexible, continuous & independent assessment',
-                ],
-            },
+      },
+      {
+        label: 'Qualification',
+        values: [
+          'National Senior Certificate',
+          'National Senior Certificate',
+          'National Senior Certificate',
         ],
-    },
-    framing:
-        'Built on the South African National Curriculum statements behind the Senior Certificate — Fundile prepares you for your exams whether you study in public, private, or independent schools nationwide.',
-    disclaimer:
-        'Fundile is an independent educational platform aligned with the official South African National Curriculum Statements. All examination board names and trademarks belong to their respective owners.',
+      },
+      {
+        label: 'Quality Assurance',
+        values: ['National Quality Standard', 'National Quality Standard', 'National Quality Standard'],
+      },
+      {
+        label: 'Assessment Style',
+        values: [
+          'Standardized national examination format',
+          'Higher-order cognitive & application emphasis',
+          'Flexible, continuous & independent assessment',
+        ],
+      },
+    ],
+  },
+  disclaimer:
+    'Fundile is an independent educational platform aligned with the official South African National Curriculum Statements. All examination board names and trademarks belong to their respective owners.',
 };
 
 export const INTERNAL_CONSISTENCY = {
-    title: 'Internally consistent, always.',
-    body: 'Every question and its answer are generated from the same underlying logic, so they are always internally consistent. If you ever spot a discrepancy, tell us — we will fix it.',
-    cta: 'Report a discrepancy',
-    ctaHref: 'mailto:info@fundile.com?subject=Question%20discrepancy%20report',
+  title: 'Internally consistent, always.',
+  body: 'Every question and its answer are generated from the same underlying logic, so they are always internally consistent. If you ever spot a discrepancy, tell us — we will fix it.',
+  cta: 'Report a discrepancy',
+  ctaHref: 'mailto:info@fundile.com?subject=Question%20discrepancy%20report',
 };
 
 export const TEACHERS_LINK = {
-    text: 'Fundile for teachers, tutors, and schools is live.',
-    cta: 'Explore School & Teacher Cockpit',
-    href: '#teachers-simulation',
+  text: 'Fundile for teachers, tutors, and schools is live.',
+  cta: 'Explore School & Teacher Cockpit',
+  href: '#audiences',
 };
 
-// Pricing anchor — real alternative is private tutoring.
 export const PRICING_COPY = {
-    eyebrow: 'Pricing',
-    title: 'One subscription. Every subject. Less than one tutoring hour.',
-    anchor:
-        'Private tutoring in South Africa runs roughly R50–R200 an hour. Even three sessions a week at the low end is about R150 × 4 weeks = R600+ a month — for one subject. Fundile covers every subject and is available any time.',
-    trial: {
-        duration: '2 weeks',
-        cardRequired: false,
-        cancelAnytime: true,
-        includes: 'Full Standard access — every feature, every subject across Grades 7–12',
+  eyebrow: 'Simple & Transparent Pricing',
+  titleLead: 'Every subject. One personal LMS.',
+  titleHighlight: 'Less than one tutoring hour.',
+  anchor:
+    'Private tutoring costs R150–R350 per hour for a single subject. Start Fundile with a 2-week free trial—no card required.',
+  trial: {
+    duration: '2 weeks',
+    cardRequired: false,
+    cancelAnytime: true,
+    includes: 'All 9 core subjects across Grades 7–12 included',
+  },
+  tiers: [
+    {
+      key: 'monthly',
+      name: 'Monthly Pass',
+      badge: 'Flexible',
+      price: 'R80',
+      cadence: '/ month',
+      summary: 'Month-to-month access across every subject. Cancel anytime.',
+      features: [
+        'All 9 core subjects across Grades 7–12',
+        'Diagnostic, scaffold, practice & timed exam modes',
+        'Step-by-step method marking & 3-tier Socratic hints',
+        'Ultra-lean data (< 2 MB per week) & offline study packs',
+      ],
+      cta: 'Start 2-week free trial',
+      directCta: 'Choose Monthly Pass',
+      featured: false,
     },
-    trialValueProp:
-        'At the end of your trial, Fundile tells you exactly what you need to improve and how — based on your actual work, not a guess.',
-    tiers: [
-        {
-            key: 'standard',
-            name: 'Standard',
-            price: 'R150',
-            cadence: '/ month',
-            description: 'Unlimited deterministic practice across subjects, adaptive progression, and scaffolded, exam-standard questions with step-by-step marking.',
-            badge: 'Live now',
-            cta: 'Start free trial',
-        },
-        {
-            key: 'pro',
-            name: 'Pro',
-            price: 'R299',
-            cadence: '/ month',
-            description: 'Everything in Standard, plus an on-rails Socratic AI tutor with dynamic suggestion chips, SimuLearn animated worked solutions, and targeted prerequisite micro-lessons.',
-            badge: 'Live • 2-Week Free Trial',
-            cta: 'Start 2-week free trial',
-        },
-    ],
+    {
+      key: 'term',
+      name: 'Term Pass (3 Months)',
+      badge: 'R50 / mo',
+      ribbon: 'Most popular · Save R90',
+      price: 'R150',
+      cadence: '/ term',
+      summary: 'Aligned with South African school term test and exam cycles.',
+      features: [
+        'Everything in Monthly Pass',
+        'Post-exam diagnostic autopsies & 5-minute Focus Fixes',
+        'SimuLearn step-by-step worked solution replays',
+        'In-app Parent Academic Pulse & teacher notices',
+      ],
+      cta: 'Start 2-week free trial',
+      directCta: 'Choose Term Pass',
+      featured: true,
+    },
+    {
+      key: 'annual',
+      name: 'Annual Pass (12 Months)',
+      badge: 'Save R460',
+      price: 'R500',
+      cadence: '/ year',
+      summary: 'About R42/month · Complete 4-term academic year coverage.',
+      features: [
+        'All 4 school terms covered',
+        'Mid-year & final exam countdown revision packs',
+        'Printable exam papers & full worked marking memos',
+        'Multi-child household guardian portal included',
+      ],
+      cta: 'Start 2-week free trial',
+      directCta: 'Choose Annual Pass',
+      featured: false,
+    },
+  ],
+  schools: {
+    badge: 'Schools & SGBs',
+    title: 'Institutional & Departmental Volume Licensing',
+    body: 'Equip entire grades with Teacher Cockpits, 3-click test & memo authoring, class misconception heatmaps, cross-class syllabus pacing dashboards, in-app parent broadcasts, and 1-click official CSV mark ledger exports.',
+    cta: 'Inquire for Schools →',
+    href: 'mailto:info@fundile.com?subject=School%20Institutional%20Licensing%20Inquiry',
+  },
 };
 
 export const FAQ = {
-    eyebrow: 'Questions',
-    title: 'Straight answers.',
-    items: [
-        {
-            q: 'How is Fundile aligned to my child’s school curriculum?',
-            a: 'In South Africa, all public, private, and independent schools follow the same underlying national curriculum statements for the National Senior Certificate. Fundile is 100% aligned with these national academic standards, ensuring your child develops the exact core competencies, problem-solving methods, and exam techniques required regardless of which examination board sets their final paper.',
-        },
-        {
-            q: 'Which subjects and grades are available?',
-            a: 'Fundile covers Grades 7 to 12 across all core subjects: Mathematics, Physical Sciences, Life Sciences, Natural Sciences, Mathematical Literacy, Economic & Management Sciences (EMS), Accounting, and Business Studies. Additional electives and language modules are expanded based on learner demand.',
-        },
-        {
-            q: 'Can an individual learner subscribe independently of their school?',
-            a: 'Yes! Individual learners and parents can subscribe directly and access the full suite of subjects and diagnostic reports. If their school later adopts Fundile, their account can seamlessly link to their teacher’s classroom using a school code without losing any history or progress.',
-        },
-        {
-            q: 'How is this cheaper than a private tutor?',
-            a: 'One Fundile subscription covers every subject 24/7 for less than the cost of a single private tutoring session a month. Tutors charge per hour, per subject; Fundile gives you unlimited practice across all subjects.',
-        },
-        {
-            q: 'Is my child’s personal information safe?',
-            a: 'Yes. Fundile is strictly compliant with the Protection of Personal Information Act (POPIA), including Section 35 protections for children’s personal data. We never sell student data or use learner responses for commercial advertising.',
-        },
-    ],
+  eyebrow: 'Questions',
+  title: 'Straight answers.',
+  items: [
+    {
+      q: "How does Fundile align with my child's school exams (public, independent, or homeschool)?",
+      a: 'All public, private, independent, and home-education schools in South Africa share the same official South African National Curriculum foundation. Fundile is 100% aligned with these national academic standards across Grades 7–12, preparing learners for both standard and higher-order multi-step examination depth.',
+    },
+    {
+      q: 'Which grades and subjects are included in the R80 / R150 / R500 pass?',
+      a: 'Every single pass unlocks all 9 core subjects across Grades 7–12: Mathematics, Physical Sciences, Life Sciences, Natural Sciences, Accounting, Business Studies, Economic & Management Sciences (EMS), Mathematical Literacy, and Technical Mathematics.',
+    },
+    {
+      q: 'Can a learner start independently now and link to their school classroom later?',
+      a: "Yes. Individual learners and parents can subscribe directly and start immediately. If their school later joins Fundile, their existing account links seamlessly to their teacher's classroom using a school passkey without losing any mastery history.",
+    },
+    {
+      q: 'How much mobile data does Fundile use compared to video lessons?',
+      a: 'Fundile uses lightweight vector SimuLearn animations, offline-cached study packs, and deterministic exercises instead of heavy video streams—keeping weekly usage under 2 MB compared to 450 MB+ for a single hour of online video.',
+    },
+    {
+      q: "Is my child's personal information safe under POPIA?",
+      a: 'Yes. Fundile strictly enforces Protection of Personal Information Act (POPIA) Section 35 child data privacy standards, including POPIA-protected in-app parent academic pulses with zero external phone-number sharing. We never sell student data or show third-party advertisements.',
+    },
+  ],
 };

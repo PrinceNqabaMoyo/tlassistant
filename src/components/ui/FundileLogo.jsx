@@ -1,12 +1,12 @@
 import React from 'react';
 
 // Custom Fundile Logo Component
-const FundileLogo = ({ className = "h-8 w-8", wordmarkColor = 'white' }) => (
+const FundileLogo = ({ className = "h-8 w-8", wordmarkColor = 'white', viewBox = "0 0 2200 800", style = {} }) => (
   <svg 
     xmlns="http://www.w3.org/2000/svg" 
     className={className}
-    viewBox="0 0 2200 800" 
-    style={{ fontFamily: 'Afacad, sans-serif' }}
+    viewBox={viewBox}
+    style={{ fontFamily: 'Afacad, sans-serif', ...style }}
   >
     <g transform="translate(23, -76)">
       <g>

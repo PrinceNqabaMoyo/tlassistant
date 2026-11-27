@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundile | Personal Learning Management System (Grades 7–12)</title>
+
+  <!-- Google Fonts: Afacad (Logo & Display Headings) + Inter (UI & Body) + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Afacad:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blue: {
+              brand: '#13519C',
+              ink: '#0B2E5A',
+              mist: '#F4F8FD',
+            },
+            orange: {
+              brand: '#FF9100',
+              soft: '#FFF6EB',
+            }
+          },
+          fontFamily: {
+            display: ['Afacad', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Afacad:wght@500;600;700&display=swap');
+
+    .font-display,
+    .logo-wordmark {
+      font-family: 'Afacad', sans-serif !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Signature Blue-to-Orange Brand Gradient Text */
+    .text-brand-gradient {
+      background: linear-gradient(90deg, #13519C 0%, #1D68C4 46%, #FF9100 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Warm Academic Daylight Ambient Blooms (Single Continuous White Canvas) */
+    .ambient-bloom-hero {
+      background:
+        radial-gradient(48% 42% at 20% 18%, rgba(19, 81, 156, 0.065) 0%, transparent 72%),
+        radial-gradient(44% 40% at 82% 22%, rgba(255, 145, 0, 0.075) 0%, transparent 70%);
+    }
+
+    .ambient-bloom-stage {
+      background:
+        radial-gradient(50% 45% at 15% 45%, rgba(19, 81, 156, 0.06) 0%, transparent 72%),
+        radial-gradient(46% 45% at 88% 55%, rgba(255, 145, 0, 0.07) 0%, transparent 72%);
+    }
+
+    /* Option C: Borderless Top-Fade Frosted Veil on Scroll (Zero hard line, zero text clash) */
+    .header-scroll-veil {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 255, 255, 0.94) 64%,
+        rgba(255, 255, 255, 0.65) 84%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
+    }
+    .header-scroll-veil.is-scrolled {
+      opacity: 1;
+    }
+
+    /* Royal Brand Blue Chapter Band & Concentric Orbital Rings */
+    .royal-chapter-band {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(116deg, #0B3470 0%, #13519C 58%, #1B67B8 100%);
+    }
+    .royal-chapter-band::before {
+      content: "";
+      position: absolute;
+      width: 580px;
+      height: 580px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      right: -200px;
+      top: -230px;
+      box-shadow: 0 0 0 56px rgba(255, 255, 255, 0.025), 0 0 0 116px rgba(255, 255, 255, 0.02);
+      pointer-events: none;
+    }
+    .royal-chapter-band::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: rgba(255, 145, 0, 0.14);
+      filter: blur(24px);
+      left: -130px;
+      bottom: -170px;
+      pointer-events: none;
+    }
+
+    /* Scroll Reveal Motion */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Simulated Typing Caret */
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background-color: #13519C;
+      vertical-align: -0.15em;
+      margin-left: 2px;
+      animation: caretBlink 0.9s infinite;
+    }
+
+    /* Simulated Cursor Click Pulse on Submit Button */
+    @keyframes submitClickPulse {
+      0%, 55% { transform: scale(1); box-shadow: 0 2px 8px rgba(19, 81, 156, 0.22); }
+      68% { transform: scale(0.96); box-shadow: 0 0 0 6px rgba(255, 145, 0, 0.28); }
+      82%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(19, 81, 156, 0.30); }
+    }
+    .btn-simulated-click {
+      animation: submitClickPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pointerTap {
+      0%, 55% { transform: translate(6px, 6px) scale(1); }
+      68% { transform: translate(0px, 0px) scale(0.88); }
+      85%, 100% { transform: translate(3px, 3px) scale(1); }
+    }
+    .simu-pointer {
+      display: inline-block;
+      animation: pointerTap 1.8s ease-in-out infinite;
+    }
+
+    /* Beat timeline progress fill */
+    @keyframes beatFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .beat-progress-active {
+      animation: beatFill var(--beat-duration, 3600ms) linear forwards;
+    }
+    .beat-progress-paused {
+      animation-play-state: paused !important;
+    }
+
+    /* Accordion smooth details */
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item[data-open="true"] .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hide scrollbar for compact horizontal bars */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-blue-brand/15 selection:text-blue-brand overflow-x-hidden">
+
+  <!-- Reusable Fundile Logo Symbol (Afacad Wordmark + Orange Graduation Cap) -->
+  <!-- Tightened left viewBox x=112 so the graduation cap sits flush to the left edge with zero awkward gap -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="fundile-logo" viewBox="112 15 2010 710">
+      <g transform="translate(23, -76)">
+        <g transform="translate(150, 101.77) scale(0.75)">
+          <path fill="#FF9100" d="M281.1,82.43 C296.86,82.43 312.14,82.43 327.59,82.43 C327.59,101.16 327.59,119.22 327.59,137.6 C309.23,137.6 291.15,137.6 272.61,137.6 C272.61,119.53 272.61,101.48 272.61,82.43 C275.16,82.43 277.89,82.43 281.1,82.43 z"/>
+          <path fill="#FF9100" d="M234.05,135.07 C224.75,148.07 215.64,160.77 206.22,173.92 C191.14,163.06 176.35,152.4 161.1,141.42 C171.9,126.3 182.4,111.58 193.22,96.42 C208.47,107.13 223.38,117.6 238.76,128.4 C237.08,130.78 235.67,132.77 234.05,135.07 z"/>
+          <path fill="#FF9100" d="M287.32,233.17 C273.01,244.05 258.97,254.69 244.46,265.68 C233.28,250.87 222.31,236.35 211.03,221.42 C225.9,210.16 240.32,199.26 254.99,188.15 C256.06,189.31 257,190.18 257.76,191.18 C267.1,203.51 276.45,215.84 285.69,228.24 C286.66,229.55 286.97,231.35 287.32,233.17 z"/>
+        </g>
+        <path fill="#FF9100" d="M346.62,323.6 C390.89,300.1 434.83,276.78 478.82,253.54 C490.31,247.46 502.07,242.26 515.59,242.89 C526.84,243.41 536.96,247.46 546.63,252.59 C605.09,283.63 663.47,314.81 721.83,346.02 C741.28,356.42 760.67,366.93 779.92,377.69 C788.85,382.67 793.58,390.35 793.15,401.03 C792.94,406.18 790.98,410.27 786.95,412.87 C776.93,419.34 766.8,425.69 756.38,431.5 C715.83,454.13 675.13,476.49 634.53,499.02 C603.92,516.01 573.58,533.47 542.69,549.94 C534.28,554.42 524.52,557.46 515.06,558.65 C504.62,559.96 494.44,555.73 485.24,550.67 C439.17,525.31 393.26,499.67 347.24,474.22 C315.02,456.4 282.72,438.73 250.48,420.95 C247.58,419.35 244.92,417.31 242.05,415.64 C228.02,407.5 231.54,389.72 240.16,382.43 C245.3,378.08 251.26,374.56 257.21,371.35 C286.84,355.38 316.6,339.63 346.62,323.6 M509.62,444.23 C512.3,444.12 515.46,444.9 517.58,443.76 C540.8,431.3 563.87,418.58 586.95,405.86 C591.37,403.42 591.3,401.42 586.82,398.97 C563.99,386.51 541.12,374.13 518.33,361.6 C514.57,359.53 511.39,359.63 507.63,361.71 C485.3,374.06 462.85,386.19 440.5,398.51 C438.78,399.45 437.54,401.13 436.08,402.54 C437.66,403.88 439.06,405.54 440.84,406.51 C463.5,418.99 486.21,431.35 509.62,444.09 z"/>
+        <path fill="#FF9100" d="M530.9,583.96 C579,555.74 626.74,527.63 675.1,499.15 C675.1,501.25 675.08,502.83 675.1,504.41 C675.43,530.05 676.44,555.7 675.9,581.32 C675.42,604.06 666.36,623.66 648.65,638.33 C640.26,645.29 630.89,651.14 621.66,657 C611.02,663.77 600.03,669.98 589.22,676.47 C573.77,685.74 558.46,695.24 542.89,704.3 C525.29,714.55 506.85,716.31 488.17,707.57 C473.86,700.87 459.91,693.42 445.76,686.4 C421.36,674.28 396.83,662.4 372.52,650.11 C349.41,638.43 333.34,620.74 327.67,594.87 C326.4,589.09 325.42,583.1 325.41,577.2 C325.38,546.21 325.7,515.23 325.92,484.24 C325.92,483.96 326.12,483.68 326.39,482.97 C337.2,489.21 347.93,495.41 358.67,501.6 C406.11,528.96 453.52,556.4 501.08,583.56 C505.77,586.24 511.4,588.45 516.67,588.62 C521.24,588.77 525.91,585.72 530.9,583.96 z"/>
+        <path fill="#FF9100" d="M727.1,542 C727.1,554.66 727.26,566.83 727.01,578.98 C726.94,582.51 727.96,584.63 730.76,586.84 C745.06,598.08 747.52,617.17 735.44,629.11 C730.77,633.72 731.14,637.14 732.93,642.27 C738.05,656.96 742.82,671.77 747.69,686.55 C751.6,698.43 748.01,705.66 735.84,709.08 C723.17,712.64 710.22,711.73 697.41,709.85 C692,709.06 687.83,705.64 684.93,700.72 C682.41,696.45 682.67,692.28 684.19,687.84 C689.84,671.26 695.34,654.64 701.08,638.1 C702.14,635.06 701.91,633.28 699.29,630.96 C686.05,619.19 687.09,598.85 701.53,587.56 C704.63,585.14 705.65,582.68 705.63,578.86 C705.45,553.04 705.45,527.21 705.56,501.39 C705.58,498.35 706.09,495.09 707.28,492.33 C709.39,487.47 715.05,484.74 719.24,485.86 C724.02,487.16 727.05,491.55 727.07,497.52 C727.12,512.18 727.1,526.84 727.1,542 z"/>
+        <text class="logo-wordmark" x="850" y="243" dominant-baseline="hanging" font-family="Afacad, sans-serif" font-size="466" font-weight="700" fill="currentColor">fundile</text>
+      </g>
+    </symbol>
+    <!-- Compact graduation-cap mark for inside device mockups -->
+    <symbol id="fundile-cap" viewBox="112 15 690 710">
+      <g transform="translate(23, -76)">
+        <g transform="translate(150, 101.77) scale(0.75)">
+          <path fill="#FF9100" d="M281.1,82.43 C296.86,82.43 312.14,82.43 327.59,82.43 C327.59,101.16 327.59,119.22 327.59,137.6 C309.23,137.6 291.15,137.6 272.61,137.6 C272.61,119.53 272.61,101.48 272.61,82.43 C275.16,82.43 277.89,82.43 281.1,82.43 z"/>
+          <path fill="#FF9100" d="M234.05,135.07 C224.75,148.07 215.64,160.77 206.22,173.92 C191.14,163.06 176.35,152.4 161.1,141.42 C171.9,126.3 182.4,111.58 193.22,96.42 C208.47,107.13 223.38,117.6 238.76,128.4 C237.08,130.78 235.67,132.77 234.05,135.07 z"/>
+          <path fill="#FF9100" d="M287.32,233.17 C273.01,244.05 258.97,254.69 244.46,265.68 C233.28,250.87 222.31,236.35 211.03,221.42 C225.9,210.16 240.32,199.26 254.99,188.15 C256.06,189.31 257,190.18 257.76,191.18 C267.1,203.51 276.45,215.84 285.69,228.24 C286.66,229.55 286.97,231.35 287.32,233.17 z"/>
+        </g>
+        <path fill="#FF9100" d="M346.62,323.6 C390.89,300.1 434.83,276.78 478.82,253.54 C490.31,247.46 502.07,242.26 515.59,242.89 C526.84,243.41 536.96,247.46 546.63,252.59 C605.09,283.63 663.47,314.81 721.83,346.02 C741.28,356.42 760.67,366.93 779.92,377.69 C788.85,382.67 793.58,390.35 793.15,401.03 C792.94,406.18 790.98,410.27 786.95,412.87 C776.93,419.34 766.8,425.69 756.38,431.5 C715.83,454.13 675.13,476.49 634.53,499.02 C603.92,516.01 573.58,533.47 542.69,549.94 C534.28,554.42 524.52,557.46 515.06,558.65 C504.62,559.96 494.44,555.73 485.24,550.67 C439.17,525.31 393.26,499.67 347.24,474.22 C315.02,456.4 282.72,438.73 250.48,420.95 C247.58,419.35 244.92,417.31 242.05,415.64 C228.02,407.5 231.54,389.72 240.16,382.43 C245.3,378.08 251.26,374.56 257.21,371.35 C286.84,355.38 316.6,339.63 346.62,323.6 M509.62,444.23 C512.3,444.12 515.46,444.9 517.58,443.76 C540.8,431.3 563.87,418.58 586.95,405.86 C591.37,403.42 591.3,401.42 586.82,398.97 C563.99,386.51 541.12,374.13 518.33,361.6 C514.57,359.53 511.39,359.63 507.63,361.71 C485.3,374.06 462.85,386.19 440.5,398.51 C438.78,399.45 437.54,401.13 436.08,402.54 C437.66,403.88 439.06,405.54 440.84,406.51 C463.5,418.99 486.21,431.35 509.62,444.09 z"/>
+        <path fill="#FF9100" d="M530.9,583.96 C579,555.74 626.74,527.63 675.1,499.15 C675.1,501.25 675.08,502.83 675.1,504.41 C675.43,530.05 676.44,555.7 675.9,581.32 C675.42,604.06 666.36,623.66 648.65,638.33 C640.26,645.29 630.89,651.14 621.66,657 C611.02,663.77 600.03,669.98 589.22,676.47 C573.77,685.74 558.46,695.24 542.89,704.3 C525.29,714.55 506.85,716.31 488.17,707.57 C473.86,700.87 459.91,693.42 445.76,686.4 C421.36,674.28 396.83,662.4 372.52,650.11 C349.41,638.43 333.34,620.74 327.67,594.87 C326.4,589.09 325.42,583.1 325.41,577.2 C325.38,546.21 325.7,515.23 325.92,484.24 C325.92,483.96 326.12,483.68 326.39,482.97 C337.2,489.21 347.93,495.41 358.67,501.6 C406.11,528.96 453.52,556.4 501.08,583.56 C505.77,586.24 511.4,588.45 516.67,588.62 C521.24,588.77 525.91,585.72 530.9,583.96 z"/>
+        <path fill="#FF9100" d="M727.1,542 C727.1,554.66 727.26,566.83 727.01,578.98 C726.94,582.51 727.96,584.63 730.76,586.84 C745.06,598.08 747.52,617.17 735.44,629.11 C730.77,633.72 731.14,637.14 732.93,642.27 C738.05,656.96 742.82,671.77 747.69,686.55 C751.6,698.43 748.01,705.66 735.84,709.08 C723.17,712.64 710.22,711.73 697.41,709.85 C692,709.06 687.83,705.64 684.93,700.72 C682.41,696.45 682.67,692.28 684.19,687.84 C689.84,671.26 695.34,654.64 701.08,638.1 C702.14,635.06 701.91,633.28 699.29,630.96 C686.05,619.19 687.09,598.85 701.53,587.56 C704.63,585.14 705.65,582.68 705.63,578.86 C705.45,553.04 705.45,527.21 705.56,501.39 C705.58,498.35 706.09,495.09 707.28,492.33 C709.39,487.47 715.05,484.74 719.24,485.86 C724.02,487.16 727.05,491.55 727.07,497.52 C727.12,512.18 727.1,526.84 727.1,542 z"/>
+      </g>
+    </symbol>
+  </svg>
+
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING TOP CONTROLS (Option C Borderless Top-Fade Veil on Scroll):  -->
+  <!-- Transparent at top; soft borderless blur veil fades in once scrolled  -->
+  <!-- ===================================================================== -->
+  <header id="floating-header" class="fixed top-0 left-0 right-0 z-40 pointer-events-none">
+    <!-- Borderless soft-fade backdrop veil (activates smoothly on scrollY > 24px) -->
+    <div id="header-scroll-veil" class="header-scroll-veil absolute inset-x-0 top-0 h-28 sm:h-32"></div>
+
+    <div class="relative z-10 w-full px-3.5 sm:px-8 pt-3 sm:pt-4 flex items-center justify-between gap-2">
+      <a href="#top" aria-label="Fundile home" class="text-blue-brand flex items-center pointer-events-auto -ml-1 sm:-ml-2 shrink-0">
+        <svg id="header-logo" class="h-12 sm:h-16 md:h-20 w-auto transition-transform duration-200" viewBox="112 15 2010 710">
+          <use href="#fundile-logo"/>
+        </svg>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-3 pointer-events-auto shrink-0">
+        <a
+          href="#pricing"
+          data-testid="btn-landing-pricing"
+          class="hidden sm:inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 hover:text-blue-brand hover:bg-blue-mist/80 transition whitespace-nowrap"
+        >
+          Pricing
+        </a>
+        <a
+          href="#pricing"
+          data-testid="btn-landing-signin"
+          class="inline-flex items-center justify-center rounded-xl border border-slate-200/90 bg-white/95 backdrop-blur-md px-3 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-blue-brand shadow-xs hover:bg-blue-mist hover:border-blue-brand/30 transition whitespace-nowrap"
+        >
+          Sign in
+        </a>
+        <a
+          href="#pricing"
+          data-testid="btn-landing-signup"
+          class="bg-orange-brand hover:brightness-95 text-white px-3.5 py-2 sm:px-4.5 sm:py-2 rounded-xl shadow-[0_6px_20px_rgba(255,145,0,0.36)] transition-all duration-200 hover:scale-105 active:scale-95 text-center leading-tight flex flex-col items-center justify-center shrink-0 whitespace-nowrap"
+        >
+          <span class="sm:hidden text-xs font-extrabold tracking-tight">
+            Free trial
+          </span>
+          <span class="hidden sm:block text-xs font-semibold text-amber-100 tracking-tight leading-tight">
+            Start 2-week
+          </span>
+          <span class="hidden sm:block text-sm font-extrabold tracking-tight leading-tight">
+            free trial
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+
+  <main id="top">
+
+    <!-- ===================================================================== -->
+    <!-- 1. HERO STAGE: Continuous Daylight Canvas + Locked Headline & Exact   -->
+    <!--    Slot Machine Timing + Punchy Summary Line                          -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden ambient-bloom-hero pt-32 sm:pt-40 pb-14">
+      <div class="relative max-w-5xl mx-auto px-6 text-center">
+
+        <!-- Slot-Machine Headline (Zero small eyebrow above) -->
+        <h1 class="font-display font-bold tracking-tight text-blue-ink">
+          <!-- Line 1 -->
+          <span class="block text-xl sm:text-3xl xl:text-4xl font-semibold text-blue-brand leading-tight">
+            High-school personalized learning management system
+          </span>
+
+          <!-- Line 2 -->
+          <span class="block text-4xl sm:text-5xl xl:text-6xl mt-2 leading-[1.15]">
+            for excellence in
+          </span>
+
+          <!-- Upward Slot Machine Window: exact 1.4s / 10s pause / 350ms cubic-bezier timing -->
+          <span
+            id="slot-window"
+            class="block overflow-hidden text-4xl sm:text-5xl xl:text-6xl mt-0.5 mx-auto"
+            style="height: 1.15em; line-height: 1.15;"
+            aria-live="polite"
+          >
+            <span
+              id="subject-slot-track"
+              class="block"
+              style="transform: translateY(0); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); line-height: 1.15; will-change: transform;"
+            >
+              <span class="block text-orange-brand" style="height: 1.15em; line-height: 1.15;">Mathematics</span>
+              <span class="block text-orange-brand" style="height: 1.15em; line-height: 1.15;">Physical Sciences</span>
+              <span class="block text-orange-brand" style="height: 1.15em; line-height: 1.15;">Life Sciences</span>
+              <span class="block text-orange-brand" style="height: 1.15em; line-height: 1.15;">Natural Sciences</span>
+              <span class="block text-orange-brand" style="height: 1.15em; line-height: 1.15;">Mathematical Literacy</span>
+              <span class="block text-orange-brand" style="height: 1.15em; line-height: 1.15;">Technical Mathematics</span>
+              <span class="block text-orange-brand" style="height: 1.15em; line-height: 1.15;">Accounting</span>
+              <span class="block text-orange-brand" style="height: 1.15em; line-height: 1.15;">Business Studies</span>
+              <span class="block text-orange-brand" style="height: 1.15em; line-height: 1.15;">EMS</span>
+              <span class="block text-blue-brand" style="height: 1.15em; line-height: 1.15;">every subject.</span>
+              <span class="block text-orange-brand" style="height: 1.15em; line-height: 1.15;">Mathematics</span>
+            </span>
+          </span>
+
+          <!-- Line 3 -->
+          <span class="block text-2xl sm:text-3xl xl:text-4xl font-bold mt-3 text-brand-gradient">
+            Use Fundile, become a top student.
+          </span>
+        </h1>
+
+        <!-- Approved Single-Line Summary -->
+        <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-medium">
+          Unlimited practice, personalised progression and weakness detection, step by step remediation.
+        </p>
+
+        <!-- Primary Actions (2 clean buttons — zero 3-button clutter; trial scrolls to #pricing options) -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#pricing" class="w-full sm:w-auto rounded-full bg-orange-brand px-8 py-3.5 text-base font-semibold text-white shadow-[0_14px_34px_-8px_rgba(255,145,0,0.48)] hover:brightness-95 transition transform hover:-translate-y-0.5">
+            Start 2-week free trial
+          </a>
+          <a href="#glimpse" class="w-full sm:w-auto rounded-full border border-slate-200 bg-white/90 px-7 py-3.5 text-base font-semibold text-blue-brand hover:bg-blue-mist hover:border-blue-brand/30 transition shadow-xs">
+            See how it works ↓
+          </a>
+        </div>
+
+        <p class="mt-4 text-xs sm:text-sm text-slate-500">
+          No card required · <a href="#pricing" data-testid="hero-pricing-anchor" class="font-semibold text-blue-brand underline decoration-blue-brand/35 underline-offset-4 hover:decoration-blue-brand">See pricing (from R80/mo) ↓</a> · 100% Aligned with South African National Curriculum Standards
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- 2. INSTITUTIONAL SCALE & ENGINEERING CREDIBILITY STRIP                -->
+    <!-- ===================================================================== -->
+    <section id="proof-strip" class="py-6 px-6 reveal-on-scroll">
+      <div class="max-w-5xl mx-auto rounded-2xl border border-slate-200/80 bg-white/90 shadow-[0_16px_45px_-28px_rgba(11,46,90,0.16)] px-6 py-5">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-slate-100 text-center">
+          <div class="px-3">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-blue-brand tracking-tight">9 Core Subjects</div>
+            <div class="mt-0.5 text-xs text-slate-500 font-medium">Grades 7–12 National Syllabus</div>
+          </div>
+          <div class="px-3">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-blue-ink tracking-tight">476+ Topics</div>
+            <div class="mt-0.5 text-xs text-slate-500 font-medium">Fresh exam variants every session</div>
+          </div>
+          <div class="px-3">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-orange-brand tracking-tight">100% Verified</div>
+            <div class="mt-0.5 text-xs text-slate-500 font-medium">Deterministic marking · Zero AI guessing</div>
+          </div>
+          <div class="px-3">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-blue-brand tracking-tight">&lt; 2 MB / Week</div>
+            <div class="mt-0.5 text-xs text-slate-500 font-medium">Ultra-lean data · Phone &amp; laptop ready</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- 3. CENTERPIECE: SIMULEARN AUTO-PLAYING DESKTOP + MOBILE UI SHOWCASE   -->
+    <!--    Incorrect Input -> Fair [CA] & Socratic Hint -> Corrected Input    -->
+    <!-- ===================================================================== -->
+    <section id="glimpse" class="relative py-20 px-4 sm:px-6 ambient-bloom-stage scroll-mt-28 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-blue-brand">
+            SimuLearn · Inside the Question Workspace
+          </p>
+          <h2 class="font-display mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-blue-ink leading-[1.08]">
+            Know where you stand. Fix where you slip.<br />
+            <span class="text-brand-gradient">Walk into every exam ready.</span>
+          </h2>
+          <p class="mt-3.5 text-sm sm:text-base text-slate-500 max-w-2xl mx-auto">
+            See the exact workspace Phindile uses to answer exam-standard questions: read the prompt, type working, click Submit Answer, fix slips with guided step hints, and review the marked step-by-step memorandum.
+          </p>
+        </div>
+
+        <!-- Single Sleek Control Row Above Stage: Subject Pills + Viewport Toggle + Play/Pause -->
+        <div class="mt-8 flex flex-col md:flex-row items-center justify-between gap-3 max-w-5xl mx-auto">
+          <!-- Subject Selector Pills -->
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onclick="simuSelectSubject('maths')"
+              id="simu-subj-maths"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-brand text-white shadow-sm"
+            >
+              <span class="w-2 h-2 rounded-full bg-[#93C5FD]"></span>
+              <span>Mathematics</span>
+            </button>
+            <button
+              type="button"
+              onclick="simuSelectSubject('accounting')"
+              id="simu-subj-accounting"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-blue-brand/40"
+            >
+              <span class="w-2 h-2 rounded-full bg-[#047857]"></span>
+              <span>Accounting (2D Ledger)</span>
+            </button>
+            <button
+              type="button"
+              onclick="simuSelectSubject('sciences')"
+              id="simu-subj-sciences"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-blue-brand/40"
+            >
+              <span class="w-2 h-2 rounded-full bg-[#0E7490]"></span>
+              <span>Physical Sciences (Diagram)</span>
+            </button>
+          </div>
+
+          <!-- Device View Mode Toggle + Play/Pause -->
+          <div class="flex items-center gap-2">
+            <div class="inline-flex items-center p-1 rounded-full bg-slate-100/90 border border-slate-200/80 text-xs font-semibold">
+              <button
+                type="button"
+                onclick="simuSetDeviceMode('both')"
+                id="simu-dev-both"
+                class="px-3 py-1.5 rounded-full transition cursor-pointer bg-white text-blue-brand shadow-xs"
+              >
+                Both
+              </button>
+              <button
+                type="button"
+                onclick="simuSetDeviceMode('desktop')"
+                id="simu-dev-desktop"
+                class="px-3 py-1.5 rounded-full transition cursor-pointer text-slate-500 hover:text-blue-brand"
+              >
+                Desktop
+              </button>
+              <button
+                type="button"
+                onclick="simuSetDeviceMode('mobile')"
+                id="simu-dev-mobile"
+                class="px-3 py-1.5 rounded-full transition cursor-pointer text-slate-500 hover:text-blue-brand"
+              >
+                Mobile
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="simuTogglePlay()"
+              id="simu-play-toggle"
+              class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-blue-mist text-xs font-bold text-blue-brand transition cursor-pointer"
+              aria-label="Pause or play SimuLearn walkthrough"
+            >
+              <span id="simu-play-icon">⏸</span>
+              <span id="simu-play-label" class="hidden sm:inline">Pause</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- DUAL-DEVICE STAGE: DESKTOP WORKSPACE + OVERLAPPING MOBILE PHONE -->
+        <!-- =============================================================== -->
+        <div id="simu-stage-layout" class="mt-5 relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- A. DESKTOP WORKSPACE UI SHELL -->
+          <div id="simu-desktop-shell" class="lg:col-span-9 rounded-[26px] border border-slate-200/90 bg-white shadow-[0_30px_80px_-32px_rgba(11,46,90,0.22)] overflow-hidden transition-all duration-300">
+
+            <!-- Minimal Desktop Window Chrome -->
+            <div class="px-4 py-2.5 bg-slate-50/90 border-b border-slate-200/80 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                <span class="ml-2 text-[11px] font-semibold text-slate-400 hidden sm:inline">app.fundile.co.za · Desktop Workspace</span>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] font-semibold">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">● Synced · 1.4 MB</span>
+                <span id="simu-desktop-beat-badge" class="px-2.5 py-0.5 rounded-full bg-orange-soft text-orange-brand font-bold">Beat 1: Learner Attempt</span>
+              </div>
+            </div>
+
+            <!-- Desktop App Body: Left Command Rail + Workspace Main Canvas -->
+            <div class="grid grid-cols-1 md:grid-cols-12 min-h-[430px]">
+
+              <!-- Authentic Left Command Rail (DesktopCommandRail.jsx inspired) -->
+              <aside class="hidden md:flex md:col-span-3 flex-col justify-between bg-[#F8FAFD] border-r border-slate-200/70 p-3.5">
+                <div>
+                  <div class="flex items-center gap-2 px-1.5 pb-3 border-b border-slate-200/70">
+                    <svg class="h-6 w-6 shrink-0" viewBox="112 15 690 710"><use href="#fundile-cap"/></svg>
+                    <span class="font-display font-bold text-lg text-blue-brand leading-none">fundile</span>
+                    <span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-mist text-blue-brand">Gr 10</span>
+                  </div>
+
+                  <!-- Self-Paced / Classwork Switch -->
+                  <div class="mt-3 grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-slate-200/60 text-[10px] font-bold">
+                    <div class="text-center py-1 rounded-md bg-white text-blue-brand shadow-2xs">Self-Paced</div>
+                    <div class="text-center py-1 rounded-md text-slate-500">Classwork</div>
+                  </div>
+
+                  <!-- Enrolled Subject Pills (subjectPalette.js authentic jewel accents) -->
+                  <div class="mt-4 space-y-1.5 text-xs font-semibold">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1.5 mb-1">My Subjects</div>
+
+                    <button type="button" onclick="simuSelectSubject('maths')" id="rail-maths" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-blue-brand text-white transition cursor-pointer">
+                      <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#93C5FD]"></span>Mathematics</span>
+                      <span id="rail-maths-pct" class="font-mono text-[11px] opacity-90">72%</span>
+                    </button>
+
+                    <button type="button" onclick="simuSelectSubject('accounting')" id="rail-accounting" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-slate-600 hover:bg-white transition cursor-pointer">
+                      <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#047857]"></span>Accounting</span>
+                      <span class="font-mono text-[11px] text-slate-400">84%</span>
+                    </button>
+
+                    <button type="button" onclick="simuSelectSubject('sciences')" id="rail-sciences" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-slate-600 hover:bg-white transition cursor-pointer">
+                      <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#0E7490]"></span>Physical Sci</span>
+                      <span class="font-mono text-[11px] text-slate-400">76%</span>
+                    </button>
+
+                    <div class="flex items-center justify-between px-2.5 py-2 rounded-xl text-slate-400">
+                      <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#4D7C0F]"></span>Life Sciences</span>
+                      <span class="font-mono text-[11px]">81%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Student Profile Footer -->
+                <div class="pt-3 border-t border-slate-200/70 flex items-center gap-2.5 px-1">
+                  <div class="w-7 h-7 rounded-full bg-blue-brand text-white text-xs font-bold flex items-center justify-center">PM</div>
+                  <div class="leading-tight">
+                    <div class="text-xs font-bold text-blue-ink">Phindile Mncube</div>
+                    <div class="text-[10px] text-slate-400">Personal LMS · Active</div>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Exact UniversalWorkspace.jsx Main Canvas (Minimised Progression, Zero Circular BKT Dial) -->
+              <div class="md:col-span-9 p-4 sm:p-6 flex flex-col justify-between gap-3.5 bg-[#FAFBFD]">
+
+                <!-- Minimised 1-Line Topic & Progression Strip (Exact UniversalWorkspace.jsx lines 830–865) -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80 bg-white rounded-xl px-3.5 py-2.5 border shadow-2xs">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span id="simu-topic-eyebrow" class="text-[11px] font-bold uppercase tracking-wider text-blue-brand">Mathematics · Grade 10 · Term 1</span>
+                      <span id="simu-inline-mastery" class="font-mono text-[11px] font-semibold text-slate-500">• 4 Marks • 72% Mastery</span>
+                    </div>
+                    <div id="simu-topic-heading" class="font-display text-lg sm:text-xl font-bold text-blue-ink leading-tight">Quadratic Equations</div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1 text-[10px] sm:text-[11px] font-bold">
+                    <span class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70">0. Diagnostic ✓</span>
+                    <span class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70">1. Scaffold ✓</span>
+                    <span id="stage-practice-pill" class="px-2 py-1 rounded-lg bg-blue-brand text-white">2. Practice ●</span>
+                    <span id="stage-exam-pill" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-400">3. Exam</span>
+                    <span class="hidden sm:inline-flex items-center gap-1 ml-1 px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-600">💡 Hints</span>
+                  </div>
+                </div>
+
+                <!-- Full-Width Question Card + Answer Input + Submit Button + Verdict & Memo -->
+                <div id="simu-desktop-canvas" class="space-y-3 flex-1">
+                  <!-- Populated live by 5-Beat SimuLearn Workspace Engine -->
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- B. AUTHENTIC MOBILE WEBAPK PHONE UI SHELL -->
+          <div id="simu-mobile-shell" class="lg:col-span-3 mx-auto w-full max-w-[300px] lg:max-w-none transition-all duration-300">
+            <div class="rounded-[34px] border-[6px] border-[#0B2E5A] bg-white shadow-[0_28px_70px_-24px_rgba(11,46,90,0.32)] overflow-hidden flex flex-col h-full min-h-[470px]">
+              <!-- Phone Status Bar & Dynamic Island -->
+              <div class="px-5 pt-2.5 pb-2 bg-white flex items-center justify-between text-[10px] font-bold text-slate-700">
+                <span>18:04</span>
+                <span class="w-16 h-3.5 rounded-full bg-[#0B2E5A]"></span>
+                <span class="text-emerald-600">Offline Ready</span>
+              </div>
+
+              <!-- Mobile App Header (Fundile Decluttered WebAPK Style) -->
+              <div class="px-4 py-2 border-b border-slate-100 flex items-center justify-between bg-white">
+                <div class="flex items-center gap-1.5">
+                  <svg class="h-5 w-5" viewBox="112 15 690 710"><use href="#fundile-cap"/></svg>
+                  <span class="font-display font-bold text-base text-blue-brand">Question Desk</span>
+                </div>
+                <span id="mobile-subject-chip" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-mist text-blue-brand">Maths · Gr 10</span>
+              </div>
+
+              <!-- Mobile Live Synced Beat Body -->
+              <div id="simu-mobile-body" class="p-3.5 flex-1 flex flex-col justify-between gap-2.5 bg-[#FAFBFD]">
+                <!-- Populated live by 5-Beat SimuLearn Workspace Engine in lockstep with Desktop -->
+              </div>
+
+              <!-- Mobile Fixed Bottom Navigation Rail -->
+              <div class="px-3 py-2 bg-white border-t border-slate-100 grid grid-cols-4 gap-1 text-center text-[9px] font-bold text-slate-400">
+                <div class="text-blue-brand flex flex-col items-center gap-0.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-orange-brand"></span>
+                  <span>Desk</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+                  <span>Practice</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+                  <span>Progress</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+                  <span>Profile</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 5-Beat Question-Answering & Marking Story Scrubber Underneath the Stage -->
+        <div class="mt-5 max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <button type="button" onclick="simuJumpBeat(0)" id="beat-pill-0" class="group text-left px-3 py-2 rounded-xl bg-blue-mist border border-blue-brand/30 transition cursor-pointer">
+            <div class="text-[11px] font-bold text-blue-ink">01 · Question Shown</div>
+            <div class="mt-1.5 h-1 w-full rounded-full bg-slate-200/80 overflow-hidden">
+              <div id="beat-bar-0" class="h-full bg-blue-brand rounded-full" style="width: 0%;"></div>
+            </div>
+          </button>
+
+          <button type="button" onclick="simuJumpBeat(1)" id="beat-pill-1" class="group text-left px-3 py-2 rounded-xl bg-white border border-slate-200/80 hover:border-blue-brand/30 transition cursor-pointer">
+            <div class="text-[11px] font-bold text-slate-600">02 · Type &amp; Submit</div>
+            <div class="mt-1.5 h-1 w-full rounded-full bg-slate-200/80 overflow-hidden">
+              <div id="beat-bar-1" class="h-full bg-orange-brand rounded-full" style="width: 0%;"></div>
+            </div>
+          </button>
+
+          <button type="button" onclick="simuJumpBeat(2)" id="beat-pill-2" class="group text-left px-3 py-2 rounded-xl bg-white border border-slate-200/80 hover:border-blue-brand/30 transition cursor-pointer">
+            <div class="text-[11px] font-bold text-slate-600">03 · Guided Hint</div>
+            <div class="mt-1.5 h-1 w-full rounded-full bg-slate-200/80 overflow-hidden">
+              <div id="beat-bar-2" class="h-full bg-amber-500 rounded-full" style="width: 0%;"></div>
+            </div>
+          </button>
+
+          <button type="button" onclick="simuJumpBeat(3)" id="beat-pill-3" class="group text-left px-3 py-2 rounded-xl bg-white border border-slate-200/80 hover:border-blue-brand/30 transition cursor-pointer">
+            <div class="text-[11px] font-bold text-slate-600">04 · Fix &amp; Submit</div>
+            <div class="mt-1.5 h-1 w-full rounded-full bg-slate-200/80 overflow-hidden">
+              <div id="beat-bar-3" class="h-full bg-blue-brand rounded-full" style="width: 0%;"></div>
+            </div>
+          </button>
+
+          <button type="button" onclick="simuJumpBeat(4)" id="beat-pill-4" class="col-span-2 sm:col-span-1 group text-left px-3 py-2 rounded-xl bg-white border border-slate-200/80 hover:border-blue-brand/30 transition cursor-pointer">
+            <div class="text-[11px] font-bold text-slate-600">05 · Verdict &amp; Memo</div>
+            <div class="mt-1.5 h-1 w-full rounded-full bg-slate-200/80 overflow-hidden">
+              <div id="beat-bar-4" class="h-full bg-emerald-600 rounded-full" style="width: 0%;"></div>
+            </div>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- 4. LIVING 4-AUDIENCE INTERACTIVE STAGE                                -->
+    <!--    Students · Parents & Guardians · Teachers · School Admins          -->
+    <!-- ===================================================================== -->
+    <section id="audiences" class="py-20 px-4 sm:px-6 scroll-mt-28 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto">
+
+        <div class="text-center max-w-3xl mx-auto">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-blue-brand">
+            Built for Every Role in Education
+          </p>
+          <h2 class="font-display mt-3 text-4xl sm:text-5xl font-bold text-blue-ink tracking-tight leading-[1.08]">
+            Built around the learner.<br />
+            <span class="text-brand-gradient">Clear for everyone around them.</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-500">
+            Select your role below to see the exact interface and workflow Fundile delivers to you.
+          </p>
+        </div>
+
+        <!-- 4-Role Segmented Switcher -->
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" onclick="selectRole('students')" id="role-tab-students" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-brand text-white shadow-sm">
+            Students (Gr 7–12)
+          </button>
+          <button type="button" onclick="selectRole('parents')" id="role-tab-parents" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-blue-brand/40">
+            Parents &amp; Guardians
+          </button>
+          <button type="button" onclick="selectRole('teachers')" id="role-tab-teachers" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-blue-brand/40">
+            Teachers
+          </button>
+          <button type="button" onclick="selectRole('schools')" id="role-tab-schools" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-blue-brand/40">
+            School Admins &amp; Principals
+          </button>
+        </div>
+
+        <!-- Role Panels Container -->
+        <div class="mt-8 rounded-[30px] border border-slate-200/90 bg-white shadow-[0_26px_75px_-34px_rgba(11,46,90,0.18)] p-6 sm:p-10">
+
+          <!-- ROLE 1: STUDENTS -->
+          <div id="role-panel-students" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-orange-soft text-orange-brand">For High-School Learners · Grades 7–12</span>
+              <h3 class="font-display text-3xl sm:text-4xl font-bold text-blue-ink leading-tight">
+                Own your mastery path—never be surprised by an exam again.
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Start each topic with a quick diagnostic baseline, build confidence with guided Socratic hints, and unlock timed exam papers once you cross 80% mastery.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-700 pt-2">
+                <li class="flex items-start gap-2.5"><span class="text-orange-brand font-bold">✓</span><span>Fresh, exam-standard question numbers generated every session</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-blue-brand font-bold">✓</span><span>Fair step-by-step method marks <strong class="font-mono text-xs">[M]</strong> &amp; consequential accuracy <strong class="font-mono text-xs">[CA]</strong></span></li>
+                <li class="flex items-start gap-2.5"><span class="text-orange-brand font-bold">✓</span><span>Targeted 5-minute Focus Fixes isolate and repair exact weak spots</span></li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl border border-slate-200 bg-[#FAFBFD] p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-blue-brand">My Personal LMS Desk · Synced Offline &amp; Online</div>
+                    <div class="font-display text-xl font-bold text-blue-ink">Phindile Mncube · Grade 10</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Exam Mode Unlocked</span>
+                </div>
+
+                <!-- Enrolled Subjects with Authentic subjectPalette.js Jewel Bars -->
+                <div class="space-y-3">
+                  <div class="bg-white rounded-xl p-3 border border-slate-200/70">
+                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                      <span class="text-[#1E40AF]">Mathematics · Quadratic Equations</span>
+                      <span class="font-mono text-blue-ink">86% · Level 7</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-[#2563EB]" style="width: 86%"></div></div>
+                  </div>
+
+                  <div class="bg-white rounded-xl p-3 border border-slate-200/70">
+                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                      <span class="text-[#065F46]">Accounting · General Ledger &amp; VAT</span>
+                      <span class="font-mono text-blue-ink">84% · Level 7</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-[#047857]" style="width: 84%"></div></div>
+                  </div>
+
+                  <div class="bg-white rounded-xl p-3 border border-slate-200/70">
+                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                      <span class="text-[#155E75]">Physical Sciences · Galvanic Cells</span>
+                      <span class="font-mono text-orange-brand">74% · +12% this week</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-[#0E7490]" style="width: 74%"></div></div>
+                  </div>
+                </div>
+
+                <div class="rounded-xl bg-orange-soft border border-orange-brand/25 px-4 py-3 flex items-center justify-between gap-3">
+                  <div>
+                    <div class="text-xs font-bold text-blue-ink">5-Minute Focus Fix Queued</div>
+                    <div class="text-[11px] text-slate-600">3 targeted questions on Salt Bridge ion migration</div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-orange-brand text-white text-xs font-bold shrink-0">Start Fix →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROLE 2: PARENTS & GUARDIANS -->
+          <div id="role-panel-parents" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-orange-soft text-orange-brand">For Parents &amp; Guardians</span>
+              <h3 class="font-display text-3xl sm:text-4xl font-bold text-blue-ink leading-tight">
+                Weekly peace of mind—without R250/hr tutoring bills.
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Never wait until end-of-term report cards to discover a struggle. Link multiple children under one guardian account and receive structured In-App Academic Pulse summaries and teacher notices right inside your Parent Inbox.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-700 pt-2">
+                <li class="flex items-start gap-2.5"><span class="text-blue-brand font-bold">✓</span><span>POPIA-safe In-App Parent Inbox with automated weekly Academic Pulses &amp; teacher notices</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-orange-brand font-bold">✓</span><span>Host multiple siblings (Grades 7–12) under one single household guardian cockpit</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-blue-brand font-bold">✓</span><span>1-tap encouragement &amp; acknowledgement receipts synced cleanly with teachers</span></li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              <!-- Multi-Child Switcher + Data Meter -->
+              <div class="sm:col-span-5 space-y-3">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Household Switcher</div>
+                <button type="button" onclick="selectParentChild('phindile')" id="child-btn-phindile" class="w-full text-left p-3.5 rounded-2xl border-2 border-blue-brand bg-blue-mist/60 transition cursor-pointer">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-blue-ink">Phindile Mncube</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-brand text-white">Gr 10</span>
+                  </div>
+                  <div class="text-xs text-slate-500 mt-1">Maths 86% · Accounting 84%</div>
+                </button>
+
+                <button type="button" onclick="selectParentChild('sipho')" id="child-btn-sipho" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-blue-brand/40 transition cursor-pointer">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-blue-ink">Sipho Mncube</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Gr 8</span>
+                  </div>
+                  <div class="text-xs text-slate-500 mt-1">Maths 81% · Natural Sci 78%</div>
+                </button>
+
+                <!-- Data Savings Visual Bar -->
+                <div class="rounded-2xl border border-slate-200 bg-white p-3.5 text-xs">
+                  <div class="flex justify-between font-bold text-blue-ink mb-2">
+                    <span>Weekly Mobile Data</span>
+                    <span class="text-emerald-600">99% Less Data</span>
+                  </div>
+                  <div class="space-y-2 text-[11px]">
+                    <div>
+                      <div class="flex justify-between text-slate-600 mb-0.5"><span>Fundile Personal LMS</span><span class="font-mono font-bold text-blue-brand">1.4 MB</span></div>
+                      <div class="h-1.5 rounded-full bg-slate-100"><div class="h-full rounded-full bg-blue-brand" style="width: 3%"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-slate-400 mb-0.5"><span>1 hr Video Portal</span><span class="font-mono">450 MB</span></div>
+                      <div class="h-1.5 rounded-full bg-slate-100"><div class="h-full rounded-full bg-slate-300" style="width: 100%"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Unified Daylight In-App Parent Inbox & Academic Pulse Card -->
+              <div class="sm:col-span-7">
+                <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] shadow-[0_20px_50px_-24px_rgba(11,46,90,0.2)] overflow-hidden">
+                  <div class="bg-white border-b border-slate-200/80 px-4 py-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-lg bg-blue-mist text-blue-brand flex items-center justify-center text-xs font-bold">🔔</span>
+                      <div>
+                        <div class="text-xs font-bold text-blue-ink">Parent Academic Inbox</div>
+                        <div class="text-[10px] text-slate-500">In-App Guardian Cockpit · POPIA Protected</div>
+                      </div>
+                    </div>
+                    <span class="text-[10px] font-bold bg-orange-soft text-orange-brand border border-orange-brand/25 px-2.5 py-0.5 rounded-full">2 New Pulses</span>
+                  </div>
+                  <div class="p-4 space-y-3">
+                    <div id="parent-inbox-card" class="rounded-xl bg-white border border-slate-200/90 p-4 shadow-2xs text-xs text-slate-700 space-y-2 leading-relaxed">
+                      <div class="flex items-center justify-between gap-2">
+                        <p class="font-bold text-blue-ink">Weekly Academic Pulse · Phindile Mncube (Gr 10)</p>
+                        <span class="text-[10px] font-mono text-slate-400">Sun 18:00</span>
+                      </div>
+                      <p>Completed <strong>42 exam-standard questions</strong> this week across Mathematics &amp; Accounting.</p>
+                      <p><span class="text-amber-700 font-bold">Gap Caught (Tue):</span> Confused 15/100 exclusive vs 15/115 inclusive VAT formula.</p>
+                      <p><span class="text-emerald-700 font-bold">Gap Repaired (Wed):</span> Passed 5-min Focus Fix with 100% accuracy. Now at <strong>84% (Level 7)</strong>.</p>
+                      <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] text-blue-brand font-medium">Teacher Notice: Accounting Test · Fri</span>
+                        <button
+                          type="button"
+                          id="btn-ack-parent-pulse"
+                          onclick="acknowledgeParentPulse()"
+                          class="px-3 py-1.5 rounded-full bg-blue-brand hover:bg-blue-ink text-white text-[11px] font-bold transition cursor-pointer"
+                        >
+                          ✓ Acknowledge &amp; Encourage
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROLE 3: TEACHERS -->
+          <div id="role-panel-teachers" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-mist text-blue-brand">For Classroom Teachers</span>
+              <h3 class="font-display text-3xl sm:text-4xl font-bold text-blue-ink leading-tight">
+                Reclaim your evenings. Spot shared class errors in seconds.
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Generate curriculum-aligned test papers with full step-by-step marking memorandums in 3 clicks, and see which exact procedural mistake your class shares before exam week.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-700 pt-2">
+                <li class="flex items-start gap-2.5"><span class="text-orange-brand font-bold">✓</span><span>3-click printable test &amp; step-by-step memorandum authoring</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-blue-brand font-bold">✓</span><span>Live class misconception heatmap across every question step</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-orange-brand font-bold">✓</span><span>1-click targeted remediation dispatched directly to struggling learners</span></li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl border border-slate-200 bg-[#FAFBFD] overflow-hidden">
+                <div class="px-5 py-3 bg-white border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs font-bold text-blue-ink">Teacher Cockpit · Grade 10A Accounting (28 Learners)</div>
+                  <div class="inline-flex p-0.5 rounded-lg bg-slate-100 text-[11px] font-bold">
+                    <button type="button" onclick="selectTeacherSubTab('heatmap')" id="teacher-sub-heatmap" class="px-3 py-1 rounded-md bg-blue-brand text-white cursor-pointer transition">Class Heatmap</button>
+                    <button type="button" onclick="selectTeacherSubTab('memo')" id="teacher-sub-memo" class="px-3 py-1 rounded-md text-slate-600 hover:text-blue-brand cursor-pointer transition">Test &amp; Step Memo</button>
+                  </div>
+                </div>
+
+                <!-- Teacher Sub-View A: Heatmap -->
+                <div id="teacher-view-heatmap" class="p-5 space-y-4">
+                  <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-4">
+                    <div class="flex items-center justify-between text-xs font-bold text-amber-900 mb-1">
+                      <span>Shared Class Misconception Detected</span>
+                      <span class="font-mono">16 / 28 learners (57%)</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+                      Learners debited <strong>Drawings</strong> of trading stock at <strong>Selling Price (R1,150)</strong> instead of <strong>Cost Price (R850)</strong> in the General Journal.
+                    </p>
+                    <div class="mt-3 pt-3 border-t border-amber-200/70 flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-[11px] font-medium text-amber-900">Ready: 5-Min Cost vs. Selling Price Remediation Drill</span>
+                      <button
+                        type="button"
+                        onclick="dispatchTeacherDrill()"
+                        id="btn-dispatch-drill"
+                        class="px-3.5 py-1.5 rounded-full bg-orange-brand hover:brightness-95 text-white text-xs font-bold transition cursor-pointer"
+                      >
+                        Dispatch to 16 Learners →
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2.5 text-center text-xs">
+                    <div class="rounded-xl bg-white border border-slate-200 p-3">
+                      <div class="font-display text-2xl font-bold text-emerald-600">92%</div>
+                      <div class="text-[11px] text-slate-500">Bank Debit Entry</div>
+                    </div>
+                    <div class="rounded-xl bg-white border border-slate-200 p-3">
+                      <div class="font-display text-2xl font-bold text-amber-600">43%</div>
+                      <div class="text-[11px] text-slate-500">Drawings at Cost</div>
+                    </div>
+                    <div class="rounded-xl bg-white border border-slate-200 p-3">
+                      <div class="font-display text-2xl font-bold text-blue-brand">84%</div>
+                      <div class="text-[11px] text-slate-500">Bad Debts Write-Off</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Teacher Sub-View B: 3-Click Test & Step Memo -->
+                <div id="teacher-view-memo" class="hidden p-5 space-y-3">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-blue-brand">Generated Assessment · 45 Mins · 30 Marks</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">PDF + Memo Ready</span>
+                  </div>
+                  <div class="space-y-2 font-mono text-xs">
+                    <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between">
+                      <span>Bank debited with 40c in the Rand (R640)</span>
+                      <span class="text-blue-brand font-bold">✓ 2M</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between">
+                      <span>Bad Debts debited with irrecoverable 60% (R960)</span>
+                      <span class="text-blue-brand font-bold">✓ 2M</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between">
+                      <span>Drawings debited at cost price R850 (not selling price)</span>
+                      <span class="text-orange-brand font-bold">✓ 2M · 1CA</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROLE 4: SCHOOL ADMINS & PRINCIPALS -->
+          <div id="role-panel-schools" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-mist text-blue-brand">For School Admins, HODs &amp; Principals</span>
+              <h3 class="font-display text-3xl sm:text-4xl font-bold text-blue-ink leading-tight">
+                Real-time syllabus certainty across every grade and class.
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Track curriculum coverage across class sections before term assessments begin, onboard entire grades with bulk passkeys, and export official administration mark ledgers in one click.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-700 pt-2">
+                <li class="flex items-start gap-2.5"><span class="text-blue-brand font-bold">✓</span><span>Live cross-class syllabus pacing tracker with lagging-topic alerts</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-orange-brand font-bold">✓</span><span>Faculty passcodes, learner master passkeys &amp; SGB-ready invoicing</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-blue-brand font-bold">✓</span><span>1-click official CSV mark ledger export &amp; POPIA Section 35 compliance</span></li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl border border-slate-200 bg-[#FAFBFD] p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
+                  <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-blue-brand">Institutional Console · Grade 10 Department</div>
+                    <div class="text-sm font-bold text-blue-ink">360 Enrolled Learners · 91% Overall Syllabus Pacing</div>
+                  </div>
+                  <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600">Passcode: WHS-TEACH-2026</span>
+                </div>
+
+                <div class="space-y-2.5 text-xs">
+                  <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+                    <div><span class="font-bold text-blue-ink">Grade 10A (Mrs. Khumalo)</span> <span class="text-slate-400 ml-1.5">34 learners</span></div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">94% · On Track</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 flex items-center justify-between">
+                    <div><span class="font-bold text-blue-ink">Grade 10B (Mr. Dlamini)</span> <span class="text-slate-500 ml-1.5">36 learners</span></div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">78% · Bank Recon Lagging</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+                    <div><span class="font-bold text-blue-ink">Grade 10C (Ms. Ndlovu)</span> <span class="text-slate-400 ml-1.5">35 learners</span></div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">91% · On Track</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <span class="text-[11px] text-slate-500">All term marks aggregated &amp; verified automatically</span>
+                  <button
+                    type="button"
+                    onclick="exportDemoCsv()"
+                    id="btn-export-csv"
+                    class="px-4 py-2 rounded-full bg-blue-brand hover:bg-blue-ink text-white text-xs font-bold transition cursor-pointer"
+                  >
+                    Export Official CSV Mark Ledger
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- 5. ROYAL BRAND BLUE CHAPTER BAND: WHY A PERSONAL LMS WINS             -->
+    <!--    (Visual pacing contrast with concentric geometric orbital rings)   -->
+    <!-- ===================================================================== -->
+    <section id="why-fundile" class="royal-chapter-band py-24 px-6 my-6 scroll-mt-28 reveal-on-scroll text-white">
+      <div class="relative z-10 max-w-6xl mx-auto">
+        <div class="max-w-3xl">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#FFB64D]">
+            Why a Personal Learning Management System
+          </p>
+          <h2 class="font-display mt-3 text-4xl sm:text-5xl font-bold text-white tracking-tight leading-[1.08]">
+            Most learners are surprised by the exam. They should not be.
+          </h2>
+          <p class="mt-4 text-base text-blue-100 leading-relaxed">
+            Day-to-day classwork rarely looks like the final exam, generic chatbots hand out answers while inventing wrong calculations, and video streams burn through mobile data. Fundile builds independent exam mastery.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          <!-- The Old Way (Muted translucent dark-glass card on Royal Blue) -->
+          <div class="rounded-[28px] bg-white/10 backdrop-blur-sm p-8 border border-white/15">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-white/10 text-rose-200 flex items-center justify-center border border-white/15">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-rose-200">The Old Way</p>
+                <h3 class="font-display text-2xl font-bold text-white leading-tight">Generic AI Chatbots &amp; Video Streams</h3>
+              </div>
+            </div>
+            <ul class="space-y-3.5 text-sm text-blue-100">
+              <li class="flex items-start gap-3">
+                <span class="text-rose-300 font-bold mt-0.5">✕</span>
+                <span><strong class="text-white">Hands the answer away:</strong> Solves homework for the learner without building real problem-solving skill.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-rose-300 font-bold mt-0.5">✕</span>
+                <span><strong class="text-white">Calculation hallucinations:</strong> Generic chatbots regularly invent formulas, miscalculate VAT, and unbalance ledgers.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-rose-300 font-bold mt-0.5">✕</span>
+                <span><strong class="text-white">Heavy mobile data costs:</strong> Streaming a single hour of video lessons consumes 450 MB+ of airtime.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- The Fundile Way (Crisp Radiant White Card with Orange Accent) -->
+          <div class="rounded-[28px] bg-white text-slate-800 p-8 border-2 border-orange-brand/70 shadow-[0_28px_70px_-20px_rgba(3,20,48,0.4)]">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-orange-soft text-orange-brand flex items-center justify-center border border-orange-brand/25">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-orange-brand">The Fundile Way</p>
+                <h3 class="font-display text-2xl font-bold text-blue-ink leading-tight">Personal Learning Management System</h3>
+              </div>
+            </div>
+            <ul class="space-y-3.5 text-sm text-slate-700">
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span><strong>Socratic guidance:</strong> Nudges you to discover the next step yourself and verifies every line of your working.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span><strong>100% verified precision:</strong> Every mathematical step, science plate, and double-entry ledger is computed from verified ground truth.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+                <span><strong>Ultra-lean data (&lt; 2 MB/week):</strong> Crisp SimuLearn animations and offline-capable practice on any phone or computer.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- 6. NATIONAL CURRICULUM STANDARDS (Public, Independent & Homeschool)   -->
+    <!-- ===================================================================== -->
+    <section id="standards" class="py-20 px-6 scroll-mt-28 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5">
+            <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-blue-brand">
+              100% Aligned with South African National Curriculum Standards
+            </p>
+            <h2 class="font-display mt-3 text-4xl sm:text-5xl font-bold text-blue-ink tracking-tight leading-[1.08]">
+              The difference is not the curriculum — it is the preparation.
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Public, private, and independent schools across South Africa all rest on the same official national curriculum foundation. Fundile prepares learners in Grades 7–12 to excel at the highest level of examination depth.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid gap-5 sm:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:shadow-md transition">
+              <div class="w-9 h-9 rounded-xl bg-blue-mist text-blue-brand flex items-center justify-center mb-4">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+              </div>
+              <h3 class="font-display text-xl font-bold text-blue-ink">Public Schools</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Complete term-by-term topic coverage with authentic exam question archetypes and official time pacing.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:shadow-md transition">
+              <div class="w-9 h-9 rounded-xl bg-orange-soft text-orange-brand flex items-center justify-center mb-4">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <h3 class="font-display text-xl font-bold text-blue-ink">Independent Schools</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Higher-order multi-step synthesis and rigorous rubric standards benchmarked for top academic achievement.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:shadow-md transition">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              </div>
+              <h3 class="font-display text-xl font-bold text-blue-ink">Home Education</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Structured personal pacing and diagnostic checkpoints so independent learners complete every term with certainty.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- 7. PRICING: R80 / MONTH · R150 / TERM · R500 / YEAR + SCHOOLS CARD    -->
+    <!-- ===================================================================== -->
+    <section id="pricing" class="py-20 px-6 scroll-mt-28 reveal-on-scroll">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-blue-brand">
+            Simple &amp; Transparent Pricing
+          </p>
+          <h2 class="font-display mt-3 text-4xl sm:text-5xl font-bold text-blue-ink tracking-tight leading-[1.08]">
+            Every subject. One personal LMS.<br />
+            <span class="text-brand-gradient">Less than one tutoring hour.</span>
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-slate-500">
+            Private tutoring costs R150–R350 per hour for a single subject. Start Fundile with a 2-week free trial—no card required.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3 items-stretch">
+          <!-- Monthly Pass (R80) -->
+          <div class="rounded-3xl bg-white p-8 border border-slate-200 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <p class="text-sm font-bold text-blue-brand">Monthly Pass</p>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-mist text-blue-brand">Flexible</span>
+              </div>
+              <p class="mt-4"><span class="font-display text-5xl font-bold text-blue-ink">R80</span><span class="text-slate-400"> / month</span></p>
+              <p class="mt-2 text-xs sm:text-sm text-slate-500">Month-to-month access across every subject. Cancel anytime.</p>
+              <ul class="mt-6 pt-6 border-t border-slate-100 space-y-2.5 text-xs sm:text-sm text-slate-600">
+                <li>✓ All 9 core subjects across Grades 7–12</li>
+                <li>✓ Diagnostic, scaffold, practice &amp; timed exam modes</li>
+                <li>✓ Step-by-step method marking &amp; 3-tier Socratic hints</li>
+                <li>✓ Ultra-lean data (&lt; 2 MB per week)</li>
+              </ul>
+            </div>
+            <a href="#top" class="mt-8 block rounded-full border border-slate-200 py-3 text-center text-sm font-semibold text-blue-brand hover:bg-blue-mist transition">
+              Start 2-week free trial
+            </a>
+          </div>
+
+          <!-- Term Pass (R150) — Featured -->
+          <div class="rounded-3xl bg-white p-8 border-2 border-blue-brand relative shadow-[0_24px_60px_-24px_rgba(19,81,156,0.28)] flex flex-col justify-between md:-translate-y-1.5">
+            <span class="absolute -top-3.5 left-8 rounded-full bg-orange-brand px-4 py-1 text-xs font-bold text-white shadow-sm">
+              Most popular · Save R90
+            </span>
+            <div>
+              <div class="flex items-center justify-between mt-1">
+                <p class="text-sm font-bold text-orange-brand">Term Pass (3 Months)</p>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-soft text-orange-brand">R50 / mo</span>
+              </div>
+              <p class="mt-4"><span class="font-display text-5xl font-bold text-blue-brand">R150</span><span class="text-slate-400"> / term</span></p>
+              <p class="mt-2 text-xs sm:text-sm text-slate-500">Aligned with South African school term test and exam cycles.</p>
+              <ul class="mt-6 pt-6 border-t border-slate-100 space-y-2.5 text-xs sm:text-sm text-slate-700">
+                <li>✓ <strong>Everything in Monthly Pass</strong></li>
+                <li>✓ Post-exam diagnostic autopsies &amp; 5-minute Focus Fixes</li>
+                <li>✓ SimuLearn step-by-step worked solution replays</li>
+                <li>✓ In-app Parent Academic Pulse &amp; teacher notices</li>
+              </ul>
+            </div>
+            <a href="#top" class="mt-8 block rounded-full bg-orange-brand py-3 text-center text-sm font-bold text-white shadow-[0_10px_25px_-6px_rgba(255,145,0,0.45)] hover:brightness-95 transition">
+              Start 2-week free trial
+            </a>
+          </div>
+
+          <!-- Annual Pass (R500) -->
+          <div class="rounded-3xl bg-white p-8 border border-slate-200 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <p class="text-sm font-bold text-blue-brand">Annual Pass (12 Months)</p>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Save R460</span>
+              </div>
+              <p class="mt-4"><span class="font-display text-5xl font-bold text-blue-ink">R500</span><span class="text-slate-400"> / year</span></p>
+              <p class="mt-2 text-xs sm:text-sm text-slate-500">About R42/month · Complete 4-term academic year coverage.</p>
+              <ul class="mt-6 pt-6 border-t border-slate-100 space-y-2.5 text-xs sm:text-sm text-slate-600">
+                <li>✓ <strong>All 4 school terms covered</strong></li>
+                <li>✓ Mid-year &amp; final exam countdown revision packs</li>
+                <li>✓ Printable exam papers &amp; full worked marking memos</li>
+                <li>✓ Multi-child household guardian portal included</li>
+              </ul>
+            </div>
+            <a href="#top" class="mt-8 block rounded-full border border-slate-200 py-3 text-center text-sm font-semibold text-blue-brand hover:bg-blue-mist transition">
+              Start 2-week free trial
+            </a>
+          </div>
+        </div>
+
+        <!-- Dedicated Schools & SGB Institutional Card -->
+        <div class="mt-10 rounded-3xl border border-blue-brand/20 bg-gradient-to-r from-[#F4F8FD] via-white to-[#FFF6EB] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-xs">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-brand text-white">Schools &amp; SGBs</span>
+              <span class="text-sm font-bold text-blue-ink">Institutional &amp; Departmental Volume Licensing</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Equip entire grades with Teacher Cockpits, 3-click test &amp; memo authoring, class misconception heatmaps, cross-class syllabus pacing dashboards, and 1-click official CSV mark ledger exports.
+            </p>
+          </div>
+          <a
+            href="mailto:info@fundile.com?subject=School%20Institutional%20Licensing%20Inquiry"
+            class="shrink-0 inline-flex items-center justify-center rounded-full bg-blue-brand hover:bg-blue-ink text-white px-6 py-3 text-xs sm:text-sm font-bold transition shadow-sm whitespace-nowrap"
+          >
+            Inquire for Schools →
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- 8. INTERACTIVE 5-QUESTION COLLAPSIBLE FAQ ACCORDION                   -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-16 px-6 reveal-on-scroll">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-blue-brand">Questions</p>
+          <h2 class="font-display mt-2 text-3xl sm:text-4xl font-bold text-blue-ink tracking-tight">Straight answers.</h2>
+        </div>
+
+        <div class="divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
+          <!-- FAQ 1 -->
+          <div class="faq-item py-4" data-open="true">
+            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left cursor-pointer py-1">
+              <span class="text-sm sm:text-base font-semibold text-blue-ink">How does Fundile align with my child's school exams (public, independent, or homeschool)?</span>
+              <svg class="faq-chevron w-5 h-5 text-blue-brand shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden">
+                <p class="pt-2.5 pb-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  All public, private, independent, and home-education schools in South Africa share the same official South African National Curriculum foundation. Fundile is 100% aligned with these national academic standards across Grades 7–12, preparing learners for both standard and higher-order multi-step examination depth.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item py-4" data-open="false">
+            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left cursor-pointer py-1">
+              <span class="text-sm sm:text-base font-semibold text-blue-ink">Which grades and subjects are included in the R80 / R150 / R500 pass?</span>
+              <svg class="faq-chevron w-5 h-5 text-blue-brand shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden">
+                <p class="pt-2.5 pb-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Every single pass unlocks all 9 core subjects across Grades 7–12: Mathematics, Physical Sciences, Life Sciences, Natural Sciences, Accounting, Business Studies, Economic &amp; Management Sciences (EMS), Mathematical Literacy, and Technical Mathematics.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item py-4" data-open="false">
+            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left cursor-pointer py-1">
+              <span class="text-sm sm:text-base font-semibold text-blue-ink">Can a learner start independently now and link to their school classroom later?</span>
+              <svg class="faq-chevron w-5 h-5 text-blue-brand shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden">
+                <p class="pt-2.5 pb-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Yes. Individual learners and parents can subscribe directly and start immediately. If their school later joins Fundile, their existing account links seamlessly to their teacher's classroom using a school passkey without losing any mastery history.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item py-4" data-open="false">
+            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left cursor-pointer py-1">
+              <span class="text-sm sm:text-base font-semibold text-blue-ink">How much mobile data does Fundile use compared to video lessons?</span>
+              <svg class="faq-chevron w-5 h-5 text-blue-brand shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden">
+                <p class="pt-2.5 pb-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Fundile uses lightweight vector SimuLearn animations and deterministic exercises instead of heavy video streams—keeping weekly usage under 2 MB compared to 450 MB+ for a single hour of online video.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item py-4" data-open="false">
+            <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left cursor-pointer py-1">
+              <span class="text-sm sm:text-base font-semibold text-blue-ink">Is my child's personal information safe under POPIA?</span>
+              <svg class="faq-chevron w-5 h-5 text-blue-brand shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden">
+                <p class="pt-2.5 pb-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Yes. Fundile strictly enforces Protection of Personal Information Act (POPIA) Section 35 child data privacy standards. We never sell student data or show third-party advertisements.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- 8B. ROYAL BRAND BLUE CLOSING CTA BANNER                               -->
+    <!-- ===================================================================== -->
+    <section id="final-cta" class="px-4 sm:px-6 pt-6 pb-8 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto royal-chapter-band rounded-[32px] px-6 py-16 sm:py-20 text-center text-white shadow-[0_28px_75px_-28px_rgba(11,46,90,0.38)]">
+        <div class="relative z-10 max-w-2xl mx-auto">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#FFB64D]">
+            Your Next Step Starts Here
+          </p>
+          <h2 class="font-display mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.08]">
+            The future belongs to learners who own their learning.
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-blue-100 leading-relaxed">
+            Start your 2-week free trial today—all 9 subjects across Grades 7–12 included, no card required. Plans from R80/month.
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <a href="#pricing" class="w-full sm:w-auto rounded-full bg-orange-brand hover:brightness-95 px-8 py-3.5 text-base font-bold text-white shadow-[0_14px_34px_-8px_rgba(255,145,0,0.5)] transition transform hover:-translate-y-0.5">
+              Start your 2-week free trial →
+            </a>
+            <a href="#pricing" class="w-full sm:w-auto rounded-full border border-white/25 bg-white/10 hover:bg-white/20 px-7 py-3.5 text-base font-semibold text-white transition">
+              Compare Passes (R80 · R150 · R500)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ===================================================================== -->
+  <!-- 9. STREAMLINED FOOTER (Copied from LandingPage.jsx, minus the         -->
+  <!--    Stakeholders column and minus the descriptive mission paragraph)   -->
+  <!-- ===================================================================== -->
+  <footer class="mt-16 border-t border-slate-200 pt-12 pb-8 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-10">
+        <!-- Left Brand & Badges Column -->
+        <div class="space-y-4">
+          <div class="text-blue-brand">
+            <svg class="h-12 sm:h-14 w-auto" viewBox="112 15 2010 710">
+              <use href="#fundile-logo"/>
+            </svg>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-200">
+              <svg class="w-3.5 h-3.5 mr-1 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              POPIA Compliant (Sec 35)
+            </span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-blue-50 text-[#13519C] text-[11px] font-semibold border border-blue-200">
+              <svg class="w-3.5 h-3.5 mr-1 text-[#FF9100]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              100% National Standard
+            </span>
+          </div>
+
+          <div class="pt-1">
+            <button
+              type="button"
+              onclick="alert('Opens InstallAppModal in the live React app')"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13519C] hover:bg-blue-800 text-white text-xs font-bold transition shadow-xs cursor-pointer border border-[#13519C]/30"
+            >
+              <span>📲 Install App on Mobile &amp; Desktop</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Institutional & Legal Column -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Institutional &amp; Legal</h4>
+          <ul class="space-y-2 text-xs text-slate-600">
+            <li>
+              <a href="mailto:info@fundile.com" class="hover:text-[#13519C] transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                info@fundile.com
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@fundile.com?subject=School%20Pricing%20%26%20Institutional%20Inquiry" class="hover:text-[#13519C] transition flex items-center gap-1.5 font-semibold text-[#13519C]">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                Institutional Inquiries
+              </a>
+            </li>
+            <li>
+              <a href="/privacy" class="hover:text-[#13519C] transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                Privacy Policy (POPIA)
+              </a>
+            </li>
+            <li>
+              <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hover:text-[#13519C] transition cursor-pointer">
+                Back to Top
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-xs">
+        <div>
+          © 2026 Fundile. All rights reserved. 100% Aligned with South African National Curriculum Standards.
+        </div>
+        <div class="text-slate-400 text-[11px]">
+          Trusted preparation for public, private, and independent school examinations nationwide.
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING ACTION BUTTON: INSTALL FREE APP (Exact LandingPage.jsx Pill) -->
+  <!-- ===================================================================== -->
+  <div id="floating-install-btn" class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 transition-all duration-300 ease-out">
+    <button
+      type="button"
+      onclick="alert('Opens InstallAppModal in the live React app')"
+      class="group relative flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4.5 sm:py-3 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-[0_10px_25px_-5px_rgba(5,150,105,0.45)] border border-emerald-300/40 backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+      title="Install Free Fundile App on Phone, Tablet or Computer"
+    >
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-200"></span>
+      </span>
+      <span class="text-base sm:text-lg -ml-0.5">📲</span>
+      <span class="flex flex-col text-left leading-tight">
+        <span class="font-extrabold tracking-tight">Install Free App</span>
+        <span class="text-[10px] text-emerald-200 font-medium hidden sm:inline">Offline &amp; Low Data</span>
+      </span>
+    </button>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE ENGINES:                                                  -->
+  <!-- 1. Exact LandingPage.jsx Slot-Machine Timing                          -->
+  <!-- 2. SimuLearn Self-Playing Desktop + Mobile Choreography               -->
+  <!-- 3. 4-Stakeholder Cockpit Stage, FAQ Accordion & Scroll Reveal         -->
+  <!-- ===================================================================== -->
+  <script>
+    // ─────────────────────────────────────────────────────────────────────
+    // 1. EXACT SLOT-MACHINE REEL (Matches LandingPage.jsx lines 94–153)
+    // ─────────────────────────────────────────────────────────────────────
+    (function initExactSlotMachine() {
+      const track = document.getElementById('subject-slot-track');
+      if (!track) return;
+
+      const BASE_COUNT = 10; // indices 0..9 ('every subject.' is index 9)
+      const TOTAL_COUNT = 11; // index 10 is duplicate 'Mathematics'
+      let slotIdx = 0;
+
+      function scheduleNext() {
+        const isEverySubject = (slotIdx === BASE_COUNT - 1);
+        const delay = isEverySubject ? 10000 : 1400;
+
+        setTimeout(() => {
+          slotIdx = (slotIdx >= TOTAL_COUNT - 1) ? 1 : slotIdx + 1;
+          track.style.transition = 'transform 0.35s cubic-bezier(0.4,0,0.2,1)';
+          track.style.transform = `translateY(-${slotIdx * 1.15}em)`;
+
+          if (slotIdx === TOTAL_COUNT - 1) {
+            setTimeout(() => {
+              track.style.transition = 'none';
+              slotIdx = 0;
+              track.style.transform = 'translateY(0)';
+              requestAnimationFrame(() => scheduleNext());
+            }, 380);
+          } else {
+            scheduleNext();
+          }
+        }, delay);
+      }
+      scheduleNext();
+    })();
+
+
+    // ─────────────────────────────────────────────────────────────────────
+    // 2. AUTHENTIC 5-BEAT UNIVERSALWORKSPACE + VERDICT/MEMO SIMULEARN ENGINE
+    //    (Zero Circular BKT Dial · Minimised Inline Mastery Strip)
+    // ─────────────────────────────────────────────────────────────────────
+    const SIMU_SUBJECT_ORDER = ['maths', 'accounting', 'sciences'];
+    const BEAT_DURATIONS = [2800, 3200, 3800, 3100, 4600]; // 5 beats: Question -> Type & Submit -> Hint -> Fix & Submit -> Verdict & Memo
+
+    function renderQuestionHeader(marks) {
+      return `
+        <div class="pb-2 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-[#13519C] text-white inline-flex items-center justify-center text-[11px] font-extrabold">?</span>
+            <span class="font-display font-bold text-sm text-[#13519C]">Question</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="hidden sm:flex items-center gap-1">
+              <span class="text-[10px] font-semibold text-slate-400 mr-1">Item 4</span>
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              <span class="h-1.5 w-3.5 rounded-full bg-[#13519C]"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-slate-200"></span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-mono text-[10px] font-bold">[${marks} Marks]</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSubmitButton(isClicking, label) {
+      if (isClicking) {
+        return `
+          <div class="flex items-center justify-end pt-1">
+            <span class="relative inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#13519C] text-white text-xs font-bold btn-simulated-click">
+              <span>${label || 'Submit Answer'}</span>
+              <span class="simu-pointer text-sm leading-none" aria-hidden="true">👆</span>
+            </span>
+          </div>
+        `;
+      }
+      return `
+        <div class="flex items-center justify-end pt-1">
+          <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#13519C] text-white text-xs font-bold shadow-2xs">
+            <span>${label || 'Submit Answer'}</span>
+          </span>
+        </div>
+      `;
+    }
+
+    const SIMU_SCENES = {
+      maths: {
+        eyebrow: 'Mathematics · Grade 10 · Term 1',
+        heading: 'Quadratic Equations',
+        mobileChip: 'Maths · Gr 10',
+        marks: 4,
+        beats: [
+          // Beat 0: Question Shown
+          {
+            badge: '01 · Question Shown',
+            mastery: 72,
+            examReady: false,
+            desktopHtml: `
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2.5">
+                ${renderQuestionHeader(4)}
+                <p class="text-xs sm:text-sm text-slate-800 font-medium">Solve for <span class="font-mono font-bold text-blue-ink">x</span>: <span class="font-mono font-bold text-blue-ink">2x² − 5x − 3 = 0</span></p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 font-mono border-b border-slate-100 pb-1.5">Answer</div>
+                <div class="rounded-xl border-2 border-blue-brand/30 bg-slate-50/50 px-3.5 py-3 text-xs text-slate-400 font-mono">
+                  <span class="typing-caret"></span>Enter factorisation &amp; roots...
+                </div>
+                ${renderSubmitButton(false, 'Submit Answer')}
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2.5">
+                <div class="rounded-xl bg-white p-3 border border-slate-200 text-[11px]">
+                  <div class="flex justify-between items-center mb-1.5">
+                    <span class="font-bold text-blue-brand">? Question</span>
+                    <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200">[4 Marks]</span>
+                  </div>
+                  <div class="font-semibold text-blue-ink">Solve for x: <span class="font-mono">2x² − 5x − 3 = 0</span></div>
+                </div>
+                <div class="rounded-xl bg-white p-3 border-2 border-blue-brand/30 text-[11px] font-mono text-slate-400">
+                  <span class="typing-caret"></span>Type your working...
+                </div>
+              </div>
+              <div class="rounded-xl bg-blue-brand text-white text-center py-2 text-[11px] font-bold">Submit Answer</div>
+            `
+          },
+          // Beat 1: First Attempt Typed & Click Submit
+          {
+            badge: '02 · Answer Typed & Submitted',
+            mastery: 72,
+            examReady: false,
+            desktopHtml: `
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2">
+                ${renderQuestionHeader(4)}
+                <p class="text-xs sm:text-sm text-slate-800 font-medium">Solve for <span class="font-mono font-bold text-blue-ink">x</span>: <span class="font-mono font-bold text-blue-ink">2x² − 5x − 3 = 0</span></p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 font-mono">Answer</span>
+                  <span class="text-[10px] font-semibold text-blue-brand">Phindile typing working...</span>
+                </div>
+                <div class="rounded-xl border-2 border-blue-brand bg-blue-mist/30 px-3.5 py-2.5 font-mono text-xs sm:text-sm text-blue-ink space-y-1">
+                  <div>(2x − 1)(x + 3) = 0</div>
+                  <div>x = 1/2  or  x = −3<span class="typing-caret"></span></div>
+                </div>
+                ${renderSubmitButton(true, 'Submit Answer')}
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-white p-2.5 border border-slate-200 text-[11px] font-semibold text-blue-ink">
+                  Solve: <span class="font-mono">2x² − 5x − 3 = 0</span>
+                </div>
+                <div class="rounded-xl bg-blue-mist/40 p-2.5 border-2 border-blue-brand font-mono text-[11px] text-blue-ink space-y-1">
+                  <div>(2x − 1)(x + 3) = 0</div>
+                  <div>x = 1/2 or x = −3<span class="typing-caret"></span></div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-blue-brand text-white text-center py-2 text-[11px] font-bold btn-simulated-click">
+                Submit Answer 👆
+              </div>
+            `
+          },
+          // Beat 2: Guided Retry & Targeted Step Hint
+          {
+            badge: '03 · Guided Hint & Part Credit',
+            mastery: 74,
+            examReady: false,
+            desktopHtml: `
+              <div class="rounded-xl border border-amber-300 bg-amber-50/90 p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-xs sm:text-sm font-bold text-amber-950 font-display">Practice Guided Retry · 2 / 4 Method Follow-Through</div>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-white border border-amber-200 font-mono text-xs font-extrabold text-amber-800">2 / 4 [CA]</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs">
+                  <div class="rounded-lg bg-white border border-amber-200 px-3 py-2 flex justify-between">
+                    <span class="text-amber-950">(2x − 1)(x + 3) = 0</span>
+                    <span class="font-sans font-bold text-rose-700 text-[11px]">✗ 0M sign slip</span>
+                  </div>
+                  <div class="rounded-lg bg-white border border-emerald-200 px-3 py-2 flex justify-between">
+                    <span class="text-blue-ink">x = 1/2 or x = −3</span>
+                    <span class="font-sans font-bold text-emerald-700 text-[11px]">✓ 2CA credited</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-xl border border-blue-brand/25 bg-blue-mist px-3.5 py-3 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
+                <span><strong class="text-blue-brand">💡 Guided Hint (Tier 1):</strong> Expand your brackets: <span class="font-mono">(2x)(+3) + (−1)(x) = +5x</span>, not <span class="font-mono">−5x</span>. Swap the signs and resubmit.</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-blue-brand/30 text-blue-brand font-bold text-[11px]">Retry Active</span>
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-amber-50 p-2.5 border border-amber-300 text-[10px]">
+                  <div class="font-bold text-amber-900">Guided Retry · 2/4 [CA]</div>
+                  <div class="font-mono text-amber-950 mt-0.5">✗ (2x − 1)(x + 3) = 0</div>
+                  <div class="text-emerald-700 font-bold mt-0.5">✓ Roots credited [2CA]</div>
+                </div>
+                <div class="rounded-xl bg-blue-mist p-2.5 border border-blue-brand/25 text-[10px] text-slate-700">
+                  <strong class="text-blue-brand">💡 Hint:</strong> Middle term gives <span class="font-mono">+5x</span>. Swap signs for <span class="font-mono">−5x</span>.
+                </div>
+              </div>
+              <div class="rounded-xl bg-orange-brand text-white text-center py-2 text-[11px] font-bold">Edit &amp; Resubmit</div>
+            `
+          },
+          // Beat 3: Corrected Answer Typed & Resubmitted
+          {
+            badge: '04 · Corrected & Resubmitted',
+            mastery: 74,
+            examReady: false,
+            desktopHtml: `
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2">
+                ${renderQuestionHeader(4)}
+                <p class="text-xs sm:text-sm text-slate-800 font-medium">Solve for <span class="font-mono font-bold text-blue-ink">x</span>: <span class="font-mono font-bold text-blue-ink">2x² − 5x − 3 = 0</span></p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 font-mono">Answer (Revised)</span>
+                  <span class="text-[10px] font-semibold text-emerald-700">Signs corrected → Clicking Submit</span>
+                </div>
+                <div class="rounded-xl border-2 border-emerald-400 bg-emerald-50/30 px-3.5 py-2.5 font-mono text-xs sm:text-sm text-blue-ink space-y-1">
+                  <div>(2x + 1)(x − 3) = 0</div>
+                  <div>x = −1/2  or  x = 3<span class="typing-caret"></span></div>
+                </div>
+                ${renderSubmitButton(true, 'Submit Answer')}
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-white p-2.5 border border-slate-200 text-[11px] font-semibold text-blue-ink">
+                  Solve: <span class="font-mono">2x² − 5x − 3 = 0</span>
+                </div>
+                <div class="rounded-xl bg-emerald-50/40 p-2.5 border-2 border-emerald-400 font-mono text-[11px] text-blue-ink space-y-1">
+                  <div>(2x + 1)(x − 3) = 0</div>
+                  <div>x = −1/2 or x = 3<span class="typing-caret"></span></div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-blue-brand text-white text-center py-2 text-[11px] font-bold btn-simulated-click">
+                Submit Answer 👆
+              </div>
+            `
+          },
+          // Beat 4: Full Marks Verdict Banner & Official Step Memo (Exact WorkspaceVerdictAndMemo.jsx)
+          {
+            badge: '05 · Full Verdict & Memo',
+            mastery: 82,
+            examReady: true,
+            desktopHtml: `
+              <div class="rounded-2xl border border-emerald-300 bg-emerald-50/90 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">✓</span>
+                    <div>
+                      <div class="font-display text-sm sm:text-base font-bold text-emerald-950 leading-tight">Correct! Well done, Phindile!</div>
+                      <div class="text-[11px] text-emerald-800">Full marks achieved — accurate factorisation and verified roots.</div>
+                    </div>
+                  </div>
+                  <div class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-emerald-700 text-center shrink-0">
+                    <span class="block text-[9px] font-bold uppercase tracking-wider">Mark Awarded</span>
+                    <span class="font-mono text-sm sm:text-base font-extrabold">4 / 4</span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-emerald-200/80 text-xs">
+                  <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400 block">Your Answer</span>
+                    <span class="font-mono font-semibold text-slate-900">x = −1/2  or  x = 3</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-[#13519C] block">Correct Answer (Full Marks)</span>
+                    <span class="font-mono font-semibold text-slate-900">(2x + 1)(x − 3) = 0 ⇒ x = −1/2 ; x = 3</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5 text-xs">
+                <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                  <span>Official Worked Memorandum</span>
+                  <span class="font-mono text-emerald-700">✓ 2M + ✓ 2A = 4/4</span>
+                </div>
+                <div class="font-mono text-[11px] text-slate-700 flex flex-wrap gap-x-4 gap-y-1">
+                  <span>Step 1: (2x + 1)(x − 3) = 0 <strong class="text-emerald-700">[✓ 2M]</strong></span>
+                  <span>Step 2: x = −1/2 or x = 3 <strong class="text-emerald-700">[✓ 2A]</strong></span>
+                </div>
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-emerald-50 p-2.5 border border-emerald-300 text-[11px]">
+                  <div class="flex justify-between items-center">
+                    <span class="font-bold text-emerald-900">✓ Well done, Phindile!</span>
+                    <span class="font-mono font-extrabold text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-200">4 / 4</span>
+                  </div>
+                  <div class="font-mono text-[10px] text-slate-800 mt-1.5 bg-white p-2 rounded-lg border border-slate-200">
+                    ✓ (2x + 1)(x − 3) = 0 [2M]<br/>
+                    ✓ x = −1/2 or x = 3 [2A]
+                  </div>
+                </div>
+                <div class="rounded-xl bg-white p-2 border border-slate-200 text-[10px] flex justify-between font-semibold text-slate-600">
+                  <span>Inline Mastery Updated</span>
+                  <span class="font-mono text-emerald-700 font-bold">82% • Exam Ready</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-emerald-600 text-white text-center py-2 text-[11px] font-bold">Next Question →</div>
+            `
+          }
+        ]
+      },
+
+      accounting: {
+        eyebrow: 'Accounting · Grade 10 · General Journal',
+        heading: '2D Ledger & 15% Inclusive VAT',
+        mobileChip: 'Accounting · Gr 10',
+        marks: 5,
+        beats: [
+          {
+            badge: '01 · Question Shown',
+            mastery: 76,
+            examReady: false,
+            desktopHtml: `
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2">
+                ${renderQuestionHeader(5)}
+                <p class="text-xs sm:text-sm text-slate-800 font-medium">Record cash sales receipt of <span class="font-mono font-bold text-blue-ink">R2 300,00</span> (inclusive of 15% VAT) in the ledger below.</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2">
+                <div class="overflow-hidden rounded-lg border border-slate-200 text-xs">
+                  <table class="w-full text-left border-collapse">
+                    <thead><tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold"><th class="py-1.5 px-3">Account</th><th class="py-1.5 px-3 text-right">Debit (R)</th><th class="py-1.5 px-3 text-right">Credit (R)</th></tr></thead>
+                    <tbody class="divide-y divide-slate-100 font-mono">
+                      <tr><td class="py-1.5 px-3 font-sans font-semibold text-blue-ink">Bank</td><td class="py-1.5 px-3 text-right text-slate-400">0,00</td><td class="py-1.5 px-3 text-right text-slate-300">—</td></tr>
+                      <tr><td class="py-1.5 px-3 font-sans font-semibold text-blue-ink pl-5">Sales</td><td class="py-1.5 px-3 text-right text-slate-300">—</td><td class="py-1.5 px-3 text-right text-slate-400"><span class="typing-caret"></span>0,00</td></tr>
+                      <tr><td class="py-1.5 px-3 font-sans font-semibold text-blue-ink pl-5">Output VAT</td><td class="py-1.5 px-3 text-right text-slate-300">—</td><td class="py-1.5 px-3 text-right text-slate-400">0,00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                ${renderSubmitButton(false, 'Submit Answer')}
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-white p-2.5 border border-slate-200 text-[11px]">
+                  <div class="flex justify-between mb-1"><span class="font-bold text-blue-brand">? Question</span><span class="font-mono text-[10px] text-amber-900">[5 Marks]</span></div>
+                  <div class="text-blue-ink font-semibold">Cash sales R2 300,00 (incl. 15% VAT)</div>
+                </div>
+                <div class="rounded-xl bg-white p-2.5 border border-slate-200 font-mono text-[10px] text-slate-400 space-y-1">
+                  <div class="flex justify-between"><span>Dr Bank</span><span>—</span></div>
+                  <div class="flex justify-between"><span>Cr Sales</span><span><span class="typing-caret"></span>—</span></div>
+                  <div class="flex justify-between"><span>Cr Output VAT</span><span>—</span></div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-blue-brand text-white text-center py-2 text-[11px] font-bold">Submit Answer</div>
+            `
+          },
+          {
+            badge: '02 · Ledger Typed & Submitted',
+            mastery: 76,
+            examReady: false,
+            desktopHtml: `
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2">
+                ${renderQuestionHeader(5)}
+                <p class="text-xs sm:text-sm text-slate-800 font-medium">Record cash sales receipt of <span class="font-mono font-bold text-blue-ink">R2 300,00</span> (inclusive of 15% VAT).</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2">
+                <div class="overflow-hidden rounded-lg border-2 border-blue-brand/50 text-xs">
+                  <table class="w-full text-left border-collapse">
+                    <thead><tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold"><th class="py-1.5 px-3">Account</th><th class="py-1.5 px-3 text-right">Debit (R)</th><th class="py-1.5 px-3 text-right">Credit (R)</th></tr></thead>
+                    <tbody class="divide-y divide-slate-100 font-mono">
+                      <tr><td class="py-1.5 px-3 font-sans font-semibold text-blue-ink">Bank</td><td class="py-1.5 px-3 text-right font-semibold">2 300,00</td><td class="py-1.5 px-3 text-right text-slate-300">—</td></tr>
+                      <tr class="bg-blue-mist/40"><td class="py-1.5 px-3 font-sans font-semibold text-blue-ink pl-5">Sales</td><td class="py-1.5 px-3 text-right text-slate-300">—</td><td class="py-1.5 px-3 text-right font-bold text-blue-ink">1 955,00</td></tr>
+                      <tr class="bg-blue-mist/40"><td class="py-1.5 px-3 font-sans font-semibold text-blue-ink pl-5">Output VAT</td><td class="py-1.5 px-3 text-right text-slate-300">—</td><td class="py-1.5 px-3 text-right font-bold text-blue-ink">345,00<span class="typing-caret"></span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                ${renderSubmitButton(true, 'Submit Answer')}
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-white p-2.5 border-2 border-blue-brand text-[10px] font-mono space-y-1">
+                  <div class="flex justify-between"><span>Dr Bank</span><span>2 300,00</span></div>
+                  <div class="flex justify-between text-blue-brand font-bold"><span>Cr Sales</span><span>1 955,00</span></div>
+                  <div class="flex justify-between text-blue-brand font-bold"><span>Cr Output VAT</span><span>345,00<span class="typing-caret"></span></span></div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-blue-brand text-white text-center py-2 text-[11px] font-bold btn-simulated-click">Submit Answer 👆</div>
+            `
+          },
+          {
+            badge: '03 · Cell Hint & Retry',
+            mastery: 78,
+            examReady: false,
+            desktopHtml: `
+              <div class="rounded-xl border border-amber-300 bg-amber-50/90 p-3.5 space-y-2 text-xs">
+                <div class="flex justify-between items-center">
+                  <span class="font-display text-sm font-bold text-amber-950">Practice Guided Retry · Bank Credited [1/5]</span>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-white border border-amber-200 font-mono font-extrabold text-amber-800">1 / 5</span>
+                </div>
+                <p class="text-amber-900">✓ <strong>Dr Bank R2 300,00</strong> [1A] correct. ✗ <strong>Sales &amp; Output VAT</strong> used 15/100 instead of inclusive 15/115.</p>
+              </div>
+              <div class="rounded-xl border border-blue-brand/25 bg-blue-mist px-3.5 py-3 text-xs text-slate-700">
+                <strong class="text-blue-brand">💡 Cell-Level Hint:</strong> R2 300,00 already includes 15% VAT (<span class="font-mono font-bold">= 115%</span>). Multiply by <span class="font-mono font-bold">100/115</span> for Sales and <span class="font-mono font-bold">15/115</span> for Output VAT.
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-amber-50 p-2.5 border border-amber-300 text-[10px] text-amber-950">
+                  <strong>1/5 Credited:</strong> Dr Bank R2 300 ✓, but VAT used 15/100 instead of 15/115.
+                </div>
+                <div class="rounded-xl bg-blue-mist p-2.5 border border-blue-brand/25 text-[10px] text-slate-700">
+                  <strong class="text-blue-brand">💡 Hint:</strong> Divide R2 300 by <span class="font-mono font-bold">115</span> first!
+                </div>
+              </div>
+              <div class="rounded-xl bg-orange-brand text-white text-center py-2 text-[11px] font-bold">Fix Ledger Cells</div>
+            `
+          },
+          {
+            badge: '04 · Revised & Resubmitted',
+            mastery: 78,
+            examReady: false,
+            desktopHtml: `
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2">
+                ${renderQuestionHeader(5)}
+                <p class="text-xs sm:text-sm text-slate-800 font-medium">Record cash sales receipt of <span class="font-mono font-bold text-blue-ink">R2 300,00</span> (inclusive of 15% VAT).</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2">
+                <div class="overflow-hidden rounded-lg border-2 border-emerald-400 text-xs">
+                  <table class="w-full text-left border-collapse">
+                    <thead><tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold"><th class="py-1.5 px-3">Account</th><th class="py-1.5 px-3 text-right">Debit (R)</th><th class="py-1.5 px-3 text-right">Credit (R)</th></tr></thead>
+                    <tbody class="divide-y divide-slate-100 font-mono">
+                      <tr><td class="py-1.5 px-3 font-sans font-semibold text-blue-ink">Bank</td><td class="py-1.5 px-3 text-right font-semibold">2 300,00</td><td class="py-1.5 px-3 text-right text-slate-300">—</td></tr>
+                      <tr class="bg-emerald-50/40"><td class="py-1.5 px-3 font-sans font-semibold text-blue-ink pl-5">Sales</td><td class="py-1.5 px-3 text-right text-slate-300">—</td><td class="py-1.5 px-3 text-right font-bold text-emerald-800">2 000,00</td></tr>
+                      <tr class="bg-emerald-50/40"><td class="py-1.5 px-3 font-sans font-semibold text-blue-ink pl-5">Output VAT</td><td class="py-1.5 px-3 text-right text-slate-300">—</td><td class="py-1.5 px-3 text-right font-bold text-emerald-800">300,00<span class="typing-caret"></span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                ${renderSubmitButton(true, 'Submit Answer')}
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-emerald-50/40 p-2.5 border-2 border-emerald-400 text-[10px] font-mono space-y-1">
+                  <div class="flex justify-between"><span>Dr Bank</span><span>2 300,00</span></div>
+                  <div class="flex justify-between text-emerald-800 font-bold"><span>Cr Sales</span><span>2 000,00</span></div>
+                  <div class="flex justify-between text-emerald-800 font-bold"><span>Cr Output VAT</span><span>300,00<span class="typing-caret"></span></span></div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-blue-brand text-white text-center py-2 text-[11px] font-bold btn-simulated-click">Submit Answer 👆</div>
+            `
+          },
+          {
+            badge: '05 · Full Verdict & Ledger Memo',
+            mastery: 86,
+            examReady: true,
+            desktopHtml: `
+              <div class="rounded-2xl border border-emerald-300 bg-emerald-50/90 p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">✓</span>
+                    <div>
+                      <div class="font-display text-sm sm:text-base font-bold text-emerald-950 leading-tight">Correct! Well done, Phindile!</div>
+                      <div class="text-[11px] text-emerald-800">Double-entry ledger balanced (R2 300,00) &amp; inclusive VAT verified.</div>
+                    </div>
+                  </div>
+                  <div class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-emerald-700 text-center shrink-0">
+                    <span class="block text-[9px] font-bold uppercase tracking-wider">Mark Awarded</span>
+                    <span class="font-mono text-sm sm:text-base font-extrabold">5 / 5</span>
+                  </div>
+                </div>
+              </div>
+              <div class="overflow-hidden rounded-xl border border-slate-200 bg-white text-xs">
+                <table class="w-full text-left border-collapse">
+                  <thead><tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold text-[11px]"><th class="py-1.5 px-3">Official Ledger Memo</th><th class="py-1.5 px-3 text-right">Debit</th><th class="py-1.5 px-3 text-right">Credit</th><th class="py-1.5 px-3 text-right">Marks</th></tr></thead>
+                  <tbody class="divide-y divide-slate-100 font-mono text-[11px]">
+                    <tr><td class="py-1.5 px-3 font-sans font-semibold text-blue-ink">Bank</td><td class="py-1.5 px-3 text-right">2 300,00</td><td class="py-1.5 px-3 text-right text-slate-300">—</td><td class="py-1.5 px-3 text-right text-emerald-700 font-sans font-bold">✓ 1A</td></tr>
+                    <tr><td class="py-1.5 px-3 font-sans font-semibold text-blue-ink pl-5">Sales (2 300 × 100/115)</td><td class="py-1.5 px-3 text-right text-slate-300">—</td><td class="py-1.5 px-3 text-right font-bold text-emerald-800">2 000,00</td><td class="py-1.5 px-3 text-right text-emerald-700 font-sans font-bold">✓ 2M</td></tr>
+                    <tr><td class="py-1.5 px-3 font-sans font-semibold text-blue-ink pl-5">Output VAT (2 300 × 15/115)</td><td class="py-1.5 px-3 text-right text-slate-300">—</td><td class="py-1.5 px-3 text-right font-bold text-emerald-800">300,00</td><td class="py-1.5 px-3 text-right text-emerald-700 font-sans font-bold">✓ 2M</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-emerald-50 p-2.5 border border-emerald-300 text-[11px]">
+                  <div class="flex justify-between"><span class="font-bold text-emerald-900">✓ Well done, Phindile!</span><span class="font-mono font-extrabold text-emerald-700">5 / 5</span></div>
+                  <div class="font-mono text-[10px] mt-1">Cr Sales: 2 000,00 [✓ 2M]<br/>Cr Output VAT: 300,00 [✓ 2M]</div>
+                </div>
+                <div class="rounded-xl bg-white p-2 border border-slate-200 text-[10px] text-slate-600">
+                  In-App Parent Inbox updated: <strong>86% Mastery</strong>
+                </div>
+              </div>
+              <div class="rounded-xl bg-emerald-600 text-white text-center py-2 text-[11px] font-bold">Next Question →</div>
+            `
+          }
+        ]
+      },
+
+      sciences: {
+        eyebrow: 'Physical Sciences · Grade 12 · Electrochemistry',
+        heading: 'Galvanic Cell Diagram Plate',
+        mobileChip: 'Physics · Gr 12',
+        marks: 4,
+        beats: [
+          {
+            badge: '01 · Question & Plate Shown',
+            mastery: 74,
+            examReady: false,
+            desktopHtml: `
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2.5">
+                ${renderQuestionHeader(4)}
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                  <div class="sm:col-span-6 relative rounded-xl border border-slate-200 bg-white overflow-hidden">
+                    <img src="/diagrams/galvanic_cell_textbook.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/diagrams/galvanic_cell_textbook.jpg';}" alt="Galvanic cell apparatus diagram" class="w-full h-[155px] object-contain bg-white" />
+                    <svg viewBox="0 0 600 450" class="absolute inset-0 w-full h-full pointer-events-none">
+                      <polyline points="262,158 135,158 72,158" fill="none" stroke="#FF9100" stroke-width="4" />
+                      <circle cx="262" cy="158" r="7" fill="#FF9100" />
+                      <circle cx="54" cy="158" r="22" fill="#FF9100" />
+                      <text x="54" y="166" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-weight="800" font-size="22">B</text>
+                    </svg>
+                  </div>
+                  <div class="sm:col-span-6 space-y-2 text-xs">
+                    <p class="font-medium text-slate-800">Identify component <strong>B</strong> and write the oxidation half-reaction at the zinc anode.</p>
+                    <div class="rounded-lg border-2 border-blue-brand/30 bg-slate-50 px-3 py-2 font-mono text-[11px] text-slate-400">
+                      <span class="typing-caret"></span>Enter Pin B &amp; half-reaction...
+                    </div>
+                    ${renderSubmitButton(false, 'Submit Answer')}
+                  </div>
+                </div>
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-white p-2 border border-slate-200">
+                  <img src="/diagrams/galvanic_cell_textbook.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/diagrams/galvanic_cell_textbook.jpg';}" alt="Galvanic cell mobile view" class="w-full h-24 object-contain" />
+                </div>
+                <div class="rounded-xl bg-white p-2.5 border border-blue-brand/30 text-[10px] font-mono text-slate-400">
+                  <span class="typing-caret"></span>Identify component B...
+                </div>
+              </div>
+              <div class="rounded-xl bg-blue-brand text-white text-center py-2 text-[11px] font-bold">Submit Answer</div>
+            `
+          },
+          {
+            badge: '02 · Answer Typed & Submitted',
+            mastery: 74,
+            examReady: false,
+            desktopHtml: `
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2.5">
+                ${renderQuestionHeader(4)}
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                  <div class="sm:col-span-6 relative rounded-xl border border-slate-200 bg-white overflow-hidden">
+                    <img src="/diagrams/galvanic_cell_textbook.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/diagrams/galvanic_cell_textbook.jpg';}" alt="Galvanic cell apparatus diagram" class="w-full h-[155px] object-contain bg-white" />
+                    <svg viewBox="0 0 600 450" class="absolute inset-0 w-full h-full pointer-events-none">
+                      <polyline points="262,158 135,158 72,158" fill="none" stroke="#FF9100" stroke-width="4" />
+                      <circle cx="262" cy="158" r="7" fill="#FF9100" />
+                      <circle cx="54" cy="158" r="22" fill="#FF9100" />
+                      <text x="54" y="166" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-weight="800" font-size="22">B</text>
+                    </svg>
+                  </div>
+                  <div class="sm:col-span-6 space-y-2 text-xs">
+                    <div class="rounded-lg border-2 border-blue-brand bg-blue-mist/30 px-3 py-2 font-mono text-[11px] text-blue-ink space-y-1">
+                      <div>Pin B: <strong>Zinc Anode</strong></div>
+                      <div>Zn → Zn²⁺ + 2e⁻<span class="typing-caret"></span></div>
+                    </div>
+                    ${renderSubmitButton(true, 'Submit Answer')}
+                  </div>
+                </div>
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-white p-2 border border-slate-200">
+                  <img src="/diagrams/galvanic_cell_textbook.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/diagrams/galvanic_cell_textbook.jpg';}" alt="Galvanic cell mobile view" class="w-full h-24 object-contain" />
+                </div>
+                <div class="rounded-xl bg-blue-mist/40 p-2.5 border-2 border-blue-brand text-[10px] font-mono text-blue-ink">
+                  Pin B: Zinc Anode · Zn → Zn²⁺ + 2e⁻<span class="typing-caret"></span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-blue-brand text-white text-center py-2 text-[11px] font-bold btn-simulated-click">Submit Answer 👆</div>
+            `
+          },
+          {
+            badge: '03 · Pin Hint & Part Credit',
+            mastery: 76,
+            examReady: false,
+            desktopHtml: `
+              <div class="rounded-xl border border-amber-300 bg-amber-50/90 p-3.5 space-y-1.5 text-xs">
+                <div class="flex justify-between items-center">
+                  <span class="font-display text-sm font-bold text-amber-950">Practice Guided Retry · Half-Reaction Credited [2/4]</span>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-white border border-amber-200 font-mono font-extrabold text-amber-800">2 / 4</span>
+                </div>
+                <p class="text-amber-900">✓ <strong>Zn → Zn²⁺ + 2e⁻</strong> [2M] correct. ✗ <strong>Pin B</strong> points to the inverted U-tube linking both half-cells.</p>
+              </div>
+              <div class="rounded-xl border border-blue-brand/25 bg-blue-mist px-3.5 py-3 text-xs text-slate-700">
+                <strong class="text-blue-brand">💡 Guided Hint:</strong> Which component completes the internal circuit and maintains electrical neutrality via ion migration?
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-amber-50 p-2.5 border border-amber-300 text-[10px] text-amber-950">
+                  <strong>2/4 Credited:</strong> Half-reaction ✓ [2M], Pin B is the inverted U-tube.
+                </div>
+                <div class="rounded-xl bg-blue-mist p-2.5 border border-blue-brand/25 text-[10px] text-slate-700">
+                  <strong class="text-blue-brand">💡 Hint:</strong> Maintains electrical neutrality between half-cells.
+                </div>
+              </div>
+              <div class="rounded-xl bg-orange-brand text-white text-center py-2 text-[11px] font-bold">Fix Pin B</div>
+            `
+          },
+          {
+            badge: '04 · Revised & Resubmitted',
+            mastery: 76,
+            examReady: false,
+            desktopHtml: `
+              <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2.5">
+                ${renderQuestionHeader(4)}
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                  <div class="sm:col-span-6 relative rounded-xl border border-slate-200 bg-white overflow-hidden">
+                    <img src="/diagrams/galvanic_cell_textbook.jpg" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/diagrams/galvanic_cell_textbook.jpg';}" alt="Galvanic cell apparatus diagram" class="w-full h-[155px] object-contain bg-white" />
+                    <svg viewBox="0 0 600 450" class="absolute inset-0 w-full h-full pointer-events-none">
+                      <polyline points="262,158 135,158 72,158" fill="none" stroke="#10B981" stroke-width="4" />
+                      <circle cx="262" cy="158" r="7" fill="#10B981" />
+                      <circle cx="54" cy="158" r="22" fill="#10B981" />
+                      <text x="54" y="166" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-weight="800" font-size="22">B</text>
+                    </svg>
+                  </div>
+                  <div class="sm:col-span-6 space-y-2 text-xs">
+                    <div class="rounded-lg border-2 border-emerald-400 bg-emerald-50/30 px-3 py-2 font-mono text-[11px] text-blue-ink space-y-1">
+                      <div>Pin B: <strong>Salt Bridge</strong></div>
+                      <div>Zn → Zn²⁺ + 2e⁻<span class="typing-caret"></span></div>
+                    </div>
+                    ${renderSubmitButton(true, 'Submit Answer')}
+                  </div>
+                </div>
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-emerald-50/40 p-2.5 border-2 border-emerald-400 text-[10px] font-mono text-blue-ink space-y-1">
+                  <div>Pin B: <strong>Salt Bridge</strong><span class="typing-caret"></span></div>
+                  <div>Anode: Zn → Zn²⁺ + 2e⁻</div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-blue-brand text-white text-center py-2 text-[11px] font-bold btn-simulated-click">Submit Answer 👆</div>
+            `
+          },
+          {
+            badge: '05 · Full Verdict & Memo',
+            mastery: 84,
+            examReady: true,
+            desktopHtml: `
+              <div class="rounded-2xl border border-emerald-300 bg-emerald-50/90 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">✓</span>
+                    <div>
+                      <div class="font-display text-sm sm:text-base font-bold text-emerald-950 leading-tight">Correct! Well done, Phindile!</div>
+                      <div class="text-[11px] text-emerald-800">Diagram label &amp; oxidation half-reaction verified with full marks.</div>
+                    </div>
+                  </div>
+                  <div class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-emerald-700 text-center shrink-0">
+                    <span class="block text-[9px] font-bold uppercase tracking-wider">Mark Awarded</span>
+                    <span class="font-mono text-sm sm:text-base font-extrabold">4 / 4</span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-emerald-200/80 text-xs">
+                  <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400 block">Your Answer</span>
+                    <span class="font-mono font-semibold text-slate-900">Pin B: Salt Bridge · Zn → Zn²⁺ + 2e⁻</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-[#13519C] block">Official Memo Allocation</span>
+                    <span class="font-mono font-semibold text-emerald-800">✓ Salt Bridge [2M] · ✓ Zn → Zn²⁺ + 2e⁻ [2M]</span>
+                  </div>
+                </div>
+              </div>
+            `,
+            mobileHtml: `
+              <div class="space-y-2">
+                <div class="rounded-xl bg-emerald-50 p-2.5 border border-emerald-300 text-[11px]">
+                  <div class="flex justify-between"><span class="font-bold text-emerald-900">✓ Well done, Phindile!</span><span class="font-mono font-extrabold text-emerald-700">4 / 4</span></div>
+                  <div class="font-mono text-[10px] mt-1">✓ Salt Bridge [2M]<br/>✓ Zn → Zn²⁺ + 2e⁻ [2M]</div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-emerald-600 text-white text-center py-2 text-[11px] font-bold">Next Question →</div>
+            `
+          }
+        ]
+      }
+    };
+
+    let simuSubject = 'maths';
+    let simuBeat = 0;
+    let simuPlaying = true;
+    let simuTimer = null;
+    let simuDeviceMode = 'both';
+
+    function renderSimuLearn() {
+      const scene = SIMU_SCENES[simuSubject];
+      const beat = scene.beats[simuBeat];
+
+      // Update headers, minimised inline mastery strip & canvases
+      document.getElementById('simu-topic-eyebrow').textContent = scene.eyebrow;
+      document.getElementById('simu-topic-heading').textContent = scene.heading;
+      document.getElementById('simu-inline-mastery').textContent = `• ${scene.marks} Marks • ${beat.mastery}% Mastery`;
+      document.getElementById('simu-desktop-beat-badge').textContent = beat.badge;
+      document.getElementById('mobile-subject-chip').textContent = scene.mobileChip;
+      document.getElementById('simu-desktop-canvas').innerHTML = beat.desktopHtml;
+      document.getElementById('simu-mobile-body').innerHTML = beat.mobileHtml;
+
+      const examPill = document.getElementById('stage-exam-pill');
+      const railMathsPct = document.getElementById('rail-maths-pct');
+      if (simuSubject === 'maths' && railMathsPct) railMathsPct.textContent = `${beat.mastery}%`;
+
+      if (beat.examReady) {
+        examPill.className = 'px-2 py-1 rounded-lg bg-orange-soft text-orange-brand border border-orange-brand/30';
+        examPill.textContent = '3. Exam Unlocked';
+      } else {
+        examPill.className = 'px-2 py-1 rounded-lg bg-slate-100 text-slate-400';
+        examPill.textContent = '3. Exam';
+      }
+
+      // Highlight Subject Pills & Left Rail
+      SIMU_SUBJECT_ORDER.forEach((s) => {
+        const pillEl = document.getElementById(`simu-subj-${s}`);
+        const railEl = document.getElementById(`rail-${s}`);
+        if (s === simuSubject) {
+          pillEl.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-brand text-white shadow-sm';
+          if (railEl) railEl.className = 'w-full flex items-center justify-between px-2.5 py-2 rounded-xl bg-blue-brand text-white transition cursor-pointer';
+        } else {
+          pillEl.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-blue-brand/40';
+          if (railEl) railEl.className = 'w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-slate-600 hover:bg-white transition cursor-pointer';
+        }
+      });
+
+      // Highlight 5-Beat Scrubber Pills & Animate Progress Bar
+      for (let i = 0; i < 5; i++) {
+        const bPill = document.getElementById(`beat-pill-${i}`);
+        const bBar = document.getElementById(`beat-bar-${i}`);
+        if (!bPill || !bBar) continue;
+        bBar.classList.remove('beat-progress-active', 'beat-progress-paused');
+        void bBar.offsetWidth; // reset CSS animation cleanly
+
+        const spanColCls = (i === 4) ? 'col-span-2 sm:col-span-1 ' : '';
+        if (i < simuBeat) {
+          bPill.className = `${spanColCls}group text-left px-3 py-2 rounded-xl bg-white border border-slate-200/80 transition cursor-pointer relative overflow-hidden`;
+          bBar.style.width = '100%';
+        } else if (i === simuBeat) {
+          bPill.className = `${spanColCls}group text-left px-3 py-2 rounded-xl bg-blue-mist border border-blue-brand/30 transition cursor-pointer relative overflow-hidden`;
+          bBar.style.setProperty('--beat-duration', `${BEAT_DURATIONS[i]}ms`);
+          bBar.style.width = simuPlaying ? '0%' : '100%';
+          if (simuPlaying) bBar.classList.add('beat-progress-active');
+        } else {
+          bPill.className = `${spanColCls}group text-left px-3 py-2 rounded-xl bg-white border border-slate-200/80 hover:border-blue-brand/30 transition cursor-pointer relative overflow-hidden`;
+          bBar.style.width = '0%';
+        }
+      }
+    }
+
+    function scheduleSimuTick() {
+      clearTimeout(simuTimer);
+      if (!simuPlaying) return;
+      simuTimer = setTimeout(() => {
+        if (simuBeat < 4) {
+          simuBeat++;
+        } else {
+          simuBeat = 0;
+          const nextSubjIdx = (SIMU_SUBJECT_ORDER.indexOf(simuSubject) + 1) % SIMU_SUBJECT_ORDER.length;
+          simuSubject = SIMU_SUBJECT_ORDER[nextSubjIdx];
+        }
+        renderSimuLearn();
+        scheduleSimuTick();
+      }, BEAT_DURATIONS[simuBeat]);
+    }
+
+    function simuSelectSubject(subj) {
+      simuSubject = subj;
+      simuBeat = 0;
+      renderSimuLearn();
+      scheduleSimuTick();
+    }
+
+    function simuJumpBeat(idx) {
+      simuBeat = idx;
+      renderSimuLearn();
+      scheduleSimuTick();
+    }
+
+    function simuTogglePlay() {
+      simuPlaying = !simuPlaying;
+      document.getElementById('simu-play-icon').textContent = simuPlaying ? '⏸' : '▶';
+      document.getElementById('simu-play-label').textContent = simuPlaying ? 'Pause' : 'Play';
+      renderSimuLearn();
+      if (simuPlaying) scheduleSimuTick();
+      else clearTimeout(simuTimer);
+    }
+
+    function simuSetDeviceMode(mode) {
+      simuDeviceMode = mode;
+      const desk = document.getElementById('simu-desktop-shell');
+      const mob = document.getElementById('simu-mobile-shell');
+
+      ['both', 'desktop', 'mobile'].forEach((m) => {
+        const btn = document.getElementById(`simu-dev-${m}`);
+        btn.className = (m === mode)
+          ? 'px-3.5 py-1.5 rounded-full transition cursor-pointer bg-white text-blue-brand shadow-xs'
+          : 'px-3.5 py-1.5 rounded-full transition cursor-pointer text-slate-500 hover:text-blue-brand';
+      });
+
+      if (mode === 'both') {
+        desk.className = 'lg:col-span-9 rounded-[26px] border border-slate-200/90 bg-white shadow-[0_30px_80px_-32px_rgba(11,46,90,0.22)] overflow-hidden transition-all duration-300';
+        mob.className = 'lg:col-span-3 mx-auto w-full max-w-[300px] lg:max-w-none transition-all duration-300';
+      } else if (mode === 'desktop') {
+        desk.className = 'lg:col-span-12 rounded-[26px] border border-slate-200/90 bg-white shadow-[0_30px_80px_-32px_rgba(11,46,90,0.22)] overflow-hidden transition-all duration-300';
+        mob.className = 'hidden';
+      } else {
+        desk.className = 'hidden';
+        mob.className = 'lg:col-span-12 mx-auto w-full max-w-[340px] transition-all duration-300';
+      }
+    }
+
+    // Initialize SimuLearn immediately
+    renderSimuLearn();
+    scheduleSimuTick();
+
+
+    // ─────────────────────────────────────────────────────────────────────
+    // 3. 4-STAKEHOLDER STAGE INTERACTIONS & FAQ ACCORDION
+    // ─────────────────────────────────────────────────────────────────────
+    function selectRole(role) {
+      ['students', 'parents', 'teachers', 'schools'].forEach((r) => {
+        const tab = document.getElementById(`role-tab-${r}`);
+        const panel = document.getElementById(`role-panel-${r}`);
+        if (r === role) {
+          tab.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-brand text-white shadow-sm';
+          panel.classList.remove('hidden');
+        } else {
+          tab.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-blue-brand/40';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    let activeParentChild = 'phindile';
+    function selectParentChild(child) {
+      activeParentChild = child;
+      const pBtn = document.getElementById('child-btn-phindile');
+      const sBtn = document.getElementById('child-btn-sipho');
+      const card = document.getElementById('parent-inbox-card');
+
+      if (child === 'phindile') {
+        pBtn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-blue-brand bg-blue-mist/60 transition cursor-pointer';
+        sBtn.className = 'w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-blue-brand/40 transition cursor-pointer';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-bold text-blue-ink">Weekly Academic Pulse · Phindile Mncube (Gr 10)</p>
+            <span class="text-[10px] font-mono text-slate-400">Sun 18:00</span>
+          </div>
+          <p>Completed <strong>42 exam-standard questions</strong> this week across Mathematics &amp; Accounting.</p>
+          <p><span class="text-amber-700 font-bold">Gap Caught (Tue):</span> Confused 15/100 exclusive vs 15/115 inclusive VAT formula.</p>
+          <p><span class="text-emerald-700 font-bold">Gap Repaired (Wed):</span> Passed 5-min Focus Fix with 100% accuracy. Now at <strong>84% (Level 7)</strong>.</p>
+          <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] text-blue-brand font-medium">Teacher Notice: Accounting Test · Fri</span>
+            <button type="button" id="btn-ack-parent-pulse" onclick="acknowledgeParentPulse()" class="px-3 py-1.5 rounded-full bg-blue-brand hover:bg-blue-ink text-white text-[11px] font-bold transition cursor-pointer">
+              ✓ Acknowledge &amp; Encourage
+            </button>
+          </div>
+        `;
+      } else {
+        sBtn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-blue-brand bg-blue-mist/60 transition cursor-pointer';
+        pBtn.className = 'w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-blue-brand/40 transition cursor-pointer';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-bold text-blue-ink">Weekly Academic Pulse · Sipho Mncube (Gr 8)</p>
+            <span class="text-[10px] font-mono text-slate-400">Sun 18:00</span>
+          </div>
+          <p>Completed <strong>35 practice questions</strong> this week across Mathematics &amp; Natural Sciences.</p>
+          <p><span class="text-amber-700 font-bold">Gap Caught (Mon):</span> Sign inversion when expanding negative brackets.</p>
+          <p><span class="text-emerald-700 font-bold">Gap Repaired (Thu):</span> Completed 5-min Focus Fix and moved up to <strong>81% (Level 7)</strong>.</p>
+          <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] text-blue-brand font-medium">Teacher Notice: Algebra Checkpoint · Wed</span>
+            <button type="button" id="btn-ack-parent-pulse" onclick="acknowledgeParentPulse()" class="px-3 py-1.5 rounded-full bg-blue-brand hover:bg-blue-ink text-white text-[11px] font-bold transition cursor-pointer">
+              ✓ Acknowledge &amp; Encourage
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function acknowledgeParentPulse() {
+      const btn = document.getElementById('btn-ack-parent-pulse');
+      if (!btn) return;
+      const childFirst = (activeParentChild === 'phindile') ? 'Phindile' : 'Sipho';
+      btn.textContent = `✓ Encouragement Sent to ${childFirst}`;
+      btn.className = 'px-3 py-1.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold transition cursor-pointer';
+    }
+
+    function selectTeacherSubTab(view) {
+      const hBtn = document.getElementById('teacher-sub-heatmap');
+      const mBtn = document.getElementById('teacher-sub-memo');
+      const hView = document.getElementById('teacher-view-heatmap');
+      const mView = document.getElementById('teacher-view-memo');
+      if (view === 'heatmap') {
+        hBtn.className = 'px-3 py-1 rounded-md bg-blue-brand text-white cursor-pointer transition';
+        mBtn.className = 'px-3 py-1 rounded-md text-slate-600 hover:text-blue-brand cursor-pointer transition';
+        hView.classList.remove('hidden');
+        mView.classList.add('hidden');
+      } else {
+        mBtn.className = 'px-3 py-1 rounded-md bg-blue-brand text-white cursor-pointer transition';
+        hBtn.className = 'px-3 py-1 rounded-md text-slate-600 hover:text-blue-brand cursor-pointer transition';
+        mView.classList.remove('hidden');
+        hView.classList.add('hidden');
+      }
+    }
+
+    function dispatchTeacherDrill() {
+      const btn = document.getElementById('btn-dispatch-drill');
+      btn.textContent = '✓ Dispatched to 16 Learners';
+      btn.className = 'px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold transition cursor-pointer';
+    }
+
+    function exportDemoCsv() {
+      const btn = document.getElementById('btn-export-csv');
+      btn.textContent = '✓ Grade10_Mark_Ledger.csv Ready';
+      btn.className = 'px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold transition cursor-pointer';
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.getAttribute('data-open') === 'true';
+      item.setAttribute('data-open', isOpen ? 'false' : 'true');
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // 4. OPTION C BORDERLESS SCROLL VEIL & CHOREOGRAPHED SCROLL REVEAL
+    // ─────────────────────────────────────────────────────────────────────
+    (function initHeaderScrollVeil() {
+      const veil = document.getElementById('header-scroll-veil');
+      const logo = document.getElementById('header-logo');
+      if (!veil) return;
+
+      function syncHeaderVeil() {
+        const scrolled = (window.scrollY || window.pageYOffset || 0) > 24;
+        veil.classList.toggle('is-scrolled', scrolled);
+        if (logo) {
+          logo.style.transform = scrolled ? 'scale(0.92)' : 'scale(1)';
+          logo.style.transformOrigin = 'left center';
+        }
+      }
+      window.addEventListener('scroll', syncHeaderVeil, { passive: true });
+      syncHeaderVeil();
+    })();
+
+    (function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach((el) => io.observe(el));
+    })();
+  </script>
+</body>
+</html>

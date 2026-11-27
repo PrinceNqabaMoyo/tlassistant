@@ -1,10 +1,103 @@
 import { useState, useEffect } from 'react';
-import { initializeApp } from 'firebase/app';
-import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, signInAnonymously, signInWithCustomToken } from 'firebase/auth';
-import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from 'firebase/firestore';
-import { getStorage } from 'firebase/storage';
-import { firebaseConfig } from '../constants/sourceDocuments';
+import {
+    onAuthStateChanged,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    signInAnonymously,
+    signInWithCustomToken,
+} from 'firebase/auth';
+import { doc, setDoc, getDoc, updateDoc, onSnapshot } from 'firebase/firestore';
+import {
+    app as singletonApp,
+    auth as singletonAuth,
+    db as singletonDb,
+    storage as singletonStorage,
+} from '../firebase-config';
 import { OWNER_EMAILS } from '../app/constants/access';
+
+const VERIFIED_PROFILE_PREFIX = 'fundile_verified_profile_v1_';
+
+const isBrowserOnline = () =>
+    typeof navigator === 'undefined' ? true : navigator.onLine !== false;
+
+const serializeExpiry = (expiryValue) => {
+    if (!expiryValue) return null;
+    if (expiryValue?.toDate) {
+        try {
+            return expiryValue.toDate().toISOString();
+        } catch {
+            return null;
+        }
+    }
+    if (expiryValue instanceof Date) {
+        return isNaN(expiryValue.getTime()) ? null : expiryValue.toISOString();
+    }
+    return String(expiryValue);
+};
+
+/**
+ * Saves a sanitized, non-escalating verified profile snapshot keyed strictly by Firebase Auth UID.
+ * SECURITY INVARIANT (Rule 0d-2): Never persists isOwner or isSuperAdmin privilege flags.
+ */
+const saveVerifiedProfileSnapshot = (uid, userData = {}) => {
+    if (!uid || typeof window === 'undefined' || !window.localStorage) return;
+    try {
+        const safeRole = ['student', 'parent', 'teacher', 'school_admin', 'school'].includes(userData.role)
+            ? userData.role
+            : 'student';
+        const safeSnapshot = {
+            uid,
+            name: userData.name || userData.displayName || '',
+            displayName: userData.displayName || userData.name || '',
+            role: safeRole,
+            grade: userData.grade || null,
+            curriculum: userData.curriculum || 'National Curriculum',
+            school: userData.school || null,
+            schoolId: userData.schoolId || null,
+            schoolCode: userData.schoolCode || null,
+            tier: userData.tier === 'pro' ? 'pro' : 'standard',
+            subscribedGrades: Array.isArray(userData.subscribedGrades) ? userData.subscribedGrades : [],
+            subscribedSubjects: Array.isArray(userData.subscribedSubjects) ? userData.subscribedSubjects : [],
+            subscriptionStatus: userData.subscriptionStatus || null,
+            subscriptionExpiry: serializeExpiry(userData.subscriptionExpiry),
+            createdAt: serializeExpiry(userData.createdAt),
+            emailVerificationGraceUntil: serializeExpiry(userData.emailVerificationGraceUntil),
+            paymentStatus: userData.paymentStatus || null,
+            paymentReference: userData.paymentReference || null,
+            hasUploadedPop: Boolean(userData.hasUploadedPop),
+            cachedAt: new Date().toISOString(),
+        };
+        window.localStorage.setItem(VERIFIED_PROFILE_PREFIX + uid, JSON.stringify(safeSnapshot));
+    } catch {
+        // Ignore storage quota errors
+    }
+};
+
+const readVerifiedProfileSnapshot = (uid) => {
+    if (!uid || typeof window === 'undefined' || !window.localStorage) return null;
+    try {
+        const raw = window.localStorage.getItem(VERIFIED_PROFILE_PREFIX + uid);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || parsed.uid !== uid) return null;
+        // Strip any tampered privilege fields defensively
+        delete parsed.isOwner;
+        delete parsed.isSuperAdmin;
+        return parsed;
+    } catch {
+        return null;
+    }
+};
+
+const clearVerifiedProfileSnapshot = (uid) => {
+    if (!uid || typeof window === 'undefined' || !window.localStorage) return;
+    try {
+        window.localStorage.removeItem(VERIFIED_PROFILE_PREFIX + uid);
+    } catch {
+        // Ignore
+    }
+};
 
 const buildPaymentReference = (uid = '') => {
     const normalizedUid = String(uid).replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
@@ -21,10 +114,9 @@ const shouldAutoUpgradeGrade = () => {
 const checkSubscriptionExpiry = (expiryValue, isOwner) => {
     if (isOwner) return false; // owners never expire
     if (!expiryValue) return true; // no expiry set = expired (no trial)
-    // Handle Firestore Timestamp or Date or ISO string
     let expiryDate;
     if (expiryValue?.toDate) {
-        expiryDate = expiryValue.toDate(); // Firestore Timestamp
+        expiryDate = expiryValue.toDate();
     } else if (expiryValue instanceof Date) {
         expiryDate = expiryValue;
     } else {
@@ -60,7 +152,6 @@ const resolveSubscriptionStatus = (userData = {}, isOwner = false) => {
         if (userData.subscriptionStatus === 'active' && checkSubscriptionExpiry(userData.subscriptionExpiry, false)) {
             return 'expired';
         }
-
         return userData.subscriptionStatus;
     }
 
@@ -78,7 +169,7 @@ const buildSubscriptionFields = (isOwner = false, userData = {}) => ({
     lastPaymentSubmittedAt: userData.lastPaymentSubmittedAt ?? null,
     lastPaymentReference: userData.lastPaymentReference ?? null,
     lastApprovedPaymentId: userData.lastApprovedPaymentId ?? null,
-    lastRequestedGrade: userData.lastRequestedGrade ?? null
+    lastRequestedGrade: userData.lastRequestedGrade ?? null,
 });
 
 export const useAuthentication = () => {
@@ -86,30 +177,69 @@ export const useAuthentication = () => {
     const [authLoading, setAuthLoading] = useState(true);
     const [userRole, setUserRole] = useState(null);
     const [subscriptionExpired, setSubscriptionExpired] = useState(false);
-    const [auth, setAuth] = useState(null);
-    const [db, setDb] = useState(null);
-    const [storage, setStorage] = useState(null);
+    const [isOffline, setIsOffline] = useState(() => !isBrowserOnline());
+    const [auth] = useState(() => singletonAuth);
+    const [db] = useState(() => singletonDb);
+    const [storage] = useState(() => singletonStorage);
 
-    // Initialize Firebase only once on mount
+    useEffect(() => {
+        if (typeof window === 'undefined') return undefined;
+
+        const handleOnline = () => setIsOffline(false);
+        const handleOffline = () => setIsOffline(true);
+
+        window.addEventListener('online', handleOnline);
+        window.addEventListener('offline', handleOffline);
+        return () => {
+            window.removeEventListener('online', handleOnline);
+            window.removeEventListener('offline', handleOffline);
+        };
+    }, []);
+
+    // Initialize Auth & Firestore listeners once on mount using persistent IndexedDB singleton
     useEffect(() => {
         try {
-            const app = initializeApp(firebaseConfig);
-            const authInstance = getAuth(app);
-            const dbInstance = getFirestore(app);
-            const storageInstance = getStorage(app);
-            
-            if (typeof window !== 'undefined') {
+            const authInstance = singletonAuth;
+            const dbInstance = singletonDb;
+
+            if (typeof window !== 'undefined' && singletonApp) {
                 window.__FUNDILE_FIREBASE_AUTH__ = authInstance;
-                window.__FUNDILE_SIGN_IN_CUSTOM_TOKEN__ = (customToken) => signInWithCustomToken(authInstance, customToken);
+                window.__FUNDILE_SIGN_IN_CUSTOM_TOKEN__ = (customToken) =>
+                    signInWithCustomToken(authInstance, customToken);
             }
-            
-            setAuth(authInstance);
-            setDb(dbInstance);
-            setStorage(storageInstance);
 
             let unsubUserDoc = null;
 
-            // Set up the authentication state change listener with reactive onSnapshot user doc subscription
+            const hydrateFromVerifiedFallback = (user) => {
+                const cachedProfile = readVerifiedProfileSnapshot(user.uid) || {};
+                const subscriptionFields = buildSubscriptionFields(false, cachedProfile);
+                const resolvedPaymentReference =
+                    cachedProfile.paymentReference || buildPaymentReference(user.uid);
+                const expired = checkSubscriptionExpiry(cachedProfile.subscriptionExpiry, false);
+
+                setSubscriptionExpired(expired);
+                setCurrentUser({
+                    ...cachedProfile,
+                    uid: user.uid,
+                    email: user.email || `anon_${user.uid}@explore.fundile.com`,
+                    emailVerified: user.emailVerified,
+                    isAnonymous: user.isAnonymous,
+                    // Rule 0d-2: Never grant Super Admin clearance from offline fallback cache
+                    isOwner: false,
+                    isSuperAdmin: false,
+                    isOfflineSession: !isBrowserOnline(),
+                    offlinePrivilegedLock: !isBrowserOnline(),
+                    tier: cachedProfile.tier === 'pro' ? 'pro' : 'standard',
+                    subscriptionExpired: expired,
+                    paymentReference: resolvedPaymentReference,
+                    ...subscriptionFields,
+                    subscribedGrades: cachedProfile.subscribedGrades || [],
+                    subscribedSubjects: cachedProfile.subscribedSubjects || [],
+                });
+                setUserRole(cachedProfile.role || 'student');
+                setAuthLoading(false);
+            };
+
             const unsubscribe = onAuthStateChanged(authInstance, async (user) => {
                 if (unsubUserDoc) {
                     unsubUserDoc();
@@ -117,94 +247,152 @@ export const useAuthentication = () => {
                 }
 
                 if (user) {
-                    try {
-                        await user.reload();
-                    } catch (reloadErr) {
-                        console.warn('User auth reload skipped:', reloadErr);
+                    const onlineAtAuth = isBrowserOnline();
+                    let verifiedOnlineOwnerToken = false;
+
+                    // Skip blocking network reload when device is offline so PWA opens in <20ms
+                    if (onlineAtAuth) {
+                        try {
+                            await user.reload();
+                        } catch (reloadErr) {
+                            console.warn('User auth reload skipped:', reloadErr);
+                        }
                     }
 
-                    const isOwner = OWNER_EMAILS.includes(user.email) && user.emailVerified === true;
+                    const matchesOwnerIdentity =
+                        OWNER_EMAILS.includes(user.email) && user.emailVerified === true;
 
-                    // Real-time onSnapshot listener for user profile & subscription updates
-                    unsubUserDoc = onSnapshot(doc(dbInstance, 'users', user.uid), async (userDoc) => {
+                    // Rule 0d-2: Super Admin write clearance strictly requires live online ID token verification
+                    if (matchesOwnerIdentity && isBrowserOnline()) {
                         try {
-                            if (userDoc.exists()) {
-                                const userData = userDoc.data();
-                                
-                                // Immediately log out blocked or deleted users
-                                if (userData.accountStatus === 'blocked' || userData.isDeleted) {
-                                    await signOut(authInstance);
-                                    setCurrentUser(null);
-                                    setUserRole(null);
-                                    setAuthLoading(false);
-                                    return;
-                                }
+                            const idToken = await user.getIdToken();
+                            verifiedOnlineOwnerToken = Boolean(idToken);
+                        } catch {
+                            verifiedOnlineOwnerToken = false;
+                        }
+                    }
 
-                                const subscriptionFields = buildSubscriptionFields(isOwner, userData);
-                                const resolvedPaymentReference = userData.paymentReference || buildPaymentReference(user.uid);
-                                const effectiveTier = isOwner ? 'owner' : (userData.tier || 'standard');
-                                const expired = checkSubscriptionExpiry(userData.subscriptionExpiry, isOwner);
-                                setSubscriptionExpired(expired);
+                    const isOwner = matchesOwnerIdentity && verifiedOnlineOwnerToken;
 
-                                const PROTECTED_MUTATION_KEYS = ['role', 'isSuperAdmin', 'isOwner', 'tier', 'subscriptionStatus', 'subscriptionExpiry'];
-                                const userPatch = {};
-                                Object.entries(subscriptionFields).forEach(([key, value]) => {
-                                    if (userData[key] !== value) {
-                                        if (isOwner || !PROTECTED_MUTATION_KEYS.includes(key)) {
-                                            userPatch[key] = value;
+                    unsubUserDoc = onSnapshot(
+                        doc(dbInstance, 'users', user.uid),
+                        { includeMetadataChanges: true },
+                        async (userDoc) => {
+                            try {
+                                const fromCache = Boolean(userDoc.metadata?.fromCache);
+                                const currentlyOnline = isBrowserOnline();
+
+                                if (userDoc.exists()) {
+                                    const userData = userDoc.data();
+
+                                    // Immediately log out blocked or deleted users
+                                    if (userData.accountStatus === 'blocked' || userData.isDeleted) {
+                                        clearVerifiedProfileSnapshot(user.uid);
+                                        await signOut(authInstance);
+                                        setCurrentUser(null);
+                                        setUserRole(null);
+                                        setAuthLoading(false);
+                                        return;
+                                    }
+
+                                    // Persist non-escalating verified snapshot for instant future offline launches
+                                    saveVerifiedProfileSnapshot(user.uid, userData);
+
+                                    const effectiveIsOwner = isOwner && currentlyOnline;
+                                    const subscriptionFields = buildSubscriptionFields(effectiveIsOwner, userData);
+                                    const resolvedPaymentReference =
+                                        userData.paymentReference || buildPaymentReference(user.uid);
+                                    const effectiveTier = effectiveIsOwner
+                                        ? 'owner'
+                                        : userData.tier || 'standard';
+                                    const expired = checkSubscriptionExpiry(
+                                        userData.subscriptionExpiry,
+                                        effectiveIsOwner || matchesOwnerIdentity
+                                    );
+                                    setSubscriptionExpired(expired);
+
+                                    const PROTECTED_MUTATION_KEYS = [
+                                        'role',
+                                        'isSuperAdmin',
+                                        'isOwner',
+                                        'tier',
+                                        'subscriptionStatus',
+                                        'subscriptionExpiry',
+                                    ];
+                                    const userPatch = {};
+                                    Object.entries(subscriptionFields).forEach(([key, value]) => {
+                                        if (userData[key] !== value) {
+                                            if (effectiveIsOwner || !PROTECTED_MUTATION_KEYS.includes(key)) {
+                                                userPatch[key] = value;
+                                            }
                                         }
+                                    });
+
+                                    if (userData.paymentReference !== resolvedPaymentReference) {
+                                        userPatch.paymentReference = resolvedPaymentReference;
                                     }
-                                });
 
-                                if (userData.paymentReference !== resolvedPaymentReference) {
-                                    userPatch.paymentReference = resolvedPaymentReference;
-                                }
-
-                                if (Object.keys(userPatch).length > 0) {
-                                    try {
-                                        await updateDoc(doc(dbInstance, 'users', user.uid), userPatch);
-                                    } catch (e) {
-                                        console.warn('Could not normalize subscriber fields:', e);
-                                    }
-                                }
-
-                                let effectiveGrades = isOwner ? [7,8,9,10,11,12] : (userData.subscribedGrades || []);
-                                if (!isOwner && !expired) {
-                                    const upgraded = getAutoUpgradedGrades(effectiveGrades);
-                                    if (upgraded) {
-                                        effectiveGrades = upgraded;
+                                    // Only run normalization writes when online & reading fresh server state
+                                    if (!fromCache && currentlyOnline && Object.keys(userPatch).length > 0) {
                                         try {
-                                            await updateDoc(doc(dbInstance, 'users', user.uid), { subscribedGrades: upgraded });
+                                            await updateDoc(doc(dbInstance, 'users', user.uid), userPatch);
                                         } catch (e) {
-                                            console.warn('Could not auto-upgrade grades:', e);
+                                            console.warn('Could not normalize subscriber fields:', e);
                                         }
                                     }
-                                }
 
-                                setCurrentUser({
-                                    ...userData,
-                                    uid: user.uid,
-                                    email: user.email || `anon_${user.uid}@explore.fundile.com`,
-                                    emailVerified: user.emailVerified,
-                                    isAnonymous: user.isAnonymous,
-                                    isOwner,
-                                    isSuperAdmin: isOwner,
-                                    tier: effectiveTier,
-                                    subscriptionExpired: expired,
-                                    paymentReference: resolvedPaymentReference,
-                                    ...subscriptionFields,
-                                    paymentStatus: subscriptionFields.paymentStatus,
-                                    subscriptionStatus: subscriptionFields.subscriptionStatus,
-                                    subscribedGrades: effectiveGrades,
-                                    subscribedSubjects: isOwner ? ['all'] : (userData.subscribedSubjects || [])
-                                });
-                                setUserRole(userData.role || 'student');
-                                setAuthLoading(false);
-                            } else {
-                                // For anonymous explore users, provision a lightweight guest doc.
-                                // For authentic registered users (Learner, Teacher, Parent, School Admin),
-                                // AuthScreen is currently persisting their comprehensive profile doc.
-                                if (user.isAnonymous) {
+                                    let effectiveGrades =
+                                        effectiveIsOwner || matchesOwnerIdentity
+                                            ? [7, 8, 9, 10, 11, 12]
+                                            : userData.subscribedGrades || [];
+                                    if (!effectiveIsOwner && !expired) {
+                                        const upgraded = getAutoUpgradedGrades(effectiveGrades);
+                                        if (upgraded) {
+                                            effectiveGrades = upgraded;
+                                            if (!fromCache && currentlyOnline) {
+                                                try {
+                                                    await updateDoc(doc(dbInstance, 'users', user.uid), {
+                                                        subscribedGrades: upgraded,
+                                                    });
+                                                } catch (e) {
+                                                    console.warn('Could not auto-upgrade grades:', e);
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    setCurrentUser({
+                                        ...userData,
+                                        uid: user.uid,
+                                        email: user.email || `anon_${user.uid}@explore.fundile.com`,
+                                        emailVerified: user.emailVerified,
+                                        isAnonymous: user.isAnonymous,
+                                        isOwner: effectiveIsOwner,
+                                        isSuperAdmin: effectiveIsOwner,
+                                        isOfflineSession: !currentlyOnline || fromCache,
+                                        offlinePrivilegedLock: !currentlyOnline,
+                                        tier: effectiveTier,
+                                        subscriptionExpired: expired,
+                                        paymentReference: resolvedPaymentReference,
+                                        ...subscriptionFields,
+                                        paymentStatus: subscriptionFields.paymentStatus,
+                                        subscriptionStatus: subscriptionFields.subscriptionStatus,
+                                        subscribedGrades: effectiveGrades,
+                                        subscribedSubjects:
+                                            effectiveIsOwner || matchesOwnerIdentity
+                                                ? ['all']
+                                                : userData.subscribedSubjects || [],
+                                    });
+                                    setUserRole(userData.role || 'student');
+                                    setAuthLoading(false);
+                                } else if (!currentlyOnline || fromCache) {
+                                    // Offline or waiting on initial IndexedDB miss: hydrate from verified UID snapshot
+                                    // so signed-in PWA users never get kicked back to <AuthScreen /> offline!
+                                    const cached = readVerifiedProfileSnapshot(user.uid);
+                                    if (cached || !currentlyOnline) {
+                                        hydrateFromVerifiedFallback(user);
+                                    }
+                                } else if (user.isAnonymous) {
                                     const anonUserData = {
                                         email: null,
                                         role: 'student',
@@ -218,19 +406,28 @@ export const useAuthentication = () => {
                                         paymentReference: buildPaymentReference(user.uid),
                                         subscriptionExpiry: null,
                                         isOwner: false,
-                                        ...buildSubscriptionFields(false)
+                                        ...buildSubscriptionFields(false),
                                     };
                                     await setDoc(doc(dbInstance, 'users', user.uid), anonUserData);
                                 }
+                            } catch (docErr) {
+                                console.error('Error in user onSnapshot listener:', docErr);
+                                if (!isBrowserOnline()) {
+                                    hydrateFromVerifiedFallback(user);
+                                } else {
+                                    setAuthLoading(false);
+                                }
                             }
-                        } catch (docErr) {
-                            console.error('Error in user onSnapshot listener:', docErr);
-                            setAuthLoading(false);
+                        },
+                        (snapErr) => {
+                            console.error('User document snapshot error:', snapErr);
+                            if (user) {
+                                hydrateFromVerifiedFallback(user);
+                            } else {
+                                setAuthLoading(false);
+                            }
                         }
-                    }, (snapErr) => {
-                        console.error('User document snapshot error:', snapErr);
-                        setAuthLoading(false);
-                    });
+                    );
                 } else {
                     setCurrentUser(null);
                     setUserRole(null);
@@ -245,22 +442,46 @@ export const useAuthentication = () => {
         } catch (error) {
             console.error('Firebase initialization error:', error);
             setAuthLoading(false);
+            return undefined;
         }
-    }, []); // Empty dependency array means this runs only once on mount
+    }, []);
+
+    // Keep currentUser.isOfflineSession & Super Admin online gate synchronized on connectivity transitions
+    useEffect(() => {
+        setCurrentUser((prev) => {
+            if (!prev) return prev;
+            if (isOffline) {
+                return {
+                    ...prev,
+                    isOwner: false,
+                    isSuperAdmin: false,
+                    isOfflineSession: true,
+                    offlinePrivilegedLock: true,
+                };
+            }
+            return {
+                ...prev,
+                isOfflineSession: false,
+                offlinePrivilegedLock: false,
+            };
+        });
+    }, [isOffline]);
 
     const signUp = async (email, password, role = 'student') => {
         if (!auth || !db) {
             return { success: false, error: 'Firebase services not available' };
         }
-        
+        if (!isBrowserOnline()) {
+            return { success: false, error: 'Account registration requires an internet connection.' };
+        }
+
         try {
             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
             const user = userCredential.user;
-            
-            // Create user document in Firestore
+
             const userData = {
                 email: user.email,
-                role: role,
+                role,
                 createdAt: new Date(),
                 curriculum: null,
                 grade: null,
@@ -270,10 +491,11 @@ export const useAuthentication = () => {
                 paymentReference: buildPaymentReference(user.uid),
                 subscriptionExpiry: null,
                 isOwner: false,
-                ...buildSubscriptionFields(false)
+                ...buildSubscriptionFields(false),
             };
-            await setDoc(doc(db, 'users', user.uid), userData);
-            
+            await setDoc(doc(db, 'users', user.uid), userData, { merge: true });
+            saveVerifiedProfileSnapshot(user.uid, userData);
+
             return { success: true, user: { uid: user.uid, email: user.email, ...userData } };
         } catch (error) {
             console.error('Sign up error:', error);
@@ -285,7 +507,13 @@ export const useAuthentication = () => {
         if (!auth || !db) {
             return { success: false, error: 'Firebase services not available' };
         }
-        
+        if (!isBrowserOnline()) {
+            return {
+                success: false,
+                error: 'First-time sign-in requires an internet connection. Once signed in, Fundile opens offline automatically.',
+            };
+        }
+
         try {
             const userCredential = await signInWithEmailAndPassword(auth, email, password);
             return { success: true, user: userCredential.user };
@@ -299,11 +527,11 @@ export const useAuthentication = () => {
         if (!auth || !db) {
             return { success: false, error: 'Firebase services not available' };
         }
-        
+
         try {
             const userCredential = await signInAnonymously(auth);
             const user = userCredential.user;
-            
+
             const userDoc = await getDoc(doc(db, 'users', user.uid));
             if (!userDoc.exists()) {
                 const userData = {
@@ -318,11 +546,12 @@ export const useAuthentication = () => {
                     paymentReference: buildPaymentReference(user.uid),
                     subscriptionExpiry: null,
                     isOwner: false,
-                    ...buildSubscriptionFields(false)
+                    ...buildSubscriptionFields(false),
                 };
-                await setDoc(doc(db, 'users', user.uid), userData);
+                await setDoc(doc(db, 'users', user.uid), userData, { merge: true });
+                saveVerifiedProfileSnapshot(user.uid, userData);
             }
-            
+
             return { success: true, user: userCredential.user };
         } catch (error) {
             console.error('Anon sign in error:', error);
@@ -336,17 +565,36 @@ export const useAuthentication = () => {
         }
 
         try {
-            await auth.currentUser.reload();
             const user = auth.currentUser;
-            const isOwner = OWNER_EMAILS.includes(user.email) && user.emailVerified === true;
+            const currentlyOnline = isBrowserOnline();
+            if (currentlyOnline) {
+                await user.reload();
+            }
+
+            let verifiedOnlineOwner = false;
+            if (currentlyOnline && OWNER_EMAILS.includes(user.email) && user.emailVerified === true) {
+                const token = await user.getIdToken();
+                verifiedOnlineOwner = Boolean(token);
+            }
+
             const userDoc = await getDoc(doc(db, 'users', user.uid));
-            const userData = userDoc.exists() ? userDoc.data() : {};
-            const subscriptionFields = buildSubscriptionFields(isOwner, userData);
+            const userData = userDoc.exists()
+                ? userDoc.data()
+                : readVerifiedProfileSnapshot(user.uid) || {};
+            if (userDoc.exists()) {
+                saveVerifiedProfileSnapshot(user.uid, userData);
+            }
+
+            const subscriptionFields = buildSubscriptionFields(verifiedOnlineOwner, userData);
             const resolvedPaymentReference = userData.paymentReference || buildPaymentReference(user.uid);
-            const expired = checkSubscriptionExpiry(userData.subscriptionExpiry, isOwner);
-            const effectiveTier = isOwner ? 'owner' : (userData.tier || 'standard');
-            const effectiveGrades = isOwner ? [7,8,9,10,11,12] : (userData.subscribedGrades || []);
-            const effectiveSubjects = isOwner ? ['all'] : (userData.subscribedSubjects || []);
+            const expired = checkSubscriptionExpiry(userData.subscriptionExpiry, verifiedOnlineOwner);
+            const effectiveTier = verifiedOnlineOwner ? 'owner' : userData.tier || 'standard';
+            const effectiveGrades = verifiedOnlineOwner
+                ? [7, 8, 9, 10, 11, 12]
+                : userData.subscribedGrades || [];
+            const effectiveSubjects = verifiedOnlineOwner
+                ? ['all']
+                : userData.subscribedSubjects || [];
 
             setSubscriptionExpired(expired);
             setCurrentUser({
@@ -355,8 +603,10 @@ export const useAuthentication = () => {
                 email: user.email || `anon_${user.uid}@explore.fundile.com`,
                 emailVerified: user.emailVerified,
                 isAnonymous: user.isAnonymous,
-                isOwner,
-                isSuperAdmin: isOwner,
+                isOwner: verifiedOnlineOwner,
+                isSuperAdmin: verifiedOnlineOwner,
+                isOfflineSession: !currentlyOnline,
+                offlinePrivilegedLock: !currentlyOnline,
                 tier: effectiveTier,
                 subscriptionExpired: expired,
                 subscribedGrades: effectiveGrades,
@@ -365,8 +615,6 @@ export const useAuthentication = () => {
                 ...subscriptionFields,
                 paymentStatus: subscriptionFields.paymentStatus,
                 subscriptionStatus: subscriptionFields.subscriptionStatus,
-                subscribedGrades: effectiveGrades,
-                subscribedSubjects: effectiveSubjects,
             });
             setUserRole(userData.role || 'student');
 
@@ -381,8 +629,12 @@ export const useAuthentication = () => {
         if (!auth) {
             return { success: false, error: 'Firebase services not available' };
         }
-        
+
         try {
+            const uid = auth.currentUser?.uid || currentUser?.uid;
+            if (uid) {
+                clearVerifiedProfileSnapshot(uid);
+            }
             await signOut(auth);
             return { success: true };
         } catch (error) {
@@ -392,16 +644,18 @@ export const useAuthentication = () => {
     };
 
     return {
-        auth, // Return the Firebase Auth instance directly
-        db,   // Return the Firestore instance directly
+        auth,
+        db,
         storage,
+        isOffline,
         authService: { signUp, signIn, signInAsAnonymous, handleLogout },
         dbService: db,
         currentUser,
         authLoading,
-        refreshCurrentUser,
         userRole,
         subscriptionExpired,
-        handleLogout
+        setCurrentUser,
+        setUserRole,
+        refreshCurrentUser,
     };
 };

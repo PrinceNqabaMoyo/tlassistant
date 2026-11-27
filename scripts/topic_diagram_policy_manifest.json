@@ -45,11 +45,13 @@
       "subject": "Life Sciences",
       "grades": ["10", "11", "12"],
       "topic_patterns": [
+        "cells the basic units of life",
         "plant and animal cells",
         "cell division",
         "mitosis",
         "support and transport systems in plants",
         "support systems in animals",
+        "transport systems in animals",
         "transport systems in mammals",
         "gaseous exchange",
         "excretion in humans",

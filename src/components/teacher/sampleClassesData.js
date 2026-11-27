@@ -402,16 +402,16 @@ export function hydrateClassesWithDynamicEnrollments(classList) {
       console.warn('Error reading class enrolled storage:', e);
     }
 
-    // Check studentStore: if the active student in studentStore has joined this class
+    // Check explicit class join link: only merge a learner record if they explicitly joined this class code
     try {
-      const studentState = JSON.parse(localStorage.getItem('fundile_student_state_v1') || '{}');
-      const teacherLinks = studentState.teacherLinks || [];
+      const linkedLearnerState = JSON.parse(localStorage.getItem('fundile_student_state_v1') || '{}');
+      const teacherLinks = linkedLearnerState.teacherLinks || [];
       const isLinked = teacherLinks.some(t => t.code === c.joinCode);
-      if (isLinked && studentState.studentName) {
-        const studentName = studentState.studentName;
-        const studentPhoto = studentState.photoURL || localStorage.getItem('fundile_user_photoURL') || null;
+      if (isLinked && linkedLearnerState.studentName) {
+        const studentName = linkedLearnerState.studentName;
+        const studentPhoto = linkedLearnerState.photoURL || localStorage.getItem('fundile_user_photoURL') || null;
         const subKey = c.subject ? c.subject.toLowerCase().replace(/\s+/g, '_') : 'accounting';
-        const subProgress = studentState.subjects?.[subKey] || {};
+        const subProgress = linkedLearnerState.subjects?.[subKey] || {};
         const score = subProgress.formativeMastery || 88;
         const status = score >= 80 ? 'Mastered' : score >= 60 ? 'On Track' : 'In Progress';
 
@@ -432,7 +432,7 @@ export function hydrateClassesWithDynamicEnrollments(classList) {
         }
       }
     } catch (e) {
-      console.warn('Error syncing studentStore to class roster:', e);
+      console.warn('Error syncing linked learner enrollment to class roster:', e);
     }
 
     if (dynamicallyEnrolled.length > 0) {

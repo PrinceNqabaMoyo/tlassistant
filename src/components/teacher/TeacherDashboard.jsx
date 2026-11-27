@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import {
   Users, BookOpen, BarChart3, Plus, Printer, FilePlus,
   Sparkles, AlertTriangle, ShieldCheck, FileText, CheckCircle2,
-  Clock, X, Trash2, RefreshCw
+  Clock, X, Trash2, RefreshCw, Bell
 } from 'lucide-react';
 import {
   STORAGE_KEY,
@@ -15,7 +15,11 @@ import TeacherAnalyticsTab from './tabs/TeacherAnalyticsTab';
 import TeacherAssessmentsTab from './tabs/TeacherAssessmentsTab';
 import ClassManagerModal from './ClassManagerModal';
 import PrintableTestModal from './PrintableTestModal';
-import studentStore from '../../services/studentStore';
+import TeacherParentNoticeModal from './TeacherParentNoticeModal';
+import {
+  queueDispatchedRemedialTask,
+  getDispatchedNoticesHistory,
+} from '../../services/parentPulseService';
 import { removeStudentFromClassRoster } from '../../services/schoolEnrollmentService';
 
 /**
@@ -81,6 +85,9 @@ export default function TeacherDashboard({
   const [showPrintableModal, setShowPrintableModal] = useState(false);
   const [showQuickCreateModal, setShowQuickCreateModal] = useState(false);
   const [showExamGeneratorModal, setShowExamGeneratorModal] = useState(false);
+  const [showParentNoticeModal, setShowParentNoticeModal] = useState(false);
+  const [parentNoticeTarget, setParentNoticeTarget] = useState(null);
+  const [parentNoticeCount, setParentNoticeCount] = useState(() => getDispatchedNoticesHistory().length);
 
   // 3-Click Printable Exam State
   const [printableProps, setPrintableProps] = useState({
@@ -157,21 +164,17 @@ export default function TeacherDashboard({
     return classes.filter(c => Boolean(c.topMisconception)).length;
   }, [classes]);
 
-  // 1-Click Remedial Micro-Drill Dispatcher
+  // 1-Click Remedial Micro-Drill Dispatcher (Role-Decoupled per Rule 0d-3)
   const handleDispatchDrill = (misconceptionTag, className, learnerCount) => {
     const count = learnerCount || 18;
     setDispatchedAlert(`Assigned 5-minute targeted drill to ${count} learners (${misconceptionTag || 'Core Diagnostic barrier'}) in ${className}`);
-    try {
-      studentStore.addMessage({
-        sender: currentUser?.name || 'Subject Educator',
-        senderRole: 'Teacher',
-        subject: className || 'Class Task',
-        text: `Class task sent from ${currentUser?.name || 'Educator'}: 5-minute remedial drill on ${misconceptionTag || 'prerequisite concept'}, deadline in 3 days.`,
-        deadline: new Date(Date.now() + 86400000 * 3).toISOString()
-      });
-    } catch (e) {
-      console.warn('Could not post drill message to studentStore:', e);
-    }
+    queueDispatchedRemedialTask({
+      sender: currentUser?.name || 'Subject Educator',
+      senderRole: 'Teacher',
+      subject: className || 'Class Task',
+      text: `Class task sent from ${currentUser?.name || 'Educator'}: 5-minute remedial drill on ${misconceptionTag || 'prerequisite concept'}, deadline in 3 days.`,
+      deadline: new Date(Date.now() + 86400000 * 3).toISOString()
+    });
     setTimeout(() => setDispatchedAlert(null), 4500);
   };
 
@@ -376,6 +379,24 @@ export default function TeacherDashboard({
             </button>
 
             <button
+              type="button"
+              data-testid="btn-teacher-send-parent-pulse"
+              onClick={() => {
+                setParentNoticeTarget(null);
+                setShowParentNoticeModal(true);
+              }}
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-white hover:bg-blue-50 border border-[#13519C]/30 text-[#13519C] px-4 py-2.5 rounded-xl font-semibold text-xs transition-all shadow-xs cursor-pointer"
+            >
+              <Bell className="w-4 h-4 text-[#FF9100]" />
+              <span>Send Parent Pulse</span>
+              {parentNoticeCount > 0 && (
+                <span className="px-1.5 py-0.2 rounded-full bg-blue-100 text-[#13519C] font-mono text-[10px] font-bold">
+                  {parentNoticeCount}
+                </span>
+              )}
+            </button>
+
+            <button
               onClick={() => onNavigate('classDiagnostics')}
               className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-700 px-4 py-2.5 rounded-xl font-semibold text-xs transition-all shadow-xs hover:border-amber-400 cursor-pointer"
             >
@@ -571,6 +592,10 @@ export default function TeacherDashboard({
           onNavigate={onNavigate}
           onResetAvatar={handleResetAvatar}
           onRemoveStudent={handleRemoveStudentFromClass}
+          onOpenParentNotice={(target) => {
+            setParentNoticeTarget(target);
+            setShowParentNoticeModal(true);
+          }}
           teacherName={currentUser?.name || 'Your Teacher'}
         />
       )}
@@ -845,6 +870,23 @@ export default function TeacherDashboard({
         term={printableProps.term}
         durationMins={printableProps.durationMins}
         questions={printableProps.questions}
+      />
+
+      {/* POPIA-Safe Structured In-App Parent Notice Modal */}
+      <TeacherParentNoticeModal
+        isOpen={showParentNoticeModal}
+        onClose={() => setShowParentNoticeModal(false)}
+        db={db}
+        currentUser={currentUser}
+        classes={classes}
+        initialTarget={parentNoticeTarget}
+        onDispatched={(record) => {
+          setParentNoticeCount((c) => c + 1);
+          setDispatchedAlert(
+            `✓ Sent structured In-App Parent Notice "${record.title}" to ${record.deliveredCount} guardian inbox${record.deliveredCount === 1 ? '' : 'es'}.`
+          );
+          setTimeout(() => setDispatchedAlert(null), 4500);
+        }}
       />
 
     </div>

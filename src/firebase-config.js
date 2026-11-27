@@ -1,24 +1,47 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import { initializeApp, getApps, getApp } from 'firebase/app';
+import { getAnalytics } from 'firebase/analytics';
+import {
+  initializeFirestore,
+  getFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+} from 'firebase/firestore';
+import { getAuth } from 'firebase/auth';
+import { getStorage } from 'firebase/storage';
+import { firebaseConfig } from './constants/sourceDocuments';
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyB1TOAe3SRf9lJRs6R4sjkVBteeXID-Pgg",
-  authDomain: "caps-ai-math-assistant-app.firebaseapp.com",
-  projectId: "caps-ai-math-assistant-app",
-  storageBucket: "caps-ai-math-assistant-app.firebasestorage.app",
-  messagingSenderId: "526445100690",
-  appId: "1:526445100690:web:add22f0690ebf1d266b04b",
-  measurementId: "G-34HG8NYE07"
-};
+// Singleton Firebase App initialization (safe across HMR & multi-hook imports)
+export const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
-import { getFirestore } from "firebase/firestore";
+// Analytics only when browser online & supported
+export const analytics =
+  typeof window !== 'undefined' && typeof navigator !== 'undefined' && navigator.onLine !== false
+    ? (() => {
+        try {
+          return getAnalytics(app);
+        } catch {
+          return null;
+        }
+      })()
+    : null;
 
-// Initialize Firebase
-export const app = initializeApp(firebaseConfig);
-export const analytics = typeof window !== 'undefined' ? getAnalytics(app) : null;
-export const db = getFirestore(app);
+// Firestore singleton with IndexedDB persistentLocalCache + multi-tab synchronization
+function createPersistentFirestore(firebaseApp) {
+  if (typeof window === 'undefined') {
+    return getFirestore(firebaseApp);
+  }
+  try {
+    return initializeFirestore(firebaseApp, {
+      localCache: persistentLocalCache({
+        tabManager: persistentMultipleTabManager(),
+      }),
+    });
+  } catch {
+    // Already initialized (e.g. Vite HMR reload) or restricted storage context
+    return getFirestore(firebaseApp);
+  }
+}
+
+export const db = createPersistentFirestore(app);
+export const auth = getAuth(app);
+export const storage = getStorage(app);

@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
-  Users, BookOpen, Plus, Copy, Check, Share2, AlertTriangle,
+  Users, BookOpen, Plus, Copy, Check, Bell, AlertTriangle,
   CheckCircle2, Search, Award, RotateCcw, ExternalLink, Sparkles, UserX
 } from 'lucide-react';
 
@@ -100,6 +100,7 @@ export default function TeacherRostersTab({
   onNavigate = () => {},
   onResetAvatar = () => {},
   onRemoveStudent = () => {},
+  onOpenParentNotice = () => {},
   teacherName = 'Teacher'
 }) {
   const [copiedCode, setCopiedCode] = useState(null);
@@ -158,33 +159,30 @@ export default function TeacherRostersTab({
     setTimeout(() => setCopiedCode(null), 2500);
   };
 
-  // 1-Click WhatsApp Class Invite Generator
-  const handleShareWhatsApp = (cls) => {
-    const message = 
-      `📚 *Fundile Class Invite*\n` +
-      `Join *${cls.name}* on Fundile:\n` +
-      `1. Open Fundile and go to your Student Dashboard\n` +
-      `2. Click "Join Class" and enter Code: *${cls.joinCode}*\n` +
-      `Instant access to authentic exam practice!`;
-    const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
-    window.open(url, '_blank');
+  // 1-Click In-App Class Invite & Parent Notice Trigger
+  const handleNotifyClassParents = (cls) => {
+    onOpenParentNotice({
+      className: cls.name,
+      subject: cls.subject,
+      grade: cls.grade,
+      topic: cls.misconceptionLabel || 'Scheduled Term Assessment & Practice',
+      recipientCount: cls.students?.length ?? cls.studentCount ?? 24,
+    });
   };
 
-  // 1-Click Student Nudge (Encouragement message)
+  // 1-Click Structured In-App Parent & Student Encouragement Pulse
   const handleSendNudge = (student) => {
-    const text = 
-      `📚 *Fundile Practice Nudge*\n` +
-      `Hi ${student.name}! ${teacherName} noticed you are making great progress in ${student.classSubject || 'class'} on "${student.topic || 'current topics'}".\n` +
-      `Complete today's 5-minute Fundile micro-drill to strengthen your mastery!`;
-    
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(text);
-    }
     setCopiedNudge(student.id);
     setTimeout(() => setCopiedNudge(null), 2500);
-
-    const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank');
+    onOpenParentNotice({
+      className: student.className,
+      subject: student.classSubject || 'Mathematics',
+      grade: student.classGrade || '10',
+      topic: student.topic || 'Current Term Practice',
+      studentId: student.id,
+      studentName: student.name,
+      recipientCount: 1,
+    });
   };
 
   return (
@@ -288,13 +286,14 @@ export default function TeacherRostersTab({
                         )}
                       </button>
 
-                      {/* WhatsApp Share Button */}
+                      {/* In-App Parent Class Notice Button */}
                       <button
-                        onClick={() => handleShareWhatsApp(cls)}
-                        title="Share invite via WhatsApp"
-                        className="min-h-[34px] min-w-[34px] p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 hover:text-emerald-900 transition-colors cursor-pointer shadow-2xs flex items-center justify-center"
+                        type="button"
+                        onClick={() => handleNotifyClassParents(cls)}
+                        title="Send structured In-App Notice to Class Guardians"
+                        className="min-h-[34px] min-w-[34px] p-2 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#13519C] transition-colors cursor-pointer shadow-2xs flex items-center justify-center"
                       >
-                        <Share2 className="w-4 h-4" />
+                        <Bell className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
@@ -534,14 +533,15 @@ export default function TeacherRostersTab({
                           </button>
                         )}
 
-                        {/* 1-Click WhatsApp Nudge */}
+                        {/* 1-Click In-App Parent Pulse / Encouragement */}
                         <button
+                          type="button"
                           onClick={() => handleSendNudge(student)}
-                          title="Send learner practice nudge via WhatsApp"
-                          className="min-h-[34px] px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+                          title="Send structured In-App Parent Pulse & encouragement"
+                          className="min-h-[34px] px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#13519C] rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                         >
-                          <Share2 className="w-3.5 h-3.5 text-emerald-600" />
-                          <span>{copiedNudge === student.id ? 'Copied!' : 'Nudge'}</span>
+                          <Bell className="w-3.5 h-3.5 text-[#FF9100]" />
+                          <span>{copiedNudge === student.id ? 'Opened!' : 'Parent Pulse'}</span>
                         </button>
 
                         {/* POPIA Avatar Reset */}

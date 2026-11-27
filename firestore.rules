@@ -60,6 +60,31 @@ service cloud.firestore {
         );
     }
 
+    function isSameSchoolAdmin(targetData) {
+      return isSchoolAdminUser()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && (
+          (
+            'schoolId' in targetData
+            && 'schoolId' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data
+            && targetData.schoolId != null
+            && targetData.schoolId == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.schoolId
+          )
+          || (
+            'schoolCode' in targetData
+            && 'schoolCode' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data
+            && targetData.schoolCode != null
+            && targetData.schoolCode == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.schoolCode
+          )
+          || (
+            'school' in targetData
+            && 'school' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data
+            && targetData.school != null
+            && targetData.school == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.school
+          )
+        );
+    }
+
     // 0. System Statistics
     match /systemStats/{statId} {
       allow read: if isAdminUser();
@@ -68,7 +93,7 @@ service cloud.firestore {
 
     // 1. Users Collection (Profile & Account Details)
     match /users/{userId} {
-      allow read: if signedIn() && (request.auth.uid == userId || isAdminUser() || isSchoolAdminUser());
+      allow read: if signedIn() && (request.auth.uid == userId || isAdminUser() || isSameSchoolAdmin(resource.data));
       allow create: if signedIn() && (
         isAdminUser()
         || (
@@ -283,8 +308,48 @@ service cloud.firestore {
       allow read, write: if signedIn() && (request.auth.uid == userId || isAdminUser());
     }
 
-    match /chat_rooms/{chatRoomId}/messages/{messageId} {
-      allow read, write: if signedIn();
+    match /chat_rooms/{chatRoomId} {
+      allow read: if signedIn() && (
+        isAdminUser()
+        || (resource.data.participantIds is list && request.auth.uid in resource.data.participantIds)
+        || chatRoomId.matches('.*' + request.auth.uid + '.*')
+      );
+      allow create: if signedIn() && (
+        isAdminUser()
+        || (request.resource.data.participantIds is list && request.auth.uid in request.resource.data.participantIds)
+        || chatRoomId.matches('.*' + request.auth.uid + '.*')
+      );
+      allow update, delete: if isAdminUser() || (
+        signedIn()
+        && (
+          (resource.data.participantIds is list && request.auth.uid in resource.data.participantIds)
+          || chatRoomId.matches('.*' + request.auth.uid + '.*')
+        )
+      );
+
+      match /messages/{messageId} {
+        allow read: if signedIn() && (
+          isAdminUser()
+          || chatRoomId.matches('.*' + request.auth.uid + '.*')
+          || (
+            exists(/databases/$(database)/documents/chat_rooms/$(chatRoomId))
+            && get(/databases/$(database)/documents/chat_rooms/$(chatRoomId)).data.participantIds is list
+            && request.auth.uid in get(/databases/$(database)/documents/chat_rooms/$(chatRoomId)).data.participantIds
+          )
+        );
+        allow create: if signedIn()
+          && request.resource.data.senderId == request.auth.uid
+          && (
+            isAdminUser()
+            || chatRoomId.matches('.*' + request.auth.uid + '.*')
+            || (
+              exists(/databases/$(database)/documents/chat_rooms/$(chatRoomId))
+              && get(/databases/$(database)/documents/chat_rooms/$(chatRoomId)).data.participantIds is list
+              && request.auth.uid in get(/databases/$(database)/documents/chat_rooms/$(chatRoomId)).data.participantIds
+            )
+          );
+        allow update, delete: if isAdminUser() || (signedIn() && resource.data.senderId == request.auth.uid);
+      }
     }
 
     // 10. Family Link Codes (Temporary 15-Minute One-Time Passcodes for POPIA Sec 35 Guardian Linking)
@@ -299,13 +364,54 @@ service cloud.firestore {
       allow delete: if signedIn() && (resource.data.studentId == request.auth.uid || isAdminUser());
     }
 
-    // 11. Family Guardians Subcollections (Parent <-> Child Links)
+    // 11. Family Guardians Subcollections & POPIA In-App Parent Inbox
     match /users/{userId}/guardians/{guardianId} {
       allow read, write, delete: if signedIn() && (request.auth.uid == userId || request.auth.uid == guardianId || isAdminUser());
     }
 
     match /users/{userId}/linked_learners/{studentId} {
       allow read, write, delete: if signedIn() && (request.auth.uid == userId || request.auth.uid == studentId || isAdminUser());
+    }
+
+    match /users/{parentId}/parent_inbox/{messageId} {
+      allow read: if signedIn() && (
+        request.auth.uid == parentId
+        || isAdminUser()
+        || resource.data.senderId == request.auth.uid
+      );
+      allow create: if signedIn() && (
+        isAdminUser()
+        || request.auth.uid == parentId
+        || (
+          request.resource.data.studentId is string
+          && exists(/databases/$(database)/documents/users/$(request.resource.data.studentId)/guardians/$(parentId))
+          && (
+            request.auth.uid == request.resource.data.studentId
+            || (isTeacherUser() && request.resource.data.senderId == request.auth.uid)
+            || (isSchoolAdminUser() && request.resource.data.senderId == request.auth.uid)
+          )
+        )
+      );
+      allow update: if isAdminUser() || (
+        signedIn()
+        && request.auth.uid == parentId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'isRead', 'readAt', 'acknowledged', 'acknowledgedAt', 'encouragementReaction'
+        ])
+      );
+      allow delete: if isAdminUser() || (signedIn() && request.auth.uid == parentId);
+    }
+
+    match /schools/{schoolId}/announcements/{announcementId} {
+      allow read: if signedIn();
+      allow create: if isAdminUser() || (
+        isSchoolAdminUser()
+        && request.resource.data.senderId == request.auth.uid
+      );
+      allow update, delete: if isAdminUser() || (
+        isSchoolAdminUser()
+        && resource.data.senderId == request.auth.uid
+      );
     }
 
     // 12. Learner Mastery Collection (Per-Subskill Mastery & BKT Progression)

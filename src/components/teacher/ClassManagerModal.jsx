@@ -159,9 +159,11 @@ export default function ClassManagerModal({
     setTimeout(() => setCopiedCode(null), 2500);
   };
 
-  const shareWhatsApp = (classItem) => {
-    const text = `Join our ${classItem.name} class on Fundile! Go to the student profile, click "Join Class" and enter code: *${classItem.joinCode}*`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  const copyJoinInvitation = (classItem) => {
+    const text = `Join our ${classItem.name} class on Fundile! Open your Learner Desk, click "Join Class", and enter code: ${classItem.joinCode}`;
+    navigator.clipboard?.writeText(text);
+    setCopiedCode(classItem.joinCode);
+    setTimeout(() => setCopiedCode(null), 2500);
   };
 
   if (!isOpen) return null;
@@ -355,9 +357,9 @@ export default function ClassManagerModal({
                             )}
                           </button>
                           <button
-                            onClick={() => shareWhatsApp(selectedClass)}
-                            className="p-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-900 text-emerald-400 transition cursor-pointer"
-                            title="Share via WhatsApp"
+                            onClick={() => copyJoinInvitation(selectedClass)}
+                            className="p-1.5 rounded-lg bg-blue-950/60 hover:bg-blue-900 text-blue-300 transition cursor-pointer"
+                            title="Copy class join invitation"
                           >
                             <Share2 className="w-4 h-4" />
                           </button>

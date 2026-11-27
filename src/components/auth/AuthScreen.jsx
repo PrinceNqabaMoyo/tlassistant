@@ -628,7 +628,7 @@ const AuthScreen = ({ auth, db, initialMode = 'signin', onToggleMode, onNavigate
                                                         Skip trial &amp; proceed straight to subscription
                                                     </span>
                                                     <span className="text-slate-600 block mt-0.5 text-[11px]">
-                                                        Select Term Pass (R349) / Monthly (R149) and submit EFT Proof of Payment.
+                                                        Select Term Pass (R150) / Monthly (R80) / Annual (R500) and submit EFT Proof of Payment.
                                                     </span>
                                                 </div>
                                             </label>

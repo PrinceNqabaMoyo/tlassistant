@@ -131,8 +131,8 @@
     <h1>&#9889; Fundile &#8212; Architecture Map &amp; Interactive Test Hub</h1>
     <p>Adaptive learning aligned with South African National Curriculum Standards for Grades 7–12</p>
     <div class="meta">
-      <span>v0.9.38</span>
-      <span>Last updated: 2026-11-16</span>
+      <span>v0.9.46</span>
+      <span>Last updated: 2026-11-27 12:30:00 UTC</span>
       <span>Source of truth for agents: fundile-architecture.json</span>
       <span>&#9888; Edit JSON only &#8212; this file is generated</span>
     </div>
@@ -183,7 +183,7 @@
         <span class="status-badge status-built">Built</span>
         <div class="layer-name">Complete App</div>
         <div class="layer-desc">Session audit files, student profile, teacher/admin mode, notification system, trial/paywall, PDF reports &amp; printable tests, profile pictures, student dashboard with clean student monogram initials and authentic academic standing indicators.</div>
-        <div class="layer-deps">Built: <span>ClassDiagnosticHeatmap.jsx, AssessmentGenerator.jsx, PrintableTestModal.jsx, pdf_memo_generator.py, session_file_writer.py, report_generator.py, trial_manager.py, class_service.py, session.py, trial.py, classes.py, ParentReportModal.jsx, WhatsAppReportShare.jsx, TrialCountdownBanner.jsx, SubscriptionModal.jsx, OfflineStatusBadge.jsx, ClassManagerModal.jsx, JoinClassModal.jsx, StudentDashboard.jsx, NotificationBell.jsx, notification_service.py, notifications.py, assignment_service.py, ParentLinkModal.jsx, InstallAppModal.jsx, MobileWebApkView.jsx, navigationHistoryService.js, Header.jsx, InAppPaymentModal.jsx, ComplexPlaneExplorer.jsx, subjectPalette.js, check_subject_palette.py, DesktopCommandRail.jsx, SubjectManagerModal.jsx, TodaysDeskView.jsx, caps_term_curriculum_registry.py, exam_engine.py, GeometricNets3DViewer.jsx, ElectrodynamicsMotorViewer.jsx, OrganicChemistry3DViewer.jsx, audit_terms_against_atp.py, capsTopicTaxonomy.js, authenticDiagnosticBank.js, audit_generators_preservation.py, PostExamTriageModal.jsx, telemetryBuffer.js</span></div>
+        <div class="layer-deps">Built: <span>ClassDiagnosticHeatmap.jsx, AssessmentGenerator.jsx, PrintableTestModal.jsx, pdf_memo_generator.py, session_file_writer.py, report_generator.py, trial_manager.py, class_service.py, session.py, trial.py, classes.py, ParentReportModal.jsx, WhatsAppReportShare.jsx, TrialCountdownBanner.jsx, SubscriptionModal.jsx, OfflineStatusBadge.jsx, ClassManagerModal.jsx, JoinClassModal.jsx, StudentDashboard.jsx, NotificationBell.jsx, notification_service.py, notifications.py, assignment_service.py, ParentLinkModal.jsx, InstallAppModal.jsx, MobileWebApkView.jsx, navigationHistoryService.js, Header.jsx, InAppPaymentModal.jsx, ComplexPlaneExplorer.jsx, subjectPalette.js, check_subject_palette.py, DesktopCommandRail.jsx, SubjectManagerModal.jsx, TodaysDeskView.jsx, PromptMarkdownRenderer.jsx, WorkspaceVerdictAndMemo.jsx, caps_term_curriculum_registry.py, exam_engine.py, GeometricNets3DViewer.jsx, ElectrodynamicsMotorViewer.jsx, OrganicChemistry3DViewer.jsx, audit_terms_against_atp.py, capsTopicTaxonomy.js, authenticDiagnosticBank.js, audit_generators_preservation.py, PostExamTriageModal.jsx, telemetryBuffer.js, parentPulseService.js, ParentPulseInbox.jsx, ParentModals.jsx, TeacherParentNoticeModal.jsx, SchoolParentBroadcastPanel.jsx, WorkspaceSimuLearnShowcase.jsx, simuLearnScenesData.jsx</span></div>
         <div class="layer-deps">Depends on: <span>A</span></div>
         <div class="layer-deps">Plan: <span>Complete-App-Implementation-Plan.md</span></div>
       </div>
@@ -231,7 +231,7 @@
           </div>
           <div class="testhub-stats">
             <div class="testhub-stat">Built Components: <strong>157</strong></div>
-            <div class="testhub-stat">Backend Services: <strong>37</strong></div>
+            <div class="testhub-stat">Backend Services: <strong>42</strong></div>
             <div class="testhub-stat">API Endpoints: <strong>35</strong></div>
             <div class="testhub-stat">PWA Offline: <strong>Active (sw.js)</strong></div>
           </div>
@@ -2484,7 +2484,7 @@
           <td><strong>prerequisite_tree</strong></td>
           <td><span class="status-badge status-built">Built</span></td>
           <td class="mono">caps-ai-backend/app/services/prerequisite_tree.py</td>
-          <td class="muted">Cross-grade prerequisite dependency graph (Grade 12 -&gt; Grade 7) for Mathematics, Commercial Sciences (EMS/Accounting), and Natural/Physical Sciences. Powers adaptive cross-grade regression and prerequisite diagnostic banners.</td>
+          <td class="muted">Cross-grade prerequisite dependency graph and adaptive descent engine for all 458 curriculum topics (Grades 7–12) with canonical node IDs, intra-topic foundation subskill retrieval (MV-6), and cross-subject horizontal bridges (MV-8).</td>
         </tr>
 <tr>
           <td><strong>hourly_sync_deploy</strong></td>
@@ -2515,6 +2515,36 @@
           <td><span class="status-badge status-built">Built</span></td>
           <td class="mono"></td>
           <td class="muted"></td>
+        </tr>
+<tr>
+          <td><strong>exam_engine</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td class="mono"></td>
+          <td class="muted"></td>
+        </tr>
+<tr>
+          <td><strong>archetype_quality_auditor</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td class="mono"></td>
+          <td class="muted"></td>
+        </tr>
+<tr>
+          <td><strong>curriculum_concept_graph</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td class="mono">caps-ai-backend/app/data/curriculum_concept_graph.json</td>
+          <td class="muted">Authoritative 458-topic Concept Knowledge Graph DAG with 1,832 intra-topic K/R/C/P prerequisite clusters (MV-6), 402 vertical prerequisite descent edges (G_target &lt; G_source), and 316 horizontal bridges. Wired into prerequisite_tree.py and adaptive_progression.py (MV-8).</td>
+        </tr>
+<tr>
+          <td><strong>hint_system_specification</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td class="mono">hint_system_specification.md</td>
+          <td class="muted">Canonical 3-tier deterministic hint specification enforcing T1 Clue -&gt; T2 Rule -&gt; T3 Method steps, eliminating memorandum spoilers and answer leaks prior to student submission.</td>
+        </tr>
+<tr>
+          <td><strong>quality_audit_engine_23k</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td class="mono">scripts/audit_23k_quality.py</td>
+          <td class="muted">Comprehensive quality audit engine certifying semantic integrity, answer correctness (strong SymPy/ledger + weak round-trip grader), memorandum contracts, and SimuLearn Tier B multi-frame visual synthesis across all 458 topics.</td>
         </tr></tbody></table></div></section></div><div id="tab-routes" class="tab-panel"><section><h2>API Routes</h2><div class="table-wrap">
           <table><thead><tr><th>Method</th><th>Route</th><th>Status</th><th>Description</th></tr></thead>
           <tbody><tr>
@@ -3296,6 +3326,181 @@
           <div class="gen-subject">Physical Sciences</div>
           <div class="gen-grades">Grade 12</div>
           <div class="gen-count">&#10003; Built — Acids and bases</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 10</div>
+          <div class="gen-count">&#10003; Built — Understanding business plans &amp; implications</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 10</div>
+          <div class="gen-count">&#10003; Built — Contracts</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 10</div>
+          <div class="gen-count">&#10003; Built — Entrepreneurial qualities</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 10</div>
+          <div class="gen-count">&#10003; Built — Business functions &amp; the activities of business</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 10</div>
+          <div class="gen-count">&#10003; Built — Presentation of business information</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 10</div>
+          <div class="gen-count">&#10003; Built — Self management</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 10</div>
+          <div class="gen-count">&#10003; Built — Relationships &amp; team performance</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Influencies on business environments</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — The challenges of the business environments</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Adapting to challenges in the business environment</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Contemporary socio economic factors &amp; businesses</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Avenues of acquiring businesses</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Creative thinking &amp; problem solving</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Business sectors</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Benefits of a company over other forms of ownership</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Stress crisis &amp; change management</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Ethics and professionalism</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Transformation of a business plan into an action plan</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — A business venture based on a business plan</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — The marketing function</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — The production function</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Presentation of business information</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Introduction to the human resources function</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Assessment of enterpreneural qualities in business</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Team dynamics &amp; conflict management</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 11</div>
+          <div class="gen-count">&#10003; Built — Citizenship &amp; responsibilities</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 12</div>
+          <div class="gen-count">&#10003; Built — Impact of recent legislation on businesses</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 12</div>
+          <div class="gen-count">&#10003; Built — Social responsibility &amp; corporate citizenship CSR &amp; CSI</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 12</div>
+          <div class="gen-count">&#10003; Built — Human rights inclusivity &amp; environmental issues</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 12</div>
+          <div class="gen-count">&#10003; Built — Macro environment Business strategies</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 12</div>
+          <div class="gen-count">&#10003; Built — Business sectors &amp; their environments</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 12</div>
+          <div class="gen-count">&#10003; Built — Forms of ownership Success &amp; failure in business</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 12</div>
+          <div class="gen-count">&#10003; Built — Quality of performance</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 12</div>
+          <div class="gen-count">&#10003; Built — Presentations &amp; data responses</div>
+        </div>
+<div class="gen-card">
+          <div class="gen-subject">Business Studies</div>
+          <div class="gen-grades">Grade 12</div>
+          <div class="gen-count">&#10003; Built — The human resources function</div>
         </div>
 <div class="gen-card" style="border-color:rgba(99,102,241,0.3)">
           <div class="gen-subject">History</div>
@@ -4338,6 +4543,16 @@
           <td class="mono">archetype_vetting_records</td>
           <td><span class="status-badge status-built">Built</span></td>
           <td class="muted">Stores Super Admin certification verdicts, pedagogical review notes, and component ratings per topic and seed.</td>
+        </tr>
+<tr>
+          <td class="mono">users/{parentId}/parent_inbox/{messageId}</td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td class="muted">POPIA Section 35 In-App Parent Academic Pulse &amp; structured Teacher/School notice inbox with 1-tap parent acknowledgement receipts (isRead, acknowledged, encouragementReaction), replacing external WhatsApp dependencies.</td>
+        </tr>
+<tr>
+          <td class="mono">schools/{schoolId}/announcements/{announcementId}</td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td class="muted">Institutional school-wide structured parent and department announcements authored by verified School Admins.</td>
         </tr></tbody></table></div></section></div><div id="tab-stack" class="tab-panel"><section><h2>Tech Stack</h2>
           <div class="stack-grid"><div class="stack-card"><h3>Frontend</h3><dl><dt>framework</dt><dd>React 18 (Vite)</dd><dt>language</dt><dd>JSX</dd><dt>styling</dt><dd>Tailwind CSS v4 + Option 1 Dual-Font System (Afacad display headings, system-ui font-sans for workspace/controls, font-mono for numbers/tables/timers; 60-30-10 simulation box color palette); Native Markdown Table Parser in UniversalWorkspace.jsx rendering responsive, styled HTML tables with KaTeX math and monospace numbers</dd><dt>mathRendering</dt><dd>KaTeX</dd><dt>diagramRendering</dt><dd>JSXGraph + Dynamic Circle Geometry Gliders</dd><dt>sotaModalities</dt><dd>AI Blackboard-inspired interactive 3D and dynamic visualizers: CognitiveSidecarDrawer.jsx (slide-out companion panel housing exploratory visual aids: PeriodicTableAid.jsx (118 elements, Bohr shells concentric SVG, Pauling electronegativity heatmap), UnitCircleTrigAid.jsx (Cartesian circle, exact surd ratios, ASTC quadrant rules, dual live sine/cosine waveform traces), BiomolecularStructureAid.jsx (interactive Life Sciences macromolecules with direct Mol* 3D Sidecar launch sidecar://biomolecular-structure-viewer), and relocated 3D Three.js simulations GeometricNets3DViewer.jsx, OrganicChemistry3DViewer.jsx, and ElectrodynamicsMotorViewer.jsx, fully decoupled from question card grading), DiagramRenderer.jsx circle gliders (dynamic theorem proofs), CircuitModalityRenderer.jsx (interactive SVG circuit schematic with series/parallel resistors, cells, meters, switches, and component inspection), PunnettSquareModalityRenderer.jsx (interactive 2x2 genetics cross grid with gamete headers, offspring genotypes, and phenotypic ratio breakdowns), BioDiagramModalityRenderer.jsx (interactive biological cell cytology &amp; anatomy schematic with pin labeling A, B, C, D and structure inspector), and FbdModalityRenderer.jsx (interactive Free Body Diagram vector coordinate canvas with normal force, gravitational weight, friction, and applied force vectors); Accounting/EMS Ledger Modality Renderer with [📖 Reveal Expected Answers] model answer toggle and [📖 View Full Memorandum] worked solution viewer; 100% Heart Standard (Rule 0d-14) compliance across all 29 Approach A scientific, anatomical, histological, chemical apparatus, astronomy/particle, atomic/molecular, mechanical/electrodynamics, geological, and architectural floor-plan diagrams (Milestones 1–9: human_heart, alveolus_gas_exchange, digestive_system, intestinal_villus, human_nephron, human_eye, human_ear, endocrine_system, male_reproductive, female_reproductive, meiosis_crossing_over, plant_cell, animal_cell, mitosis_stages, plant_leaf, distillation_apparatus, titration_apparatus, galvanic_cell, solar_system_earth_space, particle_model, atomic_bohr_structure, chemical_bonding_molecules, electrolytic_cell_apparatus, gas_evolution_rate_apparatus, pulley_incline_masses_system, ac_dc_generator_motor_apparatus, hydraulic_gears_belt_pulley, earth_lithosphere_layers, architectural_floor_packaging_plan) with unlabeled Textbook Master and NSC Exam Stipple plates in public/diagrams/, zero geometric SVG clipart, visually calibrated 600x480 pin coordinates, deterministic subskill cycling, and grade_mask scope isolation; Category B (Milestones 10–13: Mathematics Gr 7–12, Technical Mathematics Gr 10–12, Mathematical Literacy Gr 10–12, Physical Sciences Gr 10–12, and EMS/Business Studies Gr 7–12) 100% matching and exceeding GeoGebra and Desmos quality via GeoGebraGeometryRenderer.jsx, FunctionGraph.jsx, StatsAndFinancialGraphRenderer.jsx, and PhysicsAndEconomicsGraphRenderer.jsx (multi-curve Cartesian plotting, stationary/inflection landmarks, Argand complex plane, numerical integration trapezoidal strips, Ogives with quartile drop-lines, 5-number Box-and-Whisker summaries, least-squares scatter regressions, compound interest timelines, 3-event Venn diagrams, and kinematics motion graphs)</dd><dt>bundler</dt><dd>Vite</dd><dt>progressionLifecycle</dt><dd>Intentional 4-stage progression architecture: 0. Diagnostic (Required at 0% baseline; 3-question cognitive cluster probe: Foundations -&gt; Operations -&gt; Synthesis across all grades/subjects concluding in Diagnostic Calibration Complete Debrief with calibrated score and deliberate [Proceed to Target Stage -&gt;] action button) -&gt; 1. Scaffold (Guided 3-tier hints + SimuLearn vector worked solution replays; decoupled compact Exam Guidelines &amp; Criteria pill toggle) -&gt; 2. Practice (Unassisted, unlocks &gt;=60%; crossing 80% mastery triggers Exam Mode Unlocked Milestone Card offering learner autonomy between [Start Timed Exam ⏱️] and [Keep Practicing at My Own Pace 🔁] with zero forced countdown anxiety) -&gt; 3. Exam Mode (Formal timed assessment with 10-min countdown, unlocks &gt;=80% Level 7); Compact 1-line horizontal Topic Mastery strip in UniversalWorkspace.jsx; Post-Exam Triage Engine strictly gated to formal assessment failures; Super Admin 1-click progression reset to 0% baseline (resetAllProgress); Super Admin Independent vs. Institutional Learner Enrolment Switcher.</dd><dt>onboardingAndTrial</dt><dd>Chronological Multi-Stakeholder Institutional Architecture (School Registration 1st -&gt; Super Admin Clearance 2nd -&gt; Teacher Onboarding 3rd -&gt; Learner Registration 4th -&gt; Teacher Roster Review 5th -&gt; Parent Pulse 6th -&gt; School Admin SASAMS Mark Ledger 7th): 1) School Admin dynamically registers institution (e.g. Westville High School, EMIS 500124892, Bulk Prepaid license) generating Faculty Passcodes (WHS-TEACH-2026), single-use Grade 10 Master Passkeys (WHS-GR10-8421 through 8426), and uploads genuine Access Bank electronic funds transfer POP receipt (WHS-BULK-2026) creating pending_payments record, 2) Super Admin reviews and approves institutional bulk payment (btn-approve-payment-365d) granting 365-day clearance, 3) Teachers onboard with Faculty Passcode auto-binding to school and inheriting departmental rosters (ACC10A, EMS9Q1), 4) School-Linked learners register with Master Passkey waiving individual payment and self-allocating subjects/teachers in SubjectEnrollmentModal.jsx, 5) Teachers exercise roster authority and progress tracking, 6) Parents review Sunday Academic Pulse, 7) School Admins monitor ATP pacing and export official SASAMS CSV mark ledgers. Includes POPIA Section 35 compliance and independent learner EFT/free-trial journeys.</dd><dt>pwa</dt><dd>vite-plugin-pwa &amp; custom Service Worker fundile-v2 with development isolation in index.html (unregisters stale dev SWs and purges cache on localhost/LAN 192.168.x to prevent mobile LAN cache poisoning; enables full Workbox/sw.js offline caching in production)</dd><dt>pwaAssets</dt><dd>public/manifest.json, public/sw.js, pwa-192x192.png, pwa-256x256.png, pwa-512x512.png, pwa-maskable-192x192.png, pwa-maskable-512x512.png, apple-touch-icon.png, favicon.svg, fundile-favicon.svg, favicon.ico (VS Code style 100% transparent floating gold graduation cap with zero background box for desktop shortcuts, taskbar pins, title bars, and browser tabs; maskable icons reserved for Android adaptive system cropping)</dd><dt>navigation</dt><dd>Option A Desktop Command Rail (DesktopCommandRail.jsx) with smooth complete collapse to w-0, hierarchical mutually-exclusive accordions for Self-Paced Learning and School Classwork, central rotation reel with luminous jewel tone pills and springy genie bloom animation; 100% UI and structural parity between Browser Desktop and Desktop App (isStandaloneApp()), rendering unified Header and DesktopCommandRail on both; Decluttered Mobile WebAPK with Zero-Bounce Native Mobile Scroll Architecture (MobileWebApkView.jsx: header ribbon moves inside scroll container, eliminating flexbox height transitions that triggered resonant touch-drag displacement and scroll-anchoring oscillations; Sub-Header Topic Pill and category section headers pin cleanly via sticky top-0 z-20 at 120 FPS native compositor speed; bottom rail Desk button smoothly scrolls to top on re-tap); Unified Single-Switcher Architecture (removed redundant crammed mode pill from header ribbon, standardizing on the ergonomic Desk Switcher positioned in the one-handed thumb zone below the student profile card with real-time badge counters '2 Due' / '5 Active' and data-testid='mob-mode-classwork' / 'mob-mode-self-paced'; disambiguated data-testid='tab-desk' strictly to the bottom rail); FundileLogo branding and single prominent student avatar on Today's Desk (eliminating duplicate ribbon profile avatar when on desk; removed legacy temporal greetings and redundant gamification clutter '1d 🔥' / '⚡ Mastery Track' in strict alignment with desktop DNA); Inverted mobile subject card hierarchy making Subject &amp; Grade primary/bold and Topic a secondary subtitle; Dynamic iPhone 16 Pro Max 440 × 956 reference viewport simulation on landing page HeroSimulation and ParentSimulation (with dynamic window detection adapting to user device screens); reactive cross-device enrolled subject sync via studentStore.getEnabledSubjects() and setEnabledSubjects() with dynamic active badge counts, [⚙️ Manage Subjects] modal triggers, clean enrolled-subject bottom rail, and dynamic phase-enrolled subjects styled with subjectPalette.js tokens in Today's Desk; Unified routing from both rail clicks and horizontal Today's Desk reel directly to the Start/Continue Session card island; Right-anchored slide-out Profile &amp; Settings Drawer (UserProfileModal.jsx) with authentic Super Admin 6-button Grade Switcher (Gr 7 to Gr 12), Super Admin Enrolment Type Switcher, and Super Admin Progress Reset; Centralized navigationHistoryService.js synchronizing PWA/WebAPK modal states; permanently pinned fixed bottom navigation rail on mobile; SubjectManagerModal for Phase subject enrollment management; Session rehydration &amp; resumption engine (studentStore activeSession + resilient dual-layer sessionStorage and localStorage in-progress drafts for 2D ledgers and KaTeX math inputs with real-time online/offline indicators and re-sync) restoring exact subject, topic, and entered steps across desktop PWA, mobile WebAPK, and browser.</dd><dt>subjectPalette</dt><dd>Shopify-inspired centralized theme tokens (src/theme/subjectPalette.js) calibrated for high visual vibrancy, WCAG AA compliance (&gt;=4.5:1 on white and soft tints), harmonious with brand anchors #13519C blue and #FF9100 orange</dd><dt>parentDualUse</dt><dd>Household Dual-Use Single-Account Architecture: Enables parents to host multiple learner profiles (Grades 7–12) with zero student email addresses required. Includes 1-click [🎒 Launch Learner Workspace] from ParentDashboard, dynamic role/state switching in App.jsx retaining parent billing/auth, and persistent [👨‍👩‍👧 Return to Guardian Portal] top header ribbon.</dd><dt>mockEnvironment</dt><dd>Institutional scale test harness (src/data/mock/): Westville High School (360 Named Students across Grades 7–12 across 24 class sections), 100 Named Independent Homeschool Students across Grades 7–12, 60 Faculty Members (Principal, Deputy, 9 HODs, 49 Educators), 330 Parents with cross-grade sibling linking, and 1-click PersonaSwitcherModal.jsx testing cockpit</dd><dt>entryPoint</dt><dd>src/main.jsx</dd><dt>mainApp</dt><dd>src/App.jsx</dd><dt>offlineSemanticGrading</dt><dd>Two-tier hybrid semantic grading engine: Tier 1 executes 0ms local offline Porter stemmer + synonym cluster evaluation; Tier 2 queues paraphrased answers for background sync to affordable LLM evaluation (gemini-flash-lite / gemma-2-2b-it) upon online reconnection.</dd></dl></div>
 <div class="stack-card"><h3>Backend</h3><dl><dt>framework</dt><dd>FastAPI ASGI / Flask WSGI</dd><dt>language</dt><dd>Python 3.11+</dd><dt>mathLibrary</dt><dd>SymPy</dd><dt>llmAbstraction</dt><dd>caps-ai-backend/app/services/llm_provider.py</dd><dt>entryPoint</dt><dd>caps-ai-backend/run.py</dd><dt>mainApp</dt><dd>caps-ai-backend/MainApp.py</dd><dt>lanRouting</dt><dd>Auto-detected LAN IP (192.168.x / 10.x) and localhost routing to port 5001 via src/utils/apiBaseUrl.js for real-time mobile cross-device testing</dd><dt>automatedTesting</dt><dd>Unified 4-Pillar Certification Suite (npm run audit:full / scripts/run_system_certification.py): 1. Procedure Tracker SymPy step checker, 2. Monte Carlo 100-generator quality auditor (0% meta-curriculum jargon), 3. 4-persona BKT adaptive progression simulator with circuit breakers, 4. 141-button interactive UI crawler. Generates fundile-system-audit-report.html; Zero-Theater Playwright E2E Architecture (e2e/E2E_CONTRACT.md &amp; scripts/audit_e2e_specs.py): Rules 0d-1 through 0d-7 Anti-Hollywood Invariant enforced mechanically across all 39 specs with 0 violations (zero silent skips via isVisible, zero mid-test backdoor database writes, zero phantom selectors, zero persona query spoofing); Rule 0d-8 Holistic Cross-Spec Pre-Flight Gate (npm run test:audit / scripts/run_audit_pipeline.js): Enforces 5-tier pre-flight checks (0. Generator preservation audit with 288/288 intact, 1. Mechanical purity with 0 violations across 39 specs, 1b. Central Diagram Registry contract audit verifying 58 certified archetypes and 7 visual aids covering 52/52 essential curriculum topics, 1c. Complete diagrams.md 386-item coverage gate verifying 386/386 items mapped across 116 master components, 2. Full 36-file Playwright test discovery with 520 tests, 3. Live 127.0.0.1:5173 headless DOM mount smoke check) ensuring zero cross-spec regressions; Standardized 3-Layer Science Diagram Visual Inspection Suite (e2e/visual/all_science_diagrams_3layer.spec.js / npm run test:science-diagrams:headed): 100% certified 23/23 science diagram archetypes across Senior Phase (Grades 7–9) and FET Phase (Grades 10–12) Natural Sciences, Life Sciences, and Physical Sciences rendering with strict 3-layer architecture (canonical SVG canvas viewBox 0 0 600 480, horizontal elbow collision-free callout pins A-D, locked view badge, anti-leak contract, interactive autopilot HUD with Spacebar inspection pause); Rules 0d-9 (Responsive Visibility &amp; Strict :visible Union Invariant), 0d-10 (Multi-Card Clearance Desk Scoping Invariant), 0d-11 (Resilient Profile Upsert &amp; Authentic South African Banking POP Standard); Invariant 0d-12 (Systematic Cross-Grade &amp; Cross-Subject Generalization Invariant / Anti-Whack-A-Mole Law); Invariant A (Grade-Bound Cross-Grade Bleed Prevention: asserts Grade &lt; 12 questions never leak into Matric complex numbers, Argand plane, or polar form; Life Sciences Grades 10–11 decoupled from Matric genetics); Invariant B (Multi-Part Question &amp; Input Parity: asserts N-part questions render at least N distinct labeled input boxes data-testid='input-math-answer-part-${idx}' with keypad focus routing and independent sub-part grading in evaluation_service.py); Invariant C (Live UI Default-Topic Verification: asserts active topic scope in header ribbon matches authentic Term 1 syllabus); Two-Tier 30-Track Curriculum &amp; Archetype Matrix Evaluation Suite (e2e/curriculum_matrix/grade07_senior_matrix.spec.js through grade12_fet_matrix.spec.js, e2e/curriculum_matrix/helpers/matrixRunner.js, and e2e/curriculum_matrix/helpers/modalityAnswerDriver.js): Certified 100% pass rate (30/30 Subject-Grade tracks, 476/476 curriculum topics, 1,252 live evaluation records); High-Volume Deterministic BKT Adaptive Progression &amp; Curriculum Dossier Pipeline (npm run test:bkt-dossiers / e2e/curriculum_matrix/bkt_dossier_pipeline.spec.js, e2e/curriculum_matrix/helpers/bktDossierWriter.js, caps-ai-backend/app/services/bkt_dossier_service.py): 100% deterministic (0 LLM tokens) high-volume curriculum audit executing 50 Practice questions + 3 complete Exams (15 exam questions) + 3 Diagnostic questions + 6 Scaffold/Elementary Micro-Drill questions across 3 student performance personas (high-performing, medium-performing, low-performing) across all 476 curriculum topics (Grades 7–12, 30 Subject-Grade tracks), certified 100% pass rate (30/30 test tracks passed in 2.6m, 1,428 chronological BKT Markdown dossiers in playwright-test/Gr{X}/{Subject}/{topic}_{performance-level}.md, 99,960 questions generated, 100.00% worked solution extraction across SymPy canonical graphs and sub-parts, 0 missing MCQ options, 0 truncated solutions, 0 double braces, automated clean-slate deletion before execution); Topic Scope &amp; Subscription Gating Specification (e2e/engine/05_topic_scope_and_term_gating.spec.js); Real-Time Cognitive Audit Ledger (e2e/helpers/cognitiveAuditLogger.js): Exports reports/cognitive_audit/question_input_eval_log.json, question_input_eval_log.html, and test-results/cognitive-audit/cognitive_audit_summary.md; Certified 11-Participant Multi-Subject Real-World Test Suite (Set 1 through Set 11); Authentic Access Bank Vector PDF Generator (scripts/generate_authentic_pop_pdf.py); Firebase Admin SDK Targeted Pre-Flight Purge (scripts/purge_test_user_admin.py); Decoupled 4-Domain Testing Architecture (e2e/journeys/, e2e/cockpits/, e2e/engine/, e2e/visual/); Sequential Single-Window Lifecycle &amp; On-Demand Interactive Pause (scripts/run_interactive_e2e.js &amp; e2e/helpers/autopilotHud.js).; Rule 0d-13 (Zero-Bundling &amp; Authoritative Curriculum Manifest Invariant): Single-source-of-truth strict manifest lookup table in caps_term_registry_data.json loaded into memory, eliminating dual registries and regex guessing across all 476 topics; Semantic Relevance Gate (scripts/audit_semantic_relevance.py &amp; scripts/audit_playwright_dossiers.py) asserting 0 cross-subject vocabulary leaks and 100% domain grounding against curriculum_docs_auto/.</dd></dl></div>

@@ -31,9 +31,9 @@ export default defineConfig({
       includeAssets: ['favicon.ico', 'favicon.svg', 'fundile-favicon.svg', 'robots.txt', 'pwa-192x192.png', 'pwa-256x256.png', 'pwa-512x512.png', 'pwa-maskable-192x192.png', 'pwa-maskable-512x512.png', 'apple-touch-icon.png'],
       manifestFilename: 'manifest.json',
       manifest: {
-        name: 'Fundile Curriculum-Aligned Learning Assistant',
+        name: 'Fundile — Personal Learning Management System',
         short_name: 'Fundile',
-        description: 'Authentic CAPS-Aligned Adaptive Learning for South African High School Students',
+        description: '100% Aligned with South African National Curriculum Standards for Grades 7–12',
         theme_color: '#13519C',
         background_color: '#13519C',
         display: 'standalone',
@@ -86,6 +86,17 @@ export default defineConfig({
               expiration: {
                 maxEntries: 40,
                 maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+            },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/diagrams/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'diagrams-plates-cache-v1',
+              expiration: {
+                maxEntries: 120,
+                maxAgeSeconds: 60 * 60 * 24 * 90,
               },
             },
           },

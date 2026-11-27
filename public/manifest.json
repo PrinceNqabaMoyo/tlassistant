@@ -1,7 +1,7 @@
 {
   "short_name": "Fundile",
-  "name": "Fundile Curriculum-Aligned Learning Assistant",
-  "description": "Authentic CAPS-Aligned Adaptive Learning for South African High School Students",
+  "name": "Fundile — Personal Learning Management System",
+  "description": "100% Aligned with South African National Curriculum Standards for Grades 7–12",
   "icons": [
     {
       "src": "/pwa-256x256.png",

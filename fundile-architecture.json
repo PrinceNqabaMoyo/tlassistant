@@ -2,8 +2,8 @@
   "_meta": {
     "app": "Fundile",
     "tagline": "Adaptive learning aligned with South African National Curriculum Standards for Grades 7\u201312",
-    "lastUpdated": "2026-11-16",
-    "version": "0.9.38",
+    "lastUpdated": "2026-11-27 12:30:00 UTC",
+    "version": "0.9.46",
     "maintainedBy": "owner",
     "updateProtocol": "Update this file when a layer, service, route, data model, or external dependency is added or its build status changes. Do NOT update for internal function changes or bug fixes.",
     "agentInstruction": "Read this file at session start to understand the full system. Do not ask the owner to explain the architecture \u2014 it is here. Cross-reference planning documents for detail on planned items."
@@ -179,6 +179,8 @@
         "DesktopCommandRail.jsx",
         "SubjectManagerModal.jsx",
         "TodaysDeskView.jsx",
+        "PromptMarkdownRenderer.jsx",
+        "WorkspaceVerdictAndMemo.jsx",
         "caps_term_curriculum_registry.py",
         "exam_engine.py",
         "GeometricNets3DViewer.jsx",
@@ -189,7 +191,14 @@
         "authenticDiagnosticBank.js",
         "audit_generators_preservation.py",
         "PostExamTriageModal.jsx",
-        "telemetryBuffer.js"
+        "telemetryBuffer.js",
+        "parentPulseService.js",
+        "ParentPulseInbox.jsx",
+        "ParentModals.jsx",
+        "TeacherParentNoticeModal.jsx",
+        "SchoolParentBroadcastPanel.jsx",
+        "WorkspaceSimuLearnShowcase.jsx",
+        "simuLearnScenesData.jsx"
       ],
       "dependsOn": [
         "A"
@@ -449,7 +458,11 @@
         "grade": "10",
         "files": [
           "caps-ai-backend/app/utils/grade10_business_studies/"
-        ]
+        ],
+        "status": "built",
+        "topics_count": 19,
+        "archetypes_count": 950,
+        "note": "All 19 Grade 10 Business Studies topics across Terms 1 to 4 aligned 100% with South African National Curriculum Standards. All 19 topics verified to have >=50 distinct semantic archetypes each (950 total subskills), 0 synthetic shims, 0 diagram leaks, and high seed entropy. Terms 1, 2, 3, and 4 are 100% COMPLETE (Batch 12 PASS)."
       },
       {
         "subject": "Business Studies",
@@ -2123,6 +2136,489 @@
           "caps-ai-backend/app/utils/grade12_physical_sciences/acids_bases_archetypes_01_25.py",
           "caps-ai-backend/app/utils/grade12_physical_sciences/acids_bases_archetypes_26_50.py"
         ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "10",
+        "topic": "Understanding business plans & implications",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade10_business_studies/term_3/business_plans_common.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_3/business_plans_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_3/business_plans_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_3/business_plans_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "10",
+        "topic": "Contracts",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade10_business_studies/term_3/contracts_common.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_3/contracts_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_3/contracts_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_3/contracts_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "10",
+        "topic": "Entrepreneurial qualities",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade10_business_studies/term_2/entrepreneurial_qualities_common.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_2/entrepreneurial_qualities_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_2/entrepreneurial_qualities_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_2/entrepreneurial_qualities_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "10",
+        "topic": "Business functions & the activities of business",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade10_business_studies/term_1/business_functions_common.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_1/business_functions_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_1/business_functions_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_1/business_functions_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "10",
+        "topic": "Presentation of business information",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade10_business_studies/term_3/presentation_common.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_3/presentation_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_3/presentation_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_3/presentation_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "10",
+        "topic": "Self management",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade10_business_studies/term_4/self_management_common.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_4/self_management_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_4/self_management_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_4/self_management_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "10",
+        "topic": "Relationships & team performance",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade10_business_studies/term_4/relationships_team_performance_common.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_4/relationships_team_performance_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_4/relationships_team_performance_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade10_business_studies/term_4/relationships_team_performance_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 1,
+        "topic": "Influencies on business environments",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/influences_on_business_environments_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/influences_on_business_environments_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/influences_on_business_environments_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/influences_on_business_environments_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 1,
+        "topic": "The challenges of the business environments",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/the_challenges_of_the_business_environments_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/the_challenges_of_the_business_environments_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/the_challenges_of_the_business_environments_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/the_challenges_of_the_business_environments_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 1,
+        "topic": "Adapting to challenges in the business environment",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/adapting_to_challenges_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/adapting_to_challenges_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/adapting_to_challenges_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/adapting_to_challenges_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 1,
+        "topic": "Contemporary socio economic factors & businesses",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/socio_economic_issues_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/socio_economic_issues_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/socio_economic_issues_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/socio_economic_issues_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 1,
+        "topic": "Avenues of acquiring businesses",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/avenues_of_acquiring_businesses_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/avenues_of_acquiring_businesses_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/avenues_of_acquiring_businesses_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/avenues_of_acquiring_businesses_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 2,
+        "topic": "Creative thinking & problem solving",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/creative_thinking_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/creative_thinking_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/creative_thinking_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/creative_thinking_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 1,
+        "topic": "Business sectors",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/business_sectors_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/business_sectors_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/business_sectors_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/business_sectors_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 1,
+        "topic": "Benefits of a company over other forms of ownership",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/benefits_of_a_company_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/benefits_of_a_company_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/benefits_of_a_company_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_1/benefits_of_a_company_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 2,
+        "topic": "Stress crisis & change management",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/stress_crisis_change_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/stress_crisis_change_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/stress_crisis_change_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/stress_crisis_change_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 2,
+        "topic": "Ethics and professionalism",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/professionalism_and_ethics_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/professionalism_and_ethics_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/professionalism_and_ethics_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/professionalism_and_ethics_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 3,
+        "topic": "Transformation of a business plan into an action plan",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/business_plan_transformation_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/business_plan_transformation_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/business_plan_transformation_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/business_plan_transformation_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 3,
+        "topic": "A business venture based on a business plan",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/start_business_venture_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/start_business_venture_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/start_business_venture_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/start_business_venture_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 2,
+        "topic": "The marketing function",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/marketing_function_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/marketing_function_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/marketing_function_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/marketing_function_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 2,
+        "topic": "The production function",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/production_function_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/production_function_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/production_function_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_2/production_function_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 3,
+        "topic": "Presentation of business information",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/presentation_of_information_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/presentation_of_information_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/presentation_of_information_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/presentation_of_information_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 3,
+        "topic": "Introduction to the human resources function",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/human_resources_function_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/human_resources_function_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/human_resources_function_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/human_resources_function_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 4,
+        "topic": "Assessment of enterpreneural qualities in business",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/entrepreneurial_assessment_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/entrepreneurial_assessment_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/entrepreneurial_assessment_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/entrepreneurial_assessment_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 4,
+        "topic": "Team dynamics & conflict management",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_4/team_dynamics_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_4/team_dynamics_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_4/team_dynamics_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_4/team_dynamics_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "11",
+        "term": 3,
+        "topic": "Citizenship & responsibilities",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/citizenship_responsibilities_common.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/citizenship_responsibilities_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/citizenship_responsibilities_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade11_business_studies/term_3/citizenship_responsibilities_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "12",
+        "term": 1,
+        "topic": "Impact of recent legislation on businesses",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade12_business_studies/term_1/impact_of_legislation_common.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_1/impact_of_legislation_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_1/impact_of_legislation_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_1/impact_of_legislation_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "12",
+        "term": 3,
+        "topic": "Social responsibility & corporate citizenship CSR & CSI",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/social_responsibility_csr_csi_common.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/social_responsibility_csr_csi_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/social_responsibility_csr_csi_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/social_responsibility_csr_csi_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "12",
+        "term": 3,
+        "topic": "Human rights inclusivity & environmental issues",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/human_rights_inclusivity_common.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/human_rights_inclusivity_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/human_rights_inclusivity_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/human_rights_inclusivity_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "12",
+        "term": 1,
+        "topic": "Macro environment Business strategies",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade12_business_studies/term_1/macro_environment_strategies_common.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_1/macro_environment_strategies_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_1/macro_environment_strategies_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_1/macro_environment_strategies_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "12",
+        "term": 2,
+        "topic": "Business sectors & their environments",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade12_business_studies/term_2/business_sectors_environments_common.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_2/business_sectors_environments_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_2/business_sectors_environments_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_2/business_sectors_environments_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "12",
+        "term": 3,
+        "topic": "Forms of ownership Success & failure in business",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/forms_of_ownership_success_common.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/forms_of_ownership_success_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/forms_of_ownership_success_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/forms_of_ownership_success_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "12",
+        "term": 2,
+        "topic": "Quality of performance",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade12_business_studies/term_2/quality_of_performance_common.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_2/quality_of_performance_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_2/quality_of_performance_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_2/quality_of_performance_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "12",
+        "term": 3,
+        "topic": "Presentations & data responses",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/presentation_data_responses_common.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/presentation_data_responses_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/presentation_data_responses_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_3/presentation_data_responses_generator.py"
+        ]
+      },
+      {
+        "subject": "Business Studies",
+        "grade": "12",
+        "term": 3,
+        "topic": "The human resources function",
+        "status": "built",
+        "archetypesCount": 50,
+        "files": [
+          "caps-ai-backend/app/utils/grade12_business_studies/term_1/human_resources_function_common.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_1/human_resources_function_archetypes_01_25.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_1/human_resources_function_archetypes_26_50.py",
+          "caps-ai-backend/app/utils/grade12_business_studies/term_1/human_resources_function_generator.py"
+        ]
       }
     ],
     "planned": [
@@ -2365,7 +2861,7 @@
       {
         "name": "prerequisite_tree",
         "file": "caps-ai-backend/app/services/prerequisite_tree.py",
-        "responsibility": "Cross-grade prerequisite dependency graph (Grade 12 -> Grade 7) for Mathematics, Commercial Sciences (EMS/Accounting), and Natural/Physical Sciences. Powers adaptive cross-grade regression and prerequisite diagnostic banners."
+        "responsibility": "Cross-grade prerequisite dependency graph and adaptive descent engine for all 458 curriculum topics (Grades 7\u201312) with canonical node IDs, intra-topic foundation subskill retrieval (MV-6), and cross-subject horizontal bridges (MV-8)."
       },
       {
         "name": "hourly_sync_deploy",
@@ -2395,6 +2891,35 @@
         "path": "scripts/audit_diagram_registry.py",
         "description": "Pre-flight audit gate validating curriculum grounding, renderer component existence, required field consumption, and evidence links",
         "status": "built"
+      },
+      {
+        "name": "exam_engine",
+        "description": "Stratified K/R/C/P exam assembly engine enforcing calendar constraints (term <= selected_term), 100% hint-free exam items, diagnostic baseline calibrations, and dynamic post-exam triage report generation with 3-step cognitive repair sequence.",
+        "filePath": "caps-ai-backend/app/services/exam_engine.py",
+        "status": "built",
+        "tested": true
+      },
+      {
+        "name": "archetype_quality_auditor",
+        "description": "Unified 23,000+ Archetype Quality Auditor enforcing inventory, semantic structural integrity, answer correctness (strong SymPy/ledger + weak MCQ consistency), memo quality contracts, and cloud-API LLM coherence judge.",
+        "filePath": "scripts/audit_23k_quality.py",
+        "status": "built",
+        "tested": true
+      },
+      {
+        "name": "curriculum_concept_graph",
+        "file": "caps-ai-backend/app/data/curriculum_concept_graph.json",
+        "responsibility": "Authoritative 458-topic Concept Knowledge Graph DAG with 1,832 intra-topic K/R/C/P prerequisite clusters (MV-6), 402 vertical prerequisite descent edges (G_target < G_source), and 316 horizontal bridges. Wired into prerequisite_tree.py and adaptive_progression.py (MV-8)."
+      },
+      {
+        "name": "hint_system_specification",
+        "file": "hint_system_specification.md",
+        "responsibility": "Canonical 3-tier deterministic hint specification enforcing T1 Clue -> T2 Rule -> T3 Method steps, eliminating memorandum spoilers and answer leaks prior to student submission."
+      },
+      {
+        "name": "quality_audit_engine_23k",
+        "file": "scripts/audit_23k_quality.py",
+        "responsibility": "Comprehensive quality audit engine certifying semantic integrity, answer correctness (strong SymPy/ledger + weak round-trip grader), memorandum contracts, and SimuLearn Tier B multi-frame visual synthesis across all 458 topics."
       }
     ],
     "planned": []
@@ -3610,6 +4135,14 @@
       {
         "collection": "archetype_vetting_records",
         "description": "Stores Super Admin certification verdicts, pedagogical review notes, and component ratings per topic and seed."
+      },
+      {
+        "collection": "users/{parentId}/parent_inbox/{messageId}",
+        "description": "POPIA Section 35 In-App Parent Academic Pulse & structured Teacher/School notice inbox with 1-tap parent acknowledgement receipts (isRead, acknowledged, encouragementReaction), replacing external WhatsApp dependencies."
+      },
+      {
+        "collection": "schools/{schoolId}/announcements/{announcementId}",
+        "description": "Institutional school-wide structured parent and department announcements authored by verified School Admins."
       }
     ],
     "planned": []
@@ -4114,8 +4647,8 @@
       "sizeKB": 12.4
     }
   ],
-  "lastUpdated": "2026-11-16T11:15:34.864134+00:00",
-  "version": "0.9.38",
+  "lastUpdated": "2026-11-27T12:30:00+02:00",
+  "version": "0.9.46",
   "diagramArchetypesCatalog": {
     "totalDiagramMasters": 47,
     "totalCurriculumTracksTested": 55,

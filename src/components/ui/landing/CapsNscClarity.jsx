@@ -1,10 +1,9 @@
 import React from 'react';
 import { ArrowRight, ArrowDown } from 'lucide-react';
-import { CAPS_NSC } from '../../../app/constants/landingCopy';
+import { NATIONAL_CURRICULUM_ALIGNMENT } from '../../../app/constants/landingCopy';
 
-// The trust centrepiece: dissolves the "IEB/SACAI teach a different curriculum"
-// myth with the accurate frame — CAPS (one curriculum) → DBE/IEB/SACAI (exam
-// styles) → one NSC (Umalusi-assured). Wording lives in landingCopy.js.
+// Dissolves the "independent schools teach a different curriculum" myth with the
+// accurate South African National Curriculum foundation frame.
 const CapsNscClarity = ({ isLightPalette }) => {
     const heading = isLightPalette ? 'text-slate-950' : 'text-white';
     const body = isLightPalette ? 'text-slate-600' : 'text-slate-300';
@@ -16,24 +15,24 @@ const CapsNscClarity = ({ isLightPalette }) => {
         ? 'rounded-2xl border border-sky-100 bg-slate-50 px-4 py-3 text-center'
         : 'rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-center';
 
-    const { flow, table } = CAPS_NSC;
+    const { flow, table } = NATIONAL_CURRICULUM_ALIGNMENT;
 
     return (
         <div className="mt-24">
             <div className="max-w-3xl">
-                <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#FFD166]">{CAPS_NSC.eyebrow}</p>
+                <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#FFD166]">{NATIONAL_CURRICULUM_ALIGNMENT.eyebrow}</p>
                 <h2 className={`mt-4 text-4xl font-bold tracking-tight sm:text-5xl ${heading}`} style={{ fontFamily: 'Afacad, sans-serif' }}>
-                    {CAPS_NSC.title}
+                    {NATIONAL_CURRICULUM_ALIGNMENT.title}
                 </h2>
-                <p className={`mt-5 text-lg leading-8 ${body}`}>{CAPS_NSC.intro}</p>
+                <p className={`mt-5 text-lg leading-8 ${body}`}>{NATIONAL_CURRICULUM_ALIGNMENT.intro}</p>
             </div>
 
             {/* "Did you know" highlight band */}
             <div className={`mt-8 rounded-[28px] border px-6 py-5 ${isLightPalette ? 'border-[#FF9100]/30 bg-[#FF9100]/8' : 'border-[#FF9100]/35 bg-[#FF9100]/12'}`}>
-                <p className={`text-lg font-semibold leading-8 ${heading}`}>{CAPS_NSC.didYouKnow}</p>
+                <p className={`text-lg font-semibold leading-8 ${heading}`}>{NATIONAL_CURRICULUM_ALIGNMENT.didYouKnow}</p>
             </div>
 
-            {/* CAPS -> three bodies -> one NSC flow */}
+            {/* National foundation -> three school contexts -> Senior Certificate readiness */}
             <div className={`mt-10 ${card}`}>
                 <div className="grid items-center gap-4 lg:grid-cols-[0.9fr_auto_1.4fr_auto_0.9fr]">
                     <div className={`${chip} h-full`}>
