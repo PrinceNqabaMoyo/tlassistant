@@ -731,28 +731,27 @@ def builder_08_axial_vs_appendicular_skeleton_classification(
     diag_spec, pin_letter, target_data = _build_skeleton_curated_diagram_spec(
         seed, "cervical_vertebrae", "08_axial_vs_appendicular_skeleton_classification"
     )
+    region_focus = r.choice(["cervical neck column", "upper midline axis", "superior vertebral segment"])
     prompt = (
-        "In the accompanying human skeletal anatomical plate, callout pins indicate various skeletal divisions. "
-        "The 206 bones of the adult skeleton are categorized into the **axial skeleton** (80 bones) and the **appendicular skeleton** (126 bones). "
-        "Which classification accurately assigns the major human bones to these two primary divisions?"
+        f"Refer to the human osteology specimen plate where callout pin **{pin_letter}** marks the {region_focus} (Structure {pin_letter}). "
+        "How does anatomical classification separate the central longitudinal core framework from the limb-and-girdle system?"
     )
     correct = (
-        "Axial skeleton: Skull (cranium, facial bones), vertebral column, sternum, and ribs (12 pairs); "
-        "Appendicular skeleton: Pectoral girdle (clavicles, scapulae), upper limbs (humerus, radius, ulna, carpals, metacarpals, phalanges), "
-        "pelvic girdle (hip bones), and lower limbs (femur, patella, tibia, fibula, tarsals, metatarsals, phalanges)."
+        "Axial division: Cranium, facial elements, vertebral column, sternum, and rib cage (12 pairs); "
+        "Appendicular division: Pectoral girdle (clavicles, scapulae), upper limbs, pelvic coxal girdle, and lower limbs."
     )
     distractors = [
         (
-            "Axial skeleton: Arms, legs, and pelvic girdle; "
-            "Appendicular skeleton: Skull, spinal cord, and brain."
+            "Axial division: Forelimbs, hindlimbs, and pelvic coxal girdle; "
+            "Appendicular division: Cranial vault, spinal cord, and cerebrum."
         ),
         (
-            "Axial skeleton: Only the clavicles and patellae; "
-            "Appendicular skeleton: The cranium, ribs, sternum, vertebral column, and flat breastbone."
+            "Axial division: Exclusively the clavicles and patellar sesamoids; "
+            "Appendicular division: Cranium, rib cage, sternum, and vertebral centra."
         ),
         (
-            "Axial skeleton: The 206 adult bones; "
-            "Appendicular skeleton: Non-living cartilage and ligaments found outside joints."
+            "Axial division: Peripheral phalanges and tarsal clusters; "
+            "Appendicular division: Non-living synovial fluid pockets outside joint capsules."
         ),
     ]
     options = [correct] + distractors

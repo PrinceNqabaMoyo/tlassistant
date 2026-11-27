@@ -782,36 +782,54 @@ def arch_42_effect_of_scaling_dimensions_by_k_on_area(rng: random.Random) -> Dic
 
 def arch_43_calculate_scale_factor_given_ratio_of_areas(rng: random.Random) -> Dict[str, Any]:
     """Given area ratio, find linear scale factor k = sqrt(ratio)."""
-    k = rng.choice([2, 3, 4, 5])
+    k = rng.choice([2, 3, 4, 5, 6])
+    orig_area = rng.randint(12, 35)
     area_ratio = k**2
+    enlarged_area = orig_area * area_ratio
+    w2 = 115 + k * 14
+    h2 = 75 + k * 9
+    svg = (
+        f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 210' width='100%' height='210'>"
+        f"<rect width='420' height='210' fill='#FAF8F3' rx='8'/>"
+        f"<rect x='34' y='72' width='86' height='58' fill='#DBEAFE' stroke='#1D4ED8' stroke-width='2'/>"
+        f"<text x='42' y='105' fill='#1E3A8A' font-size='11' font-weight='bold'>A1 = {orig_area} m²</text>"
+        f"<text x='36' y='150' fill='#334155' font-size='11'>Original Plan</text>"
+        f"<line x1='134' y1='101' x2='176' y2='101' stroke='#0F172A' stroke-width='2'/>"
+        f"<polygon points='176,96 186,101 176,106' fill='#0F172A'/>"
+        f"<text x='140' y='90' fill='#0F172A' font-size='11' font-weight='bold'>× k</text>"
+        f"<rect x='198' y='34' width='{w2}' height='{h2}' fill='#FEF3C7' stroke='#B45309' stroke-width='2'/>"
+        f"<text x='212' y='88' fill='#78350F' font-size='12' font-weight='bold'>A2 = {enlarged_area} m² ({area_ratio} × A1)</text>"
+        f"<text x='198' y='{52 + h2}' fill='#334155' font-size='11'>Enlarged Plan (Area Ratio = {area_ratio})</text>"
+        f"</svg>"
+    )
 
     prompt = (
-        f"When an architect enlarges a house floor plan, the area of the floor plan increases by a factor "
-        f"of **${area_ratio}$**.\n\n"
-        f"By what factor **$k$** were the linear dimensions (length and breadth) multiplied?\n"
-        f"(State the value of $k$)."
+        f"Refer to the scaled layout comparison below. When an architect enlarges an original rectangular layout of area **${orig_area}\\text{{ m}}^2$** to **${enlarged_area}\\text{{ m}}^2$**, "
+        f"the area increases by a factor of **${area_ratio}$**.\n\n"
+        f"By what positive linear scale factor **$k$** were both length and breadth multiplied?\n"
+        f"(State the numerical value of $k$)."
     )
 
     return {
         "subskill": "43_calculate_scale_factor_given_ratio_of_areas",
         "question_text": prompt,
         "prompt": prompt,
-        "diagram_spec": None,
+        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "correct_answer": str(k),
         "sample_answer": f"k = {k}",
         "tolerance": 0.0,
         "marking_schema": [
             {"step": f"State relation: Area ratio = k^2 => k = √(Area ratio)", "marks": 1},
-            {"step": f"Calculate: k = √({area_ratio}) = {k}", "marks": 1},
+            {"step": f"Calculate: k = √({enlarged_area}/{orig_area}) = √({area_ratio}) = {k}", "marks": 1},
         ],
         "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
             {"step": f"State relation: Area ratio = k^2 => k = √(Area ratio)", "marks": 1},
-            {"step": f"Calculate: k = √({area_ratio}) = {k}", "marks": 1},
+            {"step": f"Calculate: k = √({enlarged_area}/{orig_area}) = √({area_ratio}) = {k}", "marks": 1},
         ])) + f"\n\n**Step 2 (Final Answer):**\n{str(k)}",
         "hints": [
             "Because $\\text{Area ratio} = k^2$, take the square root to find the linear scale factor $k$.",
-            'Recall the governing rule, relationship, or classification for calculate scale factor given ratio of areas and write out the setup step.',
-            'Execute the full calculation or structured reasoning for calculate scale factor given ratio of areas, checking units, signs, and Area Perimeter 2D conventions.',
+            f"Area ratio $= {enlarged_area} \\div {orig_area} = {area_ratio}$.",
+            f"Take the positive square root: $k = \\sqrt{{{area_ratio}}}$.",
         ],
         "misconception_tags": ["halved_area_ratio_instead_of_square_root"],
     }

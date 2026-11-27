@@ -115,21 +115,145 @@ ARCHETYPE_BUILDERS = {
     "50_surface_area_and_volume_3d_comprehensive_autopsy": arch_50_surface_area_and_volume_3d_comprehensive_autopsy,
 }
 
+from .geometric_nets_3d_svg import draw_gr7_blender_solid_svg, harden_gr7_net_svg
+
 SUBSKILLS = list(ARCHETYPE_BUILDERS.keys())
+
+_GR7_SAV_BLENDER_SOLIDS: Dict[str, tuple[str, str]] = {
+    "01_cube_surface_area_integer": ("cube", "Cube — Total Surface Area"),
+    "02_cube_surface_area_from_face_area": ("cube", "Cube — Surface Area from Single Face"),
+    "03_cube_edge_from_surface_area": ("cube", "Cube — Edge Length from Surface Area"),
+    "04_cube_open_top_surface_area": ("cube", "Open-Top Cube (5 Square Faces)"),
+    "05_cube_volume_integer": ("cube", "Cube — Cubic Volume"),
+    "06_cube_edge_from_volume": ("cube", "Cube — Edge Length from Volume"),
+    "07_cube_volume_and_surface_area_comparison": ("cube", "Cube — Volume vs Surface Area"),
+    "08_prism_volume": ("rectangular_prism", "Right Rectangular Prism — Volume"),
+    "09_rectangular_prism_volume_from_base_area": ("rectangular_prism", "Rectangular Prism — Base Area × Height"),
+    "10_rectangular_prism_height_from_volume": ("rectangular_prism", "Rectangular Prism — Unknown Height"),
+    "11_rectangular_prism_width_from_volume": ("rectangular_prism", "Rectangular Prism — Unknown Width"),
+    "12_prism_surface_area": ("rectangular_prism", "Right Rectangular Prism — Surface Area"),
+    "13_rectangular_prism_surface_area_open_top": ("rectangular_prism", "Open-Top Rectangular Container (5 Faces)"),
+    "15_count_unit_cubes_in_prism_layer": ("rectangular_prism", "Unit Cube Layers in Rectangular Prism"),
+    "31_word_problem_fish_tank_capacity_litres": ("rectangular_prism", "Rectangular Fish Tank — Capacity"),
+    "32_word_problem_swimming_pool_capacity_m3_litres": ("rectangular_prism", "Rectangular Swimming Pool — Volume"),
+    "33_word_problem_water_tank_rate_of_filling": ("rectangular_prism", "Water Storage Tank — Filling Rate"),
+    "34_word_problem_painting_outer_walls_surface_area": ("rectangular_prism", "Outer Walls Surface Area"),
+    "35_word_problem_packaging_small_boxes_into_carton": ("rectangular_prism", "Packing Small Boxes into Master Carton"),
+    "36_word_problem_gift_wrapping_surface_area": ("rectangular_prism", "Gift Box Wrapping — Total Surface Area"),
+    "37_effect_of_doubling_dimensions_on_volume": ("cube", "3D Solid Scaling — Doubled Edges (Volume)"),
+    "38_effect_of_doubling_dimensions_on_surface_area": ("cube", "3D Solid Scaling — Doubled Edges (Area)"),
+    "39_effect_of_tripling_dimensions_on_volume": ("rectangular_prism", "3D Solid Scaling — Tripled Dimensions"),
+    "40_composite_solid_two_prisms_volume": ("l_shaped_prism", "Composite L-Shaped Two-Prism Solid"),
+    "41_composite_solid_hollow_prism_volume": ("rectangular_prism", "Hollow Rectangular Prism Shell"),
+    "42_liquid_depth_in_rectangular_container": ("rectangular_prism", "Liquid Depth in Rectangular Container"),
+    "47_ratio_of_volumes_two_cubes": ("cube", "Volume Ratio of Scaled Cubes"),
+    "48_ratio_of_surface_areas_two_cubes": ("cube", "Surface Area Ratio of Scaled Cubes"),
+    "49_cost_of_tin_plate_surface_area": ("rectangular_prism", "Sheet-Metal Tin Container Surface Area"),
+}
+
+
+def _enrich_gr7_sav_payload(q: Dict[str, Any], sub: str, eff_seed: int) -> Dict[str, Any]:
+    import re as _re
+    q["subskill"] = sub
+    q.setdefault("grade", 7)
+    q.setdefault("subject", "Mathematics")
+    q.setdefault("topic", "Surface area and volume of 3D objects")
+    q.setdefault("term", 3)
+    p_text = str(q.get("prompt") or q.get("question") or "")
+    w_text = str(q.get("worked_solution") or "")
+    ans_text = str(q.get("correct_answer") or "").strip()
+
+    if q.get("diagram_spec") and isinstance(q["diagram_spec"], dict):
+        if sub in ("16_isometric_cube_svg_volume", "17_isometric_rectangular_prism_svg_sa", "18_isometric_rectangular_prism_svg_volume"):
+            solid_k = "cube" if "cube" in sub else "rectangular_prism"
+            exam_plate = f"/diagrams/blender_3d_{solid_k}_exam_stipple.jpg"
+            glb_model = f"/models/blender_3d_{solid_k}.glb"
+            svg_orig = str(q["diagram_spec"].get("svg") or "")
+            img_bg = f'<image href="{exam_plate}" x="20" y="24" width="280" height="170" preserveAspectRatio="xMidYMid meet" opacity="0.22"/>'
+            svg_enh = _re.sub(
+                r"<svg\b",
+                f'<!-- s:{eff_seed} --><svg data-blender-plate="{exam_plate}" data-model-glb="{glb_model}"',
+                svg_orig,
+                count=1,
+            )
+            svg_enh = _re.sub(r"(<svg[^>]*>)", r"\1" + img_bg, svg_enh, count=1)
+            q["diagram_spec"] = {
+                "kind": "inline_svg",
+                "diagram_role": "context",
+                "blender_plate": exam_plate,
+                "model_glb": glb_model,
+                "svg": svg_enh,
+            }
+        else:
+            q["diagram_spec"] = harden_gr7_net_svg(q["diagram_spec"], eff_seed, p_text + " " + w_text, ans_text)
+    elif sub in _GR7_SAV_BLENDER_SOLIDS:
+        solid_id, hdr = _GR7_SAV_BLENDER_SOLIDS[sub]
+        nums = _re.findall(r"\b\d+\b", p_text)
+        ftr = f"Given Measurement: {nums[0]}" if nums else "3D Mensuration Solid"
+        if ans_text and ftr.lower() == ans_text.lower():
+            ftr = "3D Mensuration Solid"
+        q["diagram_spec"] = draw_gr7_blender_solid_svg(
+            solid_type=solid_id,
+            seed=eff_seed,
+            header_label=hdr,
+            footer_label=ftr,
+            ans_to_mask=ans_text,
+        )
+    return q
 
 
 def generate_question(
     subskill: Optional[str] = None,
     seed: Optional[int] = None,
+    **kwargs: Any,
 ) -> Dict[str, Any]:
-    rng = random.Random(seed) if seed is not None else random.Random()
+    eff_seed = seed if seed is not None else random.randint(1, 1_000_000_000)
+    rng = random.Random(eff_seed)
     if subskill is None or subskill not in ARCHETYPE_BUILDERS:
         subskill = rng.choice(SUBSKILLS)
     builder = ARCHETYPE_BUILDERS[subskill]
-    return builder(rng)
+    return _enrich_gr7_sav_payload(builder(rng), subskill, eff_seed)
 
 
-generate = generate_question
+def generate(
+    count: int = 1,
+    seed: Optional[int] = None,
+    difficulty: str = "medium",
+    mode: str = "compound",
+    subskill: Optional[str] = None,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    eff_base = seed if seed is not None else random.randint(1, 1_000_000_000)
+    rng = random.Random(eff_base)
+    questions: List[Dict[str, Any]] = []
+    target_sub = str(subskill or "").strip().lower()
+
+    if target_sub and target_sub not in ("compound", "all", "mixed", "auto", "default", "none"):
+        matched = None
+        for k in ARCHETYPE_BUILDERS:
+            if target_sub == k.lower() or target_sub in k.lower():
+                matched = k
+                break
+        for i in range(max(1, count)):
+            s_i = eff_base + i * 97
+            r_i = random.Random(s_i)
+            chosen = matched if matched else r_i.choice(SUBSKILLS)
+            q = _enrich_gr7_sav_payload(ARCHETYPE_BUILDERS[chosen](r_i), chosen, s_i)
+            q["difficulty"] = difficulty
+            q["mode"] = mode
+            questions.append(q)
+        return questions
+
+    for i in range(max(1, count)):
+        s_i = eff_base + i * 97
+        r_i = random.Random(s_i)
+        s = SUBSKILLS[(rng.randint(0, len(SUBSKILLS) - 1) + i) % len(SUBSKILLS)]
+        q = _enrich_gr7_sav_payload(ARCHETYPE_BUILDERS[s](r_i), s, s_i)
+        q["difficulty"] = difficulty
+        q["mode"] = mode
+        questions.append(q)
+
+    return questions
 
 # --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
 from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx

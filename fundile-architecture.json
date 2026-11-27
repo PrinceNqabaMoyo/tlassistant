@@ -2,8 +2,8 @@
   "_meta": {
     "app": "Fundile",
     "tagline": "Adaptive learning aligned with South African National Curriculum Standards for Grades 7\u201312",
-    "lastUpdated": "2026-11-27 13:05:00 UTC",
-    "version": "0.9.47",
+    "lastUpdated": "2026-11-27 16:15:00 UTC",
+    "version": "0.9.48",
     "maintainedBy": "owner",
     "updateProtocol": "Update this file when a layer, service, route, data model, or external dependency is added or its build status changes. Do NOT update for internal function changes or bug fixes.",
     "agentInstruction": "Read this file at session start to understand the full system. Do not ask the owner to explain the architecture \u2014 it is here. Cross-reference planning documents for detail on planned items."
@@ -2712,6 +2712,20 @@
       ],
       "referee_status": "PASS (15/15 topics Exit Code 0, 0 GNR, 0 MISSING, 100% seed-varied, Stage D6 0 violations, 100% AST purity)",
       "description": "Final 15 uncommitted 50-archetype topics across Gr 7-12 Mathematics, Mathematical Literacy, and EMS completed with seeded 2D SVG figures, canonical snake_case subskill IDs, and headless Blender 5.2 3D solid plates and GLB companions."
+    },
+    "full_458_topic_50_archetype_catalog_certification": {
+      "status": "built",
+      "unique_topics_certified": 458,
+      "tracks_certified": 30,
+      "final_20_remediated_topics_status": "PASS (20/20 Exit Code 0, 0 GNR, 0 MISSING, 100% seed-varied)",
+      "blender_3d_foundry_topics": [
+        "Gr 7 Geometry of 3D objects (33 Blender subskills)",
+        "Gr 7 Surface area and volume of 3D objects (32 Blender subskills)",
+        "Gr 8 Geometry of 3D objects (32 Blender subskills)",
+        "Gr 8 Surface area and volume of 3D objects (32 Blender subskills)"
+      ],
+      "policy_gate": "Tightened multi-word subject prefix and package parent stem matching in scripts/enforce_coordinator_policy_gate.py",
+      "description": "100% 458/458 unique curriculum topics across all 30 Grade 7-12 subject tracks verified passing validate_topic_50_archetypes.py with >=50 semantic subskills, 0 synthetic shims, seeded 2D/3D/Campbell diagrams, and 100% AST purity."
     }
   },
   "backendServices": {
@@ -4660,8 +4674,8 @@
       "sizeKB": 12.4
     }
   ],
-  "lastUpdated": "2026-11-27T15:05:00+02:00",
-  "version": "0.9.47",
+  "lastUpdated": "2026-11-27T18:15:00+02:00",
+  "version": "0.9.48",
   "diagramArchetypesCatalog": {
     "totalDiagramMasters": 47,
     "totalCurriculumTracksTested": 55,

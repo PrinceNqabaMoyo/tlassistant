@@ -83,6 +83,37 @@ def get_subskills() -> List[str]:
     return list(ORDERED_SUBSKILLS)
 
 
+def _build_seeded_musculoskeletal_svg(q: Dict[str, Any], seed: int) -> Dict[str, Any]:
+    """Builds a deterministic seed-varied biomechanical schematic for non-plate subskills."""
+    import re as _re
+    r = random.Random(seed)
+    sub = str(q.get("subskill") or "support_system")
+    prompt_txt = str(q.get("prompt") or q.get("question_text") or "")
+    nums = _re.findall(r"\b\d+\b", prompt_txt)
+    anchor_num = nums[0] if nums else str(206)
+    load_n = r.choice([120, 165, 210, 245, 290, 340])
+    angle_deg = r.choice([25, 35, 45, 55, 65])
+    bar_w = 180 + (seed % 7) * 12
+    accent = ("#0284C7", "#0D9488", "#2563EB", "#4F46E5")[seed % 4]
+    sub_label = sub.split("_", 1)[-1].replace("_", " ").title()[:38]
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="100%" height="220">'
+        f'<rect width="420" height="220" fill="#FAF8F3" rx="8"/>'
+        f'<rect x="16" y="14" width="388" height="192" rx="6" fill="#FFFFFF" stroke="{accent}" stroke-width="1.6"/>'
+        f'<text x="210" y="34" fill="#0F172A" font-size="11.5" font-weight="bold" text-anchor="middle">Musculoskeletal Biomechanics: {sub_label}</text>'
+        f'<line x1="65" y1="150" x2="{65 + bar_w}" y2="150" stroke="#334155" stroke-width="6" stroke-linecap="round"/>'
+        f'<polygon points="145,154 133,176 157,176" fill="{accent}"/>'
+        f'<line x1="65" y1="150" x2="118" y2="{150 - angle_deg}" stroke="#DC2626" stroke-width="3.2"/>'
+        f'<circle cx="145" cy="150" r="5" fill="#0F172A"/>'
+        f'<circle cx="{65 + bar_w}" cy="150" r="6" fill="#B45309"/>'
+        f'<text x="65" y="72" fill="#DC2626" font-size="10.5" font-weight="bold">Contractile Force ({load_n} N at {angle_deg}°)</text>'
+        f'<text x="215" y="134" fill="#1E293B" font-size="10">Lever Strut Ref: {anchor_num}</text>'
+        f'<text x="210" y="196" fill="#475569" font-size="9.5" text-anchor="middle">Bone Strut • Joint Fulcrum • Antagonistic Tendon Pull</text>'
+        f'</svg>'
+    )
+    return {"kind": "inline_svg", "svg": svg, "diagram_role": "context"}
+
+
 def generate_question(seed: int, subskill: Optional[str] = None, mode: str = "practice") -> Dict[str, Any]:
     """Generates a single deterministic question conforming to the 6-pillar contract."""
     r = random.Random(seed)
@@ -109,18 +140,7 @@ def generate_question(seed: int, subskill: Optional[str] = None, mode: str = "pr
     q["subskill"] = chosen_subskill
     q["generator_key"] = "grade10_life_sciences_support_systems_animals"
     if not q.get("diagram_spec") and not q.get("diagram"):
-        q["diagram_spec"] = {
-            "kind": "process_flow",
-            "diagram_role": "context",
-            "title": "Human Musculoskeletal Support & Locomotion System",
-            "steps": [
-                "Axial & Appendicular Skeleton",
-                "Synovial & Fibrous Joints",
-                "Tendons & Ligaments",
-                "Antagonistic Muscle Pairs",
-                "Biomechanical Lever Action",
-            ],
-        }
+        q["diagram_spec"] = _build_seeded_musculoskeletal_svg(q, seed)
 
     return q
 

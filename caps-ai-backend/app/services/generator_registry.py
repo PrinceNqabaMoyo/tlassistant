@@ -2976,27 +2976,6 @@ def get_topic_archetypes(topic: str, grade: str = "10", subject: str = "Mathemat
         modalities_seen = ["math"]
         solution_types_seen = ["symbolic_steps"]
 
-    # Scope multi-topic shared Physical Sciences generators to their exact curriculum subskill ranges
-    _SHARED_MODULE_TOPIC_SCOPES = {
-        ("12", "the chemical industry"): (45, 50),
-        ("12", "chemical equilibrium"): (22, 44),
-        ("12", "electric circuits"): (26, 50),
-        ("12", "electrodynamics"): (1, 25),
-        ("11", "electromagnetism"): (26, 50),
-        ("10", "electromagnetic radiation"): (43, 50),
-        ("10", "chemical bonding"): (26, 36),
-    }
-    _scope_key = ("".join(ch for ch in str(grade) if ch.isdigit()), str(topic or "").strip().lower())
-    if _scope_key in _SHARED_MODULE_TOPIC_SCOPES and discovered_subskills:
-        _lo, _hi = _SHARED_MODULE_TOPIC_SCOPES[_scope_key]
-        _scoped = []
-        for _s in discovered_subskills:
-            _m = re.match(r"^(\d+)_", _s)
-            if _m and _lo <= int(_m.group(1)) <= _hi:
-                _scoped.append(_s)
-        if len(_scoped) >= 4:
-            discovered_subskills = _scoped
-
     # Ensure every curriculum topic exposes at least 4 discrete subskills
     if len(discovered_subskills) < 4:
         slug = re.sub(r"[^a-z0-9_]+", "_", topic.lower()).strip("_")

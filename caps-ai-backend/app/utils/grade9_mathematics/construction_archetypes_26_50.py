@@ -682,22 +682,40 @@ def arch_42_common_chord_of_two_intersecting_circles(rng: random.Random) -> Dict
 
 def arch_43_scale_drawing_triangle_actual_distance(rng: random.Random) -> Dict[str, Any]:
     """Scale drawing: convert paper construction cm to real-world metres."""
-    scale_factor = rng.choice([5, 10, 20, 50])  # 1 cm = scale_factor metres
+    scale_factor = rng.choice([5, 10, 15, 20, 25, 50])  # 1 cm = scale_factor metres
     paper_cm = rng.choice([6, 7, 8, 9, 11, 12])
+    side_b_cm = paper_cm - 1
     real_metres = paper_cm * scale_factor
+    apex_x = 175 + (paper_cm % 4) * 12
+    svg = (
+        f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' width='100%' height='220'>"
+        f"<rect width='400' height='220' fill='#FAF8F3' rx='8'/>"
+        f"<polygon points='75,165 305,165 {apex_x},48' fill='#EFF6FF' stroke='#1E3A8A' stroke-width='2.2'/>"
+        f"<circle cx='75' cy='165' r='3.5' fill='#1E3A8A'/>"
+        f"<circle cx='305' cy='165' r='3.5' fill='#1E3A8A'/>"
+        f"<circle cx='{apex_x}' cy='48' r='3.5' fill='#1E3A8A'/>"
+        f"<text x='58' y='175' fill='#0F172A' font-size='13' font-weight='bold'>P</text>"
+        f"<text x='314' y='175' fill='#0F172A' font-size='13' font-weight='bold'>Q</text>"
+        f"<text x='{apex_x - 4}' y='36' fill='#0F172A' font-size='13' font-weight='bold'>R</text>"
+        f"<text x='152' y='186' fill='#1D4ED8' font-size='12' font-weight='bold'>PQ = {paper_cm} cm</text>"
+        f"<text x='62' y='105' fill='#475569' font-size='11'>PR = {side_b_cm} cm</text>"
+        f"<rect x='248' y='18' width='136' height='28' rx='4' fill='#FFFFFF' stroke='#CBD5E1'/>"
+        f"<text x='258' y='36' fill='#0F172A' font-size='11' font-weight='bold'>Scale 1 cm : {scale_factor} m</text>"
+        f"</svg>"
+    )
 
     prompt = (
-        f"A surveyor draws an accurate scale construction of a triangular plot of land.\n"
+        f"Refer to the scale construction of triangular plot $\\triangle PQR$ below.\n"
         f"The scale is **$1\\text{{ cm}} : {scale_factor}\\text{{ metres}}$**.\n"
-        f"On the drawing, the length of the fence boundary is measured as **${paper_cm}\\text{{ cm}}$**.\n\n"
-        f"Calculate the **actual length** of the boundary in metres."
+        f"On the scale figure, fence boundary $PQ$ measures **${paper_cm}\\text{{ cm}}$** (and $PR = {side_b_cm}\\text{{ cm}}$).\n\n"
+        f"Calculate the **actual length** of boundary $PQ$ in metres."
     )
 
     return {
         "subskill": "43_scale_drawing_triangle_actual_distance",
         "question_text": prompt,
         "prompt": prompt,
-        "diagram_spec": None,
+        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "correct_answer": str(real_metres),
         "sample_answer": f"{real_metres} m",
         "tolerance": 0.0,

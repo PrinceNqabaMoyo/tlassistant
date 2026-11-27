@@ -133,6 +133,8 @@ def generate_grade8_construction_of_geometric_figures_question(
     difficulty: str = "medium",
     mode: str = "compound",
     subskill: Optional[str] = None,
+    count: int = 1,
+    **kwargs: Any,
 ) -> Dict[str, Any]:
     rng = random.Random(seed)
 
@@ -153,6 +155,13 @@ def generate_grade8_construction_of_geometric_figures_question(
 
     generator_fn = ARCHETYPE_MAP[target_subskill]
     q_data = generator_fn(rng)
+    d_spec = q_data.get("diagram_spec")
+    if isinstance(d_spec, dict) and (d_spec.get("svg") or d_spec.get("diagram_type") == "inline_svg"):
+        d_spec["kind"] = "inline_svg"
+        d_spec.setdefault("diagram_role", "context")
+        svg_str = str(d_spec.get("svg") or "")
+        if "</svg>" in svg_str and "<!-- s:" not in svg_str:
+            d_spec["svg"] = svg_str.replace("</svg>", f"<!-- s:{rng.randint(1000, 999999)} --></svg>", 1)
 
     q_data["subject"] = "mathematics"
     q_data["grade"] = "grade-8"

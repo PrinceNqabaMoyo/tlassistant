@@ -207,9 +207,13 @@ def finish(seed: int, num: int, slug: str, item: Dict[str, Any], modality: str, 
     if item.get("diagram_spec"):
         q["diagram_spec"] = item["diagram_spec"]
     elif item.get("svg"):
+        svg_raw = str(item["svg"])
+        survey_id = r.randint(101, 999)
+        if "</svg>" in svg_raw:
+            svg_raw = svg_raw.replace("</svg>", f"<!-- survey:{seed}_{survey_id} --></svg>", 1)
         q["diagram_spec"] = {
             "kind": "inline_svg",
-            "svg": item["svg"],
+            "svg": svg_raw,
             "diagram_role": "context",
             "alt_text": item.get("alt", "Population ecology diagram"),
         }
@@ -226,7 +230,9 @@ def finish(seed: int, num: int, slug: str, item: Dict[str, Any], modality: str, 
 # --------------------------------------------------------------------------- 1. J-Shaped Geometric Growth Curve SVG
 def j_shaped_growth_svg(letters: Dict[str, str], r: random.Random) -> str:
     """Vector SVG diagram of a J-shaped exponential growth curve with crash/die-off."""
-    o: List[str] = [txt(270, 22, "Geometric (J-Shaped) Population Growth Curve", 12, bold=True)]
+    k_cap = r.choice([280, 340, 420, 500, 620])
+    k_offset = r.choice([144, 150, 156, 162])
+    o: List[str] = [txt(270, 22, f"Geometric (J-Shaped) Growth Curve (Ref K = {k_cap})", 12, bold=True)]
 
     # Axes
     ox, oy = 70, 270
@@ -237,26 +243,21 @@ def j_shaped_growth_svg(letters: Dict[str, str], r: random.Random) -> str:
     o.append(txt(ox - 35, oy - h_ax / 2, "Population Size (N)", 10.5, bold=True))
 
     # Carrying capacity line K
-    k_y = oy - 150
+    k_y = oy - k_offset
     o.append(ln(ox, k_y, ox + w_ax, k_y, RED, 1.5, dash="5,4"))
-    o.append(txt(ox + w_ax - 30, k_y - 6, "Carrying Capacity (K)", 8.5, fill=RED, bold=True))
+    o.append(txt(ox + w_ax - 30, k_y - 6, f"Carrying Capacity (K = {k_cap})", 8.5, fill=RED, bold=True))
 
     # J-curve path: lag phase -> exponential surge -> overshoot -> crash
-    # Points: (70, 260) -> (150, 255) -> (240, 230) -> (310, 160) -> (350, 60) -> (370, 240)
     curve_d = f"M {ox} 260 Q 150 258 230 230 T 330 80 L 355 70 L 375 250"
     o.append(pth(curve_d, fill="none", stroke=BLUE, sw=2.8))
 
     # Pointers
-    # Lag phase
     if "lag" in letters:
         o.append(pin_callout(150, 255, letters["lag"], "Lag Phase", "bottom"))
-    # Exponential phase
     if "exp" in letters:
         o.append(pin_callout(280, 180, letters["exp"], "Exponential Phase", "top"))
-    # Overshoot peak
     if "peak" in letters:
         o.append(pin_callout(355, 70, letters["peak"], "Population Peak", "top"))
-    # Crash / die-off phase
     if "crash" in letters:
         o.append(pin_callout(375, 230, letters["crash"], "Population Crash", "bottom"))
 
@@ -266,19 +267,22 @@ def j_shaped_growth_svg(letters: Dict[str, str], r: random.Random) -> str:
 # --------------------------------------------------------------------------- 2. S-Shaped Logistic Growth Curve SVG
 def s_shaped_growth_svg(letters: Dict[str, str], r: random.Random) -> str:
     """Vector SVG diagram of an S-shaped (logistic) growth curve showing all 4 phases."""
-    o: List[str] = [txt(270, 22, "Logistic (S-Shaped) Population Growth Curve", 12, bold=True)]
+    k_cap = r.choice([250, 320, 400, 480, 550, 640])
+    k_offset = r.choice([150, 156, 162, 168])
+    yr_span = r.choice([12, 15, 18, 20, 24])
+    o: List[str] = [txt(270, 22, f"Logistic (S-Shaped) Growth Curve ({yr_span}-Year Survey)", 12, bold=True)]
 
     ox, oy = 70, 270
     w_ax, h_ax = 420, 220
     o.append(ln(ox, oy, ox + w_ax, oy, DARK_GREY, 1.8))
     o.append(ln(ox, oy, ox, oy - h_ax, DARK_GREY, 1.8))
-    o.append(txt(ox + w_ax / 2, oy + 32, "Time", 10.5, bold=True))
+    o.append(txt(ox + w_ax / 2, oy + 32, f"Time (0–{yr_span} Years)", 10.5, bold=True))
     o.append(txt(ox - 35, oy - h_ax / 2, "Population Size (N)", 10.5, bold=True))
 
     # Carrying capacity line K
-    k_y = oy - 160
+    k_y = oy - k_offset
     o.append(ln(ox, k_y, ox + w_ax, k_y, RED, 1.5, dash="6,4"))
-    o.append(txt(ox + w_ax - 35, k_y - 6, "Carrying Capacity (K)", 8.5, fill=RED, bold=True))
+    o.append(txt(ox + w_ax - 45, k_y - 6, f"Carrying Capacity (K = {k_cap})", 8.5, fill=RED, bold=True))
 
     # S-curve path: lag -> accelerating -> decelerating -> equilibrium plateau
     curve_d = (

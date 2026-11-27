@@ -657,10 +657,26 @@ def arch_39_compare_polar_vs_desert_mammal_adaptations(rng: random.Random) -> Di
 
 # 40. Biosphere altitude and depth limits of life
 def arch_40_biosphere_altitude_and_depth_limits_of_life(rng: random.Random) -> Dict[str, Any]:
-    altitude_m = rng.choice([8000, 8848])
-    depth_m = rng.choice([10000, 11000])
+    altitude_m = rng.choice([7800, 8200, 8500, 8848])
+    depth_m = rng.choice([9600, 10200, 10800, 11000])
+    total_span_m = altitude_m + depth_m
+    svg = (
+        f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 220' width='100%' height='220'>"
+        f"<rect width='420' height='220' fill='#FAF8F3' rx='8'/>"
+        f"<rect x='36' y='18' width='348' height='86' fill='#E0F2FE' stroke='#0284C7' stroke-width='1.5'/>"
+        f"<polygon points='70,104 145,32 215,104' fill='#CBD5E1' stroke='#475569' stroke-width='1.5'/>"
+        f"<line x1='36' y1='104' x2='384' y2='104' stroke='#0F172A' stroke-width='2' stroke-dasharray='5,3'/>"
+        f"<rect x='36' y='104' width='348' height='96' fill='#BAE6FD' stroke='#0369A1' stroke-width='1.5'/>"
+        f"<polygon points='235,104 285,192 335,104' fill='#1E3A8A' opacity='0.35'/>"
+        f"<line x1='145' y1='32' x2='350' y2='32' stroke='#DC2626' stroke-width='1.2' stroke-dasharray='3,3'/>"
+        f"<line x1='285' y1='192' x2='350' y2='192' stroke='#1D4ED8' stroke-width='1.2' stroke-dasharray='3,3'/>"
+        f"<text x='46' y='29' fill='#0F172A' font-size='11' font-weight='bold'>Upper Atmosphere Limit: +{altitude_m} m</text>"
+        f"<text x='46' y='118' fill='#0F172A' font-size='11' font-weight='bold'>Sea Level Datum (0 m) | Span: {total_span_m} m</text>"
+        f"<text x='46' y='188' fill='#0F172A' font-size='11' font-weight='bold'>Deep Ocean Trench Limit: -{depth_m} m</text>"
+        f"</svg>"
+    )
     prompt = (
-        f"The biosphere forms a relatively thin veneer on planet Earth, extending from high mountain peaks (~{altitude_m:,} m) to deep oceanic trenches (~{depth_m:,} m). "
+        f"Refer to the vertical cross-section profile of the biosphere, extending from high mountain peaks (~{altitude_m:,} m) to deep oceanic trenches (~{depth_m:,} m). "
         f"Why is active life rare and specialized near these extreme vertical boundaries?"
     )
     correct = "At extreme altitudes, low atmospheric pressure, extreme cold, and scarce oxygen limit metabolism; in the deepest ocean trenches, crushing hydrostatic pressure, freezing temperatures, and total absence of sunlight restrict life to specialized chemosynthetic and barophilic organisms."
@@ -672,9 +688,9 @@ def arch_40_biosphere_altitude_and_depth_limits_of_life(rng: random.Random) -> D
     ]
     rng.shuffle(options)
     sol = (
-        f"**Step 1:** Analyze physical limits of the biosphere:\n"
-        f"- High altitude (Mount Everest, ~{altitude_m} m): thin atmosphere (low pO2), sub-zero temperatures, intense UV radiation limit multicellular life to birds and microbes.\n"
-        f"- Deep oceans (Mariana Trench, ~{depth_m} m): over 1,000 atmospheres of hydrostatic pressure, near-freezing temperatures, zero sunlight; organisms rely on chemosynthesis around hydrothermal vents or marine snow.\n\n"
+        f"**Step 1:** Analyze physical limits of the biosphere (vertical span {total_span_m:,} m):\n"
+        f"- High altitude (~{altitude_m} m): thin atmosphere (low pO2), sub-zero temperatures, intense UV radiation limit multicellular life to birds and microbes.\n"
+        f"- Deep oceans (~{depth_m} m): over 1,000 atmospheres of hydrostatic pressure, near-freezing temperatures, zero sunlight; organisms rely on chemosynthesis around hydrothermal vents or marine snow.\n\n"
         f"**Step 2:** The limiting factors are: **{correct}**."
     )
     return {
@@ -689,6 +705,11 @@ def arch_40_biosphere_altitude_and_depth_limits_of_life(rng: random.Random) -> D
         "explanation": sol,
         "canonical_solution": sol,
         "marks": 2,
+        "diagram_spec": {
+            "kind": "inline_svg",
+            "svg": svg,
+            "diagram_role": "context",
+        },
         "hints": {
             "tier_1": "Think about what is missing on high mountains (oxygen, warmth) and in the deep ocean (light, warmth, manageable pressure).",
             "tier_2": "Extreme pressures, temperatures, and gas availability limit life at the edges of the biosphere.",

@@ -115,17 +115,51 @@ def _calc_q(
 
 def arch_01_function_definition_vertical_line_test(rng: random.Random) -> Dict[str, Any]:
     relation_type = rng.choice(["parabola_sideways", "circle", "parabola_standard", "hyperbola"])
-    if relation_type in ("parabola_sideways", "circle"):
-        rel_name = "x = y^2" if relation_type == "parabola_sideways" else "x^2 + y^2 = 16"
+    c_val = rng.choice([2, 3, 4, 5, 6])
+    test_x = rng.choice([1, 2, 3])
+    vline_px = 190 + test_x * 22
+    if relation_type == "parabola_sideways":
+        rel_name = f"x = {c_val}y^2"
         is_func = False
         reason = "A vertical line x = k (for k > 0) intersects the curve at more than one point (one x-value corresponds to two y-values)"
-    else:
-        rel_name = "y = 2x^2 - 3" if relation_type == "parabola_standard" else "y = 3/x"
+        curve_el = f"<path d='M 310,35 Q 70,110 310,185' fill='none' stroke='#1D4ED8' stroke-width='2.4'/>"
+    elif relation_type == "circle":
+        r_sq = c_val * c_val
+        rel_name = f"x^2 + y^2 = {r_sq}"
+        is_func = False
+        reason = "A vertical line x = k (for |k| < r) intersects the curve at more than one point (one x-value corresponds to two y-values)"
+        rad_px = 42 + c_val * 6
+        curve_el = f"<circle cx='190' cy='110' r='{rad_px}' fill='none' stroke='#1D4ED8' stroke-width='2.4'/>"
+    elif relation_type == "parabola_standard":
+        rel_name = f"y = {c_val}x^2 - {test_x}"
         is_func = True
         reason = "Every vertical line intersects the curve at most once (each x-value in the domain maps to exactly one y-value)"
+        curve_el = f"<path d='M 95,35 Q 190,195 285,35' fill='none' stroke='#1D4ED8' stroke-width='2.4'/>"
+    else:
+        rel_name = f"y = {c_val}/x"
+        is_func = True
+        reason = "Every vertical line intersects the curve at most once (each x-value in the domain maps to exactly one y-value)"
+        curve_el = (
+            "<path d='M 202,32 Q 212,96 320,104' fill='none' stroke='#1D4ED8' stroke-width='2.4'/>"
+            "<path d='M 58,116 Q 168,124 178,188' fill='none' stroke='#1D4ED8' stroke-width='2.4'/>"
+        )
+
+    svg = (
+        f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 220' width='100%' height='220'>"
+        f"<rect width='380' height='220' fill='#FAF8F3' rx='8'/>"
+        f"<line x1='30' y1='110' x2='350' y2='110' stroke='#334155' stroke-width='1.5'/>"
+        f"<line x1='190' y1='20' x2='190' y2='200' stroke='#334155' stroke-width='1.5'/>"
+        f"{curve_el}"
+        f"<line x1='{vline_px}' y1='22' x2='{vline_px}' y2='198' stroke='#DC2626' stroke-width='1.8' stroke-dasharray='5,4'/>"
+        f"<text x='338' y='104' fill='#0F172A' font-size='12' font-weight='bold'>x</text>"
+        f"<text x='196' y='30' fill='#0F172A' font-size='12' font-weight='bold'>y</text>"
+        f"<text x='38' y='36' fill='#1E3A8A' font-size='12' font-weight='bold'>Relation: {rel_name}</text>"
+        f"<text x='{vline_px + 6}' y='194' fill='#DC2626' font-size='11' font-weight='bold'>x = {test_x}</text>"
+        f"</svg>"
+    )
 
     prompt = (
-        f"Consider the relation defined by the equation ${rel_name}$.\n\n"
+        f"Refer to the Cartesian sketch of the relation ${rel_name}$ with vertical test line $x = {test_x}$.\n\n"
         f"1. Is this relation a function? State YES or NO.\n"
         f"2. Justify your answer using the vertical line test and the definition of a function."
     )
@@ -138,7 +172,7 @@ def arch_01_function_definition_vertical_line_test(rng: random.Random) -> Dict[s
     sol = (
         f"Step 1: Definition of a function:\n"
         f"A relation is a function if and only if each element of the domain maps to exactly one element of the range.\n"
-        f"Step 2: Vertical Line Test for ${rel_name}$:\n"
+        f"Step 2: Vertical Line Test for ${rel_name}$ (using test line $x = {test_x}$):\n"
         f"{reason}.\n"
         f"Conclusion: {'It is a function.' if is_func else 'It is NOT a function.'}"
     )
@@ -146,9 +180,10 @@ def arch_01_function_definition_vertical_line_test(rng: random.Random) -> Dict[s
         rng, f"g12_fn_01_{rng.randint(100000, 999999)}", "01_function_definition_vertical_line_test",
         "Function Definition and Vertical Line Test", prompt, correct, distractors, sol,
         {"tier_1": "Recall the vertical line test: if any vertical line touches the curve twice, it is NOT a function.",
-         "tier_2": f"Test vertical lines on ${rel_name}$.",
+         "tier_2": f"Test vertical lines such as x = {test_x} on ${rel_name}$.",
          "tier_3": 'Execute the full calculation or structured reasoning for function definition vertical line test, checking units, signs, and Functions Polynomials conventions.'},
-        ["confuses_vertical_and_horizontal_line_tests"]
+        ["confuses_vertical_and_horizontal_line_tests"],
+        diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     )
 
 

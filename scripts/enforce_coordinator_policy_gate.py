@@ -98,40 +98,61 @@ def validate_staged_generators() -> bool:
     topics_to_check: list[tuple[int, str, str]] = []
     seen: set[tuple[int, str, str]] = set()
 
+    def _norm_tokens(s: str) -> str:
+        s = re.sub(
+            r"^(?:grade\d+_(?:life_sciences|natural_sciences|physical_sciences|business_studies|technical_mathematics|technical_math|mathematical_literacy|mathlit|mathematics|math|accounting|ems)_|(?:life_sciences|natural_sciences|physical_sciences|mathematical_literacy|business_studies)_|(?:ns|ls|gr|phys|ps)\d+_)",
+            "",
+            s.lower(),
+        )
+        s = re.sub(r"\b(?:of|and|the|in|to)\b", "_", s)
+        return re.sub(r"_+", "_", s).strip("_")
+
     for uf in util_files:
-        stem = Path(uf).stem
-        # Extract grade from file path if present (e.g. grade9_mathematics, ns7_biosphere -> 9, 7)
-        grade_match = re.search(r"(?:grade|ns|ls|gr|phys)(\d+)", uf.lower())
+        uf_path = Path(uf)
+        candidates_raw = [uf_path.stem]
+        parent_name = uf_path.parent.name
+        if parent_name and parent_name not in ("utils", "term_1", "term_2", "term_3", "term_4", "term2"):
+            candidates_raw.append(parent_name)
+
+        grade_match = re.search(r"(?:grade|ns|ls|gr|phys|ps)(\d+)", uf.lower())
         target_grade = int(grade_match.group(1)) if grade_match else None
 
-        # Strip subject-grade prefixes like ns7_, ns8_, ns9_, ls10_, ls11_, ls12_, gr11_, gr12_
-        stem = re.sub(r"^(?:ns|ls|gr|phys)\d+_", "", stem)
-
-        # Strip _archetypes_01_25, _archetypes_26_50, _svg, _generator, _gen, _part1, _part2
-        for suffix in (
-            "_archetypes_01_25",
-            "_archetypes_26_50",
-            "_svg",
-            "_generator",
-            "_gen",
-            "_part1",
-            "_part2",
-        ):
-            if stem.endswith(suffix):
-                stem = stem[: -len(suffix)]
-                break
+        norm_stems: set[str] = set()
+        for raw_s in candidates_raw:
+            s_clean = re.sub(r"^(?:ns|ls|gr|phys|ps)\d+_", "", raw_s.lower())
+            for suffix in (
+                "_archetypes_01_25",
+                "_archetypes_26_50",
+                "_common",
+                "_svg",
+                "_generator",
+                "_gen",
+                "_part1",
+                "_part2",
+            ):
+                if s_clean.endswith(suffix):
+                    s_clean = s_clean[: -len(suffix)]
+                    break
+            if s_clean and s_clean != "__init__":
+                norm_stems.add(_norm_tokens(s_clean))
 
         for entry in registry:
             entry_grade = int(entry.get("grade", 0))
             if target_grade is not None and entry_grade != target_grade:
                 continue
             gen_key = str(entry.get("generator_key") or entry.get("generator_file") or "")
-            clean_gen_key = re.sub(r"^(?:grade\d+_[a-z0-9]+_|ns\d+_|ls\d+_|gr\d+_|phys\d+_)", "", gen_key)
+            clean_gen_key = _norm_tokens(gen_key)
+            clean_name = _norm_tokens(str(entry.get("name") or ""))
             matched = False
-            if stem and (stem == clean_gen_key or stem == gen_key):
-                matched = True
-            elif stem == "measurement_3d" and ("surface_area" in gen_key or "measurement" in gen_key):
-                matched = True
+            for st in norm_stems:
+                if not st:
+                    continue
+                if st in (clean_gen_key, clean_name) or (len(st) >= 6 and (st in clean_gen_key or clean_gen_key in st)):
+                    matched = True
+                    break
+                if st == "measurement_3d" and ("surface_area" in clean_gen_key or "measurement" in clean_gen_key):
+                    matched = True
+                    break
 
             if matched:
                 key = (int(entry["grade"]), str(entry["subject"]), str(entry["name"]))

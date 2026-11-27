@@ -125,7 +125,47 @@ ARCHETYPE_MAP: Dict[str, Callable[[random.Random], Dict[str, Any]]] = {
     "50_3d_spatial_reasoning_packaging_box_construction": arch_50_3d_spatial_reasoning_packaging_box_construction,
 }
 
+from app.utils.grade7_mathematics.geometric_nets_3d_svg import (
+    draw_gr7_blender_solid_svg,
+    harden_gr7_net_svg,
+)
+
 SUBSKILLS: List[str] = list(ARCHETYPE_MAP.keys())
+
+_GR8_GEOM3D_BLENDER_SOLIDS: Dict[str, tuple[str, str]] = {
+    "01_classify_polyhedron_vs_curved_solids": ("cube", "Polyhedra vs Curved 3D Solids"),
+    "03_triangular_prism_properties_faces_vertices_edges": ("triangular_prism", "Triangular Prism — Faces, Vertices & Edges"),
+    "04_rectangular_prism_cuboid_faces_vertices_edges": ("rectangular_prism", "Rectangular Prism (Cuboid) Properties"),
+    "05_cube_properties_all_faces_congruent_squares": ("cube", "Regular Hexahedron (Cube) Properties"),
+    "06_pentagonal_prism_faces_vertices_edges": ("pentagonal_prism", "Right Pentagonal Prism Properties"),
+    "07_hexagonal_prism_faces_vertices_edges": ("hexagonal_prism", "Right Hexagonal Prism Properties"),
+    "08_octagonal_prism_faces_vertices_edges": ("hexagonal_prism", "Polygonal Right Prism Structural Model"),
+    "10_prism_cross_section_parallel_to_base": ("triangular_prism", "Uniform Cross-Section Parallel to Prism Base"),
+    "11_triangular_pyramid_tetrahedron_faces_vertices_edges": ("tetrahedron", "Triangular Pyramid (Tetrahedron)"),
+    "12_square_based_pyramid_faces_vertices_edges": ("square_pyramid", "Right Square-Based Pyramid"),
+    "13_rectangular_pyramid_faces_vertices_edges": ("square_pyramid", "Rectangular-Based Pyramid"),
+    "14_pentagonal_pyramid_faces_vertices_edges": ("pentagonal_pyramid", "Right Pentagonal Pyramid"),
+    "15_hexagonal_pyramid_faces_vertices_edges": ("hexagonal_pyramid", "Right Hexagonal Pyramid"),
+    "17_apex_of_pyramid_definition_and_properties": ("square_pyramid", "Pyramid Apex & Lateral Triangular Faces"),
+    "18_compare_prism_vs_pyramid_properties": ("triangular_prism", "Comparing Prisms and Pyramids"),
+    "19_right_pyramid_vs_oblique_pyramid_concept": ("square_pyramid", "Right Pyramid Perpendicular Altitude"),
+    "20_pyramid_cross_section_parallel_to_base": ("square_pyramid", "Cross-Section Parallel to Pyramid Base"),
+    "22_eulers_formula_verify_cube_and_cuboid": ("cube", "Euler's Formula Verification — Cube/Cuboid"),
+    "23_eulers_formula_verify_triangular_prism": ("triangular_prism", "Euler's Formula Verification — Triangular Prism"),
+    "24_eulers_formula_verify_square_pyramid": ("square_pyramid", "Euler's Formula Verification — Square Pyramid"),
+    "28_eulers_formula_non_polyhedra_inapplicability": ("cylinder", "Curved Non-Polyhedron Solid"),
+    "32_platonic_solid_regular_tetrahedron": ("tetrahedron", "Platonic Solid — Regular Tetrahedron"),
+    "33_platonic_solid_cube_hexahedron": ("cube", "Platonic Solid — Regular Hexahedron"),
+    "34_platonic_solid_regular_octahedron": ("octahedron", "Platonic Solid — Regular Octahedron"),
+    "35_platonic_solid_regular_dodecahedron": ("dodecahedron", "Platonic Solid — Regular Dodecahedron"),
+    "36_platonic_solid_regular_icosahedron": ("icosahedron", "Platonic Solid — Regular Icosahedron"),
+    "38_platonic_solids_dual_polyhedra_pairs": ("octahedron", "Dual Platonic Polyhedra Symmetry"),
+    "40_platonic_solids_real_world_examples": ("icosahedron", "Symmetrical Convex Polyhedron"),
+    "47_net_of_cylinder_components": ("cylinder", "Right Circular Cylinder Components"),
+    "48_net_of_cone_components": ("cone", "Right Circular Cone Components"),
+    "49_truncated_polyhedra_cutting_corners_of_cube": ("cube", "Vertex Truncation of a Cube"),
+    "50_3d_spatial_reasoning_packaging_box_construction": ("rectangular_prism", "3D Packaging Box Spatial Assembly"),
+}
 
 
 def generate_grade8_geometry_of_3d_objects_question(
@@ -133,9 +173,12 @@ def generate_grade8_geometry_of_3d_objects_question(
     difficulty: str = "medium",
     mode: str = "compound",
     subskill: Optional[str] = None,
+    count: int = 1,
     **kwargs: Any,
 ) -> Dict[str, Any]:
-    rng = random.Random(seed)
+    import re as _re
+    eff_seed = seed if seed is not None else random.randint(1, 1_000_000_000)
+    rng = random.Random(eff_seed)
 
     target_subskill = subskill
     if not target_subskill or target_subskill not in ARCHETYPE_MAP:
@@ -165,6 +208,26 @@ def generate_grade8_geometry_of_3d_objects_question(
     q_data["mode"] = mode
     q_data["subskill"] = target_subskill
 
+    p_txt = str(q_data.get("prompt") or q_data.get("question") or "")
+    w_txt = str(q_data.get("worked_solution") or "")
+    ans_txt = str(q_data.get("correct_answer") or "").strip()
+
+    if q_data.get("diagram_spec") and isinstance(q_data["diagram_spec"], dict):
+        q_data["diagram_spec"] = harden_gr7_net_svg(q_data["diagram_spec"], eff_seed, p_txt + " " + w_txt, ans_txt)
+    elif target_subskill in _GR8_GEOM3D_BLENDER_SOLIDS:
+        solid_id, hdr = _GR8_GEOM3D_BLENDER_SOLIDS[target_subskill]
+        words = [w for w in _re.findall(r"\b([A-Za-z]{4,14})\b", p_txt) if w.lower() not in {"state", "name", "what", "which", "explain", "determine", "classify"}]
+        bind_tok = words[0] if words else "Polyhedron"
+        if ans_txt and bind_tok.lower() == ans_txt.lower():
+            bind_tok = "3D Solid"
+        q_data["diagram_spec"] = draw_gr7_blender_solid_svg(
+            solid_type=solid_id,
+            seed=eff_seed,
+            header_label=hdr,
+            footer_label=f"3D Reference ({bind_tok})",
+            ans_to_mask=ans_txt,
+        )
+
     if "marking_schema" not in q_data:
         m = q_data.get("marks", 2)
         q_data["marking_schema"] = {
@@ -180,7 +243,38 @@ def generate_grade8_geometry_of_3d_objects_question(
     return q_data
 
 
-generate = generate_grade8_geometry_of_3d_objects_question
+def generate(
+    seed: Optional[int] = None,
+    subskill: Optional[str] = None,
+    difficulty: str = "medium",
+    mode: str = "compound",
+    count: int = 1,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    eff_base = seed if seed is not None else random.randint(1, 1_000_000_000)
+    r = random.Random(eff_base)
+    total = max(1, int(count or 1))
+    if subskill and subskill in ARCHETYPE_MAP:
+        return [
+            generate_grade8_geometry_of_3d_objects_question(
+                seed=eff_base + i * 97,
+                difficulty=difficulty,
+                mode=mode,
+                subskill=subskill,
+            )
+            for i in range(total)
+        ]
+    return [
+        generate_grade8_geometry_of_3d_objects_question(
+            seed=r.randint(1, 1_000_000_000),
+            difficulty=difficulty,
+            mode=mode,
+            subskill=SUBSKILLS[(r.randint(0, len(SUBSKILLS) - 1) + i) % len(SUBSKILLS)],
+        )
+        for i in range(total)
+    ]
+
+
 generate_grade8_3d_objects_question = generate_grade8_geometry_of_3d_objects_question
 
 # --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---

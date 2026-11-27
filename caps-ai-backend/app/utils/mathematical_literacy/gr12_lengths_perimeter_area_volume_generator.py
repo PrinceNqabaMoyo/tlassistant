@@ -35,6 +35,41 @@ from .gr12_measurement_lengths_perimeter_area_volume import (
 )
 
 
+def _build_seeded_gr12_measurement_svg(item: Dict[str, Any], r: random.Random) -> Dict[str, Any]:
+    """Builds a deterministic seed-varied 2D mensuration schematic bound to the question prompt."""
+    import re as _re
+    prompt_txt = str(item.get("question_text") or item.get("prompt") or item.get("question") or "")
+    ans_txt = str(item.get("expected_answer") or item.get("correct_answer") or item.get("answer") or "").strip().lower()
+    sub = str(item.get("subskill") or "measurement")
+    raw_tokens = _re.findall(r"\d+(?:[.,]\d+)?\s*(?:mm|cm|m|km|L|kL|m²|m³|cm²|cm³)?", prompt_txt)
+    safe_tokens = [
+        t.strip() for t in raw_tokens
+        if t.strip() and (not ans_txt or t.strip().lower() != ans_txt)
+    ]
+    dim_a = safe_tokens[0] if len(safe_tokens) >= 1 else f"{r.randint(4, 18)} m"
+    dim_b = safe_tokens[1] if len(safe_tokens) >= 2 else f"{r.randint(3, 12)} m"
+    dim_c = safe_tokens[2] if len(safe_tokens) >= 3 else f"{r.randint(2, 6)} m"
+    w_px = r.choice([170, 186, 202, 218])
+    h_px = r.choice([84, 94, 104, 114])
+    dx, dy = 28, -22
+    x0, y0 = 95, 72
+    sub_title = sub.split("_", 1)[-1].replace("_", " ").title()[:36]
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 225" width="100%" height="225">'
+        f'<rect width="420" height="225" fill="#FAF8F3" rx="8"/>'
+        f'<text x="210" y="24" fill="#0F172A" font-size="11.5" font-weight="bold" text-anchor="middle">Measurement Schematic: {sub_title}</text>'
+        f'<polygon points="{x0},{y0} {x0+dx},{y0+dy} {x0+w_px+dx},{y0+dy} {x0+w_px},{y0}" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.6"/>'
+        f'<polygon points="{x0+w_px},{y0} {x0+w_px+dx},{y0+dy} {x0+w_px+dx},{y0+h_px+dy} {x0+w_px},{y0+h_px}" fill="#BFDBFE" stroke="#1E3A8A" stroke-width="1.6"/>'
+        f'<rect x="{x0}" y="{y0}" width="{w_px}" height="{h_px}" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2"/>'
+        f'<line x1="{x0}" y1="{y0+h_px+14}" x2="{x0+w_px}" y2="{y0+h_px+14}" stroke="#DC2626" stroke-width="1.5"/>'
+        f'<text x="{x0 + w_px//2}" y="{y0+h_px+28}" fill="#DC2626" font-size="11" font-weight="bold" text-anchor="middle">Dim 1: {dim_a}</text>'
+        f'<text x="{x0 - 10}" y="{y0 + h_px//2}" fill="#1D4ED8" font-size="10.5" font-weight="bold" text-anchor="end">Dim 2: {dim_b}</text>'
+        f'<text x="{x0+w_px+dx+8}" y="{y0 + h_px//2 + dy//2}" fill="#0F766E" font-size="10.5" font-weight="bold">Ref: {dim_c}</text>'
+        f'</svg>'
+    )
+    return {"kind": "inline_svg", "svg": svg, "diagram_role": "context"}
+
+
 def generate(
     seed: Optional[int] = None,
     subskill: Optional[str] = None,
@@ -60,16 +95,15 @@ def generate(
 
         gen_fn = DISPATCH_TABLE[chosen_subskill]
         item = gen_fn(r)
-        if not item.get("diagram_spec") and not item.get("diagram"):
-            item["diagram_spec"] = {
-                "kind": "mensuration_3d",
-                "diagram_role": "context",
-                "title": "3D Measurement & Mensuration Reference Schematic",
-                "shape": "rectangular_prism",
-                "length_label": "L",
-                "width_label": "W",
-                "height_label": "H",
-            }
+        item["subskill"] = chosen_subskill
+        existing_spec = item.get("diagram_spec")
+        if isinstance(existing_spec, dict) and existing_spec.get("svg"):
+            existing_spec["kind"] = "inline_svg"
+            existing_spec.setdefault("diagram_role", "context")
+            if "<!-- s:" not in str(existing_spec["svg"]):
+                existing_spec["svg"] = str(existing_spec["svg"]).replace("</svg>", f"<!-- s:{r.randint(1000, 999999)} --></svg>", 1)
+        elif not existing_spec and not item.get("diagram"):
+            item["diagram_spec"] = _build_seeded_gr12_measurement_svg(item, r)
         results.append(item)
 
     return results

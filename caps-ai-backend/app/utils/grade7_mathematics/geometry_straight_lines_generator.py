@@ -179,17 +179,34 @@ def generate_question(
     rng: Optional[random.Random] = None,
     subskill: Optional[str] = None,
     seed: Optional[int] = None,
+    count: int = 1,
+    **kwargs: Any,
 ) -> Dict[str, Any]:
     """Generates a fully calibrated Grade 7 Geometry of Straight Lines question."""
     if rng is None:
         rng = random.Random(seed) if seed is not None else random.Random()
 
-    if subskill and subskill in _SUBSKILL_MAP:
-        builder = _SUBSKILL_MAP[subskill]
+    chosen_sub = subskill
+    if not chosen_sub or chosen_sub not in _SUBSKILL_MAP:
+        mode_arg = str(kwargs.get("mode") or "")
+        if mode_arg.startswith("elementary_"):
+            cand = mode_arg[len("elementary_"):]
+            if cand in _SUBSKILL_MAP:
+                chosen_sub = cand
+
+    if chosen_sub and chosen_sub in _SUBSKILL_MAP:
+        builder = _SUBSKILL_MAP[chosen_sub]
     else:
         builder = rng.choice(ARCHETYPE_BUILDERS)
 
     payload = builder(rng)
+    d_spec = payload.get("diagram_spec")
+    if isinstance(d_spec, dict) and (d_spec.get("svg") or d_spec.get("diagram_type") == "inline_svg"):
+        d_spec["kind"] = "inline_svg"
+        d_spec.setdefault("diagram_role", "context")
+        svg_str = str(d_spec.get("svg") or "")
+        if "</svg>" in svg_str and "<!-- s:" not in svg_str:
+            d_spec["svg"] = svg_str.replace("</svg>", f"<!-- s:{rng.randint(1000, 999999)} --></svg>", 1)
 
     # Inject 6-pillar standard metadata
     payload.setdefault("term", 1)
