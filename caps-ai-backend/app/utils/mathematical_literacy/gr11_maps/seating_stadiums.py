@@ -52,7 +52,7 @@ def generate_subskill_45(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Read the four-tier hierarchy: Stand -> Block -> Row -> Seat.",
         tier_2=f"Stand: {stand}, Block: {block}, Row: {row_letter}, Seat: {seat_num}.",
-        tier_3=f"Correct answer: {correct_ans}.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -121,7 +121,7 @@ def generate_subskill_46(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Multiply seats sold by price for each tier, taking 80% of Category 3 seats.",
         tier_2=f"Cat 1: R {rev_1:,}. Cat 2: R {rev_2:,}. Cat 3: {sold_tier3} × R {tier3_price} = R {rev_3:,}.",
-        tier_3=f"Total Revenue = {correct_ans}.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -174,8 +174,8 @@ def generate_subskill_47(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Standard capacity = rows × seats per row. Percentage = (wheelchair bays ÷ total capacity) × 100.",
-        tier_2=f"Standard = 14 × 18 = {total_standard}. Total = {total_seats}. Pct = ({wheelchair_bays} ÷ {total_seats}) × 100.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_2=f"Evaluate Standard = 14 × 18 = {total_standard}. Total = {total_seats}. Pct carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -209,9 +209,9 @@ def generate_subskill_48(r: random.Random) -> Dict[str, Any]:
         desc = f"Middle seat positioned between a window seat and an aisle seat."
 
     correct_ans = f"Row {row_num}: {pos} ({desc})"
-    opt_b = f"Row {row_num}: Pilot cockpit control seat"
-    opt_c = f"Row {row_num}: {'Middle seat' if pos != 'Middle seat' else 'Flight attendant jump seat'}"
-    opt_d = f"Row {row_num}: Cargo hold container"
+    opt_b = f"Row {row_num}: Pilot cockpit control seat (located inside the forward flight deck ahead of cabin row 1)"
+    opt_c = f"Row {row_num}: {'Middle seat (positioned between a window seat and an aisle seat on the side row)' if pos != 'Middle seat' else 'Flight attendant jump seat (located beside the rear galley exit door)'}"
+    opt_d = f"Row {row_num}: Cargo hold container (situated beneath the main passenger cabin floor for checked luggage)"
 
     options, _ = _build_options(correct_ans, r, custom_options=[correct_ans, opt_b, opt_c, opt_d])
 
@@ -231,7 +231,7 @@ def generate_subskill_48(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="In a 3-3 configuration: A and F are window seats, B and E are middle seats, C and D are aisle seats.",
         tier_2=f"Letter is {seat_letter}. Matches {pos}.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -277,7 +277,7 @@ def generate_subskill_49(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Trace the sequential steps across the floor levels from Level 0 to Level 1, then Level 1 to Level 2.",
         tier_2="Check escalator transitions and walking direction.",
-        tier_3=f"Correct path: {correct_ans}.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -322,7 +322,7 @@ def generate_subskill_50(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Always select the nearest fire exit stairwell. Never use elevators during a fire evacuation.",
         tier_2=f"Stairs East is closer ({fire_exit_a_dist} m vs {fire_exit_b_dist} m) and elevators are forbidden.",
-        tier_3=f"Procedure: {correct_ans}.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -378,8 +378,8 @@ def generate_subskill_51(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Convert rise to metres, multiply by 12 to find minimum horizontal run, then compare with proposed run.",
-        tier_2=f"Rise = {rise_m} m. Minimum run = {rise_m} × 12 = {req_run_m} m. Proposed = {actual_run_m} m.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_2=f"Evaluate Rise = {rise_m} m. Minimum run = {rise_m} × 12 = {req_run_m} m. Proposed carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -449,7 +449,7 @@ def generate_subskill_52(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate total time and cost for both options, then subtract to find the differences.",
-        tier_2=f"Time: {total_time_b} - {total_time_a} = {time_saved} min. Cost: Option 1 = R {total_cost_a:.2f}, Option 2 = R {total_cost_b:.2f}.",
-        tier_3=f"Result: {correct_ans}.",
+        tier_2=f"Evaluate Time: {total_time_b} - {total_time_a} = {time_saved} min. Cost: Option 1 = R {total_cost_a:.2f}, Option 2 carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )

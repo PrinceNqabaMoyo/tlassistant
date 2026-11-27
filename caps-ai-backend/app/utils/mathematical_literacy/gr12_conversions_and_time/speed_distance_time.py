@@ -62,8 +62,8 @@ def generate_41_decimal_hours_to_hours_and_minutes(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1="Multiply the decimal portion after the comma by 60 to convert to minutes.",
-        tier_2=f"Whole hours = {hours_int}. Minutes = {_fmt(frac, 2)} × 60 = {mins}.",
-        tier_3=f"{hours_int} hours {mins} minutes.",
+        tier_2=f"Evaluate Whole hours = {hours_int}. Minutes = {_fmt(frac, 2)} × 60 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -109,8 +109,8 @@ def generate_42_hours_and_minutes_to_decimal_hours(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1="Divide the minutes by 60, then add the result to the whole hours.",
-        tier_2=f"{mins} ÷ 60 = {_fmt(dec_frac, 2)}. Total = {h} + {_fmt(dec_frac, 2)}.",
-        tier_3=f"{_fmt(dec_val, 2)} hours.",
+        tier_2=f"Evaluate Evaluate {mins} ÷ 60 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -155,9 +155,9 @@ def generate_43_average_speed_calculation(r: random.Random) -> Dict[str, Any]:
         correct_ans=correct_ans,
         options=options,
         explanation=explanation,
-        tier_1="Convert hours and minutes to decimal hours first ({mins} ÷ 60), then divide distance by decimal time.",
-        tier_2=f"Time = {h} + {frac} = {_fmt(time_h, 2)} h. Speed = {dist_km} ÷ {_fmt(time_h, 2)}.",
-        tier_3=f"Average Speed = {_fmt(avg_speed, 1)} km/h.",
+        tier_1=f"Convert hours and minutes to decimal hours first ({mins} ÷ 60), then divide distance by decimal time.",
+        tier_2=f"Evaluate Evaluate Time = {h} + {frac} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -209,8 +209,8 @@ def generate_44_travel_time_with_rest_stops(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find pure driving time (600 ÷ 100), count stops before reaching destination, and add them together.",
-        tier_2=f"Driving = 6 hours. Stops at 200 km and 400 km = 2 × 20 min = 40 min.",
-        tier_3=f"Total Travel Time = {trip_h} hours {trip_m} minutes.",
+        tier_2=f"Evaluate Driving = 6 hours. Stops at 200 km and 400 km = 2 × 20 min carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -254,8 +254,8 @@ def generate_45_estimated_arrival_with_traffic_slowdown(r: random.Random) -> Dic
         options=options,
         explanation=explanation,
         tier_1="Calculate Time = (Distance ÷ Speed) × 60 for both speeds, then subtract the two times.",
-        tier_2=f"Normal = (30 ÷ 100) × 60 = 18 min. Reduced = (30 ÷ 60) × 60 = 30 min. Delay = 30 - 18.",
-        tier_3=f"Delay = {delay_mins} minutes.",
+        tier_2=f"Evaluate Normal = (30 ÷ 100) × 60 = 18 min. Reduced = (30 ÷ 60) × 60 = 30 min. Delay carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -299,7 +299,7 @@ def generate_46_fuel_consumption_during_journey(r: random.Random) -> Dict[str, A
         options=options,
         explanation=explanation,
         tier_1="Divide distance by 100 and multiply by the consumption rate, then multiply by price per litre.",
-        tier_2=f"Fuel = ({dist_km} ÷ 100) × {rate_per_100km} = {_fmt(litres_consumed, 2)} ℓ. Cost = {_fmt(litres_consumed, 2)} × {_fmt_curr(petrol_price_per_litre)}.",
-        tier_3=f"Fuel = {_fmt(litres_consumed, 2)} ℓ; Total Cost = {_fmt_curr(fuel_cost)}.",
+        tier_2=f"Evaluate Evaluate Fuel = ({dist_km} ÷ 100) × {rate_per_100km} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

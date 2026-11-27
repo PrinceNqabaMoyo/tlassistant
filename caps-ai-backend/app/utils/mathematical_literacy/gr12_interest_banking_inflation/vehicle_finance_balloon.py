@@ -60,7 +60,7 @@ def generate_25_vehicle_net_financed_amount(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Subtract trade-in and deposit from the cash price, then add the capitalized initiation fee.",
         tier_2=f"Calculate {_fmt_curr(cash_price)} - {_fmt_curr(trade_in)} - {_fmt_curr(deposit)} + {_fmt_curr(initiation_fee)}.",
-        tier_3=f"The net financed amount is {_fmt_curr(net_financed)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
         diagram_spec=d_spec_25,
     )
@@ -99,7 +99,7 @@ def generate_26_calculating_balloon_payment_rands(r: random.Random) -> Dict[str,
         explanation=explanation,
         tier_1="Multiply the vehicle purchase price by the balloon percentage.",
         tier_2=f"Calculate {balloon_pct}% of {_fmt_curr(purchase_price)}.",
-        tier_3=f"The balloon payment amount is {_fmt_curr(balloon_rands)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -148,8 +148,8 @@ def generate_27_vehicle_monthly_instalment_balloon(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1="Calculate the capital repayment part and the monthly interest part, then add them together.",
-        tier_2=f"Capital: ({_fmt_curr(principal)} - {_fmt_curr(balloon_rands)}) ÷ 60 = {_fmt_curr(amortizing_part)}. Interest: {_fmt_curr(principal)} × 1% = {_fmt_curr(interest_part)}.",
-        tier_3=f"The monthly instalment is {_fmt_curr(monthly_instalment)}.",
+        tier_2=f"Evaluate Evaluate Capital: ({_fmt_curr(principal)} - {_fmt_curr(balloon_rands)}) ÷ 60 carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -191,7 +191,7 @@ def generate_28_total_cost_vehicle_finance(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Multiply the monthly payment by 60 months, then add the upfront deposit and the final balloon payment.",
         tier_2=f"Instalments: {_fmt_curr(monthly_pmt * months)}. Add deposit ({_fmt_curr(deposit)}) and balloon ({_fmt_curr(balloon_settlement)}).",
-        tier_3=f"Total cost is {_fmt_curr(total_cost)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -231,8 +231,8 @@ def generate_29_refinancing_balloon_payment(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the refinanced monthly instalment by 24 months, then subtract the original balloon amount.",
-        tier_2=f"Total paid = 24 × {_fmt_curr(refinance_pmt)} = {_fmt_curr(total_refinance_cost)}. Subtract {_fmt_curr(balloon_amount)}.",
-        tier_3=f"The additional interest cost is {_fmt_curr(extra_interest)}.",
+        tier_2=f"Evaluate Evaluate Total paid carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -275,7 +275,7 @@ def generate_30_comprehensive_vehicle_budget(r: random.Random) -> Dict[str, Any]
         explanation=explanation,
         tier_1="Add all four ongoing vehicle expenses together.",
         tier_2=f"Calculate {_fmt_curr(instalment)} + {_fmt_curr(insurance)} + {_fmt_curr(fuel)} + {_fmt_curr(maintenance)}.",
-        tier_3=f"The true monthly cost is {_fmt_curr(total_monthly)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -352,7 +352,7 @@ def generate_32_comparing_cash_vs_instalment_finance(r: random.Random) -> Dict[s
         options=options,
         explanation=explanation,
         tier_1="Find the total cost of the finance deal (deposit + 60 instalments) and compare to cash price.",
-        tier_2=f"Total finance = {_fmt_curr(deposit)} + (60 × {_fmt_curr(monthly_instalment)}) = {_fmt_curr(finance_total)}. Subtract {_fmt_curr(cash_price)}.",
-        tier_3=f"Financing costs an extra {_fmt_curr(finance_premium)} in interest.",
+        tier_2=f"Evaluate Evaluate Total finance carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )

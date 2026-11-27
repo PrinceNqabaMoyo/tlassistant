@@ -49,8 +49,8 @@ def generate_09_paint_spread_rate_single_coat(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Divide the total area to be painted by the spread rate per litre.",
-        tier_2=f"Volume = {area_m2} ÷ 11.",
-        tier_3=f"Volume = {_fmt(litres_needed, 1)} ℓ.",
+        tier_2=f"Evaluate Volume carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -104,8 +104,8 @@ def generate_10_multi_coat_paint_tin_packaging(r: random.Random) -> Dict[str, An
         options=options,
         explanation=explanation,
         tier_1="Multiply the floor area by 2 for two coats. Divide by 11 to get litres, then round up to whole 5-litre tins.",
-        tier_2=f"Total area = {floor_area} × 2 = {total_area_to_cover} m². Litres = {total_area_to_cover} ÷ 11 = {_fmt(litres_exact, 2)} ℓ.",
-        tier_3=f"Purchase {tins_5l} × 5 ℓ tins.",
+        tier_2=f"Evaluate Total area = {floor_area} × 2 = {total_area_to_cover} m². Litres = {total_area_to_cover} ÷ 11 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
         diagram_spec=d_spec_10,
     )
@@ -145,8 +145,8 @@ def generate_11_costing_paint_tins_total(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the number of tins required by the price per tin.",
-        tier_2=f"{num_tins} × {_fmt_curr(tin_price)}.",
-        tier_3=f"Total Cost = {_fmt_curr(total_cost)}.",
+        tier_2=f"Compute {num_tins} × {_fmt_curr(tin_price)} carefully and verify the final units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -189,8 +189,8 @@ def generate_12_agricultural_pesticide_ratio_coverage(r: random.Random) -> Dict[
         options=options,
         explanation=explanation,
         tier_1="First find the area (length × width). Then divide by 100 and multiply by 60 ml.",
-        tier_2=f"Area = {plot_l} × {plot_w} = {plot_area} m². Pesticide = ({plot_area} ÷ 100) × 60.",
-        tier_3=f"Pesticide Required = {_fmt(total_ml, 1)} ml.",
+        tier_2=f"Evaluate Area = {plot_l} × {plot_w} = {plot_area} m². Pesticide carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -234,8 +234,8 @@ def generate_13_lawn_fertilizer_application_rate(r: random.Random) -> Dict[str, 
         options=options,
         explanation=explanation,
         tier_1="Multiply area by 35 g to get total grams, divide by 1 000 for kg, then round up for 5 kg bags.",
-        tier_2=f"{lawn_area} × 35 = {total_grams} g = {total_kg} kg. {total_kg} ÷ 5 = {total_kg / 5}.",
-        tier_3=f"Purchase {bags_needed} × 5 kg bags.",
+        tier_2=f"Evaluate {lawn_area} × 35 = {total_grams} g = {total_kg} kg. {total_kg} ÷ 5 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -277,8 +277,8 @@ def generate_14_tile_adhesive_spread_rate(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply length by width to get floor area, then divide by 3,5 m² per bag and round UP.",
-        tier_2=f"Area = {room_area} m². Bags = {room_area} ÷ 3,5 = {_fmt(bags_exact, 2)}.",
-        tier_3=f"Purchase {bags_to_buy} bags.",
+        tier_2=f"Evaluate Area = {room_area} m². Bags = {room_area} ÷ 3,5 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -319,8 +319,8 @@ def generate_15_roof_sealant_waterproofing_volume(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Multiply the roof area by the spread rate (1,5 ℓ/m²), then divide by 20 litres per drum.",
-        tier_2=f"{roof_area} × 1,5 = {total_litres} ℓ. {total_litres} ÷ 20 = {total_litres / drum_size}.",
-        tier_3=f"Volume = {_fmt(total_litres, 0)} ℓ; Purchase {drums_to_buy} × 20 ℓ drums.",
+        tier_2=f"Evaluate {roof_area} × 1,5 = {total_litres} ℓ. {total_litres} ÷ 20 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -360,7 +360,7 @@ def generate_16_pool_chlorination_chemical_dosing(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Divide pool litres by 10 000, multiply by 150 g, then divide by 1 000 to convert to kg.",
-        tier_2=f"({pool_litres} ÷ 10 000) × 150 = {dose_g} g = {_fmt(dose_kg, 2)} kg.",
-        tier_3=f"Dose = {_fmt(dose_g, 0)} g ({_fmt(dose_kg, 2)} kg).",
+        tier_2=f"Evaluate ({pool_litres} ÷ 10 000) × 150 = {dose_g} g carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

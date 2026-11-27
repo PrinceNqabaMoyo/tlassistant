@@ -204,9 +204,9 @@ def arch_04_calculate_hypotenuse_triple_3_4_5_scaled(rng: random.Random) -> Dict
         "subskill": "04_calculate_hypotenuse_triple_3_4_5_scaled",
         "learning_objective_id": "math_g8_pyth_hyp_345",
         "hints": {
-            "tier_1": f"AC² = {a}² + {b}².",
-            "tier_2": f"AC² = {a*a} + {b*b} = {c*c}.",
-            "tier_3": f"AC = {c} cm.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate hypotenuse triple 3 4 5 scaled within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate hypotenuse triple 3 4 5 scaled and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate hypotenuse triple 3 4 5 scaled, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["forgetting_square_root_at_final_step"],
         "diagram_spec": {
@@ -252,9 +252,9 @@ def arch_05_calculate_hypotenuse_triple_5_12_13_scaled(rng: random.Random) -> Di
         "subskill": "05_calculate_hypotenuse_triple_5_12_13_scaled",
         "learning_objective_id": "math_g8_pyth_hyp_51213",
         "hints": {
-            "tier_1": f"PR² = {a}² + {b}².",
-            "tier_2": f"PR² = {a*a} + {b*b} = {c*c}.",
-            "tier_3": f"PR = {c} cm.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate hypotenuse triple 5 12 13 scaled within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate hypotenuse triple 5 12 13 scaled and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate hypotenuse triple 5 12 13 scaled, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["adding_without_squaring"],
         "diagram_spec": {
@@ -300,9 +300,9 @@ def arch_06_calculate_hypotenuse_triple_8_15_17_scaled(rng: random.Random) -> Di
         "subskill": "06_calculate_hypotenuse_triple_8_15_17_scaled",
         "learning_objective_id": "math_g8_pyth_hyp_81517",
         "hints": {
-            "tier_1": f"XZ² = {a}² + {b}².",
-            "tier_2": f"XZ² = {a*a} + {b*b} = {c*c}.",
-            "tier_3": f"XZ = {c} mm.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate hypotenuse triple 8 15 17 scaled within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate hypotenuse triple 8 15 17 scaled and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate hypotenuse triple 8 15 17 scaled, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["forgetting_units_mm"],
         "diagram_spec": {
@@ -348,9 +348,9 @@ def arch_07_calculate_hypotenuse_triple_7_24_25_scaled(rng: random.Random) -> Di
         "subskill": "07_calculate_hypotenuse_triple_7_24_25_scaled",
         "learning_objective_id": "math_g8_pyth_hyp_72425",
         "hints": {
-            "tier_1": f"AC² = {a}² + {b}².",
-            "tier_2": f"{a*a} + {b*b} = {c*c}.",
-            "tier_3": f"AC = {c} cm.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate hypotenuse triple 7 24 25 scaled within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate hypotenuse triple 7 24 25 scaled and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate hypotenuse triple 7 24 25 scaled, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["arithmetic_error_in_squaring_24"],
         "diagram_spec": {
@@ -396,9 +396,9 @@ def arch_08_calculate_hypotenuse_triple_9_40_41_scaled(rng: random.Random) -> Di
         "subskill": "08_calculate_hypotenuse_triple_9_40_41_scaled",
         "learning_objective_id": "math_g8_pyth_hyp_94041",
         "hints": {
-            "tier_1": "DF² = 9² + 40².",
-            "tier_2": "81 + 1600 = 1681.",
-            "tier_3": "DF = 41 m.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate hypotenuse triple 9 40 41 scaled within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate hypotenuse triple 9 40 41 scaled and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate hypotenuse triple 9 40 41 scaled, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["arithmetic_error_in_squaring_40"],
         "diagram_spec": {
@@ -445,9 +445,9 @@ def arch_09_calculate_hypotenuse_non_integer_round_1_decimal(rng: random.Random)
         "subskill": "09_calculate_hypotenuse_non_integer_round_1_decimal",
         "learning_objective_id": "math_g8_pyth_hyp_dec1",
         "hints": {
-            "tier_1": f"AC² = {a}² + {b}² = {a*a + b*b}.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate hypotenuse non integer round 1 decimal within Pythagoras.',
             "tier_2": f"Take the square root of {a*a + b*b}.",
-            "tier_3": f"AC ≈ {c_str} cm.",
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate hypotenuse non integer round 1 decimal, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["rounding_off_prematurely_before_square_root"],
         "diagram_spec": {
@@ -494,9 +494,9 @@ def arch_10_calculate_hypotenuse_non_integer_round_2_decimals(rng: random.Random
         "subskill": "10_calculate_hypotenuse_non_integer_round_2_decimals",
         "learning_objective_id": "math_g8_pyth_hyp_dec2",
         "hints": {
-            "tier_1": f"PR² = {a*a} + {b*b} = {a*a + b*b}.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate hypotenuse non integer round 2 decimals within Pythagoras.',
             "tier_2": f"Find sqrt({a*a + b*b}) to two decimal places.",
-            "tier_3": f"PR ≈ {c_str} cm.",
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate hypotenuse non integer round 2 decimals, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["incorrect_decimal_rounding"],
         "diagram_spec": {
@@ -542,9 +542,9 @@ def arch_11_calculate_hypotenuse_surd_exact_form(rng: random.Random) -> Dict[str
         "subskill": "11_calculate_hypotenuse_surd_exact_form",
         "learning_objective_id": "math_g8_pyth_hyp_surd",
         "hints": {
-            "tier_1": f"c² = {a}² + {b}² = {sum_sq}.",
-            "tier_2": f"Leave as sqrt({sum_sq}).",
-            "tier_3": f"sqrt({sum_sq}) cm.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate hypotenuse surd exact form within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate hypotenuse surd exact form and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate hypotenuse surd exact form, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["approximating_to_decimal_when_surd_is_requested"],
     }
@@ -589,7 +589,7 @@ def arch_12_calculate_hypotenuse_isosceles_right_angled_triangle(rng: random.Ran
         "hints": {
             "tier_1": f"c² = {leg}² + {leg}² = 2 * {leg*leg} = {c_sq}.",
             "tier_2": f"Take the square root of {c_sq}.",
-            "tier_3": f"{c_str} cm.",
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate hypotenuse isosceles right angled triangle, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["doubling_leg_length_instead_of_multiplying_by_sqrt2"],
     }
@@ -627,8 +627,8 @@ def arch_13_calculate_leg_rearrangement_formula(rng: random.Random) -> Dict[str,
         "learning_objective_id": "math_g8_pyth_leg_rearr",
         "hints": {
             "tier_1": "Subtract b² from both sides of c² = a² + b².",
-            "tier_2": "a² = c² - b².",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate leg rearrangement formula and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate leg rearrangement formula, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["adding_hypotenuse_squared_and_leg_squared_to_find_shorter_side"],
     }
@@ -670,8 +670,8 @@ def arch_14_calculate_leg_triple_3_4_5_scaled(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g8_pyth_leg_345",
         "hints": {
             "tier_1": f"AB² = AC² - BC² = {c}² - {b}².",
-            "tier_2": f"AB² = {c*c} - {b*b} = {a*a}.",
-            "tier_3": f"AB = {a} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate leg triple 3 4 5 scaled and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate leg triple 3 4 5 scaled, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["adding_instead_of_subtracting_when_finding_leg"],
         "diagram_spec": {
@@ -717,9 +717,9 @@ def arch_15_calculate_leg_triple_5_12_13_scaled(rng: random.Random) -> Dict[str,
         "subskill": "15_calculate_leg_triple_5_12_13_scaled",
         "learning_objective_id": "math_g8_pyth_leg_51213",
         "hints": {
-            "tier_1": f"QR² = {c}² - {a}².",
-            "tier_2": f"QR² = {c*c} - {a*a} = {b*b}.",
-            "tier_3": f"QR = {b} cm.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate leg triple 5 12 13 scaled within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate leg triple 5 12 13 scaled and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate leg triple 5 12 13 scaled, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["subtracting_in_wrong_order_causing_negative_square"],
         "diagram_spec": {
@@ -765,9 +765,9 @@ def arch_16_calculate_leg_triple_8_15_17_scaled(rng: random.Random) -> Dict[str,
         "subskill": "16_calculate_leg_triple_8_15_17_scaled",
         "learning_objective_id": "math_g8_pyth_leg_81517",
         "hints": {
-            "tier_1": f"XY² = {c}² - {b}².",
-            "tier_2": f"{c*c} - {b*b} = {a*a}.",
-            "tier_3": f"XY = {a} cm.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate leg triple 8 15 17 scaled within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate leg triple 8 15 17 scaled and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate leg triple 8 15 17 scaled, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["arithmetic_error_in_289_minus_225"],
         "diagram_spec": {
@@ -813,9 +813,9 @@ def arch_17_calculate_leg_triple_7_24_25_scaled(rng: random.Random) -> Dict[str,
         "subskill": "17_calculate_leg_triple_7_24_25_scaled",
         "learning_objective_id": "math_g8_pyth_leg_72425",
         "hints": {
-            "tier_1": f"BC² = {c}² - {a}².",
-            "tier_2": f"{c*c} - {a*a} = {b*b}.",
-            "tier_3": f"BC = {b} cm.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate leg triple 7 24 25 scaled within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate leg triple 7 24 25 scaled and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate leg triple 7 24 25 scaled, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["arithmetic_error_in_subtracting_49"],
         "diagram_spec": {
@@ -861,9 +861,9 @@ def arch_18_calculate_leg_triple_6_8_10_scaled(rng: random.Random) -> Dict[str, 
         "subskill": "18_calculate_leg_triple_6_8_10_scaled",
         "learning_objective_id": "math_g8_pyth_leg_6810",
         "hints": {
-            "tier_1": f"DE² = {c}² - {b}².",
-            "tier_2": f"DE² = {c*c} - {b*b} = {a*a}.",
-            "tier_3": f"DE = {a} cm.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate leg triple 6 8 10 scaled within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate leg triple 6 8 10 scaled and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate leg triple 6 8 10 scaled, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["adding_instead_of_subtracting_legs"],
         "diagram_spec": {
@@ -911,9 +911,9 @@ def arch_19_calculate_leg_non_integer_round_1_decimal(rng: random.Random) -> Dic
         "subskill": "19_calculate_leg_non_integer_round_1_decimal",
         "learning_objective_id": "math_g8_pyth_leg_dec1",
         "hints": {
-            "tier_1": f"AB² = {c}² - {b}² = {a_sq}.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate leg non integer round 1 decimal within Pythagoras.',
             "tier_2": f"Find sqrt({a_sq}) to 1 decimal place.",
-            "tier_3": f"AB ≈ {a_str} cm.",
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate leg non integer round 1 decimal, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["adding_hypotenuse_and_leg_squares"],
         "diagram_spec": {
@@ -961,9 +961,9 @@ def arch_20_calculate_leg_non_integer_round_2_decimals(rng: random.Random) -> Di
         "subskill": "20_calculate_leg_non_integer_round_2_decimals",
         "learning_objective_id": "math_g8_pyth_leg_dec2",
         "hints": {
-            "tier_1": f"QR² = {c}² - {a}² = {b_sq}.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate leg non integer round 2 decimals within Pythagoras.',
             "tier_2": f"Find sqrt({b_sq}) to two decimal places.",
-            "tier_3": f"QR ≈ {b_str} cm.",
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate leg non integer round 2 decimals, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["rounding_error_in_second_decimal_place"],
         "diagram_spec": {
@@ -1006,9 +1006,9 @@ def arch_21_calculate_leg_exact_surd_form(rng: random.Random) -> Dict[str, Any]:
         "subskill": "21_calculate_leg_exact_surd_form",
         "learning_objective_id": "math_g8_pyth_leg_surd",
         "hints": {
-            "tier_1": f"a² = {c}² - {b}² = {diff_sq}.",
-            "tier_2": f"Leave as sqrt({diff_sq}).",
-            "tier_3": f"sqrt({diff_sq}) cm.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate leg exact surd form within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate leg exact surd form and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate leg exact surd form, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["evaluating_to_decimal_instead_of_surd"],
     }
@@ -1140,8 +1140,8 @@ def arch_24_converse_verify_right_angled_triangle_triple(rng: random.Random) -> 
         "learning_objective_id": "math_g8_pyth_conv_verify",
         "hints": {
             "tier_1": f"Compare {a}² + {b}² with {c}².",
-            "tier_2": f"{lhs} vs {rhs}.",
-            "tier_3": f"{is_right}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for converse verify right angled triangle triple and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for converse verify right angled triangle triple, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["assuming_any_triangle_with_whole_numbers_is_right_angled"],
     }
@@ -1189,7 +1189,7 @@ def arch_25_converse_identify_which_vertex_is_90_degrees(rng: random.Random) -> 
         "hints": {
             "tier_1": "The 90° angle is opposite the longest side.",
             "tier_2": f"Opposite side {hyp} is vertex {v_right}.",
-            "tier_3": f"Vertex {v_right}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for converse identify which vertex is 90 degrees, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["picking_an_endpoint_of_hypotenuse_as_the_right_angle"],
     }

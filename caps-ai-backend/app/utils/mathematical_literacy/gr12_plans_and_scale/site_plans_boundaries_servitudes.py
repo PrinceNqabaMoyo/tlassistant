@@ -46,8 +46,8 @@ def gen_subskill_33(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Calculate the real length: {_fmt(plan_l_cm, 1)} cm × {scale} ÷ 100 = {_fmt(real_l_m, 1)} m."
-    t2 = f"Calculate the real width: {_fmt(plan_w_cm, 1)} cm × {scale} ÷ 100 = {_fmt(real_w_m, 1)} m."
-    t3 = f"Erf Area = {_fmt(real_l_m, 1)} m × {_fmt(real_w_m, 1)} m = {_fmt(erf_area_m2, 0)} m²."
+    t2 = f"Evaluate Calculate the real width: {_fmt(plan_w_cm, 1)} cm × {scale} ÷ 100 carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Real frontage length = {_fmt(plan_l_cm, 1)} cm × {scale} = {_fmt(plan_l_cm * scale, 0)} cm = {_fmt(real_l_m, 1)} m [1 Mark: Method].",
@@ -116,7 +116,7 @@ def gen_subskill_34(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Add the dwelling and garage footprints: {_fmt(house_footprint_m2, 0)} + {_fmt(garage_footprint_m2, 0)} = {_fmt(total_footprint_m2, 0)} m²."
     t2 = f"Divide total footprint by erf area ({_fmt(erf_area_m2, 0)} m²) and multiply by 100."
-    t3 = f"Coverage % = ({_fmt(total_footprint_m2, 0)} ÷ {_fmt(erf_area_m2, 0)}) × 100 = {_fmt(coverage_pct, 1)}%. Compare to 50%."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Calculate total built footprint: {_fmt(house_footprint_m2, 0)} + {_fmt(garage_footprint_m2, 0)} = {_fmt(total_footprint_m2, 0)} m² [1 Mark: Method].",
@@ -181,7 +181,7 @@ def gen_subskill_35(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Calculate actual front setback: {_fmt(measured_front_cm, 1)} cm × {scale} = {_fmt(measured_front_cm * scale, 0)} cm = {_fmt(actual_front_m, 2)} m."
     t2 = f"Compare {_fmt(actual_front_m, 2)} m against the mandatory 4,50 m building line."
-    t3 = f"{status}."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Calculate actual ground distance: {_fmt(measured_front_cm, 1)} cm × {scale} = {_fmt(measured_front_cm * scale, 0)} cm = {_fmt(actual_front_m, 2)} m [1 Mark: Method].",
@@ -235,7 +235,7 @@ def gen_subskill_36(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Compare the proposed structure distance ({_fmt(house_rear_setback_m, 2)} m) to the servitude width (2,00 m)."
     t2 = "If the building is closer to the boundary than 2,00 m, it encroaches onto the servitude."
-    t3 = f"{status}."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Identify registered servitude width = 2,00 m from boundary [1 Mark: Method].",
@@ -295,8 +295,8 @@ def gen_subskill_37(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Calculate the ground diameter: Diameter = 2 × Radius = 2 × {_fmt(turning_radius_m, 1)} m = {_fmt(turning_diameter_m, 1)} m."
-    t2 = f"Convert to centimetres: {_fmt(turning_diameter_m, 1)} m × 100 = {_fmt(turning_diameter_m * 100, 0)} cm."
-    t3 = f"Divide by scale denominator ({scale}): {_fmt(turning_diameter_m * 100, 0)} ÷ {scale} = {_fmt(plan_diameter_cm, 1)} cm."
+    t2 = f"Evaluate Convert to centimetres: {_fmt(turning_diameter_m, 1)} m × 100 carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Calculate actual ground diameter: 2 × {_fmt(turning_radius_m, 1)} m = {_fmt(turning_diameter_m, 1)} m = {_fmt(turning_diameter_m * 100, 0)} cm [1 Mark: Method].",
@@ -355,8 +355,8 @@ def gen_subskill_38(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Calculate the full rectangular perimeter: 2 × ({_fmt(erf_l_m, 1)} + {_fmt(erf_w_m, 1)})."
-    t2 = f"Deduct the gate openings: {_fmt(driveway_gate_w_m, 1)} m + {_fmt(pedestrian_gate_w_m, 1)} m = 4,5 m."
-    t3 = f"Full perimeter = {_fmt(total_erf_perimeter_m, 1)} m. Net wall = {_fmt(total_erf_perimeter_m, 1)} - 4,5 = {_fmt(net_fence_perimeter_m, 1)} m."
+    t2 = f"Evaluate Deduct the gate openings: {_fmt(driveway_gate_w_m, 1)} m + {_fmt(pedestrian_gate_w_m, 1)} m carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Calculate total erf perimeter: 2 × ({_fmt(erf_l_m, 1)} + {_fmt(erf_w_m, 1)}) = {_fmt(total_erf_perimeter_m, 1)} m [1 Mark: Method].",
@@ -447,7 +447,7 @@ def gen_subskill_40(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Convert the horizontal distance to millimetres (multiply by 1 000)."
     t2 = f"Divide the horizontal millimetres by 50 (since the gradient is 1 : 50)."
-    t3 = f"Horizontal = {_fmt(run_distance_m, 1)} m × 1 000 = {_fmt(run_distance_m * 1000, 0)} mm. Fall = {_fmt(run_distance_m * 1000, 0)} ÷ 50 = {_fmt(min_vertical_fall_mm, 0)} mm."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Convert run to mm: {_fmt(run_distance_m, 1)} m × 1 000 = {_fmt(run_distance_m * 1000, 0)} mm [1 Mark: Method].",

@@ -49,7 +49,7 @@ def gen_subskill_01(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Multiply the map distance by 50 000, then divide by 100 000 to convert to km."
     t2 = f"Calculation: ({map_dist_cm} × 50 000) ÷ 100 000."
-    t3 = f"Ground distance = {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -96,7 +96,7 @@ def gen_subskill_02(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Multiply the blueprint length by {scale_denom}, then divide by 1 000 to get metres."
     t2 = f"Calculation: ({map_dist_mm} × {scale_denom}) ÷ 1 000."
-    t3 = f"Actual length = {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -145,7 +145,7 @@ def gen_subskill_03(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Convert actual kilometres to centimetres by multiplying by 100 000, then divide by 250 000."
     t2 = f"Calculation: ({actual_km} × 100 000) ÷ 250 000."
-    t3 = f"Map distance = {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -196,8 +196,8 @@ def gen_subskill_04(r: random.Random) -> Dict[str, Any]:
         f"4. Scale = {correct_ans}."
     )
     t1 = "Write Map : Actual, convert km to cm (multiply by 100 000), then divide both sides by the map distance."
-    t2 = f"Calculation: ({actual_km} × 100 000) ÷ {map_cm} = {denom}."
-    t3 = f"Scale = {correct_ans}."
+    t2 = f"Evaluate Calculation: ({actual_km} × 100 000) ÷ {map_cm} carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     # Custom options
     custom_opts = [
@@ -260,7 +260,7 @@ def gen_subskill_05(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Convert the bar scale km to cm by multiplying by 100 000, then divide by the measured length in cm."
     t2 = f"Calculation: ({bar_rep_km} × 100 000) ÷ {bar_len_cm}."
-    t3 = f"Number scale = {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -332,8 +332,8 @@ def gen_subskill_06(r: random.Random) -> Dict[str, Any]:
         f"4. Rounded to nearest 100 000: {correct_ans}."
     )
     t1 = "Add the distance markers together to get total km. Convert to cm and divide by 2,4 cm."
-    t2 = f"Total = {total_km} km. Ratio: {actual_cm} ÷ {map_cm} = {approx_scale_denom} -> round to 100 000."
-    t3 = f"Result: {correct_ans}."
+    t2 = f"Evaluate Total = {total_km} km. Ratio: {actual_cm} ÷ {map_cm} carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -392,7 +392,7 @@ def gen_subskill_07(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Remember: Smaller denominator = larger scale = more detail."
     t2 = f"{_fmt(denom_a)} < {_fmt(denom_b)}, so Map A has the larger scale."
-    t3 = f"Conclusion: {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -446,7 +446,7 @@ def gen_subskill_08(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "A bar scale resizes with the image; a printed number scale is just text and becomes incorrect."
     t2 = "The bar scale remains accurate; the printed number scale becomes invalid."
-    t3 = f"Statement: {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,

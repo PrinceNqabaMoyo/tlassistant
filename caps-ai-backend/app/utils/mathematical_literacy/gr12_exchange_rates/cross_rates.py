@@ -45,11 +45,11 @@ def gen_subskill_41(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans}"
     )
     t1 = "Convert the Dollars to Rands first, then convert that Rand amount into Pounds."
-    t2 = f"Rands = ${usd_amount} × {usd_bsr:.4f} = {_fmt_curr(zar_mid)}. Pounds = {_fmt_curr(zar_mid)} ÷ {gbp_bsr:.4f}."
-    t3 = f"Pounds received = {correct_ans}."
+    t2 = f"Evaluate Rands = ${usd_amount} × {usd_bsr:.4f} = {_fmt_curr(zar_mid)}. Pounds carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_41", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "41_cross_rate_convert_usd_to_gbp_via_zar", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -79,11 +79,11 @@ def gen_subskill_42(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans}"
     )
     t1 = "Multiply the Euros by the Euro-Rand rate, then divide by the Dollar-Rand rate."
-    t2 = f"Rands = €{eur_amount} × {eur_bsr:.4f} = {_fmt_curr(zar_mid)}. Dollars = {_fmt_curr(zar_mid)} ÷ {usd_bsr:.4f}."
-    t3 = f"Total = {correct_ans}."
+    t2 = f"Evaluate Rands = €{eur_amount} × {eur_bsr:.4f} = {_fmt_curr(zar_mid)}. Dollars carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_42", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "42_cross_rate_convert_eur_to_usd_via_zar", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -113,11 +113,11 @@ def gen_subskill_43(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans}"
     )
     t1 = "Convert British Pounds to Rands, then convert Rands to Euros."
-    t2 = f"Rands = £{gbp_amount} × {gbp_bsr:.4f} = {_fmt_curr(zar_mid)}. Euros = {_fmt_curr(zar_mid)} ÷ {eur_bsr:.4f}."
-    t3 = f"Total Euros = {correct_ans}."
+    t2 = f"Evaluate Rands = £{gbp_amount} × {gbp_bsr:.4f} = {_fmt_curr(zar_mid)}. Euros carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_43", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "43_cross_rate_convert_gbp_to_eur_via_zar", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -157,11 +157,11 @@ def gen_subskill_44(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: Total = {correct_ans}"
     )
     t1 = "Convert each expense to Rands by multiplying each foreign amount by its respective exchange rate."
-    t2 = f"Flight = {_fmt_curr(zar_gbp)}, Hotel = {_fmt_curr(zar_eur)}, Rail = {_fmt_curr(zar_usd)}."
-    t3 = f"Total = {correct_ans}."
+    t2 = f"Evaluate Flight = {_fmt_curr(zar_gbp)}, Hotel = {_fmt_curr(zar_eur)}, Rail carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_44", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "44_multi_leg_itinerary_three_currencies_to_zar", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -205,11 +205,11 @@ def gen_subskill_45(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Comparison [1 Mark]: |{_fmt_curr(comm_upfront)} - {_fmt_curr(total_atm_fees)}| = {_fmt_curr(diff)} ({correct_ans})"
     )
     t1 = "Calculate the upfront bank commission, then multiply the number of ATM withdrawals by the per-withdrawal fee."
-    t2 = f"Upfront fee = {_fmt_curr(comm_upfront)}; ATM fees = {num_withdrawals} × R 45 = {_fmt_curr(total_atm_fees)}."
-    t3 = f"Difference = {_fmt_curr(diff)}; {correct_ans}."
+    t2 = f"Evaluate Upfront fee = {_fmt_curr(comm_upfront)}; ATM fees = {num_withdrawals} × R 45 carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_45", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "45_compare_sa_cash_forex_vs_overseas_atm_withdrawal", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -238,9 +238,9 @@ def gen_subskill_46(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: Fee = {correct_ans}"
     )
     t1 = "Find the base value in Rands first, then multiply by 2,75%."
-    t2 = f"Base Rand value = ${spend_usd} × {bsr:.4f} = {_fmt_curr(base_zar)}."
-    t3 = f"Fee = {_fmt_curr(base_zar)} × 0,0275 = {correct_ans}."
+    t2 = f"Evaluate Base Rand value = ${spend_usd} × {bsr:.4f} carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_46", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "46_international_card_swipe_fee_vs_preloaded_forex_card", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )

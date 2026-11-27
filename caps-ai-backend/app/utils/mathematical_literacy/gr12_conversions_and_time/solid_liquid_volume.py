@@ -54,8 +54,8 @@ def generate_01_calculated_volume_to_liquid_litres(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1="Multiply length × width × height to get cm³. 1 cm³ = 1 ml, and 1 000 ml = 1 litre.",
-        tier_2=f"Volume = {l} × {w} × {h} = {vol_cm3} cm³. Divide by 1 000 to get litres.",
-        tier_3=f"{vol_cm3} cm³ = {_fmt(vol_litres, 2)} ℓ.",
+        tier_2=f"Evaluate Volume = {l} × {w} × {h} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -95,8 +95,8 @@ def generate_02_cubic_metres_to_kilolitres(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="1 cubic metre equals 1 kilolitre. 1 kilolitre equals 1 000 litres.",
-        tier_2=f"{vol_m3} m³ = {vol_m3} kl. Multiply by 1 000 to find litres.",
-        tier_3=f"{_fmt(vol_m3, 1)} m³ = {_fmt(vol_kl, 1)} kl = {_fmt(vol_litres, 0)} ℓ.",
+        tier_2=f"Evaluate {vol_m3} m³ carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -139,8 +139,8 @@ def generate_03_millimetres_cubed_to_millilitres(r: random.Random) -> Dict[str, 
         options=options,
         explanation=explanation,
         tier_1="There are 1 000 mm³ in 1 cm³, and 1 cm³ equals 1 ml.",
-        tier_2=f"Volume in mm³ = {vol_mm3}. Divide by 1 000 to get cm³ and ml.",
-        tier_3=f"Volume = {_fmt(vol_mm3, 0)} mm³ = {_fmt(vol_ml, 1)} ml.",
+        tier_2=f"Evaluate Volume in mm³ carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -183,8 +183,8 @@ def generate_04_liquid_volume_to_mass_density(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Multiply the volume in litres by the mass per litre (density).",
-        tier_2=f"Mass = {litres} × {density}.",
-        tier_3=f"Mass = {_fmt(mass_kg, 2)} kg.",
+        tier_2="Substitute the given values into the formula and compute the result carefully.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -226,8 +226,8 @@ def generate_05_cylindrical_tank_capacity_litres(r: random.Random) -> Dict[str, 
         options=options,
         explanation=explanation,
         tier_1="Calculate volume using V = π × r² × h, then multiply m³ by 1 000 to convert to litres.",
-        tier_2=f"V = 3,14159 × ({radius_m})² × {height_m} = {_fmt(vol_m3, 3)} m³. Multiply by 1 000.",
-        tier_3=f"Capacity = {_fmt(litres, 0)} ℓ.",
+        tier_2=f"Evaluate V = 3,14159 × ({radius_m})² × {height_m} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -267,8 +267,8 @@ def generate_06_swimming_pool_drainage_time(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide pool capacity by the pump rate to find total minutes, then divide by 60.",
-        tier_2=f"{capacity_litres} ÷ {pump_rate_lpm} = {int(total_minutes)} minutes. {int(total_minutes)} ÷ 60 = {hours} h {minutes} min.",
-        tier_3=f"{hours} hours {minutes} minutes.",
+        tier_2=f"Evaluate {capacity_litres} ÷ {pump_rate_lpm} = {int(total_minutes)} minutes. {int(total_minutes)} ÷ 60 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -313,8 +313,8 @@ def generate_07_municipal_water_meter_kl_to_litres(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1="Subtract the previous meter reading from the current reading. 1 kl = 1 000 litres.",
-        tier_2=f"{current_reading} - {prev_reading} = {kl_used} kl = {total_litres} ℓ. Divide by {days_in_month} days.",
-        tier_3=f"Monthly = {kl_used} kl; Daily = {_fmt(avg_daily_litres, 1)} ℓ/day.",
+        tier_2=f"Evaluate {current_reading} - {prev_reading} = {kl_used} kl carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -356,7 +356,7 @@ def generate_08_aggregate_sand_weight_to_volume(r: random.Random) -> Dict[str, A
         options=options,
         explanation=explanation,
         tier_1="Divide mass by bulk density (1,6 t/m³) to find volume in m³. Round truck loads UP.",
-        tier_2=f"Volume = {tonnes_ordered} ÷ 1,6 = {vol_m3} m³. Loads = {vol_m3} ÷ 6.",
-        tier_3=f"Volume = {_fmt(vol_m3, 1)} m³; Requires {truck_loads} truck loads.",
+        tier_2=f"Evaluate Volume = {tonnes_ordered} ÷ 1,6 = {vol_m3} m³. Loads carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

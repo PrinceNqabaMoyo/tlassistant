@@ -45,7 +45,7 @@ def gen_subskill_09(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Convert {_fmt(segment_real_m, 1)} m to centimetres (multiply by 100)."
     t2 = f"Divide the centimetres by the scale factor of {scale}."
-    t3 = f"Real cm = {_fmt(segment_real_m * 100, 0)} cm. Bar segment = {_fmt(segment_real_m * 100, 0)} ÷ {scale} = {_fmt(bar_segment_cm, 1)} cm."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Convert ground interval to cm: {_fmt(segment_real_m, 1)} m = 100 cm [1 Mark: Method].",
@@ -100,7 +100,7 @@ def gen_subskill_10(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Convert {_fmt(segment_real_m, 0)} m to centimetres (200 cm)."
     t2 = f"Divide by the scale denominator ({scale})."
-    t3 = f"200 cm ÷ 100 = {_fmt(bar_segment_cm, 1)} cm."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Convert ground interval to cm: {_fmt(segment_real_m, 0)} m = 200 cm [1 Mark: Method].",
@@ -156,7 +156,7 @@ def gen_subskill_11(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Convert {_fmt(segment_real_m, 0)} m to centimetres: {_fmt(segment_real_m, 0)} × 100 = 1 000 cm."
     t2 = f"Divide by the scale denominator ({scale}): 1 000 ÷ 500."
-    t3 = f"1 000 cm ÷ 500 = {_fmt(bar_segment_cm, 1)} cm."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: A scale of 1 : {scale} means 1 cm represents {scale} cm = 5 m in real life [1 Mark: Method].",
@@ -212,7 +212,7 @@ def gen_subskill_12(r: random.Random) -> Dict[str, Any]:
 
     t1 = "A scale of 1 : 10 000 means 1 cm on the map represents 10 000 cm (100 m) in real life."
     t2 = "To represent 200 m, find how many times 100 m goes into 200 m."
-    t3 = f"200 m = 20 000 cm. In cm on drawing = 20 000 ÷ 10 000 = {_fmt(bar_segment_cm, 1)} cm."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Convert ground interval to cm: 200 m × 100 = 20 000 cm [1 Mark: Method].",
@@ -270,7 +270,7 @@ def gen_subskill_13(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Determine the scale factor from the bar scale: 2 cm represents 5 m, which means 1 cm represents 2,5 m."
     t2 = f"Multiply the measured {_fmt(measured_len_cm, 1)} cm by 2,5 m/cm."
-    t3 = f"Real distance = ({_fmt(measured_len_cm, 1)} ÷ 2) × 5 = {_fmt(real_distance_m, 1)} m."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Determine the bar scale unit rate: 5 m ÷ 2 cm = 2,5 m per cm [1 Mark: Method].",
@@ -429,7 +429,7 @@ def gen_subskill_16(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Convert the bar scale label ({_fmt(bar_label_m, 0)} m) to centimetres: {_fmt(bar_label_cm, 0)} cm."
     t2 = f"Divide the ground distance in centimetres by the measured ruler distance in centimetres: {_fmt(bar_label_cm, 0)} ÷ {_fmt(measured_bar_cm, 1)}."
-    t3 = f"New denominator = {_fmt(bar_label_cm, 0)} ÷ {_fmt(measured_bar_cm, 1)} = {new_denom}. New scale is 1 : {new_denom}."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Ground distance in cm = {_fmt(bar_label_m, 0)} m × 100 = {_fmt(bar_label_cm, 0)} cm [1 Mark: Method].",

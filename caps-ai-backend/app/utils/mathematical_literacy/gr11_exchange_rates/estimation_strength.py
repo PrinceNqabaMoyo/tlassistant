@@ -50,7 +50,7 @@ def generate_subskill_19(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Multiply the dollar price by the rounded benchmark rate of R 20,00.",
         f"Calculate {usd_price} × 20.",
-        f"Estimated cost = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -95,8 +95,8 @@ def generate_subskill_20(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate estimated cost and actual cost, then subtract them.",
-        f"Estimated: {usd_price} × 20 = {_fmt_curr(est_rand)}. Actual: {usd_price} × 18,50 = {_fmt_curr(actual_rand)}.",
-        f"Difference = {ans_str}.",
+        f"Evaluate Estimated: {usd_price} × 20 = {_fmt_curr(est_rand)}. Actual: {usd_price} × 18,50 carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -140,8 +140,8 @@ def generate_subskill_21(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "The currency where 1 unit buys multiple units of the other is the stronger currency.",
-        f"Since 1 unit of {c_name} equals several Rands, {c_name} is stronger.",
-        f"Stronger currency = {ans_str}.",
+        f"The currency with 1 unit buying multiple units of the other currency has higher value per unit.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -180,7 +180,7 @@ def generate_subskill_22(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Since 1 Rand buys 3,45 Meticais, 1 Rand is worth more than 1 Metical.",
         "The Rand is the stronger currency.",
-        f"Answer = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -223,8 +223,8 @@ def generate_subskill_23(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Subtract new rate from old rate, divide by old rate, and multiply by 100.",
-        f"Change = {old_rate} - {new_rate} = {change:.2f}. ({change:.2f} ÷ {old_rate}) × 100.",
-        f"Percentage = {ans_str}.",
+        f"Evaluate Change = {old_rate} - {new_rate} carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -265,8 +265,8 @@ def generate_subskill_24(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate the increase, divide by the initial rate, and multiply by 100.",
-        f"Increase = {new_rate} - {old_rate} = {change:.2f}. ({change:.2f} ÷ {old_rate}) × 100.",
-        f"Percentage depreciation = {ans_str}.",
+        f"Evaluate Increase = {new_rate} - {old_rate} carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -309,8 +309,8 @@ def generate_subskill_25(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Multiply the barrel price by both rates and find the difference.",
-        f"Cost at {rate_1} = {_fmt_curr(cost_1)}. Cost at {rate_2} = {_fmt_curr(cost_2)}.",
-        f"Increase = {ans_str}.",
+        f"Evaluate Cost at {rate_1} = {_fmt_curr(cost_1)}. Cost at {rate_2} carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -359,8 +359,8 @@ def generate_subskill_26(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate total Euros, then multiply by the rate difference (21 - 19 = R 2).",
-        f"Total EUR = {total_eur:,}. Extra Rands = {total_eur:,} × 2,00.",
-        f"Additional revenue = {ans_str}.",
+        f"Evaluate Total EUR = {total_eur:,}. Extra Rands carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="hard",
     )
@@ -418,7 +418,7 @@ def generate_subskill_27(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Consider how exchange rate shifts impact the purchasing power of exporters, importers, and tourists.",
         reason,
-        f"Answer = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )

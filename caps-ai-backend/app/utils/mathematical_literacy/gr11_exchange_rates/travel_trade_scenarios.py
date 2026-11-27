@@ -57,7 +57,7 @@ def generate_subskill_45(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Sum all Euro expenses, then multiply the total by 20,50.",
         f"Total Euros = {_fmt_curr(total_eur, '€')}. Total Rands = {total_eur:,.0f} × 20,50.",
-        f"Total budget = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -101,8 +101,8 @@ def generate_subskill_46(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Divide total Rands by 18 to get Dollars, then divide by 10 days.",
-        f"Total USD = 18 000 ÷ 18 = $ 1 000. Daily = $ 1 000 ÷ 10 = {ans_str}.",
-        f"Daily allowance = {ans_str}.",
+        f"Evaluate Total USD = 18 000 ÷ 18 = $ 1 000. Daily = $ 1 000 ÷ 10 carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -156,8 +156,8 @@ def generate_subskill_47(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Convert $ 150 to Rands (R 2 700), add 10% duty (R 270), then add 15% VAT on the sum.",
-        f"Subtotal = R 2 970. Landed cost = R 2 970 × 1,15 = {ans_str}.",
-        f"Total cost = {ans_str}.",
+        f"Evaluate Subtotal = R 2 970. Landed cost = R 2 970 × 1,15 carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="hard",
     )
@@ -204,8 +204,8 @@ def generate_subskill_48(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Convert the US price to Rands (multiply by 18,50) and subtract from the local price.",
-        f"Import = 220 × 18,50 = {_fmt_curr(total_import_zar)}. Savings = 4 500 - {_fmt(total_import_zar)}.",
-        f"Outcome = {ans_str}.",
+        f"Evaluate Import = 220 × 18,50 = {_fmt_curr(total_import_zar)}. Savings carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -250,8 +250,8 @@ def generate_subskill_49(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Multiply $ 25 000 by both rates; the increase represents an exchange loss.",
-        f"Order = {_fmt_curr(cost_order)}, Payment = {_fmt_curr(cost_payment)}. Loss = {_fmt_curr(exchange_loss)}.",
-        f"Result = {ans_str}.",
+        f"Evaluate Order = {_fmt_curr(cost_order)}, Payment = {_fmt_curr(cost_payment)}. Loss carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="hard",
     )
@@ -295,7 +295,7 @@ def generate_subskill_50(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Multiply containers by Euro price, then multiply by 20,40.",
         f"Total EUR = 4 × 8 200 = {_fmt_curr(total_eur, '€')}. Rands = {total_eur:,.0f} × 20,40.",
-        f"Total revenue = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -348,8 +348,8 @@ def generate_subskill_51(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Convert each hotel bill into Rands and sum the three values.",
-        f"London = {_fmt_curr(london_zar)}, Paris = {_fmt_curr(paris_zar)}, Dubai = {_fmt_curr(dubai_zar)}.",
-        f"Total = {ans_str}.",
+        f"Evaluate London = {_fmt_curr(london_zar)}, Paris = {_fmt_curr(paris_zar)}, Dubai carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="hard",
     )
@@ -395,8 +395,8 @@ def generate_subskill_52(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Multiply dollars by 18,40 to get Rands, then add the 2,75% cross-border fee.",
-        f"Base = 220 × 18,40 = {_fmt_curr(base_zar)}. Fee = 2,75% of {_fmt(base_zar)} = {_fmt_curr(fee_zar)}.",
-        f"Total statement charge = {ans_str}.",
+        f"Evaluate Base = 220 × 18,40 = {_fmt_curr(base_zar)}. Fee = 2,75% of {_fmt(base_zar)} carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )

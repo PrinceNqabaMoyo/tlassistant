@@ -51,7 +51,7 @@ def gen_subskill_01(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Always consider the transaction from the bank's viewpoint, not the traveler's viewpoint."
     t2 = "When a customer wants foreign cash, the bank is SELLING foreign currency to them."
-    t3 = f"The bank applies the Bank Selling Rate (BSR), which is R {bsr:.2f}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     table_data = {
         "title": f"{bank['name']} - Retail Foreign Exchange Board",
@@ -63,7 +63,7 @@ def gen_subskill_01(r: random.Random) -> Dict[str, Any]:
     }
 
     return _build_question_payload(
-        "exrate_gr12_01", prompt, correct_ans, opts, expl, t1, t2, t3, r, table_data=table_data, difficulty="easy"
+        "01_identify_bsr_vs_bbr_banknote_purchase", prompt, correct_ans, opts, expl, t1, t2, t3, r, table_data=table_data, difficulty="easy"
     )
 
 
@@ -89,10 +89,10 @@ def gen_subskill_02(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Direct quote means 1 foreign unit is worth a certain amount of Rands."
     t2 = f"Multiply the foreign currency amount (${amount_foreign}) by the rate (R {_fmt(rate, 4)})."
-    t3 = f"Calculate {amount_foreign} × {rate:.4f} = {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_02", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
+        "02_direct_quote_foreign_unit_to_zar", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
     )
 
 
@@ -118,10 +118,10 @@ def gen_subskill_03(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Check whether the quote is Rands per Pula or Pula per Rand."
     t2 = f"Here 1 Rand gives {pula_rate:.4f} Pula, so multiply R {rand_amount} by {pula_rate:.4f}."
-    t3 = f"Pula = {rand_amount} × {pula_rate:.4f} = {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_03", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "03_indirect_quote_zar_to_foreign_units", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -147,10 +147,10 @@ def gen_subskill_04(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "The reciprocal rate of 1 Foreign = R x is found by calculating 1 ÷ x."
     t2 = f"Divide 1 by {rate:.2f}."
-    t3 = f"1 ÷ {rate:.2f} = {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_04", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "04_calculate_reciprocal_exchange_rate", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -185,10 +185,10 @@ def gen_subskill_05(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Namibia, Lesotho, and Eswatini belong to the Common Monetary Area (CMA) with South Africa."
     t2 = "Their currencies trade at a fixed 1 to 1 ratio with the South African Rand."
-    t3 = f"The value is exactly equal: {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_05", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
+        "05_common_monetary_area_cma_parity_rule", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
     )
 
 
@@ -217,10 +217,10 @@ def gen_subskill_06(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Look at the curriculum textbook note on why some currencies display 0,00 in cash tables."
     t2 = "It means retail counters do not hold cash banknotes for that specific currency."
-    t3 = f"The correct reason is: {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_06", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
+        "06_interpret_non_traded_zero_quote_entries", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
     )
 
 
@@ -250,10 +250,10 @@ def gen_subskill_07(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Multiply the foreign price by the rounded exchange rate."
     t2 = f"Calculate {f_price} × {round_rate:.0f}."
-    t3 = f"The estimated Rand cost is {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_07", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
+        "07_estimate_foreign_price_in_zar_rounded_rate", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
     )
 
 
@@ -282,9 +282,9 @@ def gen_subskill_08(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Absolute difference [1 Mark]: |{_fmt_curr(est_zar)} - {_fmt_curr(exact_zar)}| = {correct_ans}"
     )
     t1 = "Compute both the exact Rand value and the estimated Rand value."
-    t2 = f"Exact = {f_price} × {exact_rate:.2f}; Estimated = {f_price} × {round_rate}."
-    t3 = f"Subtract the smaller from the larger to find the difference: {correct_ans}."
+    t2 = f"Evaluate Exact = {f_price} × {exact_rate:.2f}; Estimated carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_08", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "08_percentage_difference_estimate_vs_exact_forex", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )

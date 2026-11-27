@@ -285,7 +285,7 @@ def arch_32_net_of_rectangular_prism_matching(rng: random.Random) -> Dict[str, A
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_g3d_32",
-        "hints": {"tier_1": "6 rectangular faces in 3 congruent pairs.", "tier_2": "Rectangular prism.", "tier_3": ans},
+        "hints": {"tier_1": "6 rectangular faces in 3 congruent pairs.", "tier_2": 'Recall the governing rule, relationship, or classification for net of rectangular prism matching and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["confusing_rectangular_prism_net_with_triangular_prism"]
     }
 
@@ -327,7 +327,7 @@ def arch_33_net_of_triangular_prism_matching(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_g3d_33",
-        "hints": {"tier_1": "2 triangles + 3 rectangles.", "tier_2": "Triangular prism.", "tier_3": ans},
+        "hints": {"tier_1": "2 triangles + 3 rectangles.", "tier_2": 'Recall the governing rule, relationship, or classification for net of triangular prism matching and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["calling_triangular_prism_a_pyramid"]
     }
 
@@ -369,7 +369,7 @@ def arch_34_net_of_square_pyramid_matching(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_g3d_34",
-        "hints": {"tier_1": "Square base + 4 triangles meeting at apex.", "tier_2": "Square-based pyramid.", "tier_3": ans},
+        "hints": {"tier_1": "Square base + 4 triangles meeting at apex.", "tier_2": 'Recall the governing rule, relationship, or classification for net of square pyramid matching and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["confusing_square_pyramid_with_tetrahedron"]
     }
 
@@ -379,7 +379,7 @@ def arch_35_net_of_tetrahedron_matching(rng: random.Random) -> Dict[str, Any]:
     s = rng.randint(4, 10)
     ans = "Tetrahedron (Triangular Pyramid)"
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" width="100%" height="180" style="background:#ffffff;">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" width="100%" height="180" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         '<polygon points="130,30 70,140 190,140" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>'
         '<polygon points="100,85 160,85 130,140" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>'
         f'<text x="130" y="175" text-anchor="middle" font-size="11" fill="#0f172a">4 Equilateral Triangles (side = {s} cm)</text>'
@@ -407,7 +407,7 @@ def arch_35_net_of_tetrahedron_matching(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_g3d_35",
-        "hints": {"tier_1": "4 equilateral triangles.", "tier_2": "Tetrahedron.", "tier_3": ans},
+        "hints": {"tier_1": "4 equilateral triangles.", "tier_2": 'Recall the governing rule, relationship, or classification for net of tetrahedron matching and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for net of tetrahedron matching, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["calling_tetrahedron_a_triangular_prism"]
     }
 
@@ -446,7 +446,7 @@ def arch_37_net_of_cone_matching(rng: random.Random) -> Dict[str, Any]:
     r = rng.randint(3, 8)
     ans = "1 circular base and 1 sector of a circle"
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" width="100%" height="160" style="background:#ffffff;">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" width="100%" height="160" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         '<path d="M 100,90 L 180,40 A 90,90 0 0,1 180,140 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>'
         '<circle cx="65" cy="90" r="30" fill="#fde68a" stroke="#d97706" stroke-width="2"/>'
         f'<text x="130" y="168" text-anchor="middle" font-size="11" fill="#0f172a">Cone Net (radius r = {r} cm)</text>'
@@ -529,7 +529,7 @@ def arch_38_surface_area_from_net(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_g3d_38",
-        "hints": {"tier_1": f"2 triangles = 24. 3 rectangles = {rect_sum}.", "tier_2": f"24 + {rect_sum} = {total_sa}.", "tier_3": ans},
+        "hints": {"tier_1": f"2 triangles = 24. 3 rectangles = {rect_sum}.", "tier_2": 'Recall the governing rule, relationship, or classification for surface area from net and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for surface area from net, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["forgetting_half_in_triangle_area_calculation"]
     }
 
@@ -581,7 +581,7 @@ def arch_39_surface_area_from_net_square_pyramid(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_g3d_39",
-        "hints": {"tier_1": f"Base = {base_a}. 4 triangles = 4 × {tri_a} = {4*tri_a}.", "tier_2": f"{base_a} + {4*tri_a} = {total_sa}.", "tier_3": ans},
+        "hints": {"tier_1": f"Base = {base_a}. 4 triangles = 4 × {tri_a} = {4*tri_a}.", "tier_2": 'Recall the governing rule, relationship, or classification for surface area from net square pyramid and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for surface area from net square pyramid, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["pyramid_surface_area_triangle_sum_error"]
     }
 
@@ -594,7 +594,7 @@ def arch_40_surface_area_from_net_cylinder_numeric(rng: random.Random) -> Dict[s
     total_sa = curved + bases
     ans = f"{total_sa} cm^2"
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200" width="100%" height="180" style="background:#ffffff;">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200" width="100%" height="180" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         '<circle cx="140" cy="35" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>'
         '<rect x="70" y="65" width="140" height="65" fill="#e0f2fe" stroke="#2563eb" stroke-width="2"/>'
         '<circle cx="140" cy="160" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>'
@@ -628,7 +628,7 @@ def arch_40_surface_area_from_net_cylinder_numeric(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_g3d_40",
-        "hints": {"tier_1": f"Rectangle = {curved}. Two circles = 157.", "tier_2": f"{curved} + 157 = {total_sa}.", "tier_3": ans},
+        "hints": {"tier_1": f"Rectangle = {curved}. Two circles = 157.", "tier_2": 'Recall the governing rule, relationship, or classification for surface area from net cylinder numeric and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for surface area from net cylinder numeric, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["forgetting_to_include_both_circular_bases"]
     }
 
@@ -692,7 +692,7 @@ def arch_42_identifying_3d_object_from_face_description(rng: random.Random) -> D
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_g3d_42",
-        "hints": {"tier_1": "1 square + 4 triangles.", "tier_2": "Square-based pyramid.", "tier_3": ans},
+        "hints": {"tier_1": "1 square + 4 triangles.", "tier_2": 'Recall the governing rule, relationship, or classification for identifying 3d object from face description and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["riddle_shape_identification_error"]
     }
 
@@ -721,7 +721,7 @@ def arch_43_identifying_3d_object_from_two_hexagonal_bases(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_g3d_43",
-        "hints": {"tier_1": "Two hexagonal bases means hexagonal prism.", "tier_2": "Hexagonal Prism.", "tier_3": ans},
+        "hints": {"tier_1": "Two hexagonal bases means hexagonal prism.", "tier_2": 'Recall the governing rule, relationship, or classification for identifying 3d object from two hexagonal bases and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["naming_prism_as_pyramid"]
     }
 
@@ -872,7 +872,7 @@ def arch_48_cross_sections_of_3d_solids(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_g3d_48",
-        "hints": {"tier_1": "Parallel to the base.", "tier_2": "A cross-section parallel to the base is identical to the base.", "tier_3": ans},
+        "hints": {"tier_1": "Parallel to the base.", "tier_2": "A cross-section parallel to the base is identical to the base.", "tier_3": 'Execute the full calculation or structured reasoning for cross sections of 3d solids, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["cross_section_shape_misidentification"]
     }
 

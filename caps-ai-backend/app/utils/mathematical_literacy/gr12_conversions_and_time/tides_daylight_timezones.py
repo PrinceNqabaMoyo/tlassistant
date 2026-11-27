@@ -58,7 +58,7 @@ def generate_47_reading_high_and_low_tide_times(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="Read the times and water levels directly from the respective High and Low rows.",
         tier_2="High tides are at 04:18 (1,95 m) and 16:45 (2,05 m). Low tides are at 10:32 (0,38 m) and 22:58 (0,42 m).",
-        tier_3="Correct times and levels identified.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -97,8 +97,8 @@ def generate_48_calculating_tidal_range(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Tidal range is the difference: subtract the low tide level from the high tide level.",
-        tier_2=f"{_fmt(ht_level, 2)} - {_fmt(lt_level, 2)} = {_fmt(tidal_range, 2)} m.",
-        tier_3=f"Tidal Range = {_fmt(tidal_range, 2)} m.",
+        tier_2=f"Evaluate {_fmt(ht_level, 2)} - {_fmt(lt_level, 2)} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -144,8 +144,8 @@ def generate_49_elapsed_time_between_tides(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract the high tide time from the low tide time: 10:32 - 04:18.",
-        tier_2="Hours: 10 - 4 = 6. Minutes: 32 - 18 = 14. Total = 6 hours 14 minutes.",
-        tier_3=f"Elapsed time = {diff_h} hours {diff_m} minutes.",
+        tier_2="Evaluate Hours: 10 - 4 = 6. Minutes: 32 - 18 = 14. Total carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -196,7 +196,7 @@ def generate_50_safe_boating_water_depth_window(r: random.Random) -> Dict[str, A
         options=options,
         explanation=explanation,
         tier_1="Add the boat's draft and the safety margin together, then compare with the high and low tide levels.",
-        tier_2=f"Required depth = {boat_draft_m} + {safety_margin_m} = {_fmt(required_depth, 2)} m.",
+        tier_2=f"Evaluate Required depth = {boat_draft_m} + {safety_margin_m} carefully and check the units.",
         tier_3=f"Safe at High Tide; Unsafe at Low Tide.",
         r=r,
     )
@@ -253,8 +253,8 @@ def generate_51_sunrise_sunset_daylight_duration(r: random.Random) -> Dict[str, 
         options=options,
         explanation=explanation,
         tier_1="Subtract the sunrise time from the sunset time.",
-        tier_2=f"{ss_str} - {sr_str} = {dl_h} hours and {dl_m} minutes.",
-        tier_3=f"Daylight = {dl_h} hours {dl_m} minutes.",
+        tier_2=f"Evaluate {ss_str} - {sr_str} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -313,7 +313,7 @@ def generate_52_international_time_zones_travel(r: random.Random) -> Dict[str, A
         options=options,
         explanation=explanation,
         tier_1="Add the flight duration to the departure time, then subtract 2 hours for London's time zone.",
-        tier_2="19:45 + 11 h 30 min = 07:15 SAST. Subtract 2 hours = 05:15 London time.",
-        tier_3=f"Local London arrival = {arr_str} (next day).",
+        tier_2="Evaluate 19:45 + 11 h 30 min = 07:15 SAST. Subtract 2 hours carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

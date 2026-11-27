@@ -47,11 +47,11 @@ def gen_subskill_33(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Foreign currency [1 Mark]: {_fmt_curr(avail_zar)} ÷ {bsr:.4f} = {correct_ans}"
     )
     t1 = "Deduct the bank commission from the total Rand budget first."
-    t2 = f"Commission = {_fmt_curr(comm)}; Available = {_fmt_curr(avail_zar)}."
-    t3 = f"Divide available Rand by BSR: {_fmt_curr(avail_zar)} ÷ {bsr:.4f} = {correct_ans}."
+    t2 = f"Evaluate Commission = {_fmt_curr(comm)}; Available carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_33", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "33_max_foreign_currency_from_fixed_zar_budget", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -83,10 +83,10 @@ def gen_subskill_34(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Banks only dispense banknotes in multiples of 10 or 20, never fractional cents."
     t2 = f"Take the whole tens part below {raw_usd:.2f}."
-    t3 = f"The bank issues {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_34", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
+        "34_banknote_rounding_down_nearest_10_units", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
     )
 
 
@@ -118,10 +118,10 @@ def gen_subskill_35(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Round down to the nearest multiple of 20."
     t2 = f"Find the largest multiple of 20 less than or equal to {raw_gbp:.2f}."
-    t3 = f"The amount is {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_35", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
+        "35_banknote_rounding_down_nearest_20_units", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
     )
 
 
@@ -159,11 +159,11 @@ def gen_subskill_36(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Change returned [1 Mark]: {_fmt_curr(zar_tendered)} - {_fmt_curr(total_spent)} = {correct_ans}"
     )
     t1 = "Find the actual Rand cost of the issued notes, add the commission, and subtract from the tendered amount."
-    t2 = f"Notes cost = {_fmt_curr(actual_cost_notes)}, Fee = {_fmt_curr(comm)}, Total spent = {_fmt_curr(total_spent)}."
-    t3 = f"Change = {_fmt_curr(zar_tendered)} - {_fmt_curr(total_spent)} = {correct_ans}."
+    t2 = f"Evaluate Notes cost = {_fmt_curr(actual_cost_notes)}, Fee = {_fmt_curr(comm)}, Total spent carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_36", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "36_rand_change_returned_after_rounded_banknotes", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -200,10 +200,10 @@ def gen_subskill_37(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Divide the target Rand amount by the Bank Buying Rate."
     t2 = f"{target_zar} ÷ {bbr:.4f} = £{raw_pounds:.2f}."
-    t3 = f"Round UP to the nearest multiple of 10: {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_37", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "37_sell_forex_rounded_up_for_target_zar", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -236,11 +236,11 @@ def gen_subskill_38(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Conclusion [1 Mark]: {correct_ans}."
     )
     t1 = "Calculate (Minimum Fee ÷ Transaction Amount) × 100%."
-    t2 = f"({min_fee} ÷ {small_tx}) × 100% = {_fmt(eff_small, 2)}%."
-    t3 = f"The result is {correct_ans}."
+    t2 = f"Evaluate ({min_fee} ÷ {small_tx}) × 100% carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_38", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "38_regressive_impact_of_minimum_fees_small_vs_large", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -281,11 +281,11 @@ def gen_subskill_39(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Comparison [1 Mark]: |{_fmt_curr(cost_airport)} - {_fmt_curr(cost_bank)}| = {_fmt_curr(diff)} ({correct_ans})"
     )
     t1 = "Calculate total cost for Option A (no fee) and Option B (rate + 1.85% fee)."
-    t2 = f"Option A = {_fmt_curr(cost_airport)}, Option B = {_fmt_curr(cost_bank)}."
-    t3 = f"Difference = {_fmt_curr(diff)}; {correct_ans}."
+    t2 = f"Evaluate Option A = {_fmt_curr(cost_airport)}, Option B carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_39", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "39_compare_airport_bureau_spread_vs_bank_fee", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -315,9 +315,9 @@ def gen_subskill_40(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: Contingency reserve = {correct_ans}"
     )
     t1 = f"Multiply the total fund ({_fmt_curr(total_fund)}) by {contingency_pct}%."
-    t2 = f"{total_fund} × 0,{contingency_pct}."
-    t3 = f"Contingency amount = {correct_ans}."
+    t2 = f"Multiply {total_fund} by 0,{contingency_pct} to compute the Rand reserve."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_40", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
+        "40_comprehensive_travel_budget_forex_fees_contingency", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
     )

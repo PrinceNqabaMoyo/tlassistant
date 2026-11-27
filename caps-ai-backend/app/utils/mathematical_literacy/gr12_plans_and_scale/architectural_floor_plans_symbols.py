@@ -130,7 +130,7 @@ def gen_subskill_27(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Read the visual description of the fixture geometry."
     t2 = "Match the geometric shapes to standard bathroom plumbing fixtures."
-    t3 = f"The fixture is a {target['item']}."
+    t3 = f"Match the floor-plan geometric outline to standard bathroom sanitary symbols."
 
     explanation = [
         f"Step 1: Examine the geometry of the plumbing symbol [1 Mark: Method].",
@@ -183,8 +183,8 @@ def gen_subskill_28(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = "Remember that walls exist on BOTH sides of the room (2 walls along length, 2 walls along width)."
-    t2 = f"Total wall deduction = 2 × 220 mm = 440 mm for each axis."
-    t3 = f"Internal length = {ext_l_mm} - 440 = {int_l_mm} mm = {_fmt(int_l_m, 2)} m. Internal width = {ext_w_mm} - 440 = {int_w_mm} mm = {_fmt(int_w_m, 2)} m."
+    t2 = f"Evaluate Total wall deduction = 2 × 220 mm carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Calculate total wall deduction per dimension: 2 × 220 mm = 440 mm [1 Mark: Method].",
@@ -241,7 +241,7 @@ def gen_subskill_29(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Calculate the area of Bedroom 1: {_fmt(l1, 1)} m × {_fmt(w1, 1)} m."
     t2 = f"Calculate the area of Bedroom 2: {_fmt(l2, 1)} m × {_fmt(w2, 1)} m."
-    t3 = f"Total area = {_fmt(area1, 2)} m² + {_fmt(area2, 2)} m² = {_fmt(total_net_area, 2)} m²."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Bedroom 1 area = {_fmt(l1, 1)} × {_fmt(w1, 1)} = {_fmt(area1, 2)} m² [1 Mark: Method].",
@@ -301,8 +301,8 @@ def gen_subskill_30(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Calculate room floor area: {_fmt(floor_l_m, 1)} × {_fmt(floor_w_m, 1)} = {_fmt(floor_area_m2, 2)} m²."
-    t2 = f"Calculate the 10% minimum requirement: {_fmt(floor_area_m2, 2)} × 0,10 = {_fmt(min_glazing_req_m2, 2)} m²."
-    t3 = f"Calculate actual window area: {_fmt(window_w_m, 1)} × {_fmt(window_h_m, 1)} = {_fmt(actual_glazing_m2, 2)} m². Compare to {_fmt(min_glazing_req_m2, 2)} m²."
+    t2 = f"Evaluate Calculate the 10% minimum requirement: {_fmt(floor_area_m2, 2)} × 0,10 carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Calculate room floor area = {_fmt(floor_l_m, 1)} × {_fmt(floor_w_m, 1)} = {_fmt(floor_area_m2, 2)} m² [1 Mark: Method].",
@@ -359,8 +359,8 @@ def gen_subskill_31(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Calculate the 5% requirement: {_fmt(floor_area_m2, 1)} m² × 0,05 = {_fmt(min_vent_m2, 2)} m²."
-    t2 = f"Calculate actual openable sash area: {_fmt(openable_w_m, 1)} × {_fmt(openable_h_m, 1)} = {_fmt(actual_vent_m2, 2)} m²."
-    t3 = f"Compare {_fmt(actual_vent_m2, 2)} m² to {_fmt(min_vent_m2, 2)} m²."
+    t2 = f"Evaluate Calculate actual openable sash area: {_fmt(openable_w_m, 1)} × {_fmt(openable_h_m, 1)} carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Calculate minimum 5% ventilation requirement = {_fmt(floor_area_m2, 1)} m² × 0,05 = {_fmt(min_vent_m2, 2)} m² [1 Mark: Method].",

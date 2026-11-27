@@ -57,7 +57,7 @@ def generate_subskill_28(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Find the row for the first city and trace across to the column for the second city.",
         tier_2=f"The intersection of {c1} and {c2} gives the distance.",
-        tier_3=f"Distance = {_fmt(dist)} km.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -97,31 +97,73 @@ def generate_subskill_29(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add the distance of Leg 1 to the distance of Leg 2.",
-        tier_2=f"{_fmt(d1)} km + {_fmt(d2)} km = {_fmt(total_d)} km.",
-        tier_3=f"Total distance = {_fmt(total_d)} km.",
+        tier_2=f"Evaluate {_fmt(d1)} km + {_fmt(d2)} km carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
 
+def _svg_highway_strip_map(
+    route_code: str,
+    towns: list[str],
+    labels_between_or_at: list[str],
+    mode: str,
+    seed_tag: int,
+) -> str:
+    """Render an authentic Paper & Ink vertical/horizontal highway strip map for SA national routes."""
+    xs = [75, 210, 345, 480]
+    y_line = 92
+    els = [
+        f'<!-- s:{seed_tag} -->',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" width="100%" style="max-width:560px;background:#ffffff;font-family:system-ui,sans-serif;">',
+        '<rect x="6" y="6" width="548" height="158" rx="8" fill="#FAF8F3" stroke="#CBD5E1" stroke-width="1.5"/>',
+        '<rect x="16" y="16" width="110" height="26" rx="5" fill="#13519C"/>',
+        f'<text x="71" y="33" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">{route_code} Strip Route</text>',
+        f'<line x1="{xs[0]}" y1="{y_line}" x2="{xs[-1]}" y2="{y_line}" stroke="#1E293B" stroke-width="4"/>',
+    ]
+    for idx, (tx, t_name) in enumerate(zip(xs, towns)):
+        els.append(f'<circle cx="{tx}" cy="{y_line}" r="7" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/>')
+        els.append(f'<text x="{tx}" y="{y_line + 26}" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A">{t_name}</text>')
+        if mode == "cumulative" and idx < len(labels_between_or_at):
+            els.append(f'<text x="{tx}" y="{y_line - 16}" text-anchor="middle" font-size="10" font-weight="bold" fill="#1D4ED8">{labels_between_or_at[idx]}</text>')
+    if mode == "segments":
+        for idx in range(len(xs) - 1):
+            mx = (xs[idx] + xs[idx + 1]) // 2
+            els.append(f'<rect x="{mx - 32}" y="{y_line - 30}" width="64" height="20" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>')
+            els.append(f'<text x="{mx}" y="{y_line - 16}" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E3A8A">{labels_between_or_at[idx]}</text>')
+    els.append('</svg>')
+    return "".join(els)
+
+
 def generate_subskill_30(r: random.Random) -> Dict[str, Any]:
     """Subskill 30: Reading intermediate town distances on a strip map."""
-    route = "N1 North"
-    t1 = "Pretoria"
-    t2 = "Bela-Bela"
-    t3 = "Mokopane"
-    t4 = "Polokwane"
+    corridors = [
+        ("N1 North", "Pretoria", "Bela-Bela", "Mokopane", "Polokwane", (98, 112), (92, 106), (52, 64)),
+        ("N3 South", "Johannesburg", "Harrismith", "Pietermaritzburg", "Durban", (265, 290), (195, 215), (75, 88)),
+        ("N2 East", "Cape Town", "Swellendam", "Mossel Bay", "George", (210, 230), (165, 182), (50, 62)),
+        ("N4 East", "Pretoria", "Witbank", "Middelburg", "Mbombela", (104, 118), (28, 38), (175, 195)),
+    ]
+    route, t1, t2, t3, t4, r12, r23, r34 = r.choice(corridors)
+    d12 = r.randint(*r12)
+    d23 = r.randint(*r23)
+    d34 = r.randint(*r34)
+    total = d12 + d23 + d34
+    seed_tag = r.randint(1000, 999999)
 
-    d12 = 105
-    d23 = 100
-    d34 = 55
-    total = d12 + d23 + d34  # 260 km
+    svg = _svg_highway_strip_map(
+        route_code=route,
+        towns=[t1, t2, t3, t4],
+        labels_between_or_at=[f"{_fmt(d12)} km", f"{_fmt(d23)} km", f"{_fmt(d34)} km"],
+        mode="segments",
+        seed_tag=seed_tag,
+    )
 
     prompt = (
-        f"A strip map for the {route} indicates the following distances between consecutive towns:\n"
+        f"Refer to the strip map for the **{route}** below, which indicates the intermediate road distances between consecutive towns:\n"
         f"• {t1} to {t2}: {_fmt(d12)} km\n"
         f"• {t2} to {t3}: {_fmt(d23)} km\n"
         f"• {t3} to {t4}: {_fmt(d34)} km\n\n"
-        f"What is the total road distance between {t1} and {t4} along this route?"
+        f"What is the total road distance between **{t1}** and **{t4}** along this route?"
     )
 
     correct_ans = f"{_fmt(total)} km"
@@ -142,49 +184,56 @@ def generate_subskill_30(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add the distances between each of the intermediate towns along the strip map.",
-        tier_2=f"{d12} + {d23} + {d34} = {total} km.",
-        tier_3=f"Total distance = {_fmt(total)} km.",
+        tier_2=f"Evaluate {d12} + {d23} + {d34} carefully and check the units.",
+        tier_3="Sum all three road segments between the start town and destination town.",
         r=r,
+        diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     )
 
 
 def generate_subskill_31(r: random.Random) -> Dict[str, Any]:
     """Subskill 31: Cumulative strip map distance calculation between non-adjacent towns."""
-    t1 = "Bloemfontein"
-    t2 = "Colesberg"
-    t3 = "Beaufort West"
-    t4 = "Cape Town"
+    corridors = [
+        ("N1 South", "Bloemfontein", "Colesberg", "Beaufort West", "Cape Town", (215, 235), (520, 555), (985, 1020)),
+        ("N2 Coastal", "Cape Town", "Mossel Bay", "Gqeberha", "East London", (380, 400), (740, 765), (1035, 1065)),
+        ("N3 Freight", "Johannesburg", "Villiers", "Ladysmith", "Durban", (115, 135), (350, 375), (560, 585)),
+    ]
+    route, t1, t2, t3, t4, rm2, rm3, rm4 = r.choice(corridors)
+    m_2 = r.randint(*rm2)
+    m_3 = r.randint(*rm3)
+    m_4 = r.randint(*rm4)
+    dist_between = m_3 - m_2
+    seed_tag = r.randint(1000, 999999)
 
-    # Cumulative milestones from Bloemfontein:
-    # Colesberg = 220 km, Beaufort West = 540 km, Cape Town = 1000 km
-    m_colesberg = 220
-    m_beaufort = 540
-    m_cpt = 1000
-
-    # Distance between Colesberg and Beaufort West = 540 - 220 = 320 km
-    dist_between = m_beaufort - m_colesberg
+    svg = _svg_highway_strip_map(
+        route_code=route,
+        towns=[t1, t2, t3, t4],
+        labels_between_or_at=["0 km", f"{_fmt(m_2)} km", f"{_fmt(m_3)} km", f"{_fmt(m_4)} km"],
+        mode="cumulative",
+        seed_tag=seed_tag,
+    )
 
     prompt = (
-        f"A highway strip map displays cumulative milestone distances along the N1 route measured from {t1} (0 km):\n"
+        f"Refer to the **{route}** highway strip map below displaying cumulative milestone distances measured from {t1} (0 km):\n"
         f"• {t1}: 0 km\n"
-        f"• {t2}: {_fmt(m_colesberg)} km\n"
-        f"• {t3}: {_fmt(m_beaufort)} km\n"
-        f"• {t4}: {_fmt(m_cpt)} km\n\n"
+        f"• {t2}: {_fmt(m_2)} km\n"
+        f"• {t3}: {_fmt(m_3)} km\n"
+        f"• {t4}: {_fmt(m_4)} km\n\n"
         f"Using these cumulative milestones, calculate the direct road distance between **{t2}** and **{t3}**."
     )
 
     correct_ans = f"{_fmt(dist_between)} km"
-    wrong_1 = f"{_fmt(m_beaufort)} km"
-    wrong_2 = f"{_fmt(m_beaufort + m_colesberg)} km"
+    wrong_1 = f"{_fmt(m_3)} km"
+    wrong_2 = f"{_fmt(m_3 + m_2)} km"
     wrong_3 = f"{_fmt(dist_between - 40)} km"
     custom_opts = [correct_ans, wrong_1, wrong_2, wrong_3]
     options, _ = _build_options(correct_ans, r, custom_options=custom_opts)
 
     explanation = (
         f"Step 1: Identify the cumulative milestones for both towns [1 mark].\n"
-        f"Milestone at {t3} = {_fmt(m_beaufort)} km; Milestone at {t2} = {_fmt(m_colesberg)} km.\n"
+        f"Milestone at {t3} = {_fmt(m_3)} km; Milestone at {t2} = {_fmt(m_2)} km.\n"
         f"Step 2: Subtract the smaller milestone from the larger [1 mark].\n"
-        f"Distance = {_fmt(m_beaufort)} km - {_fmt(m_colesberg)} km = {_fmt(dist_between)} km.\n"
+        f"Distance = {_fmt(m_3)} km - {_fmt(m_2)} km = {_fmt(dist_between)} km.\n"
         f"Step 3: Stated answer [1 mark]: {correct_ans}."
     )
 
@@ -195,9 +244,10 @@ def generate_subskill_31(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract the cumulative distance of the first town from the cumulative distance of the second town.",
-        tier_2=f"{_fmt(m_beaufort)} km - {_fmt(m_colesberg)} km = {_fmt(dist_between)} km.",
-        tier_3=f"Distance = {_fmt(dist_between)} km.",
+        tier_2=f"Evaluate {_fmt(m_3)} km - {_fmt(m_2)} km carefully and check the units.",
+        tier_3="Subtract the earlier cumulative km reading from the later cumulative km reading.",
         r=r,
+        diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     )
 
 
@@ -235,8 +285,8 @@ def generate_subskill_32(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Review South African national highway corridors (N1, N2, N3, N4).",
-        tier_2=f"{route_desc} describes the {route_num}.",
-        tier_3=f"Answer: {route_num}.",
+        tier_2="Match the coastal or inland corridor cities to the South African national route number.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -280,7 +330,7 @@ def generate_subskill_33(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Add up the fees of all toll plazas passed along the route.",
         tier_2=f"Sum: {' + '.join(_fmt_curr(p[1]) for p in plazas)}.",
-        tier_3=f"Total tolls = {_fmt_curr(total_tolls)}.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -325,8 +375,8 @@ def generate_subskill_34(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Class 1 = light passenger cars; Class 2 = 2-axle trucks; Class 3 = 3/4-axle; Class 4 = 5+ axles.",
-        tier_2=f"{veh_desc} corresponds to {veh_class}.",
-        tier_3=f"Classification: {veh_class}.",
+        tier_2="Match the vehicle axle count and type to the toll plaza classification table.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -386,8 +436,8 @@ def generate_subskill_35(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the combined fuel and toll cost for each route and compare the totals.",
-        tier_2=f"Route A = {_fmt_curr(total_a)}; Route B = {_fmt_curr(total_b)}.",
-        tier_3=f"Difference = {_fmt_curr(diff)}. {cheaper} is cheaper.",
+        tier_2=f"Evaluate Evaluate Route A carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -438,7 +488,7 @@ def generate_subskill_36(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate fuel cost, then add return tolls and accommodation costs.",
-        tier_2=f"Fuel = {_fmt_curr(fuel_cost)}, Tolls = {_fmt_curr(toll_total)}, Hotel = {_fmt_curr(hotel_total)}.",
-        tier_3=f"Total = {_fmt_curr(grand_total)}.",
+        tier_2=f"Evaluate Evaluate Fuel = {_fmt_curr(fuel_cost)}, Tolls carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )

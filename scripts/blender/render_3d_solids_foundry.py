@@ -215,8 +215,35 @@ def create_solid(solid_id: str) -> bpy.types.Object:
         bpy.ops.object.transform_apply(rotation=True)
         mark_sharp_creases(obj)
         return obj
+    if solid_id == "pentagonal_prism":
+        bpy.ops.mesh.primitive_cylinder_add(vertices=5, radius=1.38, depth=2.3, location=(0, 0, 0))
+        obj = bpy.context.active_object
+        mark_sharp_creases(obj)
+        return obj
     if solid_id == "hexagonal_prism":
         bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=1.35, depth=2.3, location=(0, 0, 0))
+        obj = bpy.context.active_object
+        mark_sharp_creases(obj)
+        return obj
+    if solid_id == "l_shaped_prism":
+        bm = bmesh.new()
+        profile = [(-1.3, -1.0), (1.3, -1.0), (1.3, -0.1), (0.0, -0.1), (0.0, 1.1), (-1.3, 1.1)]
+        bot_v = [bm.verts.new((px, -0.95, pz)) for px, pz in profile]
+        top_v = [bm.verts.new((px, 0.95, pz)) for px, pz in profile]
+        bm.faces.new(bot_v[::-1])
+        bm.faces.new(top_v)
+        for i in range(len(profile)):
+            j = (i + 1) % len(profile)
+            bm.faces.new([bot_v[i], bot_v[j], top_v[j], top_v[i]])
+        mesh = bpy.data.meshes.new("l_shaped_prism")
+        bm.to_mesh(mesh)
+        bm.free()
+        obj = bpy.data.objects.new("l_shaped_prism", mesh)
+        bpy.context.scene.collection.objects.link(obj)
+        mark_sharp_creases(obj, 15.0)
+        return obj
+    if solid_id == "pentagonal_pyramid":
+        bpy.ops.mesh.primitive_cone_add(vertices=5, radius1=1.58, radius2=0.0, depth=2.4, location=(0, 0, 0))
         obj = bpy.context.active_object
         mark_sharp_creases(obj)
         return obj
@@ -283,11 +310,14 @@ def main() -> None:
         "cube",
         "rectangular_prism",
         "triangular_prism",
+        "pentagonal_prism",
         "hexagonal_prism",
+        "l_shaped_prism",
         "cylinder",
         "square_pyramid",
         "triangular_pyramid",
         "tetrahedron",
+        "pentagonal_pyramid",
         "hexagonal_pyramid",
         "cone",
         "sphere",
@@ -295,6 +325,10 @@ def main() -> None:
         "dodecahedron",
         "icosahedron",
     ]
+    only_env = os.environ.get("BLENDER_SOLIDS_ONLY", "").strip()
+    if only_env:
+        wanted = {s.strip() for s in only_env.split(",") if s.strip()}
+        solids = [s for s in solids if s in wanted]
 
     for solid_id in solids:
         obj = create_solid(solid_id)

@@ -40,8 +40,8 @@ def gen_subskill_41(r: random.Random) -> Dict[str, Any]:
         f"1. On a standard map of South Africa, {city_to} is situated {correct_dir} of {city_from}."
     )
     t1 = "Imagine a compass rose centered on the departure city and look towards the destination."
-    t2 = f"From {city_from} looking to {city_to} is {correct_dir}."
-    t3 = f"Direction = {correct_ans}."
+    t2 = "Centre the compass rose on the departure city and trace toward the destination city."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     all_dirs = ["North-East", "South-East", "South-West", "North-West", "North", "South"]
     other_dirs = [d for d in all_dirs if d not in correct_dir][:3]
@@ -89,8 +89,8 @@ def gen_subskill_42(r: random.Random) -> Dict[str, Any]:
         f"2. {direction_name} corresponds to {correct_bearing}."
     )
     t1 = "Measure clockwise from North at 000° in increments of 45°."
-    t2 = f"{direction_name} is at {correct_bearing}."
-    t3 = f"Bearing = {correct_ans}."
+    t2 = "Measure clockwise from North (000°) in 45° increments to find the three-figure bearing."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     other_bearings = [b[1] for b in bearings if b[1] != correct_bearing][:3]
     custom_opts = [correct_ans] + other_bearings
@@ -127,7 +127,7 @@ def gen_subskill_43(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Match the destination with the direction indicated on the overhead gantry sign."
     t2 = "N1 South leads towards Johannesburg in the right 2 lanes."
-    t3 = f"Correct lane: {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -172,14 +172,14 @@ def gen_subskill_44(r: random.Random) -> Dict[str, Any]:
         f"in which compass direction is the observer facing?"
     )
 
-    correct_ans = f"Facing {opposite} (looking towards the {wall_dir}-facing wall)"
+    correct_ans = f"Facing {opposite}"
     explanation = (
         f"1. The '{wall_dir} Elevation' is the side of the building that faces {wall_dir} towards the outside.\n"
         f"2. A person standing outside looking directly at this wall must be looking {opposite}."
     )
     t1 = f"A {wall_dir} Elevation faces {wall_dir}; to see it from the outside, you must look in the opposite direction ({opposite})."
     t2 = f"Opposite of {wall_dir} is {opposite}."
-    t3 = f"Observer orientation: {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -221,7 +221,7 @@ def gen_subskill_45(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "In South Africa, the sun tracks across the northern sky."
     t2 = "North-facing rooms receive the most winter sunlight in the Southern hemisphere."
-    t3 = f"Orientation: {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -268,7 +268,7 @@ def gen_subskill_46(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Latitude = South of Equator; Longitude = East of Prime Meridian."
     t2 = f"{lat} is Latitude; {lon} is Longitude."
-    t3 = f"Interpretation: {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,

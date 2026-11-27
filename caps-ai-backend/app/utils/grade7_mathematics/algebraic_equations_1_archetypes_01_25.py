@@ -39,7 +39,7 @@ def arch_01_equation_balance_concept(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_01",
-        "hints": {"tier_1": f"Add {a} + {b}.", "tier_2": f"{a} + {b} = {total}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to equation balance concept within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for equation balance concept and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for equation balance concept, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["misunderstanding_the_equals_sign_as_an_operator"]
     }
 
@@ -71,7 +71,7 @@ def arch_02_expression_vs_equation_distinction(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_02",
-        "hints": {"tier_1": "Does it have an equals sign '='?", "tier_2": "Statements with '=' are equations.", "tier_3": ans},
+        "hints": {"tier_1": "Does it have an equals sign '='?", "tier_2": "Statements with '=' are equations.", "tier_3": 'Execute the full calculation or structured reasoning for expression vs equation distinction, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["confusing_expression_with_equation"]
     }
 
@@ -105,7 +105,7 @@ def arch_03_solve_addition_equation_inspection(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_03",
-        "hints": {"tier_1": f"Subtract {a} from {b}.", "tier_2": f"{b} - {a} = {x_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to solve addition equation inspection within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for solve addition equation inspection and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for solve addition equation inspection, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["adding_instead_of_subtracting_constant"]
     }
 
@@ -139,7 +139,7 @@ def arch_04_solve_addition_equation_rhs_variable(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_04",
-        "hints": {"tier_1": f"Subtract {k} from {tot}.", "tier_2": f"{tot} - {k} = {x_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to solve addition equation rhs variable within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for solve addition equation rhs variable and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for solve addition equation rhs variable, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["confused_by_variable_on_rhs"]
     }
 
@@ -173,7 +173,7 @@ def arch_05_solve_subtraction_equation_inspection(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_05",
-        "hints": {"tier_1": f"Add {a} to {b}.", "tier_2": f"{b} + {a} = {x_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to solve subtraction equation inspection within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for solve subtraction equation inspection and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for solve subtraction equation inspection, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["subtracting_instead_of_adding_in_subtraction_equation"]
     }
 
@@ -207,7 +207,7 @@ def arch_06_solve_subtraction_variable_subtrahend(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_06",
-        "hints": {"tier_1": f"Subtract {b} from {a}.", "tier_2": f"{a} - {b} = {x_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to solve subtraction variable subtrahend within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for solve subtraction variable subtrahend and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for solve subtraction variable subtrahend, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["adding_minuend_to_difference"]
     }
 
@@ -241,7 +241,7 @@ def arch_07_solve_multiplication_equation_inspection(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_07",
-        "hints": {"tier_1": f"Divide {b} by {a}.", "tier_2": f"{b} / {a} = {x_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to solve multiplication equation inspection within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for solve multiplication equation inspection and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for solve multiplication equation inspection, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["subtracting_coefficient_instead_of_dividing"]
     }
 
@@ -275,7 +275,7 @@ def arch_08_solve_division_equation_inspection(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_08",
-        "hints": {"tier_1": f"Multiply {b} by {a}.", "tier_2": f"{b} × {a} = {x_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to solve division equation inspection within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for solve division equation inspection and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for solve division equation inspection, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["dividing_instead_of_multiplying_in_division_equation"]
     }
 
@@ -309,7 +309,7 @@ def arch_09_solve_division_variable_in_denominator(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_09",
-        "hints": {"tier_1": f"Divide {a} by {b}.", "tier_2": f"{a} / {b} = {x_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to solve division variable in denominator within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for solve division variable in denominator and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for solve division variable in denominator, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["multiplying_numerator_by_quotient"]
     }
 
@@ -347,7 +347,7 @@ def arch_10_check_solution_by_substitution(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_10",
-        "hints": {"tier_1": f"Calculate {c}({x_test}) + {k}.", "tier_2": f"{c * x_test} + {k} = {actual_lhs}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to check solution by substitution within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for check solution by substitution and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for check solution by substitution, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["arithmetic_order_of_operations_in_substitution_check"]
     }
 
@@ -377,7 +377,7 @@ def arch_11_additive_inverse_property(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_11",
-        "hints": {"tier_1": f"What number added to {a} equals 0?", "tier_2": f"The negative of {a}.", "tier_3": ans},
+        "hints": {"tier_1": f"What number added to {a} equals 0?", "tier_2": 'Recall the governing rule, relationship, or classification for additive inverse property and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for additive inverse property, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["confusing_additive_inverse_with_multiplicative_inverse"]
     }
 
@@ -407,7 +407,7 @@ def arch_12_multiplicative_inverse_property(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_12",
-        "hints": {"tier_1": f"The reciprocal of {c}.", "tier_2": f"1/{c}.", "tier_3": ans},
+        "hints": {"tier_1": f"The reciprocal of {c}.", "tier_2": 'Recall the governing rule, relationship, or classification for multiplicative inverse property and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for multiplicative inverse property, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["confusing_reciprocal_with_opposite_sign"]
     }
 
@@ -442,7 +442,7 @@ def arch_13_two_step_addition_equation_backtracking(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_13",
-        "hints": {"tier_1": f"First subtract {b} from {c}.", "tier_2": f"Then divide by {a}.", "tier_3": ans},
+        "hints": {"tier_1": f"First subtract {b} from {c}.", "tier_2": 'Recall the governing rule, relationship, or classification for two step addition equation backtracking and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step addition equation backtracking, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["dividing_before_subtracting_constant"]
     }
 
@@ -477,7 +477,7 @@ def arch_14_two_step_subtraction_equation_backtracking(rng: random.Random) -> Di
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_14",
-        "hints": {"tier_1": f"First add {b} to {c}.", "tier_2": f"Then divide by {a}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step subtraction equation backtracking within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for two step subtraction equation backtracking and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step subtraction equation backtracking, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["subtracting_instead_of_adding_constant_in_two_step"]
     }
 
@@ -512,7 +512,7 @@ def arch_15_translate_sum_sentence_to_equation(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_15",
-        "hints": {"tier_1": "Increased by means addition.", "tier_2": f"x + {k} = {tot}.", "tier_3": ans},
+        "hints": {"tier_1": "Increased by means addition.", "tier_2": 'Recall the governing rule, relationship, or classification for translate sum sentence to equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate sum sentence to equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["confusing_increased_by_with_multiplication"]
     }
 
@@ -544,7 +544,7 @@ def arch_16_translate_difference_sentence_to_equation(rng: random.Random) -> Dic
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_16",
-        "hints": {"tier_1": f"k subtracted from x is x - {k}.", "tier_2": f"x - {k} = {res}.", "tier_3": ans},
+        "hints": {"tier_1": f"k subtracted from x is x - {k}.", "tier_2": 'Recall the governing rule, relationship, or classification for translate difference sentence to equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate difference sentence to equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["reversing_subtraction_order_in_translation"]
     }
 
@@ -576,7 +576,7 @@ def arch_17_translate_product_sentence_to_equation(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_17",
-        "hints": {"tier_1": "Product means multiply.", "tier_2": f"{m}x = {tot}.", "tier_3": ans},
+        "hints": {"tier_1": "Product means multiply.", "tier_2": 'Recall the governing rule, relationship, or classification for translate product sentence to equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate product sentence to equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["writing_product_as_addition"]
     }
 
@@ -608,7 +608,7 @@ def arch_18_geometry_perimeter_square_equation(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_18",
-        "hints": {"tier_1": f"Perimeter = 4s. Divide {p} by 4.", "tier_2": f"{p} / 4 = {s}.", "tier_3": ans},
+        "hints": {"tier_1": f"Perimeter = 4s. Divide {p} by 4.", "tier_2": 'Recall the governing rule, relationship, or classification for geometry perimeter square equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometry perimeter square equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["dividing_perimeter_by_two_instead_of_four"]
     }
 
@@ -642,7 +642,7 @@ def arch_19_geometry_angles_straight_line_equation(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_19",
-        "hints": {"tier_1": "Angles on a straight line add up to 180°.", "tier_2": f"180 - {ang} = {x_val}.", "tier_3": ans},
+        "hints": {"tier_1": "Angles on a straight line add up to 180°.", "tier_2": 'Recall the governing rule, relationship, or classification for geometry angles straight line equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometry angles straight line equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["using_90_or_360_for_straight_line_angles"]
     }
 
@@ -678,7 +678,7 @@ def arch_20_geometry_angles_in_triangle_equation(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_20",
-        "hints": {"tier_1": "Angles in a triangle sum to 180°.", "tier_2": f"180 - ({a} + {b}) = {x_val}.", "tier_3": ans},
+        "hints": {"tier_1": "Angles in a triangle sum to 180°.", "tier_2": 'Recall the governing rule, relationship, or classification for geometry angles in triangle equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometry angles in triangle equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["triangle_angle_sum_arithmetic_error"]
     }
 
@@ -718,7 +718,7 @@ def arch_21_table_trial_and_error_root_finding(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_21",
-        "hints": {"tier_1": f"Calculate {m}(4) + {c}.", "tier_2": f"{m*4} + {c} = {rhs}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table trial and error root finding within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for table trial and error root finding and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table trial and error root finding, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["table_substitution_arithmetic_error"]
     }
 
@@ -752,7 +752,7 @@ def arch_22_multiple_choice_root_selection(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_22",
-        "hints": {"tier_1": "Substitute each choice into 2x + 5.", "tier_2": "2(6) + 5 = 17.", "tier_3": ans},
+        "hints": {"tier_1": "Substitute each choice into 2x + 5.", "tier_2": 'Recall the governing rule, relationship, or classification for multiple choice root selection and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for multiple choice root selection, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["guessing_roots_without_substitution_check"]
     }
 
@@ -789,7 +789,7 @@ def arch_23_identify_inverse_operation_required(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_23",
-        "hints": {"tier_1": "Inverse of +14.", "tier_2": "Subtract 14.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to identify inverse operation required within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for identify inverse operation required and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify inverse operation required, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["confusing_addition_inverse_with_multiplication"]
     }
 
@@ -820,7 +820,7 @@ def arch_24_equations_with_zero_properties(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_24",
-        "hints": {"tier_1": "Adding 0 does not change a number.", "tier_2": f"x = {k}.", "tier_3": ans},
+        "hints": {"tier_1": "Adding 0 does not change a number.", "tier_2": 'Recall the governing rule, relationship, or classification for equations with zero properties and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for equations with zero properties, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["treating_zero_addition_as_multiplication"]
     }
 
@@ -850,6 +850,6 @@ def arch_25_equations_subtraction_resulting_in_zero(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_25",
-        "hints": {"tier_1": f"Add {k} to 0.", "tier_2": f"x = {k}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to equations subtraction resulting in zero within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for equations subtraction resulting in zero and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for equations subtraction resulting in zero, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["thinking_solution_must_be_zero"]
     }

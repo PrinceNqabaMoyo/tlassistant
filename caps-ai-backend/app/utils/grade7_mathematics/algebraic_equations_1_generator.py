@@ -121,12 +121,95 @@ SUBSKILLS = list(ARCHETYPE_BUILDERS.keys())
 def generate_question(
     subskill: Optional[str] = None,
     seed: Optional[int] = None,
+    difficulty: str = "medium",
+    mode: str = "compound",
+    **kwargs: Any,
 ) -> Dict[str, Any]:
     rng = random.Random(seed) if seed is not None else random.Random()
-    if subskill is None or subskill not in ARCHETYPE_BUILDERS:
-        subskill = rng.choice(SUBSKILLS)
-    builder = ARCHETYPE_BUILDERS[subskill]
-    return builder(rng)
+    chosen = subskill
+    if chosen and chosen not in ARCHETYPE_BUILDERS and mode and mode.startswith("elementary_"):
+        cand = mode[len("elementary_"):]
+        if cand in ARCHETYPE_BUILDERS:
+            chosen = cand
+    if chosen is None or chosen not in ARCHETYPE_BUILDERS:
+        chosen = rng.choice(SUBSKILLS)
+    q = ARCHETYPE_BUILDERS[chosen](rng)
+    q["subskill"] = chosen
+    q.setdefault("grade", 7)
+    q.setdefault("subject", "Mathematics")
+    q.setdefault("topic", "Algebraic equations 1")
+    q.setdefault("term", 2)
+    q.setdefault("caps_weight_percent", 10)
+    q.setdefault("suggested_duration_mins", 3)
+    q.setdefault("difficulty", difficulty)
+    q.setdefault("mode", mode)
+    return q
 
 
-generate = generate_question
+def generate(
+    seed: Optional[int] = None,
+    subskill: Optional[str] = None,
+    difficulty: str = "medium",
+    mode: str = "compound",
+    count: int = 1,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    r = random.Random(seed) if seed is not None else random.Random()
+    total = max(1, int(count or 1))
+    if subskill and subskill in ARCHETYPE_BUILDERS:
+        return [
+            generate_question(
+                subskill=subskill,
+                seed=(seed if seed is not None else r.randint(1, 1_000_000_000)) + i * 97,
+                difficulty=difficulty,
+                mode=mode,
+            )
+            for i in range(total)
+        ]
+    return [
+        generate_question(
+            subskill=SUBSKILLS[(r.randint(0, len(SUBSKILLS) - 1) + i) % len(SUBSKILLS)],
+            seed=r.randint(1, 1_000_000_000),
+            difficulty=difficulty,
+            mode=mode,
+        )
+        for i in range(total)
+    ]
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['02_expression_vs_equation_distinction', '21_table_trial_and_error_root_finding', '22_multiple_choice_root_selection', '23_identify_inverse_operation_required', '27_fraction_coefficient_non_unit_fraction', '36_geometry_perimeter_rectangle_equation', '39_balance_scale_single_unknown_svg', '40_balance_scale_multiple_unknowns_svg', '41_balance_scale_compound_svg', '47_common_misconception_sign_error_trap', '48_common_misconception_division_error_trap', '49_checking_roots_distinguishing_valid_from_invalid', '50_algebraic_equations_1_comprehensive_diagnostic_autopsy'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

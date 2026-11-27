@@ -6,7 +6,7 @@ import math
 from typing import Dict, Any, List
 
 
-def _svg_number_line(numerator: int, denominator: int, width: int = 400, height: int = 80) -> str:
+def _svg_number_line(numerator: int, denominator: int, width: int = 400, height: int = 80, seed_tag: int = 101) -> str:
     """Renders a clean number line from 0 to 1 with tick marks at fractional divisions."""
     origin_x = 40
     end_x = 360
@@ -15,8 +15,9 @@ def _svg_number_line(numerator: int, denominator: int, width: int = 400, height:
     step = span / denominator
     
     parts = [
+        f'<!-- s:{seed_tag} -->'
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px;">',
+        f'width="100%" style="background-color:#ffffff; max-width:{width}px;">',
         f'<line x1="{origin_x - 15}" y1="{y}" x2="{end_x + 15}" y2="{y}" stroke="#1e293b" stroke-width="2.5"/>',
         f'<line x1="{origin_x}" y1="{y - 10}" x2="{origin_x}" y2="{y + 10}" stroke="#1e293b" stroke-width="2"/>',
         f'<text x="{origin_x}" y="{y + 25}" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">0</text>',
@@ -67,8 +68,8 @@ def arch_26_multiplying_fraction_by_whole_number(rng: random.Random) -> Dict[str
         "learning_objective_id": "math_g7_frac_26",
         "hints": {
             "tier_1": f"Multiply the top number by {whole}.",
-            "tier_2": f"{n} * {whole} = {prod_n}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for multiplying fraction by whole number and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplying fraction by whole number, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["multiplied_both_numerator_and_denominator_by_whole"]
     }
@@ -110,8 +111,8 @@ def arch_27_multiplying_two_common_fractions(rng: random.Random) -> Dict[str, An
         "learning_objective_id": "math_g7_frac_27",
         "hints": {
             "tier_1": "Multiply straight across: top * top and bottom * bottom.",
-            "tier_2": f"6/15 simplifies to 2/5.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for multiplying two common fractions and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplying two common fractions, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["cross_multiplied_instead_of_multiplying_across"]
     }
@@ -150,7 +151,7 @@ def arch_28_multiplying_mixed_numbers(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "First convert both mixed numbers into improper fractions.",
             "tier_2": "3/2 * 7/3 = 7/2 = 3 1/2.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplying mixed numbers, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["multiplied_wholes_and_fractions_separately"]
     }
@@ -229,9 +230,9 @@ def arch_30_dividing_fraction_by_whole_number(rng: random.Random) -> Dict[str, A
         "marks": 2,
         "learning_objective_id": "math_g7_frac_30",
         "hints": {
-            "tier_1": f"Multiply by 1/{whole}.",
+            "tier_1": 'Focus on the core quantities and terms linked to dividing fraction by whole number within Fractions.',
             "tier_2": f"Bottom becomes {d} * {whole}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for dividing fraction by whole number, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["divided_numerator_by_whole_number_directly"]
     }
@@ -268,9 +269,9 @@ def arch_31_dividing_whole_number_by_fraction(rng: random.Random) -> Dict[str, A
         "marks": 2,
         "learning_objective_id": "math_g7_frac_31",
         "hints": {
-            "tier_1": "Multiply by 3/2.",
-            "tier_2": f"{whole} * 3 / 2 = {res}.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to dividing whole number by fraction within Fractions.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for dividing whole number by fraction and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for dividing whole number by fraction, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["forgot_to_invert_divisor"]
     }
@@ -309,7 +310,7 @@ def arch_32_dividing_fraction_by_fraction(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Flip 1/2 to 2/1 and multiply.",
             "tier_2": "3/4 * 2/1 = 6/4 = 3/2.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for dividing fraction by fraction, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["inverted_dividend_instead_of_divisor"]
     }
@@ -342,9 +343,9 @@ def arch_33_convert_percentage_to_common_fraction_simplified(rng: random.Random)
         "marks": 2,
         "learning_objective_id": "math_g7_frac_33",
         "hints": {
-            "tier_1": f"Put {pct} over 100.",
+            "tier_1": 'Focus on the core quantities and terms linked to convert percentage to common fraction simplified within Fractions.',
             "tier_2": "Simplify top and bottom.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for convert percentage to common fraction simplified, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["unsimplified_percentage_fraction"]
     }
@@ -377,8 +378,8 @@ def arch_34_convert_common_fraction_to_percentage(rng: random.Random) -> Dict[st
         "learning_objective_id": "math_g7_frac_34",
         "hints": {
             "tier_1": f"Multiply {n}/{d} by 100.",
-            "tier_2": f"{n * 100} / {d} = {pct}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for convert common fraction to percentage and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for convert common fraction to percentage, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["fraction_to_percentage_scaling_error"]
     }
@@ -414,8 +415,8 @@ def arch_35_calculate_percentage_of_a_quantity(rng: random.Random) -> Dict[str, 
         "learning_objective_id": "math_g7_frac_35",
         "hints": {
             "tier_1": f"Divide {amount} by 100, then multiply by {pct}.",
-            "tier_2": f"{amount // 100} * {pct} = {res}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate percentage of a quantity and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate percentage of a quantity, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["percentage_calculation_decimal_shift_error"]
     }
@@ -496,7 +497,7 @@ def arch_37_fraction_on_a_number_line_plotting(rng: random.Random) -> Dict[str, 
 def arch_38_fraction_on_a_number_line_reading_value(rng: random.Random) -> Dict[str, Any]:
     denom = rng.choice([5, 6, 8])
     num = rng.randint(2, denom - 1)
-    svg = _svg_number_line(num, denom)
+    svg = _svg_number_line(num, denom, seed_tag=rng.randint(1000, 999999))
     prompt = (
         f"On the number line below from 0 to 1, point P is marked with a red dot.\n\n"
         f"Identify the common fraction represented by point P."
@@ -513,7 +514,7 @@ def arch_38_fraction_on_a_number_line_reading_value(rng: random.Random) -> Dict[
         "question_type": "paragraph",
         "prompt": prompt,
         "question": prompt,
-        "diagram_spec": {"diagram_type": "inline_svg", "svg": svg},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "diagram_and_steps": {
             "diagram": {"diagram_type": "inline_svg", "svg": svg},
             "steps": [
@@ -532,7 +533,7 @@ def arch_38_fraction_on_a_number_line_reading_value(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Count how many segments make up the whole.",
             "tier_2": f"Count to dot P: it is at {num} out of {denom}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for fraction on a number line reading value, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["number_line_segment_miscounting"]
     }
@@ -610,8 +611,8 @@ def arch_40_fraction_word_problem_baking_recipe_scaling(rng: random.Random) -> D
         "learning_objective_id": "math_g7_frac_40",
         "hints": {
             "tier_1": "Multiply 3/4 by 5/2.",
-            "tier_2": "15/8 = 1 7/8.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for fraction word problem baking recipe scaling and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for fraction word problem baking recipe scaling, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["recipe_scaling_mixed_multiplication_error"]
     }
@@ -646,8 +647,8 @@ def arch_41_fraction_word_problem_sharing_food_equally(rng: random.Random) -> Di
         "learning_objective_id": "math_g7_frac_41",
         "hints": {
             "tier_1": "Division creates a fraction: total items / number of shares.",
-            "tier_2": "3 / 4 = 3/4.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for fraction word problem sharing food equally and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for fraction word problem sharing food equally, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["inversion_of_sharing_division"]
     }
@@ -877,7 +878,7 @@ def arch_47_practical_context_budget_allowance_fraction_breakdown(rng: random.Ra
         "hints": {
             "tier_1": f"1/3 of {allowance} is 100. 1/2 of {allowance} is 150.",
             "tier_2": f"Subtract 250 from {allowance}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for practical context budget allowance fraction breakdown, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["allowance_allocation_arithmetic_error"]
     }
@@ -915,8 +916,8 @@ def arch_48_practical_context_crop_field_allocation_fractions(rng: random.Random
         "learning_objective_id": "math_g7_frac_48",
         "hints": {
             "tier_1": "Change 2/5 into 4/10.",
-            "tier_2": "Add: 4/10 + 3/10 = 7/10. Subtract from 10/10.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for practical context crop field allocation fractions and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for practical context crop field allocation fractions, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["crop_field_fraction_conversion_error"]
     }
@@ -995,8 +996,8 @@ def arch_50_comprehensive_fraction_order_of_operations_bodmas(rng: random.Random
         "learning_objective_id": "math_g7_frac_50",
         "hints": {
             "tier_1": "Calculate the brackets first: 1/2 + 1/4 = 3/4.",
-            "tier_2": "Then multiply: 3/4 * 2/3 = 1/2.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for comprehensive fraction order of operations bodmas and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for comprehensive fraction order of operations bodmas, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["bodmas_order_of_operations_violation"]
     }

@@ -44,7 +44,7 @@ def generate_subskill_10(r: random.Random) -> Dict[str, Any]:
         f"Step 1: Orient using standard compass directions [1 mark].\n"
         f"Top = North, Bottom = South, Right = East, Left = West.\n"
         f"Step 2: Relate {dir_desc} to compass points [1 mark].\n"
-        f"Moving {dir_desc} corresponds to {dir_name}.\n"
+        f"Combine the horizontal (East/West) and vertical (North/South) movements on the compass rose.\n"
         f"Step 3: Stated direction [1 mark]: {correct_ans}."
     )
 
@@ -55,8 +55,8 @@ def generate_subskill_10(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Use the compass rose: North is up, South is down, East is right, West is left.",
-        tier_2=f"Moving {dir_desc} corresponds to {dir_name}.",
-        tier_3=f"Direction: {dir_name}.",
+        tier_2=f"Combine the horizontal (East/West) and vertical (North/South) movements on the compass rose.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -92,7 +92,7 @@ def generate_subskill_11(r: random.Random) -> Dict[str, Any]:
         f"Step 1: Understand reverse bearings and directions [1 mark].\n"
         f"A return journey along the same trajectory is rotated by 180°.\n"
         f"Step 2: Invert the cardinal components [1 mark].\n"
-        f"The opposite of {outbound} is {inbound}.\n"
+        f"Reverse both parts of the compass direction for the return journey.\n"
         f"Step 3: Stated answer [1 mark]: {correct_ans}."
     )
 
@@ -103,8 +103,8 @@ def generate_subskill_11(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The return journey travels in the exact 180° opposite direction.",
-        tier_2=f"The opposite of {outbound} is {inbound}.",
-        tier_3=f"Return direction: {inbound}.",
+        tier_2=f"Reverse both parts of the compass direction for the return journey.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -159,8 +159,8 @@ def generate_subskill_12(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Alphanumeric grid references write the column letter first, followed by the row number.",
-        tier_2=f"Column is {target_col} and Row is {target_row}.",
-        tier_3=f"Grid reference = {target_cell}.",
+        tier_2=f"Read the vertical column letter and horizontal row number for the landmark.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -201,8 +201,8 @@ def generate_subskill_13(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Read the index or table row matching the given grid coordinate.",
-        tier_2=f"Look for grid reference {target_coord}.",
-        tier_3=f"Facility: {target_facility}.",
+        tier_2=f"Combine the column letter and row number to locate the grid square.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -246,7 +246,7 @@ def generate_subskill_14(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Follow the sentence describing the intersection of Sisulu Street and Tambo Road.",
         tier_2=f"It says: 'Turn left onto {street_3} heading East'.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -291,8 +291,8 @@ def generate_subskill_15(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Bearings start at North (0°) and turn clockwise: East is 90°, South is 180°, West is 270°.",
-        tier_2=f"{cardinal} corresponds to {bearing_deg}.",
-        tier_3=f"Bearing = {bearing_deg}.",
+        tier_2=f"Measure clockwise from North (000°) in 45° increments to find the bearing.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -338,8 +338,8 @@ def generate_subskill_16(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Make sure the perspective starts from Town A looking towards Town B.",
-        tier_2=f"Town B is {_fmt(dist_km)} km bearing {cardinal} from Town A.",
-        tier_3=f"Correct description: {correct_ans}.",
+        tier_2=f"Combine the scaled distance and the compass direction measured from Town A to Town B.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -393,7 +393,7 @@ def generate_subskill_17(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="In GPS coordinates, S means South of the Equator (Latitude) and E means East of the Prime Meridian (Longitude).",
         tier_2="South Africa is located in the Southern and Eastern hemispheres.",
-        tier_3=f"Interpretation: {correct_ans}.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -437,7 +437,7 @@ def generate_subskill_18(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add the number of blocks in both directions, then multiply by the length of one block.",
-        tier_2=f"Total blocks = {blocks_east} + {blocks_south} = {total_blocks}. Multiply by {block_len_m} m.",
-        tier_3=f"Distance = {_fmt(total_dist_m)} metres.",
+        tier_2=f"Evaluate Total blocks = {blocks_east} + {blocks_south} carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )

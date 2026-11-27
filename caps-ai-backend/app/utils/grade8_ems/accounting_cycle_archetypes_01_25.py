@@ -425,7 +425,7 @@ def _b01_accounting_cycle_definition_period(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Notice the word 'cycle' — it repeats every accounting period.",
             "tier_2": "It covers recording, classifying, and reporting transactions from start to end of each financial year.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["thinks_accounting_cycle_happens_once"],
         question_family_id="cycle_definition",
@@ -457,7 +457,7 @@ def _b02_stage_1_financial_transactions(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Look for the event where money, goods, or services are exchanged in Rands.",
             "tier_2": "Step 1 starts with an actual financial transaction.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["includes_non_financial_events_as_stage_1"],
         question_family_id="stage_1_transactions",
@@ -491,7 +491,7 @@ def _b03_stage_2_source_documents_origin(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Why can't a bookkeeper make up journal entries from memory?",
             "tier_2": "Source documents are original written proof verifying date, amount, and transaction details.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["skips_source_documents_before_journals"],
         question_family_id="stage_2_source_docs",
@@ -524,7 +524,7 @@ def _b04_stage_3_subsidiary_journals_crj_cpj(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Which books of first entry group similar daily cash receipts and payments together?",
             "tier_2": "Receipts go to CRJ and payments go to CPJ in Stage 3.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["posts_source_docs_straight_to_trial_balance"],
         question_family_id="stage_3_journals",
@@ -551,8 +551,8 @@ def _b05_stage_4_general_ledger_posting(rng: random.Random) -> Dict[str, Any]:
         explanation=exp,
         hints={
             "tier_1": "Which book holds a separate T-account for every Asset, Liability, Capital, Income, and Expense?",
-            "tier_2": "Journals post at month-end into the General Ledger.",
-            "tier_3": "Correct answer: The General Ledger.",
+            "tier_2": "Identify the book of secondary entry containing T-accounts where journal totals are posted at month-end.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_journals_with_general_ledger"],
         question_family_id="stage_4_ledger",
@@ -585,7 +585,7 @@ def _b06_stage_5_trial_balance_check(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Notice both Debit and Credit columns must match before drafting statements.",
             "tier_2": "A Trial Balance tests mathematical equality of Debits and Credits.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_trial_balance_with_balance_sheet"],
         question_family_id="stage_5_trial_balance",
@@ -620,7 +620,7 @@ def _b07_stage_6_financial_statements_prep(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Which statement calculates Profit/Loss and which shows A = OE + L?",
             "tier_2": "Income Statement (Income - Expenses) + Balance Sheet (A = OE + L).",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_journals_with_financial_statements"],
         question_family_id="stage_6_statements",
@@ -657,8 +657,8 @@ def _b08_cycle_sequence_next_step(rng: random.Random) -> Dict[str, Any]:
         explanation=exp,
         hints={
             "tier_1": "Follow the arrows chronologically starting from Step 1 (Transactions).",
-            "tier_2": "Sequence: Transactions -> Source Doc -> Journals -> General Ledger -> Trial Balance -> Financial Statements.",
-            "tier_3": f"Next stage: {next_name}.",
+            "tier_2": "Follow the chronological order: source proof -> book of first entry -> T-accounts -> summary check -> statements.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["reverses_ledger_and_trial_balance_order"],
         question_family_id="cycle_next_stage",
@@ -700,7 +700,7 @@ def _b09_cycle_sequence_ordering_table(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Move step by step from the original transaction through books of first entry to final reports.",
             "tier_2": "Order: 1. Transactions -> 2. Source Docs -> 3. Journals -> 4. General Ledger -> 5. Trial Balance -> 6. Financial Statements.",
-            "tier_3": " | ".join(f"{st}: {a}" for st, a in window),
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.".join(f"{st}: {a}" for st, a in window),
         },
         misconception_tags=["scrambles_accounting_cycle_order"],
         question_family_id="cycle_order_table",
@@ -735,8 +735,8 @@ def _b10_crj_purpose_and_entries(rng: random.Random) -> Dict[str, Any]:
         explanation=exp,
         hints={
             "tier_1": "Ask: Did the business RECEIVE money into Bank/Till, or PAY money out?",
-            "tier_2": "All cash and EFT money received enters the Cash Receipts Journal (CRJ).",
-            "tier_3": "Correct journal: Cash Receipts Journal (CRJ).",
+            "tier_2": "Match incoming cash and EFT receipts to the corresponding book of first entry.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["records_receipts_in_cpj"],
         question_family_id="crj_routing",
@@ -773,7 +773,7 @@ def _b11_cpj_purpose_and_entries(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Track the direction of cash: is Bank receiving money or paying money out?",
             "tier_2": "Every cash, card, or EFT outflow (expenses, cash assets, drawings) enters the CPJ.",
-            "tier_3": "Correct journal: Cash Payments Journal (CPJ).",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["records_payments_in_crj"],
         question_family_id="cpj_routing",
@@ -814,7 +814,7 @@ def _b12_crj_vs_cpj_routing_table(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Cash/EFT coming IN -> CRJ (+); Cash/EFT going OUT -> CPJ (-).",
             "tier_2": "Fill CRJ or CPJ in column 2 and Increase (+) or Decrease (-) in column 3.",
-            "tier_3": " | ".join(f"Row {i+1}: {j}, {eff}" for i, (_, j, eff) in enumerate(pool)),
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.".join(f"Row {i+1}: {j}, {eff}" for i, (_, j, eff) in enumerate(pool)),
         },
         misconception_tags=["swaps_crj_and_cpj_direction"],
         question_family_id="crj_cpj_table",
@@ -846,7 +846,7 @@ def _b13_why_journals_precede_ledger(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Imagine writing 250 single lines inside one small Bank T-account every month.",
             "tier_2": "Focus on monthly summary totals preventing ledger clutter AND allowing division of work.",
-            "tier_3": sample,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["misses_monthly_summary_posting_efficiency"],
         question_family_id="journals_before_ledger",
@@ -880,7 +880,7 @@ def _b14_importance_of_subsidiary_journals(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Think about cash flow tracking, spotting errors/fraud, and planning expenses.",
             "tier_2": "Cover cash management, error/fraud control, and decision-making.",
-            "tier_3": sample,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["treats_journals_as_purely_academic"],
         question_family_id="importance_of_journals",
@@ -914,7 +914,7 @@ def _b15_double_entry_principle_basics(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Notice there are TWO opposite sides posted for the exact same Rand amount.",
             "tier_2": "For every Debit, there is an equal Credit -> Double-Entry Principle.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["forgets_second_entry_of_transaction"],
         question_family_id="double_entry_rule",
@@ -949,7 +949,7 @@ def _b16_ledger_t_account_anatomy(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Look at the left-hand side marked Dr vs the right-hand side marked Cr.",
             "tier_2": "Assets like Bank increase on the Debit (left) side when money is received.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["swaps_debit_left_and_credit_right_sides"],
         question_family_id="t_account_anatomy",
@@ -994,7 +994,7 @@ def _b17_balance_sheet_vs_nominal_sections(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Assets, Liabilities, Capital, and Drawings go in Balance Sheet Section; Income and Expenses go in Nominal Section.",
             "tier_2": f"Determine whether {acct} is A/L/OE or Income/Expense.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_balance_sheet_and_nominal_sections"],
         question_family_id="ledger_sections",
@@ -1033,7 +1033,7 @@ def _b18_sort_accounts_ledger_sections_table(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Assets, OE, and Liabilities = Balance Sheet Section; Income and Expenses = Nominal Section.",
             "tier_2": "Classify every account by element first, then match to its ledger section.",
-            "tier_3": " | ".join(f"{a}: {sec} ({el})" for a, sec, el in chosen),
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.".join(f"{a}: {sec} ({el})" for a, sec, el in chosen),
         },
         misconception_tags=["puts_income_or_expenses_in_balance_sheet_section"],
         question_family_id="ledger_sections_table",
@@ -1068,7 +1068,7 @@ def _b19_debit_credit_asset_increase_rule(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Use the rule DEAD: Debits increase Expenses, Assets, and Drawings.",
             "tier_2": f"Since {asset} is an Asset, increases go on the left (Debit) side.",
-            "tier_3": "Debit side (left-hand side).",
+            "tier_3": "Apply DEAD CLIC to decide whether an Asset increase is recorded on the left or right side.",
         },
         misconception_tags=["credits_asset_increase"],
         question_family_id="asset_dr_cr_rule",
@@ -1102,7 +1102,7 @@ def _b20_debit_credit_equity_income_rule(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Remember CLIC: Credits increase Liabilities, Income, and Capital.",
             "tier_2": "Capital and Income both grow on the Credit (right) side.",
-            "tier_3": "Credit side (right-hand side).",
+            "tier_3": "Apply DEAD CLIC to decide whether an Equity or Income increase is recorded on the left or right side.",
         },
         misconception_tags=["debits_income_or_capital_increase"],
         question_family_id="equity_income_cr_rule",
@@ -1136,7 +1136,7 @@ def _b21_debit_credit_expense_rule(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Check both halves: Expense increasing vs Asset (Bank) decreasing.",
             "tier_2": "Expenses increase on Debit; Assets (Bank) decrease on Credit.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["credits_expense_payments"],
         question_family_id="expense_dr_rule",
@@ -1169,7 +1169,7 @@ def _b22_trace_capital_through_cycle(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "The business RECEIVED money from the owner -> which journal and which account increases?",
             "tier_2": "Receipt/Deposit -> CRJ -> Dr Bank (Asset+), Cr Capital (OE+).",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["puts_capital_in_cpj_or_debits_capital"],
         question_family_id="trace_capital",
@@ -1203,7 +1203,7 @@ def _b23_trace_vehicle_purchase_through_cycle(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Cash left Bank to buy a Fixed Asset (Vehicles).",
             "tier_2": "Payment -> CPJ -> Dr Vehicles (Asset +), Cr Bank (Asset -).",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["treats_vehicle_purchase_as_expense_or_crj"],
         question_family_id="trace_vehicle",
@@ -1236,7 +1236,7 @@ def _b24_trace_services_rendered_through_cycle(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Cash received by a service enterprise enters the CRJ.",
             "tier_2": "CRR / Duplicate Receipt -> CRJ -> Dr Bank (+), Cr Current Income (+).",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["credits_sales_for_service_business_or_uses_cpj"],
         question_family_id="trace_services",
@@ -1269,7 +1269,7 @@ def _b25_trace_telephone_payment_through_cycle(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Cash left the business bank account for a monthly expense.",
             "tier_2": "EFT Proof -> CPJ -> Dr Telephone (Expense), Cr Bank (Asset -).",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["swaps_telephone_and_bank_dr_cr"],
         question_family_id="trace_telephone",

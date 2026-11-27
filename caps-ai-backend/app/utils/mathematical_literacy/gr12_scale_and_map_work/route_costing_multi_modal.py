@@ -49,8 +49,8 @@ def gen_subskill_25(r: random.Random) -> Dict[str, Any]:
         f"1. Sum of all toll plazas = R 63,00 + R 88,00 + R 94,00 + R 66,00 = {correct_ans}."
     )
     t1 = "Add together the Class 1 fee for all four toll plazas along the route."
-    t2 = f"Calculation: 63 + 88 + 94 + 66 = {_fmt_curr(total_tolls)}."
-    t3 = f"Total toll fees = {correct_ans}."
+    t2 = f"Evaluate Calculation: 63 + 88 + 94 + 66 carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -93,8 +93,8 @@ def gen_subskill_26(r: random.Random) -> Dict[str, Any]:
         f"{_fmt_curr(wear_tear_cost)} (wear & tear) = {correct_ans}."
     )
     t1 = "Multiply distance by the wear and tear rate, then add fuel purchases and toll fees."
-    t2 = f"Wear & tear: {dist_km} × {wear_tear_rate} = {_fmt_curr(wear_tear_cost)}. Add fuel and tolls."
-    t3 = f"Total journey cost = {correct_ans}."
+    t2 = f"Evaluate Wear & tear: {dist_km} × {wear_tear_rate} carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     # Misconceptions: forgetting tolls or wear & tear
     custom_opts = [
@@ -146,7 +146,7 @@ def gen_subskill_27(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Check which bus options arrive before 18:00, then filter by the fare under R 350,00."
     t2 = "Coach 1 arrives at 13:00 but costs R 360. Coach 2 arrives at 17:45 and costs R 320."
-    t3 = f"Best choice: {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -197,8 +197,8 @@ def gen_subskill_28(r: random.Random) -> Dict[str, Any]:
         f"3. Total = {_fmt_curr(return_fare_adult)} + {_fmt_curr(pensioner_fare)} = {correct_ans}."
     )
     t1 = "Find adult return ticket with 10% discount, then apply 20% discount for the pensioner return ticket."
-    t2 = f"Adult return = {_fmt_curr(return_fare_adult)}. Pensioner = {_fmt_curr(pensioner_fare)}."
-    t3 = f"Combined ticket cost = {correct_ans}."
+    t2 = f"Evaluate Adult return = {_fmt_curr(return_fare_adult)}. Pensioner carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -244,8 +244,8 @@ def gen_subskill_29(r: random.Random) -> Dict[str, Any]:
         f"2. Time saving = {_fmt_time(train_time_h)} − {_fmt_time(bus_time_h)} = {_fmt_time(time_saved_h)}."
     )
     t1 = "Subtract train fare from bus fare for money saved, and bus time from train time for time saved."
-    t2 = f"Money difference = {_fmt_curr(cost_diff)}. Time difference = {_fmt_time(time_saved_h)}."
-    t3 = f"Comparison: {correct_ans}."
+    t2 = f"Evaluate Money difference = {_fmt_curr(cost_diff)}. Time difference carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -301,8 +301,8 @@ def gen_subskill_30(r: random.Random) -> Dict[str, Any]:
         f"3. Difference = {_fmt_curr(solo_bus)} − {_fmt_curr(shared_car_per_person)} = {_fmt_curr(saving)}."
     )
     t1 = "Divide the car total cost by 4 and compare with the individual bus ticket."
-    t2 = f"Carpool = {_fmt_curr(car_total_cost)} ÷ 4 = {_fmt_curr(shared_car_per_person)}. Bus = {_fmt_curr(solo_bus)}."
-    t3 = f"Cost breakdown: {correct_ans}."
+    t2 = f"Evaluate Carpool = {_fmt_curr(car_total_cost)} ÷ 4 = {_fmt_curr(shared_car_per_person)}. Bus carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -354,8 +354,8 @@ def gen_subskill_31(r: random.Random) -> Dict[str, Any]:
         f"2. Total trip budget = {_fmt_curr(fuel_cost)} + {_fmt_curr(toll_fee)} + {_fmt_curr(driver_daily)} = {correct_ans}."
     )
     t1 = "Multiply litres of petrol by petrol price, then add the toll fee and driver allowance."
-    t2 = f"Fuel = {_fmt_curr(fuel_cost)}. Total = {fuel_cost} + {toll_fee} + {driver_daily}."
-    t3 = f"Trip budget = {correct_ans}."
+    t2 = f"Evaluate Fuel = {_fmt_curr(fuel_cost)}. Total carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -400,8 +400,8 @@ def gen_subskill_32(r: random.Random) -> Dict[str, Any]:
         f"3. Rounded to nearest R 5 = {_fmt_curr(rounded_fare)}."
     )
     t1 = "Divide operating cost by passengers, multiply by 1,30 for 30% profit, then round to nearest R 5."
-    t2 = f"Base = {_fmt_curr(cost_per_pass)}. Fare = {_fmt_curr(fare_with_profit)} -> round to {_fmt_curr(rounded_fare)}."
-    t3 = f"Taxi fare = {correct_ans}."
+    t2 = f"Evaluate Base = {_fmt_curr(cost_per_pass)}. Fare carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,

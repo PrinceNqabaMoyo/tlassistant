@@ -49,7 +49,7 @@ def generate_subskill_1(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Divide the Rand amount by the exchange rate of {_fmt_curr(rate)}.",
         f"Calculate {rand_amount} ÷ {_fmt(rate)}.",
-        f"Result = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -91,7 +91,7 @@ def generate_subskill_2(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Multiply the dollar price by the exchange rate of {_fmt_curr(rate)}.",
         f"Calculate {usd_val} × {_fmt(rate)}.",
-        f"Price = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -133,7 +133,7 @@ def generate_subskill_3(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Divide the Rand total by {_fmt(rate)}.",
         f"Calculate {rand_amount} ÷ {_fmt(rate)}.",
-        f"Amount in GBP = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -175,7 +175,7 @@ def generate_subskill_4(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Multiply the pound amount by {_fmt(rate)}.",
         f"Calculate {gbp_amount} × {_fmt(rate)}.",
-        f"Value in ZAR = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -217,7 +217,7 @@ def generate_subskill_5(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Divide the Rand cost by {_fmt(rate)}.",
         f"Calculate {rand_amount} ÷ {_fmt(rate)}.",
-        f"Cost in EUR = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -259,7 +259,7 @@ def generate_subskill_6(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Multiply the Euro price by {_fmt(rate)}.",
         f"Calculate {eur_val} × {_fmt(rate)}.",
-        f"Rand cost = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -302,7 +302,7 @@ def generate_subskill_7(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Multiply the Rand amount by {_fmt(yen_per_rand)}.",
         f"Calculate {rand_amount} × {_fmt(yen_per_rand)}.",
-        f"Total Yen = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -344,7 +344,7 @@ def generate_subskill_8(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Divide the Rand amount by {_fmt(rate)}.",
         f"Calculate {rand_amount} ÷ {_fmt(rate)}.",
-        f"Total AUD = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -384,7 +384,7 @@ def generate_subskill_9(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Divide 1 by {_fmt(rate)}.",
         f"Calculate 1 ÷ {_fmt(rate)}.",
-        f"R 1,00 = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )

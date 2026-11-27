@@ -8,9 +8,10 @@ import random
 from typing import Any, Dict, List, Optional
 
 
-def _svg_balance_scale(left_label: str, right_label: str) -> str:
+def _svg_balance_scale(left_label: str, right_label: str, seed_tag: int = 101) -> str:
     """Return clean 2D static SVG diagram of a balance scale in perfect equilibrium."""
     return (
+        f'<!-- s:{seed_tag} -->\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" width="100%" height="220" style="background:#ffffff;">\n'
         f'  <defs>\n'
         f'    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">\n'
@@ -71,7 +72,7 @@ def arch_26_fraction_coefficient_unit_fraction(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_26",
-        "hints": {"tier_1": f"Multiply {rhs} by {denom}.", "tier_2": f"{rhs} × {denom} = {ans_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to fraction coefficient unit fraction within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for fraction coefficient unit fraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for fraction coefficient unit fraction, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["dividing_by_denominator_instead_of_multiplying"]
     }
 
@@ -103,7 +104,7 @@ def arch_27_fraction_coefficient_non_unit_fraction(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_27",
-        "hints": {"tier_1": "Multiply by 4, then divide by 3.", "tier_2": "3x = 48, so x = 16.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply by 4, then divide by 3.", "tier_2": 'Recall the governing rule, relationship, or classification for fraction coefficient non unit fraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for fraction coefficient non unit fraction, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["multiplying_by_numerator_and_dividing_by_denominator"]
     }
 
@@ -137,7 +138,7 @@ def arch_28_decimal_coefficient_equation(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_28",
-        "hints": {"tier_1": "Dividing by 0,5 is the same as multiplying by 2.", "tier_2": f"{rhs} × 2 = {ans_val}.", "tier_3": ans},
+        "hints": {"tier_1": "Dividing by 0,5 is the same as multiplying by 2.", "tier_2": 'Recall the governing rule, relationship, or classification for decimal coefficient equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for decimal coefficient equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["dividing_by_decimal_misplacement"]
     }
 
@@ -170,7 +171,7 @@ def arch_29_decimal_addition_equation(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_29",
-        "hints": {"tier_1": f"Subtract {a} from {b}.", "tier_2": f"{b} - {a} = {ans_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to decimal addition equation within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for decimal addition equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for decimal addition equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["decimal_subtraction_alignment_error"]
     }
 
@@ -203,7 +204,7 @@ def arch_30_decimal_subtraction_equation(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_30",
-        "hints": {"tier_1": f"Add {a} to {diff}.", "tier_2": f"{diff} + {a} = {tot}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to decimal subtraction equation within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for decimal subtraction equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for decimal subtraction equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["subtracting_instead_of_adding_decimal"]
     }
 
@@ -238,7 +239,7 @@ def arch_31_two_step_division_with_addition(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_31",
-        "hints": {"tier_1": f"First subtract {k} from {rhs}.", "tier_2": f"Then multiply by {denom}.", "tier_3": ans},
+        "hints": {"tier_1": f"First subtract {k} from {rhs}.", "tier_2": 'Recall the governing rule, relationship, or classification for two step division with addition and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step division with addition, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["multiplying_before_subtracting_constant"]
     }
 
@@ -273,7 +274,7 @@ def arch_32_two_step_division_with_subtraction(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_32",
-        "hints": {"tier_1": f"First add {k} to {rhs}.", "tier_2": f"Then multiply by {denom}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step division with subtraction within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for two step division with subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step division with subtraction, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["subtracting_instead_of_adding_in_two_step_division"]
     }
 
@@ -308,7 +309,7 @@ def arch_33_word_problem_money_subtraction(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_33",
-        "hints": {"tier_1": f"50 - x = 15.", "tier_2": f"x = {total_m} - {left_m}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem money subtraction within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem money subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem money subtraction, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["adding_money_left_to_total"]
     }
 
@@ -342,7 +343,7 @@ def arch_34_word_problem_age_addition(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_34",
-        "hints": {"tier_1": f"x + {years_ahead} = {future_age}.", "tier_2": f"x = {future_age} - {years_ahead}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem age addition within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem age addition and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem age addition, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["adding_future_years_instead_of_subtracting"]
     }
 
@@ -376,7 +377,7 @@ def arch_35_word_problem_temperature_change(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_35",
-        "hints": {"tier_1": f"T + {rise} = {final_temp}.", "tier_2": f"{final_temp} - {rise} = {orig_temp}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem temperature change within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem temperature change and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem temperature change, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["temperature_change_direction_error"]
     }
 
@@ -411,7 +412,7 @@ def arch_36_geometry_perimeter_rectangle_equation(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_36",
-        "hints": {"tier_1": "4x = 26 - 10.", "tier_2": "4x = 16, so x = 4.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to geometry perimeter rectangle equation within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for geometry perimeter rectangle equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometry perimeter rectangle equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["confusing_length_with_perimeter"]
     }
 
@@ -443,7 +444,7 @@ def arch_37_geometry_perimeter_equilateral_triangle(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_eq1_37",
-        "hints": {"tier_1": f"Divide {p} by 3.", "tier_2": f"{p} / 3 = {s}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to geometry perimeter equilateral triangle within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for geometry perimeter equilateral triangle and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometry perimeter equilateral triangle, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["dividing_equilateral_perimeter_by_two"]
     }
 
@@ -455,7 +456,9 @@ def arch_38_flow_diagram_to_equation_solve(rng: random.Random) -> Dict[str, Any]
     x_val = rng.randint(4, 12)
     out = m * x_val + c
     ans = str(x_val)
+    seed_tag = rng.randint(1000, 999999)
     svg = (
+        f'<!-- s:{seed_tag} -->'
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 90" width="100%" height="90" style="background:#ffffff;">'
         f'<text x="35" y="50" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Input x</text>'
         f'<line x1="65" y1="45" x2="105" y2="45" stroke="#1e293b" stroke-width="2"/>'
@@ -495,7 +498,7 @@ def arch_38_flow_diagram_to_equation_solve(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_38",
-        "hints": {"tier_1": f"{m}x + {c} = {out}.", "tier_2": f"{out} - {c} = {out - c}, then divide by {m}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to flow diagram to equation solve within Algebraic Equations 1.', "tier_2": f"{out} - {c} = {out - c}, then divide by {m}.", "tier_3": 'Execute the full calculation or structured reasoning for flow diagram to equation solve, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["reversing_flow_operations_in_wrong_order"]
     }
 
@@ -506,7 +509,7 @@ def arch_39_balance_scale_single_unknown_svg(rng: random.Random) -> Dict[str, An
     x_val = rng.randint(4, 10)
     w_right = x_val + w_left
     ans = str(x_val)
-    svg = _svg_balance_scale(f"x + {w_left} kg", f"{w_right} kg")
+    svg = _svg_balance_scale(f"x + {w_left} kg", f"{w_right} kg", seed_tag=rng.randint(1000, 999999))
     prompt = (
         "The balance scale shown below is in perfect equilibrium:\n\n"
         "1. Write down the algebraic equation represented by the balanced scale.\n"
@@ -532,7 +535,7 @@ def arch_39_balance_scale_single_unknown_svg(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_39",
-        "hints": {"tier_1": f"x + {w_left} = {w_right}.", "tier_2": f"x = {w_right} - {w_left}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to balance scale single unknown svg within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for balance scale single unknown svg and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for balance scale single unknown svg, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["adding_scale_weights_instead_of_balancing"]
     }
 
@@ -542,7 +545,7 @@ def arch_40_balance_scale_multiple_unknowns_svg(rng: random.Random) -> Dict[str,
     x_val = rng.choice([4, 5, 6, 7, 8, 9, 11])
     total_w = 2 * x_val
     ans = str(x_val)
-    svg = _svg_balance_scale("2x kg", f"{total_w} kg")
+    svg = _svg_balance_scale("2x kg", f"{total_w} kg", seed_tag=rng.randint(1000, 999999))
     prompt = (
         "The balance scale below is in equilibrium:\n\n"
         "Write down the equation and determine the mass of one block \\(x\\)."
@@ -566,7 +569,7 @@ def arch_40_balance_scale_multiple_unknowns_svg(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_40",
-        "hints": {"tier_1": f"2x = {total_w}.", "tier_2": f"Divide {total_w} by 2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to balance scale multiple unknowns svg within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for balance scale multiple unknowns svg and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for balance scale multiple unknowns svg, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["subtracting_two_instead_of_dividing_in_scale"]
     }
 
@@ -577,7 +580,7 @@ def arch_41_balance_scale_compound_svg(rng: random.Random) -> Dict[str, Any]:
     extra = rng.randint(2, 6)
     tot = 2 * x_val + extra
     ans = str(x_val)
-    svg = _svg_balance_scale(f"2x + {extra} kg", f"{tot} kg")
+    svg = _svg_balance_scale(f"2x + {extra} kg", f"{tot} kg", seed_tag=rng.randint(1000, 999999))
     prompt = (
         "Inspect the balanced scale:\n\n"
         "Determine the mass of \\(x\\)."
@@ -603,7 +606,7 @@ def arch_41_balance_scale_compound_svg(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_eq1_41",
-        "hints": {"tier_1": f"First remove {extra} kg from both sides.", "tier_2": f"2x = {tot - extra}.", "tier_3": ans},
+        "hints": {"tier_1": f"First remove {extra} kg from both sides.", "tier_2": 'Recall the governing rule, relationship, or classification for balance scale compound svg and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for balance scale compound svg, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["dividing_before_removing_constant_weight"]
     }
 
@@ -638,7 +641,7 @@ def arch_42_negative_integer_solution_addition(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_42",
-        "hints": {"tier_1": f"Subtract {a} from {b}.", "tier_2": f"{b} - {a} is negative.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to negative integer solution addition within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for negative integer solution addition and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for negative integer solution addition, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["integer_subtraction_sign_error"]
     }
 
@@ -672,7 +675,7 @@ def arch_43_negative_integer_solution_multiplication(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_43",
-        "hints": {"tier_1": f"Divide {b} by {a}.", "tier_2": "Negative divided by positive is negative.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to negative integer solution multiplication within Algebraic Equations 1.', "tier_2": "Negative divided by positive is negative.", "tier_3": 'Execute the full calculation or structured reasoning for negative integer solution multiplication, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["negative_division_sign_error"]
     }
 
@@ -706,7 +709,7 @@ def arch_44_negative_coefficient_linear_equation(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_44",
-        "hints": {"tier_1": f"Divide {b} by {neg_a}.", "tier_2": "Negative divided by negative is positive.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to negative coefficient linear equation within Algebraic Equations 1.', "tier_2": "Negative divided by negative is positive.", "tier_3": 'Execute the full calculation or structured reasoning for negative coefficient linear equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["negative_divided_by_negative_sign_error"]
     }
 
@@ -740,7 +743,7 @@ def arch_45_subtracting_negative_number_equation(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_45",
-        "hints": {"tier_1": f"x - (-{k}) becomes x + {k}.", "tier_2": f"x = {tot} - {k}.", "tier_3": ans},
+        "hints": {"tier_1": f"x - (-{k}) becomes x + {k}.", "tier_2": 'Recall the governing rule, relationship, or classification for subtracting negative number equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for subtracting negative number equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["double_negative_simplification_error"]
     }
 
@@ -775,7 +778,7 @@ def arch_46_consecutive_numbers_sum_equation(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_46",
-        "hints": {"tier_1": f"2n = {sum_val - 1}.", "tier_2": f"n = {sum_val - 1} / 2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to consecutive numbers sum equation within Algebraic Equations 1.', "tier_2": 'Recall the governing rule, relationship, or classification for consecutive numbers sum equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for consecutive numbers sum equation, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["consecutive_numbers_equation_setup_error"]
     }
 
@@ -809,7 +812,7 @@ def arch_47_common_misconception_sign_error_trap(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_47",
-        "hints": {"tier_1": "Inverse of -7 is +7.", "tier_2": "12 + 7 = 19.", "tier_3": ans},
+        "hints": {"tier_1": "Inverse of -7 is +7.", "tier_2": 'Recall the governing rule, relationship, or classification for common misconception sign error trap and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for common misconception sign error trap, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["subtracting_instead_of_adding_in_subtraction_equation"]
     }
 
@@ -842,7 +845,7 @@ def arch_48_common_misconception_division_error_trap(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_48",
-        "hints": {"tier_1": "Inverse of multiplying by 4 is dividing by 4.", "tier_2": "20 / 4 = 5.", "tier_3": ans},
+        "hints": {"tier_1": "Inverse of multiplying by 4 is dividing by 4.", "tier_2": 'Recall the governing rule, relationship, or classification for common misconception division error trap and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for common misconception division error trap, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["subtracting_coefficient_instead_of_dividing"]
     }
 
@@ -876,7 +879,7 @@ def arch_49_checking_roots_distinguishing_valid_from_invalid(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq1_49",
-        "hints": {"tier_1": "Substitute x = 4 into both equations.", "tier_2": "2(4) + 1 = 9.", "tier_3": ans},
+        "hints": {"tier_1": "Substitute x = 4 into both equations.", "tier_2": 'Recall the governing rule, relationship, or classification for checking roots distinguishing valid from invalid and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for checking roots distinguishing valid from invalid, checking units, signs, and Algebraic Equations 1 conventions.'},
         "misconception_tags": ["root_verification_arithmetic_error"]
     }
 

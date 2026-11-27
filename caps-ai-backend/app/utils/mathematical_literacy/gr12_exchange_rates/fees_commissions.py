@@ -41,10 +41,10 @@ def gen_subskill_25(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Multiply the transaction amount ({_fmt_curr(rand_val)}) by {comm_pct:.2f}% (or {bank['comm_rate']:.4f})."
     t2 = f"Compare the calculated value with the minimum ({_fmt_curr(bank['min_fee'])}) and maximum ({_fmt_curr(bank['max_fee'])})."
-    t3 = f"The fee is {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_25", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "25_percentage_commission_above_minimum_threshold", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -80,10 +80,10 @@ def gen_subskill_26(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate the percentage fee first, then compare with the minimum fee."
     t2 = f"{comm_pct:.2f}% of {_fmt_curr(rand_val)} = {_fmt_curr(calc_fee)}, which is smaller than {_fmt_curr(bank['min_fee'])}."
-    t3 = f"The bank charges the minimum fee: {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_26", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "26_apply_minimum_commission_fee_clause", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -120,10 +120,10 @@ def gen_subskill_27(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate the percentage fee and compare with the maximum cap."
     t2 = f"{comm_pct:.2f}% of {_fmt_curr(rand_val)} = {_fmt_curr(calc_fee)}, which exceeds {_fmt_curr(bank['max_fee'])}."
-    t3 = f"The bank caps the fee at {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_27", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "27_apply_maximum_commission_cap_clause", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -154,11 +154,11 @@ def gen_subskill_28(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Total payable [1 Mark]: {_fmt_curr(base_zar)} + {_fmt_curr(comm)} = {correct_ans}"
     )
     t1 = "Total cost = Base Rand cost of foreign currency + Commission fee."
-    t2 = f"Base cost = ${foreign_amt} × {bsr:.4f} = {_fmt_curr(base_zar)}. Fee = {_fmt_curr(comm)}."
-    t3 = f"Total = {_fmt_curr(base_zar)} + {_fmt_curr(comm)} = {correct_ans}."
+    t2 = f"Evaluate Base cost = ${foreign_amt} × {bsr:.4f} = {_fmt_curr(base_zar)}. Fee carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_28", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "28_total_zar_payable_forex_plus_commission", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -199,11 +199,11 @@ def gen_subskill_29(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Net payout [1 Mark]: {_fmt_curr(gross_zar)} - {_fmt_curr(comm)} = {correct_ans}"
     )
     t1 = "When selling foreign notes, the bank deducts commission from your payout."
-    t2 = f"Gross = £{foreign_amt} × {bbr:.4f} = {_fmt_curr(gross_zar)}. Commission = {_fmt_curr(comm)}."
-    t3 = f"Net = {_fmt_curr(gross_zar)} - {_fmt_curr(comm)} = {correct_ans}."
+    t2 = f"Evaluate Gross = £{foreign_amt} × {bbr:.4f} = {_fmt_curr(gross_zar)}. Commission carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_29", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard",
+        "29_net_zar_received_selling_forex_less_commission", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard",
         diagram_spec=d_spec_29,
     )
 
@@ -241,11 +241,11 @@ def gen_subskill_30(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Difference/Savings [1 Mark]: |{_fmt_curr(comm1)} - {_fmt_curr(comm2)}| = {correct_ans} (saving with {cheaper_bank})"
     )
     t1 = "Calculate the commission fee for both banks on the same base Rand amount."
-    t2 = f"Bank A fee = {_fmt_curr(comm1)}, Bank B fee = {_fmt_curr(comm2)}."
-    t3 = f"Savings = |{_fmt_curr(comm1)} - {_fmt_curr(comm2)}| = {correct_ans}."
+    t2 = f"Evaluate Bank A fee = {_fmt_curr(comm1)}, Bank B fee carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_30", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "30_compare_total_forex_cost_two_sa_banks", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -274,11 +274,11 @@ def gen_subskill_31(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: ({total_fee:.2f} ÷ {rand_val}) × 100% = {correct_ans}"
     )
     t1 = "Sum the percentage commission and the fixed handling fee."
-    t2 = f"Total fee = {_fmt_curr(comm_val)} + {_fmt_curr(fixed_fee)} = {_fmt_curr(total_fee)}."
-    t3 = f"Effective % = ({total_fee:.2f} ÷ {rand_val}) × 100% = {correct_ans}."
+    t2 = f"Evaluate Total fee = {_fmt_curr(comm_val)} + {_fmt_curr(fixed_fee)} carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_31", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "31_effective_commission_rate_with_handling_fee", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -309,8 +309,8 @@ def gen_subskill_32(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate the fee for banknotes, then for Travellers' Cheques, and find the difference."
     t2 = f"Banknotes = {_fmt_curr(cash_fee)}, Travellers' Cheques = {_fmt_curr(tc_fee)}."
-    t3 = f"Difference = {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_32", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "32_travellers_cheque_fee_vs_cash_note_fee", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )

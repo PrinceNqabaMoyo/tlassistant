@@ -54,7 +54,7 @@ def generate_33_reading_transit_timetable_departures(r: random.Random) -> Dict[s
         explanation=explanation,
         tier_1="Read the times listed in the Monday row under both directions.",
         tier_2="Corfu departures: 08:20, 14:45, 18:00. Paxoi departures: 07:00, 09:45, 16:15, 19:15.",
-        tier_3="Correct times identified for both directions.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -99,8 +99,8 @@ def generate_34_calculating_arrival_time_given_duration(r: random.Random) -> Dic
         options=options,
         explanation=explanation,
         tier_1="Add 55 minutes to the departure time. Remember that 60 minutes equals 1 hour.",
-        tier_2=f"{dep_str} + 55 min = {arr_str}.",
-        tier_3=f"Arrival Time = {arr_str}.",
+        tier_2=f"Evaluate {dep_str} + 55 min carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -145,8 +145,8 @@ def generate_35_total_travel_fare_family_group(r: random.Random) -> Dict[str, An
         options=options,
         explanation=explanation,
         tier_1=f"Multiply adults by adult fare and children by child fare, doubling if it is a return trip.",
-        tier_2=f"Adults: 2 × {fare_adult * mult} = {2 * fare_adult * mult}. Children: {children} × {fare_child * mult} = {children * fare_child * mult}.",
-        tier_3=f"Total cost = € {_fmt(total_cost, 2)}.",
+        tier_2=f"Evaluate Adults: 2 × {fare_adult * mult} = {2 * fare_adult * mult}. Children: {children} × {fare_child * mult} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -208,8 +208,8 @@ def generate_36_feasibility_of_day_trip_excursion(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Calculate arrival time in Paxoi, then subtract arrival time from 19:15 to find available hours.",
-        tier_2=f"Arrival = 14:45 + 55 min = 15:40. Available = 19:15 - 15:40 = 3 hours 35 minutes.",
-        tier_3=f"NOT feasible (only {avail_h} hours {avail_m} minutes available).",
+        tier_2=f"Evaluate Arrival = 14:45 + 55 min = 15:40. Available = 19:15 - 15:40 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
         diagram_spec=d_spec_36,
     )
@@ -263,8 +263,8 @@ def generate_37_latest_departure_time_with_buffer(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Time = Distance ÷ Speed. Convert decimal hours to minutes, add buffer time, then subtract from 08:20.",
-        tier_2=f"48 ÷ 40 = 1,2 h = 1 h 12 min. 1 h 12 min + 30 min = 1 h 42 min. 08:20 - 1 h 42 min = {leave_str}.",
-        tier_3=f"Latest hotel departure = {leave_str}.",
+        tier_2=f"Evaluate 48 ÷ 40 = 1,2 h = 1 h 12 min. 1 h 12 min + 30 min = 1 h 42 min. 08:20 - 1 h 42 min carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -287,7 +287,7 @@ def generate_38_elapsed_time_crossing_midnight(r: random.Random) -> Dict[str, An
     dep_str = f"{dep_h:02d}:{dep_m:02d}"
     arr_str = f"{arr_h:02d}:{arr_m:02d}"
 
-    correct_ans = f"Duration = {dur_h} hours {dur_m} minutes ({mins_to_midnight // 60} h {mins_to_midnight % 60} min before midnight + {arr_h} h {arr_m} min after)"
+    correct_ans = f"Duration = {dur_h} hours {dur_m} minutes"
 
     custom_options = [
         correct_ans,
@@ -314,8 +314,8 @@ def generate_38_elapsed_time_crossing_midnight(r: random.Random) -> Dict[str, An
         options=options,
         explanation=explanation,
         tier_1="Split calculation at midnight: calculate time until 24:00, then add morning arrival time.",
-        tier_2=f"Until midnight: 24:00 - {dep_str} = {mins_to_midnight // 60} h {mins_to_midnight % 60} min. Add {arr_h} h {arr_m} min.",
-        tier_3=f"Duration = {dur_h} hours {dur_m} minutes.",
+        tier_2=f"Evaluate Until midnight: 24:00 - {dep_str} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -361,8 +361,8 @@ def generate_39_multi_leg_journey_layover_scheduling(r: random.Random) -> Dict[s
         options=options,
         explanation=explanation,
         tier_1="Subtract arrival of Leg 1 from departure of Leg 2 for layover. Subtract initial departure from final arrival for total duration.",
-        tier_2=f"Layover = 13:10 - 11:25 = 1 h 45 min. Total = 16:45 - 08:15 = 8 h 30 min.",
-        tier_3=f"Layover = 1 h 45 min; Total = 8 h 30 min.",
+        tier_2=f"Evaluate Layover = 13:10 - 11:25 = 1 h 45 min. Total = 16:45 - 08:15 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -410,7 +410,7 @@ def generate_40_delay_impact_on_scheduled_itinerary(r: random.Random) -> Dict[st
         options=options,
         explanation=explanation,
         tier_1="Add flight duration to scheduled departure, then add the delay time.",
-        tier_2=f"Scheduled = 09:30 + 2 h 10 min = 11:40. Actual = 11:40 + {delay_mins} min = {actual_arr_str}.",
-        tier_3=f"Actual Arrival = {actual_arr_str}.",
+        tier_2=f"Evaluate Scheduled = 09:30 + 2 h 10 min = 11:40. Actual = 11:40 + {delay_mins} min carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

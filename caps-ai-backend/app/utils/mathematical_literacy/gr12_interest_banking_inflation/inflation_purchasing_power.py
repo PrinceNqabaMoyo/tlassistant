@@ -47,7 +47,7 @@ def generate_47_annual_commodity_inflation_rate(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="Subtract the old price from the new price, divide by the old price, and multiply by 100%.",
         tier_2=f"Price increase is {_fmt_curr(hike)}. Divide by {_fmt_curr(old_price)}.",
-        tier_3=f"The annual inflation rate is {_fmt(inflation_rate, 2)}%.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -98,7 +98,7 @@ def generate_48_multi_year_compounded_inflation(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="Apply each annual inflation percentage successively to the new price, year by year.",
         tier_2=f"Multiply {_fmt_curr(base_price)} by 1,076, then 1,094, then 1,06, then 1,034.",
-        tier_3=f"The projected price at the end of 2010 is {_fmt_curr(p4)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -185,8 +185,8 @@ def generate_50_household_personal_inflation_rate(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Calculate the increase in total family expenses and divide by the old total.",
-        tier_2=f"Increase = {_fmt_curr(increase_rands)}. Divide by {_fmt_curr(old_expenses)} and multiply by 100%.",
-        tier_3=f"The personal inflation rate is {_fmt(personal_inflation, 2)}%.",
+        tier_2=f"Evaluate Increase carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -226,8 +226,8 @@ def generate_51_salary_negotiation_real_wage_growth(r: random.Random) -> Dict[st
         options=options,
         explanation=explanation,
         tier_1="Calculate the Rand value of the salary increase and compare it to the increase in living expenses.",
-        tier_2=f"Salary increase = {_fmt_curr(salary_hike_rands)}. Expenses increased by {_fmt_curr(expense_hike_rands)}.",
-        tier_3=f"Because the two amounts are almost equal ({_fmt_curr(abs(net_monthly_impact))} difference), their financial position stayed about the same.",
+        tier_2=f"Evaluate Salary increase carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -266,6 +266,6 @@ def generate_52_required_salary_increase_percentage(r: random.Random) -> Dict[st
         explanation=explanation,
         tier_1="Divide the required extra Rand amount by the employee's current salary and multiply by 100%.",
         tier_2=f"Calculate ({_fmt_curr(expense_increase)} ÷ {_fmt_curr(salary)}) × 100%.",
-        tier_3=f"The required salary increase is {_fmt(required_pct, 2)}%.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )

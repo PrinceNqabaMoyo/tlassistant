@@ -205,7 +205,7 @@ def gen_subskill_20(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Convert the real front width from metres to centimetres: {_fmt(real_front_width_m, 1)} m × 100 = {_fmt(real_front_cm, 0)} cm."
     t2 = f"Divide the centimetres by the scale factor of {scale}."
-    t3 = f"Width on drawing = {_fmt(real_front_cm, 0)} ÷ {scale} = {_fmt(plan_width_cm, 1)} cm."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Convert ground width to cm: {_fmt(real_front_width_m, 1)} m × 100 = {_fmt(real_front_cm, 0)} cm [1 Mark: Method].",
@@ -263,7 +263,7 @@ def gen_subskill_21(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Both the real measurement and answer are in millimetres."
     t2 = f"Divide the real overhang ({_fmt(overhang_real_mm, 0)} mm) by the scale denominator ({scale})."
-    t3 = f"Drawing measurement = {_fmt(overhang_real_mm, 0)} ÷ {scale} = {_fmt(model_overhang_mm, 1)} mm."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Identify real overhang = {_fmt(overhang_real_mm, 0)} mm [1 Mark: Method].",
@@ -320,8 +320,8 @@ def gen_subskill_22(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Multiply the plan measurement ({_fmt(plan_sill_mm, 1)} mm) by the scale factor {scale}."
-    t2 = f"Actual height = {_fmt(plan_sill_mm, 1)} mm × {scale}."
-    t3 = f"Actual height = {_fmt(plan_sill_mm, 1)} × {scale} = {_fmt(sill_height_real_mm, 0)} mm."
+    t2 = f"Evaluate Actual height carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Multiply drawing measurement by scale: {_fmt(plan_sill_mm, 1)} mm × {scale} [1 Mark: Method].",
@@ -367,7 +367,7 @@ def gen_subskill_23(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Subtract the door frame height from the ceiling height."
     t2 = f"{ceiling_h_mm} mm - 2 032 mm."
-    t3 = f"Clearance = {ceiling_h_mm} - 2 032 = {lintel_clearance_mm} mm."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Identify ceiling level ({ceiling_h_mm} mm) and door frame height (2 032 mm) [1 Mark: Method].",
@@ -423,7 +423,7 @@ def gen_subskill_24(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Calculate the actual height: {_fmt(measured_apex_cm, 1)} cm × {scale} = {_fmt(measured_apex_cm * scale, 0)} cm = {_fmt(actual_apex_m, 2)} m."
     t2 = f"Compare {_fmt(actual_apex_m, 2)} m to the 8,50 m municipal limit."
-    t3 = f"{status}."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Calculate actual building apex height: {_fmt(measured_apex_cm, 1)} cm × {scale} = {_fmt(measured_apex_cm * scale, 0)} cm = {_fmt(actual_apex_m, 2)} m [1 Mark: Method].",

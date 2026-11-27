@@ -60,7 +60,7 @@ def generate_01_deposit_and_net_loan(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="First find the deposit amount by calculating the required percentage of the sale price.",
         tier_2=f"Calculate {dep_pct}% of {_fmt_curr(sale_price)}.",
-        tier_3=f"Subtract the deposit ({_fmt_curr(deposit)}) from {_fmt_curr(sale_price)} to find the net loan: {_fmt_curr(loan_principal)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
         diagram_spec=d_spec_01,
     )
@@ -97,7 +97,7 @@ def generate_02_monthly_interest_rate(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Divide the annual percentage interest rate by 12 months.",
         tier_2=f"Calculate {_fmt_pct(annual_rate)} ÷ 12.",
-        tier_3=f"The monthly rate is {_fmt(monthly_rate, 4)}% per month.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -135,7 +135,7 @@ def generate_03_first_month_interest_charge(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Multiply the loan principal by the annual interest rate, then divide by 12.",
         tier_2=f"Calculate {_fmt_curr(principal)} × ({annual_rate} / 100) ÷ 12.",
-        tier_3=f"The first month's interest charge is {_fmt_curr(first_month_interest)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -179,7 +179,7 @@ def generate_04_reading_repayment_factor(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Find the intersection of the given loan period row and the interest rate column in the table.",
         tier_2=f"Look along the '{term_years} years' row under the '{_fmt_pct(rate)}' column.",
-        tier_3=f"The repayment factor is {_fmt(factor, 2)} per R 1 000 borrowed.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -221,7 +221,7 @@ def generate_05_calculating_monthly_repayment_formula(r: random.Random) -> Dict[
         explanation=explanation,
         tier_1="Divide the loan amount by 1 000, then multiply by the factor.",
         tier_2=f"Calculate ({loan_principal} ÷ 1 000) × {_fmt(factor, 2)}.",
-        tier_3=f"The required monthly repayment is {_fmt_curr(monthly_repayment)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -259,8 +259,8 @@ def generate_06_real_cost_of_loan(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the monthly repayment by the total number of months in the loan term.",
-        tier_2=f"First find the total months: {years} × 12 = {total_months}. Then multiply by {_fmt_curr(monthly_repayment)}.",
-        tier_3=f"The Real Cost is {_fmt_curr(real_cost)}.",
+        tier_2=f"Evaluate First find the total months: {years} × 12 carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -300,7 +300,7 @@ def generate_07_total_interest_paid(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Subtract the original amount borrowed from the total amount repaid.",
         tier_2=f"Calculate {_fmt_curr(real_cost)} - {_fmt_curr(principal)}.",
-        tier_3=f"The total interest charged is {_fmt_curr(total_interest)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -347,7 +347,7 @@ def generate_08_comparing_15_vs_20_year_terms(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Subtract the total cost of the 15-year loan from the total cost of the 20-year loan.",
-        tier_2=f"Calculate {_fmt_curr(cost_20)} - {_fmt_curr(cost_15)} = {_fmt_curr(saving)}.",
-        tier_3=f"Choosing the 15-year loan saves {_fmt_curr(saving)} in total interest.",
+        tier_2=f"Evaluate Calculate {_fmt_curr(cost_20)} - {_fmt_curr(cost_15)} carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )

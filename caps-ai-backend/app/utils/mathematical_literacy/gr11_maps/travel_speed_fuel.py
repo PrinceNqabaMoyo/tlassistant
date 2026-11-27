@@ -54,8 +54,8 @@ def generate_subskill_19(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Time = Distance ÷ Speed. Multiply the decimal part of the hour by 60 to find minutes.",
-        tier_2=f"{dist_km} ÷ {speed_kmh} = {_fmt(time_hours_float)} hours. {h} hours and ({time_hours_float - h} × 60) minutes.",
-        tier_3=f"Travel time: {correct_ans}.",
+        tier_2=f"Evaluate {dist_km} ÷ {speed_kmh} carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -109,8 +109,8 @@ def generate_subskill_20(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add driving time and rest time to the departure time.",
-        tier_2=f"Total trip time = {drive_h} h {drive_m} min + {rest_m} min. Add to {dep_h:02d}:{dep_m:02d}.",
-        tier_3=f"Arrival time = {arr_str}.",
+        tier_2=f"Evaluate Total trip time carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -155,7 +155,7 @@ def generate_subskill_21(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Speed = Distance ÷ Time. Divide by the driving time alone, excluding the rest stop.",
         tier_2=f"Divide {_fmt(dist_km)} km by {driving_hours} hours.",
-        tier_3=f"Average driving speed = {_fmt(speed_driving, 1)} km/h.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -196,8 +196,8 @@ def generate_subskill_22(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide the distance by the remaining time to find the required speed.",
-        tier_2=f"{_fmt(dist_km)} km ÷ {_fmt(avail_hours)} hours = {_fmt(req_speed, 1)} km/h.",
-        tier_3=f"Required speed = {_fmt(req_speed, 1)} km/h.",
+        tier_2=f"Evaluate {_fmt(dist_km)} km ÷ {_fmt(avail_hours)} hours carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -236,7 +236,7 @@ def generate_subskill_23(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Divide the distance by 100, then multiply by the rate in litres per 100 km.",
         tier_2=f"({_fmt(dist_km)} ÷ 100) × {_fmt(rate_per_100, 1)}.",
-        tier_3=f"Fuel needed = {_fmt(fuel_litres, 1)} litres.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -274,7 +274,7 @@ def generate_subskill_24(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Multiply the total litres required by the price per litre.",
         tier_2=f"{_fmt(fuel_litres, 1)} L × {_fmt_curr(price_per_l)}.",
-        tier_3=f"Total cost = {_fmt_curr(total_cost)}.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -324,8 +324,8 @@ def generate_subskill_25(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the fuel cost for both vehicles and find the difference.",
-        tier_2=f"Sedan cost = {_fmt_curr(cost_a)}; Bakkie cost = {_fmt_curr(cost_b)}.",
-        tier_3=f"Savings = {_fmt_curr(savings)}.",
+        tier_2=f"Evaluate Evaluate Sedan cost carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -376,8 +376,8 @@ def generate_subskill_26(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find the maximum distance the car can travel on 45 litres, then see how many stops are needed to complete the trip.",
-        tier_2=f"Range per tank is (45 ÷ 7,5) × 100 = {_fmt(range_km, 0)} km.",
-        tier_3=f"A trip of {_fmt(trip_km)} km requires {stops} refuelling stops.",
+        tier_2=f"Evaluate Range per tank is (45 ÷ 7,5) × 100 carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -418,7 +418,7 @@ def generate_subskill_27(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add fuel and toll costs together, then divide by the number of students.",
-        tier_2=f"Total = {_fmt_curr(fuel_cost)} + {_fmt_curr(toll_cost)} = {_fmt_curr(total_cost)}. Divide by {num_passengers}.",
-        tier_3=f"Per student = {_fmt_curr(per_person)}.",
+        tier_2=f"Evaluate Evaluate Total carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )

@@ -57,7 +57,7 @@ def gen_subskill_17(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Find the row matching the vehicle purchase price and the column matching annual mileage."
     t2 = f"Row: {purchase_val}, Column: {mileage_label}."
-    t3 = f"Fixed cost = {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -107,8 +107,8 @@ def gen_subskill_18(r: random.Random) -> Dict[str, Any]:
         f"2. Values: Fuel factor A = {_fmt(a)}, Service B = {_fmt(b)} c/km, Tyre C = {_fmt(c)} c/km."
     )
     t1 = "Read across the row matching the vehicle engine capacity."
-    t2 = f"Values for {label}: A = {_fmt(a)}, B = {_fmt(b)}, C = {_fmt(c)}."
-    t3 = f"Running factors: {correct_ans}."
+    t2 = f"Evaluate Values for {label}: A = {_fmt(a)}, B = {_fmt(b)}, C carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -162,8 +162,8 @@ def gen_subskill_19(r: random.Random) -> Dict[str, Any]:
         f"2. TOVC = {_fmt(fixed_c)} + {_fmt(fuel_component)} + {_fmt(b)} + {_fmt(c)} = {correct_ans}."
     )
     t1 = "Multiply fuel factor A by petrol price in Rands, then add Fixed cost, B, and C."
-    t2 = f"Fuel component = {fuel_component} c/km. Total = {fixed_c} + {fuel_component} + {b} + {c}."
-    t3 = f"TOVC = {correct_ans}."
+    t2 = f"Evaluate Fuel component = {fuel_component} c/km. Total carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -197,8 +197,8 @@ def gen_subskill_20(r: random.Random) -> Dict[str, Any]:
         f"2. Result: {correct_ans}."
     )
     t1 = "Divide the cents per kilometre value by 100 to convert to Rands."
-    t2 = f"{tovc_c} ÷ 100 = {tovc_r}."
-    t3 = f"Cost = {correct_ans}."
+    t2 = f"Evaluate {tovc_c} ÷ 100 carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -241,7 +241,7 @@ def gen_subskill_21(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Multiply the journey distance in kilometres by the rate per kilometre."
     t2 = f"Calculation: {dist_km} × {rate_r_per_km}."
-    t3 = f"Operating cost = {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -285,8 +285,8 @@ def gen_subskill_22(r: random.Random) -> Dict[str, Any]:
         f"3. Wear & tear = {_fmt_curr(total_cost)} − {_fmt_curr(fuel_cost)} = {_fmt_curr(wear_tear_diff)}."
     )
     t1 = "Calculate fuel cost and full operating cost, then subtract fuel from total."
-    t2 = f"Fuel = {_fmt_curr(fuel_cost)}. Full = {_fmt_curr(total_cost)}. Difference = {_fmt_curr(wear_tear_diff)}."
-    t3 = f"Cost comparison: {correct_ans}."
+    t2 = f"Evaluate Fuel = {_fmt_curr(fuel_cost)}. Full = {_fmt_curr(total_cost)}. Difference carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -337,8 +337,8 @@ def gen_subskill_23(r: random.Random) -> Dict[str, Any]:
         f"3. Surplus = {_fmt_curr(reimbursement)} − {_fmt_curr(actual_cost)} = {_fmt_curr(surplus)}."
     )
     t1 = "Multiply distance by SARS rate for reimbursement, and distance by actual rate for costs. Subtract for surplus."
-    t2 = f"Reimbursed = {_fmt_curr(reimbursement)}, Cost = {_fmt_curr(actual_cost)}, Surplus = {_fmt_curr(surplus)}."
-    t3 = f"Results: {correct_ans}."
+    t2 = f"Evaluate Reimbursed = {_fmt_curr(reimbursement)}, Cost = {_fmt_curr(actual_cost)}, Surplus carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -389,8 +389,8 @@ def gen_subskill_24(r: random.Random) -> Dict[str, Any]:
         f"3. % Increase = ({_fmt(increase_c)} ÷ {_fmt(tovc_old)}) × 100% = {_fmt(pct_increase, 1)}%."
     )
     t1 = "Multiply factor A by the petrol hike. Add to old TOVC, then calculate % increase."
-    t2 = f"Increase = {increase_c} c/km. New = {tovc_new} c/km. % = {pct_increase}%."
-    t3 = f"Impact: {correct_ans}."
+    t2 = f"Evaluate Increase = {increase_c} c/km. New = {tovc_new} c/km. % carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,

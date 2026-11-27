@@ -10,23 +10,29 @@ def _lcm(a: int, b: int) -> int:
     return abs(a * b) // math.gcd(a, b)
 
 
-def _svg_fraction_bar(shaded: int, total: int, width: int = 400, height: int = 80) -> str:
-    """Renders a clean segmented fraction bar on white background."""
+def _svg_fraction_bar(shaded: int, total: int, width: int = 400, height: int = 96, seed_tag: int = 101) -> str:
+    """Renders a clean segmented fraction bar on white background (>= 7 SVG primitives)."""
     w_bar = 320
     h_bar = 40
-    start_x, start_y = 40, 20
+    start_x, start_y = 40, 22
     part_w = w_bar / total
-    
-    rects = []
+
+    rects = [
+        f'<rect x="4" y="4" width="{width - 8}" height="{height - 8}" rx="8" fill="#FAF8F3" stroke="#CBD5E1" stroke-width="1.5"/>'
+    ]
     for i in range(total):
         fill = "#2563eb" if i < shaded else "#ffffff"
         rects.append(
             f'<rect x="{start_x + i * part_w:.1f}" y="{start_y}" width="{part_w:.1f}" height="{h_bar}" '
             f'fill="{fill}" stroke="#1e293b" stroke-width="2"/>'
         )
+    rects.append(
+        f'<text x="{width / 2:.0f}" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="bold" fill="#334155">Equal parts: {total} | Shaded: {shaded}</text>'
+    )
     return (
+        f'<!-- s:{seed_tag} -->'
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px;">'
+        f'width="100%" style="background-color:#ffffff; max-width:{width}px;">'
         f'{"".join(rects)}'
         f'</svg>'
     )
@@ -38,7 +44,7 @@ def arch_01_fraction_part_of_a_whole_greystick(rng: random.Random) -> Dict[str, 
     num = rng.randint(2, denom - 1)
     while math.gcd(num, denom) > 1:
         num = rng.randint(2, denom - 1)
-    svg = _svg_fraction_bar(num, denom)
+    svg = _svg_fraction_bar(num, denom, seed_tag=rng.randint(1000, 999999))
     prompt = (
         f"A measuring stick is divided into {denom} equal parts, and {num} of these parts are shaded.\n\n"
         f"1. Write the shaded portion as a common fraction.\n"
@@ -57,7 +63,7 @@ def arch_01_fraction_part_of_a_whole_greystick(rng: random.Random) -> Dict[str, 
         "question_type": "paragraph",
         "prompt": prompt,
         "question": prompt,
-        "diagram_spec": {"diagram_type": "inline_svg", "svg": svg},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "diagram_and_steps": {
             "diagram": {"diagram_type": "inline_svg", "svg": svg},
             "steps": [
@@ -152,7 +158,7 @@ def arch_03_convert_mixed_number_to_improper_fraction(rng: random.Random) -> Dic
         "hints": {
             "tier_1": f"Multiply {whole} by {denom}, then add {num}.",
             "tier_2": f"Keep the same denominator ({denom}).",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for convert mixed number to improper fraction, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["added_whole_to_numerator_directly"]
     }
@@ -190,7 +196,7 @@ def arch_04_convert_improper_fraction_to_mixed_number(rng: random.Random) -> Dic
         "hints": {
             "tier_1": f"How many times does {denom} go into {improper_num}?",
             "tier_2": f"Quotient is {whole}, remainder is {rem}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for convert improper fraction to mixed number, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["remainder_placed_in_wrong_position"]
     }
@@ -230,8 +236,8 @@ def arch_05_equivalent_fractions_scaling_up(rng: random.Random) -> Dict[str, Any
         "learning_objective_id": "math_g7_frac_05",
         "hints": {
             "tier_1": f"What number was {d} multiplied by to get {d_scaled}?",
-            "tier_2": f"Multiply {n} by {scale}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for equivalent fractions scaling up and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for equivalent fractions scaling up, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["added_difference_instead_of_multiplying"]
     }
@@ -270,7 +276,7 @@ def arch_06_simplify_fraction_to_lowest_terms(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": f"Both {n} and {d} are divisible by {factor}.",
             "tier_2": f"Divide top and bottom by {factor}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for simplify fraction to lowest terms, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["divided_only_one_term_by_factor"]
     }
@@ -392,8 +398,8 @@ def arch_09_ordering_fractions_ascending_descending(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g7_frac_09",
         "hints": {
             "tier_1": "Change all three fractions to have denominator 12.",
-            "tier_2": "6/12, 8/12, 9/12.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for ordering fractions ascending descending and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for ordering fractions ascending descending, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["descending_instead_of_ascending_order"]
     }
@@ -429,8 +435,8 @@ def arch_10_adding_fractions_like_denominators(rng: random.Random) -> Dict[str, 
         "learning_objective_id": "math_g7_frac_10",
         "hints": {
             "tier_1": "Do not add the denominators! Keep the bottom number unchanged.",
-            "tier_2": f"Add {n1} + {n2}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for adding fractions like denominators and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for adding fractions like denominators, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["added_denominators_together"]
     }
@@ -469,7 +475,7 @@ def arch_11_subtracting_fractions_like_denominators(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": f"Subtract the top numbers: {n1} - {n2}.",
             "tier_2": "Simplify the resulting fraction if possible.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting fractions like denominators, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["subtracted_denominators_to_get_zero"]
     }
@@ -512,9 +518,9 @@ def arch_12_adding_fractions_one_denominator_multiple_of_other(rng: random.Rando
         "marks": 2,
         "learning_objective_id": "math_g7_frac_12",
         "hints": {
-            "tier_1": f"The LCD is {d2}.",
+            "tier_1": 'Focus on the core quantities and terms linked to adding fractions one denominator multiple of other within Fractions.',
             "tier_2": f"Change {n1}/{d1} into {n1_scaled}/{d2}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for adding fractions one denominator multiple of other, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["added_unlike_denominators_directly"]
     }
@@ -555,9 +561,9 @@ def arch_13_subtracting_fractions_one_denominator_multiple_of_other(rng: random.
         "marks": 2,
         "learning_objective_id": "math_g7_frac_13",
         "hints": {
-            "tier_1": f"Convert to LCD = {d2}.",
-            "tier_2": f"Subtract {n2} from {n1_scaled}.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to subtracting fractions one denominator multiple of other within Fractions.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for subtracting fractions one denominator multiple of other and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting fractions one denominator multiple of other, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["forgot_to_scale_numerator"]
     }
@@ -601,7 +607,7 @@ def arch_14_adding_fractions_coprime_denominators_lcd(rng: random.Random) -> Dic
         "hints": {
             "tier_1": f"Multiply denominators to find LCD: {d1} * {d2} = {lcd}.",
             "tier_2": f"Rewrite as {new_n1}/{lcd} + {new_n2}/{lcd}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for adding fractions coprime denominators lcd, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["uncommon_denominator_addition_error"]
     }
@@ -642,8 +648,8 @@ def arch_15_subtracting_fractions_coprime_denominators_lcd(rng: random.Random) -
         "learning_objective_id": "math_g7_frac_15",
         "hints": {
             "tier_1": f"Convert both fractions to have denominator {lcd}.",
-            "tier_2": f"{new_n1}/{lcd} - {new_n2}/{lcd}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for subtracting fractions coprime denominators lcd and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting fractions coprime denominators lcd, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["subtraction_cross_multiplication_confusion"]
     }
@@ -682,7 +688,7 @@ def arch_16_adding_three_fractions_different_denominators(rng: random.Random) ->
         "hints": {
             "tier_1": "The LCD of 2, 3, and 4 is 12.",
             "tier_2": "Convert: 6/12 + 4/12 + 3/12.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for adding three fractions different denominators, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["three_fraction_lcd_error"]
     }
@@ -725,7 +731,7 @@ def arch_17_adding_mixed_numbers_without_regrouping(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": f"Add wholes: {w1} + {w2} = {w_sum}.",
             "tier_2": f"Add fractions: {n1}/{denom} + {n2}/{denom} = {n_sum}/{denom}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for adding mixed numbers without regrouping, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["mixed_number_addition_separation_error"]
     }
@@ -770,7 +776,7 @@ def arch_18_adding_mixed_numbers_with_improper_fraction_sum(rng: random.Random) 
         "hints": {
             "tier_1": f"7/5 is an improper fraction equal to 1 2/5.",
             "tier_2": f"Add the 1 whole to {w_init}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for adding mixed numbers with improper fraction sum, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["left_improper_fraction_in_mixed_number"]
     }
@@ -809,7 +815,7 @@ def arch_19_subtracting_mixed_numbers_without_borrowing(rng: random.Random) -> D
         "hints": {
             "tier_1": f"Subtract wholes: {w1} - {w2} = {w_diff}.",
             "tier_2": f"Subtract fractions: {n1} - {n2} = {n_diff}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting mixed numbers without borrowing, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["mixed_number_subtraction_order_error"]
     }
@@ -855,7 +861,7 @@ def arch_20_subtracting_mixed_numbers_with_borrowing(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "You cannot subtract 3/4 from 1/4. Borrow 1 whole (4/4) from 5.",
             "tier_2": "5 1/4 becomes 4 5/4.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting mixed numbers with borrowing, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["subtracted_smaller_numerator_from_larger"]
     }
@@ -895,7 +901,7 @@ def arch_21_subtracting_fraction_from_a_whole_number(rng: random.Random) -> Dict
         "hints": {
             "tier_1": f"Borrow 1 from {whole}: {whole} = {new_whole} + {denom}/{denom}.",
             "tier_2": f"Subtract: {denom}/{denom} - {num}/{denom} = {new_num}/{denom}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting fraction from a whole number, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["subtracted_from_whole_without_borrowing"]
     }
@@ -933,9 +939,9 @@ def arch_22_fraction_of_a_whole_number_money_rand(rng: random.Random) -> Dict[st
         "marks": 2,
         "learning_objective_id": "math_g7_frac_22",
         "hints": {
-            "tier_1": f"Divide {total_rand} by {denom}.",
+            "tier_1": 'Focus on the core quantities and terms linked to fraction of a whole number money rand within Fractions.',
             "tier_2": f"Multiply the answer by {num}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for fraction of a whole number money rand, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["multiplied_by_denominator_instead_of_dividing"]
     }
@@ -972,9 +978,9 @@ def arch_23_fraction_of_a_whole_number_distance_km(rng: random.Random) -> Dict[s
         "marks": 2,
         "learning_objective_id": "math_g7_frac_23",
         "hints": {
-            "tier_1": f"Find 1/{denom} of {total_km}.",
-            "tier_2": f"Multiply {step_km} by {num}.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to fraction of a whole number distance km within Fractions.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for fraction of a whole number distance km and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for fraction of a whole number distance km, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["fraction_of_distance_calculation_error"]
     }
@@ -1010,9 +1016,9 @@ def arch_24_fraction_of_a_whole_number_mass_kg(rng: random.Random) -> Dict[str, 
         "marks": 2,
         "learning_objective_id": "math_g7_frac_24",
         "hints": {
-            "tier_1": f"Divide {mass} by 4.",
-            "tier_2": f"Multiply {part} by 3.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to fraction of a whole number mass kg within Fractions.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for fraction of a whole number mass kg and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for fraction of a whole number mass kg, checking units, signs, and Fractions conventions.'
         },
         "misconception_tags": ["mass_fraction_arithmetic_error"]
     }

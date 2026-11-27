@@ -132,14 +132,38 @@ ARCHETYPE_MAP: Dict[str, Callable[[random.Random], Dict[str, Any]]] = {
 
 SUBSKILLS: List[str] = list(ARCHETYPE_MAP.keys())
 
+from .measurement_3d_svg import build_gr8_blender_plate_spec
+
+_EXTRA_GR8_BLENDER_SOLIDS: Dict[str, tuple[str, str]] = {
+    "04_cube_find_side_length_from_surface_area": ("cube", "Cube — Surface Area to Edge Length"),
+    "06_cube_find_side_length_from_volume_cube_root": ("cube", "Cube — Volume Cube-Root Analysis"),
+    "11_rectangular_prism_find_height_given_volume_length_breadth": ("rectangular_prism", "Rectangular Prism — Solving for Height"),
+    "12_rectangular_prism_find_breadth_given_volume_length_height": ("rectangular_prism", "Rectangular Prism — Solving for Breadth"),
+    "18_triangular_prism_find_height_given_volume_and_base_area": ("triangular_prism", "Triangular Prism — Solving for Length"),
+    "19_triangular_prism_find_triangle_height_given_volume_and_base_length": ("triangular_prism", "Triangular Prism — Base Altitude"),
+    "20_triangular_prism_distinguish_triangle_height_vs_prism_height": ("triangular_prism", "Triangular Prism — Altitude vs Length"),
+    "38_hollow_container_capacity_given_wall_thickness": ("rectangular_prism", "Closed Hollow Container — Wall Thickness"),
+    "39_water_displacement_by_submerged_solid_object": ("rectangular_prism", "Water Displacement in Rectangular Tank"),
+    "40_water_level_rise_in_rectangular_container_from_added_object": ("rectangular_prism", "Water Level Rise in Rectangular Tank"),
+    "41_doubling_side_of_cube_effect_on_surface_area_fourfold": ("cube", "Cube Scaling — Surface Area Effect"),
+    "42_doubling_side_of_cube_effect_on_volume_eightfold": ("cube", "Cube Scaling — Volume Effect"),
+    "43_tripling_dimensions_of_rectangular_prism_effect_on_volume": ("rectangular_prism", "Rectangular Container — Tripled Edges"),
+    "47_composite_object_l_shaped_prism_volume": ("l_shaped_prism", "Composite L-Shaped Right Prism"),
+    "48_cost_of_painting_walls_and_ceiling_of_room_surface_area": ("rectangular_prism", "Interior Room Surface Area"),
+    "49_packaging_number_of_small_cubes_fitting_into_large_box": ("rectangular_prism", "Packing Small Cubes in Rectangular Box"),
+}
+
 
 def generate_grade8_measurement_3d_question(
     seed: Optional[int] = None,
     difficulty: str = "medium",
     mode: str = "compound",
     subskill: Optional[str] = None,
+    **kwargs: Any,
 ) -> Dict[str, Any]:
-    rng = random.Random(seed)
+    import re as _re
+    eff_seed = seed if seed is not None else random.randint(1, 1_000_000_000)
+    rng = random.Random(eff_seed)
 
     target_subskill = subskill
     if not target_subskill or target_subskill not in ARCHETYPE_MAP:
@@ -169,6 +193,16 @@ def generate_grade8_measurement_3d_question(
     q_data["mode"] = mode
     q_data["subskill"] = target_subskill
 
+    if not q_data.get("diagram_spec") and target_subskill in _EXTRA_GR8_BLENDER_SOLIDS:
+        solid_k, hdr = _EXTRA_GR8_BLENDER_SOLIDS[target_subskill]
+        p_txt = str(q_data.get("prompt") or q_data.get("question_text") or "")
+        ans_txt = str(q_data.get("correct_answer") or "").strip()
+        nums = _re.findall(r"\b\d+\b", p_txt)
+        tok = f"Given: {nums[0]}" if nums else "3D Solid"
+        if ans_txt and tok.lower() == ans_txt.lower():
+            tok = "3D Solid"
+        q_data["diagram_spec"] = build_gr8_blender_plate_spec(solid_k, hdr, tok, eff_seed)
+
     if "marking_schema" not in q_data:
         m = q_data.get("marks", 3)
         q_data["marking_schema"] = {
@@ -184,4 +218,71 @@ def generate_grade8_measurement_3d_question(
     return q_data
 
 
-generate = generate_grade8_measurement_3d_question
+def generate(
+    seed: Optional[int] = None,
+    subskill: Optional[str] = None,
+    difficulty: str = "medium",
+    mode: str = "compound",
+    count: int = 1,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    eff_base = seed if seed is not None else random.randint(1, 1_000_000_000)
+    r = random.Random(eff_base)
+    total = max(1, int(count or 1))
+    if subskill and subskill in ARCHETYPE_MAP:
+        return [
+            generate_grade8_measurement_3d_question(
+                seed=eff_base + i * 97,
+                difficulty=difficulty,
+                mode=mode,
+                subskill=subskill,
+            )
+            for i in range(total)
+        ]
+    return [
+        generate_grade8_measurement_3d_question(
+            seed=r.randint(1, 1_000_000_000),
+            difficulty=difficulty,
+            mode=mode,
+            subskill=SUBSKILLS[(r.randint(0, len(SUBSKILLS) - 1) + i) % len(SUBSKILLS)],
+        )
+        for i in range(total)
+    ]
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['20_triangular_prism_distinguish_triangle_height_vs_prism_height', '29_capacity_definition_and_relation_to_volume', '38_hollow_container_capacity_given_wall_thickness', '44_same_volume_different_surface_areas_comparison_table', '46_composite_object_cube_glued_to_rectangular_prism_surface_area'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_grade8_measurement_3d_question = _auto1_wrap_gen(generate_grade8_measurement_3d_question)

@@ -54,8 +54,8 @@ def gen_subskill_09(r: random.Random) -> Dict[str, Any]:
         f"2. The intersection value is {correct_ans}."
     )
     t1 = f"Look along the table row for '{city_a}' and the column for '{city_b}'."
-    t2 = f"The value at the intersection is {dist_km} km."
-    t3 = f"Distance = {correct_ans}."
+    t2 = f"Locate the departure city row and trace across to the destination city column."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -110,7 +110,7 @@ def gen_subskill_10(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Add together all the incremental distance legs along the route."
     t2 = f"Calculation: {leg1} + {leg2} + {leg3} + {leg4}."
-    t3 = f"Total distance = {correct_ans}."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -151,8 +151,8 @@ def gen_subskill_11(r: random.Random) -> Dict[str, Any]:
         f"3. Result: {correct_ans}."
     )
     t1 = "Subtract the smaller distance from the larger distance."
-    t2 = f"{route_a_km} - {route_b_km} = {diff_km} km."
-    t3 = f"Comparison: {correct_ans}."
+    t2 = f"Evaluate {route_a_km} - {route_b_km} carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     custom_opts = [
         correct_ans,
@@ -207,7 +207,7 @@ def gen_subskill_12(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Locate the town with the junction interchange and its corresponding distance."
     t2 = f"Town: {chosen_junction}, Distance: {distance_to_junction} km."
-    t3 = f"Intersection: {correct_ans}."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     custom_opts = [
         correct_ans,
@@ -252,8 +252,8 @@ def gen_subskill_13(r: random.Random) -> Dict[str, Any]:
         f"2. Converted to hours and minutes: {time_str}."
     )
     t1 = "Divide distance by speed to find time in hours."
-    t2 = f"{dist_km} ÷ {speed_kmh} = {time_hours:.2f} hours."
-    t3 = f"Driving time = {correct_ans}."
+    t2 = f"Evaluate {dist_km} ÷ {speed_kmh} carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -290,8 +290,8 @@ def gen_subskill_14(r: random.Random) -> Dict[str, Any]:
         f"4. Result: {correct_ans}."
     )
     t1 = "Take the decimal part of the hours and multiply by 60 to get minutes."
-    t2 = f"Fraction = {round(decimal_hours - int(decimal_hours), 2)}. Multiply by 60."
-    t3 = f"Time = {correct_ans}."
+    t2 = f"Evaluate Fraction carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     # Misconception: reading decimal directly as minutes (e.g. 3.45 h as 3 h 45 min)
     raw_dec_mins = int(round((decimal_hours - int(decimal_hours)) * 100))
@@ -348,8 +348,8 @@ def gen_subskill_15(r: random.Random) -> Dict[str, Any]:
         f"4. Add to departure {dep_hour:02d}:{dep_min:02d} -> ETA = {eta_str}."
     )
     t1 = "Convert driving hours to minutes, add rest stops, then add total minutes to departure time."
-    t2 = f"Total duration = {total_trip_mins} minutes. Add to {dep_hour:02d}:{dep_min:02d}."
-    t3 = f"ETA = {correct_ans}."
+    t2 = f"Evaluate Total duration carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     # Misconceptions: forgetting rest stops, or adding directly
     no_stop_mins = dep_hour * 60 + dep_min + int(driving_hours * 60)
@@ -395,8 +395,8 @@ def gen_subskill_16(r: random.Random) -> Dict[str, Any]:
         f"2. Speed = {_fmt(dist_km)} ÷ {_fmt(target_hours, 1)} = {correct_ans}."
     )
     t1 = "Divide the total distance by the available travel time."
-    t2 = f"{dist_km} ÷ {target_hours} = {req_speed} km/h."
-    t3 = f"Required speed = {correct_ans}."
+    t2 = f"Evaluate {dist_km} ÷ {target_hours} carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

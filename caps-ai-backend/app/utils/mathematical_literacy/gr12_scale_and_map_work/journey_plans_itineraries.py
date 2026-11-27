@@ -49,8 +49,8 @@ def gen_subskill_47(r: random.Random) -> Dict[str, Any]:
         f"3. Accommodation cost = {_fmt_curr(hotel_b_and_b)}."
     )
     t1 = "Divide distance by speed for each day, then convert decimal hours to hours and minutes."
-    t2 = f"Day 1 = {day1_dist} ÷ 100 = {_fmt_time(day1_driving_h)}. Day 2 = {day2_dist} ÷ 100 = {_fmt_time(day2_driving_h)}."
-    t3 = f"Itinerary: {correct_ans}."
+    t2 = f"Evaluate Day 1 = {day1_dist} ÷ 100 = {_fmt_time(day1_driving_h)}. Day 2 = {day2_dist} ÷ 100 carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     custom_opts = [
         correct_ans,
@@ -105,7 +105,7 @@ def gen_subskill_48(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Convert driving time to minutes, add offloading minutes for 3 drops, and add the 45-minute rest break."
     t2 = f"Driving: {int(driving_time_h * 60)} min. Drops: 90 min. Break: 45 min. Total: {total_duty_mins} min."
-    t3 = f"Shift time = {correct_ans}."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     custom_opts = [
         correct_ans,
@@ -156,8 +156,8 @@ def gen_subskill_49(r: random.Random) -> Dict[str, Any]:
         f"3. Total Budget = {_fmt_curr(subtotal)} × 1,10 = {_fmt_curr(total_budget)}."
     )
     t1 = "Sum all 4 basic expenses to find the subtotal, then add 10% for the emergency contingency buffer."
-    t2 = f"Subtotal = {_fmt_curr(subtotal)}. Total = {_fmt_curr(subtotal)} × 1,10."
-    t3 = f"Holiday budget: {correct_ans}."
+    t2 = f"Evaluate Subtotal = {_fmt_curr(subtotal)}. Total carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     custom_opts = [
         correct_ans,
@@ -215,8 +215,8 @@ def gen_subskill_50(r: random.Random) -> Dict[str, Any]:
         f"3. Comparison: {cheaper_opt} saves {_fmt_curr(diff)}."
     )
     t1 = "Multiply Package A daily rate by days. For Package B, multiply daily rate by days and add km rate times distance."
-    t2 = f"A: {cost_a}. B: {days * daily_b} + {planned_km * rate_per_km} = {cost_b}."
-    t3 = f"Results: {correct_ans}."
+    t2 = f"Evaluate A: {cost_a}. B: {days * daily_b} + {planned_km * rate_per_km} carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     custom_opts = [
         correct_ans,
@@ -269,8 +269,8 @@ def gen_subskill_51(r: random.Random) -> Dict[str, Any]:
         f"3. Verification: At {breakeven_km} km, Package 1 = 3 × R 600 = R 1 800. Package 2 = (3 × R 350) + (300 × R 2,50) = R 1 050 + R 750 = R 1 800."
     )
     t1 = "Find total difference in daily base charges for 3 days, then divide by the per-kilometre rate."
-    t2 = f"Total daily difference = 3 × (600 - 350) = R 750. Divide by R 2,50."
-    t3 = f"Break-even distance = {correct_ans}."
+    t2 = f"Evaluate Total daily difference = 3 × (600 - 350) carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -325,8 +325,8 @@ def gen_subskill_52(r: random.Random) -> Dict[str, Any]:
         f"3. Total savings vs cars = {_fmt_curr(cost_cars)} − {_fmt_curr(cost_minibus)} = {_fmt_curr(saving_vs_cars)}."
     )
     t1 = "Compare total costs for all 3 modes, divide the lowest by 15 players, and subtract from private car total."
-    t2 = f"Minibus = {_fmt_curr(cost_minibus)}. Per player = {_fmt_curr(cost_per_person_minibus)}. Savings = {_fmt_curr(saving_vs_cars)}."
-    t3 = f"Optimal choice: {correct_ans}."
+    t2 = f"Evaluate Minibus = {_fmt_curr(cost_minibus)}. Per player = {_fmt_curr(cost_per_person_minibus)}. Savings carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     custom_opts = [
         correct_ans,

@@ -86,6 +86,11 @@ def arch_26_equation_from_two_points_positive_slope(rng: random.Random) -> Dict[
             {"step": f"Substitute point A({x1}; {y1}) into y = mx + c: {y1} = {m}({x1}) + c", "marks": 1},
             {"step": f"Solve for c: c = {y1} - {m * x1} = {c}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate gradient: m = ({y2} - {y1}) / ({x2} - {x1}) = {y2 - y1} / {x2 - x1} = {m}", "marks": 1},
+            {"step": f"Substitute point A({x1}; {y1}) into y = mx + c: {y1} = {m}({x1}) + c", "marks": 1},
+            {"step": f"Solve for c: c = {y1} - {m * x1} = {c}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c)}",
         "hints": [
             f"Step 1: Calculate $m = \\frac{{{y2} - ({y1})}}{{{x2} - ({x1})}} = {m}$.",
             f"Step 2: Substitute $m = {m}$ and point $A({x1};\\ {y1})$ into $y = mx + c$.",
@@ -130,6 +135,10 @@ def arch_27_equation_from_two_points_negative_slope(rng: random.Random) -> Dict[
             {"step": "State gradient formula: m = (y2 - y1) / (x2 - x1)", "marks": 1},
             {"step": f"Substitute: m = ({y2} - ({y1})) / ({x2} - ({x1})) = {y2 - y1} / {x2 - x1} = {m}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State gradient formula: m = (y2 - y1) / (x2 - x1)", "marks": 1},
+            {"step": f"Substitute: m = ({y2} - ({y1})) / ({x2} - ({x1})) = {y2 - y1} / {x2 - x1} = {m}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             "Use the standard gradient formula: $m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
             f"Be careful with negative signs: $m = \\frac{{{y2} - ({y1})}}{{{x2} - ({x1})}} = \\frac{{{y2 - y1}}}{{{x2 - x1}}}$.",
@@ -170,6 +179,11 @@ def arch_28_equation_from_two_points_fractional_gradient(rng: random.Random) -> 
             {"step": f"Calculate gradient: m = ({y2} - {c}) / ({x2} - 0) = {num * 2} / {den * 2} = {num}/{den}", "marks": 1},
             {"step": f"Substitute x = {x_test}: y = ({num}/{den})({x_test}) + ({c}) = {y_test}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify y-intercept c = {c} from point (0; {c})", "marks": 1},
+            {"step": f"Calculate gradient: m = ({y2} - {c}) / ({x2} - 0) = {num * 2} / {den * 2} = {num}/{den}", "marks": 1},
+            {"step": f"Substitute x = {x_test}: y = ({num}/{den})({x_test}) + ({c}) = {y_test}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_test)}",
         "hints": [
             f"Since the line passes through $(0;\\ {c})$, the $y$-intercept is $c = {c}$.",
             f"Gradient $m = \\frac{{{y2} - {c}}}{{{x2} - 0}} = \\frac{{{num}}}{{{den}}}$.",
@@ -214,6 +228,10 @@ def arch_29_determine_equation_from_plotted_line_graph(rng: random.Random) -> Di
             {"step": "Identify coordinates of two marked grid points", "marks": 1},
             {"step": f"Calculate gradient: m = ({y2} - ({y1})) / ({x2} - ({x1})) = {m}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify coordinates of two marked grid points", "marks": 1},
+            {"step": f"Calculate gradient: m = ({y2} - ({y1})) / ({x2} - ({x1})) = {m}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             "Use the marked points to find the vertical change $\\Delta y$ and horizontal change $\\Delta x$.",
             f"$\\Delta y = {y2} - ({y1}) = {y2 - y1}$ and $\\Delta x = {x2} - ({x1}) = {x2 - x1}$.",
@@ -261,6 +279,11 @@ def arch_30_point_lies_on_line_test_collinearity(rng: random.Random) -> Dict[str
             {"step": f"Evaluate LHS and RHS: {reason}", "marks": 1},
             {"step": f"State conclusion: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute x = {x_test} and y = {y_test} into the equation", "marks": 1},
+            {"step": f"Evaluate LHS and RHS: {reason}", "marks": 1},
+            {"step": f"State conclusion: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Substitute the $x$-coordinate into the right-hand side of the equation.",
             f"RHS $= {m}({x_test}) + ({c}) = {m * x_test + c}$.",
@@ -308,6 +331,10 @@ def arch_31_find_missing_coordinate_on_line(rng: random.Random) -> Dict[str, Any
             {"step": "Substitute given coordinate into line equation", "marks": 1},
             {"step": calc_step, "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Substitute given coordinate into line equation", "marks": 1},
+            {"step": calc_step, "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "A point lies on a line if its coordinates satisfy the line's equation.",
             "Substitute the known value and solve the resulting simple linear equation for $k$.",
@@ -352,6 +379,11 @@ def arch_32_find_distance_between_two_axis_intercepts(rng: random.Random) -> Dic
             {"step": f"Apply Pythagoras: AB^2 = OA^2 + OB^2 = {a}^2 + {c_val}^2 = {a**2} + {c_val**2} = {hyp**2}", "marks": 1},
             {"step": f"Calculate AB = √({hyp**2}) = {hyp}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify lengths of the two legs: OA = |{x_int}| = {a}, OB = |{y_int}| = {c_val}", "marks": 1},
+            {"step": f"Apply Pythagoras: AB^2 = OA^2 + OB^2 = {a}^2 + {c_val}^2 = {a**2} + {c_val**2} = {hyp**2}", "marks": 1},
+            {"step": f"Calculate AB = √({hyp**2}) = {hyp}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(hyp)}",
         "hints": [
             "The coordinate axes are perpendicular ($90^\\circ$), forming right-angled triangle $\\triangle AOB$.",
             f"Leg lengths: $OA = {a}$ and $OB = {c_val}$.",
@@ -400,6 +432,11 @@ def arch_33_identify_parallel_lines_from_equations(rng: random.Random) -> Dict[s
             {"step": f"State gradient of Line 2: m2 = {m2}", "marks": 1},
             {"step": f"Conclude lines are {ans} because {reason}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"State gradient of Line 1: m1 = {m1}", "marks": 1},
+            {"step": f"State gradient of Line 2: m2 = {m2}", "marks": 1},
+            {"step": f"Conclude lines are {ans} because {reason}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Two lines are parallel if and only if they have the exact same gradient ($m_1 = m_2$).",
             f"Here, $m_1 = {m1}$ and $m_2 = {m2}$.",
@@ -437,6 +474,11 @@ def arch_34_equation_of_parallel_line_through_given_point(rng: random.Random) ->
             {"step": f"Substitute P({x1}; {y1}) into y = {m}x + c: {y1} = {m}({x1}) + c", "marks": 1},
             {"step": f"Solve for c: c = {y1} - {m * x1} = {c_new}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Parallel lines share equal gradients, so m2 = m1 = {m}", "marks": 1},
+            {"step": f"Substitute P({x1}; {y1}) into y = {m}x + c: {y1} = {m}({x1}) + c", "marks": 1},
+            {"step": f"Solve for c: c = {y1} - {m * x1} = {c_new}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c_new)}",
         "hints": [
             f"Because $L_2$ is parallel to $L_1$, its gradient is also $m = {m}$.",
             f"Substitute $m = {m}$ and point $P({x1};\\ {y1})$ into $y = mx + c$.",
@@ -484,6 +526,10 @@ def arch_35_identify_perpendicular_lines_from_equations(rng: random.Random) -> D
             {"step": f"Determine product of gradients: m1 * m2 = {reason}", "marks": 1},
             {"step": f"State conclusion: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Determine product of gradients: m1 * m2 = {reason}", "marks": 1},
+            {"step": f"State conclusion: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Two lines are perpendicular if the product of their gradients is $-1$ ($m_1 \\times m_2 = -1$).",
             f"Multiply: $({m1}) \\times ({m2_str})$.",
@@ -525,6 +571,10 @@ def arch_36_determine_perpendicular_gradient(rng: random.Random) -> Dict[str, An
             {"step": "State perpendicular gradient rule: m1 * m2 = -1 => m_perp = -1 / m", "marks": 1},
             {"step": f"Calculate m_perp = -1 / ({m_given}) = {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State perpendicular gradient rule: m1 * m2 = -1 => m_perp = -1 / m", "marks": 1},
+            {"step": f"Calculate m_perp = -1 / ({m_given}) = {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "The perpendicular gradient is the negative reciprocal: $m_\\perp = -\\frac{1}{m}$.",
             f"Take the reciprocal of ${m_given}$ and change its sign.",
@@ -566,6 +616,11 @@ def arch_37_equation_of_perpendicular_line_through_given_point(rng: random.Rando
             {"step": f"Substitute P({x1}; {y1}) into y = {m2}x + c: {y1} = {m2}({x1}) + c", "marks": 1},
             {"step": f"Solve for c: c = {y1} - {m2 * x1} = {c2}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate perpendicular gradient: m2 = -1 / ({m1}) = {m2}", "marks": 1},
+            {"step": f"Substitute P({x1}; {y1}) into y = {m2}x + c: {y1} = {m2}({x1}) + c", "marks": 1},
+            {"step": f"Solve for c: c = {y1} - {m2 * x1} = {c2}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c2)}",
         "hints": [
             f"Gradient of $L_1$ is $m_1 = {m1}$. Since $L_2 \\perp L_1$, $m_2 = -\\frac{{1}}{{{m1}}} = {m2}$.",
             f"Substitute $m = {m2}$ and $P({x1};\\ {y1})$ into $y = mx + c$.",
@@ -627,9 +682,13 @@ def arch_38_parallel_and_perpendicular_geometric_classification(rng: random.Rand
             {"step": f"Inspect and compare gradients of both lines: {explanation}", "marks": 1},
             {"step": f"Conclude relationship is {rel}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Inspect and compare gradients of both lines: {explanation}", "marks": 1},
+            {"step": f"Conclude relationship is {rel}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{rel}",
         "hints": [
             "Check if $m_1 = m_2$ (parallel).",
-            "Check if $m_1 \\times m_2 = -1$ (perpendicular).",
+            'Recall the governing rule, relationship, or classification for parallel and perpendicular geometric classification and write out the setup step.',
             f"The lines are {rel}.",
         ],
         "misconception_tags": ["parallel_perpendicular_neither_confusion", "visual_misjudgment_of_lines"],
@@ -671,6 +730,11 @@ def arch_39_point_of_intersection_from_graph(rng: random.Random) -> Dict[str, An
             {"step": f"Read y-coordinate of intersection: y = {iy}", "marks": 1},
             {"step": f"State coordinate pair: P({ix}; {iy})", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Read x-coordinate of intersection: x = {ix}", "marks": 1},
+            {"step": f"Read y-coordinate of intersection: y = {iy}", "marks": 1},
+            {"step": f"State coordinate pair: P({ix}; {iy})", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Follow the vertical guideline from point P down to the horizontal $x$-axis.",
             "Follow the horizontal guideline from point P across to the vertical $y$-axis.",
@@ -716,6 +780,11 @@ def arch_40_solve_point_of_intersection_algebraically_integer(rng: random.Random
             {"step": f"Group terms: 3x = {c2 - c1}", "marks": 1},
             {"step": f"Solve for x: x = {x_int}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Equate expressions for y: {m1}x {op1} {abs(c1)} = -x {op2} {abs(c2)}", "marks": 1},
+            {"step": f"Group terms: 3x = {c2 - c1}", "marks": 1},
+            {"step": f"Solve for x: x = {x_int}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_int)}",
         "hints": [
             "At the point of intersection, the two lines have the same $y$-value: set $y_1 = y_2$.",
             f"${m1}x {op1} {abs(c1)} = -x {op2} {abs(c2)}$.",
@@ -751,6 +820,10 @@ def arch_41_intersection_of_line_with_horizontal_or_vertical_line(rng: random.Ra
             {"step": f"Substitute y = {k} into the equation of L1: {k} = {m}x {op} {abs(c)}", "marks": 1},
             {"step": f"Solve for x: {m}x = {k - c} => x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute y = {k} into the equation of L1: {k} = {m}x {op} {abs(c)}", "marks": 1},
+            {"step": f"Solve for x: {m}x = {k - c} => x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Substitute $y = {k}$ directly into $y = {m}x {op} {abs(c)}$.",
             f"${k} = {m}x {op} {abs(c)} \\implies {m}x = {k - c}$.",
@@ -789,6 +862,11 @@ def arch_42_area_of_triangle_formed_by_line_and_axes(rng: random.Random) -> Dict
             {"step": f"Apply right-angled triangle area formula: Area = 1/2 * base * height", "marks": 1},
             {"step": f"Calculate: Area = 1/2 * {b} * {h} = {area}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify base OA = {b} and height OB = {h}", "marks": 1},
+            {"step": f"Apply right-angled triangle area formula: Area = 1/2 * base * height", "marks": 1},
+            {"step": f"Calculate: Area = 1/2 * {b} * {h} = {area}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "The coordinate axes are perpendicular, so $\\triangle AOB$ is a right-angled triangle.",
             f"Base $= {b}$ and height $= {h}$.",
@@ -838,6 +916,11 @@ def arch_43_rate_of_change_water_tank_filling(rng: random.Random) -> Dict[str, A
             {"step": f"Calculate change in time: Δt = {time_hrs} - 0 = {time_hrs} hours", "marks": 1},
             {"step": f"Rate of change = ΔV / Δt = {vol_at_t - initial_vol} / {time_hrs} = {rate} litres/hour", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate change in volume: ΔV = {vol_at_t} - {initial_vol} = {vol_at_t - initial_vol} litres", "marks": 1},
+            {"step": f"Calculate change in time: Δt = {time_hrs} - 0 = {time_hrs} hours", "marks": 1},
+            {"step": f"Rate of change = ΔV / Δt = {vol_at_t - initial_vol} / {time_hrs} = {rate} litres/hour", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(rate)}",
         "hints": [
             "Rate of change is the gradient of the graph: $\\text{Rate} = \\frac{\\Delta y}{\\Delta x}$.",
             f"Change in volume: ${vol_at_t} - {initial_vol} = {vol_at_t - initial_vol}$ litres over ${time_hrs}$ hours.",
@@ -885,6 +968,11 @@ def arch_44_rate_of_change_water_tank_draining(rng: random.Random) -> Dict[str, 
             {"step": f"Set V = 0: 0 = {initial_vol} - {drain_rate}t => {drain_rate}t = {initial_vol}", "marks": 1},
             {"step": f"Solve for t: t = {initial_vol} / {drain_rate} = {time_empty} hours", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set volume equation: V(t) = {initial_vol} - {drain_rate}t", "marks": 1},
+            {"step": f"Set V = 0: 0 = {initial_vol} - {drain_rate}t => {drain_rate}t = {initial_vol}", "marks": 1},
+            {"step": f"Solve for t: t = {initial_vol} / {drain_rate} = {time_empty} hours", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(time_empty)}",
         "hints": [
             f"The tank loses ${drain_rate}$ litres every hour.",
             f"Divide total volume by the drainage rate: $\\frac{{{initial_vol}}}{{{drain_rate}}}$.",
@@ -931,6 +1019,10 @@ def arch_45_distance_time_graph_average_speed_calculation(rng: random.Random) ->
             {"step": "State speed formula: Speed = Distance / Time (gradient of graph)", "marks": 1},
             {"step": f"Substitute values: Speed = {total_dist} km / {time_hrs} h = {speed} km/h", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State speed formula: Speed = Distance / Time (gradient of graph)", "marks": 1},
+            {"step": f"Substitute values: Speed = {total_dist} km / {time_hrs} h = {speed} km/h", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(speed)}",
         "hints": [
             "On a distance-time graph, the gradient represents speed: $\\text{Speed} = \\frac{\\Delta d}{\\Delta t}$.",
             f"Calculate: $\\frac{{{total_dist}}}{{{time_hrs}}}$.",
@@ -984,6 +1076,11 @@ def arch_46_distance_time_graph_multi_stage_journey(rng: random.Random) -> Dict[
             {"step": f"Calculate time taken in Stage 3: Δt = {t3} - {t2} = {t3 - t2} hours", "marks": 1},
             {"step": f"Speed = Δd / Δt = {d2 - d1} / {t3 - t2} = {speed_leg2} km/h", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate distance covered in Stage 3: Δd = {d2} - {d1} = {d2 - d1} km", "marks": 1},
+            {"step": f"Calculate time taken in Stage 3: Δt = {t3} - {t2} = {t3 - t2} hours", "marks": 1},
+            {"step": f"Speed = Δd / Δt = {d2 - d1} / {t3 - t2} = {speed_leg2} km/h", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(speed_leg2)}",
         "hints": [
             f"Focus only on Stage 3 from $t = {t2}$ to $t = {t3}$.",
             f"Distance gained: ${d2} - {d1} = {d2 - d1}\\text{{ km}}$ over ${t3 - t2}\\text{{ hours}}$.",
@@ -1025,6 +1122,11 @@ def arch_47_cellphone_tariff_or_taxi_fare_comparison(rng: random.Random) -> Dict
             {"step": f"Subtract {r_b}x from both sides: {r_a - r_b}x = {base_b}", "marks": 1},
             {"step": f"Solve for x: x = {base_b} / {r_a - r_b} = {break_even_mins} minutes", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set Plan A cost equal to Plan B cost: {r_a}x = {r_b}x + {base_b}", "marks": 1},
+            {"step": f"Subtract {r_b}x from both sides: {r_a - r_b}x = {base_b}", "marks": 1},
+            {"step": f"Solve for x: x = {base_b} / {r_a - r_b} = {break_even_mins} minutes", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(break_even_mins)}",
         "hints": [
             "Set the two cost equations equal to each other.",
             f"${r_a}x = {r_b}x + {base_b}$.",
@@ -1064,6 +1166,11 @@ def arch_48_business_break_even_income_vs_expenses(rng: random.Random) -> Dict[s
             {"step": f"Subtract variable cost: {profit_per_unit}x = {fixed_costs}", "marks": 1},
             {"step": f"Solve for x: x = {fixed_costs} / {profit_per_unit} = {break_even_units}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set Revenue equal to Cost: {selling_price}x = {variable_cost}x + {fixed_costs}", "marks": 1},
+            {"step": f"Subtract variable cost: {profit_per_unit}x = {fixed_costs}", "marks": 1},
+            {"step": f"Solve for x: x = {fixed_costs} / {profit_per_unit} = {break_even_units}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(break_even_units)}",
         "hints": [
             "At break-even, Total Revenue equals Total Cost: $R(x) = C(x)$.",
             f"${selling_price}x = {variable_cost}x + {fixed_costs}$.",
@@ -1102,6 +1209,10 @@ def arch_49_error_analysis_inverted_gradient_formula(rng: random.Random) -> Dict
             {"step": "Diagnose that learner inverted the formula by dividing run by rise (Δx / Δy) instead of rise by run (Δy / Δx)", "marks": 1},
             {"step": f"Apply correct formula: m = Δy / Δx = {dy} / {dx} = {correct_m}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Diagnose that learner inverted the formula by dividing run by rise (Δx / Δy) instead of rise by run (Δy / Δx)", "marks": 1},
+            {"step": f"Apply correct formula: m = Δy / Δx = {dy} / {dx} = {correct_m}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(correct_m)}",
         "hints": [
             "Gradient is always vertical change divided by horizontal change: $m = \\frac{\\text{rise}}{\\text{run}} = \\frac{\\Delta y}{\\Delta x}$.",
             f"The learner calculated $\\frac{{\\Delta x}}{{\\Delta y}}$ by mistake.",
@@ -1151,6 +1262,11 @@ def arch_50_compound_multi_step_graph_analysis(rng: random.Random) -> Dict[str, 
             {"step": f"Form equation: y = {m}x + ({c})", "marks": 1},
             {"step": f"Substitute x = {x_eval}: y = {m}({x_eval}) + ({c}) = {y_eval}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate gradient: m = ({y2} - {c}) / ({x2} - 0) = {y2 - c} / {x2} = {m}", "marks": 1},
+            {"step": f"Form equation: y = {m}x + ({c})", "marks": 1},
+            {"step": f"Substitute x = {x_eval}: y = {m}({x_eval}) + ({c}) = {y_eval}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_eval)}",
         "hints": [
             f"Gradient $m = \\frac{{{y2} - {c}}}{{{x2} - 0}} = {m}$.",
             f"The $y$-intercept is $c = {c}$, so equation is $y = {m}x + ({c})$.",

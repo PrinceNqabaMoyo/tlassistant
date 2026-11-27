@@ -46,8 +46,8 @@ def generate_41_stokvel_pool_fund(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the number of members by the monthly contribution, then multiply by 12 for the annual total.",
-        tier_2=f"Monthly = {members} × {_fmt_curr(monthly_contrib)}. Annual = Monthly × 12.",
-        tier_3=f"Monthly pool is {_fmt_curr(monthly_pool)}, Annual pool is {_fmt_curr(annual_pool)}.",
+        tier_2=f"Evaluate Monthly = {members} × {_fmt_curr(monthly_contrib)}. Annual carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -85,7 +85,7 @@ def generate_42_rotational_payout_schedule(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the full monthly collection received by the rotating member.",
-        tier_2=f"12 × {_fmt_curr(monthly_contrib)} = {_fmt_curr(payout)}.",
+        tier_2=f"Evaluate 12 × {_fmt_curr(monthly_contrib)} carefully and check the units.",
         tier_3="Each member receives a R 12 000 lump sum once a year with no interest.",
         r=r,
     )
@@ -131,7 +131,7 @@ def generate_43_bulk_grocery_discount_savings(r: random.Random) -> Dict[str, Any
         explanation=explanation,
         tier_1="Calculate the total retail cost and total wholesale cost for all 15 families, then find the difference.",
         tier_2=f"Retail total: {_fmt_curr(total_retail)}. Wholesale total: {_fmt_curr(total_wholesale)}.",
-        tier_3=f"The group saves {_fmt_curr(total_stokvel_saving)} ({_fmt(saving_pct, 1)}%).",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -180,8 +180,8 @@ def generate_44_stokvel_bank_fees_and_interest(r: random.Random) -> Dict[str, An
         options=options,
         explanation=explanation,
         tier_1="Multiply the monthly bank fee by 12, then subtract from the gross interest earned.",
-        tier_2=f"Annual fees = 12 × {_fmt_curr(monthly_account_fee)} = {_fmt_curr(annual_fees)}. Subtract from {_fmt_curr(annual_interest_earned)}.",
-        tier_3=f"The net interest is {_fmt_curr(net_interest)}.",
+        tier_2=f"Evaluate Evaluate Annual fees carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
         diagram_spec=d_spec_44,
     )
@@ -234,8 +234,8 @@ def generate_45_burial_society_premium_claims(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Calculate total premiums (60 × R 150 × 12), then subtract funeral claims and admin expenses.",
-        tier_2=f"Revenue = {_fmt_curr(annual_premiums)}. Deduct R 50 000 claims and {_fmt_curr(admin_costs)} admin.",
-        tier_3=f"The net reserve fund addition is {_fmt_curr(net_reserve)}.",
+        tier_2=f"Evaluate Revenue carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
         diagram_spec=d_spec_45,
     )
@@ -277,6 +277,6 @@ def generate_46_stokvel_yield_vs_individual_retail(r: random.Random) -> Dict[str
         explanation=explanation,
         tier_1="Find the difference in interest earned on R 100 000 at 8,5% versus 5,0%.",
         tier_2=f"Stokvel: {_fmt_curr(stokvel_interest)}; Retail: {_fmt_curr(retail_interest)}.",
-        tier_3=f"The pooled advantage is {_fmt_curr(extra_interest)} per year.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )

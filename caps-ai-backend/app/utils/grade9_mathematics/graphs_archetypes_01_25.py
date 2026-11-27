@@ -87,6 +87,10 @@ def arch_01_identify_linear_vs_non_linear_from_graph(rng: random.Random) -> Dict
             {"step": f"Identify that {reason}", "marks": 1},
             {"step": f"Conclude relationship is {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify that {reason}", "marks": 1},
+            {"step": f"Conclude relationship is {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "A linear graph has a constant rate of change and forms a perfectly straight line.",
             "A non-linear graph has a changing rate of change and curves.",
@@ -135,6 +139,10 @@ def arch_02_identify_increasing_decreasing_constant_intervals(rng: random.Random
             {"step": f"Observe slope direction from left to right: {explanation}", "marks": 1},
             {"step": f"Conclude line is {trend}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Observe slope direction from left to right: {explanation}", "marks": 1},
+            {"step": f"Conclude line is {trend}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{trend}",
         "hints": [
             "Read the graph from left to right as $x$ increases.",
             "If the line slants upwards $/$, it is increasing. If downwards $\\$, it is decreasing. If horizontal $-$, it is constant.",
@@ -174,6 +182,11 @@ def arch_03_read_coordinates_from_cartesian_plane(rng: random.Random) -> Dict[st
             {"step": f"Read y-coordinate on vertical axis: y = {y}", "marks": 1},
             {"step": f"Write coordinate pair P({x}; {y})", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Read x-coordinate on horizontal axis: x = {x}", "marks": 1},
+            {"step": f"Read y-coordinate on vertical axis: y = {y}", "marks": 1},
+            {"step": f"Write coordinate pair P({x}; {y})", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Always state the horizontal $x$-value first, followed by the vertical $y$-value.",
             f"Follow the vertical line down/up to the x-axis to get $x = {x}$, and horizontally to the y-axis to get $y = {y}$.",
@@ -220,9 +233,13 @@ def arch_04_determine_quadrant_of_point(rng: random.Random) -> Dict[str, Any]:
             {"step": f"Inspect signs: x = {x} ({'positive' if x>0 else 'negative'}), y = {y} ({'positive' if y>0 else 'negative'})", "marks": 1},
             {"step": f"Identify quadrant as {quad_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Inspect signs: x = {x} ({'positive' if x>0 else 'negative'}), y = {y} ({'positive' if y>0 else 'negative'})", "marks": 1},
+            {"step": f"Identify quadrant as {quad_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{quad_str}",
         "hints": [
             "Quadrant I is top-right (+, +). Quadrant II is top-left (-, +).",
-            "Quadrant III is bottom-left (-, -). Quadrant IV is bottom-right (+, -).",
+            'Recall the governing rule, relationship, or classification for determine quadrant of point and write out the setup step.',
             f"The point $({x};\\ {y})$ lies in {quad_str}.",
         ],
         "misconception_tags": ["quadrant_numbering_confusion", "clockwise_quadrant_error"],
@@ -231,32 +248,79 @@ def arch_04_determine_quadrant_of_point(rng: random.Random) -> Dict[str, Any]:
 
 def arch_05_distinguish_discrete_vs_continuous_graph(rng: random.Random) -> Dict[str, Any]:
     """Identify whether a real-world scenario produces a discrete or continuous graph."""
+    unit_rate = rng.choice([25, 40, 50, 60, 75])
+    base_val = rng.choice([10, 15, 20, 30])
+    seed_val = rng.randint(1000, 999999)
     scenarios = [
         {
-            "desc": "The number of soccer match tickets sold ($x$) and total gate income in rands ($y$).",
+            "desc": f"The number of soccer match tickets sold ($x$) at R{unit_rate} each and total gate income in rands ($y$).",
             "ans": "discrete",
+            "is_disc": True,
+            "x_lbl": "Tickets (x)",
+            "y_lbl": f"Income y (R{unit_rate}/ticket)",
+            "pts": [(i, i * unit_rate) for i in range(1, 6)],
             "reason": "tickets can only be purchased in whole numbers (you cannot buy 2,5 tickets); the data points are separate and isolated",
         },
         {
-            "desc": "The depth of water in metres ($y$) inside a swimming pool measured continuously over hours ($x$).",
+            "desc": f"The volume of water in litres ($y$) inside a tank starting at {base_val} L and filling at {unit_rate} L per hour ($x$).",
             "ans": "continuous",
-            "reason": "both time and water depth can take any fractional value along an unbroken range; represented by an unbroken curve or line",
+            "is_disc": False,
+            "x_lbl": "Time x (hours)",
+            "y_lbl": f"Volume y ({base_val} + {unit_rate}x L)",
+            "pts": [(0, base_val), (5, base_val + 5 * unit_rate)],
+            "reason": "both time and water volume can take any fractional value along an unbroken range; represented by an unbroken line",
         },
         {
-            "desc": "The number of learners in a class ($x$) and the number of textbooks issued ($y$).",
+            "desc": f"The number of learners in a class ($x$) where each learner receives {unit_rate // 25 + 1} workbooks ($y$).",
             "ans": "discrete",
-            "reason": "learners and textbooks can only exist as whole countable entities",
+            "is_disc": True,
+            "x_lbl": "Learners (x)",
+            "y_lbl": "Workbooks (y)",
+            "pts": [(i, i * (unit_rate // 25 + 1)) for i in range(1, 6)],
+            "reason": "learners and workbooks can only exist as whole countable entities",
         },
         {
-            "desc": "The temperature in degrees Celsius ($y$) of an oven recorded every minute ($x$).",
+            "desc": f"The temperature in degrees Celsius ($y$) of an oven starting at {base_val} °C and rising by {unit_rate} °C per minute ($x$).",
             "ans": "continuous",
+            "is_disc": False,
+            "x_lbl": "Time x (minutes)",
+            "y_lbl": f"Temp y ({base_val} + {unit_rate}x °C)",
+            "pts": [(0, base_val), (5, base_val + 5 * unit_rate)],
             "reason": "temperature and time change continuously and take every intermediate real value",
         },
     ]
     sc = rng.choice(scenarios)
+    max_y = max(p[1] for p in sc["pts"])
+    ox, oy, pw, ph = 58, 196, 280, 148
+    plot_els = []
+    if sc["is_disc"]:
+        for px, py in sc["pts"]:
+            sx = ox + (px / 5.5) * pw
+            sy = oy - (py / (max_y * 1.15)) * ph
+            plot_els.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="4.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>')
+    else:
+        (x0, y0), (x1, y1) = sc["pts"][0], sc["pts"][-1]
+        sx0, sy0 = ox + (x0 / 5.5) * pw, oy - (y0 / (max_y * 1.15)) * ph
+        sx1, sy1 = ox + (x1 / 5.5) * pw, oy - (y1 / (max_y * 1.15)) * ph
+        plot_els.append(f'<line x1="{sx0:.1f}" y1="{sy0:.1f}" x2="{sx1:.1f}" y2="{sy1:.1f}" stroke="#059669" stroke-width="2.8"/>')
+        plot_els.append(f'<circle cx="{sx0:.1f}" cy="{sy0:.1f}" r="3.5" fill="#059669"/>')
+        plot_els.append(f'<circle cx="{sx1:.1f}" cy="{sy1:.1f}" r="3.5" fill="#059669"/>')
+
+    svg = (
+        f'<!-- s:{seed_val} -->'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 235" width="100%" style="max-width:400px;background:#ffffff;font-family:system-ui,sans-serif;">'
+        f'<rect x="4" y="4" width="392" height="227" rx="8" fill="#FAF8F3" stroke="#CBD5E1" stroke-width="1.5"/>'
+        f'<line x1="{ox}" y1="32" x2="{ox}" y2="{oy}" stroke="#1E293B" stroke-width="2"/>'
+        f'<line x1="{ox}" y1="{oy}" x2="{ox + pw + 12}" y2="{oy}" stroke="#1E293B" stroke-width="2"/>'
+        + "".join(plot_els) +
+        f'<text x="{ox + pw / 2:.0f}" y="220" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E293B">{sc["x_lbl"]}</text>'
+        f'<text x="18" y="118" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E293B" transform="rotate(-90 18 118)">{sc["y_lbl"]}</text>'
+        f'<text x="{ox - 6}" y="{oy + 12}" text-anchor="end" font-size="10" fill="#475569">0</text>'
+        f'</svg>'
+    )
 
     prompt = (
-        f"Consider the following real-world relationship:\n"
+        f"Refer to the plotted relationship below:\n"
         f"**\"{sc['desc']}\"**\n\n"
         f"Is the graph of this relationship **discrete** or **continuous**?"
     )
@@ -265,7 +329,7 @@ def arch_05_distinguish_discrete_vs_continuous_graph(rng: random.Random) -> Dict
         "subskill": "05_distinguish_discrete_vs_continuous_graph",
         "question_text": prompt,
         "prompt": prompt,
-        "diagram_spec": None,
+        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "correct_answer": sc["ans"],
         "sample_answer": sc["ans"],
         "tolerance": 0.0,
@@ -273,9 +337,13 @@ def arch_05_distinguish_discrete_vs_continuous_graph(rng: random.Random) -> Dict
             {"step": f"Analyse variable measurability: {sc['reason']}", "marks": 1},
             {"step": f"Classify as {sc['ans']}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Analyse variable measurability: {sc['reason']}", "marks": 1},
+            {"step": f"Classify as {sc['ans']}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{sc['ans']}",
         "hints": [
             "Discrete data consists of separate, distinct values (usually whole counting numbers) plotted as individual dots.",
-            "Continuous data can take any real value on an interval (like time, temperature, mass, distance) connected by an unbroken line.",
+            "Continuous data can take any real value on an interval (like time, temperature, mass, volume) connected by an unbroken line.",
             f"This relationship is {sc['ans']}.",
         ],
         "misconception_tags": ["discrete_continuous_confusion", "measurement_scale_misunderstanding"],
@@ -318,6 +386,10 @@ def arch_06_interpret_maximum_minimum_turning_points_context(rng: random.Random)
             {"step": "Locate the highest peak (turning point) on the temperature graph", "marks": 1},
             {"step": f"Read vertical value on y-axis: {max_temp} °C", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Locate the highest peak (turning point) on the temperature graph", "marks": 1},
+            {"step": f"Read vertical value on y-axis: {max_temp} °C", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(max_temp)}",
         "hints": [
             "Find the highest point (crest/peak) of the curve.",
             "Look across horizontally to the vertical axis (Temperature in °C) to read the value.",
@@ -366,6 +438,10 @@ def arch_07_interpret_constant_speed_from_distance_time_graph(rng: random.Random
             {"step": f"Identify horizontal segment where distance does not change: from t = {t_stop_start} to t = {t_stop_end}", "marks": 1},
             {"step": f"Calculate duration: {t_stop_end} - {t_stop_start} = {duration} hours", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify horizontal segment where distance does not change: from t = {t_stop_start} to t = {t_stop_end}", "marks": 1},
+            {"step": f"Calculate duration: {t_stop_end} - {t_stop_start} = {duration} hours", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(duration)}",
         "hints": [
             "A horizontal flat line on a distance-time graph indicates zero change in distance (speed = 0 km/h, vehicle is stopped).",
             f"The flat segment starts at $t = {t_stop_start}$ and ends at $t = {t_stop_end}$.",
@@ -406,6 +482,11 @@ def arch_08_calculate_gradient_positive_integer_from_points(rng: random.Random) 
             {"step": f"Substitute coordinates: m = ({y2} - ({y1})) / ({x2} - ({x1})) = {y2 - y1} / {x2 - x1}", "marks": 1},
             {"step": f"Simplify to obtain m = {m}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State gradient formula: m = (y2 - y1) / (x2 - x1)", "marks": 1},
+            {"step": f"Substitute coordinates: m = ({y2} - ({y1})) / ({x2} - ({x1})) = {y2 - y1} / {x2 - x1}", "marks": 1},
+            {"step": f"Simplify to obtain m = {m}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             "Use the standard gradient formula: $m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
             f"Substitute: $m = \\frac{{{y2} - ({y1})}}{{{x2} - ({x1})}} = \\frac{{{y2 - y1}}}{{{x2 - x1}}}$.",
@@ -446,6 +527,11 @@ def arch_09_calculate_gradient_negative_integer_from_points(rng: random.Random) 
             {"step": f"Substitute: m = ({y2} - ({y1})) / ({x2} - ({x1})) = {y2 - y1} / {x2 - x1}", "marks": 1},
             {"step": f"Simplify: m = {m}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State gradient formula: m = (y2 - y1) / (x2 - x1)", "marks": 1},
+            {"step": f"Substitute: m = ({y2} - ({y1})) / ({x2} - ({x1})) = {y2 - y1} / {x2 - x1}", "marks": 1},
+            {"step": f"Simplify: m = {m}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             "Formula: $m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
             f"Substitute: $m = \\frac{{{y2} - ({y1})}}{{{x2} - ({x1})}} = \\frac{{{y2 - y1}}}{{{x2 - x1}}}$.",
@@ -493,6 +579,11 @@ def arch_10_calculate_gradient_fractional_slope_from_points(rng: random.Random) 
             {"step": f"Substitute: m = ({y2} - {y1}) / ({x2} - {x1}) = {num} / {den}", "marks": 1},
             {"step": f"Express as simplified fraction: m = {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State formula: m = (y2 - y1) / (x2 - x1)", "marks": 1},
+            {"step": f"Substitute: m = ({y2} - {y1}) / ({x2} - {x1}) = {num} / {den}", "marks": 1},
+            {"step": f"Express as simplified fraction: m = {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Use $m = \\frac{\\text{vertical change}}{\\text{horizontal change}} = \\frac{y_2 - y_1}{x_2 - x_1}$.",
             f"Numerator: ${y2} - ({y1}) = {num}$. Denominator: ${x2} - ({x1}) = {den}$.",
@@ -535,6 +626,10 @@ def arch_11_calculate_gradient_from_graph_slope_triangle(rng: random.Random) -> 
             {"step": "State gradient definition: m = rise / run = Δy / Δx", "marks": 1},
             {"step": f"Substitute values: m = {actual_rise} / {run} = {m}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State gradient definition: m = rise / run = Δy / Δx", "marks": 1},
+            {"step": f"Substitute values: m = {actual_rise} / {run} = {m}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             "Gradient is the ratio of vertical change (rise) to horizontal change (run).",
             f"Calculate $m = \\frac{{\\text{{rise}}}}{{\\text{{run}}}} = \\frac{{{actual_rise}}}{{{run}}}$.",
@@ -569,6 +664,10 @@ def arch_12_determine_gradient_horizontal_line_zero(rng: random.Random) -> Dict[
             {"step": "Observe that vertical change Δy = y2 - y1 = 0", "marks": 1},
             {"step": "Conclude gradient m = 0 / Δx = 0", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Observe that vertical change Δy = y2 - y1 = 0", "marks": 1},
+            {"step": "Conclude gradient m = 0 / Δx = 0", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"0"}",
         "hints": [
             "For any two points on a horizontal line, the $y$-coordinates are equal, so $y_2 - y_1 = 0$.",
             "Dividing zero by any non-zero run gives zero: $m = \\frac{0}{\\Delta x} = 0$.",
@@ -603,6 +702,10 @@ def arch_13_determine_gradient_vertical_line_undefined(rng: random.Random) -> Di
             {"step": "Observe horizontal change Δx = x2 - x1 = 0", "marks": 1},
             {"step": "Division by zero is undefined in mathematics, so gradient is undefined", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Observe horizontal change Δx = x2 - x1 = 0", "marks": 1},
+            {"step": "Division by zero is undefined in mathematics, so gradient is undefined", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"undefined"}",
         "hints": [
             "On a vertical line, all points have the same $x$-coordinate, so $\\Delta x = 0$.",
             "Calculating gradient requires division by horizontal run: $m = \\frac{\\Delta y}{0}$, which is undefined.",
@@ -650,6 +753,10 @@ def arch_14_compare_steepness_of_two_lines(rng: random.Random) -> Dict[str, Any]
             {"step": f"Compare absolute values of gradients: |m1| = {abs(line1_m)} vs |m2| = {abs(line2_m)}", "marks": 1},
             {"step": f"Conclude {steeper} is steeper because it has a greater rate of change", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Compare absolute values of gradients: |m1| = {abs(line1_m)} vs |m2| = {abs(line2_m)}", "marks": 1},
+            {"step": f"Conclude {steeper} is steeper because it has a greater rate of change", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{steeper}",
         "hints": [
             "Steepness is determined by the magnitude (absolute value) of the gradient.",
             f"Here, $|{line1_m}| = {abs(line1_m)}$ and $|{line2_m}| = {abs(line2_m)}$.",
@@ -683,6 +790,10 @@ def arch_15_find_y_intercept_from_equation(rng: random.Random) -> Dict[str, Any]
             {"step": "Identify that the standard equation of a straight line is y = mx + c", "marks": 1},
             {"step": f"At the y-intercept, x = 0, so y = {m}(0) + ({c}) = {c}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify that the standard equation of a straight line is y = mx + c", "marks": 1},
+            {"step": f"At the y-intercept, x = 0, so y = {m}(0) + ({c}) = {c}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c)}",
         "hints": [
             "In standard form $y = mx + c$, $m$ is the gradient and $c$ is the $y$-intercept.",
             "Alternatively, set $x = 0$ in the equation and calculate $y$.",
@@ -699,9 +810,36 @@ def arch_16_find_x_intercept_from_equation(rng: random.Random) -> Dict[str, Any]
     # 0 = m * x_int + c => c = -m * x_int
     c = -m * x_int
     op = "+" if c > 0 else "-"
+    seed_val = rng.randint(1000, 999999)
+
+    # Schematic Cartesian plot showing y-intercept (0; c) and unknown x-intercept (x; 0) without leaking x_int
+    ox, oy = 195, 120
+    sx_xint = ox + (58 if x_int > 0 else -58)
+    sy_yint = oy - (48 if c > 0 else -48)
+    dx_line, dy_line = sx_xint - ox, oy - sy_yint
+    x_l1, y_l1 = ox - dx_line * 0.45, sy_yint - dy_line * 0.45
+    x_l2, y_l2 = sx_xint + dx_line * 0.45, oy + dy_line * 0.45
+    eq_label = f"y = {m}x {op} {abs(c)}"
+
+    svg = (
+        f'<!-- s:{seed_val} -->'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 240" width="100%" style="max-width:390px;background:#ffffff;font-family:system-ui,sans-serif;">'
+        f'<rect x="4" y="4" width="382" height="232" rx="8" fill="#FAF8F3" stroke="#CBD5E1" stroke-width="1.5"/>'
+        f'<text x="195" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">Linear Graph: {eq_label}</text>'
+        f'<line x1="35" y1="{oy}" x2="355" y2="{oy}" stroke="#334155" stroke-width="1.8"/>'
+        f'<line x1="{ox}" y1="36" x2="{ox}" y2="215" stroke="#334155" stroke-width="1.8"/>'
+        f'<line x1="{x_l1:.1f}" y1="{y_l1:.1f}" x2="{x_l2:.1f}" y2="{y_l2:.1f}" stroke="#2563EB" stroke-width="2.5"/>'
+        f'<circle cx="{ox}" cy="{sy_yint}" r="4.5" fill="#059669"/>'
+        f'<text x="{ox + 8}" y="{sy_yint + 4}" font-size="11" font-weight="bold" fill="#065F46">(0; {c})</text>'
+        f'<circle cx="{sx_xint}" cy="{oy}" r="4.5" fill="#DC2626"/>'
+        f'<text x="{sx_xint}" y="{oy + (18 if c > 0 else -10)}" text-anchor="middle" font-size="11" font-weight="bold" fill="#991B1B">(x; 0)</text>'
+        f'<text x="362" y="{oy + 4}" font-size="12" font-weight="bold" fill="#1E293B">x</text>'
+        f'<text x="{ox + 6}" y="44" font-size="12" font-weight="bold" fill="#1E293B">y</text>'
+        f'</svg>'
+    )
 
     prompt = (
-        f"Consider the linear function:\n"
+        f"Consider the linear function plotted on the Cartesian plane below:\n"
         f"$$y = {m}x {op} {abs(c)}$$\n\n"
         f"Calculate the **$x$-intercept** of the graph (state the numerical value of $x$)."
     )
@@ -710,7 +848,7 @@ def arch_16_find_x_intercept_from_equation(rng: random.Random) -> Dict[str, Any]
         "subskill": "16_find_x_intercept_from_equation",
         "question_text": prompt,
         "prompt": prompt,
-        "diagram_spec": None,
+        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "correct_answer": str(x_int),
         "sample_answer": str(x_int),
         "tolerance": 0.0,
@@ -719,6 +857,11 @@ def arch_16_find_x_intercept_from_equation(rng: random.Random) -> Dict[str, Any]
             {"step": f"Substitute: 0 = {m}x {op} {abs(c)} => {m}x = {-c}", "marks": 1},
             {"step": f"Solve for x: x = {-c} / {m} = {x_int}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Set y = 0 to find x-intercept: 0 = mx + c", "marks": 1},
+            {"step": f"Substitute: 0 = {m}x {op} {abs(c)} => {m}x = {-c}", "marks": 1},
+            {"step": f"Solve for x: x = {-c} / {m} = {x_int}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_int)}",
         "hints": [
             "At the $x$-intercept, the graph crosses the horizontal axis where $y = 0$.",
             f"Substitute $y = 0$: $0 = {m}x {op} {abs(c)}$.",
@@ -763,10 +906,14 @@ def arch_17_read_x_and_y_intercepts_from_graph(rng: random.Random) -> Dict[str, 
             {"step": f"Locate point where Line L cuts {axis}: {coord}", "marks": 1},
             {"step": f"State {ask_which} value: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Locate point where Line L cuts {axis}: {coord}", "marks": 1},
+            {"step": f"State {ask_which} value: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"The {ask_which} is the point where the line crosses the {axis}.",
-            f"Looking at the graph, the line crosses at ${ans}$.",
-            f"Answer: {ans}.",
+            'Recall the governing rule, relationship, or classification for read x and y intercepts from graph and write out the setup step.',
+            'Execute the full calculation or structured reasoning for read x and y intercepts from graph, checking units, signs, and Graphs conventions.',
         ],
         "misconception_tags": ["intercept_axis_confusion", "reading_wrong_intercept"],
     }
@@ -801,6 +948,11 @@ def arch_18_dual_intercept_method_sketch_matching(rng: random.Random) -> Dict[st
             {"step": f"Set x = 0: y_int = {c}", "marks": 1},
             {"step": f"Calculate sum: {x_int} + ({c}) = {sum_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set y = 0: 0 = {m}x {op} {abs(c)} => x_int = {x_int}", "marks": 1},
+            {"step": f"Set x = 0: y_int = {c}", "marks": 1},
+            {"step": f"Calculate sum: {x_int} + ({c}) = {sum_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(sum_val)}",
         "hints": [
             f"Find the $x$-intercept by setting $y = 0$: $x_{{\\text{{int}}}} = {x_int}$.",
             f"Find the $y$-intercept by setting $x = 0$: $y_{{\\text{{int}}}} = {c}$.",
@@ -839,8 +991,12 @@ def arch_19_dual_intercept_equation_from_both_intercepts(rng: random.Random) -> 
             {"step": "State gradient formula with intercepts: m = (y2 - y1) / (x2 - x1) = (y_int - 0) / (0 - x_int)", "marks": 1},
             {"step": f"Substitute: m = ({y_int} - 0) / (0 - ({x_int})) = {y_int} / {-x_int} = {m_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State gradient formula with intercepts: m = (y2 - y1) / (x2 - x1) = (y_int - 0) / (0 - x_int)", "marks": 1},
+            {"step": f"Substitute: m = ({y_int} - 0) / (0 - ({x_int})) = {y_int} / {-x_int} = {m_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m_val)}",
         "hints": [
-            "Use the two points $(x_1; y_1) = ({x_int}; 0)$ and $(x_2; y_2) = (0; {y_int})$.",
+            f"Use the two points $(x_1; y_1) = ({x_int}; 0)$ and $(x_2; y_2) = (0; {y_int})$.",
             f"Gradient $m = \\frac{{{y_int} - 0}}{{0 - ({x_int})}} = \\frac{{{y_int}}}{{{-x_int}}}$.",
             f"Gradient $m = {m_val}$.",
         ],
@@ -879,6 +1035,10 @@ def arch_20_convert_general_form_to_standard_form(rng: random.Random) -> Dict[st
             {f"step": f"Transpose {a_str} to RHS: y = {-a}x + {c}", "marks": 1},
             {"step": f"Identify gradient m = {m}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {f"step": f"Transpose {a_str} to RHS: y = {-a}x + {c}", "marks": 1},
+            {"step": f"Identify gradient m = {m}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             "To isolate $y$, subtract the $x$-term from both sides.",
             f"Subtracting ${a_str}$ gives: $y = {-a}x + {c}$.",
@@ -914,6 +1074,10 @@ def arch_21_equation_from_gradient_and_y_intercept(rng: random.Random) -> Dict[s
             {"step": f"Write equation: y = {m}x {op} {abs(c)}", "marks": 1},
             {"step": f"Substitute x = {x_eval}: y = {m}({x_eval}) {op} {abs(c)} = {m * x_eval} {op} {abs(c)} = {y_eval}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Write equation: y = {m}x {op} {abs(c)}", "marks": 1},
+            {"step": f"Substitute x = {x_eval}: y = {m}({x_eval}) {op} {abs(c)} = {m * x_eval} {op} {abs(c)} = {y_eval}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_eval)}",
         "hints": [
             f"Substitute $m = {m}$ and $c = {c}$ into $y = mx + c$: $y = {m}x {op} {abs(c)}$.",
             f"Substitute $x = {x_eval}$: $y = {m}({x_eval}) + ({c})$.",
@@ -948,6 +1112,11 @@ def arch_22_equation_from_gradient_and_point_positive_m(rng: random.Random) -> D
             {"step": f"Substitute m = {m}, x = {x1}, y = {y1}: {y1} = {m}({x1}) + c", "marks": 1},
             {"step": f"Solve for c: c = {y1} - {m * x1} = {c}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State standard equation: y = mx + c", "marks": 1},
+            {"step": f"Substitute m = {m}, x = {x1}, y = {y1}: {y1} = {m}({x1}) + c", "marks": 1},
+            {"step": f"Solve for c: c = {y1} - {m * x1} = {c}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c)}",
         "hints": [
             "Use the equation $y = mx + c$ and substitute the known gradient and point coordinates.",
             f"${y1} = ({m})({x1}) + c \\implies {y1} = {m * x1} + c$.",
@@ -982,8 +1151,13 @@ def arch_23_equation_from_gradient_and_point_negative_m(rng: random.Random) -> D
             {"step": f"Substitute: {y1} = ({m})({x1}) + c => {y1} = {m * x1} + c", "marks": 1},
             {"step": f"Solve for c: c = {y1} - {m * x1} = {c}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Substitute into y = mx + c", "marks": 1},
+            {"step": f"Substitute: {y1} = ({m})({x1}) + c => {y1} = {m * x1} + c", "marks": 1},
+            {"step": f"Solve for c: c = {y1} - {m * x1} = {c}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c)}",
         "hints": [
-            "Substitute into $y = mx + c$: $y = {y1}$, $m = {m}$, $x = {x1}$.",
+            f"Substitute into $y = mx + c$: $y = {y1}$, $m = {m}$, $x = {x1}$.",
             f"${y1} = ({m})({x1}) + c \\implies {y1} = {m * x1} + c$.",
             f"$c = {y1} - ({m * x1}) = {c}$.",
         ],

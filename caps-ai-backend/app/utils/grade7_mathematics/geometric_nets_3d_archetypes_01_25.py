@@ -163,7 +163,7 @@ def arch_05_triangular_prism_faces_vertices_edges(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_g3d_05",
-        "hints": {"tier_1": "2 triangles + 3 rectangles.", "tier_2": "F=5, V=6, E=9.", "tier_3": ans},
+        "hints": {"tier_1": "2 triangles + 3 rectangles.", "tier_2": 'Recall the governing rule, relationship, or classification for triangular prism faces vertices edges and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for triangular prism faces vertices edges, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["triangular_prism_edge_count_error"]
     }
 
@@ -194,7 +194,7 @@ def arch_06_square_pyramid_faces_vertices_edges(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_g3d_06",
-        "hints": {"tier_1": "Think of the Egyptian pyramids.", "tier_2": "F=5, V=5, E=8.", "tier_3": ans},
+        "hints": {"tier_1": "Think of the Egyptian pyramids.", "tier_2": 'Recall the governing rule, relationship, or classification for square pyramid faces vertices edges and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for square pyramid faces vertices edges, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["counting_apex_separately_from_vertices"]
     }
 
@@ -226,7 +226,7 @@ def arch_07_tetrahedron_faces_vertices_edges(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_g3d_07",
-        "hints": {"tier_1": "Triangular base pyramid.", "tier_2": "F=4, V=4, E=6.", "tier_3": ans},
+        "hints": {"tier_1": "Triangular base pyramid.", "tier_2": 'Recall the governing rule, relationship, or classification for tetrahedron faces vertices edges and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for tetrahedron faces vertices edges, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["confusing_tetrahedron_with_square_pyramid"]
     }
 
@@ -605,7 +605,7 @@ def arch_19_eulers_formula_verify_triangular_prism(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_g3d_19",
-        "hints": {"tier_1": "F=5, V=6, E=9.", "tier_2": "5 + 6 - 9 = 2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to eulers formula verify triangular prism within Geometric Nets 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for eulers formula verify triangular prism and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for eulers formula verify triangular prism, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["eulers_formula_arithmetic_mistake"]
     }
 
@@ -634,7 +634,7 @@ def arch_20_eulers_formula_verify_square_pyramid(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_g3d_20",
-        "hints": {"tier_1": "F=5, V=5, E=8.", "tier_2": "5 + 5 - 8 = 2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to eulers formula verify square pyramid within Geometric Nets 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for eulers formula verify square pyramid and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for eulers formula verify square pyramid, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["pyramid_euler_verification_error"]
     }
 
@@ -671,7 +671,7 @@ def arch_21_eulers_formula_find_edges(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_g3d_21",
-        "hints": {"tier_1": "E = F + V - 2.", "tier_2": f"E = {f_val} + {v_val} - 2 = {e_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to eulers formula find edges within Geometric Nets 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for eulers formula find edges and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for eulers formula find edges, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["adding_two_instead_of_subtracting_two_in_euler_edge_formula"]
     }
 
@@ -705,7 +705,7 @@ def arch_22_eulers_formula_find_vertices(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_g3d_22",
-        "hints": {"tier_1": "V = E + 2 - F.", "tier_2": f"V = {e_val} + 2 - {f_val} = {v_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to eulers formula find vertices within Geometric Nets 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for eulers formula find vertices and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for eulers formula find vertices, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["euler_vertex_calculation_error"]
     }
 
@@ -739,7 +739,7 @@ def arch_23_eulers_formula_find_faces(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_g3d_23",
-        "hints": {"tier_1": "F = E + 2 - V.", "tier_2": f"F = {e_val} + 2 - {v_val} = {f_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to eulers formula find faces within Geometric Nets 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for eulers formula find faces and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for eulers formula find faces, checking units, signs, and Geometric Nets 3D conventions.'},
         "misconception_tags": ["euler_face_calculation_error"]
     }
 

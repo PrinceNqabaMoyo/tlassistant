@@ -56,8 +56,8 @@ def generate_25_recipe_cups_tablespoons_to_ml(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="1 cup = 250 ml, 1 tablespoon = 15 ml, 1 teaspoon = 5 ml.",
-        tier_2=f"({cups} × 250) + ({tbsp} × 15) + ({tsp} × 5) = {total_ml} ml.",
-        tier_3=f"Total = {_fmt(total_ml, 0)} ml.",
+        tier_2=f"Evaluate ({cups} × 250) + ({tbsp} × 15) + ({tsp} × 5) carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -108,8 +108,8 @@ def generate_26_scaling_recipe_yield_quantities(r: random.Random) -> Dict[str, A
         options=options,
         explanation=explanation,
         tier_1="Divide target servings by base servings to find the scale factor, then multiply each ingredient.",
-        tier_2=f"Scale factor = {target_servings} ÷ {base_servings} = {scale_factor}. Multiply each quantity by {scale_factor}.",
-        tier_3=f"Flour = {_fmt(scaled_flour_kg, 2)} kg; Butter = {_fmt(scaled_butter_g, 0)} g; Sugar = {_fmt(scaled_sugar_kg, 2)} kg.",
+        tier_2=f"Evaluate Scale factor = {target_servings} ÷ {base_servings} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -157,8 +157,8 @@ def generate_27_dry_ingredient_cup_to_grams(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Different ingredients have different densities: flour is 125 g/cup, sugar is 200 g/cup.",
-        tier_2=f"Flour: {flour_cups} × 125 = {_fmt(flour_g, 0)} g. Sugar: {sugar_cups} × 200 = {_fmt(sugar_g, 0)} g.",
-        tier_3=f"Total = {_fmt(total_g, 0)} g ({_fmt(total_kg, 2)} kg).",
+        tier_2=f"Evaluate Evaluate Flour: {flour_cups} × 125 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -197,8 +197,8 @@ def generate_28_oven_temperature_celsius_to_fahrenheit(r: random.Random) -> Dict
         options=options,
         explanation=explanation,
         tier_1="Multiply Celsius temperature by 1,8, then add 32.",
-        tier_2=f"({c_temp} × 1,8) + 32 = {f_temp}.",
-        tier_3=f"{c_temp} °C = {f_temp} °F.",
+        tier_2=f"Evaluate ({c_temp} × 1,8) + 32 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -237,8 +237,8 @@ def generate_29_oven_temperature_fahrenheit_to_celsius(r: random.Random) -> Dict
         options=options,
         explanation=explanation,
         tier_1="Subtract 32 first, then divide by 1,8.",
-        tier_2=f"({f_temp} - 32) ÷ 1,8 = {_fmt(c_temp, 1)} °C.",
-        tier_3=f"Approximately {c_rounded} °C.",
+        tier_2=f"Evaluate ({f_temp} - 32) ÷ 1,8 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -279,8 +279,8 @@ def generate_30_mass_pounds_ounces_to_kg(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply pounds by 0,4536 and ounces by 0,02835, then add together.",
-        tier_2=f"({lbs} × 0,4536) + ({oz} × 0,02835) = {_fmt(total_kg, 2)} kg.",
-        tier_3=f"{_fmt(total_kg, 2)} kg.",
+        tier_2=f"Evaluate ({lbs} × 0,4536) + ({oz} × 0,02835) carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -319,8 +319,8 @@ def generate_31_liquid_fluid_ounces_pints_to_litres(r: random.Random) -> Dict[st
         options=options,
         explanation=explanation,
         tier_1="Multiply fluid ounces by 29,57 ml to get ml, then divide by 1 000 for litres.",
-        tier_2=f"{fl_oz} × 29,57 = {_fmt(total_ml, 1)} ml. Divide by 1 000 = {_fmt(total_litres, 2)} ℓ.",
-        tier_3=f"{_fmt(total_litres, 2)} ℓ.",
+        tier_2=f"Evaluate Evaluate {fl_oz} × 29,57 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -367,7 +367,7 @@ def generate_32_cost_per_unit_volume_comparison(r: random.Random) -> Dict[str, A
         options=options,
         explanation=explanation,
         tier_1="Convert both volumes to ml, then calculate price ÷ volume × 100 for each option.",
-        tier_2=f"750 ml: ({price_small} ÷ 750) × 100 = {_fmt_curr(unit_small)}. 2 ℓ: ({price_large} ÷ 2 000) × 100 = {_fmt_curr(unit_large)}.",
-        tier_3=f"2 ℓ bottle is cheaper by {_fmt_curr(diff_per_100ml)} per 100 ml.",
+        tier_2=f"Evaluate Evaluate 750 ml: ({price_small} ÷ 750) × 100 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

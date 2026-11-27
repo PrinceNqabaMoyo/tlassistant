@@ -47,8 +47,8 @@ def gen_subskill_47(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Calculate gross wall area: {_fmt(wall_perimeter_m, 1)} m × {_fmt(wall_height_m, 1)} m = {_fmt(gross_wall_area_m2, 1)} m²."
-    t2 = f"Deduct openings: {_fmt(gross_wall_area_m2, 1)} - {_fmt(openings_area_m2, 1)} = {_fmt(net_wall_area_m2, 1)} m²."
-    t3 = f"Multiply net wall area by 110 bricks/m²: {_fmt(net_wall_area_m2, 1)} × 110 = {total_bricks} bricks."
+    t2 = f"Evaluate Deduct openings: {_fmt(gross_wall_area_m2, 1)} - {_fmt(openings_area_m2, 1)} carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Gross wall area = {_fmt(wall_perimeter_m, 1)} m × {_fmt(wall_height_m, 1)} m = {_fmt(gross_wall_area_m2, 1)} m² [1 Mark: Method].",
@@ -107,8 +107,8 @@ def gen_subskill_48(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Calculate the room perimeter: 2 × ({_fmt(room_l_m, 1)} + {_fmt(room_w_m, 1)}) = {_fmt(gross_perim_m, 2)} m."
-    t2 = f"Calculate total doorway deductions: {_fmt(door_opening_m, 1)} m + {_fmt(cupboard_opening_m, 1)} m = {_fmt(total_deduction_m, 2)} m."
-    t3 = f"Net skirting = {_fmt(gross_perim_m, 2)} - {_fmt(total_deduction_m, 2)} = {_fmt(net_skirting_m, 2)} m."
+    t2 = f"Evaluate Calculate total doorway deductions: {_fmt(door_opening_m, 1)} m + {_fmt(cupboard_opening_m, 1)} m carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Calculate gross room perimeter = 2 × ({_fmt(room_l_m, 1)} + {_fmt(room_w_m, 1)}) = {_fmt(gross_perim_m, 2)} m [1 Mark: Method].",
@@ -162,7 +162,7 @@ def gen_subskill_49(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Calculate the required area including 10% wastage: {_fmt(total_ceiling_area_m2, 1)} m² × 1,10 = {_fmt(total_area_with_waste, 2)} m²."
     t2 = f"Divide the gross area by 2,88 m² (the area of one sheet)."
-    t3 = f"Sheets = {_fmt(total_area_with_waste, 2)} ÷ 2,88 = {exact_sheets:.2f} → Round UP to {sheets_to_buy} full sheets."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Total area including 10% wastage = {_fmt(total_ceiling_area_m2, 1)} m² × 1,10 = {_fmt(total_area_with_waste, 2)} m² [1 Mark: Method].",
@@ -215,7 +215,7 @@ def gen_subskill_50(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Add 10% wastage: {_fmt(floor_area_m2, 1)} m² × 1,10 = {_fmt(total_tile_area, 2)} m²."
     t2 = f"Divide by box coverage (1,44 m²) and round UP to the next whole box."
-    t3 = f"Boxes = {_fmt(total_tile_area, 2)} ÷ 1,44 = {boxes_exact:.2f} → {boxes_to_buy} boxes. Total cost = {boxes_to_buy} × R 189,50 = {_fmt_zar(total_tile_cost)}."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Calculate tile area with 10% wastage: {_fmt(floor_area_m2, 1)} m² × 1,10 = {_fmt(total_tile_area, 2)} m² [1 Mark: Method].",
@@ -268,8 +268,8 @@ def gen_subskill_51(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Total paint coverage required for 2 coats: {_fmt(net_wall_area_m2, 1)} m² × 2 = {_fmt(net_wall_area_m2 * 2, 1)} m²."
-    t2 = f"Total litres needed = {_fmt(net_wall_area_m2 * 2, 1)} ÷ 8,0 = {_fmt(paint_litres_needed, 1)} litres."
-    t3 = f"Drums = {_fmt(paint_litres_needed, 1)} ÷ 5 = {paint_litres_needed / 5:.2f} → {drums_to_buy} drums. Total = {drums_to_buy} × R 425,00 = {_fmt_zar(total_paint_cost)}."
+    t2 = f"Evaluate Total litres needed = {_fmt(net_wall_area_m2 * 2, 1)} ÷ 8,0 carefully and check the units."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Total painted area for 2 coats: {_fmt(net_wall_area_m2, 1)} m² × 2 = {_fmt(net_wall_area_m2 * 2, 1)} m² [1 Mark: Method].",
@@ -332,7 +332,7 @@ def gen_subskill_52(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Calculate prime cost: {_fmt_zar(brickwork_subtotal)} + {_fmt_zar(roofing_subtotal)} + {_fmt_zar(plumbing_subtotal)} + {_fmt_zar(electrical_subtotal)} = {_fmt_zar(prime_cost)}."
     t2 = f"Add {markup_pct}% builder's markup: {_fmt_zar(prime_cost)} × 1,15 = {_fmt_zar(subtotal_with_markup)}."
-    t3 = f"Add {vat_pct}% VAT: {_fmt_zar(subtotal_with_markup)} × 1,15 = {_fmt_zar(grand_total_boq)}."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Calculate total prime costs: {_fmt_zar(brickwork_subtotal)} + {_fmt_zar(roofing_subtotal)} + {_fmt_zar(plumbing_subtotal)} + {_fmt_zar(electrical_subtotal)} = {_fmt_zar(prime_cost)} [1 Mark: Method].",

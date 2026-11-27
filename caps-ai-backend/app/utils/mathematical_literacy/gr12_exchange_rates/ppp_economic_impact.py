@@ -35,11 +35,11 @@ def gen_subskill_47(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans}"
     )
     t1 = "Divide the South African price (in Rands) by the foreign price."
-    t2 = f"{sa_price:.2f} ÷ {us_price:.2f} = {implied_rate:.2f}."
-    t3 = f"Implied rate = {correct_ans}."
+    t2 = f"Evaluate {sa_price:.2f} ÷ {us_price:.2f} carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_47", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "47_big_mac_index_implied_ppp_exchange_rate", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -71,10 +71,10 @@ def gen_subskill_48(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "When the actual market rate requires more Rands per Dollar than the PPP rate, the Rand is undervalued."
     t2 = "It costs fewer Rands (R 8,50) to buy a burger than the market charges for a dollar (R 18,50)."
-    t3 = f"The Rand is {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_48", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "48_big_mac_index_rand_undervalued_or_overvalued", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -104,11 +104,11 @@ def gen_subskill_49(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans} (negative sign indicates undervaluation)"
     )
     t1 = "Subtract the actual market rate from the implied rate, divide by the actual rate, and multiply by 100."
-    t2 = f"({implied_rate:.2f} - {actual_rate:.2f}) ÷ {actual_rate:.2f} = {diff / actual_rate:.4f}."
-    t3 = f"Multiply by 100 to get {correct_ans}."
+    t2 = f"Evaluate ({implied_rate:.2f} - {actual_rate:.2f}) ÷ {actual_rate:.2f} carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_49", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "49_percentage_undervaluation_or_overvaluation_of_rand", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -135,11 +135,11 @@ def gen_subskill_50(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans}"
     )
     t1 = "Percentage increase = (New Rate - Old Rate) ÷ Old Rate × 100%."
-    t2 = f"({rate_dec:.2f} - {rate_jan:.2f}) ÷ {rate_jan:.2f} = {diff:.2f} ÷ {rate_jan:.2f}."
-    t3 = f"Percentage depreciation = {correct_ans}."
+    t2 = f"Evaluate ({rate_dec:.2f} - {rate_jan:.2f}) ÷ {rate_jan:.2f} carefully and check the units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_50", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "50_currency_depreciation_percentage_weakening_zar_usd", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -165,10 +165,10 @@ def gen_subskill_51(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Think about whether you need more Rands or fewer Rands to buy $1 when the Rand weakens."
     t2 = "More Rands per Dollar means the importer pays more for goods bought from abroad."
-    t3 = f"The correct economic effect is: {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_51", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
+        "51_impact_of_rand_depreciation_on_sa_importers", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
     )
 
 
@@ -197,8 +197,8 @@ def gen_subskill_52(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "An exporter earns foreign currency and exchanges it for Rands."
     t2 = "If 1 Pound rises from R 22 to R 24, the exporter gets R 2 more per Pound earned."
-    t3 = f"The correct effect is: {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_52", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
+        "52_impact_of_rand_depreciation_on_sa_exporters", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
     )

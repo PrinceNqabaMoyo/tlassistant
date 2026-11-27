@@ -59,7 +59,7 @@ def generate_17_increasing_deposit_savings(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Subtract the total loan cost of the 20% deposit scenario from the 10% deposit scenario.",
         tier_2=f"Calculate {_fmt_curr(cost_a)} - {_fmt_curr(cost_b)}.",
-        tier_3=f"The total repayment savings is {_fmt_curr(savings)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -101,7 +101,7 @@ def generate_18_rate_hike_monthly_impact(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Calculate the monthly payment under both interest rates and find the difference.",
         tier_2=f"Old payment: {_fmt_curr(pmt_old)}; New payment: {_fmt_curr(pmt_new)}.",
-        tier_3=f"The monthly increase is {_fmt_curr(increase)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -145,8 +145,8 @@ def generate_19_rate_cut_total_savings(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find the difference in monthly payment, then multiply by 240 months.",
-        tier_2=f"Monthly saving = {_fmt_curr(pmt_old - pmt_new)}. Multiply by 240.",
-        tier_3=f"Total saving is {_fmt_curr(savings)}.",
+        tier_2=f"Evaluate Monthly saving carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -233,8 +233,8 @@ def generate_21_interest_saved_extra_payment(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="Find the new total cost by multiplying the new monthly payment by 180 months.",
-        tier_2=f"New total = 180 × {_fmt_curr(new_pmt)} = {_fmt_curr(new_total_cost)}. Subtract from {_fmt_curr(orig_total_cost)}.",
-        tier_3=f"The net saving is {_fmt_curr(total_saved)}.",
+        tier_2=f"Evaluate Evaluate New total carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
         diagram_spec=d_spec_21,
     )
@@ -309,7 +309,7 @@ def generate_23_prime_lending_rate_adjustments(r: random.Random) -> Dict[str, An
         explanation=explanation,
         tier_1="Add the agreed margin to the new Prime lending rate.",
         tier_2=f"Calculate {_fmt_pct(new_prime)} + {_fmt_pct(margin)}.",
-        tier_3=f"The new interest rate is {_fmt_pct(new_rate)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -361,8 +361,8 @@ def generate_24_early_settlement_quotations(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate 90 days of interest on the outstanding balance and add it to the principal.",
-        tier_2=f"Interest penalty = {_fmt_curr(outstanding_bal)} × {annual_rate}% × (90/365) = {_fmt_curr(early_interest)}.",
-        tier_3=f"Total settlement quote = {_fmt_curr(settlement_quote)}.",
+        tier_2=f"Evaluate Evaluate Interest penalty carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
         diagram_spec=d_spec_24,
     )

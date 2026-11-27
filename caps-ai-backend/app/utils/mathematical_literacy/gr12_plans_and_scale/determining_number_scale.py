@@ -48,7 +48,7 @@ def gen_subskill_01(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Convert the real-life measurement from metres to centimetres (multiply by 100)."
     t2 = f"Divide the real-life centimetres by the plan measurement in centimetres: ({_fmt(real_m, 1)} × 100) ÷ {_fmt(measured_cm, 1)}."
-    t3 = f"Real cm = {_fmt(real_cm, 0)} cm. Denominator x = {_fmt(real_cm, 0)} ÷ {_fmt(measured_cm, 1)} = {scale_denom}. Scale = 1 : {scale_denom}."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Convert real distance to cm: {_fmt(real_m, 1)} m × 100 = {_fmt(real_cm, 0)} cm [1 Mark: Method].",
@@ -116,7 +116,7 @@ def gen_subskill_02(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Convert the real measurement to cm: {_fmt(real_m, 2)} m × 100 = {_fmt(real_cm, 0)} cm."
     t2 = f"Divide real cm by plan cm: {_fmt(real_cm, 0)} ÷ {_fmt(measured_cm, 1)}."
-    t3 = f"Scale = {_fmt(real_cm, 0)} ÷ {_fmt(measured_cm, 1)} = {_fmt(exact_ratio, 1)}, which rounds to standard 1 : {rounded_scale}."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Convert real height to cm: {_fmt(real_m, 2)} m × 100 = {_fmt(real_cm, 0)} cm [1 Mark: Method].",
@@ -175,7 +175,7 @@ def gen_subskill_03(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Commercial plans are drawn to standard round intervals such as 1:20, 1:50, 1:100, 1:200, or 1:500."
     t2 = f"Determine which standard scale ({std_scale}) is nearest to {_fmt(calculated_denom, 1)}."
-    t3 = f"{_fmt(calculated_denom, 1)} is closest to {std_scale}. The discrepancy is due to printing tolerances and manual ruler measurement."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Identify standard commercial drawing scales (1:20, 1:50, 1:100, 1:200) [1 Mark: Method].",
@@ -229,7 +229,7 @@ def gen_subskill_04(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Multiply the plan measurement ({_fmt(plan_cm, 1)} cm) by the scale denominator ({scale})."
     t2 = "Convert the resulting actual length from centimetres to metres by dividing by 100."
-    t3 = f"Real cm = {_fmt(plan_cm, 1)} × {scale} = {_fmt(real_cm, 1)} cm. Real metres = {_fmt(real_cm, 1)} ÷ 100 = {_fmt(real_m, 2)} m."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Multiply by scale factor: {_fmt(plan_cm, 1)} cm × {scale} = {_fmt(real_cm, 1)} cm [1 Mark: Method].",
@@ -283,7 +283,7 @@ def gen_subskill_05(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"At a scale of 1 : 100, 1 cm on the drawing represents exactly 100 cm (or 1 metre) in real life."
     t2 = f"Therefore, {_fmt(plan_cm, 1)} cm on the plan equals {_fmt(plan_cm, 1)} metres in real life."
-    t3 = f"Actual distance = {_fmt(plan_cm, 1)} cm × 100 = {_fmt(real_cm, 0)} cm = {_fmt(real_m, 2)} m."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: State relationship: At 1 : 100, 1 cm represents 100 cm = 1 m [1 Mark: Method].",
@@ -339,7 +339,7 @@ def gen_subskill_06(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Multiply the plan distance ({_fmt(plan_cm, 1)} cm) by {scale}."
     t2 = "Divide the result by 100 to convert to metres."
-    t3 = f"Real cm = {_fmt(plan_cm, 1)} × {scale} = {_fmt(real_cm, 0)} cm. In metres = {_fmt(real_cm, 0)} ÷ 100 = {_fmt(real_m, 2)} m."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Multiply by scale: {_fmt(plan_cm, 1)} cm × {scale} = {_fmt(real_cm, 0)} cm [1 Mark: Method].",
@@ -393,7 +393,7 @@ def gen_subskill_07(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Convert the real ground length from metres to millimetres by multiplying by 1 000."
     t2 = f"Divide the millimetres by the scale factor of {scale}."
-    t3 = f"Real mm = {_fmt(real_m, 2)} × 1 000 = {_fmt(real_mm, 0)} mm. Drawing mm = {_fmt(real_mm, 0)} ÷ {scale} = {_fmt(plan_mm, 1)} mm."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Convert real length to mm: {_fmt(real_m, 2)} m × 1 000 = {_fmt(real_mm, 0)} mm [1 Mark: Method].",

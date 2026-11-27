@@ -41,7 +41,7 @@ def gen_subskill_33(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Divide the journey distance by 100, then multiply by the fuel consumption rate."
     t2 = f"Calculation: ({dist_km} ÷ 100) × {rate_per_100}."
-    t3 = f"Fuel needed = {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -81,8 +81,8 @@ def gen_subskill_34(r: random.Random) -> Dict[str, Any]:
         f"2. Fuel cost = {_fmt(litres, 1)} L × {_fmt_curr(petrol_price)} = {correct_ans}."
     )
     t1 = "Calculate total litres (Distance ÷ 100 × rate), then multiply by petrol price."
-    t2 = f"Litres = {_fmt(litres, 1)} L. Cost = {_fmt(litres, 1)} × {_fmt_curr(petrol_price)}."
-    t3 = f"Total fuel cost = {correct_ans}."
+    t2 = f"Evaluate Litres = {_fmt(litres, 1)} L. Cost carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -131,8 +131,8 @@ def gen_subskill_35(r: random.Random) -> Dict[str, Any]:
         f"2. Consumption Rate = ({_fmt(litres_filled, 1)} ÷ {dist_travelled}) × 100 = {correct_ans}."
     ).replace(",", " ")
     t1 = "Find distance travelled by subtracting odometer readings, then divide litres by distance and multiply by 100."
-    t2 = f"Distance = {dist_travelled} km. Rate = ({litres_filled} ÷ {dist_travelled}) × 100."
-    t3 = f"Rate = {correct_ans}."
+    t2 = f"Evaluate Distance = {dist_travelled} km. Rate carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -170,8 +170,8 @@ def gen_subskill_36(r: random.Random) -> Dict[str, Any]:
         f"2. Rounded to whole kilometres: {correct_ans}."
     )
     t1 = "Divide fuel tank capacity by consumption rate, then multiply by 100."
-    t2 = f"({tank_capacity} ÷ {rate_per_100}) × 100 = {max_range_km}."
-    t3 = f"Maximum range = {correct_ans}."
+    t2 = f"Evaluate ({tank_capacity} ÷ {rate_per_100}) × 100 carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -227,8 +227,8 @@ def gen_subskill_37(r: random.Random) -> Dict[str, Any]:
         f"1 refill is required to complete the remaining 450 km. Total stops = {stops_needed}."
     )
     t1 = "Subtract 10 L reserve from 50 L, find safe range with 40 L, then calculate how many stops are needed."
-    t2 = f"Usable = 40 L. Safe range = 500 km. Stops = 1."
-    t3 = f"Refueling plan: {correct_ans}."
+    t2 = f"Evaluate Usable = 40 L. Safe range = 500 km. Stops carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -284,7 +284,7 @@ def gen_subskill_38(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate litres for city and highway separately, add them together, and multiply by petrol price."
     t2 = f"City: {_fmt(city_litres, 1)} L. Hwy: {_fmt(hwy_litres, 1)} L. Total: {_fmt(total_litres, 1)} L."
-    t3 = f"Fuel bill = {correct_ans}."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -337,8 +337,8 @@ def gen_subskill_39(r: random.Random) -> Dict[str, Any]:
         f"4. Extra cost = {_fmt_curr(cost_towing)} − {_fmt_curr(cost_base)} = {_fmt_curr(extra_cost)}."
     )
     t1 = "Add percentage increase to base fuel rate. Calculate fuel cost with and without trailer, and subtract."
-    t2 = f"New rate = {_fmt(towing_rate, 2)} L/100 km. Extra cost = {_fmt_curr(extra_cost)}."
-    t3 = f"Towing impact: {correct_ans}."
+    t2 = f"Evaluate New rate = {_fmt(towing_rate, 2)} L/100 km. Extra cost carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,
@@ -392,8 +392,8 @@ def gen_subskill_40(r: random.Random) -> Dict[str, Any]:
         f"4. Savings = {_fmt_curr(ice_annual)} − {_fmt_curr(ev_annual)} = {_fmt_curr(annual_saving)}."
     )
     t1 = "Calculate EV cost per km by multiplying 16 kWh by electricity tariff and dividing by 100."
-    t2 = f"EV = {_fmt_curr(ev_cost_per_km)}/km. Petrol = {_fmt_curr(ice_cost_per_km)}/km. Multiply by 20 000 and subtract."
-    t3 = f"EV comparison: {correct_ans}."
+    t2 = f"Evaluate EV = {_fmt_curr(ev_cost_per_km)}/km. Petrol carefully and check the units."
+    t3 = "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
 
     custom_opts = [
         correct_ans,

@@ -51,8 +51,8 @@ def generate_subskill_28(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Convert the US price to Rands (multiply by 18,50), then subtract from the SA price.",
-        f"US price in Rands = 799 × 18,50 = {_fmt_curr(us_price_zar)}. Difference = {sa_price_zar} - {_fmt(us_price_zar)}.",
-        f"Difference = {ans_str}.",
+        f"Evaluate US price in Rands = 799 × 18,50 = {_fmt_curr(us_price_zar)}. Difference carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -93,7 +93,7 @@ def generate_subskill_29(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Divide the price in Rands by the price in Dollars.",
         f"Calculate 49,50 ÷ 5,50.",
-        f"Implied PPP rate = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -139,7 +139,7 @@ def generate_subskill_30(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Calculate (Implied - Market) ÷ Market × 100. A negative result means undervalued.",
         f"(9 - 18) ÷ 18 × 100 = -50%.",
-        f"Conclusion = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="hard",
     )
@@ -184,8 +184,8 @@ def generate_subskill_31(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Divide each price by its respective country's salary and multiply by 100%.",
-        f"SA: ({sa_tv_price} ÷ {sa_salary}) × 100 = {_fmt(sa_pct)}%. UK: ({uk_tv_price} ÷ {uk_salary}) × 100 = {_fmt(uk_pct)}%.",
-        f"Answer = {ans_str}.",
+        f"Evaluate SA: ({sa_tv_price} ÷ {sa_salary}) × 100 = {_fmt(sa_pct)}%. UK: ({uk_tv_price} ÷ {uk_salary}) × 100 carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -231,8 +231,8 @@ def generate_subskill_32(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate each percentage of income, then subtract the two percentages.",
-        f"SA = {_fmt(sa_pct)}%, Germany = {_fmt(de_pct)}%. Difference = {_fmt(diff_pct)}%.",
-        f"Result = {ans_str}.",
+        f"Evaluate SA = {_fmt(sa_pct)}%, Germany = {_fmt(de_pct)}%. Difference carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -275,7 +275,7 @@ def generate_subskill_33(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Multiply the UK tuition in pounds by {rate_gbp}.",
         f"Calculate {uk_tuition_gbp:,.0f} × {rate_gbp}.",
-        f"Tuition in Rands = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -319,8 +319,8 @@ def generate_subskill_34(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Convert the London rent to Rands, then divide by the Johannesburg rent.",
-        f"London rent = 1 200 × 23,50 = {_fmt_curr(london_rent_zar)}. Ratio = {london_rent_zar} ÷ {jhb_rent_zar}.",
-        f"Factor = {ans_str}.",
+        f"Evaluate London rent = 1 200 × 23,50 = {_fmt_curr(london_rent_zar)}. Ratio carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -371,8 +371,8 @@ def generate_subskill_35(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Find number of meals in SA, number of meals in London, and take the difference.",
-        f"Meals SA = {meals_sa}. London meal = {_fmt_curr(meal_london_zar)}, meals = {meals_london}.",
-        f"Difference = {ans_str}.",
+        f"Evaluate Meals SA = {meals_sa}. London meal = {_fmt_curr(meal_london_zar)}, meals carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="hard",
     )
@@ -411,7 +411,7 @@ def generate_subskill_36(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Consider that local citizens earn their salaries in the local currency.",
         "Affordability is determined by the percentage of local salary required, not the nominal exchange rate number.",
-        f"Correct statement = {correct}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )

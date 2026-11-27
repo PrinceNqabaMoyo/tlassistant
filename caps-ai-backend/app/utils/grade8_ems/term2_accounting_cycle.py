@@ -79,6 +79,80 @@ def _select_builder(subskill: Optional[str], rng: random.Random) -> Callable[[ra
     return rng.choice(list(ARCHETYPE_BUILDERS.values()))
 
 
+def _build_seeded_cycle_stimulus_svg(q: Dict[str, Any], rng: random.Random) -> str:
+    """Build a deterministic, seed-varied Paper & Ink 6-stage Accounting Cycle SVG bound to prompt tokens."""
+    import re as _re
+    from xml.sax.saxutils import escape as _esc
+
+    p_text = str(q.get("prompt") or q.get("question_text") or "")
+    ans_str = str(q.get("correct_answer") or q.get("expected_answer") or "").strip()
+
+    # Extract Rand amount or numeric token and key entity words from prompt (safe from answer leaks)
+    m_rand = _re.search(r"(R\s?\d[\d\s]*(?:,\d{2})?)", p_text)
+    amt_tok = m_rand.group(1).strip() if m_rand else f"Ref #{rng.randint(101, 998)}"
+    words = [
+        w for w in _re.findall(r"\b([A-Za-z]{4,15})\b", p_text)
+        if w.lower() not in {"which", "what", "state", "define", "explain", "accounting", "cycle", "step", "stage", "following", "accurately"}
+    ]
+    ctx_word = words[0] if words else "Business"
+    if ans_str and ctx_word.lower() == ans_str.lower():
+        ctx_word = "Enterprise"
+
+    p_low = p_text.lower()
+    if "source" in p_low or "receipt" in p_low or "invoice" in p_low:
+        focus_idx = 1
+    elif "journal" in p_low or "crj" in p_low or "cpj" in p_low:
+        focus_idx = 2
+    elif "ledger" in p_low or "debit" in p_low or "credit" in p_low:
+        focus_idx = 3
+    elif "trial" in p_low:
+        focus_idx = 4
+    elif "statement" in p_low or "balance sheet" in p_low:
+        focus_idx = 5
+    else:
+        focus_idx = rng.randint(0, 5)
+
+    seed_tag = rng.randint(10000, 999999)
+    pad_x = 16 + rng.choice([0, 2, 4])
+    stages = [
+        "1. Transaction",
+        "2. Source Docs",
+        "3. Journals",
+        "4. Gen. Ledger",
+        "5. Trial Balance",
+        "6. Statements",
+    ]
+    hdr = f"{ctx_word} — Accounting Cycle ({amt_tok})"
+    coords = [
+        (pad_x, 54), (pad_x + 180, 54), (pad_x + 360, 54),
+        (pad_x + 360, 114), (pad_x + 180, 114), (pad_x, 114),
+    ]
+    parts = [
+        f'<!-- s:{seed_tag} -->',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 176" width="100%" style="max-width:560px;background:#ffffff;font-family:system-ui,sans-serif;">',
+        '<rect x="4" y="4" width="552" height="168" rx="8" fill="#FAF8F3" stroke="#1E293B" stroke-width="1.5"/>',
+        '<rect x="4" y="4" width="552" height="34" rx="8" fill="#13519C"/>',
+        f'<text x="20" y="26" font-size="12" font-weight="bold" fill="#FFFFFF">{_esc(hdr)}</text>',
+    ]
+    for idx, st in enumerate(stages):
+        x, y = coords[idx]
+        is_hl = idx == focus_idx
+        fill = "#DBEAFE" if is_hl else "#FFFFFF"
+        stroke = "#1D4ED8" if is_hl else "#64748B"
+        txt_col = "#1E3A8A" if is_hl else "#1E293B"
+        parts.append(f'<rect x="{x}" y="{y}" width="162" height="40" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>')
+        parts.append(f'<text x="{x + 81}" y="{y + 24}" font-size="11" font-weight="bold" text-anchor="middle" fill="{txt_col}">{_esc(st)}</text>')
+    parts.extend([
+        f'<line x1="{pad_x + 164}" y1="74" x2="{pad_x + 178}" y2="74" stroke="#334155" stroke-width="2"/>',
+        f'<line x1="{pad_x + 344}" y1="74" x2="{pad_x + 358}" y2="74" stroke="#334155" stroke-width="2"/>',
+        f'<line x1="{pad_x + 441}" y1="96" x2="{pad_x + 441}" y2="112" stroke="#334155" stroke-width="2"/>',
+        f'<line x1="{pad_x + 358}" y1="134" x2="{pad_x + 344}" y2="134" stroke="#334155" stroke-width="2"/>',
+        f'<line x1="{pad_x + 178}" y1="134" x2="{pad_x + 164}" y2="134" stroke="#334155" stroke-width="2"/>',
+        '</svg>',
+    ])
+    return "".join(parts)
+
+
 def generate(
     subskill: str = "mixed",
     difficulty: str = "medium",
@@ -97,17 +171,10 @@ def generate(
         q["mode"] = mode
         if not q.get("diagram_spec") and not q.get("diagram"):
             q["diagram_spec"] = {
-                "kind": "process_flow",
+                "kind": "inline_svg",
                 "diagram_role": "context",
                 "title": "The South African Accounting Cycle",
-                "steps": [
-                    "1. Transactions",
-                    "2. Source Documents",
-                    "3. Subsidiary Journals",
-                    "4. General Ledger",
-                    "5. Trial Balance",
-                    "6. Financial Statements",
-                ],
+                "svg": _build_seeded_cycle_stimulus_svg(q, rng),
             }
         results.append(q)
     return results

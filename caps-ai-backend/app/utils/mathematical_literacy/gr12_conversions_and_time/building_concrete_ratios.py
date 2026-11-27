@@ -51,8 +51,8 @@ def generate_17_concrete_bags_per_cubic_metre(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Multiply the volume in m³ by 7,7 bags per m³. Round UP to whole bags.",
-        tier_2=f"{vol_m3} × 7,7 = {_fmt(exact_bags, 1)} bags.",
-        tier_3=f"Purchase {whole_bags} whole bags.",
+        tier_2=f"Evaluate {vol_m3} × 7,7 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -96,8 +96,8 @@ def generate_18_wheelbarrows_of_stone_and_sand(r: random.Random) -> Dict[str, An
         options=options,
         explanation=explanation,
         tier_1="First find total cement bags (volume × 5,8), then multiply by 1,75 wheelbarrows per bag.",
-        tier_2=f"Bags = {vol_m3} × 5,8 = {_fmt(total_cement_bags, 2)}. Stone = {_fmt(total_cement_bags, 2)} × 1,75 = {_fmt(wheelbarrows_stone, 3)}.",
-        tier_3=f"Approximately {round_wheelbarrows} full wheelbarrows.",
+        tier_2=f"Evaluate Evaluate Bags = {vol_m3} × 5,8 = {_fmt(total_cement_bags, 2)}. Stone carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -139,8 +139,8 @@ def generate_19_wheelbarrow_litres_to_cubic_metres(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1="Multiply wheelbarrows by 65 litres, then divide by 1 000 to convert to m³.",
-        tier_2=f"{wheelbarrows} × 65 = {_fmt(total_litres, 0)} ℓ. Divide by 1 000 = {_fmt(vol_kl, 3)} m³.",
-        tier_3=f"Order approximately {_fmt(vol_m3, 1)} m³.",
+        tier_2=f"Evaluate Evaluate {wheelbarrows} × 65 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -186,8 +186,8 @@ def generate_20_total_cement_bags_floor_and_walls(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Calculate the cement bags for each section, add them together, and round UP only at the end.",
-        tier_2=f"Floor: {floor_vol} × 7,7 = {_fmt(floor_bags, 1)}. Wall: {wall_vol} × 5,8 = {_fmt(wall_bags, 2)}. Total: {_fmt(total_exact, 2)}.",
-        tier_3=f"Purchase {total_whole} bags.",
+        tier_2=f"Evaluate Evaluate Floor: {floor_vol} × 7,7 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -236,8 +236,8 @@ def generate_21_converting_wheelbarrows_to_bucket_ratio(r: random.Random) -> Dic
         options=options,
         explanation=explanation,
         tier_1="Convert wheelbarrows to litres (1,75 × 65), then divide each part by 33,2 litres.",
-        tier_2=f"Sand/Stone litres = 1,75 × 65 = 113,75 ℓ. Divide by 33,2 = {_fmt(ratio_sand, 1)}.",
-        tier_3=f"Ratio = 1 : {_fmt(ratio_sand, 1)} : {_fmt(ratio_stone, 1)}.",
+        tier_2=f"Evaluate Sand/Stone litres = 1,75 × 65 = 113,75 ℓ. Divide by 33,2 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -279,8 +279,8 @@ def generate_22_brick_mortar_mix_volume(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find mortar volume (bricks ÷ 1 000 × 0,30), then multiply by 8 bags per m³.",
-        tier_2=f"Mortar = ({num_bricks} ÷ 1 000) × 0,30 = {_fmt(mortar_vol_m3, 2)} m³. Bags = {_fmt(mortar_vol_m3, 2)} × 8.",
-        tier_3=f"Purchase {bags_needed} bags.",
+        tier_2=f"Evaluate Evaluate Mortar = ({num_bricks} ÷ 1 000) × 0,30 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -330,8 +330,8 @@ def generate_23_plastering_sand_cement_ratio(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="Multiply area by 0,015 m to get total volume. In a 1:4 mix, sand is 4/5 and cement is 1/5 of the total.",
-        tier_2=f"Plaster = {wall_area} × 0,015 = {_fmt(vol_plaster, 3)} m³. Sand = 4/5 × {vol_plaster}. Cement = 1/5 × {vol_plaster}.",
-        tier_3=f"Sand = {_fmt(sand_vol_m3, 2)} m³; Cement = {bags_cement} bags.",
+        tier_2=f"Evaluate Plaster = {wall_area} × 0,015 = {_fmt(vol_plaster, 3)} m³. Sand = 4/5 × {vol_plaster}. Cement carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -387,7 +387,7 @@ def generate_24_costing_foundation_concrete_materials(r: random.Random) -> Dict[
         options=options,
         explanation=explanation,
         tier_1="Multiply each material quantity by its unit price, add delivery, then add 15% VAT.",
-        tier_2=f"Subtotal = {_fmt_curr(cost_cement)} + {_fmt_curr(cost_sand)} + {_fmt_curr(cost_stone)} + {_fmt_curr(delivery_fee)} = {_fmt_curr(subtotal)}.",
-        tier_3=f"Total Invoice = {_fmt_curr(total_invoice)}.",
+        tier_2=f"Evaluate Evaluate Subtotal carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

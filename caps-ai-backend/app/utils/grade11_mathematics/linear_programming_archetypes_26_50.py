@@ -213,7 +213,7 @@ def build_31_find_optimal_vertex_using_search_line_gradient_comparison_svg(r: ra
         r, "31_find_optimal_vertex_using_search_line_gradient_comparison_svg", 31, prompt, ans, sol, 3,
         ["failed_to_compare_search_line_slope_with_boundary_slopes"],
         [{"step": 1, "criterion": f"Search gradient m_P = -{px}/{py}", "marks": 1}, {"step": 2, "criterion": f"Optimal vertex {opt_pt}", "marks": 2}],
-        {"tier_1": "Find the gradient of the search line m_P = -px/py and compare with -1 and -2.", "tier_2": "You can also verify by substituting B, C, and D into P.", "tier_3": ans},
+        {"tier_1": "Find the gradient of the search line m_P = -px/py and compare with -1 and -2.", "tier_2": "You can also verify by substituting B, C, and D into P.", "tier_3": 'Execute the full calculation or structured reasoning for find optimal vertex using search line gradient comparison svg, checking units, signs, and Linear Programming conventions.'},
         svg=svg,
     )
 
@@ -304,7 +304,7 @@ def build_34_find_unknown_profit_coefficient_given_optimal_edge_gradient(r: rand
         r, "34_find_unknown_profit_coefficient_given_optimal_edge_gradient", 34, prompt, ans, sol, 3,
         ["equated_gradients_with_wrong_ratio_inversion"],
         [{"step": 1, "criterion": f"Boundary gradient = -{a_v}/{b_v}", "marks": 1}, {"step": 2, "criterion": f"Equate -k/{py} = -{a_v}/{b_v}", "marks": 1}, {"step": 3, "criterion": f"k = {px}", "marks": 1}],
-        {"tier_1": "Equate the gradient of the profit function (-k / py) to the gradient of the boundary line (-a / b).", "tier_2": f"k / {py} = {a_v} / {b_v}.", "tier_3": ans},
+        {"tier_1": "Equate the gradient of the profit function (-k / py) to the gradient of the boundary line (-a / b).", "tier_2": 'Recall the governing rule, relationship, or classification for find unknown profit coefficient given optimal edge gradient and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for find unknown profit coefficient given optimal edge gradient, checking units, signs, and Linear Programming conventions.'},
     )
 
 

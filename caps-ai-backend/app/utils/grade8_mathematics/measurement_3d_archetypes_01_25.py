@@ -130,7 +130,7 @@ def arch_02_cube_surface_area_given_side_length(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": f"Each face has area {s}² = {face_area} cm².",
             "tier_2": f"Multiply the face area by 6 faces: 6 × {face_area}.",
-            "tier_3": f"{total_sa} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for cube surface area given side length, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["multiplying_by_4_instead_of_6_for_closed_cube"],
         "diagram_spec": {
@@ -178,7 +178,7 @@ def arch_03_cube_surface_area_open_top_five_faces(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "An open container has only 5 faces (no lid).",
             "tier_2": f"Area = 5 × ({s}²) = 5 × {face_area}.",
-            "tier_3": f"{sa_open} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for cube surface area open top five faces, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["including_sixth_face_on_open_container"],
         "diagram_spec": {
@@ -264,9 +264,9 @@ def arch_05_cube_volume_given_side_length(rng: random.Random) -> Dict[str, Any]:
         "subskill": "05_cube_volume_given_side_length",
         "learning_objective_id": "math_g8_meas_cube_vol",
         "hints": {
-            "tier_1": f"Volume = {s} × {s} × {s}.",
+            "tier_1": 'Focus on the core quantities and terms linked to cube volume given side length within Measurement 3D.',
             "tier_2": f"{s}² = {s*s}, then multiply by {s}.",
-            "tier_3": f"{volume} cm³.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cube volume given side length, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["multiplying_by_3_instead_of_cubing"],
         "diagram_spec": {
@@ -311,7 +311,7 @@ def arch_06_cube_find_side_length_from_volume_cube_root(rng: random.Random) -> D
         "hints": {
             "tier_1": "Take the cube root of the volume: s = ∛V.",
             "tier_2": f"Find a number that multiplied by itself three times equals {volume}.",
-            "tier_3": f"{s} cm.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cube find side length from volume cube root, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["taking_square_root_instead_of_cube_root"],
     }
@@ -356,7 +356,7 @@ def arch_07_rectangular_prism_surface_area_integer_dimensions(rng: random.Random
         "hints": {
             "tier_1": f"Calculate pairs of faces: {l*b}, {l*h}, {b*h}.",
             "tier_2": f"Add face areas: {l*b} + {l*h} + {b*h} = {l*b + l*h + b*h}, then multiply by 2.",
-            "tier_3": f"{sa} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for rectangular prism surface area integer dimensions, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["adding_dimensions_instead_of_face_areas"],
         "diagram_spec": {
@@ -408,7 +408,7 @@ def arch_08_rectangular_prism_surface_area_open_top_box(rng: random.Random) -> D
         "hints": {
             "tier_1": "Calculate 1 bottom base (lb) and 4 sides: 2lh + 2bh.",
             "tier_2": f"Base = {l*b}, sides = {2*l*h} + {2*b*h}.",
-            "tier_3": f"{sa_open} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for rectangular prism surface area open top box, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["accidentally_including_the_open_top_face"],
         "diagram_spec": {
@@ -465,7 +465,7 @@ def arch_09_rectangular_prism_surface_area_base_perimeter_formula(rng: random.Ra
         "hints": {
             "tier_1": f"Base area = {l} × {b}; Perimeter = 2 × ({l} + {b}).",
             "tier_2": f"Surface area = 2 × {base_area} + {base_perimeter} × {h}.",
-            "tier_3": f"{total_sa} m².",
+            "tier_3": 'Execute the full calculation or structured reasoning for rectangular prism surface area base perimeter formula, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["forgetting_to_multiply_base_area_by_2_for_top_and_bottom"],
         "diagram_spec": {
@@ -513,8 +513,8 @@ def arch_10_rectangular_prism_volume_integer_dimensions(rng: random.Random) -> D
         "learning_objective_id": "math_g8_meas_rect_vol",
         "hints": {
             "tier_1": f"Volume = length × breadth × height = {l} × {b} × {h}.",
-            "tier_2": f"{l*b} × {h}.",
-            "tier_3": f"{vol} cm³.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for rectangular prism volume integer dimensions and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for rectangular prism volume integer dimensions, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["adding_dimensions_instead_of_multiplying_for_volume"],
         "diagram_spec": {
@@ -564,7 +564,7 @@ def arch_11_rectangular_prism_find_height_given_volume_length_breadth(rng: rando
         "hints": {
             "tier_1": f"Base area = {l} × {b} = {base_area} cm².",
             "tier_2": f"Height = Volume / Base Area = {vol} / {base_area}.",
-            "tier_3": f"{h} cm.",
+            "tier_3": 'Execute the full calculation or structured reasoning for rectangular prism find height given volume length breadth, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["dividing_by_length_only_instead_of_base_area"],
     }
@@ -608,8 +608,8 @@ def arch_12_rectangular_prism_find_breadth_given_volume_length_height(rng: rando
         "learning_objective_id": "math_g8_meas_find_b",
         "hints": {
             "tier_1": f"Multiply length by height: {l} × {h} = {face_area}.",
-            "tier_2": f"Breadth = {vol} / {face_area}.",
-            "tier_3": f"{b} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for rectangular prism find breadth given volume length height and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for rectangular prism find breadth given volume length height, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["inverting_division_order"],
     }
@@ -667,7 +667,7 @@ def arch_13_triangular_prism_right_angled_base_surface_area(rng: random.Random) 
         "hints": {
             "tier_1": f"Sum the areas of 2 triangles ({two_triangles} cm²) and 3 rectangles.",
             "tier_2": f"Lateral area = ({b_tri} + {h_tri} + {hyp}) × {l_prism} = {rect1 + rect2 + rect3} cm².",
-            "tier_3": f"{total_sa} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for triangular prism right angled base surface area, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["forgetting_one_of_the_three_rectangular_faces"],
         "diagram_spec": {
@@ -727,7 +727,7 @@ def arch_14_triangular_prism_isosceles_base_surface_area(rng: random.Random) -> 
         "hints": {
             "tier_1": f"Two triangles: {b_tri} × {h_tri} = {two_triangles} cm².",
             "tier_2": f"Three rectangles: ({b_tri} + 2×{side_tri}) × {l_prism} = {lateral_area} cm².",
-            "tier_3": f"{total_sa} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for triangular prism isosceles base surface area, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["using_slant_height_instead_of_perpendicular_height_for_triangle_area"],
         "diagram_spec": {
@@ -783,7 +783,7 @@ def arch_15_triangular_prism_equilateral_base_surface_area(rng: random.Random) -
         "hints": {
             "tier_1": f"All 3 rectangular faces are identical: 3 × ({s} × {l_prism}).",
             "tier_2": f"Add the two triangular faces: 2 × (0,5 × {s} × {_fmt_dec(h_tri)}).",
-            "tier_3": f"{_fmt_dec(total_sa)} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for triangular prism equilateral base surface area, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["using_side_length_as_perpendicular_height"],
     }
@@ -831,7 +831,7 @@ def arch_16_triangular_prism_right_angled_base_volume(rng: random.Random) -> Dic
         "hints": {
             "tier_1": f"Base area = 1/2 × {b_tri} × {h_tri} = {_fmt_dec(base_area)} cm².",
             "tier_2": f"Volume = Base Area × Prism Length = {_fmt_dec(base_area)} × {l_prism}.",
-            "tier_3": f"{vol} cm³.",
+            "tier_3": 'Execute the full calculation or structured reasoning for triangular prism right angled base volume, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["forgetting_the_half_in_triangular_base_area"],
         "diagram_spec": {
@@ -883,8 +883,8 @@ def arch_17_triangular_prism_isosceles_base_volume(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g8_meas_iso_vol",
         "hints": {
             "tier_1": f"Base area = 1/2 × {b_tri} × {h_tri} = {base_area}.",
-            "tier_2": f"Volume = {base_area} × {l_prism}.",
-            "tier_3": f"{vol} cm³.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for triangular prism isosceles base volume and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for triangular prism isosceles base volume, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["using_slant_edge_instead_of_perpendicular_height"],
         "diagram_spec": {
@@ -931,8 +931,8 @@ def arch_18_triangular_prism_find_height_given_volume_and_base_area(rng: random.
         "learning_objective_id": "math_g8_meas_tri_h",
         "hints": {
             "tier_1": "Divide volume by base area.",
-            "tier_2": f"H = {vol} / {base_area}.",
-            "tier_3": f"{l_prism} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for triangular prism find height given volume and base area and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for triangular prism find height given volume and base area, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["multiplying_by_half_again"],
     }
@@ -978,8 +978,8 @@ def arch_19_triangular_prism_find_triangle_height_given_volume_and_base_length(r
         "learning_objective_id": "math_g8_meas_tri_htri",
         "hints": {
             "tier_1": f"Base Area = {vol} / {l_prism} = {base_area} cm².",
-            "tier_2": f"1/2 × {b_tri} × h = {base_area}.",
-            "tier_3": f"{h_tri} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for triangular prism find triangle height given volume and base length and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for triangular prism find triangle height given volume and base length, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["forgetting_the_factor_of_2_when_rearranging_triangle_area"],
     }
@@ -1065,8 +1065,8 @@ def arch_21_net_of_cube_calculate_surface_area_from_faces(rng: random.Random) ->
         "learning_objective_id": "math_g8_meas_net_cube",
         "hints": {
             "tier_1": f"Each square is {s} × {s} = {face_a} cm².",
-            "tier_2": f"Multiply by 6.",
-            "tier_3": f"{total_sa} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for net of cube calculate surface area from faces and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for net of cube calculate surface area from faces, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["miscounting_number_of_faces"],
     }
@@ -1111,7 +1111,7 @@ def arch_22_net_of_rectangular_prism_calculate_surface_area_from_faces(rng: rand
         "hints": {
             "tier_1": f"Add the areas of the 3 pairs of rectangles.",
             "tier_2": f"2({l*b}) + 2({l*h}) + 2({b*h}) = {sa}.",
-            "tier_3": f"{sa} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for net of rectangular prism calculate surface area from faces, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["forgetting_to_double_each_pair_of_rectangles"],
     }
@@ -1159,8 +1159,8 @@ def arch_23_net_of_triangular_prism_calculate_surface_area_from_faces(rng: rando
         "learning_objective_id": "math_g8_meas_net_tri",
         "hints": {
             "tier_1": f"Triangles: {two_tri} cm²; Rectangles: ({b}+{h_tri}+{hyp}) × {l_prism} = {rects} cm².",
-            "tier_2": f"Total = {two_tri} + {rects}.",
-            "tier_3": f"{total_sa} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for net of triangular prism calculate surface area from faces and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for net of triangular prism calculate surface area from faces, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["missing_the_hypotenuse_face"],
     }
@@ -1202,7 +1202,7 @@ def arch_24_convert_cubic_cm_to_cubic_mm(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "1 cm³ = 10 mm × 10 mm × 10 mm = 1 000 mm³.",
             "tier_2": f"Multiply {cm3} by 1 000.",
-            "tier_3": f"{mm3} mm³.",
+            "tier_3": 'Execute the full calculation or structured reasoning for convert cubic cm to cubic mm, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["multiplying_by_10_or_100_instead_of_1000"],
     }
@@ -1246,8 +1246,8 @@ def arch_25_convert_cubic_mm_to_cubic_cm(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_meas_mm3_cm3",
         "hints": {
             "tier_1": "Divide by 1 000 to convert mm³ to cm³.",
-            "tier_2": f"{mm3} / 1 000.",
-            "tier_3": f"{cm3_str} cm³.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for convert cubic mm to cubic cm and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for convert cubic mm to cubic cm, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["dividing_by_100_instead_of_1000"],
     }

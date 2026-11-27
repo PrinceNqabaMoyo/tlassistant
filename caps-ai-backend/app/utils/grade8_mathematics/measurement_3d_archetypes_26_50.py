@@ -87,7 +87,7 @@ def arch_26_convert_cubic_m_to_cubic_cm(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "1 m³ = 100 cm × 100 cm × 100 cm = 1 000 000 cm³.",
             "tier_2": f"Multiply {m3} by 1 000 000.",
-            "tier_3": f"{cm3} cm³.",
+            "tier_3": 'Execute the full calculation or structured reasoning for convert cubic m to cubic cm, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["multiplying_by_100_instead_of_1000000"],
     }
@@ -126,8 +126,8 @@ def arch_27_convert_cubic_cm_to_cubic_m(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_meas_cm3_m3",
         "hints": {
             "tier_1": "Divide by 1 000 000 to convert cm³ to m³.",
-            "tier_2": f"{cm3} / 1 000 000.",
-            "tier_3": f"{m3_str} m³.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for convert cubic cm to cubic m and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for convert cubic cm to cubic m, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["dividing_by_1000_instead_of_1000000"],
     }
@@ -169,8 +169,8 @@ def arch_28_convert_mixed_cubic_units_addition(rng: random.Random) -> Dict[str, 
         "learning_objective_id": "math_g8_meas_add_units",
         "hints": {
             "tier_1": f"First convert {m3} m³ to cm³: multiply by 1 000 000.",
-            "tier_2": f"{m3*1000000} + {cm3}.",
-            "tier_3": f"{total_cm3} cm³.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for convert mixed cubic units addition and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for convert mixed cubic units addition, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["adding_values_directly_without_converting_to_common_units"],
     }
@@ -252,7 +252,7 @@ def arch_30_convert_cubic_cm_to_millilitres(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": "1 cubic centimetre is identically equal to 1 millilitre: 1 cm³ = 1 ml.",
             "tier_2": f"The numerical value is unchanged.",
-            "tier_3": f"{ml} ml.",
+            "tier_3": 'Execute the full calculation or structured reasoning for convert cubic cm to millilitres, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["dividing_by_10_or_1000_unnecessarily"],
     }
@@ -291,8 +291,8 @@ def arch_31_convert_cubic_cm_to_litres(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_meas_cm3_l",
         "hints": {
             "tier_1": "Divide by 1 000 to convert cm³ to litres.",
-            "tier_2": f"{cm3} / 1 000.",
-            "tier_3": f"{litres_str} litres.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for convert cubic cm to litres and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for convert cubic cm to litres, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["multiplying_instead_of_dividing_by_1000"],
     }
@@ -332,8 +332,8 @@ def arch_32_convert_litres_to_cubic_cm(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_meas_l_cm3",
         "hints": {
             "tier_1": "Multiply litres by 1 000 to get cm³.",
-            "tier_2": f"{litres_str} × 1 000.",
-            "tier_3": f"{cm3} cm³.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for convert litres to cubic cm and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for convert litres to cubic cm, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["dividing_by_1000"],
     }
@@ -375,7 +375,7 @@ def arch_33_convert_cubic_m_to_kilolitres(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "1 cubic metre holds exactly 1 kilolitre (1 m³ = 1 kl).",
             "tier_2": f"The capacity is {m3} kl.",
-            "tier_3": f"{kl} kl.",
+            "tier_3": 'Execute the full calculation or structured reasoning for convert cubic m to kilolitres, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["multiplying_by_1000_unnecessarily"],
     }
@@ -416,8 +416,8 @@ def arch_34_convert_kilolitres_to_litres(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_meas_kl_l",
         "hints": {
             "tier_1": "Multiply kilolitres by 1 000 to get litres.",
-            "tier_2": f"{kl_str} × 1 000.",
-            "tier_3": f"{litres} litres.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for convert kilolitres to litres and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for convert kilolitres to litres, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["dividing_by_1000"],
     }
@@ -550,10 +550,10 @@ def arch_37_internal_vs_external_dimensions_wall_thickness(rng: random.Random) -
     svg = draw_rectangular_prism_3d_svg(ext_l, ext_b, ext_h, unit="cm", seed=rng.randint(100, 999999))
 
     prompt = (
-        f"A solid wooden storage box has exterior dimensions of \\({ext_l}\\text{{ cm}} \\times {ext_b}\\text{{ cm}} \\times {ext_h}\\text{{ cm}}\\). "
-        f"The wooden sides and base are each \\({t}\\text{{ cm}}\\) thick, and the box has no lid.\n\n"
-        f"1. Determine the internal length, breadth, and depth of the box.\n"
-        f"2. Calculate the interior holding capacity in \\(\\text{{cm}}^3\\)."
+        f"Refer to the open-top wooden storage crate below with exterior measurements {ext_l} cm by {ext_b} cm by {ext_h} cm. "
+        f"Each side wall and the bottom floor have a thickness of {t} cm.\n\n"
+        f"1. Determine the internal measurements (inside span, width, and depth) of the crate.\n"
+        f"2. Calculate the interior holding capacity in cm³."
     )
     sol = (
         f"**Step-by-Step Internal Measurement Analysis:**\n"
@@ -582,7 +582,7 @@ def arch_37_internal_vs_external_dimensions_wall_thickness(rng: random.Random) -
         "hints": {
             "tier_1": f"Subtract 2 × {t} for length and breadth, but only 1 × {t} for depth (no lid).",
             "tier_2": f"Inside dims: {int_l} × {int_b} × {int_h}.",
-            "tier_3": f"{int_vol} cm³.",
+            "tier_3": 'Execute the full calculation or structured reasoning for internal vs external dimensions wall thickness, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["subtracting_thickness_only_once_from_length_and_breadth"],
         "diagram_spec": {
@@ -689,8 +689,8 @@ def arch_39_water_displacement_by_submerged_solid_object(rng: random.Random) -> 
         "learning_objective_id": "math_g8_meas_disp_stone",
         "hints": {
             "tier_1": f"Subtract initial level ({init_vol} ml) from final level ({final_vol} ml).",
-            "tier_2": f"{final_vol} - {init_vol} = {solid_vol} ml.",
-            "tier_3": f"{solid_vol} cm³.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for water displacement by submerged solid object and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for water displacement by submerged solid object, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["confusing_millilitres_with_cubic_millimetres"],
     }
@@ -736,7 +736,7 @@ def arch_40_water_level_rise_in_rectangular_container_from_added_object(rng: ran
         "hints": {
             "tier_1": f"Base area of tank = {l} × {b} = {base_area} cm².",
             "tier_2": f"Volume = Base Area × water rise = {base_area} × {rise}.",
-            "tier_3": f"{obj_vol} cm³.",
+            "tier_3": 'Execute the full calculation or structured reasoning for water level rise in rectangular container from added object, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["using_total_height_of_tank_instead_of_rise"],
     }
@@ -781,8 +781,8 @@ def arch_41_doubling_side_of_cube_effect_on_surface_area_fourfold(rng: random.Ra
         "learning_objective_id": "math_g8_meas_scale_sa",
         "hints": {
             "tier_1": f"Original: 6 × {s}² = {sa1}. Doubled: 6 × {s2}² = {sa2}.",
-            "tier_2": f"{sa2} / {sa1} = 4.",
-            "tier_3": "Factor of 4.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for doubling side of cube effect on surface area fourfold and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for doubling side of cube effect on surface area fourfold, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["assuming_surface_area_doubles_when_dimensions_double"],
     }
@@ -827,8 +827,8 @@ def arch_42_doubling_side_of_cube_effect_on_volume_eightfold(rng: random.Random)
         "learning_objective_id": "math_g8_meas_scale_vol",
         "hints": {
             "tier_1": f"Original: {s}³ = {v1}. Doubled: {s2}³ = {v2}.",
-            "tier_2": f"{v2} / {v1} = 8.",
-            "tier_3": "Factor of 8.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for doubling side of cube effect on volume eightfold and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for doubling side of cube effect on volume eightfold, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["assuming_volume_doubles_when_dimensions_double"],
     }
@@ -845,9 +845,9 @@ def arch_43_tripling_dimensions_of_rectangular_prism_effect_on_volume(rng: rando
     v2 = (3 * l) * (3 * b) * (3 * h)
 
     prompt = (
-        f"A rectangular shipping container has dimensions \\({l}\\text{{ m}} \\times {b}\\text{{ m}} \\times {h}\\text{{ m}}\\).\n\n"
-        f"If the length, breadth, and height are all tripled (multiplied by 3), "
-        f"determine the new volume and the factor by which the volume has increased."
+        f"Refer to the shipping container shown with initial measurements {l} m by {b} m by {h} m.\n\n"
+        f"If every edge of the container is tripled (scaled by a factor of 3), "
+        f"determine the new volume and the factor by which the volume increases."
     )
     sol = (
         f"**Analysis of Tripled Dimensions:**\n"
@@ -874,8 +874,8 @@ def arch_43_tripling_dimensions_of_rectangular_prism_effect_on_volume(rng: rando
         "learning_objective_id": "math_g8_meas_triple",
         "hints": {
             "tier_1": "When all 3 dimensions are scaled by k, the volume is scaled by k³.",
-            "tier_2": f"3³ = 27.",
-            "tier_3": f"{v2} m³, factor 27.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for tripling dimensions of rectangular prism effect on volume and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for tripling dimensions of rectangular prism effect on volume, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["multiplying_by_3_instead_of_27"],
     }
@@ -975,7 +975,7 @@ def arch_45_composite_object_cube_glued_to_rectangular_prism_volume(rng: random.
         "hints": {
             "tier_1": f"Base volume = {v_base} cm³; Cube volume = {cube_s}³ = {v_cube} cm³.",
             "tier_2": f"Add the two volumes: {v_base} + {v_cube}.",
-            "tier_3": f"{v_total} cm³.",
+            "tier_3": 'Execute the full calculation or structured reasoning for composite object cube glued to rectangular prism volume, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["subtracting_the_glued_face_from_volume"],
         "diagram_spec": {
@@ -1034,7 +1034,7 @@ def arch_46_composite_object_cube_glued_to_rectangular_prism_surface_area(rng: r
         "hints": {
             "tier_1": f"Sum of separate surface areas: {sa_base} + {sa_cube} = {sa_base + sa_cube}.",
             "tier_2": f"Subtract 2 × contact area (2 × {contact_area} = {2*contact_area}).",
-            "tier_3": f"{total_sa} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for composite object cube glued to rectangular prism surface area, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["subtracting_contact_area_only_once_instead_of_twice"],
         "diagram_spec": {
@@ -1091,8 +1091,8 @@ def arch_47_composite_object_l_shaped_prism_volume(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g8_meas_l_prism",
         "hints": {
             "tier_1": f"Split into 2 blocks: {l1}×{b}×{h1} and {l2}×{b}×{h2}.",
-            "tier_2": f"{v1} + {v2}.",
-            "tier_3": f"{v_total} m³.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for composite object l shaped prism volume and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for composite object l shaped prism volume, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["multiplying_composite_dimensions_directly"],
     }
@@ -1199,7 +1199,7 @@ def arch_49_packaging_number_of_small_cubes_fitting_into_large_box(rng: random.R
         "hints": {
             "tier_1": f"Divide each carton dimension by {cube_s} cm: {fit_l}, {fit_b}, {fit_h}.",
             "tier_2": f"Multiply: {fit_l} × {fit_b} × {fit_h}.",
-            "tier_3": f"{total_cubes} boxes.",
+            "tier_3": 'Execute the full calculation or structured reasoning for packaging number of small cubes fitting into large box, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["dividing_carton_volume_by_cube_volume_when_dimensions_do_not_divide_evenly"],
     }
@@ -1249,7 +1249,7 @@ def arch_50_rate_of_filling_tank_with_water_given_tap_flow_rate(rng: random.Rand
         "hints": {
             "tier_1": f"Volume in cm³ = {vol_cm3}; Capacity in litres = {capacity_l} L.",
             "tier_2": f"Divide capacity by flow rate: {capacity_l} / {flow_rate}.",
-            "tier_3": f"{time_mins} minutes.",
+            "tier_3": 'Execute the full calculation or structured reasoning for rate of filling tank with water given tap flow rate, checking units, signs, and Measurement 3D conventions.',
         },
         "misconception_tags": ["dividing_by_volume_in_cm3_instead_of_litres"],
     }

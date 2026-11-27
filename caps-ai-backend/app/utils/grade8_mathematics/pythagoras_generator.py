@@ -133,6 +133,7 @@ def generate_grade8_pythagoras_question(
     difficulty: str = "medium",
     mode: str = "compound",
     subskill: Optional[str] = None,
+    **kwargs: Any,
 ) -> Dict[str, Any]:
     rng = random.Random(seed)
 
@@ -179,4 +180,103 @@ def generate_grade8_pythagoras_question(
     return q_data
 
 
-generate = generate_grade8_pythagoras_question
+def generate(
+    seed: Optional[int] = None,
+    subskill: Optional[str] = None,
+    difficulty: str = "medium",
+    mode: str = "compound",
+    count: int = 1,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    r = random.Random(seed)
+    total = max(1, int(count or 1))
+    if subskill and subskill in ARCHETYPE_MAP:
+        return [
+            generate_grade8_pythagoras_question(
+                seed=(seed if seed is not None else r.randint(1, 1_000_000_000)) + i * 97,
+                difficulty=difficulty,
+                mode=mode,
+                subskill=subskill,
+            )
+            for i in range(total)
+        ]
+    return [
+        generate_grade8_pythagoras_question(
+            seed=r.randint(1, 1_000_000_000),
+            difficulty=difficulty,
+            mode=mode,
+            subskill=SUBSKILLS[(r.randint(0, len(SUBSKILLS) - 1) + i) % len(SUBSKILLS)],
+        )
+        for i in range(total)
+    ]
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['13_calculate_leg_rearrangement_formula', '22_identify_longest_side_rule_in_right_triangle', '23_converse_theorem_statement_and_meaning', '29_converse_triangle_table_classification', '30_converse_error_analysis_comparing_wrong_side_to_sum', '37_context_flagpole_guy_wire_support', '46_composite_perimeter_shape_with_right_triangle_slant', '49_two_step_pythagoras_adjacent_right_triangles', '50_pythagoras_word_problem_tree_broken_by_wind'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_grade8_pythagoras_question = _auto1_wrap_gen(generate_grade8_pythagoras_question)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_grade8_pythagoras_question = _auto2_wrap_pedagogy(generate_grade8_pythagoras_question)

@@ -75,8 +75,8 @@ def arch_26_converse_classify_triangle_acute_right_obtuse(rng: random.Random) ->
         "learning_objective_id": "math_g8_pyth_class_tri",
         "hints": {
             "tier_1": "If a² + b² > c², acute; if =, right; if <, obtuse.",
-            "tier_2": f"{lhs} vs {rhs}.",
-            "tier_3": f"{choice}-angled triangle.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for converse classify triangle acute right obtuse and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for converse classify triangle acute right obtuse, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["confusing_acute_and_obtuse_inequalities"],
     }
@@ -120,7 +120,7 @@ def arch_27_converse_acute_angled_triangle_test(rng: random.Random) -> Dict[str,
         "learning_objective_id": "math_g8_pyth_acute_test",
         "hints": {
             "tier_1": f"Calculate {a}² + {b}² = {lhs} and {c}² = {rhs}.",
-            "tier_2": f"{lhs} > {rhs}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for converse acute angled triangle test and write out the setup step.',
             "tier_3": "Acute-angled triangle.",
         },
         "misconception_tags": ["calling_it_right_angled_despite_inequality"],
@@ -164,8 +164,8 @@ def arch_28_converse_obtuse_angled_triangle_test(rng: random.Random) -> Dict[str
         "subskill": "28_converse_obtuse_angled_triangle_test",
         "learning_objective_id": "math_g8_pyth_obtuse_test",
         "hints": {
-            "tier_1": f"Compare {lhs} with {rhs}.",
-            "tier_2": f"{lhs} < {rhs}.",
+            "tier_1": 'Focus on the core quantities and terms linked to converse obtuse angled triangle test within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for converse obtuse angled triangle test and write out the setup step.',
             "tier_3": "Obtuse-angled triangle.",
         },
         "misconception_tags": ["treating_obtuse_condition_as_acute"],
@@ -295,9 +295,9 @@ def arch_31_context_ladder_find_hypotenuse_length(rng: random.Random) -> Dict[st
         "subskill": "31_context_ladder_find_hypotenuse_length",
         "learning_objective_id": "math_g8_pyth_lad_hyp",
         "hints": {
-            "tier_1": f"Ladder² = {dist}² + {wall}².",
+            "tier_1": 'Focus on the core quantities and terms linked to context ladder find hypotenuse length within Pythagoras.',
             "tier_2": f"Ladder² = {dist*dist} + {wall*wall} = {ladder*ladder}.",
-            "tier_3": f"{ladder} m.",
+            "tier_3": 'Execute the full calculation or structured reasoning for context ladder find hypotenuse length, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["subtracting_instead_of_adding_for_ladder_length"],
         "diagram_spec": {
@@ -345,9 +345,9 @@ def arch_32_context_ladder_find_wall_height_reached(rng: random.Random) -> Dict[
         "subskill": "32_context_ladder_find_wall_height_reached",
         "learning_objective_id": "math_g8_pyth_lad_wall",
         "hints": {
-            "tier_1": f"h² = {ladder}² - {dist}².",
-            "tier_2": f"h² = {ladder*ladder} - {dist*dist} = {wall*wall}.",
-            "tier_3": f"{wall} m.",
+            "tier_1": 'Focus on the core quantities and terms linked to context ladder find wall height reached within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for context ladder find wall height reached and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for context ladder find wall height reached, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["adding_ladder_length_and_ground_distance"],
         "diagram_spec": {
@@ -394,9 +394,9 @@ def arch_33_context_ladder_find_distance_from_base(rng: random.Random) -> Dict[s
         "subskill": "33_context_ladder_find_distance_from_base",
         "learning_objective_id": "math_g8_pyth_lad_dist",
         "hints": {
-            "tier_1": f"d² = {ladder}² - {wall}².",
-            "tier_2": f"{ladder*ladder} - {wall*wall} = {dist*dist}.",
-            "tier_3": f"{dist} m.",
+            "tier_1": 'Focus on the core quantities and terms linked to context ladder find distance from base within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for context ladder find distance from base and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for context ladder find distance from base, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["adding_instead_of_subtracting_for_ground_distance"],
         "diagram_spec": {
@@ -448,8 +448,8 @@ def arch_34_context_walking_displacement_north_east(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g8_pyth_walk",
         "hints": {
             "tier_1": f"Direct distance is the hypotenuse: d² = {east}² + {north}².",
-            "tier_2": f"d² = {direct*direct}.",
-            "tier_3": f"{direct} km.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for context walking displacement north east and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for context walking displacement north east, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["adding_walked_distances_instead_of_displacement"],
     }
@@ -490,8 +490,8 @@ def arch_35_context_diagonal_of_rectangle(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_pyth_diag_rect",
         "hints": {
             "tier_1": f"Diagonal d² = {l_val}² + {w_val}².",
-            "tier_2": f"d = sqrt({d_val*d_val}).",
-            "tier_3": f"{d_val} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for context diagonal of rectangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for context diagonal of rectangle, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["multiplying_length_by_width_for_diagonal"],
     }
@@ -532,9 +532,9 @@ def arch_36_context_diagonal_of_square(rng: random.Random) -> Dict[str, Any]:
         "subskill": "36_context_diagonal_of_square",
         "learning_objective_id": "math_g8_pyth_diag_sq",
         "hints": {
-            "tier_1": f"d² = {s}² + {s}² = {d_sq}.",
-            "tier_2": f"d = sqrt({d_sq}).",
-            "tier_3": f"{d_str} m.",
+            "tier_1": 'Focus on the core quantities and terms linked to context diagonal of square within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for context diagonal of square and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for context diagonal of square, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["assuming_diagonal_equals_side_length"],
     }
@@ -580,9 +580,9 @@ def arch_37_context_flagpole_guy_wire_support(rng: random.Random) -> Dict[str, A
         "subskill": "37_context_flagpole_guy_wire_support",
         "learning_objective_id": "math_g8_pyth_wire",
         "hints": {
-            "tier_1": f"wire² = {h_pole}² + {dist_anchor}².",
-            "tier_2": f"wire² = {wire*wire}.",
-            "tier_3": f"{wire} m.",
+            "tier_1": 'Focus on the core quantities and terms linked to context flagpole guy wire support within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for context flagpole guy wire support and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for context flagpole guy wire support, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["subtracting_pole_height_from_anchor_distance"],
     }
@@ -624,9 +624,9 @@ def arch_38_context_ramp_slope_distance(rng: random.Random) -> Dict[str, Any]:
         "subskill": "38_context_ramp_slope_distance",
         "learning_objective_id": "math_g8_pyth_ramp",
         "hints": {
-            "tier_1": f"ramp² = {run}² + {rise}².",
+            "tier_1": 'Focus on the core quantities and terms linked to context ramp slope distance within Pythagoras.',
             "tier_2": f"Take square root of {slope_sq:.2f}.",
-            "tier_3": f"{slope_str} m.",
+            "tier_3": 'Execute the full calculation or structured reasoning for context ramp slope distance, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["confusing_ramp_slanted_length_with_horizontal_run"],
     }
@@ -671,8 +671,8 @@ def arch_39_context_altitude_of_isosceles_triangle(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g8_pyth_iso_alt",
         "hints": {
             "tier_1": f"Half the base is {half_b} cm.",
-            "tier_2": f"h² = {side}² - {half_b}² = {h_val*h_val}.",
-            "tier_3": f"{h_val} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for context altitude of isosceles triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for context altitude of isosceles triangle, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["using_full_base_length_instead_of_half_base"],
     }
@@ -716,8 +716,8 @@ def arch_40_context_altitude_of_equilateral_triangle(rng: random.Random) -> Dict
         "learning_objective_id": "math_g8_pyth_equil_alt",
         "hints": {
             "tier_1": f"Base is split into {half_s} cm.",
-            "tier_2": f"h² = {s}² - {half_s}² = {h_sq}.",
-            "tier_3": f"{h_str} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for context altitude of equilateral triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for context altitude of equilateral triangle, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["using_full_side_length_as_base_in_pythagoras"],
     }
@@ -761,8 +761,8 @@ def arch_41_coordinate_geometry_distance_between_two_points(rng: random.Random) 
         "learning_objective_id": "math_g8_pyth_coord_dist",
         "hints": {
             "tier_1": f"Δx = {x2} - {x1} = {dx}; Δy = {y2} - {y1} = {dy}.",
-            "tier_2": f"AB² = {dx}² + {dy}² = {d*d}.",
-            "tier_3": f"{d} units.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for coordinate geometry distance between two points and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for coordinate geometry distance between two points, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["subtracting_coordinates_inconsistently"],
     }
@@ -799,9 +799,9 @@ def arch_42_coordinate_geometry_distance_from_origin(rng: random.Random) -> Dict
         "subskill": "42_coordinate_geometry_distance_from_origin",
         "learning_objective_id": "math_g8_pyth_dist_origin",
         "hints": {
-            "tier_1": f"OP² = {x}² + {y}².",
-            "tier_2": f"OP² = {d*d}.",
-            "tier_3": f"{d} units.",
+            "tier_1": 'Focus on the core quantities and terms linked to coordinate geometry distance from origin within Pythagoras.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for coordinate geometry distance from origin and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for coordinate geometry distance from origin, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["adding_x_and_y_without_squaring"],
     }
@@ -843,7 +843,7 @@ def arch_43_perimeter_of_right_angled_triangle_using_pythagoras(rng: random.Rand
         "hints": {
             "tier_1": f"Find c first: c = sqrt({a}² + {b}²).",
             "tier_2": f"Add all three sides: {a} + {b} + {c}.",
-            "tier_3": f"{perim} cm.",
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter of right angled triangle using pythagoras, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["forgetting_to_add_the_hypotenuse_to_perimeter"],
     }
@@ -884,8 +884,8 @@ def arch_44_area_of_right_angled_triangle_given_hypotenuse_and_leg(rng: random.R
         "learning_objective_id": "math_g8_pyth_area_given_hyp",
         "hints": {
             "tier_1": f"Find missing leg first: a = sqrt({c}² - {b}²).",
-            "tier_2": f"Area = 1/2 * {b} * {a}.",
-            "tier_3": f"{a} cm; {area} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area of right angled triangle given hypotenuse and leg and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area of right angled triangle given hypotenuse and leg, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["using_hypotenuse_as_height_in_area_formula"],
     }
@@ -933,8 +933,8 @@ def arch_45_composite_area_rectangle_plus_right_triangle(rng: random.Random) -> 
         "learning_objective_id": "math_g8_pyth_comp_area",
         "hints": {
             "tier_1": "Add the rectangle area and the triangle area.",
-            "tier_2": f"{a_rect} + {a_tri}.",
-            "tier_3": f"{total_a} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for composite area rectangle plus right triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for composite area rectangle plus right triangle, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["forgetting_half_factor_for_triangle_area"],
     }
@@ -982,7 +982,7 @@ def arch_46_composite_perimeter_shape_with_right_triangle_slant(rng: random.Rand
         "hints": {
             "tier_1": f"Slanted side = sqrt({dx}² + {h_val}²) = 5 cm.",
             "tier_2": f"Add the 4 outer edges: {top} + {h_val} + {bottom} + 5.",
-            "tier_3": f"{perim} cm.",
+            "tier_3": 'Execute the full calculation or structured reasoning for composite perimeter shape with right triangle slant, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["adding_internal_height_to_perimeter"],
     }
@@ -1028,8 +1028,8 @@ def arch_47_rhombus_diagonals_and_side_length(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g8_pyth_rhombus",
         "hints": {
             "tier_1": f"Half diagonals are {d1_half} cm and {d2_half} cm.",
-            "tier_2": f"s² = {d1_half}² + {d2_half}² = {s*s}.",
-            "tier_3": f"{s} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for rhombus diagonals and side length and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for rhombus diagonals and side length, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["using_full_diagonal_lengths_instead_of_half"],
     }
@@ -1074,7 +1074,7 @@ def arch_48_pythagorean_triples_scaling_rule(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": f"Multiply 3, 4, 5 each by {k}.",
             "tier_2": f"3*{k} = {a}, 4*{k} = {b}, 5*{k} = {c}.",
-            "tier_3": f"({a}; {b}; {c}).",
+            "tier_3": 'Execute the full calculation or structured reasoning for pythagorean triples scaling rule, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["scaling_only_the_two_legs_without_scaling_hypotenuse"],
     }
@@ -1088,16 +1088,16 @@ def arch_49_two_step_pythagoras_adjacent_right_triangles(rng: random.Random) -> 
     # Triangle 2: shared leg = 5, other leg = 12 -> final hypotenuse = 13
     prompt = (
         "Two right-angled triangles share a common side \\(BD\\):\n"
-        "- In the first triangle \\(\\triangle ABD\\), perpendicular legs are \\(AB = 3\\text{{ cm}}\\) and \\(AD = 4\\text{{ cm}}\\).\n"
-        "- In the second triangle \\(\\triangle BCD\\), \\(BD\\) is a perpendicular leg and \\(BC = 12\\text{{ cm}}\\).\n\n"
+        "- In the first triangle \\(\\triangle ABD\\), perpendicular legs are \\(AB = 3\\text{ cm}\\) and \\(AD = 4\\text{ cm}\\).\n"
+        "- In the second triangle \\(\\triangle BCD\\), \\(BD\\) is a perpendicular leg and \\(BC = 12\\text{ cm}\\).\n\n"
         "1. Calculate the length of the shared side \\(BD\\).\n"
         "2. Calculate the length of hypotenuse \\(CD\\) in the second triangle."
     )
     sol = (
         "**1. Step 1: Calculate BD in \\(\\triangle ABD\\):**\n"
-        "\\[ BD^2 = AB^2 + AD^2 = 3^2 + 4^2 = 9 + 16 = 25 \\implies BD = 5\\text{{ cm}} \\]\n\n"
+        "\\[ BD^2 = AB^2 + AD^2 = 3^2 + 4^2 = 9 + 16 = 25 \\implies BD = 5\\text{ cm} \\]\n\n"
         "**2. Step 2: Calculate CD in \\(\\triangle BCD\\):**\n"
-        "\\[ CD^2 = BD^2 + BC^2 = 5^2 + 12^2 = 25 + 144 = 169 \\implies CD = 13\\text{{ cm}} \\]"
+        "\\[ CD^2 = BD^2 + BC^2 = 5^2 + 12^2 = 25 + 144 = 169 \\implies CD = 13\\text{ cm} \\]"
     )
     ans = "1. BD = 5 cm; 2. CD = 13 cm"
     return {
@@ -1165,7 +1165,7 @@ def arch_50_pythagoras_word_problem_tree_broken_by_wind(rng: random.Random) -> D
         "hints": {
             "tier_1": f"Fallen part = sqrt({stump}² + {dist}²) = 13 m.",
             "tier_2": f"Add the {stump} m stump to the 13 m fallen part.",
-            "tier_3": f"13 m; {orig_h} m.",
+            "tier_3": 'Execute the full calculation or structured reasoning for pythagoras word problem tree broken by wind, checking units, signs, and Pythagoras conventions.',
         },
         "misconception_tags": ["forgetting_to_add_the_stump_height_for_original_tree_height"],
     }

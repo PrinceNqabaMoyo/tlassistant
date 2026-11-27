@@ -2,8 +2,8 @@
   "_meta": {
     "app": "Fundile",
     "tagline": "Adaptive learning aligned with South African National Curriculum Standards for Grades 7\u201312",
-    "lastUpdated": "2026-11-27 12:30:00 UTC",
-    "version": "0.9.46",
+    "lastUpdated": "2026-11-27 13:05:00 UTC",
+    "version": "0.9.47",
     "maintainedBy": "owner",
     "updateProtocol": "Update this file when a layer, service, route, data model, or external dependency is added or its build status changes. Do NOT update for internal function changes or bug fixes.",
     "agentInstruction": "Read this file at session start to understand the full system. Do not ask the owner to explain the architecture \u2014 it is here. Cross-reference planning documents for detail on planned items."
@@ -2699,6 +2699,19 @@
       "total_subskills": 1350,
       "stage_d1_status": "PASS (100% >= 50 archetypes, 0 shims)",
       "description": "Grade 7 Mathematics 27 dedicated 50-archetype generators grounded in CAPS."
+    },
+    "remaining_15_topics_50_archetypes_wave": {
+      "status": "built",
+      "topics_count": 15,
+      "total_subskills": 764,
+      "blender_3d_solids_count": 17,
+      "new_blender_3d_solids": [
+        "pentagonal_prism",
+        "pentagonal_pyramid",
+        "l_shaped_prism"
+      ],
+      "referee_status": "PASS (15/15 topics Exit Code 0, 0 GNR, 0 MISSING, 100% seed-varied, Stage D6 0 violations, 100% AST purity)",
+      "description": "Final 15 uncommitted 50-archetype topics across Gr 7-12 Mathematics, Mathematical Literacy, and EMS completed with seeded 2D SVG figures, canonical snake_case subskill IDs, and headless Blender 5.2 3D solid plates and GLB companions."
     }
   },
   "backendServices": {
@@ -4647,8 +4660,8 @@
       "sizeKB": 12.4
     }
   ],
-  "lastUpdated": "2026-11-27T12:30:00+02:00",
-  "version": "0.9.46",
+  "lastUpdated": "2026-11-27T15:05:00+02:00",
+  "version": "0.9.47",
   "diagramArchetypesCatalog": {
     "totalDiagramMasters": 47,
     "totalCurriculumTracksTested": 55,

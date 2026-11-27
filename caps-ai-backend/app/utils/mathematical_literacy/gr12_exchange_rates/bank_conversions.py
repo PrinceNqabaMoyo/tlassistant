@@ -41,10 +41,10 @@ def gen_subskill_09(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "The bank sells foreign currency to the client, so use the Bank Selling Rate (BSR)."
     t2 = f"Divide the Rand amount ({_fmt_curr(zar_amount)}) by the BSR (R {_fmt(bsr, 4)})."
-    t3 = f"{zar_amount} ÷ {bsr:.4f} = {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_09", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "09_convert_zar_to_usd_notes_using_bsr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -74,10 +74,10 @@ def gen_subskill_10(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "When converting ZAR into British Pounds, divide by the Bank Selling Rate."
     t2 = f"Divide {zar_amount} by {bsr:.4f}."
-    t3 = f"{zar_amount} ÷ {bsr:.4f} = {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_10", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "10_convert_zar_to_gbp_notes_using_bsr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -106,10 +106,10 @@ def gen_subskill_11(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "The bank sells Euros to the customer, so divide by BSR."
     t2 = f"Calculate {zar_amount} ÷ {bsr:.4f}."
-    t3 = f"The result is {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_11", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "11_convert_zar_to_eur_notes_using_bsr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -138,10 +138,10 @@ def gen_subskill_12(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "When the exchange rate is given as foreign currency per 1 Rand, multiply the Rand amount by the selling rate."
     t2 = f"Multiply {zar_amount} by {bsr_pula:.4f}."
-    t3 = f"{zar_amount} × {bsr_pula:.4f} = {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_12", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "12_convert_zar_to_bwp_indirect_bsr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -167,10 +167,10 @@ def gen_subskill_13(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Divide the Rand amount by the BSR per Yen."
     t2 = f"Calculate {zar_amount} ÷ {bsr:.4f}."
-    t3 = f"Round to the nearest whole Yen: {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_13", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "13_convert_zar_to_jpy_using_bsr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -195,11 +195,11 @@ def gen_subskill_14(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans}"
     )
     t1 = "Divide the Rand amount by the Australian Dollar BSR."
-    t2 = f"{zar_amount} ÷ {bsr:.4f}."
-    t3 = f"Result = {correct_ans}."
+    t2 = f"Compute {zar_amount} ÷ {bsr:.4f} carefully and verify the final units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_14", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "14_convert_zar_to_aud_using_bsr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -226,10 +226,10 @@ def gen_subskill_15(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "To find the cost of a fixed foreign sum in Rands, multiply by the Bank Selling Rate."
     t2 = f"Multiply ${foreign_target} by {bsr:.4f}."
-    t3 = f"{foreign_target} × {bsr:.4f} = {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_15", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
+        "15_zar_required_for_target_foreign_amount", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
     )
 
 
@@ -257,10 +257,10 @@ def gen_subskill_16(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Spread is the gap between the selling rate and buying rate."
     t2 = f"Subtract BBR ({bbr:.4f}) from BSR ({bsr:.4f})."
-    t3 = f"{bsr:.4f} - {bbr:.4f} = {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_16", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
+        "16_calculate_bank_profit_spread_bsr_minus_bbr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
     )
 
 
@@ -287,10 +287,10 @@ def gen_subskill_17(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "When selling foreign notes to the bank, the bank uses the Bank Buying Rate (BBR)."
     t2 = f"Multiply the foreign currency amount (${usd_left}) by BBR (R {_fmt(bbr, 4)})."
-    t3 = f"{usd_left} × {bbr:.4f} = {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_17", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "17_convert_leftover_usd_to_zar_using_bbr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -315,11 +315,11 @@ def gen_subskill_18(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans}"
     )
     t1 = "Multiply the British Pounds by the Bank Buying Rate."
-    t2 = f"{gbp_left} × {bbr:.4f}."
-    t3 = f"Total = {correct_ans}."
+    t2 = f"Compute {gbp_left} × {bbr:.4f} carefully and verify the final units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_18", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "18_convert_leftover_gbp_to_zar_using_bbr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -344,11 +344,11 @@ def gen_subskill_19(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans}"
     )
     t1 = "Multiply the Euro notes by the Bank Buying Rate."
-    t2 = f"{eur_left} × {bbr:.4f}."
-    t3 = f"Gross Rand value = {correct_ans}."
+    t2 = f"Compute {eur_left} × {bbr:.4f} carefully and verify the final units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_19", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "19_convert_leftover_eur_to_zar_using_bbr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -375,10 +375,10 @@ def gen_subskill_20(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "When the rate is given as BWP per 1 Rand, divide the Pula amount by the rate."
     t2 = f"Calculate {pula_amount} ÷ {bbr_pula:.4f}."
-    t3 = f"Payout = {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_20", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "20_convert_leftover_bwp_to_zar_indirect_bbr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )
 
 
@@ -403,11 +403,11 @@ def gen_subskill_21(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans}"
     )
     t1 = "Multiply the AUD amount by the Bank Buying Rate."
-    t2 = f"{aud_left} × {bbr:.4f}."
-    t3 = f"Value = {correct_ans}."
+    t2 = f"Compute {aud_left} × {bbr:.4f} carefully and verify the final units."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_21", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "21_convert_leftover_aud_to_zar_using_bbr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -436,10 +436,10 @@ def gen_subskill_22(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Select the Travellers' Cheques buying rate, not the cash banknotes rate."
     t2 = f"Multiply £{cheque_amount} by the TC buying rate (R {_fmt(tc_bbr, 4)})."
-    t3 = f"{cheque_amount} × {tc_bbr:.4f} = {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_22", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "22_convert_travellers_cheques_to_zar_bbr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -466,10 +466,10 @@ def gen_subskill_23(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Find the difference between the two exchange rates and multiply by the dollar amount."
     t2 = f"Subtract {notes_bbr:.4f} from {tc_bbr:.4f}, then multiply by {amount}."
-    t3 = f"The gain is {correct_ans}."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_23", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
+        "23_compare_cash_notes_bbr_vs_travellers_cheque_bbr", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
     )
 
 
@@ -498,9 +498,9 @@ def gen_subskill_24(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Loss from spread [1 Mark]: {_fmt_curr(cost)} - {_fmt_curr(payout)} = {correct_ans}"
     )
     t1 = "Calculate what was paid to buy the pounds, then what was received when selling them back."
-    t2 = f"Loss = {amount} × ({bsr:.4f} - {bbr:.4f})."
-    t3 = f"Financial loss = {correct_ans}."
+    t2 = "Substitute the given values into the formula and compute the result carefully."
+    t3 = "Check whether you are multiplying or dividing by the exchange rate and verify currency units."
 
     return _build_question_payload(
-        "exrate_gr12_24", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
+        "24_round_trip_currency_reexchange_spread_loss", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
     )

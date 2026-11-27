@@ -51,8 +51,8 @@ def generate_subskill_10(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         f"The exchange rate between the Rand and {curr_name} is 1:1.",
-        f"{rand_amount} Rands = {rand_amount} in {curr_name}.",
-        f"Amount = {ans_str}.",
+        f"Evaluate {rand_amount} Rands carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -95,7 +95,7 @@ def generate_subskill_11(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Divide the Rand amount by {_fmt(rate)}.",
         f"Calculate {rand_amount} ÷ {_fmt(rate)}.",
-        f"Pula received = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -138,7 +138,7 @@ def generate_subskill_12(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Multiply the Pula amount by {_fmt(rate)}.",
         f"Calculate {pula_val} × {_fmt(rate)}.",
-        f"Cost in Rands = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="easy",
     )
@@ -180,7 +180,7 @@ def generate_subskill_13(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Multiply the Rand amount by {_fmt(kwacha_per_rand)}.",
         f"Calculate {rand_amount} × {_fmt(kwacha_per_rand)}.",
-        f"Amount = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -222,7 +222,7 @@ def generate_subskill_14(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Divide the Kwacha amount by {_fmt(kwacha_per_rand)}.",
         f"Calculate {kwacha_val} ÷ {_fmt(kwacha_per_rand)}.",
-        f"Rand cost = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -264,7 +264,7 @@ def generate_subskill_15(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Multiply the Rand amount by {_fmt(metical_per_rand)}.",
         f"Calculate {rand_amount} × {_fmt(metical_per_rand)}.",
-        f"Amount in MZN = {ans_str}.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -308,8 +308,8 @@ def generate_subskill_16(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Add the Pula expenses, then multiply the sum by 1,40.",
-        f"Total Pula = {total_pula}. Total ZAR = {total_pula} × 1,40.",
-        f"Total cost = {ans_str}.",
+        f"Evaluate Total Pula = {total_pula}. Total ZAR carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )
@@ -358,8 +358,8 @@ def generate_subskill_17(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Multiply Pula by 1,40 to get Rands, then divide the Rands by 18,20 to get Dollars.",
-        f"Rands = {pula_amount} × 1,40 = {_fmt_curr(zar_amount)}. USD = {_fmt(zar_amount)} ÷ 18,20.",
-        f"USD amount = {ans_str}.",
+        f"Evaluate Rands = {pula_amount} × 1,40 = {_fmt_curr(zar_amount)}. USD carefully and check the units.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="hard",
     )
@@ -401,8 +401,8 @@ def generate_subskill_18(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         f"Multiply the Euro amount by {_fmt(eur_usd_rate, places=4)}.",
-        f"Calculate {eur_amount} × {_fmt(eur_usd_rate, places=4)}.",
-        f"Amount in USD = {ans_str}.",
+        f"Calculate {eur_amount} × {_fmt(eur_usd_rate, places=4)} and round to two decimal places.",
+        "Check whether you are multiplying or dividing by the exchange rate and verify currency units.",
         r,
         difficulty="medium",
     )

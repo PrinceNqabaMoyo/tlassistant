@@ -49,8 +49,8 @@ def generate_33_retirement_annuity_table_row(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="Add the contribution to the opening balance, calculate 0,5% interest, and add it on.",
-        tier_2=f"Balance with payment = {_fmt_curr(bal_with_pmt)}. Interest = {_fmt_curr(interest_earned)}.",
-        tier_3=f"The closing balance is {_fmt_curr(closing_bal)}.",
+        tier_2=f"Evaluate Evaluate Balance with payment carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -124,8 +124,8 @@ def generate_35_contributions_vs_accumulated_capital(r: random.Random) -> Dict[s
         options=options,
         explanation=explanation,
         tier_1="Multiply the monthly payment by 480 months to find total contributions.",
-        tier_2=f"Contributions: 480 × {_fmt_curr(pmt)} = {_fmt_curr(total_invested)}. Subtract this from the final fund value.",
-        tier_3=f"Total invested: {_fmt_curr(total_invested)}; Total interest: {_fmt_curr(total_interest_earned)}.",
+        tier_2=f"Evaluate Contributions: 480 × {_fmt_curr(pmt)} carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -170,7 +170,7 @@ def generate_36_compound_formula_monthly_compounding(r: random.Random) -> Dict[s
         explanation=explanation,
         tier_1="Find the monthly interest rate (annual rate ÷ 1200) and number of months (years × 12).",
         tier_2=f"Calculate {_fmt_curr(p)} × (1 + {annual_rate}/1200)^{n_months}.",
-        tier_3=f"The maturity value is {_fmt_curr(accumulated)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -213,7 +213,7 @@ def generate_37_comparing_simple_vs_compound(r: random.Random) -> Dict[str, Any]
         explanation=explanation,
         tier_1="Calculate the maturity value using the simple interest formula and the compound interest formula.",
         tier_2=f"Simple: {_fmt_curr(simple_val)}. Compound: {_fmt_curr(compound_val)}.",
-        tier_3=f"Compound interest earns {_fmt_curr(diff)} more.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -255,8 +255,8 @@ def generate_38_retirement_annuity_tax_deduction(r: random.Random) -> Dict[str, 
         options=options,
         explanation=explanation,
         tier_1="Multiply the monthly contribution by 12, then subtract it from the gross annual income.",
-        tier_2=f"Annual RA = {_fmt_curr(annual_ra)}. Subtract from {_fmt_curr(annual_income)}.",
-        tier_3=f"Deduction is {_fmt_curr(actual_deduction)}, reducing taxable income to {_fmt_curr(taxable_income)}.",
+        tier_2=f"Evaluate Annual RA carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -297,7 +297,7 @@ def generate_39_fixed_deposit_tiered_rates(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Determine which interest rate tier applies to the R 120 000 deposit.",
         tier_2=f"Apply 9,25% compound interest for 2 years: {_fmt_curr(deposit)} × (1,0925)².",
-        tier_3=f"The maturity value is {_fmt_curr(maturity_val)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 

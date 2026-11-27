@@ -62,8 +62,8 @@ def generate_subskill_37(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find the difference in height between the two index contours, then divide by the number of intervals.",
-        tier_2=f"Difference = {contour_2} - {contour_1} = {diff} m. Divide this by {num_intervals}.",
-        tier_3=f"Contour interval = {diff} ÷ {num_intervals} = {correct_ans}.",
+        tier_2=f"Evaluate Difference = {contour_2} - {contour_1} carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -116,8 +116,8 @@ def generate_subskill_38(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract the lower spot height altitude from the trigonometrical station altitude.",
-        tier_2=f"Difference = {altitude} m - {base_spot_height} m.",
-        tier_3=f"Vertical difference = {correct_ans}.",
+        tier_2=f"Evaluate Difference carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -174,7 +174,7 @@ def generate_subskill_39(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Contour lines close together indicate steep terrain, while contour lines far apart indicate gentle, flatter terrain.",
         tier_2=f"Closely spaced contours = steep. Widely spaced contours = gentle. Check which slope matches {'steep' if ask_steep else 'gentle'}.",
-        tier_3=f"Correct answer is: {correct_ans}.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -231,7 +231,7 @@ def generate_subskill_40(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="In river valleys, contour lines form 'V's that point UPSTREAM (towards higher elevation). Water flows DOWNSTREAM.",
         tier_2=f"The 'V' points towards {v_points} (upstream). Therefore, water flows in the opposite direction towards {low_side}.",
-        tier_3=f"The river flows towards the {low_side} ({flow_dir}).",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -289,8 +289,8 @@ def generate_subskill_41(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Make sure rise and run are in the same units (metres). Then divide the run by the rise: n = Run ÷ Rise.",
-        tier_2=f"Rise = {rise_m} m. Run = {run_m} m. n = {run_m} ÷ {rise_m}.",
-        tier_3=f"Gradient = 1 : {ratio_n}.",
+        tier_2=f"Evaluate Rise = {rise_m} m. Run = {run_m} m. n carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -344,7 +344,7 @@ def generate_subskill_42(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Check if the landform between the two points is higher than the line of sight connecting them.",
         tier_2=f"Towers are at {height_a} m and {height_b} m. Intervening landform is at {obstacle_height} m.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -406,8 +406,8 @@ def generate_subskill_43(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Cumulative elevation gain sums only the uphill climbs, ignoring downhill descents.",
-        tier_2=f"Ascent 1 = {p2} - {p1} = {gain_1} m. Ascent 2 = {p4} - {p3} = {gain_2} m. Add them.",
-        tier_3=f"Total ascent = {gain_1} + {gain_2} = {correct_ans}.",
+        tier_2=f"Evaluate Ascent 1 = {p2} - {p1} = {gain_1} m. Ascent 2 = {p4} - {p3} carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -466,7 +466,7 @@ def generate_subskill_44(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="First find the reduced speed after subtracting the percentage slowdown, then use Time = Distance ÷ Speed.",
-        tier_2=f"Reduced speed = {flat_rate} × (1 - {steep_slowdown_pct/100}) = {reduced_speed:.2f} km/h. Time = {dist_km} ÷ {reduced_speed:.2f}.",
-        tier_3=f"Time = {time_hours_float:.2f} hours = {correct_ans}.",
+        tier_2=f"Evaluate Reduced speed = {flat_rate} × (1 - {steep_slowdown_pct/100}) = {reduced_speed:.2f} km/h. Time carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )

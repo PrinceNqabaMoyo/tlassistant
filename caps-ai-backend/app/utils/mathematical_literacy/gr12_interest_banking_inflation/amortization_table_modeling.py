@@ -43,7 +43,7 @@ def generate_09_closing_balance_carryover(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="The closing balance at the end of one month carries forward unchanged to start the next month.",
         tier_2=f"The closing balance for Month 1 was {_fmt_curr(close_m1)}.",
-        tier_3=f"Opening balance for Month 2 is {_fmt_curr(close_m1)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -81,7 +81,7 @@ def generate_10_table_monthly_interest_calc(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Multiply the opening balance by the monthly interest rate (annual rate ÷ 12).",
         tier_2=f"Calculate {_fmt_curr(open_bal)} × ({annual_rate} ÷ 1200).",
-        tier_3=f"The interest charge is {_fmt_curr(monthly_interest)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -119,7 +119,7 @@ def generate_11_balance_with_interest(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Add the month's interest charge directly to the opening balance.",
         tier_2=f"Calculate {_fmt_curr(open_bal)} + {_fmt_curr(interest)}.",
-        tier_3=f"The balance with interest is {_fmt_curr(bal_with_int)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -157,7 +157,7 @@ def generate_12_end_of_month_closing_balance(r: random.Random) -> Dict[str, Any]
         explanation=explanation,
         tier_1="Subtract the monthly repayment from the balance with interest.",
         tier_2=f"Calculate {_fmt_curr(bal_with_int)} - {_fmt_curr(repayment)}.",
-        tier_3=f"The closing balance is {_fmt_curr(closing_bal)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -195,7 +195,7 @@ def generate_13_final_month_adjustment_payment(r: random.Random) -> Dict[str, An
         explanation=explanation,
         tier_1="Add the final month's interest to the opening balance.",
         tier_2=f"Calculate {_fmt_curr(open_last)} + {_fmt_curr(interest_last)}.",
-        tier_3=f"The final payment required is {_fmt_curr(final_pmt)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -279,8 +279,8 @@ def generate_15_principal_reduction_ratio(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract the month's interest charge from the monthly repayment amount.",
-        tier_2=f"Capital reduction = {_fmt_curr(pmt)} - {_fmt_curr(interest_m1)} = {_fmt_curr(capital_m1)}.",
-        tier_3=f"Over {_fmt(interest_share_pct, 1)}% of the first payment goes purely to interest.",
+        tier_2=f"Evaluate Evaluate Capital reduction carefully and check the units.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )
 
@@ -321,6 +321,6 @@ def generate_16_total_property_acquisition_cost(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="Add the upfront deposit, total standard repayments, and final adjustment together.",
         tier_2=f"Calculate {_fmt_curr(deposit)} + {_fmt_curr(real_cost)} + {_fmt_curr(extra_final)}.",
-        tier_3=f"The total acquisition cost is {_fmt_curr(total_cost)}.",
+        tier_3="Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r=r,
     )

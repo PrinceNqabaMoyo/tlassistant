@@ -53,7 +53,7 @@ def gen_subskill_41(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Convert the plan cm measurements to mm (multiply by 10)."
     t2 = f"Multiply by the scale denominator ({scale})."
-    t3 = f"Footing = ({_fmt(plan_footing_w_cm, 1)} × 10) × {scale} = {_fmt(footing_w_mm, 0)} mm. Trench = ({_fmt(plan_trench_d_cm, 1)} × 10) × {scale} = {_fmt(trench_depth_mm, 0)} mm."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Convert plan cm to mm: Footing = {_fmt(plan_footing_w_cm * 10, 0)} mm; Trench = {_fmt(plan_trench_d_cm * 10, 0)} mm [1 Mark: Method].",
@@ -143,7 +143,7 @@ def gen_subskill_43(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Recall South African standard clay brick dimensions: 222 mm long × 106 mm wide × 73 mm high."
     t2 = "A single stretcher leaf is roughly 110 mm thick, while a double wall is 220 mm thick."
-    t3 = f"The nominal thickness is {target['thickness']}."
+    t3 = "Sum the two brick leaf widths and the central air cavity width in millimetres."
 
     explanation = [
         f"Step 1: Review standard South African imperial/metric clay brick dimensions [1 Mark: Method].",
@@ -193,7 +193,7 @@ def gen_subskill_44(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Convert {_fmt(room_length_m, 1)} m to millimetres: {_fmt(room_length_mm, 0)} mm."
     t2 = f"Divide by 450 mm and add 1 for the end batten: ({_fmt(room_length_mm, 0)} ÷ 450) + 1."
-    t3 = f"{_fmt(room_length_mm, 0)} ÷ 450 = {room_length_mm / 450:.2f} → {int(room_length_mm // spacing_mm)} spaces + 1 = {battens_count} rows."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Convert room length to mm: {_fmt(room_length_m, 1)} m × 1 000 = {_fmt(room_length_mm, 0)} mm [1 Mark: Method].",
@@ -259,7 +259,7 @@ def gen_subskill_45(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Compare the design step height ({actual_step_mm} mm) against the SANS minimum requirement (150 mm)."
     t2 = "The floor must be at least 150 mm higher than ground level to stop rainwater pouring inside."
-    t3 = f"{status}."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: Identify mandatory SANS 10400 minimum clearance: FFL ≥ NGL + 150 mm [1 Mark: Method].",
@@ -305,8 +305,8 @@ def gen_subskill_46(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Multiply the length of the gutter ({_fmt(gutter_length_m, 1)} m) by 2 mm per metre."
-    t2 = f"{_fmt(gutter_length_m, 1)} m × 2 mm/m."
-    t3 = f"Total fall = {_fmt(gutter_length_m, 1)} × 2 = {_fmt(total_fall_mm, 0)} mm."
+    t2 = f"Multiply the gutter length ({_fmt(gutter_length_m, 1)} m) by the 2 mm/m fall gradient."
+    t3 = "Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions."
 
     explanation = [
         f"Step 1: State unit fall rate for 1 : 500 gradient = 1 000 mm ÷ 500 = 2 mm vertical drop per linear metre [1 Mark: Method].",

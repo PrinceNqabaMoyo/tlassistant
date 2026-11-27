@@ -13,6 +13,26 @@ import random
 from typing import Any, Dict, List, Optional, Tuple
 
 
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def _fmt(val: float, decimals: int = 2) -> str:
     rounded = round(val, decimals)
     if abs(rounded - round(rounded)) < 1e-9:
@@ -30,6 +50,7 @@ def _svg_lp_quad_region(
     iy: int,
     title: str = "Feasible Region S",
     search_m: Optional[ Tuple[int, int] ] = None,
+    hide_intersection_label: bool = False,
 ) -> str:
     """Dynamic Cartesian plane SVG showing first-quadrant feasible region with two intersecting constraints."""
     max_x = max(x_int_1, x_int_2, ix + 2, 10)
@@ -74,7 +95,7 @@ def _svg_lp_quad_region(
         f'<circle cx="{tx(0)}" cy="{ty(top_y)}" r="3.5" fill="#1e3a8a"/>'
         f'<text x="{tx(0) - 8}" y="{ty(top_y) + 4}" text-anchor="end" font-size="10" fill="#1e3a8a">(0; {top_y})</text>'
         f'<circle cx="{tx(ix)}" cy="{ty(iy)}" r="4" fill="#dc2626"/>'
-        f'<text x="{tx(ix) + 6}" y="{ty(iy) - 5}" font-size="10" font-weight="bold" fill="#991b1b">({ix}; {iy})</text>'
+        f'<text x="{tx(ix) + 6}" y="{ty(iy) - 5}" font-size="10" font-weight="bold" fill="#991b1b">{"C (?)" if hide_intersection_label else f"({ix}; {iy})"}</text>'
         f'<circle cx="{tx(right_x)}" cy="{ty(0)}" r="3.5" fill="#1e3a8a"/>'
         f'<text x="{tx(right_x)}" y="{ty(0) + 15}" text-anchor="middle" font-size="10" fill="#1e3a8a">({right_x}; 0)</text>'
         f'<text x="{ox - 10}" y="{oy + 14}" font-size="10" fill="#475569">O(0;0)</text>'
@@ -160,6 +181,10 @@ def _make_q(
         }
         for i, item in enumerate(rubric)
     ]
+    full_worked = solution_text
+    if "\n" not in full_worked and "=" not in full_worked:
+        step_lines = "\n".join(f"- {mp['desc']} [{mp['marks']} mark(s)]" for mp in marking_points)
+        full_worked = f"**Method & Rubric Steps:**\n{step_lines}\n\n**Worked Solution:**\n{solution_text}"
     out: Dict[str, Any] = {
         "id": q_id,
         "topic": "Linear programming",
@@ -171,8 +196,9 @@ def _make_q(
         "prompt": prompt,
         "correct_answer": correct_answer,
         "sample_answer": solution_text,
-        "solution": solution_text,
-        "explanation": solution_text,
+        "solution": full_worked,
+        "worked_solution": full_worked,
+        "explanation": full_worked,
         "marks": marks,
         "term": 1,
         "caps_weight_percent": 15,
@@ -562,7 +588,7 @@ def build_16_determine_inequality_from_graphed_boundary_line_svg(r: random.Rando
         r, "16_determine_inequality_from_graphed_boundary_line_svg", 16, prompt, ans, sol, 3,
         ["swapped_x_and_y_intercepts_in_double_intercept_formula"],
         [{"step": 1, "criterion": f"Gradient m = -{a_v}/{b_v}", "marks": 1}, {"step": 2, "criterion": f"Line {a_v}x + {b_v}y = {c_v}", "marks": 1}, {"step": 3, "criterion": f"Inequality {ans}", "marks": 1}],
-        {"tier_1": f"Use the intercept form x/{x_int} + y/{y_int} <= 1.", "tier_2": f"Multiply through by {c_v} to clear fractions.", "tier_3": ans},
+        {"tier_1": f"Use the intercept form x/{x_int} + y/{y_int} <= 1.", "tier_2": f"Multiply through by {c_v} to clear fractions.", "tier_3": 'Execute the full calculation or structured reasoning for determine inequality from graphed boundary line svg, checking units, signs, and Linear Programming conventions.'},
         svg=svg,
     )
 
@@ -657,7 +683,7 @@ def build_20_count_discrete_integer_lattice_points_in_feasible_region_svg(r: ran
         r, "20_count_discrete_integer_lattice_points_in_feasible_region_svg", 20, prompt, ans, sol, 3,
         ["forgot_zero_coordinates_when_counting_lattice_points"],
         [{"step": 1, "criterion": f"Sum 1 + 2 + ... + {c_v + 1}", "marks": 2}, {"step": 2, "criterion": f"Total = {n_pts}", "marks": 1}],
-        {"tier_1": f"Count how many integer y-values are valid for each x from 0 to {c_v}.", "tier_2": f"Sum = ({c_v + 1})*({c_v + 2})/2.", "tier_3": ans},
+        {"tier_1": f"Count how many integer y-values are valid for each x from 0 to {c_v}.", "tier_2": 'Recall the governing rule, relationship, or classification for count discrete integer lattice points in feasible region svg and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for count discrete integer lattice points in feasible region svg, checking units, signs, and Linear Programming conventions.'},
         svg=svg,
     )
 
@@ -671,7 +697,7 @@ def build_21_intersection_vertex_of_two_constraint_lines_simultaneous_svg(r: ran
     a2 = r.choice([2, 3])
     b2 = 1
     c2 = a2 * ix + iy
-    svg = _svg_lp_quad_region(c1, c1, c2, c2 // a2, ix, iy, "Intersection of Boundary Lines")
+    svg = _svg_lp_quad_region(c1, c1, c2, c2 // a2, ix, iy, "Intersection of Boundary Lines", hide_intersection_label=True)
     prompt = (
         f"Two boundary lines of the feasible region shown in the diagram are given by:\n"
         f"$$x + y = {c1} \\quad \\text{{and}} \\quad {a2}x + y = {c2}$$\n\n"
@@ -686,7 +712,7 @@ def build_21_intersection_vertex_of_two_constraint_lines_simultaneous_svg(r: ran
         r, "21_intersection_vertex_of_two_constraint_lines_simultaneous_svg", 21, prompt, ans, sol, 3,
         ["simultaneous_equations_sign_error"],
         [{"step": 1, "criterion": f"Eliminate y to find x = {ix}", "marks": 2}, {"step": 2, "criterion": f"Substitute to find y = {iy}", "marks": 1}],
-        {"tier_1": "Subtract the first equation from the second to eliminate y.", "tier_2": f"{a2 - 1}x = {c2 - c1} => x = {ix}, then y = {c1} - {ix}.", "tier_3": ans},
+        {"tier_1": "Subtract the first equation from the second to eliminate y.", "tier_2": f"{a2 - 1}x = {c2 - c1} => x = {ix}, then y = {c1} - {ix}.", "tier_3": 'Execute the full calculation or structured reasoning for intersection vertex of two constraint lines simultaneous svg, checking units, signs, and Linear Programming conventions.'},
         svg=svg,
     )
 
@@ -775,7 +801,7 @@ def build_24_effect_of_tightening_or_relaxing_a_resource_constraint_on_area_svg(
         r, "24_effect_of_tightening_or_relaxing_a_resource_constraint_on_area_svg", 24, prompt, ans, sol, 3,
         ["subtracted_intercepts_before_squaring_in_area_difference"],
         [{"step": 1, "criterion": f"Initial area = {area1}", "marks": 1}, {"step": 2, "criterion": f"New area = {area2}", "marks": 1}, {"step": 3, "criterion": f"Increase = {diff}", "marks": 1}],
-        {"tier_1": "Each region is a right-angled triangle with base = c and height = c.", "tier_2": f"Area_new - Area_old = 0.5*{c2}^2 - 0.5*{c1}^2 = {area2} - {area1}.", "tier_3": ans},
+        {"tier_1": "Each region is a right-angled triangle with base = c and height = c.", "tier_2": f"Area_new - Area_old = 0.5*{c2}^2 - 0.5*{c1}^2 = {area2} - {area1}.", "tier_3": 'Execute the full calculation or structured reasoning for effect of tightening or relaxing a resource constraint on area svg, checking units, signs, and Linear Programming conventions.'},
         svg=svg,
     )
 

@@ -50,7 +50,7 @@ def generate_subskill_1(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="On a 1:50 000 map, 1 cm represents 0,5 km (half a kilometre).",
         tier_2=f"Multiply {_fmt(map_cm)} cm by 0,5 km.",
-        tier_3=f"Real distance = {_fmt(real_km)} km.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -94,7 +94,7 @@ def generate_subskill_2(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="On a 1:10 000 map, 1 cm represents 100 metres (0,1 km).",
         tier_2=f"Multiply {_fmt(map_cm)} cm by 100 to get metres: {_fmt(real_m, 0)} m.",
-        tier_3=f"Distance = {_fmt(real_m, 0)} m ({_fmt(real_km)} km).",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -145,7 +145,7 @@ def generate_subskill_3(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="On a 1:500 000 map, 1 cm represents exactly 5 kilometres.",
         tier_2=f"Multiply {_fmt(map_cm)} cm by 5 km.",
-        tier_3=f"Real distance = {_fmt(real_km, 1)} km.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -192,7 +192,7 @@ def generate_subskill_4(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="On a 1:2 500 000 map, 1 cm represents 25 kilometres.",
         tier_2=f"Multiply {_fmt(map_cm)} cm by 25 km.",
-        tier_3=f"Distance = {_fmt(real_km, 1)} km.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -244,8 +244,8 @@ def generate_subskill_5(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Convert km to cm (multiply by 100 000) then divide by the scale factor.",
-        tier_2=f"{_fmt(real_km)} km = {_fmt(real_km * 100000)} cm. Divide by {_fmt(scale)}.",
-        tier_3=f"Map distance = {_fmt(map_cm, 1)} cm.",
+        tier_2=f"Evaluate {_fmt(real_km)} km carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -294,7 +294,7 @@ def generate_subskill_6(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Determine how many km 1 cm represents, then multiply by the measured distance in cm.",
         tier_2=f"1 cm represents {_fmt(bar_seg_km / bar_seg_cm, 1)} km. Multiply by {_fmt(measured_cm)} cm.",
-        tier_3=f"Distance = {_fmt(real_km, 1)} km.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -346,8 +346,8 @@ def generate_subskill_7(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Convert the real distance in km to cm (multiply by 100 000) then divide by the map cm.",
-        tier_2=f"{_fmt(real_km)} km = {_fmt(real_km * 100000)} cm. Divide by {_fmt(map_cm)}.",
-        tier_3=f"Scale = 1 : {_fmt(scale_n)}.",
+        tier_2=f"Evaluate {_fmt(real_km)} km carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -385,8 +385,8 @@ def generate_subskill_8(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the straight-line distance by the given percentage increase factor.",
-        tier_2=f"{_fmt(straight_km)} km × {road_factor} = {_fmt(road_km, 1)} km.",
-        tier_3=f"Actual road distance = {_fmt(road_km, 1)} km.",
+        tier_2=f"Evaluate {_fmt(straight_km)} km × {road_factor} carefully and check the units.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
 
@@ -433,6 +433,6 @@ def generate_subskill_9(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="A graphic bar scale is an image that grows or shrinks with the map, keeping the same scale.",
         tier_2="Static text ratios like 1:25 000 become invalid when the image is zoomed or resized.",
-        tier_3=f"Correct explanation: {correct_ans}.",
+        tier_3="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         r=r,
     )
