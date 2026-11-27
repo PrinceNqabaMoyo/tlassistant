@@ -53,8 +53,8 @@ def _gen_pat_linear_constant_difference_identification(r: random.Random) -> Dict
         options=options,
         explanation=explanation,
         tier_1="Subtract the first term from the second term.",
-        tier_2=f"{t2} - {t1} = {diff}.",
-        tier_3=f"The constant difference is {correct_ans}.",
+        tier_2=f"Evaluate {t2} - {t1} carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -100,7 +100,7 @@ def _gen_pat_linear_find_missing_output_in_table(r: random.Random) -> Dict[str, 
         explanation=explanation,
         tier_1="Substitute x into the formula y = rate × x + base.",
         tier_2=f"Calculate ({rate} × {target_x}) + {base}.",
-        tier_3=f"Value A = {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -149,7 +149,7 @@ def _gen_pat_linear_find_missing_input_in_table(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="Subtract the fixed amount from the total cost first.",
         tier_2=f"Calculate ({target_y} - {base}) ÷ {rate}.",
-        tier_3=f"Input B = {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -198,8 +198,8 @@ def _gen_pat_linear_toothpick_tile_pattern_formula(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1="The constant difference gives the number multiplied by n.",
-        tier_2=f"Difference is {m}. At n = 1: {m}(1) + c = {seq.split(',')[0].strip()} → c = {c}.",
-        tier_3=f"Formula is {correct_ans}.",
+        tier_2=f"Evaluate Difference is {m}. At n = 1: {m}(1) + c = {seq.split(',')[0].strip()} → c carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -243,7 +243,7 @@ def _gen_pat_linear_predict_high_term_value(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Substitute n = {n} into the formula.",
         tier_2=f"Calculate ({m} × {n}) + {c}.",
-        tier_3=f"Term {n} = {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -288,7 +288,7 @@ def _gen_pat_linear_determine_pattern_term_number(r: random.Random) -> Dict[str,
         explanation=explanation,
         tier_1="Subtract the constant c, then divide by m.",
         tier_2=f"Calculate ({total_pieces} - {c}) ÷ {m}.",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -333,7 +333,7 @@ def _gen_pat_linear_direct_proportion_constant_ratio(r: random.Random) -> Dict[s
         explanation=explanation,
         tier_1="Divide the cost by the mass: y ÷ x.",
         tier_2=f"Calculate R {_fmt(c1)} ÷ {kg1} kg.",
-        tier_3=f"Unit rate = {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -382,8 +382,8 @@ def _gen_pat_linear_direct_proportion_origin_property(r: random.Random) -> Dict[
         options=options,
         explanation=explanation,
         tier_1="What is y when x = 0 in y = kx?",
-        tier_2="When x = 0, y = 0, so the line passes through (0; 0).",
-        tier_3=f"{correct_ans}.",
+        tier_2="Evaluate When x = 0, y carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -421,7 +421,7 @@ def _gen_pat_linear_direct_proportion_origin_property(r: random.Random) -> Dict[
         explanation=explanation,
         tier_1="If you buy 0 items, the cost is 0.",
         tier_2="Direct proportion is linear and starts at (0; 0).",
-        tier_3=f"The answer is: {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -468,7 +468,7 @@ def _gen_pat_linear_ordered_pairs_from_table(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="Ordered pairs are always (x; y): x comes first, y comes second.",
-        tier_2=f"Here x = {x_val} and y = {y_val}.",
-        tier_3=f"The ordered pair is {correct_ans}.",
+        tier_2=f"Evaluate Here x = {x_val} and y carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )

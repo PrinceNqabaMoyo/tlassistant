@@ -669,8 +669,8 @@ def arch_15_first_20_elements_symbols_and_names(rng: random.Random) -> Dict[str,
         "misconception_tags": ["first_20_elements_identification"],
         "hints": {
             "tier_1": f"Atomic number {z} corresponds to {name}.",
-            "tier_2": f"Symbol is {sym}.",
-            "tier_3": f"{name}; {sym}; {cat}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for first 20 elements symbols and names and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for first 20 elements symbols and names, checking units, signs, and Compounds conventions.'
         }
     }
 
@@ -932,8 +932,8 @@ def arch_21_calculating_neutron_count_from_a_minus_z(rng: random.Random) -> Dict
         "misconception_tags": ["neutron_calculation_a_minus_z"],
         "hints": {
             "tier_1": f"Neutrons = Mass Number ({a}) minus Atomic Number ({z}).",
-            "tier_2": f"{a} - {z} = {neutrons}.",
-            "tier_3": f"N = A - Z; {neutrons}; zero charge."
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculating neutron count from a minus z and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculating neutron count from a minus z, checking units, signs, and Compounds conventions.'
         }
     }
 

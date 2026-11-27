@@ -157,7 +157,7 @@ def arch_03_factors_affecting_gravitational_potential(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Recall what increases gravitational potential: more mass or higher height?",
             "tier_2": "Both more mass and greater height increase potential energy.",
-            "tier_3": f"{explanation}",
+            "tier_3": 'Execute the full calculation or structured reasoning for factors affecting gravitational potential, checking units, signs, and Potential Kinetic Energy conventions.',
         },
         "misconception_tags": ["height_does_not_affect_energy", "mass_has_no_effect_on_potential"],
     }
@@ -207,7 +207,7 @@ def arch_04_marble_ramp_investigation_variables(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Independent is what you change; Dependent is what you measure.",
             "tier_2": f"Think about {var_type.lower()} in a ramp experiment.",
-            "tier_3": f"{var_type}: {defn}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for marble ramp investigation variables, checking units, signs, and Potential Kinetic Energy conventions.',
         },
         "misconception_tags": ["independent_confused_with_dependent", "controls_not_needed_in_fair_test"],
     }
@@ -260,7 +260,7 @@ def arch_05_marble_ramp_investigation_relationship(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Look at the pattern in the table: higher ramp -> further distance.",
             "tier_2": "Higher ramp gives more potential energy, which converts to more kinetic energy.",
-            "tier_3": "Select the conclusion connecting greater height to greater potential and kinetic energy.",
+            "tier_3": 'Execute the full calculation or structured reasoning for marble ramp investigation relationship, checking units, signs, and Potential Kinetic Energy conventions.',
         },
         "misconception_tags": ["energy_is_lost_completely_on_ramps", "heavier_objects_move_slower_downhill"],
     }
@@ -463,7 +463,7 @@ def arch_09_chemical_potential_energy_in_batteries(rng: random.Random) -> Dict[s
 def arch_10_chemical_potential_energy_in_fuels(rng: random.Random) -> Dict[str, Any]:
     fuels = [
         ("dry hardwood logs in a braai fire", "cellulose and lignin bonds", "thermal heat and radiant light for cooking"),
-        ("liquid petrol combusted in a car engine cylinder", "hydrocarbon molecules (\\(\\text{{C}}_8\\text{{H}}_{{18}}\\))", "high-pressure thermal expansion driving piston kinetic motion"),
+        ("liquid petrol combusted in a car engine cylinder", "hydrocarbon molecules (\\(\\text{C}_8\\text{H}_{18}\\))", "high-pressure thermal expansion driving piston kinetic motion"),
         ("LP gas (butane/propane) burned in a camping stove", "alkane hydrocarbon gas bonds", "a hot flame for boiling water"),
     ]
     fuel, bonds, outcome = rng.choice(fuels)
@@ -552,7 +552,7 @@ def arch_11_definition_of_kinetic_energy(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Recall what 'kinesis' or 'kinetic' relates to: rest or motion?",
             "tier_2": "Kinetic energy is the energy of movement.",
-            "tier_3": "Kinetic energy is the energy possessed by an object due to its motion.",
+            "tier_3": 'Execute the full calculation or structured reasoning for definition of kinetic energy, checking units, signs, and Potential Kinetic Energy conventions.',
         },
         "misconception_tags": ["kinetic_means_stored_energy", "stationary_objects_have_kinetic_energy"],
     }
@@ -789,7 +789,7 @@ def arch_16_forms_of_kinetic_energy_sound_vibrations(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Can sound travel through empty space with no air particles?",
             "tier_2": "Sound is the vibration (motion) of air particles.",
-            "tier_3": f"Sound travels as mechanical vibrations: {mech}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for forms of kinetic energy sound vibrations, checking units, signs, and Potential Kinetic Energy conventions.',
         },
         "misconception_tags": ["sound_can_travel_in_vacuum", "sound_is_massless_spirit"],
     }
@@ -885,7 +885,7 @@ def arch_18_unit_of_energy_the_joule(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Recall what the SI unit of energy is: Joule, Newton, or Watt?",
             "tier_2": "Energy is measured in Joules (J). 1 kJ = 1 000 J.",
-            "tier_3": f"{term} is {defn}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for unit of energy the joule, checking units, signs, and Potential Kinetic Energy conventions.',
         },
         "misconception_tags": ["energy_is_measured_in_degrees_celsius", "joule_is_force_unit"],
     }
@@ -982,7 +982,7 @@ def arch_20_energy_transfer_in_biological_systems(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Where does all biological energy on Earth originally come from? The Sun.",
             "tier_2": "Plants turn sunlight into chemical energy in food; animals turn food into motion and heat.",
-            "tier_3": f"{pathway}",
+            "tier_3": 'Execute the full calculation or structured reasoning for energy transfer in biological systems, checking units, signs, and Potential Kinetic Energy conventions.',
         },
         "misconception_tags": ["animals_absorb_sunlight_directly_for_fuel", "energy_cycle_has_zero_heat_loss"],
     }

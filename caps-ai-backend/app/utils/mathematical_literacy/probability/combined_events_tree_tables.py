@@ -56,7 +56,7 @@ def _gen_prob_comb_sample_space_enumeration_two_coins(r: random.Random) -> Dict[
         explanation=explanation,
         tier_1="There are 2 outcomes for coin 1 and 2 for coin 2: 2 × 2 = 4 outcomes.",
         tier_2="List them: HH, HT, TH, TT.",
-        tier_3=f"Sample space = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -94,7 +94,7 @@ def _gen_prob_comb_two_coins_both_heads(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="There are 4 possible outcomes: HH, HT, TH, TT.",
         tier_2="Only 1 outcome is HH.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -134,7 +134,7 @@ def _gen_prob_comb_two_coins_at_least_one_head(r: random.Random) -> Dict[str, An
         explanation=explanation,
         tier_1="'At least one Head' includes HH, HT, and TH.",
         tier_2="3 outcomes out of 4.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -175,7 +175,7 @@ def _gen_prob_comb_coin_and_die_outcomes_grid(r: random.Random) -> Dict[str, Any
         explanation=explanation,
         tier_1="Total outcomes = 2 × 6 = 12.",
         tier_2=f"Only 1 combination is (Heads; {target_num}).",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -222,7 +222,7 @@ def _gen_prob_comb_two_dice_sum_grid(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="There are 36 total outcomes when rolling two dice.",
         tier_2=f"Pairs adding to {target_sum}: {combinations} ({ways} pairs).",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -272,7 +272,7 @@ def _gen_prob_comb_two_way_table_gender_sport(r: random.Random) -> Dict[str, Any
         explanation=explanation,
         tier_1="Read the intersection cell: Boys who play Soccer = 25.",
         tier_2="Divide by the grand total 80 learners: 25/80.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -326,8 +326,8 @@ def _gen_prob_comb_tree_diagram_two_stage_paths(r: random.Random) -> Dict[str, A
         options=options,
         explanation=explanation,
         tier_1="Multiply along the branches of the tree diagram.",
-        tier_2="Calculate (2/5) × (2/5) = 4/25.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_2="Evaluate Calculate (2/5) × (2/5) carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -375,6 +375,6 @@ def _gen_prob_comb_fair_game_rules_audit(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="A fair game requires both players to have an equal chance of winning.",
         tier_2="Player A wins on 18 outcomes; Player B wins on only 6 outcomes.",
-        tier_3=f"The answer is: {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )

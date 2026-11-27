@@ -145,6 +145,10 @@ def arch_03_single_event_fair_coin_toss(r: random.Random) -> Dict[str, Any]:
             {"step": "State sample space size n(S) = 2", "marks": 1},
             {"step": "P(E) = 1/2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State sample space size n(S) = 2", "marks": 1},
+            {"step": "P(E) = 1/2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/2"}",
         "hints": [
             "A coin has 2 equally likely faces: Heads and Tails.",
             "Probability = (Favourable outcomes) ÷ (Total possible outcomes) = 1 ÷ 2.",
@@ -182,6 +186,10 @@ def arch_04_single_event_fair_six_sided_die_even_odd(r: random.Random) -> Dict[s
             {"step": f"List favourable outcomes {outcomes} (n=3)", "marks": 1},
             {"step": "Simplify 3/6 to 1/2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"List favourable outcomes {outcomes} (n=3)", "marks": 1},
+            {"step": "Simplify 3/6 to 1/2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/2"}",
         "hints": [
             "List the numbers from 1 to 6 that match the condition.",
             "There are 3 matching numbers out of 6 total faces. Simplify 3/6.",
@@ -230,6 +238,10 @@ def arch_05_single_event_fair_six_sided_die_prime_composite(r: random.Random) ->
             {"step": f"List favourable outcomes {outcomes}", "marks": 1},
             {"step": f"Calculate simplified fraction: {ans_frac}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"List favourable outcomes {outcomes}", "marks": 1},
+            {"step": f"Calculate simplified fraction: {ans_frac}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/2" if is_prime else "1/3"}",
         "hints": [
             "Remember that 1 is NEITHER prime nor composite.",
             f"Favourable outcomes are {outcomes}. Divide count by 6 and simplify.",
@@ -272,6 +284,10 @@ def arch_06_single_event_fair_six_sided_die_greater_than_threshold(r: random.Ran
             {"step": f"Identify outcomes: {favour} (count={k})", "marks": 1},
             {"step": f"Simplify fraction to {simp_n}/{simp_d}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify outcomes: {favour} (count={k})", "marks": 1},
+            {"step": f"Simplify fraction to {simp_n}/{simp_d}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{simp_n}/{simp_d}"}",
         "hints": [
             f"'Strictly greater than {thresh}' does not include {thresh}.",
             f"The matching numbers are {favour}.",
@@ -327,6 +343,10 @@ def arch_07_single_event_colored_spinner_equal_sectors(r: random.Random) -> Dict
             {"step": f"State P({target_col}) = {target_count}/8", "marks": 1},
             {"step": f"Simplify to {simp_n}/{simp_d}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"State P({target_col}) = {target_count}/8", "marks": 1},
+            {"step": f"Simplify to {simp_n}/{simp_d}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{simp_n}/{simp_d}"}",
         "hints": [
             f"Count how many sectors are {target_col} ({target_count}) out of 8 total.",
             f"Simplify the fraction {target_count}/8.",
@@ -413,6 +433,10 @@ def arch_09_single_event_bag_marbles_simplified_fraction(r: random.Random) -> Di
             {"step": f"Calculate total marbles: {total}", "marks": 1},
             {"step": f"Simplify {blue}/{total} to {simp_n}/{simp_d}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate total marbles: {total}", "marks": 1},
+            {"step": f"Simplify {blue}/{total} to {simp_n}/{simp_d}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{simp_n}/{simp_d}"}",
         "hints": [
             f"Find the total number of marbles: {red} + {blue} + {green} = {total}.",
             f"Divide the number of blue marbles ({blue}) by {total} and simplify.",
@@ -450,9 +474,13 @@ def arch_10_single_event_standard_deck_suits(r: random.Random) -> Dict[str, Any]
             {"step": "State 13 favourable cards out of 52", "marks": 1},
             {"step": "Simplify 13/52 to 1/4", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State 13 favourable cards out of 52", "marks": 1},
+            {"step": "Simplify 13/52 to 1/4", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/4"}",
         "hints": [
             "There are 4 suits in a deck of cards, each with an equal number of cards (13).",
-            "13 ÷ 52 simplifies to 1/4.",
+            'Recall the governing rule, relationship, or classification for single event standard deck suits and write out the setup step.',
         ],
         "misconception_tags": ["playing_card_deck_structure_unfamiliarity"],
     }
@@ -485,6 +513,10 @@ def arch_11_single_event_standard_deck_face_cards(r: random.Random) -> Dict[str,
             {"step": "Identify 12 face cards in a deck", "marks": 1},
             {"step": "Simplify 12/52 to 3/13", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify 12 face cards in a deck", "marks": 1},
+            {"step": "Simplify 12/52 to 3/13", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"3/13"}",
         "hints": [
             "Count face cards: 4 Jacks + 4 Queens + 4 Kings = 12.",
             "Simplify the fraction 12/52 by dividing top and bottom by 4.",
@@ -520,6 +552,10 @@ def arch_12_single_event_standard_deck_red_ace(r: random.Random) -> Dict[str, An
             {"step": "Identify exactly 2 Red Aces", "marks": 1},
             {"step": "Simplify 2/52 to 1/26", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify exactly 2 Red Aces", "marks": 1},
+            {"step": "Simplify 2/52 to 1/26", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/26"}",
         "hints": [
             "How many Red Aces exist in a pack? (Ace of Hearts, Ace of Diamonds).",
             "Simplify 2 ÷ 52.",
@@ -559,6 +595,10 @@ def arch_13_complementary_event_not_landing_on_color(r: random.Random) -> Dict[s
             {"step": f"Use complement rule: 1 - {num}/{den}", "marks": 1},
             {"step": f"Result: {comp_num}/{den}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Use complement rule: 1 - {num}/{den}", "marks": 1},
+            {"step": f"Result: {comp_num}/{den}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{comp_num}/{den}"}",
         "hints": [
             "The sum of an event and its complement is always 1.",
             f"Subtract {num}/{den} from 1.",
@@ -592,6 +632,10 @@ def arch_14_complementary_event_not_rolling_six(r: random.Random) -> Dict[str, A
             {"step": "State P(6) = 1/6 or count 5 non-six faces", "marks": 1},
             {"step": "Result = 5/6", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State P(6) = 1/6 or count 5 non-six faces", "marks": 1},
+            {"step": "Result = 5/6", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"5/6"}",
         "hints": [
             "How many faces on a die are NOT a 6? (1, 2, 3, 4, 5).",
             "5 out of 6 faces match.",
@@ -737,6 +781,10 @@ def arch_18_law_of_large_numbers_comparison_small_vs_large_trials(r: random.Rand
             {"step": "State that larger sample size (1 000 trials) is more reliable", "marks": 1},
             {"step": "Explain Law of Large Numbers: relative frequency converges to theoretical probability", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that larger sample size (1 000 trials) is more reliable", "marks": 1},
+            {"step": "Explain Law of Large Numbers: relative frequency converges to theoretical probability", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Learner B (1 000 trials) per Law of Large Numbers"}",
         "hints": [
             "In a small trial (like 10 tosses), random chance causes huge swings.",
             "Over 1 000 trials, deviations average out toward 0,5.",
@@ -807,6 +855,10 @@ def arch_20_compound_event_two_coins_both_heads(r: random.Random) -> Dict[str, A
             {"step": "State 1 favourable outcome (H,H) out of 4 total", "marks": 1},
             {"step": "P = 1/4", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State 1 favourable outcome (H,H) out of 4 total", "marks": 1},
+            {"step": "P = 1/4", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/4"}",
         "hints": [
             "List all 4 outcomes: HH, HT, TH, TT.",
             "Only 1 outcome has two Heads (HH).",
@@ -843,6 +895,10 @@ def arch_21_compound_event_two_coins_at_least_one_tail(r: random.Random) -> Dict
             {"step": "Identify 3 favourable outcomes: HT, TH, TT", "marks": 1},
             {"step": "P = 3/4", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify 3 favourable outcomes: HT, TH, TT", "marks": 1},
+            {"step": "P = 3/4", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"3/4"}",
         "hints": [
             "'At least one' means 1 Tail or 2 Tails.",
             "Out of the 4 outcomes, only HH has 0 Tails. So 3 out of 4 have at least one Tail.",
@@ -877,9 +933,13 @@ def arch_22_sample_space_enumeration_coin_and_die(r: random.Random) -> Dict[str,
             {"step": "State 2 * 6 = 12 total outcomes", "marks": 1},
             {"step": "Provide valid example pairs (Coin, Die)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State 2 * 6 = 12 total outcomes", "marks": 1},
+            {"step": "Provide valid example pairs (Coin, Die)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"12"}",
         "hints": [
             "Multiply the number of coin outcomes (2) by the number of die outcomes (6).",
-            "2 × 6 = 12.",
+            'Recall the governing rule, relationship, or classification for sample space enumeration coin and die and write out the setup step.',
         ],
         "misconception_tags": ["sample_space_product_rule_error"],
     }
@@ -913,6 +973,10 @@ def arch_23_compound_event_coin_heads_and_die_even(r: random.Random) -> Dict[str
             {"step": "Identify 3 favourable outcomes out of 12 (or multiply 1/2 * 1/2)", "marks": 1},
             {"step": "Simplify to 1/4", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify 3 favourable outcomes out of 12 (or multiply 1/2 * 1/2)", "marks": 1},
+            {"step": "Simplify to 1/4", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/4"}",
         "hints": [
             "P(Heads) = 1/2. P(Even) = 3/6 = 1/2.",
             "Multiply independent probabilities: 1/2 × 1/2.",
@@ -985,9 +1049,13 @@ def arch_25_compound_event_sum_of_two_dice_equals_seven(r: random.Random) -> Dic
             {"step": "List the 6 pairs summing to 7", "marks": 1},
             {"step": "Simplify 6/36 to 1/6", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "List the 6 pairs summing to 7", "marks": 1},
+            {"step": "Simplify 6/36 to 1/6", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/6"}",
         "hints": [
             "List pairs that add to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1).",
-            "There are 6 pairs out of 36 total. 6/36 = 1/6.",
+            'Recall the governing rule, relationship, or classification for compound event sum of two dice equals seven and write out the setup step.',
         ],
         "misconception_tags": ["two_dice_sum_pairs_omission_error"],
     }

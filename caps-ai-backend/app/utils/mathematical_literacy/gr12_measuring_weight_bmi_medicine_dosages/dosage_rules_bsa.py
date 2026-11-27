@@ -39,8 +39,8 @@ def gen_subskill_41(r: random.Random) -> Dict[str, Any]:
         f"2. Child dose = {child_weight_kg / 68.0:.4f} × {adult_dose_mg} mg = {correct_ans}."
     )
     t1 = "Divide the child's weight in kg by 68, then multiply by the adult dose."
-    t2 = f"({child_weight_kg} ÷ 68) × {adult_dose_mg} = {child_dose}."
-    t3 = f"Child dose = {correct_ans}."
+    t2 = f"Evaluate ({child_weight_kg} ÷ 68) × {adult_dose_mg} carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -78,8 +78,8 @@ def gen_subskill_42(r: random.Random) -> Dict[str, Any]:
         f"2. Child dose = ({child_weight_lb} ÷ 150) × {adult_dose_mg} = {correct_ans}."
     )
     t1 = "Divide weight in pounds by 150, then multiply by the adult dose."
-    t2 = f"({child_weight_lb} ÷ 150) × {adult_dose_mg} = {child_dose}."
-    t3 = f"Child dose = {correct_ans}."
+    t2 = f"Evaluate ({child_weight_lb} ÷ 150) × {adult_dose_mg} carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -120,7 +120,7 @@ def gen_subskill_43(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Add 12 to the child's age, divide the age by that total, and multiply by the adult dose."
     t2 = f"[{child_age} ÷ ({child_age} + 12)] × {adult_dose_mg}."
-    t3 = f"Child dose = {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -158,8 +158,8 @@ def gen_subskill_44(r: random.Random) -> Dict[str, Any]:
         f"2. Infant dose = ({infant_months} ÷ 150) × {adult_dose_mg} = {correct_ans}."
     )
     t1 = "Divide the baby's age in months by 150, then multiply by the adult dose."
-    t2 = f"({infant_months} ÷ 150) × {adult_dose_mg} = {infant_dose}."
-    t3 = f"Infant dose = {correct_ans}."
+    t2 = f"Evaluate ({infant_months} ÷ 150) × {adult_dose_mg} carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -195,8 +195,8 @@ def gen_subskill_45(r: random.Random) -> Dict[str, Any]:
         f"1. Dose = BSA × Rate = {_fmt(bsa_m2, 2)} m² × {_fmt(prescribed_rate_per_m2)} mg/m² = {correct_ans}."
     )
     t1 = "Multiply the patient's BSA in m² by the prescribed rate per m²."
-    t2 = f"{bsa_m2} × {prescribed_rate_per_m2} = {total_dose_mg}."
-    t3 = f"BSA dose = {correct_ans}."
+    t2 = f"Evaluate {bsa_m2} × {prescribed_rate_per_m2} carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -229,7 +229,7 @@ def gen_subskill_46(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Consider how children of the same age vary in weight."
     t2 = "Age does not account for differences in body mass, leading to dosing errors."
-    t3 = f"Clinical rationale: {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,

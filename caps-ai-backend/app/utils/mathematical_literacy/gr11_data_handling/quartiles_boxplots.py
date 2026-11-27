@@ -49,7 +49,7 @@ def generate_subskill_28(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="The lower quartile Q₁ is the median of the lower half of the data.",
         tier_2=f"The lower half is the first 5 numbers: {vals[:5]}. The middle of these is {q1}.",
-        tier_3=f"Q₁ = {q1}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -89,7 +89,7 @@ def generate_subskill_29(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="The upper quartile Q₃ is the median of the upper half of the ordered data.",
         tier_2=f"Look at the upper 5 values: {vals[6:]}. The middle value is {q3}.",
-        tier_3=f"Q₃ = {q3}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -132,8 +132,8 @@ def generate_subskill_30(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The Five-Number Summary consists of: Minimum, Lower Quartile (Q₁), Median (Q₂), Upper Quartile (Q₃), and Maximum.",
-        tier_2=f"Min = {min_v}, Q₁ = {q1_v}, Med = {med_v}, Q₃ = {q3_v}, Max = {max_v}.",
-        tier_3=f"Summary: {correct_ans}.",
+        tier_2=f"Evaluate Min = {min_v}, Q₁ = {q1_v}, Med = {med_v}, Q₃ = {q3_v}, Max carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -169,7 +169,7 @@ def generate_subskill_31(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Interquartile Range IQR = Q₃ - Q₁.",
         tier_2=f"Subtract Q₁ ({q1}) from Q₃ ({q3}).",
-        tier_3=f"IQR = {q3} - {q1} = {iqr_val} kWh.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -211,7 +211,7 @@ def generate_subskill_32(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Semi-interquartile range is simply half of the Interquartile Range: IQR ÷ 2.",
         tier_2=f"Divide {_fmt_curr(iqr / 2)} by 2.",
-        tier_3=f"Result: {_fmt_curr(semi_curr)}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -268,8 +268,8 @@ def generate_subskill_33(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Median is the line inside the box; IQR is the length of the box (Q₃ - Q₁).",
-        tier_2=f"Median line = {med_v}%. Box runs from Q₁ = {q1_v}% to Q₃ = {q3_v}%.",
-        tier_3=f"Median = {med_v}%, IQR = {iqr}%.",
+        tier_2=f"Evaluate Median line = {med_v}%. Box runs from Q₁ = {q1_v}% to Q₃ carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -316,7 +316,7 @@ def generate_subskill_34(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Data is skewed in the direction of the longer tail (whisker).",
         tier_2=f"A longer right whisker means skewed to the right (positive); a longer left whisker means skewed to the left (negative).",
-        tier_3=f"Classification: {skew_type}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -357,7 +357,7 @@ def generate_subskill_35(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Higher median indicates better performance; smaller IQR indicates greater consistency.",
         tier_2="School A has a higher median (65% vs 52%) and a smaller IQR (15% vs 30%).",
-        tier_3=f"Conclusion: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -398,6 +398,6 @@ def generate_subskill_36(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="The 50th percentile is the median value.",
         tier_2="Being on the 50th percentile means 50% of healthy babies weigh less and 50% weigh more.",
-        tier_3=f"Interpretation: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )

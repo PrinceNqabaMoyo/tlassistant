@@ -45,7 +45,7 @@ def arch_26_polynomial_identification_and_degree(rng: random.Random) -> Dict[str
         "Polynomial Definition Degree and Coefficients", prompt, correct, distractors, sol,
         {"tier_1": "Recall: Degree is the highest power of x, and constant term has no x.",
          "tier_2": f"Highest power is {deg}, coefficient of x^{{{deg}}} is {lead_coeff}, and constant is {const}.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for polynomial identification and degree, checking units, signs, and Functions Polynomials conventions.'},
         ["confused_leading_coefficient_with_constant_term"]
     )
 
@@ -75,7 +75,7 @@ def arch_27_polynomial_evaluation_function_notation(rng: random.Random) -> Dict[
         "Polynomial Evaluation at Given Input", prompt, ans, sol,
         {"tier_1": f"Carefully substitute x = {x_val}, taking care with powers of negative numbers.",
          "tier_2": f"Compute each term: {a * (x_val**3)}, {b * (x_val**2)}, {c * x_val}, and {d}.",
-         "tier_3": f"P({x_val}) = {val}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for polynomial evaluation function notation, checking units, signs, and Functions Polynomials conventions.'},
         ["sign_error_evaluating_negative_powers"]
     )
 
@@ -169,9 +169,9 @@ def arch_30_remainder_theorem_solve_single_unknown_k(rng: random.Random) -> Dict
     return _calc_q(
         rng, f"g12_fn_30_{rng.randint(100000, 999999)}", "30_remainder_theorem_solve_single_unknown_k",
         "Solving for Unknown Coefficient Using Remainder Theorem", prompt, ans, sol,
-        {"tier_1": f"Set P({c_val}) = {rem}.",
+        {"tier_1": 'Focus on the core quantities and terms linked to remainder theorem solve single unknown k within Functions Polynomials.',
          "tier_2": f"8 + 4k - 8 + 6 = {rem}. Solve for k.",
-         "tier_3": f"k = {k_val}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for remainder theorem solve single unknown k, checking units, signs, and Functions Polynomials conventions.'},
         ["incorrect_equation_setup_equating_remainder_to_zero"]
     )
 
@@ -209,7 +209,7 @@ def arch_31_remainder_theorem_solve_simultaneous_two_unknowns(rng: random.Random
         "Simultaneous Equations from Remainder Theorem", prompt, correct, distractors, sol,
         {"tier_1": f"Write equations for P(1) = {r1} and P(-1) = {r2}.",
          "tier_2": "Add the two equations to solve for b, then back-substitute to find a.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for remainder theorem solve simultaneous two unknowns, checking units, signs, and Functions Polynomials conventions.'},
         ["simultaneous_addition_sign_error"]
     )
 
@@ -249,8 +249,8 @@ def arch_32_factor_theorem_verification(rng: random.Random) -> Dict[str, Any]:
         rng, f"g12_fn_32_{rng.randint(100000, 999999)}", "32_factor_theorem_verification",
         "Verifying Factors Using the Factor Theorem", prompt, correct, distractors, sol,
         {"tier_1": f"Substitute x = {c_val} into P(x). If P({c_val}) = 0, it is a factor.",
-         "tier_2": f"Calculate P({c_val}) = {rem}.",
-         "tier_3": correct},
+         "tier_2": 'Recall the governing rule, relationship, or classification for factor theorem verification and write out the setup step.',
+         "tier_3": 'Execute the full calculation or structured reasoning for factor theorem verification, checking units, signs, and Functions Polynomials conventions.'},
         ["stated_it_is_a_factor_when_remainder_is_non_zero"]
     )
 
@@ -281,7 +281,7 @@ def arch_33_factor_theorem_solve_unknown_coefficient(rng: random.Random) -> Dict
         "Solving for Unknown Parameter Using Factor Theorem", prompt, ans, sol,
         {"tier_1": "By the Factor Theorem, P(2) must equal 0.",
          "tier_2": f"8 + 12 + 2k - {const} = 0. Solve for k.",
-         "tier_3": f"k = {k_val}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for factor theorem solve unknown coefficient, checking units, signs, and Functions Polynomials conventions.'},
         ["sign_error_solving_factor_equation"]
     )
 
@@ -353,7 +353,7 @@ def arch_35_cubic_factorisation_inspection_method(rng: random.Random) -> Dict[st
         "Factorising Cubic Polynomial by Inspection", prompt, correct, distractors, sol,
         {"tier_1": "Multiply (x - 1)(x^2 + Bx + C) and match with the given cubic.",
          "tier_2": f"Constant term gives C = {C}. The x^2 term gives B = {B}.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for cubic factorisation inspection method, checking units, signs, and Functions Polynomials conventions.'},
         ["inspection_middle_term_sign_error"]
     )
 
@@ -505,9 +505,9 @@ def arch_40_cubic_factorisation_irreducible_quadratic_factor(rng: random.Random)
     f1 = f"(x {'-' if r1 > 0 else '+'} {abs(r1)})"
     correct = f"{f1}(x^2 + 2x + 5); quadratic factor has Delta = -16 < 0 (no further real factors)"
     distractors = [
-        f"{f1}(x + 1)(x + 5)",
-        f"{f1}(x - 1)(x - 5)",
-        f"(x {'+' if r1 > 0 else '-'} {abs(r1)})(x^2 + 2x + 5)",
+        f"{f1}(x + 1)(x + 5); quadratic factor has Delta = 16 > 0 (two distinct real roots)",
+        f"{f1}(x - 1)(x - 5); quadratic factor has Delta = 16 > 0 (factorises further over R)",
+        f"(x {'+' if r1 > 0 else '-'} {abs(r1)})(x^2 + 2x + 5); quadratic factor has Delta = -16 < 0 (irreducible)",
     ]
     prompt = (
         f"Factorise the cubic polynomial over the set of real numbers ($\\mathbb{{R}}$):\n"
@@ -554,7 +554,7 @@ def arch_41_solving_cubic_equation_three_distinct_roots(rng: random.Random) -> D
         rng, f"g12_fn_41_{rng.randint(100000, 999999)}", "41_solving_cubic_equation_three_distinct_roots",
         "Solving Cubic Equation with Three Real Roots", prompt, ans, sol,
         {"tier_1": f"Find first root x = {r1} by trial, then solve the remaining quadratic equation.",
-         "tier_2": f"The roots are {roots_str}.",
+         "tier_2": 'Recall the governing rule, relationship, or classification for solving cubic equation three distinct roots and write out the setup step.',
          "tier_3": ans},
         ["forgot_to_state_all_three_roots"]
     )
@@ -614,7 +614,7 @@ def arch_43_solving_cubic_equation_repeated_root(rng: random.Random) -> Dict[str
         "Cubic Equation with Repeated Root and Multiplicity", prompt, correct, distractors, sol,
         {"tier_1": "A squared linear factor indicates a repeated root (tangency to the horizontal axis).",
          "tier_2": f"Root x = {r1} has multiplicity 2; root x = {r2} has multiplicity 1.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for solving cubic equation repeated root, checking units, signs, and Functions Polynomials conventions.'},
         ["failed_to_distinguish_root_multiplicity"]
     )
 
@@ -755,7 +755,7 @@ def arch_47_functions_and_inverses_composition_identity(rng: random.Random) -> D
         "Composite Inverse Functions and Identity Property", prompt, correct, distractors, sol,
         {"tier_1": "Substitute log into the exponential: b^(log_b(x)) = x.",
          "tier_2": "The composition of any function with its inverse returns the original input x.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for functions and inverses composition identity, checking units, signs, and Functions Polynomials conventions.'},
         ["confused_inverse_composition_with_reciprocal_product"]
     )
 

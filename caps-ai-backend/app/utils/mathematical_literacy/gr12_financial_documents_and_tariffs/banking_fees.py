@@ -52,7 +52,7 @@ def gen_subskill_33(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate the subtotal fee for each transaction category."
     t2 = "Don't forget to include the monthly account maintenance fee of R 7,00."
-    t3 = f"Total = 7,00 + {swipes * fee_swipe:.2f} + {efts * fee_eft:.2f} + {debit_orders * fee_debit:.2f} = {_fmt_curr(total_fees)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -96,7 +96,7 @@ def gen_subskill_34(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Divide {_fmt_curr(amount_withdrawn)} by 100 to determine the number of R 100 units ({hundreds})."
     t2 = f"Multiply {hundreds} by R 2,20 to find the variable fee."
-    t3 = f"Add the base fee: R 9,00 + {_fmt_curr(variable_fee)} = {_fmt_curr(total_atm_fee)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -141,7 +141,7 @@ def gen_subskill_35(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate the own-bank fee for {_fmt_curr(withdrawal)} ({hundreds} units of R 100)."
     t2 = f"Calculate the Saswitch fee for {_fmt_curr(withdrawal)}."
-    t3 = f"Find difference: {_fmt_curr(saswitch_fee)} - {_fmt_curr(own_fee)} = {_fmt_curr(penalty_diff)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -198,7 +198,7 @@ def gen_subskill_36(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Sum all individual PAYT charges including the base fee of R 6,00."
     t2 = f"Compare PAYT total ({_fmt_curr(payt_total)}) with the flat bundle fee ({_fmt_curr(bundle_fee)})."
-    t3 = f"Savings = |{_fmt_curr(payt_total)} - {_fmt_curr(bundle_fee)}| = {_fmt_curr(diff)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -240,7 +240,7 @@ def gen_subskill_37(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Add both penalty fees together."
     t2 = f"R 115,00 (bank) + R 150,00 (merchant)."
-    t3 = f"Total = {_fmt_curr(total_penalties)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -280,7 +280,7 @@ def gen_subskill_38(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate the ATM withdrawal fee for {_fmt_curr(grocery_bill)}."
     t2 = "Subtract the zero POS swipe fee from the ATM fee."
-    t3 = f"Savings = {_fmt_curr(atm_cash_fee)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -316,7 +316,7 @@ def gen_subskill_39(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Multiply {_fmt_curr(closing_balance)} by 0,05 (5%)."
     t2 = "Verify that the result exceeds the minimum statutory threshold of R 100."
-    t3 = f"Minimum payment = {_fmt_curr(min_payment)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -357,8 +357,8 @@ def gen_subskill_40(r: random.Random) -> Dict[str, Any]:
         f"3. Annual savings = {_fmt_curr(annual_b)} - {_fmt_curr(annual_a)} = {_fmt_curr(annual_diff)}."
     )
     t1 = "Multiply both monthly fees by 12 to find the total annual cost."
-    t2 = f"Bank A: 65 × 12 = {_fmt_curr(annual_a)}; Bank B: 85 × 12 = {_fmt_curr(annual_b)}."
-    t3 = f"Savings = {_fmt_curr(annual_b)} - {_fmt_curr(annual_a)} = {_fmt_curr(annual_diff)}."
+    t2 = f"Evaluate Bank A: 65 × 12 = {_fmt_curr(annual_a)}; Bank B: 85 × 12 carefully and check the units."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

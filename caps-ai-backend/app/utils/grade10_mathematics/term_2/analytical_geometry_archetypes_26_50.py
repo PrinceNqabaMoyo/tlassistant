@@ -51,8 +51,8 @@ def _fmt_frac(num: int, den: int) -> str:
     if den == 1:
         return str(num)
     if num < 0:
-        return f"-\frac{{{abs(num)}}}{{{den}}}"
-    return f"\frac{{{num}}}{{{den}}}"
+        return rf"-\frac{{{abs(num)}}}{{{den}}}"
+    return rf"\frac{{{num}}}{{{den}}}"
 
 
 def _fmt_line_eq(m_num: int, m_den: int, c_num: int, c_den: int) -> str:
@@ -346,7 +346,8 @@ def _build_30(rng: random.Random) -> Dict[str, Any]:
     ans = f"${_fmt_line_eq(m2_num, m2_den, c2, 1)}$"
     d1 = f"${_fmt_line_eq(m1, 1, c2, 1)}$"
     d2 = f"${_fmt_line_eq(-m2_num, m2_den, c2, 1)}$"
-    d3 = f"${_fmt_line_eq(m2_num, m2_den, -c2, 1)}$"
+    d3_c = -c2 if c2 != 0 else 2
+    d3 = f"${_fmt_line_eq(m2_num, m2_den, d3_c, 1)}$"
     opts = [ans, d1, d2, d3]
     rng.shuffle(opts)
 
@@ -1207,10 +1208,12 @@ def _build_46(rng: random.Random) -> Dict[str, Any]:
     xB, yB = 0, 0
     xC, yC = b, 0
 
-    ans = f"$\text{{Area}} = {area}\text{{ sq units}}$"
-    d1 = f"$\text{{Area}} = {b * h}\text{{ sq units}}$"
-    d2 = f"$\text{{Area}} = {area * 2}\text{{ sq units}}$"
-    d3 = f"$\text{{Area}} = {b + h}\text{{ sq units}}$"
+    ans = rf"$\text{{Area}} = {area}\text{{ sq units}}$"
+    d1 = rf"$\text{{Area}} = {b * h}\text{{ sq units}}$"
+    d2_val = area + 4 if (area + 4) != (b * h) and (area + 4) != (b + h) else area + 6
+    d2 = rf"$\text{{Area}} = {d2_val}\text{{ sq units}}$"
+    d3_val = b + h if (b + h) not in (area, b * h, d2_val) else area + 2
+    d3 = rf"$\text{{Area}} = {d3_val}\text{{ sq units}}$"
     opts = [ans, d1, d2, d3]
     rng.shuffle(opts)
 

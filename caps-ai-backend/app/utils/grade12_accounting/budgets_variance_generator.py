@@ -149,7 +149,7 @@ def _build_projected_income(r: random.Random) -> Dict[str, Any]:
         },
         "hints": {
             "tier_1": f"Check: does sales grow by {growth_pct}% each month?",
-            "tier_2": f"Cost of Sales = Sales ÷ (1 + {markup_pct}/100). Mark-up is on cost, not on selling price.",
+            "tier_2": f"Evaluate Cost of Sales carefully and verify the Rand or percentage value.",
             "tier_3": f"Month 1 Sales = R{_fmt(sales[0])}, CoS = R{_fmt(cos[0])}, GP = R{_fmt(gross_profits[0])}, "
                       f"NP = R{_fmt(net_profits[0])}.",
         },
@@ -276,7 +276,7 @@ def _build_cash_budget(r: random.Random) -> Dict[str, Any]:
         },
         "hints": {
             "tier_1": "Look at the collection schedule: which prior months contribute to this month's cash receipts?",
-            "tier_2": f"Cash Receipts = Cash Sales ({cash_pct}%) + Collections from credit sales "
+            "tier_2": f"Evaluate Cash Receipts carefully and verify the Rand or percentage value."
                       f"({same_month_pct}% same month + {next_month_pct}% prior month + {month_after_pct}% 2 months prior).",
             "tier_3": f"Month 1 Cash Receipts = R{_fmt(cash_receipts[0])}, Payments = R{_fmt(payments[0])}, "
                       f"Net = R{_fmt(net_cash[0])}, Closing = R{_fmt(closing[0])}.",

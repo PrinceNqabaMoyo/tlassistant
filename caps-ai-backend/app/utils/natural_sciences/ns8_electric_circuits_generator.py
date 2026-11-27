@@ -159,3 +159,33 @@ def generate(
 
 def generate_variant(seed: int, mode: str = "practice", **kwargs: Any) -> List[Dict[str, Any]]:
     return generate(count=1, seed=seed, mode=mode, **kwargs)
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['05_ammeter_connection_in_series_and_low_internal_resistance', '09_definition_and_branch_structure_of_parallel_circuit', '13_doorway_school_hall_analogy_for_parallel_resistance_decrease', '20_comparing_battery_drain_rate_in_series_versus_parallel', '21_ranking_bulb_brightness_in_series_versus_parallel_configurations', '24_relative_resistance_of_copper_aluminium_zinc_nichrome_wires', '29_structure_and_operating_principle_of_led_diodes', '30_comparing_led_efficiency_versus_filament_incandescent_bulbs', '35_history_electricity_amber_triboelectric_to_william_gilbert', '36_history_electricity_benjamin_franklin_lightning_kite_discovery', '37_history_electricity_volta_first_chemical_cell_and_galvani', '38_history_electricity_andre_marie_ampere_electrodynamics', '39_history_electricity_georg_ohm_relationship_voltage_current', '40_history_electricity_michael_faraday_electromagnetic_induction', '41_history_electricity_edison_dc_versus_tesla_ac_generators', '44_misconception_electric_current_gets_used_up_by_bulbs', '46_misconception_adding_resistors_in_parallel_increases_resistance', '48_misconception_electrons_originate_only_from_the_battery_chemical', '50_electric_circuits_comprehensive_diagnostic_evaluation'])
+_AUTO1_DOMAIN = 'Natural Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

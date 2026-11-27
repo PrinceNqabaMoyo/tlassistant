@@ -278,7 +278,7 @@ def arch_01_accounting_cycle_stage_sequencing(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Follow the chronological sequence from source documents to checking accuracy.",
             "tier_2": "Journals summarize documents; the Ledger groups accounts; the Trial Balance checks equality.",
-            "tier_3": f"Correct answer: {correct}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["accounting_cycle_order_error"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -341,7 +341,7 @@ def arch_03_double_entry_principle_duality(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Every transaction affects at least two accounts equally and oppositely.",
             "tier_2": "Total debits recorded for any transaction must equal total credits.",
-            "tier_3": f"Debit one account with {_fmt_r(amt)} and Credit the contra account with {_fmt_r(amt)}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["single_entry_misconception"],
     )
@@ -420,7 +420,7 @@ def arch_05_balance_sheet_vs_nominal_sections(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Ask: Is this an Asset/Liability/Equity (Balance Sheet) or an Income/Expense (Nominal)?",
             "tier_2": f"{acc} represents a {reason[:38]}...",
-            "tier_3": f"Place {acc} in the {sec}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["nominal_vs_balance_sheet_confusion"],
     )
@@ -463,7 +463,7 @@ def arch_06_folio_numbering_system_b_and_n(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Prefix 'B' stands for Balance Sheet section; 'N' stands for Nominal accounts section.",
             "tier_2": "Folio codes go in the journal Fol column for Sundry entries, or below column totals for special columns.",
-            "tier_3": expected,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Identifies {sec} from folio {folio}", "marks": 1, "editable": True},
@@ -504,7 +504,7 @@ def arch_07_dead_mnemonic_debit_increase_accounts(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Expand each letter of D-E-A-D.",
             "tier_2": "Drawings, Expenses, Assets, Debtors increase on the Debit side.",
-            "tier_3": f"{cat} belongs to DEAD and increases on the Debit side.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["dead_clic_rule_inversion"],
     )
@@ -540,7 +540,7 @@ def arch_08_clic_mnemonic_credit_increase_accounts(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Expand each letter of C-L-I-C.",
             "tier_2": "Capital, Liabilities, Income, Creditors increase on the Credit side.",
-            "tier_3": f"{cat} increases on the Credit side under CLIC.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["dead_clic_rule_inversion"],
     )
@@ -601,7 +601,7 @@ def arch_09_account_normal_balance_classification_table(rng: random.Random) -> D
         hints={
             "tier_1": "Separate Balance Sheet accounts (Assets, Equity, Liabilities) from Nominal accounts (Income, Expenses).",
             "tier_2": "DEAD accounts have Debit normal balances; CLIC accounts have Credit normal balances.",
-            "tier_3": sample,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"Correct classification for {c[0]}", "marks": 3, "editable": True} for i, c in enumerate(chosen)],
         misconception_tags=["dead_clic_rule_inversion", "nominal_vs_balance_sheet_confusion"],
@@ -638,7 +638,7 @@ def arch_10_bank_account_asset_receipts_and_payments(rng: random.Random) -> Dict
         hints={
             "tier_1": "Add cash received to the opening Debit balance, then subtract cash paid out.",
             "tier_2": f"Compute {open_bal} + {receipts} - {payments}.",
-            "tier_3": f"Closing Bank balance = {ans}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Adds receipts ({_fmt_r(receipts)}) on Debit side", "marks": 1, "editable": True},
@@ -674,7 +674,7 @@ def arch_11_capital_contribution_double_entry(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Cash entered the business bank account (Asset +), funded by the owner (Capital +).",
             "tier_2": "Asset increases on Debit (DEAD); Capital increases on Credit (CLIC).",
-            "tier_3": f"Dr Bank {_fmt_r(amt)}, Cr Capital {_fmt_r(amt)}; +A, +OE.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["debit_capital_misconception"],
     )
@@ -708,7 +708,7 @@ def arch_12_drawings_owner_withdrawal_double_entry(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Personal withdrawals by the owner are recorded in the Drawings account, never Wages or Expenses.",
             "tier_2": "Drawings increases on Debit (DEAD), decreasing OE; Bank decreases on Credit, decreasing A.",
-            "tier_3": expected,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Debit Drawings", "marks": 1, "editable": True},
@@ -745,7 +745,7 @@ def arch_13_service_fee_current_income_double_entry(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Cash increases Bank (Debit), and service fees earned go to Current Income.",
             "tier_2": "Current Income increases Owner's Equity on the Credit side (CLIC).",
-            "tier_3": f"Dr Bank, Cr Current Income; A +{_fmt_r(amt)}, OE +{_fmt_r(amt)}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["crediting_bank_on_receipt"],
     )
@@ -808,7 +808,7 @@ def arch_15_expense_payment_wages_or_telephone_double_entry(rng: random.Random) 
         hints={
             "tier_1": f"Money was paid out (Bank Credit) for an operating cost ({expense}).",
             "tier_2": "Expenses fall under DEAD (increase on Debit) and decrease Owner's Equity.",
-            "tier_3": f"Dr {expense}, Cr Bank; OE -{_fmt_r(amt)}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["crediting_expenses_when_paid"],
     )
@@ -843,7 +843,7 @@ def arch_16_asset_purchase_equipment_or_vehicle_double_entry(rng: random.Random)
         hints={
             "tier_1": f"Both {asset} and Bank are Assets.",
             "tier_2": f"One Asset increases (+{_fmt_r(amt)}) and another decreases (-{_fmt_r(amt)}); Owner's Equity does not change.",
-            "tier_3": expected,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Debit {asset}", "marks": 1, "editable": True},
@@ -887,7 +887,7 @@ def arch_17_loan_received_and_repayment_liability_entry(rng: random.Random) -> D
         hints={
             "tier_1": "Loan is a Liability (CLIC): Credit increases debt, Debit decreases debt.",
             "tier_2": "A loan does not affect Owner's Equity (not income, not expense).",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["treating_loan_as_income_or_expense"],
     )
@@ -929,7 +929,7 @@ def arch_18_owners_equity_formula_capital_profit_drawings(rng: random.Random) ->
         hints={
             "tier_1": "First find Net Profit = Income - Expenses.",
             "tier_2": "Owner's Equity = Capital + Net Profit - Drawings.",
-            "tier_3": f"Closing Owner's Equity = {ans}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Profit calculated: {_fmt_r(profit)}", "marks": 1, "editable": True},
@@ -995,7 +995,7 @@ def arch_19_accounting_equation_a_equals_oe_plus_l(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Check whether Bank increases (+A) or decreases (-A), and identify the matching contra account.",
             "tier_2": "Capital and Current Income increase OE; Expenses (Wages) decrease OE.",
-            "tier_3": sample,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"Transaction {i+1} double entry and A=OE+L signs", "marks": 5, "editable": True} for i in range(3)],
         misconception_tags=["wrong_sign_on_expense_oe_effect"],
@@ -1031,7 +1031,7 @@ def arch_20_contra_account_cross_referencing_details(rng: random.Random) -> Dict
         hints={
             "tier_1": "Never write the T-account's own heading in its Details column.",
             "tier_2": f"Write the other (contra) account affected by the {_fmt_r(amt)} transaction.",
-            "tier_3": f"Details must state: {expected_det}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["writing_self_account_in_details"],
     )
@@ -1066,7 +1066,7 @@ def arch_21_crj_total_posting_bank_and_current_income(rng: random.Random) -> Dic
         hints={
             "tier_1": "CRJ increases Bank (Debit) and records earned Income (Credit).",
             "tier_2": "Dedicated CRJ column totals are posted once at month-end.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["crj_posting_side_reversal"],
     )
@@ -1107,7 +1107,7 @@ def arch_22_cpj_total_posting_bank_and_special_columns(rng: random.Random) -> Di
         hints={
             "tier_1": "CPJ records payments, so Bank decreases (Credit).",
             "tier_2": "Expenses like Wages and Stationery increase on Debit; special column totals post at month-end.",
-            "tier_3": expected,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Month-end posting date (31 July)", "marks": 1, "editable": True},
@@ -1148,7 +1148,7 @@ def arch_23_sundry_accounts_individual_posting_dates(rng: random.Random) -> Dict
         hints={
             "tier_1": "Notice that Capital (Equity) and Rent Income (Income) are completely different T-accounts.",
             "tier_2": "Sundry entries must be posted individually on each transaction's actual day.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["posting_sundry_column_total_error"],
     )
@@ -1206,7 +1206,7 @@ def arch_24_journal_column_to_ledger_posting_rules_table(rng: random.Random) -> 
         hints={
             "tier_1": "Dedicated columns post totals at month-end; Sundry posts individual lines on transaction dates.",
             "tier_2": "CRJ Bank -> Dr; CRJ Income -> Cr; CPJ Bank -> Cr; CPJ Expenses -> Dr.",
-            "tier_3": sample,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"Rule for {selected[i][0]}", "marks": 3, "editable": True} for i in range(4)],
         misconception_tags=["posting_sundry_column_total_error", "cpj_debit_bank_error"],
@@ -1246,7 +1246,7 @@ def arch_25_reconstructing_transaction_from_ledger_posting(rng: random.Random) -
         hints={
             "tier_1": "Read the account heading, the Debit vs Credit side, and the contra account name.",
             "tier_2": f"Contra account Bank shows cash moved in ({'CRJ' if cr_l else 'CPJ'}) affecting {acc_name}.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["contra_account_interpretation_error"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},

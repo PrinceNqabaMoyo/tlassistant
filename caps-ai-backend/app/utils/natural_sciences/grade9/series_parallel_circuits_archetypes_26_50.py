@@ -307,8 +307,8 @@ def arch_27_calculating_equivalent_parallel_resistance_two_resistors(rng: random
         rng, "27", "27_calculating_equivalent_parallel_resistance_two_resistors", prompt, correct, sol, 3, "math_short",
         ["adding_parallel_resistors_directly_without_reciprocals", "forgetting_to_invert_1_over_rp"],
         "Use 1/Rp = 1/R1 + 1/R2 and remember to take the reciprocal at the end!",
-        f"Rp = ({r1} × {r2}) / ({r1} + {r2}) = {correct}.",
-        correct, diagram_spec=_svg_parallel_two_resistors(rng, v_bat, r1, r2),
+        'Recall the governing rule, relationship, or classification for series parallel circuits and write out the setup step.',
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', diagram_spec=_svg_parallel_two_resistors(rng, v_bat, r1, r2),
     )
 
 
@@ -364,7 +364,7 @@ def arch_29_parallel_circuit_fault_isolation_and_switch_control(rng: random.Rand
         ["parallel_bulbs_go_out_when_one_branch_opens_myth"],
         "Trace an unbroken loop from the battery through each bulb separately.",
         f"Only the branch with open switch {open_sw} loses current; the closed branch operates independently.",
-        correct, options=options, diagram_spec=_svg_parallel_branch_switch(rng, v_bat, open_sw),
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options, diagram_spec=_svg_parallel_branch_switch(rng, v_bat, open_sw),
     )
 
 
@@ -391,7 +391,7 @@ def arch_30_cells_in_parallel_connection_polarity_rule(rng: random.Random) -> Di
         ["wiring_cells_pos_to_neg_when_parallel_requested"],
         "Positive-to-negative chaining is series. How must terminals match in parallel?",
         "Like-to-like: (+ to +) and (- to -).",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -436,14 +436,14 @@ def arch_32_comparing_cells_in_series_vs_cells_in_parallel(rng: random.Random) -
     rng.shuffle(options)
     sol = (
         f"Step 1: Series cells add potential difference ($n \\times 1{{,}}5\\text{{ V}} = {_fmt(v_series, 1)}\\text{{ V}}$), raising current and brightness.\n"
-        "Step 2: Parallel cells keep single-cell voltage ($1{{,}}5\\text{{ V}}$) so current/brightness remain unchanged while capacity increases."
+        "Step 2: Parallel cells keep single-cell voltage ($1{,}5\\text{ V}$) so current/brightness remain unchanged while capacity increases."
     )
     return _q(
         rng, "32", "32_comparing_cells_in_series_vs_cells_in_parallel", prompt, correct, sol, 2, "mcq",
         ["confusing_cells_in_series_vs_parallel_voltage"],
         "Recall which arrangement adds voltages together and which keeps single-cell voltage.",
         "Series cells = higher voltage + brighter; Parallel cells = same voltage + longer life.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -498,7 +498,7 @@ def arch_34_voltmeter_parallel_connection_and_high_resistance(rng: random.Random
         ["connecting_voltmeter_in_series", "thinking_voltmeter_has_low_resistance"],
         "A voltmeter sits ACROSS a component without stealing current from it.",
         "Parallel connection + very high resistance.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -537,7 +537,7 @@ def arch_35_meter_misconnection_ammeter_parallel_vs_voltmeter_series(rng: random
         rng, "35", "35_meter_misconnection_ammeter_parallel_vs_voltmeter_series", prompt, correct, sol, 2, "mcq",
         ["ignoring_short_circuit_from_parallel_ammeter", "ignoring_open_circuit_from_series_voltmeter"],
         "Check the internal resistance of the misplaced meter: does ~0 Ω short out the branch, or does ~infinite Ω block the loop?",
-        correct, correct, options=options,
+        'Recall the governing rule, relationship, or classification for series parallel circuits and write out the setup step.', 'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -566,7 +566,7 @@ def arch_36_mixed_series_parallel_circuit_bulb_brightness_ranking(rng: random.Ra
         ["thinking_parallel_branches_get_full_main_current_in_mixed_circuit"],
         "Trace how the total current through Bulb A divides when it reaches the parallel junction for B and C.",
         "IA = IB + IC, and IB = IC for identical bulbs; therefore A > B = C.",
-        correct, options=options, diagram_spec=_svg_mixed_abc(rng, v_bat, switch_open=False),
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options, diagram_spec=_svg_mixed_abc(rng, v_bat, switch_open=False),
     )
 
 
@@ -594,7 +594,7 @@ def arch_37_mixed_circuit_switch_opened_brightness_reanalysis(rng: random.Random
         ["thinking_opening_parallel_branch_decreases_resistance"],
         "When branch C opens, does removing a parallel path make total resistance larger or smaller?",
         "Removing a parallel branch increases total resistance, reducing total current; A and B become a pure series pair.",
-        correct, options=options, diagram_spec=_svg_mixed_abc(rng, v_bat, switch_open=True),
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options, diagram_spec=_svg_mixed_abc(rng, v_bat, switch_open=True),
     )
 
 
@@ -656,7 +656,7 @@ def arch_39_series_vs_parallel_comprehensive_comparison(rng: random.Random) -> D
         rng, "39", "39_series_vs_parallel_comprehensive_comparison", prompt, correct, sol, 2, "mcq",
         ["reversing_series_and_parallel_comparison_rules"],
         "Check each claim against the single-loop vs multi-branch definitions.",
-        correct, correct, options=options,
+        'Recall the governing rule, relationship, or classification for series parallel circuits and write out the setup step.', 'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -743,7 +743,7 @@ def arch_42_copper_conducting_wires_vs_nichrome_elements_application(rng: random
         rng, "42", "42_copper_conducting_wires_vs_nichrome_elements_application", prompt, correct, sol, 2, "mcq",
         ["confusing_conductor_vs_heating_element_material"],
         "Should this application transfer current with minimal heat loss, or intentionally generate heat?",
-        correct, correct, options=options,
+        'Recall the governing rule, relationship, or classification for series parallel circuits and write out the setup step.', 'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -772,7 +772,7 @@ def arch_43_output_devices_classification_and_energy_conversions(rng: random.Ran
         rng, "43", "43_output_devices_classification_and_energy_conversions", prompt, correct, sol, 2, "mcq",
         ["misidentifying_output_device_useful_energy"],
         "Ask what useful job the output device is designed to perform.",
-        correct, correct, options=options,
+        'Recall the governing rule, relationship, or classification for series parallel circuits and write out the setup step.', correct, options=options,
     )
 
 
@@ -799,7 +799,7 @@ def arch_44_led_advantages_over_incandescent_filament_bulbs(rng: random.Random) 
         ["thinking_leds_use_filaments_and_waste_more_heat"],
         "Does an LED rely on heating a metal filament white-hot like an incandescent bulb?",
         "No filament -> longer lifespan, much less wasted heat, higher efficiency.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -829,8 +829,8 @@ def arch_45_sankey_diagram_energy_conservation_missing_value(rng: random.Random)
         rng, "45", "45_sankey_diagram_energy_conservation_missing_value", prompt, correct, sol, 2, "math_short",
         ["forgetting_energy_conservation_in_sankey_diagram"],
         "Total input energy must equal the sum of useful and wasted output energies.",
-        f"{e_in} J - {e_useful} J = {e_wasted} J.",
-        correct, diagram_spec=_svg_sankey_single(rng, dev_name, e_in, e_useful, u_lbl, w_lbl),
+        'Recall the governing rule, relationship, or classification for series parallel circuits and write out the setup step.',
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', diagram_spec=_svg_sankey_single(rng, dev_name, e_in, e_useful, u_lbl, w_lbl),
     )
 
 
@@ -859,7 +859,7 @@ def arch_46_sankey_diagram_proportional_arrow_width_interpretation(rng: random.R
         ["ignoring_arrow_width_proportionality_in_sankey"],
         "Compare the width of the Light and Heat bands against the Input band.",
         "Width is proportional to joules of energy; the filament bulb's Heat band is far thicker.",
-        correct, options=options, diagram_spec=_svg_sankey_compare(rng, e_in, led_u, fil_u),
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options, diagram_spec=_svg_sankey_compare(rng, e_in, led_u, fil_u),
     )
 
 
@@ -887,8 +887,8 @@ def arch_47_calculating_energy_efficiency_percentage_led_vs_filament(rng: random
         rng, "47", "47_calculating_energy_efficiency_percentage_led_vs_filament", prompt, correct, sol, 3, "math_short",
         ["dividing_wasted_energy_instead_of_useful_energy_for_efficiency"],
         "Divide USEFUL output energy (light) by total input energy, then multiply by 100%.",
-        f"({e_u} / {e_in}) × 100% = {eff}%.",
-        correct, diagram_spec=_svg_sankey_compare(rng, e_in, int(0.75 * e_in), int(0.20 * e_in)),
+        'Recall the governing rule, relationship, or classification for series parallel circuits and write out the setup step.',
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', diagram_spec=_svg_sankey_compare(rng, e_in, int(0.75 * e_in), int(0.20 * e_in)),
     )
 
 
@@ -945,7 +945,7 @@ def arch_49_history_of_electricity_ampere_ohm_faraday_tesla(rng: random.Random) 
         rng, "49", "49_history_of_electricity_ampere_ohm_faraday_tesla", prompt, correct, sol, 2, "mcq",
         ["confusing_electrical_units_and_pioneers"],
         "Check whether the scientist's name matches an electrical unit (A, Ω, V) or a generator/induction breakthrough.",
-        correct, correct, options=options,
+        'Recall the governing rule, relationship, or classification for series parallel circuits and write out the setup step.', 'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 

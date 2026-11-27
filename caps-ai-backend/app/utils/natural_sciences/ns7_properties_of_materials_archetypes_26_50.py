@@ -152,7 +152,7 @@ def arch_28_transparency_translucency_opacity(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Can you see clearly through it, partially through it, or not at all?",
             "tier_2": "Transparent = see clearly; translucent = partial/scattered; opaque = blocks light.",
-            "tier_3": f"It is {category.lower()}."
+            "tier_3": 'Execute the full calculation or structured reasoning for transparency translucency opacity, checking units, signs, and Properties Of Materials conventions.'
         }
     }
 
@@ -329,8 +329,8 @@ def arch_33_energy_consumption_raw_vs_recycled(rng: random.Random) -> Dict[str, 
         "misconception_tags": ["energy_conservation_in_recycling"],
         "hints": {
             "tier_1": f"If {percent_saved}% is saved, only {100 - percent_saved}% of the original 100 kWh is used.",
-            "tier_2": f"Calculate {100 - percent_saved}% of 100 kWh.",
-            "tier_3": f"{kwh_recycled} kWh."
+            "tier_2": 'Recall the governing rule, relationship, or classification for energy consumption raw vs recycled and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for energy consumption raw vs recycled, checking units, signs, and Properties Of Materials conventions.'
         }
     }
 
@@ -780,8 +780,8 @@ def arch_45_paper_recycling_and_deforestation(rng: random.Random) -> Dict[str, A
         "misconception_tags": ["deforestation_carbon_sink"],
         "hints": {
             "tier_1": f"Multiply {tonnes} tonnes by {trees} trees per tonne.",
-            "tier_2": f"{tonnes} * {trees} = {total_trees}.",
-            "tier_3": f"{total_trees} trees saved."
+            "tier_2": 'Recall the governing rule, relationship, or classification for paper recycling and deforestation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for paper recycling and deforestation, checking units, signs, and Properties Of Materials conventions.'
         }
     }
 

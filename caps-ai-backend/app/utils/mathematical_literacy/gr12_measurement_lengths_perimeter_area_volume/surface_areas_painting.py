@@ -44,8 +44,8 @@ def gen_subskill_17(r: random.Random) -> Dict[str, Any]:
         f"4. Total Surface Area = {2 * l * w} + {2 * l * h} + {2 * w * h} = {correct_ans}."
     )
     t1 = f"Calculate the three face pairs: ({l}×{w}), ({l}×{h}), and ({w}×{h})."
-    t2 = f"Sum the three face areas: {l*w} + {l*h} + {w*h} = {l*w + l*h + w*h} cm²."
-    t3 = f"Multiply by 2: 2 × {l*w + l*h + w*h} = {correct_ans}."
+    t2 = f"Evaluate Sum the three face areas: {l*w} + {l*h} + {w*h} carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -92,8 +92,8 @@ def gen_subskill_18(r: random.Random) -> Dict[str, Any]:
         f"4. Total interior surface area = {_fmt(floor_area)} + {_fmt(2 * l * d)} + {_fmt(2 * w * d)} = {correct_ans}."
     )
     t1 = f"Calculate the floor: {l} × {w} = {floor_area} m²."
-    t2 = f"Calculate the 4 walls: 2×({l}×{d}) + 2×({w}×{d}) = {walls_area} m²."
-    t3 = f"Sum floor and walls: {floor_area} + {walls_area} = {correct_ans}."
+    t2 = f"Evaluate Calculate the 4 walls: 2×({l}×{d}) + 2×({w}×{d}) carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -137,7 +137,7 @@ def gen_subskill_19(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate the 2 circular ends: 2 × 3,142 × ({radius})²."
     t2 = f"Calculate the curved wall: 2 × 3,142 × {radius} × {height}."
-    t3 = f"Sum both components: {circular_ends:.3f} + {curved_surface:.3f} = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -178,7 +178,7 @@ def gen_subskill_20(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Multiply π (3,142) by diameter ({_fmt(diameter)} m) and length ({_fmt(length)} m)."
     t2 = f"Calculation: 3,142 × {diameter} × {length}."
-    t3 = f"Curved area = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -231,7 +231,7 @@ def gen_subskill_21(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate gross wall area: 2 × ({room_l} + {room_w}) × {room_h} = {_fmt(gross_walls)} m²."
     t2 = f"Subtract door (2,0 m²) and window (1,8 m²): {_fmt(gross_walls)} - 3,8."
-    t3 = f"Net area = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -272,7 +272,7 @@ def gen_subskill_22(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Multiply the wall area ({_fmt(wall_area)} m²) by 2 coats = {_fmt(total_coverage)} m²."
     t2 = f"Divide the total coverage ({_fmt(total_coverage)} m²) by the spread rate (8 m²/L)."
-    t3 = f"Litres needed = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -326,7 +326,7 @@ def gen_subskill_23(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Compare buying two 5 L tins plus individual 1 L tins versus buying three 5 L tins."
     t2 = f"Calculate the total cost of each viable combination."
-    t3 = f"Cheapest cost = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -369,7 +369,7 @@ def gen_subskill_24(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Subtract the 15 cm overlap from 85 cm to find the effective width ({effective_sheet_width_cm} cm)."
     t2 = f"Divide the roof length ({int(roof_length_cm)} cm) by the effective width ({effective_sheet_width_cm} cm)."
-    t3 = f"Round up to the next whole sheet: {sheets_needed} sheets."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

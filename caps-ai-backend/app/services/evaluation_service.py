@@ -618,7 +618,7 @@ def _clean_latex_for_sympy(s: Any) -> str:
     txt = re.sub(r"(\d+)\s*\\frac\{([^}]*)\}\{([^}]*)\}", r"(\1+(\2)/(\3))", txt)
     txt = re.sub(r"\\frac\{([^}]*)\}\{([^}]*)\}", r"((\1)/(\2))", txt)
     txt = txt.replace("\\times", "*").replace("\\div", "/").replace("\\cdot", "*")
-    txt = txt.replace("^", "**")
+    txt = txt.replace("^", "**").replace("{", "(").replace("}", ")")
     m = re.match(r"^[a-zA-Z]\s*=\s*(.*)", txt)
     if m:
         txt = m.group(1).strip()
@@ -642,7 +642,7 @@ def _check_algebraic_equivalence(ans: Any, corr: Any) -> bool:
         tf = standard_transformations + (implicit_multiplication_application, convert_xor)
         e_ans = parse_expr(c_ans, transformations=tf)
         e_corr = parse_expr(c_corr, transformations=tf)
-        return bool(sp.simplify(e_ans - e_corr) == 0)
+        return bool(sp.simplify(sp.nsimplify(e_ans) - sp.nsimplify(e_corr)) == 0)
     except Exception:
         return False
 
@@ -705,7 +705,9 @@ async def _grade_typed(question: Dict[str, Any], answer: Any) -> Dict[str, Any]:
 
     # 0. Multi-part / Sub-part Question Grading
     sub_parts = question.get('sub_parts')
-    if isinstance(sub_parts, list) and len(sub_parts) > 1:
+    norm_ans_pre = _normalize_math_latex_str(ans_str)
+    norm_corr_pre = _normalize_math_latex_str(correct)
+    if isinstance(sub_parts, list) and len(sub_parts) > 1 and not (isinstance(answer, str) and norm_corr_pre and norm_ans_pre == norm_corr_pre):
         student_parts = []
         if isinstance(answer, dict) and "parts" in answer and isinstance(answer["parts"], list):
             student_parts = [str(p).strip() for p in answer["parts"]]
@@ -713,7 +715,9 @@ async def _grade_typed(question: Dict[str, Any], answer: Any) -> Dict[str, Any]:
             student_parts = [str(p).strip() for p in answer]
         elif isinstance(ans_str, str) and (";" in ans_str or "," in ans_str):
             sep = ";" if ";" in ans_str else ","
-            student_parts = [s.strip() for s in ans_str.split(sep)]
+            cand_parts = [s.strip() for s in ans_str.split(sep)]
+            if len(cand_parts) == len(sub_parts):
+                student_parts = cand_parts
 
         if student_parts:
             earned_marks = 0
@@ -1119,9 +1123,15 @@ async def _grade_rubric(question: Dict[str, Any], answer: Any) -> Dict[str, Any]
     student_words = re.findall(r'[a-zA-Z0-9_\-]+', student_corpus)
     student_stems = {_stem_word(w) for w in student_words if len(w) >= 3}
 
-    # Direct match with expected_answer grants full marks
-    exp_ans_str = str(question.get('expected_answer') or question.get('ideal_answer') or '').strip().lower()
-    if exp_ans_str and len(exp_ans_str) >= 3 and exp_ans_str in student_corpus:
+    # Direct match with expected_answer or correct_answer grants full marks
+    ans_candidates = [
+        str(question.get(k) or '').strip().lower()
+        for k in ('expected_answer', 'correct_answer', 'ideal_answer')
+    ]
+    if any(
+        cand and (student_corpus == cand or (len(cand) >= 3 and cand in student_corpus))
+        for cand in ans_candidates
+    ):
         raw_mps = question.get('marking_schema', {}).get('marking_points') or []
         return {
             "is_correct": True,
@@ -1353,6 +1363,145 @@ async def _grade_teacher_custom_stepwise(question: Dict[str, Any], answer: Any) 
 #                         SINGLE QUESTION DISPATCHER
 # ---------------------------------------------------------------------------
 
+def _build_marking_breakdown(
+    question: Dict[str, Any],
+    answer: Any,
+    res: Dict[str, Any],
+) -> Tuple[List[Dict[str, Any]], float]:
+    """
+    Constructs a unified per-step / per-marking-point breakdown ([M]/[A]/[CA])
+    and evaluates intermediate working steps for genuine partial-mark credit.
+    Returns (breakdown_list, computed_step_score).
+    """
+    max_score = float(res.get("max_score") or question.get("marks") or 1)
+    current_score = float(res.get("score") or 0)
+
+    # Extract raw marking points from marking_schema, marking_scheme, or canonical steps
+    schema = question.get("marking_schema") or {}
+    raw_points = (
+        (schema.get("marking_points") if isinstance(schema, dict) else None)
+        or question.get("marking_scheme")
+        or []
+    )
+
+    # Normalize student answer text across strings, dicts, or multi-step lists
+    if isinstance(answer, dict):
+        steps_list = answer.get("steps") if isinstance(answer.get("steps"), list) else []
+        base_str = str(
+            answer.get("working")
+            or answer.get("answer")
+            or answer.get("value")
+            or answer.get("math_input")
+            or ""
+        )
+        student_text = "\n".join([str(s) for s in steps_list if s] + ([base_str] if base_str else []))
+    elif isinstance(answer, list):
+        student_text = "\n".join(str(x) for x in answer if x is not None)
+    else:
+        student_text = str(answer or "")
+
+    student_lower = student_text.lower()
+    student_compact = re.sub(r"[^a-z0-9\.\-]", "", student_lower)
+    student_nums = _extract_numbers_from_expr(student_text)
+    is_full_credit = max_score > 0 and current_score >= max_score - 1e-6
+
+    breakdown: List[Dict[str, Any]] = []
+    if isinstance(raw_points, list) and len(raw_points) > 0:
+        total_pt_marks = sum(float(p.get("marks") or 1) for p in raw_points if isinstance(p, dict))
+        scale = (max_score / total_pt_marks) if total_pt_marks > 0 else 1.0
+        awarded_total = 0.0
+
+        for idx, pt in enumerate(raw_points):
+            if not isinstance(pt, dict):
+                continue
+            pt_id = str(pt.get("id") or f"mp{idx + 1}")
+            label = str(pt.get("desc") or pt.get("point") or pt.get("criterion") or f"Step {idx + 1}")
+            pt_max = round(float(pt.get("marks") or 1) * scale, 1)
+            mark_type = str(
+                pt.get("mark_type")
+                or pt.get("type")
+                or ("A" if idx == len(raw_points) - 1 else "M")
+            ).upper()
+            if mark_type not in ("M", "A", "CA"):
+                mark_type = "A" if idx == len(raw_points) - 1 else "M"
+
+            if is_full_credit:
+                earned = pt_max
+                status = "full"
+                fb = "Criterion satisfied."
+            else:
+                matched = False
+                target_val = str(pt.get("target_val") or pt.get("expected") or "").strip()
+                if target_val:
+                    t_num = _safe_eval_expr(target_val)
+                    if t_num is not None:
+                        if mark_type == "A":
+                            # Final accuracy mark must match the student's final line/value
+                            final_line = student_text.strip().splitlines()[-1] if student_text.strip() else ""
+                            final_nums = _extract_numbers_from_expr(final_line)
+                            matched = any(_numbers_close(sn, t_num, tol=0.1) for sn in final_nums)
+                        else:
+                            matched = any(_numbers_close(sn, t_num, tol=0.1) for sn in student_nums)
+                    elif target_val.lower() in student_lower:
+                        matched = True
+                else:
+                    if mark_type != "A":
+                        # Check formula/numeric tokens embedded in the marking point label
+                        pt_nums = _extract_numbers_from_expr(label)
+                        if pt_nums and any(
+                            any(_numbers_close(sn, pn, tol=0.1) for sn in student_nums)
+                            for pn in pt_nums
+                        ):
+                            matched = True
+
+                    if not matched and mark_type != "A":
+                        # Keyword/conceptual overlap for non-numeric criteria
+                        stop = {"the", "and", "for", "with", "from", "step", "point", "correct", "value", "final", "answer"}
+                        tokens = [
+                            t for t in re.findall(r"[a-z0-9_]+", label.lower())
+                            if len(t) > 3 and t not in stop
+                        ]
+                        if tokens:
+                            hits = sum(1 for t in tokens if t in student_lower or t in student_compact)
+                            if hits >= max(1, (len(tokens) + 1) // 2):
+                                matched = True
+
+                if matched:
+                    earned = pt_max
+                    status = "full"
+                    fb = f"{mark_type} mark awarded for matching working step."
+                else:
+                    earned = 0.0
+                    status = "missed"
+                    fb = f"Missing or incorrect step: {label}"
+
+            awarded_total += earned
+            breakdown.append({
+                "id": pt_id,
+                "label": label,
+                "earned_marks": earned,
+                "max_marks": pt_max,
+                "mark_type": mark_type,
+                "status": status,
+                "feedback": fb,
+            })
+
+        return breakdown, round(min(max_score, awarded_total), 1)
+
+    # Fallback single-point breakdown when no marking_points array exists
+    status = "full" if is_full_credit else ("partial" if current_score > 0 else "missed")
+    breakdown.append({
+        "id": "mp1",
+        "label": "Overall procedural & final accuracy",
+        "earned_marks": round(current_score, 1),
+        "max_marks": round(max_score, 1),
+        "mark_type": "A",
+        "status": status,
+        "feedback": str(res.get("feedback") or ""),
+    })
+    return breakdown, round(current_score, 1)
+
+
 async def _grade_single_question(question: Dict[str, Any], answer: Any) -> Dict[str, Any]:
     """Route a question to the appropriate grading function."""
     q_type = str(question.get('question_type') or '').strip().lower()
@@ -1404,6 +1553,21 @@ async def _grade_single_question(question: Dict[str, Any], answer: Any) -> Dict[
             res['score'] = max(1, r_max // 2)
             res['is_correct'] = False
             res.setdefault('misconception_tag', misconception)
+
+    breakdown, step_score = _build_marking_breakdown(question, answer, res)
+    r_max = float(res.get('max_score') or max_score)
+    r_score = float(res.get('score') or 0)
+    # Award genuine partial method marks for multi-mark non-MCQ questions when intermediate steps matched
+    is_mcq_q = q_type == 'mcq' or sol_type == 'mcq' or (isinstance(question.get('options'), list) and len(question.get('options')) > 0)
+    if not is_mcq_q and r_max >= 2 and r_score == 0 and 0 < step_score < r_max:
+        res['score'] = step_score
+        res['is_correct'] = False
+        res['feedback'] = f"Partial method credit awarded ({step_score} / {r_max} marks). Review missed step(s) below."
+        r_score = step_score
+
+    res['earned_marks'] = round(r_score, 1)
+    res['max_marks'] = round(r_max, 1)
+    res['marking_breakdown'] = breakdown
 
     return res
 

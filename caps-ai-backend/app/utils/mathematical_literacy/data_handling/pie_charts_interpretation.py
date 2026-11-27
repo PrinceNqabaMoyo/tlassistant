@@ -57,8 +57,8 @@ def _gen_data_pie_sector_angle_from_percentage(r: random.Random) -> Dict[str, An
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide {pct} by 100 and multiply by 360°.",
-        tier_2_hint=f"({pct} ÷ 100) × 360° = {_fmt(angle)}°.",
-        tier_3_hint=f"Sector angle = {_fmt(angle)}°.",
+        tier_2_hint=f"Evaluate ({pct} ÷ 100) × 360° carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=pie_diag,
     )
 
@@ -86,8 +86,8 @@ def _gen_data_pie_percentage_from_sector_degrees(r: random.Random) -> Dict[str, 
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide {angle}° by 360° and multiply by 100.",
-        tier_2_hint=f"({angle} ÷ 360) × 100 = {_fmt(pct)}%.",
-        tier_3_hint=f"Percentage = {_fmt(pct)}%.",
+        tier_2_hint=f"Evaluate ({angle} ÷ 360) × 100 carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -114,8 +114,8 @@ def _gen_data_pie_frequency_from_sector_angle(r: random.Random) -> Dict[str, Any
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide {angle}° by 360°, then multiply by {total_learners}.",
-        tier_2_hint=f"({angle} ÷ 360) × {total_learners} = {count}.",
-        tier_3_hint=f"Frequency = {count} learners.",
+        tier_2_hint=f"Evaluate ({angle} ÷ 360) × {total_learners} carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -153,7 +153,7 @@ def _gen_data_pie_total_dataset_from_sector_value(r: random.Random) -> Dict[str,
         s1, s2, s3, r,
         tier_1_hint=f"If {pct}% equals {sector_value}, find 1% by dividing {sector_value} by {pct}.",
         tier_2_hint=f"Multiply by 100 to get 100%: ({sector_value} ÷ {pct}) × 100.",
-        tier_3_hint=f"Total = {grand_total} households.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=diagram_spec,
     )
 
@@ -176,7 +176,7 @@ def _gen_data_pie_total_dataset_from_sector_value(r: random.Random) -> Dict[str,
         s1, s2, s3, r,
         tier_1_hint=f"If {pct}% equals {sector_value}, find 1% by dividing {sector_value} by {pct}.",
         tier_2_hint=f"Multiply by 100 to get 100%: ({sector_value} ÷ {pct}) × 100.",
-        tier_3_hint=f"Total = {grand_total} households.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -208,9 +208,9 @@ def _gen_data_scatter_correlation_pattern_interpretation(r: random.Random) -> Di
     ans = f"{correct_corr} — {explanation}"
     opts = [
         f"{correct_corr} — {explanation}",
-        "Inverse parabolic correlation with zero trendline.",
-        "Constant horizontal correlation.",
-        "Undetermined categorical correlation.",
+        "Inverse parabolic correlation — As the horizontal variable increases, values first decrease and then rise symmetrically along a curve.",
+        "Constant horizontal correlation — Every increase in the horizontal variable produces an identical fixed percentage increase on the vertical axis.",
+        "Undetermined categorical correlation — Scatter plots can only display qualitative text categories and cannot show numerical relationships.",
     ]
 
     s1 = f"Identify the direction of association: Positive (both variables increase together), Negative (one increases as other decreases), or Zero (scattered dots with no trend)."
@@ -225,7 +225,7 @@ def _gen_data_scatter_correlation_pattern_interpretation(r: random.Random) -> Di
         custom_options=opts,
         tier_1_hint="Do the two variables increase together, or does one go down as the other goes up?",
         tier_2_hint=f"Consider the real-world connection in '{ctx}'.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -253,8 +253,8 @@ def _gen_data_scatter_line_of_best_fit_estimation(r: random.Random) -> Dict[str,
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Multiply {_fmt(m)} by {_fmt(hours)}, then add {_fmt(c)}.",
-        tier_2_hint=f"({_fmt(m)} × {_fmt(hours)}) + {_fmt(c)} = {_fmt(m * hours + c)}.",
-        tier_3_hint=f"Predicted mark = {predicted_mark}%.",
+        tier_2_hint=f"Evaluate ({_fmt(m)} × {_fmt(hours)}) + {_fmt(c)} carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -302,7 +302,7 @@ def _gen_data_misleading_pie_chart_3d_perspective(r: random.Random) -> Dict[str,
         custom_options=opts,
         tier_1_hint="How does the 3D angle affect the way slices look to your eye?",
         tier_2_hint="The front slice looks bigger because of 3D perspective, even though its percentage is smaller.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=diagram_spec,
     )
 
@@ -318,7 +318,7 @@ def _gen_data_misleading_pie_chart_3d_perspective(r: random.Random) -> Dict[str,
         custom_options=opts,
         tier_1_hint="How does the 3D angle affect the way slices look to your eye?",
         tier_2_hint="The front slice looks bigger because of 3D perspective, even though its percentage is smaller.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -363,7 +363,7 @@ def _gen_data_stats_sa_census_demographics_interpretation(r: random.Random) -> D
         s1, s2, s3, r,
         tier_1_hint=f"Which category has the highest bar/percentage? Piped tap water ({_fmt(piped_water_pct)}%).",
         tier_2_hint=f"Find {_fmt(rain_tank_pct)}% of 1 500 000: ({_fmt(rain_tank_pct)} ÷ 100) × 1 500 000.",
-        tier_3_hint=f"{ans}.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=diagram_spec,
     )
 
@@ -395,7 +395,7 @@ def _gen_data_stats_sa_census_demographics_interpretation(r: random.Random) -> D
         s1, s2, s3, r,
         tier_1_hint=f"Find the largest percentage in the table for the modal source.",
         tier_2_hint=f"Multiply {_fmt(rain_tank_pct)}% by 1 500 000 households.",
-        tier_3_hint=f"{ans}.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -444,5 +444,5 @@ def _gen_data_summary_statistics_measure_selection(r: random.Random) -> Dict[str
         custom_options=opts,
         tier_1_hint="Consider what the manager/analyst is trying to achieve with the number.",
         tier_2_hint=f"Read the specific context carefully: '{scenario_desc}'.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )

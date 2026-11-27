@@ -18,7 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple
 def _svg_wrap(inner: str, width: int = 400, height: int = 240) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">'
+        f'width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">'
         f'{inner}'
         f'</svg>'
     )
@@ -47,7 +47,7 @@ def draw_number_line_svg(
         return pad_x + ((v - min_val) / span) * drawable_w
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color: #ffffff; max-width: 600px; margin: auto; display: block;">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color: #ffffff; max-width: 600px; margin: auto; display: block;">',
         '<defs>',
         '  <marker id="arrowRight" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">',
         '    <path d="M 1 1 L 7 4 L 1 7 Z" fill="#0f172a" />',
@@ -128,7 +128,7 @@ def draw_thermometer_svg(
     liquid_top_y = stem_bot_y - t_ratio * (stem_bot_y - stem_top_y)
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color: #ffffff; max-width: 220px; margin: auto; display: block;">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color: #ffffff; max-width: 220px; margin: auto; display: block;">',
         '<defs>',
         '  <linearGradient id="mercuryGrad" x1="0%" y1="0%" x2="100%" y2="0%">',
         '    <stop offset="0%" stop-color="#ef4444" /><stop offset="50%" stop-color="#dc2626" /><stop offset="100%" stop-color="#b91c1c" />',
@@ -195,7 +195,7 @@ def draw_cartesian_plane_svg(
 
     entropy_comment = f"<!-- s:{seed} -->\n" if seed is not None else ""
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">',
         entropy_comment,
         '<defs>',
         '  <marker id="arrG" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 1 1 L 5 3 L 1 5 Z" fill="#1e293b"/></marker>',
@@ -498,7 +498,7 @@ def draw_bar_chart_svg(
 
     entropy_comment = f"<!-- s:{seed} -->\n" if seed is not None else ""
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
         entropy_comment,
     ]
     if title:
@@ -554,7 +554,7 @@ def draw_histogram_svg(
 
     entropy_comment = f"<!-- s:{seed} -->\n" if seed is not None else ""
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
         entropy_comment,
     ]
     if title:
@@ -602,7 +602,7 @@ def draw_pie_chart_svg(
 
     entropy_comment = f"<!-- s:{seed} -->\n" if seed is not None else ""
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
         entropy_comment,
     ]
     if title:
@@ -652,7 +652,7 @@ def draw_probability_spinner_svg(
     angle_step = 360 / n if n > 0 else 360
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">',
         '<defs>',
         '  <marker id="spinArr" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 1 1 L 5 3 L 1 5 Z" fill="#dc2626"/></marker>',
         '</defs>',
@@ -701,7 +701,7 @@ def draw_dot_pattern_stages_svg(
     col_w = width / n_stages
     entropy_comment = f"<!-- s:{seed} -->\n" if seed is not None else ""
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">',
         entropy_comment,
     ]
 
@@ -754,7 +754,7 @@ def draw_elevation_profile_svg(
     zero_y = elev_to_y(0)
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color: #ffffff; max-width: 440px; margin: auto; display: block;">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color: #ffffff; max-width: 440px; margin: auto; display: block;">',
         '<defs>',
         '  <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">',
         '    <stop offset="0%" stop-color="#e0f2fe" />',
@@ -808,7 +808,7 @@ def draw_real_world_line_graph_svg(
 
     entropy_comment = f"<!-- s:{seed} -->\n" if seed is not None else ""
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
         entropy_comment,
         '<defs>\n',
         '  <marker id="arrRW" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 1 1 L 5 3 L 1 5 Z" fill="#1e293b"/></marker>\n',
@@ -880,7 +880,7 @@ def draw_matchstick_pattern_svg(
     col_w = width / stages
     entropy_comment = f"<!-- s:{seed} -->\n" if seed is not None else ""
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color: #ffffff; max-width: {width}px; margin: auto; display: block;">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color: #ffffff; max-width: {width}px; margin: auto; display: block;">',
         entropy_comment,
     ]
 
@@ -971,7 +971,7 @@ def draw_decimal_number_line_svg(
 
     entropy_comment = f"<!-- s:{seed} -->\n" if seed is not None else ""
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color: #ffffff; max-width: 600px; margin: auto; display: block;">\n',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color: #ffffff; max-width: 600px; margin: auto; display: block;">\n',
         entropy_comment,
         '<defs>\n',
         '  <marker id="arrowRightDec" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">\n',

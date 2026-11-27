@@ -107,7 +107,7 @@ def _build_02_zero_exponent_law_numerical(r: random.Random, difficulty: str = "m
 
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Evaluate: }} {prompt}",
+        prompt_latex=f"\\text{{Evaluate the exponential expression: }} {prompt}",
         answer_expr=ans,
         answer_mode="value",
         answer_latex=str(ans),
@@ -315,7 +315,7 @@ def _build_07_product_rule_same_base_algebraic(r: random.Random, difficulty: str
 
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} {prompt}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} {prompt}",
         answer_expr=ans,
         answer_mode="expression",
         marks=2,
@@ -380,7 +380,7 @@ def _build_09_quotient_rule_same_base_algebraic(r: random.Random, difficulty: st
 
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\dfrac{{{c_num}x^{{{m_val}}}}}{{{c_den}x^{{{n_val}}}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\dfrac{{{c_num}x^{{{m_val}}}}}{{{c_den}x^{{{n_val}}}}}",
         answer_expr=ans,
         answer_mode="expression",
         marks=2,
@@ -410,7 +410,7 @@ def _build_10_power_of_a_power_rule(r: random.Random, difficulty: str = "medium"
 
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} (x^{{{m_val}}})^{{{n_val}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} (x^{{{m_val}}})^{{{n_val}}}",
         answer_expr=ans,
         answer_mode="expression",
         marks=1,
@@ -440,7 +440,7 @@ def _build_11_power_of_a_product_rule(r: random.Random, difficulty: str = "mediu
 
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} ({c}x^{{{m_val}}})^{{{p_out}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} ({c}x^{{{m_val}}})^{{{p_out}}}",
         answer_expr=ans,
         answer_mode="expression",
         marks=2,
@@ -470,7 +470,7 @@ def _build_12_power_of_a_quotient_rule(r: random.Random, difficulty: str = "medi
 
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\left(\\dfrac{{{c_top}x}}{{{c_bot}y}}\\right)^{{{p}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\left(\\dfrac{{{c_top}x}}{{{c_bot}y}}\\right)^{{{p}}}",
         answer_expr=ans,
         answer_mode="expression",
         marks=2,
@@ -702,7 +702,7 @@ def _build_17_prime_base_algebraic_exponents_single_var(r: random.Random, diffic
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} {prompt}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} {prompt}",
         answer_expr=sp.Integer(ans_val),
         answer_mode="value",
         answer_latex=str(ans_val),
@@ -752,7 +752,7 @@ def _build_18_prime_base_algebraic_exponents_two_bases(r: random.Random, difficu
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} {prompt}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} {prompt}",
         answer_expr=ans_frac,
         answer_mode="expression",
         answer_latex=ans_latex,
@@ -801,7 +801,7 @@ def _build_19_prime_base_with_fractional_composite_bases(r: random.Random, diffi
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} {prompt}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} {prompt}",
         answer_expr=sp.Integer(ans_val),
         answer_mode="value",
         answer_latex=str(ans_val),
@@ -848,7 +848,7 @@ def _build_20_factorise_common_power_two_terms(r: random.Random, difficulty: str
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} {prompt}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} {prompt}",
         answer_expr=sp.Integer(ans_val),
         answer_mode="value",
         answer_latex=str(ans_val),
@@ -894,7 +894,7 @@ def _build_21_factorise_common_power_subtraction(r: random.Random, difficulty: s
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} {prompt}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} {prompt}",
         answer_expr=sp.Integer(ans_val),
         answer_mode="value",
         answer_latex=str(ans_val),
@@ -950,7 +950,7 @@ def _build_22_factorise_common_power_both_numerator_denominator(r: random.Random
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} {prompt}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} {prompt}",
         answer_expr=ans_frac,
         answer_mode="expression",
         answer_latex=ans_latex,
@@ -998,7 +998,7 @@ def _build_23_factorise_common_power_with_negative_exponents(r: random.Random, d
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} {prompt}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} {prompt}",
         answer_expr=ans_frac,
         answer_mode="expression",
         answer_latex=ans_latex,
@@ -1047,7 +1047,7 @@ def _build_24_factorise_exponential_difference_of_squares(r: random.Random, diff
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} {prompt}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} {prompt}",
         answer_expr=ans_expr,
         answer_mode="expression",
         answer_latex=ans_expr,
@@ -1098,7 +1098,7 @@ def _build_25_factorise_exponential_trinomial_cancel(r: random.Random, difficult
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} {prompt}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} {prompt}",
         answer_expr=ans_expr,
         answer_mode="expression",
         answer_latex=ans_expr,

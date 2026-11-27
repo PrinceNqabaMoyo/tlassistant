@@ -83,7 +83,7 @@ export function extractEmbeddedMcqOptions(question) {
     return null;
 }
 
-const MathAnswerArea = ({ question, topic, onCheck, result, busy = false, hideStimulusDiagram = false }) => {
+const MathAnswerArea = ({ question, topic, onCheck, result, busy = false, hideStimulusDiagram = false, hideResultBanner = false }) => {
     const rawType = String(question?.question_type || '').toLowerCase();
     const embeddedOptions = React.useMemo(() => extractEmbeddedMcqOptions(question), [question]);
     const qType = (rawType === 'mcq' || (Array.isArray(embeddedOptions) && embeddedOptions.length > 0))
@@ -551,7 +551,7 @@ const MathAnswerArea = ({ question, topic, onCheck, result, busy = false, hideSt
 
             {/* Keypad (hidden for MCQ, diagram-select, and pure English word classification answers) */}
             {qType !== 'mcq' && qType !== 'diagram_select' && !isPureWordResponse && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 max-w-full overflow-x-auto">
                     <MathKeypad topic={topic} onInsert={handleInsert} disabled={busy} />
                 </div>
             )}
@@ -568,7 +568,7 @@ const MathAnswerArea = ({ question, topic, onCheck, result, busy = false, hideSt
                     <CheckCircle2 className="h-4 w-4" />
                     {busy ? 'Checking…' : 'Check'}
                 </button>
-                {(sol?.steps?.length || sol?.final_latex || question?.correct_answer) ? (
+                {Boolean(result) && (sol?.steps?.length || sol?.final_latex || question?.correct_answer) ? (
                     <button
                         type="button"
                         data-testid="btn-reveal-math-model"
@@ -596,7 +596,7 @@ const MathAnswerArea = ({ question, topic, onCheck, result, busy = false, hideSt
             </div>
 
             {/* Feedback */}
-            {result && <MarkFeedback result={result} />}
+            {result && !hideResultBanner && <MarkFeedback result={result} />}
         </div>
     );
 };
@@ -615,7 +615,7 @@ const MarkFeedback = ({ result }) => {
                         Method {marks.method} · Accuracy {marks.accuracy} · {marks.awarded}/{marks.max}
                     </span>
                 ) : (
-                    <span className="text-xs font-medium text-slate-600">{result.score}/{result.max_score}</span>
+                    <span className="text-xs font-medium text-slate-600">{result.score}/{result.max_score ?? result.max_marks ?? result.total ?? ''}</span>
                 )}
             </div>
             {Number.isInteger(result.first_error_step) && (

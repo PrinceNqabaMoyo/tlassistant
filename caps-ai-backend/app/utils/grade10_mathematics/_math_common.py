@@ -200,9 +200,9 @@ def make_mcq(
         "marks": int(marks),
         "hint_trigger": hint_text,
         "hints": {
-            "tier_1": hint or "Carefully examine all given options and definitions.",
-            "tier_2": explanation or "Apply the governing mathematical property or rule to eliminate invalid choices.",
-            "tier_3": f"Notice that {explanation}" if explanation else "Work backwards from each option to find the unique match.",
+            "tier_1": hint if (hint and len(hint.strip()) >= 15) else "Carefully examine all given expressions, conditions, and definitions in the problem.",
+            "tier_2": "Apply the governing mathematical property, identity, or definition to rule out invalid choices.",
+            "tier_3": "Substitute test values or work step by step from the given expression to identify the unique valid option.",
         },
         "guidelines": list(guidelines or []),
     }
@@ -254,9 +254,9 @@ def make_short(
         "marks": int(marks),
         "hint_trigger": hint or explanation,
         "hints": {
-            "tier_1": hint or "Focus on the given values and identify the core operation.",
-            "tier_2": explanation or "Apply the governing algebraic identity or formula step by step.",
-            "tier_3": f"Notice that: {explanation}" if explanation else "Work systematically to obtain the simplified expression or value.",
+            "tier_1": hint if (hint and len(hint.strip()) >= 15) else "Focus on the given values and identify the core mathematical operation required.",
+            "tier_2": "Apply the governing algebraic identity, theorem, or formula step by step.",
+            "tier_3": "Carry out each intermediate simplification carefully, checking signs and like terms before writing the final result.",
         },
         "guidelines": list(kwargs.get("guidelines") or []),
     }
@@ -293,9 +293,9 @@ def make_steps(
         "marks": resolved_marks,
         "hint_trigger": hint or "",
         "hints": {
-            "tier_1": hint or "Identify the first logical step and required factorisation or expansion.",
-            "tier_2": explanation or "Apply standard procedure rules: each line must be mathematically equivalent to the previous line.",
-            "tier_3": f"Key transition: {explanation}" if explanation else "Complete each intermediate step systematically before writing the final simplified line.",
+            "tier_1": hint if (hint and len(hint.strip()) >= 15) else "Identify the first logical step and the required factorisation, expansion, or formula.",
+            "tier_2": "Apply standard algebraic equivalence rules so each intermediate line follows from the previous line.",
+            "tier_3": "Complete each intermediate step systematically and check signs and coefficients before writing the final simplified line.",
         },
         "guidelines": list(guidelines or []),
     }
@@ -333,9 +333,9 @@ def make_diagram_select(
         "marks": int(marks),
         "hint_trigger": hint or "",
         "hints": {
-            "tier_1": hint or "Look closely at the labeled vertices and angle of reference on the diagram.",
-            "tier_2": explanation or "Apply the trigonometric definition relative to the reference angle (opposite, adjacent, hypotenuse).",
-            "tier_3": f"Identification rule: {explanation}" if explanation else "Select the required side or angle corresponding to the target ratio.",
+            "tier_1": hint if (hint and len(hint.strip()) >= 15) else "Look closely at the labeled vertices, sides, and angle of reference on the diagram.",
+            "tier_2": "Apply the geometric or trigonometric definition relative to the marked reference angle (opposite, adjacent, hypotenuse).",
+            "tier_3": "Trace the required side or angle directly from the labeled vertices on the figure.",
         },
         "guidelines": list(guidelines or []),
     }

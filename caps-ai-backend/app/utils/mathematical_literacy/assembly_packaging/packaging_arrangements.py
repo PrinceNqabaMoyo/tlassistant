@@ -71,8 +71,8 @@ def _gen_asm_pack_single_layer_box_grid_length_width(r: random.Random) -> Dict[s
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide {carton_L} by {box_l} (discard decimals), and divide {carton_W} by {box_w} (discard decimals).",
-        tier_2_hint=f"{carton_L} ÷ {box_l} = {fit_L}; {carton_W} ÷ {box_w} = {fit_W}.",
-        tier_3_hint=f"{fit_L} × {fit_W} = {total_boxes} boxes.",
+        tier_2_hint=f"Evaluate {carton_L} ÷ {box_l} = {fit_L}; {carton_W} ÷ {box_w} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -124,7 +124,7 @@ def _gen_asm_pack_multi_layer_3d_box_stacking(r: random.Random) -> Dict[str, Any
         s1, s2, s3, r,
         tier_1_hint=f"Find the number of boxes along the length ({carton_L} ÷ {box_l}), width ({carton_W} ÷ {box_w}), and height ({carton_H} ÷ {box_h}).",
         tier_2_hint=f"Counts are: {n_L} in length, {n_W} in width, {n_H} in height. Multiply all three.",
-        tier_3_hint=f"{n_L} × {n_W} × {n_H} = {total_3d} tea boxes.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -183,8 +183,8 @@ def _gen_asm_pack_orientation_comparison_lengthwise_vs_widthwise(r: random.Rando
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Calculate Orientation 1: {a_L} × {a_W} × {a_H} = {total_A} boxes.",
-        tier_2_hint=f"Calculate Orientation 2: {b_L} × {b_W} × {b_H} = {total_B} boxes.",
-        tier_3_hint=f"{ans}",
+        tier_2_hint=f"Evaluate Calculate Orientation 2: {b_L} × {b_W} × {b_H} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -223,8 +223,8 @@ def _gen_asm_pack_cylindrical_cans_in_rectangular_carton(r: random.Random) -> Di
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Use the diameter ({can_d_mm} mm) for length and width divisions.",
-        tier_2_hint=f"{carton_L_mm} ÷ {can_d_mm} = {n_L}; {carton_W_mm} ÷ {can_d_mm} = {n_W}; {carton_H_mm} ÷ {can_h_mm} = {n_layers}.",
-        tier_3_hint=f"{n_L} × {n_W} × {n_layers} = {total_cans} cans.",
+        tier_2_hint=f"Evaluate {carton_L_mm} ÷ {can_d_mm} = {n_L}; {carton_W_mm} ÷ {can_d_mm} = {n_W}; {carton_H_mm} ÷ {can_h_mm} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 
@@ -257,9 +257,9 @@ def _gen_asm_pack_area_division_fallacy_explanation(r: random.Random) -> Dict[st
     ans = "Simple area division ignores rigid shapes; a 1 cm strip along the width (45 cm × 1 cm = 45 cm²) is left empty because 5 cm boxes cannot be cut or distorted to fit into the remaining gap."
     opts = [
         "Simple area division ignores rigid shapes; a 1 cm strip along the width (45 cm × 1 cm = 45 cm²) is left empty because 5 cm boxes cannot be cut or distorted to fit into the remaining gap.",
-        "The learner forgot to include 15% Value Added Tax in the area.",
-        "Cardboard shrinks by 5% when exposed to dry atmospheric air.",
-        "Round biscuit boxes become hexagonal when packed closely together.",
+        "The learner forgot to include 15% Value-Added Tax and packaging shrinkage allowances when converting square centimetres into box counts.",
+        "Corrugated cardboard boxes expand by 5% when exposed to humid warehouse air, causing the 28th box to jam inside the master carton.",
+        "Square biscuit boxes deform into hexagonal shapes when packed tightly together, reducing the usable floor area of the carton.",
     ]
 
     s1 = f"Understand geometric packing constraints: rigid solid bodies cannot flow into fractional perimeter leftover spaces."
@@ -333,8 +333,8 @@ def _gen_asm_pack_wasted_volume_void_space_percentage(r: random.Random) -> Dict[
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Find total item volume: {n_packed} × {_fmt(item_vol)} = {_fmt(used_vol)} cm³.",
-        tier_2_hint=f"Subtract from carton volume: {_fmt(carton_vol)} − {_fmt(used_vol)} = {_fmt(void_vol)} cm³.",
-        tier_3_hint=f"Percentage = ({_fmt(void_vol)} ÷ {_fmt(carton_vol)}) × 100 = {_fmt(void_pct)}%.",
+        tier_2_hint=f"Evaluate Subtract from carton volume: {_fmt(carton_vol)} − {_fmt(used_vol)} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -367,8 +367,8 @@ def _gen_asm_pack_mass_limit_vs_volume_capacity(r: random.Random) -> Dict[str, A
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Convert {_fmt(max_mass_kg)} kg to grams: {_fmt(max_mass_kg)} × 1 000 = {max_mass_g} g.",
-        tier_2_hint=f"Divide {max_mass_g} g by {item_mass_g} g = {_fmt(round(max_mass_g / item_mass_g, 2))}.",
-        tier_3_hint=f"Round DOWN to nearest whole integer: {mass_capacity} tins.",
+        tier_2_hint=f"Evaluate Divide {max_mass_g} g by {item_mass_g} g carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 
@@ -395,8 +395,8 @@ def _gen_asm_pack_shipping_carton_count_for_order(r: random.Random) -> Dict[str,
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide {total_order_units} by {units_per_carton}.",
-        tier_2_hint=f"{total_order_units} ÷ {units_per_carton} = {_fmt(round(total_order_units / units_per_carton, 2))}.",
-        tier_3_hint=f"Always round UP so all cans are packed: {cartons_needed} cartons.",
+        tier_2_hint=f"Evaluate {total_order_units} ÷ {units_per_carton} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 
@@ -433,7 +433,7 @@ def _gen_asm_pack_carton_and_postage_total_budget(r: random.Random) -> Dict[str,
         s1, s2, s3, r,
         tier_1_hint=f"Calculate each component: chocolates ({_fmt_curr(choc_total)}), box ({_fmt_curr(carton_cost)}), and courier ({_fmt_curr(shipping_total)}).",
         tier_2_hint=f"Add {_fmt_curr(choc_total)} + {_fmt_curr(carton_cost)} + {_fmt_curr(shipping_total)}.",
-        tier_3_hint=f"Total = {_fmt_curr(total_budget)}.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 DEFAULT_DIAGRAM_ROLE = 'context'

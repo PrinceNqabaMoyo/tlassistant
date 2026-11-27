@@ -38,7 +38,7 @@ def arch_01_two_step_add_mult_positive_integers(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_01",
-        "hints": {"tier_1": f"Subtract {b} from {c}.", "tier_2": f"{c - b} / {a} = {x_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step add mult positive integers within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for two step add mult positive integers and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step add mult positive integers, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["dividing_before_subtracting_constant"]
     }
 
@@ -73,7 +73,7 @@ def arch_02_two_step_sub_mult_positive_integers(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_02",
-        "hints": {"tier_1": f"Add {b} to {c}.", "tier_2": f"{c + b} / {a} = {x_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step sub mult positive integers within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for two step sub mult positive integers and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step sub mult positive integers, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["subtracting_instead_of_adding_constant_in_two_step"]
     }
 
@@ -108,7 +108,7 @@ def arch_03_two_step_with_variable_second(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_03",
-        "hints": {"tier_1": f"Subtract {b} from {c}.", "tier_2": f"Then divide by {a}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step with variable second within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for two step with variable second and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step with variable second, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["confused_by_constant_term_written_first"]
     }
 
@@ -143,7 +143,7 @@ def arch_04_two_step_subtraction_from_constant(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_04",
-        "hints": {"tier_1": f"{a}x = {b} - {c}.", "tier_2": f"x = {b - c} / {a}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step subtraction from constant within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for two step subtraction from constant and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step subtraction from constant, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["sign_error_with_negative_variable_term"]
     }
 
@@ -180,7 +180,7 @@ def arch_05_two_step_equation_bracket_positive(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_05",
-        "hints": {"tier_1": f"Divide {c} by {a} first.", "tier_2": f"x + {b} = {c // a}.", "tier_3": ans},
+        "hints": {"tier_1": f"Divide {c} by {a} first.", "tier_2": 'Recall the governing rule, relationship, or classification for two step equation bracket positive and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step equation bracket positive, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["distributing_multiplier_to_variable_only"]
     }
 
@@ -215,7 +215,7 @@ def arch_06_two_step_equation_bracket_subtraction(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_06",
-        "hints": {"tier_1": f"Divide {c} by {a}, then add {b}.", "tier_2": f"x - {b} = {c // a}.", "tier_3": ans},
+        "hints": {"tier_1": f"Divide {c} by {a}, then add {b}.", "tier_2": 'Recall the governing rule, relationship, or classification for two step equation bracket subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step equation bracket subtraction, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["subtracting_instead_of_adding_in_bracket_equation"]
     }
 
@@ -250,7 +250,7 @@ def arch_07_two_step_equation_negative_bracket_multiplier(rng: random.Random) ->
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_07",
-        "hints": {"tier_1": f"Divide {c} by -{a}.", "tier_2": f"x + {b} = {c // -a}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step equation negative bracket multiplier within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for two step equation negative bracket multiplier and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step equation negative bracket multiplier, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["negative_division_bracket_sign_error"]
     }
 
@@ -285,7 +285,7 @@ def arch_08_two_step_equation_negative_multiplier_with_minus(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_08",
-        "hints": {"tier_1": f"Divide by -{a}.", "tier_2": f"x - {b} = {c // -a}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step equation negative multiplier with minus within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for two step equation negative multiplier with minus and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step equation negative multiplier with minus, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["double_negative_bracket_sign_error"]
     }
 
@@ -320,7 +320,7 @@ def arch_09_two_step_division_form_whole_fraction(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_09",
-        "hints": {"tier_1": f"Multiply {c} by {b} first.", "tier_2": f"x + {a} = {c * b}.", "tier_3": ans},
+        "hints": {"tier_1": f"Multiply {c} by {b} first.", "tier_2": 'Recall the governing rule, relationship, or classification for two step division form whole fraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step division form whole fraction, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["subtracting_numerator_constant_before_multiplying_denominator"]
     }
 
@@ -355,7 +355,7 @@ def arch_10_two_step_division_form_subtraction_numerator(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_10",
-        "hints": {"tier_1": f"Multiply {c} by {b}.", "tier_2": f"x - {a} = {c * b}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step division form subtraction numerator within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for two step division form subtraction numerator and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step division form subtraction numerator, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["numerator_subtraction_order_error"]
     }
 
@@ -392,7 +392,7 @@ def arch_11_variables_both_sides_simple_positive(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_11",
-        "hints": {"tier_1": f"Subtract {b}x from {a}x.", "tier_2": f"{diff}x = {c}.", "tier_3": ans},
+        "hints": {"tier_1": f"Subtract {b}x from {a}x.", "tier_2": 'Recall the governing rule, relationship, or classification for variables both sides simple positive and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variables both sides simple positive, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["adding_variable_terms_across_equals_sign"]
     }
 
@@ -429,7 +429,7 @@ def arch_12_variables_both_sides_linear_terms(rng: random.Random) -> Dict[str, A
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_12",
-        "hints": {"tier_1": f"Subtract {a}x from {c}x.", "tier_2": f"{diff}x = {b}.", "tier_3": ans},
+        "hints": {"tier_1": f"Subtract {a}x from {c}x.", "tier_2": 'Recall the governing rule, relationship, or classification for variables both sides linear terms and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variables both sides linear terms, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["confused_by_constant_remaining_on_lhs"]
     }
 
@@ -469,7 +469,7 @@ def arch_13_variables_both_sides_general(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_eq2_13",
-        "hints": {"tier_1": f"Subtract {c}x from both sides.", "tier_2": f"{diff}x + {b} = {d}.", "tier_3": ans},
+        "hints": {"tier_1": f"Subtract {c}x from both sides.", "tier_2": 'Recall the governing rule, relationship, or classification for variables both sides general and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variables both sides general, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["sign_errors_collecting_terms_across_equals"]
     }
 
@@ -508,7 +508,7 @@ def arch_14_variables_both_sides_with_subtraction(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_eq2_14",
-        "hints": {"tier_1": f"{diff}x - {b} = {d}.", "tier_2": f"{diff}x = {d + b}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to variables both sides with subtraction within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for variables both sides with subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variables both sides with subtraction, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["transposition_subtraction_sign_error"]
     }
 
@@ -543,7 +543,7 @@ def arch_15_negative_coefficient_two_step(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_15",
-        "hints": {"tier_1": f"-{a}x = {c - b}.", "tier_2": f"Divide {c - b} by -{a}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to negative coefficient two step within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for negative coefficient two step and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for negative coefficient two step, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["dividing_by_negative_number_sign_flip_error"]
     }
 
@@ -578,7 +578,7 @@ def arch_16_negative_solution_two_step(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_16",
-        "hints": {"tier_1": f"{a}x = {c - b}.", "tier_2": f"A negative divided by positive is negative.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to negative solution two step within Algebraic Equations 2.', "tier_2": f"A negative divided by positive is negative.", "tier_3": 'Execute the full calculation or structured reasoning for negative solution two step, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["forgetting_negative_sign_in_integer_division"]
     }
 
@@ -611,7 +611,7 @@ def arch_17_zero_solution_two_step(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_17",
-        "hints": {"tier_1": f"{a}x = 0.", "tier_2": "0 divided by any non-zero number is 0.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to zero solution two step within Algebraic Equations 2.', "tier_2": "0 divided by any non-zero number is 0.", "tier_3": 'Execute the full calculation or structured reasoning for zero solution two step, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["thinking_zero_divided_by_a_number_is_undefined"]
     }
 
@@ -648,7 +648,7 @@ def arch_18_geometric_perimeter_rectangle_two_step(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_18",
-        "hints": {"tier_1": f"2x + {2*w} = {p}.", "tier_2": f"2x = {p - 2*w}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to geometric perimeter rectangle two step within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for geometric perimeter rectangle two step and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometric perimeter rectangle two step, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["forgetting_to_double_width_in_perimeter"]
     }
 
@@ -683,7 +683,7 @@ def arch_19_geometric_perimeter_isosceles_triangle(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_19",
-        "hints": {"tier_1": f"2x = {p} - {base}.", "tier_2": f"x = {p - base} / 2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to geometric perimeter isosceles triangle within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for geometric perimeter isosceles triangle and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometric perimeter isosceles triangle, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["dividing_by_three_instead_of_two_for_isosceles"]
     }
 
@@ -717,7 +717,7 @@ def arch_20_geometric_supplementary_angles_two_step(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_20",
-        "hints": {"tier_1": f"2x = 180 - {c}.", "tier_2": f"x = {180 - c} / 2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to geometric supplementary angles two step within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for geometric supplementary angles two step and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometric supplementary angles two step, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["straight_line_angle_sum_error"]
     }
 
@@ -753,7 +753,7 @@ def arch_21_geometric_complementary_angles_two_step(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_21",
-        "hints": {"tier_1": f"3x = 90 - {c}.", "tier_2": f"x = {90 - c} / 3.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to geometric complementary angles two step within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for geometric complementary angles two step and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometric complementary angles two step, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["confusing_complementary_with_supplementary"]
     }
 
@@ -790,7 +790,7 @@ def arch_22_geometric_triangle_angles_algebraic(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_22",
-        "hints": {"tier_1": f"Combine like terms: 3x + {ang_c} = 180.", "tier_2": f"3x = {180 - ang_c}.", "tier_3": ans},
+        "hints": {"tier_1": f"Combine like terms: 3x + {ang_c} = 180.", "tier_2": 'Recall the governing rule, relationship, or classification for geometric triangle angles algebraic and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometric triangle angles algebraic, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["forgetting_to_combine_angle_variables"]
     }
 
@@ -826,7 +826,7 @@ def arch_23_word_problem_shopping_unit_cost_plus_fixed(rng: random.Random) -> Di
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_23",
-        "hints": {"tier_1": f"{ride_cost}x = {tot} - {entry_fee}.", "tier_2": f"x = {tot - entry_fee} / {ride_cost}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem shopping unit cost plus fixed within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem shopping unit cost plus fixed and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem shopping unit cost plus fixed, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["dividing_total_cost_by_ride_cost_without_subtracting_entry"]
     }
 
@@ -862,7 +862,7 @@ def arch_24_word_problem_taxi_fare(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_24",
-        "hints": {"tier_1": f"{per_km}d + {base_fare} = {tot}.", "tier_2": f"d = {tot - base_fare} / {per_km}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem taxi fare within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem taxi fare and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem taxi fare, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["adding_base_fare_to_total"]
     }
 
@@ -898,6 +898,6 @@ def arch_25_word_problem_age_multiplier_plus_years(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_25",
-        "hints": {"tier_1": f"{mult}x + {extra} = {father_age}.", "tier_2": f"{mult}x = {father_age - extra}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem age multiplier plus years within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem age multiplier plus years and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem age multiplier plus years, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["age_word_problem_equation_setup_error"]
     }

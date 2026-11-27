@@ -581,7 +581,7 @@ def build_02_cpj_heading_three_required_elements(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Every subsidiary journal heading needs the book & owner name, period, and sequential code.",
             "tier_2": "Remember to change 'Receipts' to 'Payments' and use 'CPJ' instead of 'CRJ'.",
-            "tier_3": f"Cash Payments Journal of {ctx['biz_name']} | {ctx['month_full']} | CPJ{j_num}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=mps,
         misconception_tags=["cpj_heading_missing_fields"],
@@ -661,7 +661,7 @@ def build_04_cpj_source_doc_cheque_counterfoil_and_eft(rng: random.Random) -> Di
         hints={
             "tier_1": "When you tear out a cheque or submit an online transfer, what record stays inside the business?",
             "tier_2": "The payee gets the cheque/funds; the business retains the stub (counterfoil) or EFT slip.",
-            "tier_3": f"The retained counterfoil ({c_no}) records payee, reason, date, and amount for CPJ entry.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["cheque_counterfoil_purpose_confused"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -730,7 +730,7 @@ def build_06_cpj_source_doc_bank_statement_charges_and_debit_orders(rng: random.
         hints={
             "tier_1": "Notice the minus sign and 'Deduction' header: money is leaving the business bank account.",
             "tier_2": "Every bank-statement cash outflow is coded 'BS' inside the Cash Payments Journal.",
-            "tier_3": "Select Doc No 'BS' in the CPJ.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["bank_charges_entered_in_crj", "omitted_bank_statement_debits"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -879,7 +879,7 @@ def build_10_cpj_column_sequence_identification(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Notice there is NO 'Analysis of Receipts' column in a CPJ — it moves straight from Fol. to Bank.",
             "tier_2": "Sequence: Doc No, Day, Name of Payee, Fol., Bank, Wages, Stationery, Sundry Amount, Sundry Details.",
-            "tier_3": "Fill in the exact missing column headings.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=mps,
         misconception_tags=["cpj_column_order_error"],
@@ -995,7 +995,7 @@ def build_13_cpj_single_wages_cash_cheque_row(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Cash cheques for wages use a special payee word rather than 'Wages'.",
             "tier_2": "Write 'Cash' in Name of Payee, and use the dedicated Wages column.",
-            "tier_3": f"Bank = {amt}, Wages = {amt}, all Stationery/Sundry cells blank.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["wages_written_as_payee", "wages_put_in_sundry"],
     )
@@ -1024,7 +1024,7 @@ def build_14_cpj_single_stationery_supplier_payment_row(rng: random.Random) -> D
         hints={
             "tier_1": "Identify who received the payment and which dedicated analysis column covers paper/pens.",
             "tier_2": f"Name of Payee = {ctx['supplier']}; analysis column = Stationery.",
-            "tier_3": f"Enter {amt} in Bank and Stationery; leave Wages and Sundry blank.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["stationery_in_sundry"],
     )
@@ -1055,7 +1055,7 @@ def build_15_cpj_single_material_costs_or_consumables_row(rng: random.Random) ->
         explanation_notes=f"Service consumables used directly to deliver {ctx['svc_desc']} enter the `Material costs` analysis column ({amt}).",
         hints={
             "tier_1": "Consumable supplies used directly to perform services go to Material costs (not Stationery).",
-            "tier_2": f"Name of Payee = {ctx['supplier']}; Bank = {amt}; Material costs = {amt}.",
+            "tier_2": f"Evaluate Name of Payee = {ctx['supplier']}; Bank = {amt}; Material costs carefully and verify the Rand amount.",
             "tier_3": "Keep Stationery and Sundry columns blank.",
         },
         misconception_tags=["material_costs_confused_with_stationery"],
@@ -1088,7 +1088,7 @@ def build_16_cpj_sundry_equipment_asset_purchase(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Equipment is not Wages or Stationery — so which section handles it?",
             "tier_2": "Use Sundry Accounts and name the General Ledger asset account.",
-            "tier_3": f"Bank = {amt}, Sundry Amount = {amt}, Sundry Details = Equipment.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["equipment_entered_in_stationery"],
     )
@@ -1125,7 +1125,7 @@ def build_17_cpj_sundry_vehicle_or_premises_repair_expense(rng: random.Random) -
         hints={
             "tier_1": "Ask: did the business acquire a brand-new asset, or restore an existing one?",
             "tier_2": "Fixing/servicing existing property or equipment uses the Repairs account in Sundry.",
-            "tier_3": f"Bank = {amt}, Sundry Amount = {amt}, Sundry Details = Repairs.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["repairs_confused_with_equipment"],
     )
@@ -1156,7 +1156,7 @@ def build_18_cpj_sundry_water_and_electricity_municipal_payment(rng: random.Rand
         hints={
             "tier_1": "Read the reference number, day, beneficiary, and amount directly from the EFT slip.",
             "tier_2": "Municipal utility bills belong in Sundry Accounts.",
-            "tier_3": f"Bank = {amt_s}, Sundry Amount = {amt_s}, Sundry Details = Water and electricity.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["municipal_bill_misclassified"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -1188,7 +1188,7 @@ def build_19_cpj_sundry_rent_expense_paid_to_landlord(rng: random.Random) -> Dic
         hints={
             "tier_1": "Is the business earning rent or paying rent in the CPJ?",
             "tier_2": "Paying rent creates an expense in Sundry Details.",
-            "tier_3": f"Bank = {amt}, Sundry Amount = {amt}, Sundry Details = Rent expense.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["rent_expense_labeled_rent_income"],
     )
@@ -1222,7 +1222,7 @@ def build_20_cpj_sundry_bank_charges_bank_statement_entry(rng: random.Random) ->
         hints={
             "tier_1": "Code Bank Statement deductions as BS and pay the bank.",
             "tier_2": f"Payee = {ctx['bank_name']}; Sundry Details = Bank charges.",
-            "tier_3": f"Doc = BS, Day = {day}, Bank = {fee_s}, Sundry Amount = {fee_s}, Sundry Details = Bank charges.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["bank_charges_missing_or_in_crj"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -1253,8 +1253,8 @@ def build_21_cpj_sundry_loan_repayment_and_interest(rng: random.Random) -> Dict[
         explanation_notes=f"Repaying a loan via debit order (`BS`) credits Bank ({amt}) and debits `{loan_acct}` in `Sundry Accounts`.",
         hints={
             "tier_1": "Debit orders appear on the Bank Statement (BS) and reduce the Loan liability account.",
-            "tier_2": f"Payee = {ctx['bank_name']}; enter {amt} in Bank and Sundry Amount.",
-            "tier_3": f"Sundry Details = {loan_acct}.",
+            "tier_2": "Combine the given amounts carefully and verify the final Rand value.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["loan_repayment_classified_as_expense"],
     )
@@ -1294,7 +1294,7 @@ def build_22_cpj_split_payment_two_analysis_columns(rng: random.Random) -> Dict[
         ),
         hints={
             "tier_1": "Never split one cheque into two Bank entries! Enter the total once in Bank and divide across the columns.",
-            "tier_2": f"Bank = {_fmt_r(tot)}, Material costs = {_fmt_r(mat)}, Stationery = {_fmt_r(stat)}.",
+            "tier_2": f"Evaluate Evaluate Evaluate Bank carefully and verify the Rand amount.",
             "tier_3": "Leave Sundry columns blank because both items already have dedicated analysis columns.",
         },
         misconception_tags=["split_cheque_duplicated_in_bank", "split_allocation_sum_mismatch"],
@@ -1333,7 +1333,7 @@ def build_23_cpj_split_payment_analysis_and_sundry_account(rng: random.Random) -
         ),
         hints={
             "tier_1": "One payment goes into Bank once, then splits between Stationery (analysis column) and Equipment (Sundry).",
-            "tier_2": f"Bank = {_fmt_r(tot)}, Stationery = {_fmt_r(stat)}, Sundry = {_fmt_r(equip)}.",
+            "tier_2": f"Evaluate Evaluate Evaluate Bank carefully and verify the Rand amount.",
             "tier_3": "Name the Sundry account 'Equipment' and leave Wages blank.",
         },
         misconception_tags=["split_cheque_duplicated_in_bank", "equipment_in_stationery"],
@@ -1374,7 +1374,7 @@ def build_24_cpj_owner_drawings_vs_staff_wages(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Keep business employee wages strictly separate from the owner's personal withdrawals.",
             "tier_2": "Row 1 uses Payee 'Cash' -> Wages; Row 2 uses owner name -> Sundry 'Drawings'.",
-            "tier_3": f"Totals: Bank = {_fmt_r(tot_b)}, Wages = {_fmt_r(w_amt)}, Sundry = {_fmt_r(d_amt)}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["drawings_classified_as_wages"],
     )
@@ -1418,7 +1418,7 @@ def build_25_cpj_multi_row_split_cheque_bank_sum_drill(rng: random.Random) -> Di
         hints={
             "tier_1": "Bank always records the full combined cheque total; Sundry takes only items without dedicated columns.",
             "tier_2": f"Sum all three amounts for Bank; check whether Stationery and Material costs are analysis columns.",
-            "tier_3": ans,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total Bank amount = {_fmt_r(tot)}", "marks": 2, "editable": True},

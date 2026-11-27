@@ -130,3 +130,41 @@ def generate_question(
 
 
 generate = generate_question
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['01_single_operation_forward_addition', '02_single_operation_forward_subtraction', '03_single_operation_forward_multiplication', '04_single_operation_forward_division', '05_single_operation_reverse_subtraction_to_addition', '06_single_operation_reverse_addition_to_subtraction', '07_single_operation_reverse_division_to_multiplication', '08_single_operation_reverse_multiplication_to_division', '09_two_step_rule_multiply_then_add', '10_two_step_rule_multiply_then_subtract', '11_two_step_rule_divide_then_add', '12_two_step_rule_divide_then_subtract', '13_two_step_rule_add_then_multiply_brackets', '14_two_step_rule_subtract_then_multiply_brackets', '15_two_step_reverse_multiply_add_to_input', '16_two_step_reverse_multiply_subtract_to_input', '17_two_step_reverse_divide_add_to_input', '18_two_step_reverse_brackets_rule_to_input', '21_equivalent_flow_diagrams_order_of_operations', '22_distributive_property_in_flow_diagrams', '24_integer_flow_diagram_negative_multiplier', '25_integer_flow_diagram_negative_output_to_input', '26_fraction_input_flow_diagram_multiplication', '27_fraction_operator_flow_diagram_one_half', '28_decimal_input_flow_diagram_addition', '29_decimal_operator_flow_diagram_multiply_ten', '30_flow_diagram_with_three_sequential_inputs', '31_flow_diagram_with_three_sequential_outputs', '33_flow_diagram_translating_words_to_operators', '34_flow_diagram_writing_algebraic_formula', '35_flow_diagram_evaluating_zero_input', '36_flow_diagram_evaluating_fractional_output', '37_flow_diagram_inverse_machine_complete_reversal', '39_flow_diagram_comparing_two_different_rules_for_same_input', '40_flow_diagram_identifying_fixed_point_where_input_equals_output', '45_financial_context_cellphone_airtime_flow_diagram', '46_flow_diagram_with_squared_operator', '47_flow_diagram_square_root_operator', '48_flow_diagram_with_consecutive_multipliers_factoring', '49_flow_diagram_reverse_with_two_step_integers', '50_flow_diagram_multi_branch_input_output_autopsy'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

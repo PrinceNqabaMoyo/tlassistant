@@ -54,8 +54,8 @@ def _gen_budg_agri_tomato_farming_enterprise(r: random.Random) -> Dict[str, Any]
         rubric=["1 Mark: Method – total revenue - total input costs", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Sum costs: {_fmt_curr(seedlings)} + {_fmt_curr(fertilizer)} + {_fmt_curr(irrigation_fittings)} + {_fmt_curr(pest_control)} = {_fmt_curr(total_costs)}.",
-            "tier_2": f"Revenue = {crates_produced} crates × {_fmt_curr(price_per_crate)} = {_fmt_curr(total_revenue)}. Subtract costs from revenue.",
-            "tier_3": f"Net profit = {_fmt_curr(net_profit)}."
+            "tier_2": f"Evaluate Evaluate Revenue carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -107,7 +107,7 @@ def _gen_budg_agri_poultry_broiler_batch_budget(r: random.Random) -> Dict[str, A
         hints={
             "tier_1": f"Chicks cost = {batch_size} × {_fmt_curr(chick_cost_each)} = {_fmt_curr(chick_total)}.",
             "tier_2": f"Sum all costs ({_fmt_curr(total_batch_cost)}) and divide by {batch_size} chicks.",
-            "tier_3": f"Cost per bird = {_fmt_curr(cost_per_bird)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -159,8 +159,8 @@ def _gen_budg_agri_layer_chicken_egg_cash_flow(r: random.Random) -> Dict[str, An
         rubric=["1 Mark: Method – (trays × price) - (feed + packaging)", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Revenue = {trays_30_eggs} trays × {_fmt_curr(price_per_tray)} = {_fmt_curr(egg_revenue)}.",
-            "tier_2": f"Expenses = {_fmt_curr(layer_feed)} + {_fmt_curr(cartons_cost)} = {_fmt_curr(total_layer_exp)}. Subtract expenses from revenue.",
-            "tier_3": f"Monthly cash flow = {_fmt_curr(monthly_cash_flow)}."
+            "tier_2": f"Evaluate Evaluate Expenses carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -205,8 +205,8 @@ def _gen_budg_agri_feed_cost_per_bird_margin(r: random.Random) -> Dict[str, Any]
         rubric=["1 Mark: Method – selling price - (feed_kg × bag_price ÷ 50)", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Feed cost per kg = {_fmt_curr(feed_cost_per_50kg_bag)} ÷ 50 = {_fmt_curr(cost_per_kg)}/kg.",
-            "tier_2": f"Feed per bird = {feed_consumed_kg} kg × {_fmt_curr(cost_per_kg)} = {_fmt_curr(feed_cost_per_bird)}. Subtract from {_fmt_curr(selling_price_live_bird)}.",
-            "tier_3": f"Margin over feed = {_fmt_curr(margin_over_feed)}."
+            "tier_2": f"Evaluate Evaluate Feed per bird carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -250,7 +250,7 @@ def _gen_budg_agri_spaza_produce_stall_break_even(r: random.Random) -> Dict[str,
         hints={
             "tier_1": "To break even, total revenue must equal total expenses.",
             "tier_2": f"Add {_fmt_curr(wholesale_stock_daily)} + {_fmt_curr(stall_permit_daily)} + {_fmt_curr(bakkie_transport_daily)} + {_fmt_curr(plastic_carry_bags)}.",
-            "tier_3": f"Break-even daily revenue = {_fmt_curr(total_daily_cost)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -304,8 +304,8 @@ def _gen_budg_agri_livestock_goat_herd_budget(r: random.Random) -> Dict[str, Any
         rubric=["1 Mark: Method – total goat sales - total herd costs", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Vet costs = {goats_count} × {_fmt_curr(annual_dip_vaccines_per_goat)} = {_fmt_curr(annual_vet_total)}. Total costs = {_fmt_curr(total_costs)}.",
-            "tier_2": f"Sales revenue = {goats_sold} × {_fmt_curr(price_per_goat)} = {_fmt_curr(total_sales)}. Subtract total costs.",
-            "tier_3": f"Net return = {_fmt_curr(annual_profit)}."
+            "tier_2": f"Evaluate Evaluate Sales revenue carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -365,7 +365,7 @@ def _gen_budg_agri_crop_irrigation_cost_comparison(r: random.Random) -> Dict[str
         hints={
             "tier_1": f"Option A = {_fmt_curr(tanker_cost_per_load)} × {loads_per_year} = {_fmt_curr(tanker_annual_total)}. Option B = {_fmt_curr(tank_cost)} + {_fmt_curr(guttering_fittings)} + {_fmt_curr(gravity_drip_kit)} = {_fmt_curr(jojo_system_total)}.",
             "tier_2": f"Subtract the smaller total from the larger total.",
-            "tier_3": f"Result: {ans_str}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         options=custom_opts,
         r=r

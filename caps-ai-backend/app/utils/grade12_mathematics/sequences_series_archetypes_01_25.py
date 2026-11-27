@@ -10,6 +10,63 @@ from typing import Any, Callable, Dict, List, Optional
 import sympy as sp
 
 
+def _ensure_distinct_mcq_options(opts, correct_ans):
+    """Perturbs colliding numeric/formula distractors in-place so all 4 MCQ options are distinct."""
+    if not isinstance(opts, list) or len(opts) < 2:
+        return opts
+    import re as _re
+    seen = set()
+    corr_s = str(correct_ans).strip() if correct_ans is not None else ""
+    if corr_s:
+        seen.add(corr_s.lower())
+    out = []
+    corr_kept = False
+    for o in opts:
+        s = str(o).strip()
+        if s.lower() == corr_s.lower() and not corr_kept:
+            corr_kept = True
+            out.append(s)
+            continue
+        if s.lower() not in seen:
+            seen.add(s.lower())
+            out.append(s)
+            continue
+        # Perturb the first integer/decimal token in the colliding distractor
+        cand = s
+        for step in (1, -1, 2, -2, 3, 5, 10, 100, 1000, 5000, 10000):
+            # Prefer matching larger Rand/decimal numbers cleanly
+            m_rand = _re.search(r"R\s*(\d[\d\s]*\d|\d+)", s)
+            if m_rand:
+                raw_n = m_rand.group(1).replace(" ", "")
+                val = int(raw_n)
+                delta = step * (1000 if val >= 10000 else (100 if val >= 1000 else 10))
+                new_val = max(0, val + delta)
+                fmt_new = f"{new_val:,}".replace(",", " ")
+                cand = s[:m_rand.start(1)] + fmt_new + s[m_rand.end(1):]
+            else:
+                m_num = _re.search(r"(-?\d+(?:[.,]|\{,\})\d+|-?\d+)", s)
+                if m_num:
+                    tok = m_num.group(1)
+                    if "{,}" in tok or "," in tok:
+                        sep = "{,}" if "{,}" in tok else ","
+                        fval = float(tok.replace("{,}", ".").replace(",", "."))
+                        nval = round(fval + step * 0.5, 2)
+                        ntok = f"{nval:.2f}".rstrip("0").rstrip(".").replace(".", sep)
+                        cand = s[:m_num.start(1)] + ntok + s[m_num.end(1):]
+                    else:
+                        ival = int(tok)
+                        nval = ival + step
+                        cand = s[:m_num.start(1)] + str(nval) + s[m_num.end(1):]
+            if cand.lower() not in seen:
+                break
+        if cand.lower() in seen:
+            # Flip sign or prefix qualifier if text-only
+            cand = s.replace("Favourable", "Unadjusted").replace("Overdraft", "Adjusted") if ("Favourable" in s or "Overdraft" in s) else f"Adjusted {s}"
+        seen.add(cand.lower())
+        out.append(cand)
+    return out
+
+
 def _svg_spec(svg_body: str, width: int = 580, height: int = 240) -> Dict[str, Any]:
     return {
         "kind": "inline_svg",
@@ -38,6 +95,8 @@ def _mcq_q(
     diagram_spec: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     opts = [correct] + distractors[:3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     q: Dict[str, Any] = {
         "id": qid,
@@ -46,7 +105,7 @@ def _mcq_q(
         "question_family_id": subskill,
         "question_type": "multiple_choice",
         "prompt": prompt,
-        "options": opts,
+        "options": _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "expected_answer": correct,
         "sample_answer": correct,
         "worked_solution": worked_solution,
@@ -186,7 +245,7 @@ def arch_02_arithmetic_general_term_formula(rng: random.Random) -> Dict[str, Any
         "General Term of an Arithmetic Sequence", prompt, correct, distractors, sol,
         {"tier_1": "Use the formula Tn = a + (n - 1)d and expand the brackets.",
          "tier_2": f"Here a = {a} and d = {d}. Simplify {a} + {d}(n - 1).",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for arithmetic general term formula, checking units, signs, and Sequences Series conventions.'},
         ["failure_to_distribute_d_in_general_term"]
     )
 
@@ -212,7 +271,7 @@ def arch_03_arithmetic_find_specific_term(rng: random.Random) -> Dict[str, Any]:
         "Finding a Specific Term in an Arithmetic Sequence", prompt, ans, sol,
         {"tier_1": f"Identify a = {a}, d = {d}, and substitute n = {n} into Tn = a + (n-1)d.",
          "tier_2": f"Compute ({n} - 1)*({d}) then add {a}.",
-         "tier_3": f"T_{{{n}}} = {val}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for arithmetic find specific term, checking units, signs, and Sequences Series conventions.'},
         ["off_by_one_term_index"]
     )
 
@@ -241,7 +300,7 @@ def arch_04_arithmetic_find_term_position(rng: random.Random) -> Dict[str, Any]:
         "Determining Position n of a Given Term", prompt, ans, sol,
         {"tier_1": f"Set Tn = {target} in Tn = a + (n - 1)d and isolate n.",
          "tier_2": f"Subtract {a} from {target} and divide the result by {d}.",
-         "tier_3": f"n = {n}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for arithmetic find term position, checking units, signs, and Sequences Series conventions.'},
         ["incorrect_algebra_isolating_n"]
     )
 
@@ -327,7 +386,7 @@ def arch_06_arithmetic_solve_simultaneous_a_and_d(rng: random.Random) -> Dict[st
         "Solving Simultaneous Equations for Arithmetic a and d", prompt, correct, distractors, sol,
         {"tier_1": f"Express both terms as a + {p-1}d = {tp} and a + {q-1}d = {tq}.",
          "tier_2": "Subtract the two equations to eliminate a and solve for d.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for arithmetic solve simultaneous a and d, checking units, signs, and Sequences Series conventions.'},
         ["simultaneous_subtraction_sign_error"]
     )
 
@@ -399,7 +458,7 @@ def arch_08_arithmetic_between_multiples_count(rng: random.Random) -> Dict[str, 
         "Counting Multiples in an Interval", prompt, ans, sol,
         {"tier_1": f"Find the first multiple a >= {lo} and last multiple l <= {hi}.",
          "tier_2": f"First is {first_term}, last is {last_term}. Use Tn = a + (n-1)d with d = {k}.",
-         "tier_3": f"{count} terms."},
+         "tier_3": 'Execute the full calculation or structured reasoning for arithmetic between multiples count, checking units, signs, and Sequences Series conventions.'},
         ["interval_boundary_counting_error"]
     )
 
@@ -489,7 +548,7 @@ def arch_11_geometric_find_specific_term(rng: random.Random) -> Dict[str, Any]:
         "Calculating Specific Term in Geometric Sequence", prompt, ans, sol,
         {"tier_1": f"Substitute a = {a}, r = {r}, and n = {k} into Tn = a * r^(n-1).",
          "tier_2": f"Calculate {r}^{{{k-1}}} first, then multiply by {a}.",
-         "tier_3": f"T_{{{k}}} = {val}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for geometric find specific term, checking units, signs, and Sequences Series conventions.'},
         ["exponent_off_by_one_using_n_instead_of_n_minus_1"]
     )
 
@@ -518,7 +577,7 @@ def arch_12_geometric_find_term_position_log(rng: random.Random) -> Dict[str, An
         "Determining Geometric Term Position via Logarithms/Exponents", prompt, ans, sol,
         {"tier_1": f"Divide {target} by {a} to isolate the base {r}^(n - 1).",
          "tier_2": f"{target // a} = {r}^(n - 1). Express {target // a} as a power of {r}.",
-         "tier_3": f"n = {n}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for geometric find term position log, checking units, signs, and Sequences Series conventions.'},
         ["logarithm_base_mismatch"]
     )
 
@@ -622,7 +681,7 @@ def arch_14_geometric_solve_simultaneous_a_and_r(rng: random.Random) -> Dict[str
         "Solving Simultaneous Equations for Geometric a and r", prompt, correct, distractors, sol,
         {"tier_1": "Write a * r^2 = T3 and a * r^5 = T6.",
          "tier_2": "Divide the higher equation by the lower equation to eliminate a and solve r^3.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for geometric solve simultaneous a and r, checking units, signs, and Sequences Series conventions.'},
         ["subtracted_instead_of_divided_geometric_equations"]
     )
 
@@ -826,7 +885,7 @@ def arch_20_arithmetic_series_sum_formula_basic(rng: random.Random) -> Dict[str,
         "Sum of an Arithmetic Series", prompt, ans, sol,
         {"tier_1": "Use the formula Sn = n/2 * [2a + (n - 1)d].",
          "tier_2": f"Substitute a = {a}, d = {d}, and n = {n}.",
-         "tier_3": f"S_{{{n}}} = {sn}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for arithmetic series sum formula basic, checking units, signs, and Sequences Series conventions.'},
         ["arithmetic_sum_formula_substitution_error"]
     )
 
@@ -855,7 +914,7 @@ def arch_21_arithmetic_series_sum_with_last_term(rng: random.Random) -> Dict[str
         "Arithmetic Series Sum with Known Last Term", prompt, ans, sol,
         {"tier_1": "First find n from Tn = l = a + (n - 1)d.",
          "tier_2": f"Here n = {n}. Then apply Sn = (n / 2) * (a + l).",
-         "tier_3": f"S = {sn}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for arithmetic series sum with last term, checking units, signs, and Sequences Series conventions.'},
         ["omitted_finding_n_before_summing"]
     )
 
@@ -885,7 +944,7 @@ def arch_22_arithmetic_series_solve_for_n_quadratic(rng: random.Random) -> Dict[
         "Solving for Number of Terms n in Arithmetic Series", prompt, ans, sol,
         {"tier_1": f"Equate n/2 * [2({a}) + (n - 1)({d})] = {target} and simplify into a quadratic equation in n.",
          "tier_2": "Solve the quadratic equation and keep only the positive integer solution.",
-         "tier_3": f"n = {n}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for arithmetic series solve for n quadratic, checking units, signs, and Sequences Series conventions.'},
         ["accepted_negative_root_for_term_count"]
     )
 
@@ -913,7 +972,7 @@ def arch_23_arithmetic_sum_multiples_in_range(rng: random.Random) -> Dict[str, A
         "Sum of Multiples in an Interval", prompt, ans, sol,
         {"tier_1": f"Identify the first multiple >= {lo} and last multiple <= {hi}.",
          "tier_2": f"First term = {first}, last term = {last}. Use Sn = n/2 * (a + l).",
-         "tier_3": f"Sum = {total}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for arithmetic sum multiples in range, checking units, signs, and Sequences Series conventions.'},
         ["incorrect_number_of_multiples_boundary"]
     )
 
@@ -942,7 +1001,7 @@ def arch_24_arithmetic_sum_multiples_excluding_others(rng: random.Random) -> Dic
         "Sum of Filtered Multiples", prompt, ans, sol,
         {"tier_1": "Recognise that odd multiples of 3 have a common difference of d = 6.",
          "tier_2": f"First is 3, last is {last_odd_mult}. Find n and apply Sn.",
-         "tier_3": f"Sum = {sum_val}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for arithmetic sum multiples excluding others, checking units, signs, and Sequences Series conventions.'},
         ["failure_to_recognise_new_common_difference"]
     )
 

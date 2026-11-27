@@ -36,7 +36,7 @@ def arch_26_table_matching_verbal_description(rng: random.Random) -> Dict[str, A
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_26",
-        "hints": {"tier_1": "Translate '4 times input minus 3'.", "tier_2": "4(6) - 3 = 21.", "tier_3": ans},
+        "hints": {"tier_1": "Translate '4 times input minus 3'.", "tier_2": 'Recall the governing rule, relationship, or classification for table matching verbal description and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table matching verbal description, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["translating_less_than_subtraction_order"]
     }
 
@@ -69,7 +69,7 @@ def arch_27_table_translating_rule_to_table_values(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_27",
-        "hints": {"tier_1": "Substitute 0, 1, 2, 3 into 2x + 5.", "tier_2": "Outputs are 5, 7, 9, 11.", "tier_3": ans},
+        "hints": {"tier_1": "Substitute 0, 1, 2, 3 into 2x + 5.", "tier_2": 'Recall the governing rule, relationship, or classification for table translating rule to table values and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table translating rule to table values, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["batch_table_evaluation_slip"]
     }
 
@@ -104,7 +104,7 @@ def arch_28_table_cost_of_items_bulk_pricing(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_28",
-        "hints": {"tier_1": "Multiply 15 by 12.", "tier_2": "15 * 12 = 180.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table cost of items bulk pricing within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table cost of items bulk pricing and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table cost of items bulk pricing, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["unit_rate_multiplication_error"]
     }
 
@@ -139,7 +139,7 @@ def arch_29_table_distance_speed_time_constant_speed(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_29",
-        "hints": {"tier_1": "Multiply speed (80) by time (3,5).", "tier_2": "80 * 3,5 = 280.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply speed (80) by time (3,5).", "tier_2": 'Recall the governing rule, relationship, or classification for table distance speed time constant speed and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table distance speed time constant speed, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["decimal_time_multiplication_slip"]
     }
 
@@ -174,7 +174,7 @@ def arch_30_table_conversion_litres_to_millilitres(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_30",
-        "hints": {"tier_1": "Multiply by 1 000.", "tier_2": "4,5 * 1000 = 4 500.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table conversion litres to millilitres within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table conversion litres to millilitres and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table conversion litres to millilitres, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["metric_conversion_power_of_ten_error"]
     }
 
@@ -204,7 +204,7 @@ def arch_31_table_conversion_kilometres_to_metres(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_31",
-        "hints": {"tier_1": "1 km = 1 000 m.", "tier_2": "7,2 * 1 000 = 7 200.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table conversion kilometres to metres within Functions 2.', "tier_2": "7,2 * 1 000 = 7 200.", "tier_3": 'Execute the full calculation or structured reasoning for table conversion kilometres to metres, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["multiplying_by_100_instead_of_1000"]
     }
 
@@ -239,7 +239,7 @@ def arch_32_table_perimeter_of_regular_pentagons(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_32",
-        "hints": {"tier_1": "A pentagon has 5 sides. P = 5s.", "tier_2": "5 * 7 = 35.", "tier_3": ans},
+        "hints": {"tier_1": "A pentagon has 5 sides. P = 5s.", "tier_2": 'Recall the governing rule, relationship, or classification for table perimeter of regular pentagons and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table perimeter of regular pentagons, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["confusing_pentagon_with_hexagon"]
     }
 
@@ -268,7 +268,7 @@ def arch_33_table_perimeter_of_regular_hexagons(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_33",
-        "hints": {"tier_1": "Hexagon has 6 sides.", "tier_2": "6 * 9 = 54.", "tier_3": ans},
+        "hints": {"tier_1": "Hexagon has 6 sides.", "tier_2": 'Recall the governing rule, relationship, or classification for table perimeter of regular hexagons and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table perimeter of regular hexagons, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["hexagon_side_count_error"]
     }
 
@@ -304,7 +304,7 @@ def arch_34_table_area_of_rectangles_fixed_width(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_34",
-        "hints": {"tier_1": "Multiply width (4) by length (12).", "tier_2": "4 * 12 = 48.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply width (4) by length (12).", "tier_2": 'Recall the governing rule, relationship, or classification for table area of rectangles fixed width and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table area of rectangles fixed width, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["perimeter_formula_used_for_area"]
     }
 
@@ -340,7 +340,7 @@ def arch_35_table_cellphone_plan_cost_comparison(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_fn2_35",
-        "hints": {"tier_1": "Evaluate both costs for m = 60.", "tier_2": "120 vs 110.", "tier_3": ans},
+        "hints": {"tier_1": "Evaluate both costs for m = 60.", "tier_2": 'Recall the governing rule, relationship, or classification for table cellphone plan cost comparison and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table cellphone plan cost comparison, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["fixed_fee_comparison_misjudgment"]
     }
 
@@ -371,7 +371,7 @@ def arch_36_table_savings_account_growth_constant_deposit(rng: random.Random) ->
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_36",
-        "hints": {"tier_1": "Multiply 50 by 8, then add 200.", "tier_2": "200 + 400 = 600.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply 50 by 8, then add 200.", "tier_2": 'Recall the governing rule, relationship, or classification for table savings account growth constant deposit and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table savings account growth constant deposit, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["adding_before_multiplying"]
     }
 
@@ -404,7 +404,7 @@ def arch_37_table_temperature_degrees_celsius_change(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_37",
-        "hints": {"tier_1": "-2 + (4 * 3).", "tier_2": "-2 + 12 = 10.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table temperature degrees celsius change within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table temperature degrees celsius change and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table temperature degrees celsius change, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["negative_starting_temperature_slip"]
     }
 
@@ -543,7 +543,7 @@ def arch_41_table_ratio_constant_k_equals_y_over_x(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_41",
-        "hints": {"tier_1": "Divide 28 by 2.", "tier_2": "k = 14.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table ratio constant k equals y over x within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table ratio constant k equals y over x and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table ratio constant k equals y over x, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["inverting_ratio_as_x_over_y"]
     }
 
@@ -575,7 +575,7 @@ def arch_42_table_flow_diagram_conversion_to_table(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_42",
-        "hints": {"tier_1": "Apply 3x + 4 to 1, 2, 3.", "tier_2": "Outputs: 7, 10, 13.", "tier_3": ans},
+        "hints": {"tier_1": "Apply 3x + 4 to 1, 2, 3.", "tier_2": 'Recall the governing rule, relationship, or classification for table flow diagram conversion to table and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table flow diagram conversion to table, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["representation_translation_error"]
     }
 
@@ -612,7 +612,7 @@ def arch_43_table_converting_table_to_flow_diagram_operators(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_43",
-        "hints": {"tier_1": "Multiplier is 4.", "tier_2": "Second step is + 1.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table converting table to flow diagram operators within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table converting table to flow diagram operators and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table converting table to flow diagram operators, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["operator_order_swap"]
     }
 
@@ -644,7 +644,7 @@ def arch_44_table_evaluating_rule_with_brackets(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_44",
-        "hints": {"tier_1": "Add 4 + 2 first.", "tier_2": "3 * 6 = 18.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table evaluating rule with brackets within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table evaluating rule with brackets and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table evaluating rule with brackets, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["distributive_expansion_omission"]
     }
 
@@ -682,7 +682,7 @@ def arch_45_table_extending_pattern_to_hundredth_term(rng: random.Random) -> Dic
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_fn2_45",
-        "hints": {"tier_1": "Find Tn = 4n + 3.", "tier_2": "Substitute n = 100.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table extending pattern to hundredth term within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table extending pattern to hundredth term and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table extending pattern to hundredth term, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["multiplying_first_term_by_100"]
     }
 
@@ -718,7 +718,7 @@ def arch_46_table_extending_pattern_to_nth_general_term(rng: random.Random) -> D
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_46",
-        "hints": {"tier_1": "Difference is 3 -> 3n.", "tier_2": "3(1) - 1 = 2.", "tier_3": ans},
+        "hints": {"tier_1": "Difference is 3 -> 3n.", "tier_2": 'Recall the governing rule, relationship, or classification for table extending pattern to nth general term and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table extending pattern to nth general term, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["confusing_n_with_term_value"]
     }
 
@@ -753,7 +753,7 @@ def arch_47_table_comparing_two_different_tables_same_inputs(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_47",
-        "hints": {"tier_1": "2(15) + 10 = 40.", "tier_2": "3(15) = 45.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table comparing two different tables same inputs within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table comparing two different tables same inputs and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table comparing two different tables same inputs, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["function_comparison_arithmetic_slip"]
     }
 
@@ -790,7 +790,7 @@ def arch_48_table_identifying_intersection_row_where_outputs_match(rng: random.R
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_48",
-        "hints": {"tier_1": "Look for the column where both y-values are equal.", "tier_2": "Column x = 3 has 12 and 12.", "tier_3": ans},
+        "hints": {"tier_1": "Look for the column where both y-values are equal.", "tier_2": 'Recall the governing rule, relationship, or classification for table identifying intersection row where outputs match and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table identifying intersection row where outputs match, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["reporting_output_instead_of_input_for_intersection"]
     }
 
@@ -826,7 +826,7 @@ def arch_49_table_reverse_lookup_maximum_capacity_budget(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_fn2_49",
-        "hints": {"tier_1": "Subtract R50 from R300.", "tier_2": "250 / 35 = 7,14.", "tier_3": ans},
+        "hints": {"tier_1": "Subtract R50 from R300.", "tier_2": 'Recall the governing rule, relationship, or classification for table reverse lookup maximum capacity budget and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table reverse lookup maximum capacity budget, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["rounding_up_over_budget"]
     }
 
@@ -873,6 +873,6 @@ def arch_50_table_comprehensive_diagnostic_autopsy(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 4,
         "learning_objective_id": "math_g7_fn2_50",
-        "hints": {"tier_1": "Part 1: 5x + 3; Part 2: 5(20) + 3; Part 3: (68 - 3) / 5.", "tier_2": "103 and 13.", "tier_3": ans},
+        "hints": {"tier_1": "Part 1: 5x + 3; Part 2: 5(20) + 3; Part 3: (68 - 3) / 5.", "tier_2": 'Recall the governing rule, relationship, or classification for table comprehensive diagnostic autopsy and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table comprehensive diagnostic autopsy, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["multi_part_table_autopsy_slip"]
     }

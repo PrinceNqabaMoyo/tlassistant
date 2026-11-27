@@ -734,7 +734,7 @@ def build_10_parabola_vertical_horizontal_shifts(r: random.Random) -> Dict[str, 
     )
     ans_latex = rf"\text{{Shifted }} {abs(p)} \text{{ units {h_dir} and }} {abs(q)} \text{{ units {v_dir}}}"
     sample = (
-        rf"\text{{The term }} (x {p_str}) \text{{ represents a horizontal shift of }} {abs(p)} \text{{ units to the {h_dir}.}}\\"
+        rf"\text{{The term }} (x {p_str}) \text{{ represents a horizontal shift of }} {abs(p)} \text{{ units to the {h_dir}.}}\\" "\n"
         rf"\text{{The term }} {q_str} \text{{ represents a vertical shift of }} {abs(q)} \text{{ units {v_dir}.}}"
     )
 
@@ -1337,7 +1337,7 @@ def build_20_hyperbola_equation_from_asymptotes_and_point(r: random.Random) -> D
             "carry_forward_rule": "consequential_accuracy",
         },
         hints={
-            "1_nudge": "Substitute the asymptotes $p = -({asymp_x})$ and $q = {asymp_y}$ first.",
+            "1_nudge": f"Substitute the asymptotes $p = -({asymp_x})$ and $q = {asymp_y}$ first.",
             "2_concept": "Substitute the coordinates of point $P$ to solve for $a$.",
             "3_breakdown": f"$a = {a}$, giving ${res_eq}$.",
         },

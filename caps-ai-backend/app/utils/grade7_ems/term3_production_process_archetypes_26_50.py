@@ -46,8 +46,8 @@ def arch_26_economic_growth_definition_and_gdp(rng: random.Random) -> Dict[str, 
         ),
         hints={
             "tier_1": "Look for the macro-economic term describing an increase in a country's total real output (GDP).",
-            "tier_2": "Inflation measures rising price levels, whereas rising real production capacity is economic growth.",
-            "tier_3": "Select 'Economic growth'.",
+            "tier_2": "Contrast rising general price levels (inflation) against an increase in real national output (GDP).",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_economic_growth_def",
         concept_id="economic_growth_gdp",
@@ -82,7 +82,7 @@ def arch_27_gdp_growth_rate_calculation(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "First subtract last year's GDP from this year's GDP to get the Rand increase.",
             "tier_2": f"Divide the increase (R{_fmt_comma(increase, 1)}B) by the starting GDP (R{gdp_prev}B), then x 100.",
-            "tier_3": f"({_fmt_comma(increase, 1)} / {gdp_prev}) x 100 = {_fmt_comma(growth_pct, 1)}%.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_gdp_growth_calc",
         concept_id="gdp_growth_calculation",
@@ -133,7 +133,7 @@ def arch_28_economic_growth_bar_graph_trend(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Compare the green Year 4 bar against the red Year 3 bar.",
             "tier_2": f"Subtract {_fmt_comma(y3, 1)}% from {_fmt_comma(y4, 1)}%.",
-            "tier_3": f"{_fmt_comma(y4, 1)}% - {_fmt_comma(y3, 1)}% = {_fmt_comma(diff, 1)} percentage points.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_gdp_trend_graph",
         concept_id="gdp_growth_graph",
@@ -172,7 +172,7 @@ def arch_29_productivity_definition_output_per_input(rng: random.Random) -> Dict
         hints={
             "tier_1": "Remember the ratio linking what comes OUT (goods) to what goes IN (hours/resources).",
             "tier_2": "Productivity = Output / Input.",
-            "tier_3": "Select 'Output divided by Input — measuring how efficiently resources are converted into goods and services'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_productivity_def",
         concept_id="productivity_definition",
@@ -202,7 +202,7 @@ def arch_30_productivity_ratio_calculation(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Divide Total Output (stools) by Total Input (hours).",
             "tier_2": f"Calculate {total_units} / {hours}.",
-            "tier_3": f"{total_units} / {hours} = {per_hr} stools/hour.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_ratio_calc",
         concept_id="productivity_calculation",
@@ -249,7 +249,7 @@ def arch_31_productivity_comparison_bar_graph(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Locate the height of Shift C (green) and Shift A (red).",
             "tier_2": f"Subtract {s1} from {s3}.",
-            "tier_3": f"{s3} - {s1} = {gain} units per worker-hour.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_productivity_graph",
         concept_id="productivity_bar_graph",
@@ -320,7 +320,7 @@ def arch_32_productivity_ledger_comparison_table(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Use Output / Input for both Morning Team and Afternoon Team.",
             "tier_2": "Do NOT confuse higher Total Units with higher Productivity per hour.",
-            "tier_3": f"Morning={p1}; Afternoon={p2}; More Productive Team='Afternoon Team'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_productivity_table",
         concept_id="productivity_comparison_table",
@@ -357,7 +357,7 @@ def arch_33_improving_productivity_without_extra_inputs(rng: random.Random) -> D
         hints={
             "tier_1": "Think about skills, equipment reliability, and staff motivation.",
             "tier_2": "Broken tools and poorly trained workers cause waste and downtime.",
-            "tier_3": "Select 'Targeted worker training, well-maintained tools/equipment, logical floor workflow, and fair motivation incentives'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_improve_productivity",
         concept_id="productivity_improvement",
@@ -427,7 +427,7 @@ def arch_35_sa_productivity_challenge_hivaids_absenteeism(rng: random.Random) ->
         hints={
             "tier_1": "Think of both the cost of lost experienced workers and the constructive workplace health response.",
             "tier_2": "Supportive workplace wellness programmes keep staff healthy and experienced.",
-            "tier_3": "Select the option linking absenteeism/retraining costs with supportive wellness clinics and treatment.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_challenge_hivaids",
         concept_id="health_and_productivity",
@@ -464,7 +464,7 @@ def arch_36_sa_productivity_challenge_skills_shortage(rng: random.Random) -> Dic
         hints={
             "tier_1": "What happens when specialized machinery has no qualified operators or technicians?",
             "tier_2": "Vacancies slow down factory maintenance, innovation, and job expansion.",
-            "tier_3": "Select 'Machines sit idle or run below capacity, errors rise, and enterprises delay expansion — slowing national growth'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_challenge_skills_shortage",
         concept_id="skills_shortage_productivity",
@@ -494,7 +494,7 @@ def arch_37_unit_labour_cost_calculation(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Divide the total daily wage paid by the total number of bags made.",
             "tier_2": f"Calculate R{wage} / {units}.",
-            "tier_3": f"R{wage} / {units} = {_fmt_zar(unit_cost, 2)} per bag.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_unit_labour_cost",
         concept_id="unit_labour_cost",
@@ -563,7 +563,7 @@ def arch_38_slow_vs_fast_productivity_unit_cost_comparison_table(rng: random.Ran
         hints={
             "tier_1": "Unit Labour Cost = Daily Wage / Baskets Woven.",
             "tier_2": "Higher output for the same wage spreads labour cost across more units.",
-            "tier_3": f"Slow={_fmt_zar(slow_cost)}; Fast={_fmt_zar(fast_cost)}; Lower='Fast Skilled Worker'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_unit_cost_table",
         concept_id="slow_vs_fast_unit_cost",
@@ -599,7 +599,7 @@ def arch_39_home_industries_definition_and_scale(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Notice WHERE the goods are made and the small scale of operations.",
             "tier_2": "Production run from a home kitchen, spare room, or garage is a home industry.",
-            "tier_3": "Select 'A home industry — small-scale production operated from a private residence with low overhead costs'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_home_industry_def",
         concept_id="home_industries",
@@ -667,8 +667,8 @@ def arch_41_technology_and_automation_in_production(rng: random.Random) -> Dict[
         ),
         hints={
             "tier_1": "Think of the word meaning automatic computer-controlled machinery.",
-            "tier_2": "Self-regulating production lines using robotics and sensors define automation.",
-            "tier_3": "Select 'Automation'.",
+            "tier_2": "Identify the production concept describing self-regulating robotic and sensor-controlled lines.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_automation_def",
         concept_id="automation_definition",
@@ -743,7 +743,7 @@ def arch_43_technology_impact_employment_unskilled_vs_skilled(rng: random.Random
         hints={
             "tier_1": "Notice which jobs shrank (manual lifting) and which jobs opened up (programmers & technicians).",
             "tier_2": "Technology replaces repetitive physical work and increases demand for technical skills.",
-            "tier_3": "Select the option noting reduced routine manual demand and higher demand for skilled technicians/operators.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_tech_jobs_shift",
         concept_id="technology_employment_impact",
@@ -837,7 +837,7 @@ def arch_45_water_electricity_conservation_in_factories(rng: random.Random) -> D
         hints={
             "tier_1": "Think of the double win: resource stewardship AND lower monthly factory utility bills.",
             "tier_2": "Solar + LED + water recycling cut waste and operating expenses together.",
-            "tier_3": "Select the option linking ecosystem/resource preservation with lower operating costs and higher profits.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_resource_conservation",
         concept_id="factory_conservation",
@@ -906,7 +906,7 @@ def arch_47_value_added_chain_profit_margin_calculation(rng: random.Random) -> D
         hints={
             "tier_1": "Value added is the extra Rand value created beyond the original raw milk price.",
             "tier_2": f"Subtract {_fmt_zar(raw_milk)} from {_fmt_zar(retail_val)}.",
-            "tier_3": f"{_fmt_zar(retail_val)} - {_fmt_zar(raw_milk)} = {_fmt_zar(total_added)}.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_value_added_calc",
         concept_id="value_added_chain",
@@ -951,7 +951,7 @@ def arch_48_sustainable_resource_cycle_diagram(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Follow the arrow looping from Box 4 back toward Box 1.",
             "tier_2": "Reusing melted scrap metal or glass means less virgin mining and quarrying.",
-            "tier_3": f"State that reusing {rec_pct}% recycled inputs lowers virgin extraction and slows finite resource depletion.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_circular_cycle_diagram",
         concept_id="circular_resource_cycle",

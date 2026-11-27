@@ -35,7 +35,7 @@ def _box_whisker_svg(min_v: float, q1: float, q2: float, q3: float, max_v: float
     cy = 70
     box_h = 38
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">'
         f'<rect width="{w}" height="{h}" fill="#ffffff" rx="6"/>'
         f'<text x="{w/2:.1f}" y="22" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">{label}</text>'
         f'<line x1="{pad_l}" y1="125" x2="{w - pad_r}" y2="125" stroke="#475569" stroke-width="1.5"/>'
@@ -73,7 +73,7 @@ def _normal_bell_svg(mean_v: int, sd_v: int) -> Dict[str, Any]:
             f'<text x="{tx:.1f}" y="176" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#0f172a">{val}</text>'
         )
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">'
         f'<rect width="{w}" height="{h}" fill="#ffffff" rx="6"/>'
         f'<text x="220" y="22" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">Normal Distribution (mean = {mean_v}, sd = {sd_v})</text>'
         f'<line x1="35" y1="155" x2="405" y2="155" stroke="#334155" stroke-width="1.5"/>'
@@ -102,7 +102,7 @@ def _ogive_svg(boundaries: List[int], cum_freqs: List[int], q1_val: int, q2_val:
         for bx, cf in zip(boundaries, cum_freqs)
     )
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">'
         f'<rect width="{w}" height="{h}" fill="#ffffff" rx="6"/>'
         f'<text x="220" y="20" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">Cumulative Frequency Ogive (N = {max_y})</text>'
         f'<line x1="{pad_l}" y1="{pad_t}" x2="{pad_l}" y2="{h - pad_b}" stroke="#334155" stroke-width="1.5"/>'
@@ -133,7 +133,7 @@ def _histogram_svg(freqs: List[int], title: str) -> Dict[str, Any]:
             f'<text x="{bx + bw/2:.1f}" y="{by - 4:.1f}" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#0f172a">{f}</text>'
         )
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">'
         f'<rect width="{w}" height="{h}" fill="#ffffff" rx="6"/>'
         f'<text x="210" y="20" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">{title}</text>'
         f'<line x1="{pad_l}" y1="30" x2="{pad_l}" y2="{h - pad_b}" stroke="#334155" stroke-width="1.5"/>'
@@ -162,7 +162,7 @@ def _curve_scatter_svg(points: List[Tuple[float, float]], label: str) -> Dict[st
         for x, y in points
     )
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">'
         f'<rect width="{w}" height="{h}" fill="#ffffff" rx="6"/>'
         f'<text x="210" y="20" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">{label}</text>'
         f'<line x1="{pad_l}" y1="{pad_t}" x2="{pad_l}" y2="{h - pad_b}" stroke="#334155" stroke-width="1.5"/>'

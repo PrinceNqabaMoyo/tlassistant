@@ -14,7 +14,7 @@ def _svg_rectangle_dim(l: int, b: int, unit: str = "cm") -> str:
     rw, rh = 180, 100
     rx, ry = 60, 40
     return (
-        f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" xmlns="http://www.w3.org/2000/svg">'
+        f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect width="{w}" height="{h}" fill="#ffffff"/>'
         f'<rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>'
         f'<text x="{rx + rw // 2}" y="{ry - 8}" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">{l} {unit}</text>'
@@ -117,8 +117,8 @@ def arch_02_perimeter_of_square_find_side_from_perimeter(rng: random.Random) -> 
         "learning_objective_id": "math_g7_pa_02",
         "hints": {
             "tier_1": "Divide the perimeter by 4 to get one side.",
-            "tier_2": f"{perim} ÷ 4 = {s}.",
-            "tier_3": f"Side length = {s} m."
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter of square find side from perimeter and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter of square find side from perimeter, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["dividing_by_2_instead_of_4_for_square"],
         "marking_schema": {
@@ -259,8 +259,8 @@ def arch_05_perimeter_of_rectangle_find_length_from_perimeter(rng: random.Random
         "learning_objective_id": "math_g7_pa_05",
         "hints": {
             "tier_1": f"Divide {perim} by 2, then subtract {b}.",
-            "tier_2": f"{perim // 2} - {b} = {l}.",
-            "tier_3": f"Length = {l} mm."
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter of rectangle find length from perimeter and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter of rectangle find length from perimeter, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["subtracting_breadth_directly_from_perimeter"],
         "marking_schema": {
@@ -303,8 +303,8 @@ def arch_06_perimeter_of_equilateral_triangle(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g7_pa_06",
         "hints": {
             "tier_1": "Multiply the side length by 3.",
-            "tier_2": f"3 × {s} = {perim}.",
-            "tier_3": f"Perimeter = {perim} cm."
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter of equilateral triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter of equilateral triangle, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["confusing_triangle_perimeter_with_square"],
         "marking_schema": {
@@ -436,8 +436,8 @@ def arch_09_perimeter_of_regular_pentagon(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g7_pa_09",
         "hints": {
             "tier_1": "A pentagon has 5 sides. Multiply side length by 5.",
-            "tier_2": f"5 × {s} = {perim}.",
-            "tier_3": f"Perimeter = {perim} cm."
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter of regular pentagon and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter of regular pentagon, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["wrong_side_count_for_pentagon"],
         "marking_schema": {
@@ -479,8 +479,8 @@ def arch_10_perimeter_of_regular_hexagon(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g7_pa_10",
         "hints": {
             "tier_1": "A hexagon has 6 sides. Multiply side by 6.",
-            "tier_2": f"6 × {s} = {perim}.",
-            "tier_3": f"Perimeter = {perim} mm."
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter of regular hexagon and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter of regular hexagon, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["wrong_side_count_for_hexagon"],
         "marking_schema": {
@@ -523,8 +523,8 @@ def arch_11_perimeter_of_regular_octagon(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g7_pa_11",
         "hints": {
             "tier_1": "An octagon has 8 sides. Multiply side by 8.",
-            "tier_2": f"8 × {s} = {perim}.",
-            "tier_3": f"Perimeter = {perim} cm."
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter of regular octagon and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter of regular octagon, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["wrong_side_count_for_octagon"],
         "marking_schema": {
@@ -711,8 +711,8 @@ def arch_15_perimeter_word_problem_fencing_cost(rng: random.Random) -> Dict[str,
         "learning_objective_id": "math_g7_pa_15",
         "hints": {
             "tier_1": f"Perimeter = 2({l} + {b}) = {perim} m.",
-            "tier_2": f"Multiply {perim} by R{cost_per_m}.",
-            "tier_3": f"Cost = R{total_cost}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter word problem fencing cost and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter word problem fencing cost, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["multiplying_area_by_fencing_cost"],
         "marking_schema": {
@@ -760,7 +760,7 @@ def arch_16_perimeter_word_problem_running_track_laps(rng: random.Random) -> Dic
         "hints": {
             "tier_1": f"Multiply {laps} by {track_perim} m to get total metres.",
             "tier_2": f"Divide {total_m} by 1 000 to convert to km.",
-            "tier_3": f"{total_km} km."
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter word problem running track laps, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["dividing_by_100_instead_of_1000_for_km"],
         "marking_schema": {
@@ -805,8 +805,8 @@ def arch_17_area_of_square_standard(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g7_pa_17",
         "hints": {
             "tier_1": "Area is side multiplied by side.",
-            "tier_2": f"{s} × {s} = {area}.",
-            "tier_3": f"Area = {area} cm²."
+            "tier_2": 'Recall the governing rule, relationship, or classification for area of square standard and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area of square standard, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["multiplying_side_by_4_for_area"],
         "marking_schema": {
@@ -851,7 +851,7 @@ def arch_18_area_of_square_find_side_from_area(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": f"What number multiplied by itself gives {area}?",
             "tier_2": f"Find the square root of {area}.",
-            "tier_3": f"Side = {s} m."
+            "tier_3": 'Execute the full calculation or structured reasoning for area of square find side from area, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["dividing_area_by_4_instead_of_square_root"],
         "marking_schema": {
@@ -899,8 +899,8 @@ def arch_19_area_of_rectangle_standard(rng: random.Random) -> Dict[str, Any]:
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "hints": {
             "tier_1": "Multiply length by breadth.",
-            "tier_2": f"{l} × {b} = {area}.",
-            "tier_3": f"Area = {area} cm²."
+            "tier_2": 'Recall the governing rule, relationship, or classification for area of rectangle standard and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area of rectangle standard, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["adding_dimensions_instead_of_multiplying_for_area"],
         "marking_schema": {
@@ -944,9 +944,9 @@ def arch_20_area_of_rectangle_with_decimal_dimensions(rng: random.Random) -> Dic
         "marks": 2,
         "learning_objective_id": "math_g7_pa_20",
         "hints": {
-            "tier_1": f"Multiply {l_str} by {b}.",
-            "tier_2": f"{l_str} × {b} = {area_str}.",
-            "tier_3": f"Area = {area_str} m²."
+            "tier_1": 'Focus on the core quantities and terms linked to area of rectangle with decimal dimensions within Perimeter Area 2D.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for area of rectangle with decimal dimensions and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area of rectangle with decimal dimensions, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["decimal_multiplication_comma_error"],
         "marking_schema": {
@@ -991,8 +991,8 @@ def arch_21_area_of_rectangle_find_breadth_from_area(rng: random.Random) -> Dict
         "learning_objective_id": "math_g7_pa_21",
         "hints": {
             "tier_1": f"Divide area {area} by length {l}.",
-            "tier_2": f"{area} ÷ {l} = {b}.",
-            "tier_3": f"Breadth = {b} cm."
+            "tier_2": 'Recall the governing rule, relationship, or classification for area of rectangle find breadth from area and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area of rectangle find breadth from area, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["subtracting_instead_of_dividing_for_area_dimension"],
         "marking_schema": {
@@ -1034,9 +1034,9 @@ def arch_22_area_of_rectangle_find_length_from_area(rng: random.Random) -> Dict[
         "marks": 2,
         "learning_objective_id": "math_g7_pa_22",
         "hints": {
-            "tier_1": f"Divide {area} by {b}.",
-            "tier_2": f"{area} ÷ {b} = {l}.",
-            "tier_3": f"Length = {l} m."
+            "tier_1": 'Focus on the core quantities and terms linked to area of rectangle find length from area within Perimeter Area 2D.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for area of rectangle find length from area and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area of rectangle find length from area, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["division_arithmetic_error"],
         "marking_schema": {
@@ -1082,8 +1082,8 @@ def arch_23_area_of_right_angled_triangle(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g7_pa_23",
         "hints": {
             "tier_1": "In a right-angled triangle, the two perpendicular legs serve as the base and height.",
-            "tier_2": f"Area = 1/2 × {b} × {h}.",
-            "tier_3": f"Area = {area} cm²."
+            "tier_2": 'Recall the governing rule, relationship, or classification for area of right angled triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area of right angled triangle, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["forgetting_half_factor_in_triangle_area"],
         "marking_schema": {
@@ -1132,7 +1132,7 @@ def arch_24_area_of_acute_triangle_interior_height(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": f"Use base = {b} and perpendicular height = {h}.",
             "tier_2": f"Multiply {b} by {h} and divide by 2.",
-            "tier_3": f"Area = {area} cm²."
+            "tier_3": 'Execute the full calculation or structured reasoning for area of acute triangle interior height, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["using_slant_height_for_triangle_area"],
         "marking_schema": {
@@ -1178,8 +1178,8 @@ def arch_25_area_of_obtuse_triangle_exterior_height(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g7_pa_25",
         "hints": {
             "tier_1": "Do not add the extended base length! Use only the true base b.",
-            "tier_2": f"1/2 × {b} × {h} = {area}.",
-            "tier_3": f"Area = {area} m²."
+            "tier_2": 'Recall the governing rule, relationship, or classification for area of obtuse triangle exterior height and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area of obtuse triangle exterior height, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["adding_base_extension_to_triangle_base"],
         "marking_schema": {

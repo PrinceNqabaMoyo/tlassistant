@@ -116,7 +116,7 @@ def arch_02_triangle_exterior_angle_theorem_numerical(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Recall: Exterior angle of triangle = sum of interior opposite angles.",
             "tier_2": f"Add the two given opposite interior angles: {ang1}° + {ang2}°.",
-            "tier_3": f"d = {ext_ang}°.",
+            "tier_3": 'Execute the full calculation or structured reasoning for triangle exterior angle theorem numerical, checking units, signs, and Geometry 2D Shapes conventions.',
         },
         "misconception_tags": ["subtracting_interior_from_180_instead_of_adding"],
         "diagram_spec": {
@@ -175,7 +175,7 @@ def arch_03_triangle_interior_angle_sum_algebraic_linear(rng: random.Random) -> 
         "learning_objective_id": "math_g8_tri_sum_alg",
         "hints": {
             "tier_1": "Add all three algebraic expressions and equate to 180°.",
-            "tier_2": f"{tot_c}x = 180°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for triangle interior angle sum algebraic linear and write out the setup step.',
             "tier_3": f"x = {ans_x}, and the largest angle is {max_c * ans_x}°.",
         },
         "misconception_tags": ["forgetting_to_find_largest_angle"],
@@ -427,8 +427,8 @@ def arch_07_isosceles_triangle_algebraic_base_angles(rng: random.Random) -> Dict
         "learning_objective_id": "math_g8_iso_alg_base",
         "hints": {
             "tier_1": f"Calculate the numerical size of base angle B first: (180° - {apex_deg}°) / 2.",
-            "tier_2": f"Set {c1}x + {k1} = {base_deg}.",
-            "tier_3": f"x = {ans_x}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for isosceles triangle algebraic base angles and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for isosceles triangle algebraic base angles, checking units, signs, and Geometry 2D Shapes conventions.',
         },
         "misconception_tags": ["equating_base_angle_directly_to_apex"],
         "diagram_spec": {
@@ -546,7 +546,7 @@ def arch_09_right_angled_triangle_complementary_acute_angles(rng: random.Random)
         "hints": {
             "tier_1": "In a right-angled triangle, the acute angles sum to 90°.",
             "tier_2": f"Subtract {ang1}° from 90°.",
-            "tier_3": f"y = {ang2}°.",
+            "tier_3": 'Execute the full calculation or structured reasoning for right angled triangle complementary acute angles, checking units, signs, and Geometry 2D Shapes conventions.',
         },
         "misconception_tags": ["subtracting_from_180_instead_of_90"],
         "diagram_spec": {
@@ -674,8 +674,8 @@ def arch_11_triangle_exterior_angle_with_adjacent_supplementary(rng: random.Rand
         "learning_objective_id": "math_g8_tri_ext_supp",
         "hints": {
             "tier_1": "Angles on a straight line add to 180°.",
-            "tier_2": f"z = 180° - {ext_c}°.",
-            "tier_3": f"z = {int_c}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for triangle exterior angle with adjacent supplementary and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for triangle exterior angle with adjacent supplementary, checking units, signs, and Geometry 2D Shapes conventions.',
         },
         "misconception_tags": ["confusing_interior_and_exterior_supplement"],
         "diagram_spec": {
@@ -730,7 +730,7 @@ def arch_12_quadrilateral_interior_angle_sum_numerical(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Four angles of any quadrilateral add up to 360°.",
             "tier_2": f"Add {a} + {b} + {c} = {a + b + c}°, then subtract from 360°.",
-            "tier_3": f"x = {d}°.",
+            "tier_3": 'Execute the full calculation or structured reasoning for quadrilateral interior angle sum numerical, checking units, signs, and Geometry 2D Shapes conventions.',
         },
         "misconception_tags": ["using_180_instead_of_360_for_quadrilateral"],
         "diagram_spec": {
@@ -786,7 +786,7 @@ def arch_13_quadrilateral_interior_angle_sum_algebraic(rng: random.Random) -> Di
         "learning_objective_id": "math_g8_quad_sum_alg",
         "hints": {
             "tier_1": "Sum of all four angles equals 360°.",
-            "tier_2": f"{tot}x = 360°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for quadrilateral interior angle sum algebraic and write out the setup step.',
             "tier_3": f"x = {ans_x}, smallest angle = {min_c * ans_x}°.",
         },
         "misconception_tags": ["equating_quadrilateral_sum_to_180"],
@@ -889,7 +889,7 @@ def arch_15_parallelogram_co_interior_adjacent_angles(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Adjacent angles of a parallelogram are co-interior and sum to 180°.",
             "tier_2": f"Subtract {ang1}° from 180°.",
-            "tier_3": f"p = {ang2}°.",
+            "tier_3": 'Execute the full calculation or structured reasoning for parallelogram co interior adjacent angles, checking units, signs, and Geometry 2D Shapes conventions.',
         },
         "misconception_tags": ["assuming_adjacent_angles_are_equal"],
         "diagram_spec": {
@@ -959,7 +959,7 @@ def arch_16_parallelogram_opposite_sides_equal_algebraic(rng: random.Random) -> 
         "hints": {
             "tier_1": "Opposite sides of a parallelogram are equal.",
             "tier_2": f"Set {c_x}x + {k_x} = {top_len} and {c_y}y - {k_y} = {side_len}.",
-            "tier_3": f"x = {ans_x}, y = {ans_y}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for parallelogram opposite sides equal algebraic, checking units, signs, and Geometry 2D Shapes conventions.',
         },
         "misconception_tags": ["equating_adjacent_sides_instead_of_opposite"],
         "diagram_spec": {
@@ -1378,7 +1378,7 @@ def arch_24_kite_properties_two_pairs_adjacent_sides_equal(rng: random.Random) -
         "hints": {
             "tier_1": "Kite has two pairs of adjacent equal sides and one pair of equal opposite angles.",
             "tier_2": f"Perimeter = 2 × ({a} + {b}) cm.",
-            "tier_3": f"x = {ang_b}°.",
+            "tier_3": 'Execute the full calculation or structured reasoning for kite properties two pairs adjacent sides equal, checking units, signs, and Geometry 2D Shapes conventions.',
         },
         "misconception_tags": ["thinking_both_pairs_of_opposite_angles_are_equal_in_kite"],
         "diagram_spec": {

@@ -35,7 +35,7 @@ def gen_subskill_09(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Multiply length by width to find the area of a rectangle."
     t2 = f"Calculation: {l} × {w}."
-    t3 = f"Area = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -72,7 +72,7 @@ def gen_subskill_10(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Multiply 0,5 by the base, then multiply by the perpendicular height."
     t2 = f"Calculation: 0,5 × {base} × {height}."
-    t3 = f"Area = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -110,7 +110,7 @@ def gen_subskill_11(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Square the radius ({radius}² = {radius**2:.2f}), then multiply by π (3,142)."
     t2 = f"Calculation: 3,142 × {radius**2:.2f}."
-    t3 = f"Area = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -148,7 +148,7 @@ def gen_subskill_12(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Add the two parallel sides: {a} + {b} = {a + b}."
     t2 = f"Multiply the sum by 0,5 and then by height ({h})."
-    t3 = f"Area = 0,5 × {a + b} × {h} = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -189,8 +189,8 @@ def gen_subskill_13(r: random.Random) -> Dict[str, Any]:
         f"3. Total area = {_fmt(area1)} m² + {_fmt(area2)} m² = {correct_ans}."
     )
     t1 = f"Calculate Area A: {l1} × {w1} = {area1} m²."
-    t2 = f"Calculate Area B: {l2} × {w2} = {area2} m²."
-    t3 = f"Add both areas: {area1} + {area2} = {correct_ans}."
+    t2 = f"Evaluate Calculate Area B: {l2} × {w2} carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -235,7 +235,7 @@ def gen_subskill_14(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Add 10% wastage to floor area: {_fmt(room_area)} × 1,10 = {_fmt(area_with_waste)} m²."
     t2 = f"Divide by 1,44 m² per box and round up to the next whole box ({boxes_needed} boxes)."
-    t3 = f"Multiply {boxes_needed} boxes by {_fmt_curr(price_per_box)} = {_fmt_curr(total_cost)}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -275,7 +275,7 @@ def gen_subskill_15(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Multiply the area ({_fmt(driveway_area_m2)} m²) by 50 to find total bricks."
     t2 = f"Multiply {total_bricks} bricks by R 2,40."
-    t3 = f"Cost = {_fmt_curr(total_brick_cost)}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -320,8 +320,8 @@ def gen_subskill_16(r: random.Random) -> Dict[str, Any]:
         f"4. Total cost = {lawn_area} rolls × R 35,00/roll = {_fmt_curr(total_turf_cost)}."
     )
     t1 = "Calculate total yard area and subtract the patio area."
-    t2 = f"Net grass area = {yard_area} - {patio_area} = {lawn_area} m²."
-    t3 = f"Multiply {lawn_area} rolls by R 35,00 = {_fmt_curr(total_turf_cost)}."
+    t2 = f"Evaluate Net grass area = {yard_area} - {patio_area} carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

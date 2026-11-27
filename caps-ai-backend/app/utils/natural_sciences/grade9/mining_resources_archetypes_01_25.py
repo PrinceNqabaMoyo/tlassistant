@@ -47,7 +47,7 @@ def arch_01_mineral_vs_ore_economic_concentration_criteria(rng: random.Random) -
         "hints": {
             "tier_1": "What financial factor determines whether rock is an ore?",
             "tier_2": "It must be profitable to extract and sell.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mineral vs ore economic concentration criteria, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["ore_definition_economic_viability"]
     }
@@ -93,7 +93,7 @@ def arch_02_native_elements_vs_mineral_compound_ores(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "How does chemical reactivity explain why gold is native while iron is an oxide?",
             "tier_2": "Unreactive noble metals remain pure; reactive metals form mineral compounds.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for native elements vs mineral compound ores, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["native_metals_vs_compound_ores"]
     }
@@ -134,7 +134,7 @@ def arch_03_gangue_minerals_vs_valuable_target_ores(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Is gangue the valuable metal or the worthless waste rock?",
             "tier_2": "Gangue is the commercially worthless rock that must be separated and discarded.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for gangue minerals vs valuable target ores, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["gangue_waste_rock_definition"]
     }
@@ -177,7 +177,7 @@ def arch_04_platinum_group_metals_six_noble_elements(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "What are the six PGMs and why are they used in catalytic converters?",
             "tier_2": "Pt, Pd, Rh, Ru, Ir, Os; exceptional catalytic properties and chemical resistance.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for platinum group metals six noble elements, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["platinum_group_metals_catalytic_properties"]
     }
@@ -191,9 +191,9 @@ def arch_05_mineral_exploration_remote_sensing_satellite_radar(rng: random.Rando
     correct = "They detect distinct spectral reflectance and absorption wavelengths of sunlight reflected from surface rocks and vegetation, revealing telltale alteration mineral zones (such as clays and iron oxides) associated with hidden ore bodies."
     options = [
         correct,
-        "They shoot high-powered laser beams that instantly dig underground shafts from orbit.",
-        "They use optical microscopes to count individual gold atoms on the surface.",
-        "They beam television advertisements to miners working underground."
+        "They project high-powered laser beams from orbit that instantly excavate underground mine shafts.",
+        "They use orbiting optical microscopes to count individual gold atoms exposed on the rock surface.",
+        "They beam commercial television signals to guide miners working deep underground."
     ]
     rng.shuffle(options)
     sol = (
@@ -218,7 +218,7 @@ def arch_05_mineral_exploration_remote_sensing_satellite_radar(rng: random.Rando
         "hints": {
             "tier_1": "How does light reflection from space reveal minerals?",
             "tier_2": "Multispectral sensors detect distinct absorption wavelengths of alteration minerals.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mineral exploration remote sensing satellite radar, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["remote_sensing_multispectral_exploration"]
     }
@@ -263,7 +263,7 @@ def arch_06_geophysical_exploration_magnetometry_and_gravity_surveys(rng: random
         "hints": {
             "tier_1": f"What physical property does {method[:20]} measure?",
             "tier_2": f"It is used for {target[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for geophysical exploration magnetometry and gravity surveys, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["geophysical_exploration_methods"]
     }
@@ -304,7 +304,7 @@ def arch_07_geochemical_prospecting_soil_sampling_and_assays(rng: random.Random)
         "hints": {
             "tier_1": "Why use pathfinder elements instead of searching only for gold?",
             "tier_2": "Pathfinders form broader, more easily detectable halos around the ore.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for geochemical prospecting soil sampling and assays, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["geochemical_prospecting_pathfinder_elements"]
     }
@@ -345,7 +345,7 @@ def arch_08_diamond_core_drilling_stratigraphy_logging(rng: random.Random) -> Di
         "hints": {
             "tier_1": "What does a solid core sample tell geologists about underground rocks?",
             "tier_2": "Continuous rock cylinders show depth, thickness, structure, and assay grade.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for diamond core drilling stratigraphy logging, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["diamond_core_drilling_resource_logging"]
     }
@@ -360,9 +360,9 @@ def arch_09_open_cast_surface_mining_benches_and_overburden(rng: random.Random) 
     correct = "Topsoil and overlying waste rock (overburden) are stripped away, and the pit is excavated downward in stepped horizontal spiral ledges (benches); the strip ratio is the volume of waste rock that must be removed per tonne of valuable ore mined."
     options = [
         correct,
-        "Vertical elevator shafts are drilled into the center of the Earth to boil magma into steam.",
-        "A fleet of submarines dredges sand dunes from the bottom of deep ocean trenches.",
-        "Underground explosions ignite coal seams to power surface turbines directly."
+        "Vertical elevator shafts are drilled directly into Earth's core to boil magma into steam power.",
+        "A fleet of deep-sea submarines dredges quartz sand dunes from the bottom of ocean trenches.",
+        "Underground controlled explosions ignite deep coal seams to power surface steam turbines directly."
     ]
     rng.shuffle(options)
     sol = (
@@ -387,7 +387,7 @@ def arch_09_open_cast_surface_mining_benches_and_overburden(rng: random.Random) 
         "hints": {
             "tier_1": "What are the stepped ledges in an open-pit called and what is stripped away?",
             "tier_2": "Benches with overburden stripped; strip ratio is waste rock removed per tonne of ore.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for open cast surface mining benches and overburden, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["open_cast_mining_benches_strip_ratio"]
     }
@@ -401,9 +401,9 @@ def arch_10_underground_shaft_mining_hoists_and_stopes(rng: random.Random) -> Di
     correct = "Vertical concrete-lined shafts equipped with high-speed hoists (headgear winders), horizontal tunnels (haulages/crosscuts) leading to working stopes, and giant ventilation/refrigeration shafts providing breathable, cooled air."
     options = [
         correct,
-        "Water slides that flush miners down to the mantle using ocean waves.",
-        "Giant trampolines that bounce ore rocks directly into surface cargo trains.",
-        "Open spiral staircases carved into mountain cliffs without any mechanical hoists."
+        "Pressurized water slides that flush miners down to the upper mantle using ocean currents.",
+        "Giant elastic trampolines that bounce broken ore rocks directly into surface freight cargo trains.",
+        "Open spiral staircases carved into steep mountain cliffs without any mechanical hoists."
     ]
     rng.shuffle(options)
     sol = (
@@ -429,7 +429,7 @@ def arch_10_underground_shaft_mining_hoists_and_stopes(rng: random.Random) -> Di
         "hints": {
             "tier_1": "What vertical and horizontal structures make up a deep underground mine?",
             "tier_2": "Vertical shafts with hoists, horizontal haulage tunnels, stopes, and ventilation.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for underground shaft mining hoists and stopes, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["underground_mine_shaft_infrastructure"]
     }
@@ -472,7 +472,7 @@ def arch_11_ultra_deep_gold_mining_mponeng_thermal_limits(rng: random.Random) ->
         "hints": {
             "tier_1": "How is 60+ °C virgin rock cooled in ultra-deep gold mines?",
             "tier_2": "Massive ice-slurry refrigeration plants pump conditioned air to cool stopes.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ultra deep gold mining mponeng thermal limits, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["ultra_deep_mining_geothermal_cooling"]
     }
@@ -514,7 +514,7 @@ def arch_12_alluvial_and_heavy_mineral_sand_dredging(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "What properties allow minerals to concentrate in river gravels and beach sands?",
             "tier_2": "High density, hardness, and chemical resistance in natural gravity traps.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for alluvial and heavy mineral sand dredging, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["alluvial_placer_mineral_concentration"]
     }
@@ -555,7 +555,7 @@ def arch_13_crushing_and_milling_comminution_grain_liberation(rng: random.Random
         "hints": {
             "tier_1": "Why grind rock to fine dust in ball mills?",
             "tier_2": "To liberate valuable mineral grains from the surrounding gangue rock.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for crushing and milling comminution grain liberation, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["comminution_milling_mineral_liberation"]
     }
@@ -601,7 +601,7 @@ def arch_14_particle_classification_vibrating_screens_cyclones(rng: random.Rando
         "hints": {
             "tier_1": f"What is {tool_name} used for in mineral processing?",
             "tier_2": f"It is used for {function[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for particle classification vibrating screens cyclones, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["particle_classification_screens_cyclones"]
     }
@@ -647,7 +647,7 @@ def arch_15_gravity_separation_density_panning_and_dms(rng: random.Random) -> Di
         "hints": {
             "tier_1": f"How does density help {name} separate minerals?",
             "tier_2": f"By {mechanism[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for gravity separation density panning and dms, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["gravity_separation_density_difference"]
     }
@@ -688,7 +688,7 @@ def arch_16_magnetic_separation_ferrous_ore_recovery(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "How do magnetic drums pull iron ore away from waste rock?",
             "tier_2": "Magnetic particles stick to the drum while non-magnetic waste flies off.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for magnetic separation ferrous ore recovery, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["magnetic_separation_drum_mechanics"]
     }
@@ -730,7 +730,7 @@ def arch_17_froth_flotation_hydrophobic_bubbles_and_collectors(rng: random.Rando
         "hints": {
             "tier_1": "What makes minerals attach to rising air bubbles in flotation?",
             "tier_2": "Collector chemicals make minerals hydrophobic, allowing bubbles to float them into froth.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for froth flotation hydrophobic bubbles and collectors, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["froth_flotation_surface_hydrophobicity"]
     }
@@ -778,7 +778,7 @@ def arch_18_smelting_chemical_reduction_metal_oxides_carbon(rng: random.Random) 
         "hints": {
             "tier_1": "Does carbon gain oxygen or lose oxygen during smelting?",
             "tier_2": "Carbon gains oxygen (is oxidized), acting as the reducing agent.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for smelting chemical reduction metal oxides carbon, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["smelting_chemical_reduction_carbon_agent"]
     }
@@ -820,7 +820,7 @@ def arch_19_iron_smelting_blast_furnace_coke_and_flux(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "What three materials are fed into a blast furnace?",
             "tier_2": "Iron ore, coke, and limestone flux.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for iron smelting blast furnace coke and flux, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["blast_furnace_raw_materials_charge"]
     }
@@ -863,7 +863,7 @@ def arch_20_calcium_carbonate_flux_slag_formation_silicates(rng: random.Random) 
         "hints": {
             "tier_1": "What does limestone turn into and why does slag float on molten iron?",
             "tier_2": "CaO reacts with SiO2 to form molten CaSiO3 slag, which floats because it is less dense.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for calcium carbonate flux slag formation silicates, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["flux_limestone_slag_formation_density"]
     }
@@ -904,7 +904,7 @@ def arch_21_gold_cyanidation_leaching_and_carbon_in_pulp(rng: random.Random) -> 
         "hints": {
             "tier_1": "What chemical dissolves gold and what porous material adsorbs it?",
             "tier_2": "Dilute cyanide solution dissolves gold; activated carbon adsorbs the aurocyanide complex.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for gold cyanidation leaching and carbon in pulp, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["gold_cyanidation_carbon_in_pulp_cip"]
     }
@@ -946,7 +946,7 @@ def arch_22_copper_heap_leaching_with_sulfuric_acid(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "What acid trickles through ore heaps to dissolve copper?",
             "tier_2": "Dilute sulfuric acid (H2SO4) dissolves copper into copper sulfate solution.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for copper heap leaching with sulfuric acid, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["copper_heap_leaching_sulfuric_acid"]
     }
@@ -991,7 +991,7 @@ def arch_23_electrolytic_refining_high_purity_copper_cathodes(rng: random.Random
         "hints": {
             "tier_1": "Which electrode dissolves and which electrode plates out pure copper?",
             "tier_2": "Impure copper anode dissolves; pure copper plates onto cathode.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for electrolytic refining high purity copper cathodes, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["electrolytic_refining_copper_electrodes"]
     }
@@ -1034,7 +1034,7 @@ def arch_24_aluminium_smelting_bauxite_bayer_hall_heroult(rng: random.Random) ->
         "hints": {
             "tier_1": "What molten mineral dissolves alumina to allow electrical reduction?",
             "tier_2": "Molten cryolite dissolves alumina at ~950 °C for molten salt electrolysis.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for aluminium smelting bauxite bayer hall heroult, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["hall_heroult_aluminium_electrolysis"]
     }
@@ -1049,9 +1049,9 @@ def arch_25_indigenous_african_metallurgy_mapungubwe_gold_craft(rng: random.Rand
     correct = "They mined alluvial and quartz gold, melted it in ceramic crucibles using charcoal bloomery fires, hammered the molten gold into ultra-thin foil sheets, and attached it with tiny gold tacks over carved wooden sculptures."
     options = [
         correct,
-        "They imported all metals from 18th-century European factories via diesel steamships.",
-        "They used nuclear particle accelerators to transmute river sand into pure gold.",
-        "They bought plastic golden toys from modern commercial retail stores."
+        "They imported all refined gold metals from 18th-century European factories via steamships.",
+        "They used nuclear particle accelerators to transmute river quartz sand into pure gold.",
+        "They purchased synthetic golden plastic ornaments from modern commercial retail stores."
     ]
     rng.shuffle(options)
     sol = (
@@ -1076,7 +1076,7 @@ def arch_25_indigenous_african_metallurgy_mapungubwe_gold_craft(rng: random.Rand
         "hints": {
             "tier_1": "How did Mapungubwe smiths craft the Golden Rhinoceros?",
             "tier_2": "Crucible melting and hammering gold foil attached over wooden carvings.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for indigenous african metallurgy mapungubwe gold craft, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["mapungubwe_indigenous_gold_metallurgy"]
     }

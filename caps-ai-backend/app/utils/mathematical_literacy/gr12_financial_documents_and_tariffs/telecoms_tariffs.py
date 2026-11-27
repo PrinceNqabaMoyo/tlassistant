@@ -54,7 +54,7 @@ def gen_subskill_17(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Multiply {call_secs} by R 0,025 to find Plan A cost."
     t2 = f"Round {call_secs} seconds up to {minutes_rounded} minutes and multiply by R 1,50 for Plan B."
-    t3 = f"Subtract Plan A from Plan B: {_fmt_curr(cost_per_minute)} - {_fmt_curr(cost_per_second)} = {_fmt_curr(diff)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -99,7 +99,7 @@ def gen_subskill_18(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Find the excess minutes by subtracting inclusive minutes from total minutes."
     t2 = f"Multiply the {extra_mins} excess minutes by {_fmt_curr(oob_rate)}."
-    t3 = f"Add the subscription fee: {_fmt_curr(monthly_sub)} + {_fmt_curr(extra_cost)} = {_fmt_curr(total_bill)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -140,7 +140,7 @@ def gen_subskill_19(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate the out-of-bundle cost: {data_mb} MB × R 0,29."
     t2 = f"Subtract the fixed bundle price ({_fmt_curr(bundle_cost)}) from the out-of-bundle cost."
-    t3 = f"Savings = {_fmt_curr(oob_cost)} - {_fmt_curr(bundle_cost)} = {_fmt_curr(diff)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -185,7 +185,7 @@ def gen_subskill_20(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate the total cost for Package 1: R 150,00 + ({mins} × R 1,20)."
     t2 = f"Calculate the total cost for Package 2: R 280,00 + ({mins} × R 0,60)."
-    t3 = f"Find the difference: |{_fmt_curr(c1)} - {_fmt_curr(c2)}| = {_fmt_curr(diff)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -227,8 +227,8 @@ def gen_subskill_21(r: random.Random) -> Dict[str, Any]:
         f"3. Solve for m: m = 150 ÷ 0,75 = {break_even_mins} minutes."
     )
     t1 = "Set the cost equations equal to each other: 120 + 1,50m = 270 + 0,75m."
-    t2 = "Group the minute variables on the left and the fixed fees on the right: (1,50 - 0,75)m = 270 - 120."
-    t3 = f"Divide the difference in monthly fees (150) by the difference in rates (0,75): m = {break_even_mins} minutes."
+    t2 = "Evaluate Group the minute variables on the left and the fixed fees on the right: (1,50 - 0,75)m carefully and check the units."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -277,7 +277,7 @@ def gen_subskill_22(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate excess data beyond 200 GB: {used_gb} - 200 = {excess_gb} GB."
     t2 = f"Determine required 20 GB bundles ({topup_bundles_needed}) and add top-up cost to R 499,00."
-    t3 = f"Calculate difference: {_fmt_curr(capped_total)} - {_fmt_curr(uncapped_fee)} = {_fmt_curr(diff)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -321,7 +321,7 @@ def gen_subskill_23(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Add the monthly plan fee ({_fmt_curr(monthly_plan)}) and monthly insurance ({_fmt_curr(insurance)})."
     t2 = f"Multiply monthly total by 24 months, then add the once-off fee ({_fmt_curr(once_off_sim)})."
-    t3 = f"Total = [({monthly_plan} + {insurance}) × 24] + {once_off_sim} = {_fmt_curr(total_24m)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -367,7 +367,7 @@ def gen_subskill_24(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Multiply roaming data MB by {_fmt_curr(rate_data_per_mb)}."
     t2 = f"Multiply roaming call minutes by {_fmt_curr(rate_calls_per_min)}."
-    t3 = f"Sum both charges: {_fmt_curr(cost_data)} + {_fmt_curr(cost_calls)} = {_fmt_curr(total_roam)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

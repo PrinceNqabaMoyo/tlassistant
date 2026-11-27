@@ -99,8 +99,8 @@ def _gen_asm_net_cube_dice_opposite_faces_sum_seven(r: random.Random) -> Dict[st
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Subtract {known_face} from 7.",
-        tier_2_hint=f"7 − {known_face} = {opposite_face}.",
-        tier_3_hint=f"The opposite face is {opposite_face}.",
+        tier_2_hint=f"Evaluate 7 − {known_face} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -140,8 +140,8 @@ def _gen_asm_net_cylinder_curved_surface_and_circular_bases(r: random.Random) ->
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Multiply π (3,142) by diameter ({_fmt(diameter_cm)} cm).",
-        tier_2_hint=f"Circumference = 3,142 × {_fmt(diameter_cm)}.",
-        tier_3_hint=f"Length = {_fmt(circ_cm)} cm.",
+        tier_2_hint=f"Evaluate Circumference carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -197,9 +197,9 @@ def _gen_asm_pack_pallet_layer_interlocking_pattern(r: random.Random) -> Dict[st
     ans = "It binds the boxes together, preventing individual columns from shifting or toppling over during transit on rough roads or during forklift movement."
     opts = [
         "It binds the boxes together, preventing individual columns from shifting or toppling over during transit on rough roads or during forklift movement.",
-        "It reduces the total mass of the goods by 15%.",
-        "It prevents rain from falling onto the cardboard boxes.",
-        "It makes the cardboard boxes fire-resistant.",
+        "It reduces the total combined mass of the packaged goods on the wooden pallet by 15%, allowing delivery trucks to carry heavier loads.",
+        "It seals the top flaps of the cartons against rain and moisture while the pallet is stored outdoors on a loading bay.",
+        "It increases the air circulation gaps between layers so that corrugated cardboard boxes become fire-resistant inside warehouses.",
     ]
 
     s1 = f"Understand industrial cargo unitization, tensile cross-bonding, and load stability during logistics transit."
@@ -249,8 +249,8 @@ def _gen_asm_pack_pallet_maximum_height_stack_limit(r: random.Random) -> Dict[st
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Subtract pallet ({pallet_base_mm} mm) and clearance ({overhead_clearance_mm} mm) from {truck_height_mm} mm.",
-        tier_2_hint=f"Available height = {available_cargo_height} mm. Divide by box height of {box_height_mm} mm.",
-        tier_3_hint=f"{available_cargo_height} ÷ {box_height_mm} = {max_layers} layers.",
+        tier_2_hint=f"Evaluate Available height carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 
@@ -292,7 +292,7 @@ def _gen_asm_model_architectural_cardboard_scale(r: random.Random) -> Dict[str, 
         s1, s2, s3, r,
         tier_1_hint=f"Convert {_fmt(real_length_m)} m to cm: {_fmt(real_length_m)} × 100 = {_fmt(real_length_cm)} cm.",
         tier_2_hint=f"Divide {_fmt(real_length_cm)} cm by scale factor {scale_factor}.",
-        tier_3_hint=f"{_fmt(real_length_cm)} ÷ {scale_factor} = {_fmt(model_length_cm)} cm.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -306,9 +306,9 @@ def _gen_asm_pack_triangular_prism_tessellation_vs_cylinder(r: random.Random) ->
     ans = "Triangular prisms have flat planar faces that can tessellate and fit flush against each other with zero gaps, whereas tangent circular cylinders always leave empty interstitial voids between them."
     opts = [
         "Triangular prisms have flat planar faces that can tessellate and fit flush against each other with zero gaps, whereas tangent circular cylinders always leave empty interstitial voids between them.",
-        "Triangular prisms weigh half as much as cylinders of the same volume.",
-        "Cardboard made into triangles does not absorb moisture from humid air.",
-        "Round cylinders can only be transported by boat, not by air.",
+        "Triangular prism boxes weigh exactly half as much as cylindrical metal tins of identical volume because triangles have fewer edges.",
+        "Cardboard folded into triangular prism shapes does not absorb moisture from humid sea air during long-distance ocean freight.",
+        "Round cylindrical tins can only be stacked inside refrigerated shipping vessels and are prohibited from air-freight master cartons.",
     ]
 
     s1 = f"Understand 2D/3D tessellation and packing density comparison between polyhedra with planar faces vs curved circular cross-sections."

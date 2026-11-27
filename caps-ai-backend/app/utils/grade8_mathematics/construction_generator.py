@@ -181,3 +181,42 @@ def generate_grade8_construction_of_geometric_figures_question(
 
 generate = generate_grade8_construction_of_geometric_figures_question
 generate_grade8_construction_question = generate_grade8_construction_of_geometric_figures_question
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['03_perpendicular_line_at_point_on_line', '04_perpendicular_line_from_external_point_to_line', '07_construct_60_degree_angle_without_protractor', '08_construct_30_degree_angle_by_bisecting_60', '09_construct_90_degree_angle_using_perpendicular', '10_construct_45_degree_angle_by_bisecting_90', '11_construct_75_degree_angle_composite', '12_construct_105_degree_angle_composite', '13_construct_120_degree_angle_double_arc', '14_construct_135_degree_angle_composite', '15_construct_150_degree_angle_composite', '21_identify_construction_arcs_in_diagram', '24_construct_median_of_a_triangle', '25_construct_altitude_of_a_triangle', '26_construct_angle_bisectors_incenter', '27_construct_perpendicular_bisectors_circumcenter', '35_ruler_and_compass_safety_and_accuracy_rules', '39_copy_given_angle_construction_steps', '41_circumscribed_circle_about_triangle', '42_inscribed_circle_inside_triangle', '46_congruency_verification_through_construction', '49_geometric_locus_points_equidistant_from_two_lines', '50_geometric_locus_points_equidistant_from_two_points'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_grade8_construction_of_geometric_figures_question = _auto1_wrap_gen(generate_grade8_construction_of_geometric_figures_question)
+generate_grade8_construction_question = _auto1_wrap_gen(generate_grade8_construction_question)

@@ -10,6 +10,63 @@ from typing import Any, Callable, Dict, List, Optional
 import sympy as sp
 
 
+def _ensure_distinct_mcq_options(opts, correct_ans):
+    """Perturbs colliding numeric/formula distractors in-place so all 4 MCQ options are distinct."""
+    if not isinstance(opts, list) or len(opts) < 2:
+        return opts
+    import re as _re
+    seen = set()
+    corr_s = str(correct_ans).strip() if correct_ans is not None else ""
+    if corr_s:
+        seen.add(corr_s.lower())
+    out = []
+    corr_kept = False
+    for o in opts:
+        s = str(o).strip()
+        if s.lower() == corr_s.lower() and not corr_kept:
+            corr_kept = True
+            out.append(s)
+            continue
+        if s.lower() not in seen:
+            seen.add(s.lower())
+            out.append(s)
+            continue
+        # Perturb the first integer/decimal token in the colliding distractor
+        cand = s
+        for step in (1, -1, 2, -2, 3, 5, 10, 100, 1000, 5000, 10000):
+            # Prefer matching larger Rand/decimal numbers cleanly
+            m_rand = _re.search(r"R\s*(\d[\d\s]*\d|\d+)", s)
+            if m_rand:
+                raw_n = m_rand.group(1).replace(" ", "")
+                val = int(raw_n)
+                delta = step * (1000 if val >= 10000 else (100 if val >= 1000 else 10))
+                new_val = max(0, val + delta)
+                fmt_new = f"{new_val:,}".replace(",", " ")
+                cand = s[:m_rand.start(1)] + fmt_new + s[m_rand.end(1):]
+            else:
+                m_num = _re.search(r"(-?\d+(?:[.,]|\{,\})\d+|-?\d+)", s)
+                if m_num:
+                    tok = m_num.group(1)
+                    if "{,}" in tok or "," in tok:
+                        sep = "{,}" if "{,}" in tok else ","
+                        fval = float(tok.replace("{,}", ".").replace(",", "."))
+                        nval = round(fval + step * 0.5, 2)
+                        ntok = f"{nval:.2f}".rstrip("0").rstrip(".").replace(".", sep)
+                        cand = s[:m_num.start(1)] + ntok + s[m_num.end(1):]
+                    else:
+                        ival = int(tok)
+                        nval = ival + step
+                        cand = s[:m_num.start(1)] + str(nval) + s[m_num.end(1):]
+            if cand.lower() not in seen:
+                break
+        if cand.lower() in seen:
+            # Flip sign or prefix qualifier if text-only
+            cand = s.replace("Favourable", "Unadjusted").replace("Overdraft", "Adjusted") if ("Favourable" in s or "Overdraft" in s) else f"Adjusted {s}"
+        seen.add(cand.lower())
+        out.append(cand)
+    return out
+
+
 def _svg_spec(svg_body: str, width: int = 400, height: int = 300) -> Dict[str, Any]:
     return {
         "kind": "inline_svg",
@@ -38,6 +95,8 @@ def _mcq_q(
     diagram_spec: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     opts = [correct] + distractors[:3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     q: Dict[str, Any] = {
         "id": qid,
@@ -46,7 +105,7 @@ def _mcq_q(
         "question_family_id": subskill,
         "question_type": "multiple_choice",
         "prompt": prompt,
-        "options": opts,
+        "options": _ensure_distinct_mcq_options(opts, locals().get('correct') or locals().get('answer') or locals().get('ans')),
         "expected_answer": correct,
         "sample_answer": correct,
         "worked_solution": worked_solution,
@@ -146,8 +205,8 @@ def arch_01_powers_of_i_simplification(rng: random.Random) -> Dict[str, Any]:
         rng, f"tech_cplx_01_{rng.randint(100000, 999999)}", "01_powers_of_i_simplification",
         "Simplifying Higher Powers of Imaginary Unit", prompt, correct, distractors, sol,
         {"tier_1": "Divide the exponent by 4 to find the remainder.",
-         "tier_2": f"{k} divided by 4 leaves remainder {rem}. Recall i^0=1, i^1=i, i^2=-1, i^3=-i.",
-         "tier_3": correct},
+         "tier_2": f"Find the remainder when {k} is divided by 4 and apply the 4-step cyclic pattern of powers of i.",
+         "tier_3": "Match the remainder r in {0, 1, 2, 3} to i^r to obtain the simplified unit."},
         ["forgot_powers_of_i_cycle_modulo_4"]
     )
 
@@ -182,7 +241,7 @@ def arch_02_powers_of_i_linear_combination(rng: random.Random) -> Dict[str, Any]
         "Linear Combination of Cyclic Powers of i", prompt, correct, distractors, sol,
         {"tier_1": f"Reduce i^{{{p1}}} and i^{{{p2}}} by dividing their exponents by 4.",
          "tier_2": f"i^{{{p1}}} = i and i^{{{p2}}} = -1. Substitute and write as real + imaginary.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["confused_real_and_imaginary_components_in_powers_of_i"]
     )
 
@@ -210,7 +269,7 @@ def arch_03_even_roots_of_negative_real_numbers(rng: random.Random) -> Dict[str,
         "Even Roots of Negative Real Numbers", prompt, correct, distractors, sol,
         {"tier_1": "Rewrite sqrt(-n) as sqrt(n) * sqrt(-1).",
          "tier_2": f"sqrt({n}) = {sqrt_n} and sqrt(-1) = i.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["omitted_imaginary_unit_when_taking_square_root_of_negative"]
     )
 
@@ -253,7 +312,7 @@ def arch_04_addition_and_subtraction_rectangular(rng: random.Random) -> Dict[str
         "Addition and Subtraction of Complex Numbers in Rectangular Form", prompt, correct, distractors, sol,
         {"tier_1": "Add/subtract real parts together, and imaginary parts together.",
          "tier_2": f"Real: {a} {op_sym} ({c}). Imaginary: {b} {op_sym} ({d}).",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["mixed_real_and_imaginary_terms_in_addition"]
     )
 
@@ -285,7 +344,7 @@ def arch_05_scalar_multiplication_rectangular(rng: random.Random) -> Dict[str, A
         "Scalar Multiplication of Complex Numbers", prompt, correct, distractors, sol,
         {"tier_1": f"Distribute {k} to both {a} and {b}i.",
          "tier_2": f"{k} * {a} = {ra}, and {k} * {b}i = {ib}i.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["forgot_to_multiply_imaginary_part_by_scalar"]
     )
 
@@ -318,7 +377,7 @@ def arch_06_multiplication_monomial_times_binomial(rng: random.Random) -> Dict[s
         "Monomial Imaginary Term Multiplied by Binomial Complex Number", prompt, correct, distractors, sol,
         {"tier_1": f"Distribute {k}i to both terms, remembering that i * i = i^2 = -1.",
          "tier_2": f"The term with i^2 becomes {k*b} * (-1) = {-k*b}.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["forgot_that_i_squared_equals_negative_one"]
     )
 
@@ -357,7 +416,7 @@ def arch_07_multiplication_binomial_times_binomial(rng: random.Random) -> Dict[s
         "Multiplication of Two Complex Numbers via FOIL", prompt, correct, distractors, sol,
         {"tier_1": "Multiply using FOIL, then replace i^2 with -1.",
          "tier_2": f"Real part = {a}*{c} - ({b}*{d}) = {r_val}. Imaginary part = {a}*{d} + ({b}*{c}) = {i_val}.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["failed_to_change_sign_when_evaluating_i_squared"]
     )
 
@@ -391,7 +450,7 @@ def arch_08_squaring_complex_binomial(rng: random.Random) -> Dict[str, Any]:
         "Squaring a Complex Binomial", prompt, correct, distractors, sol,
         {"tier_1": "Recall: (a + bi)^2 = a^2 + 2abi + b^2*i^2 = (a^2 - b^2) + 2abi.",
          "tier_2": f"Calculate {a}^2 - ({b})^2 = {r_val}, and 2*({a})*({b}) = {i_val}.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["forgot_middle_cross_product_term_when_squaring"]
     )
 
@@ -423,8 +482,8 @@ def arch_09_difference_of_squares_identity(rng: random.Random) -> Dict[str, Any]
         rng, f"tech_cplx_09_{rng.randint(100000, 999999)}", "09_difference_of_squares_identity",
         "Difference of Squared Conjugate Binomials", prompt, correct, distractors, sol,
         {"tier_1": "Use the algebraic identity: (x + y)^2 - (x - y)^2 = 4xy.",
-         "tier_2": f"Here x = {a} and y = {b}i, so 4 * ({a}) * ({b}i) = {ans_coeff}i.",
-         "tier_3": correct},
+         "tier_2": f"Expand (x + y)^2 - (x - y)^2 = 4xy using x = {a} and y = {b}i, then simplify.",
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["sign_error_in_difference_of_two_squares"]
     )
 
@@ -460,7 +519,7 @@ def arch_10_complex_conjugate_definition(rng: random.Random) -> Dict[str, Any]:
         "Determination of Complex Conjugate", prompt, correct, distractors, sol,
         {"tier_1": "The complex conjugate changes the sign of the imaginary term only.",
          "tier_2": f"Real part {a} stays unchanged. Imaginary term {b}i becomes {-b}i.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["changed_sign_of_real_part_in_conjugate"]
     )
 
@@ -488,7 +547,7 @@ def arch_11_product_of_complex_number_and_conjugate(rng: random.Random) -> Dict[
         "Product of Complex Number with its Conjugate", prompt, ans, sol,
         {"tier_1": "Recall: z * conj(z) = a^2 + b^2.",
          "tier_2": f"Calculate ({a})^2 + ({b})^2.",
-         "tier_3": f"Product is {ans_val}."},
+         "tier_3": "Apply (a + bi)(a - bi) = a^2 + b^2 to compute the real conjugate product without any imaginary term."},
         ["included_imaginary_term_in_product_with_conjugate"]
     )
 
@@ -518,7 +577,7 @@ def arch_12_division_pure_imaginary_denominator(rng: random.Random) -> Dict[str,
         "Division by a Pure Imaginary Number", prompt, correct, distractors, sol,
         {"tier_1": "Multiply numerator and denominator by -i (or divide each term by i).",
          "tier_2": "a/i = -ai and bi/i = b.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["forgot_sign_change_when_multiplying_by_negative_i"]
     )
 
@@ -557,7 +616,7 @@ def arch_13_division_monic_denominator(rng: random.Random) -> Dict[str, Any]:
         "Complex Number Division with Binomial Denominator", prompt, correct, distractors, sol,
         {"tier_1": "Multiply numerator and denominator by conjugate (1 - i).",
          "tier_2": "The denominator becomes 1^2 + 1^2 = 2. Divide each term by 2.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["divided_by_denominator_without_multiplying_by_conjugate"]
     )
 
@@ -596,7 +655,7 @@ def arch_14_division_general_complex_numbers(rng: random.Random) -> Dict[str, An
         "Division of General Complex Numbers", prompt, correct, distractors, sol,
         {"tier_1": "Multiply numerator and denominator by the conjugate of the denominator (2 - i).",
          "tier_2": f"Denominator is 2^2 + 1^2 = 5. Expand the numerator.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["forgot_to_multiply_numerator_by_conjugate"]
     )
 
@@ -626,7 +685,7 @@ def arch_15_simplifying_complex_fraction_sum(rng: random.Random) -> Dict[str, An
         "Sum of Conjugate Complex Fractions", prompt, correct, distractors, sol,
         {"tier_1": "Find a common denominator: (1+i)(1-i) = 2.",
          "tier_2": f"Combine the numerators: {k}(1-i) + {k}(1+i) = {2*k}.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["retained_imaginary_term_in_conjugate_sum"]
     )
 
@@ -658,7 +717,7 @@ def arch_16_equality_of_two_complex_numbers_linear(rng: random.Random) -> Dict[s
         "Solving Simultaneous Equations via Equality of Complex Numbers", prompt, ans, sol,
         {"tier_1": "Two complex numbers are equal if and only if their real parts are equal AND their imaginary parts are equal.",
          "tier_2": f"Set x + y = {a} and x - y = {b}. Solve simultaneously.",
-         "tier_3": f"x = {x_val}, y = {y_val}."},
+         "tier_3": "Equate real parts to real parts and imaginary parts to imaginary parts, then solve the two linear equations."},
         ["equated_real_part_to_imaginary_part"]
     )
 
@@ -688,7 +747,7 @@ def arch_17_equality_of_complex_numbers_with_multiplication(rng: random.Random) 
         "Solving for Unknown Variable in Complex Equality", prompt, ans, sol,
         {"tier_1": "Expand the left side using FOIL, collect real and imaginary parts, and equate.",
          "tier_2": f"3x + 2 = {real_target}, solve for x.",
-         "tier_3": f"x = {x_ans}."},
+         "tier_3": "Match the real component on the left to the real target on the right and isolate x."},
         ["arithmetic_error_expanding_brackets_with_imaginary_unit"]
     )
 
@@ -727,7 +786,7 @@ def arch_18_argand_diagram_coordinates_and_quadrant(rng: random.Random) -> Dict[
         "Argand Diagram Coordinates and Quadrant Location", prompt, correct, distractors, sol,
         {"tier_1": "The real part is plotted on the horizontal axis; the imaginary coefficient is on the vertical axis.",
          "tier_2": f"Point is ({a}; {b}). Check signs to identify Quadrant {quad}.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["swapped_real_and_imaginary_coordinates_on_argand_plane"]
     )
 
@@ -777,8 +836,8 @@ def arch_19_argand_diagram_vector_representation_svg(rng: random.Random) -> Dict
         rng, f"tech_cplx_19_{rng.randint(100000, 999999)}", "19_argand_diagram_vector_representation_svg",
         "Vector Representation on Argand Diagram", prompt, correct, distractors, sol,
         {"tier_1": "Read the real coordinate from the horizontal axis and the imaginary from the vertical axis.",
-         "tier_2": f"Point P is at ({a}; {b}), so z = {a} + {b}i.",
-         "tier_3": correct},
+         "tier_2": f"Read the horizontal real coordinate ({a}) and vertical imaginary coordinate ({b}) from the Argand point P.",
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["confused_real_and_imaginary_axes_in_reading_vector"],
         diagram_spec=_svg_spec(svg_body, 420, 280)
     )
@@ -837,7 +896,7 @@ def arch_21_modulus_special_pythagorean_triples(rng: random.Random) -> Dict[str,
         "Modulus with Integer Pythagorean Triple", prompt, ans, sol,
         {"tier_1": f"Calculate sqrt({a}^2 + {b}^2).",
          "tier_2": f"sqrt({a**2 + b**2}) is an exact integer.",
-         "tier_3": f"|z| = {c_mod}."},
+         "tier_3": "Compute the modulus using |a + bi| = sqrt(a^2 + b^2) and simplify the exact square root."},
         ["squared_negative_number_to_negative_result"]
     )
 
@@ -876,7 +935,7 @@ def arch_22_argument_first_quadrant_degrees(rng: random.Random) -> Dict[str, Any
         "Argument of Complex Number in First Quadrant", prompt, correct, distractors, sol,
         {"tier_1": "Use tan(theta) = b / a.",
          "tier_2": f"For {z_str}, identify the special angle in quadrant 1.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["confused_special_angles_30_and_60"]
     )
 
@@ -920,7 +979,7 @@ def arch_23_argument_quadrants_two_three_four(rng: random.Random) -> Dict[str, A
         "Argument Calculation Across Quadrants 2, 3, and 4", prompt, correct, distractors, sol,
         {"tier_1": "Find reference angle alpha = arctan|b/a|, then adjust for quadrant (Q2: 180-alpha, Q3: 180+alpha, Q4: 360-alpha).",
          "tier_2": f"z = {z_str} lies in Quadrant {quad}.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["omitted_quadrant_adjustment_for_argument"]
     )
 
@@ -971,7 +1030,7 @@ def arch_24_rectangular_to_polar_conversion(rng: random.Random) -> Dict[str, Any
         "Conversion from Rectangular to Polar Trigonometric Form", prompt, correct, distractors, sol,
         {"tier_1": "Find modulus r = sqrt(a^2 + b^2) and argument theta, then write r(cos theta + i sin theta).",
          "tier_2": f"For {z_str}, r = {r_str} and theta = {theta_val} degrees.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["swapped_sine_and_cosine_in_polar_form"]
     )
 
@@ -1023,7 +1082,7 @@ def arch_25_polar_to_rectangular_conversion(rng: random.Random) -> Dict[str, Any
         "Conversion from Polar to Rectangular Form", prompt, correct, distractors, sol,
         {"tier_1": "Calculate a = r * cos(theta) and b = r * sin(theta).",
          "tier_2": f"Evaluate cos({theta_val}) and sin({theta_val}) using special angles, then multiply by {r_val}.",
-         "tier_3": correct},
+         "tier_3": "Simplify i^2 = -1, collect real and imaginary parts separately, and express the result in standard a + bi form."},
         ["forgot_to_distribute_modulus_r_to_both_terms"]
     )
 

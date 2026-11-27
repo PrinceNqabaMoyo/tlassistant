@@ -42,8 +42,8 @@ def arch_26_non_metals_physical_states_room_temp(rng: random.Random) -> Dict[str
         "misconception_tags": ["non_metal_states_of_matter"],
         "hints": {
             "tier_1": f"Think about whether {examples.split(',')[0]} is a solid, liquid, or gas at room temperature.",
-            "tier_2": f"Bromine is liquid; oxygen is gas; sulfur is solid.",
-            "tier_3": f"State: {target_state}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for non metals physical states room temp and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for non metals physical states room temp, checking units, signs, and Periodic Table conventions.'
         }
     }
 

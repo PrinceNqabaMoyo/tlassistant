@@ -235,7 +235,7 @@ def arch_05_angle_bisector_construction_steps(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g8_const_ang_bisect_steps",
         "hints": {
             "tier_1": "An angle bisector divides the angle into two equal parts.",
-            "tier_2": f"{ang}° ÷ 2 = {half_ang}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for angle bisector construction steps and write out the setup step.',
             "tier_3": f"Initial arc marks equal arm points; arcs cross at D; each half is {half_ang}°.",
         },
         "misconception_tags": ["changing_compass_radius_between_the_two_interior_arcs"],
@@ -282,8 +282,8 @@ def arch_06_angle_bisector_calculate_halved_angles(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g8_const_halved_ang",
         "hints": {
             "tier_1": "Bisecting divides an angle exactly in half.",
-            "tier_2": f"{ang}° / 2.",
-            "tier_3": f"{half}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for angle bisector calculate halved angles and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for angle bisector calculate halved angles, checking units, signs, and Construction conventions.',
         },
         "misconception_tags": ["confusing_bisect_with_trisect"],
         "diagram_spec": {

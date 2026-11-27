@@ -685,8 +685,8 @@ def _b39_break_even_depreciation_and_outstanding_loan_balance(rng: random.Random
         misconception_tags=["confused_negative_equity_with_salvage_parity"],
         hints=[
             "Consider what happens when you owe more to the bank than what the car or machine is worth.",
-            "This condition is known as negative equity or shortfall.",
-            f"The correct term is: {ans}.",
+            "This occurs when asset depreciation outpaces loan principal amortisation, creating a debt shortfall.",
+            "Identify the financial term for owing more on an asset than its current market value.",
         ],
         worked_solution=sol,
     )
@@ -1183,7 +1183,7 @@ def _b50_capstone_retirement_annuity_drawdown_and_bequest(rng: random.Random) ->
         hints=[
             "Phase 1 accumulates money over time using equal deposits (Future Value).",
             "Phase 2 pays out an income from an existing capital sum (Present Value).",
-            "Select the option with FV for Phase 1 and PV for Phase 2.",
+            "Match Phase 1 (accumulating deposits) to the Future Value formula and Phase 2 (regular drawdown) to the Present Value formula.",
         ],
         worked_solution=sol,
     )

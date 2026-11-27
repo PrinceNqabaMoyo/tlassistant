@@ -50,7 +50,7 @@ def generate_09_class_interval_width(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Subtract the lower limit from the upper limit of the interval.",
         tier_2=f"For {intervals[0]}, subtract {start} from {start + width}.",
-        tier_3=f"The class width is {width}, with lower boundary {start} and upper boundary {start + width}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -89,7 +89,7 @@ def generate_10_class_midpoints_calculation(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Add the lower and upper limits together and divide by 2.",
         tier_2=f"Calculate ({low} + {high}) ÷ 2.",
-        tier_3=f"The class midpoint is {_fmt(mid, 1)}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -141,7 +141,7 @@ def generate_11_estimated_mean_grouped_data(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Divide the total of the (f × m) column by the total frequency.",
         tier_2=f"Calculate {sum_fm} ÷ {total_f}.",
-        tier_3=f"The estimated mean is {_fmt(est_mean, 2)}%.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -188,7 +188,7 @@ def generate_12_modal_class_interval(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Look for the class interval that has the highest frequency count.",
         tier_2=f"The highest frequency is {max_f}.",
-        tier_3=f"The corresponding class interval is {modal_interval}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -239,8 +239,8 @@ def generate_13_cumulative_frequency_table(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Cumulative frequency is found by adding each frequency to the sum of the preceding frequencies.",
-        tier_2=f"A = {c1} + {f2} = {c2}; B = {c3} + {f4} = {c4}.",
-        tier_3=f"A = {c2} and B = {c4}.",
+        tier_2=f"Evaluate A = {c1} + {f2} = {c2}; B = {c3} + {f4} carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -278,8 +278,8 @@ def generate_14_reading_median_from_ogive(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The median is at the 50% mark of the total sample size on the cumulative frequency axis.",
-        tier_2=f"Calculate 50% of {n_total} = {half_n}.",
-        tier_3=f"Reading down from cf = {half_n} gives a median mark of {median_val}%.",
+        tier_2=f"Evaluate Calculate 50% of {n_total} carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -321,7 +321,7 @@ def generate_15_reading_quartiles_iqr_from_ogive(r: random.Random) -> Dict[str, 
         explanation=explanation,
         tier_1="Recall that Q1 is at the 25% cumulative frequency mark and Q3 is at 75%.",
         tier_2=f"IQR is calculated by subtracting Q1 from Q3: {q3_val} - {q1_val}.",
-        tier_3=f"Q1 = {q1_val}%, Q3 = {q3_val}%, and IQR = {iqr}%.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -362,6 +362,6 @@ def generate_16_ogive_benchmark_percentage(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Remember that cumulative frequency indicates the number of candidates scoring up to that mark.",
         tier_2=f"Subtract {cf_at_pass} from {n_total} to get the number who passed.",
-        tier_3=f"{passed_count} learners passed ({_fmt(passed_pct, 1)}%).",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )

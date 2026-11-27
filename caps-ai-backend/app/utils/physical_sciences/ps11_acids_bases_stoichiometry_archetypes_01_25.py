@@ -24,9 +24,10 @@ def _build_q(
     hints: Dict[str, str],
     schema: Dict[str, Any],
     diag: Optional[Dict[str, Any]] = None,
+    memo: Optional[str] = None,
 ) -> Dict[str, Any]:
     marks = schema.get("total_marks", 7)
-    return make_science_question(
+    q = make_science_question(
         prefix="ps11_ab",
         topic=TOPIC,
         subskill=subskill,
@@ -45,6 +46,10 @@ def _build_q(
         marks=marks,
         diagram_spec=diag,
     )
+    if memo:
+        q["worked_solution"] = memo
+        q["explanation"] = memo
+    return q
 
 
 # --------------------------------------------------------------------------- #
@@ -97,7 +102,7 @@ def builder_01_arrhenius_acid_base_definitions(rng: random.Random) -> Dict[str, 
             {"id": "mp4", "desc": "Limitation of Arrhenius model", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("01_arrhenius_acid_base_definitions", prompt, ans, hints, schema)
+    return _build_q("01_arrhenius_acid_base_definitions", prompt, ans, hints, schema, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -170,7 +175,7 @@ def builder_02_bronsted_lowry_proton_transfer(rng: random.Random) -> Dict[str, A
             {"id": "mp4", "desc": "Base identification and reason", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("02_bronsted_lowry_proton_transfer", prompt, ans, hints, schema, diag=None)
+    return _build_q("02_bronsted_lowry_proton_transfer", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -242,7 +247,7 @@ def builder_03_amphiprotic_amphoteric_substances(rng: random.Random) -> Dict[str
             {"id": "mp4", "desc": "Balanced equation as base", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("03_amphiprotic_amphoteric_substances", prompt, ans, hints, schema, diag=None)
+    return _build_q("03_amphiprotic_amphoteric_substances", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -315,7 +320,7 @@ def builder_04_conjugate_acid_base_pairs(rng: random.Random) -> Dict[str, Any]:
             {"id": "mp4", "desc": "Conjugate base formula", "marks": 1, "editable": True},
         ],
     }
-    return _build_q("04_conjugate_acid_base_pairs", prompt, ans, hints, schema, diag=None)
+    return _build_q("04_conjugate_acid_base_pairs", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -383,7 +388,7 @@ def builder_05_polyprotic_acids_dissociation(rng: random.Random) -> Dict[str, An
             {"id": "mp4", "desc": "Second ionisation step equation", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("05_polyprotic_acids_dissociation", prompt, ans, hints, schema, diag=None)
+    return _build_q("05_polyprotic_acids_dissociation", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -467,7 +472,7 @@ def builder_06_acid_metal_hydroxide_neutralisation(rng: random.Random) -> Dict[s
             {"id": "mp4", "desc": "Net ionic equation", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("06_acid_metal_hydroxide_neutralisation", prompt, ans, hints, schema, diag=None)
+    return _build_q("06_acid_metal_hydroxide_neutralisation", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -541,7 +546,7 @@ def builder_07_acid_metal_oxide_reaction(rng: random.Random) -> Dict[str, Any]:
             {"id": "mp4", "desc": "Classification as basic oxide", "marks": 1, "editable": True},
         ],
     }
-    return _build_q("07_acid_metal_oxide_reaction", prompt, ans, hints, schema, diag=None)
+    return _build_q("07_acid_metal_oxide_reaction", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -612,7 +617,7 @@ def builder_08_acid_metal_carbonate_reaction(rng: random.Random) -> Dict[str, An
             {"id": "mp4", "desc": "Limewater test and observation", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("08_acid_metal_carbonate_reaction", prompt, ans, hints, schema, diag=None)
+    return _build_q("08_acid_metal_carbonate_reaction", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -680,7 +685,7 @@ def builder_09_acid_metal_displacement_reaction(rng: random.Random) -> Dict[str,
             {"id": "mp4", "desc": "Pop test description and result", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("09_acid_metal_displacement_reaction", prompt, ans, hints, schema, diag=None)
+    return _build_q("09_acid_metal_displacement_reaction", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -692,19 +697,19 @@ def builder_10_standard_solution_preparation(rng: random.Random) -> Dict[str, An
             "name": "oxalic acid dihydrate",
             "formula": "(\\text{COOH})_2 \\cdot 2\\text{H}_2\\text{O}",
             "molar_mass": 126.07,
-            "m_str": "126{{,}}07",
+            "m_str": "126{,}07",
         },
         {
             "name": "anhydrous sodium carbonate",
             "formula": "\\text{Na}_2\\text{CO}_3",
             "molar_mass": 105.99,
-            "m_str": "105{{,}}99",
+            "m_str": "105{,}99",
         },
         {
             "name": "sodium hydrogen carbonate",
             "formula": "\\text{NaHCO}_3",
             "molar_mass": 84.01,
-            "m_str": "84{{,}}01",
+            "m_str": "84{,}01",
         },
     ]
     sol = rng.choice(solutes)
@@ -750,7 +755,7 @@ def builder_10_standard_solution_preparation(rng: random.Random) -> Dict[str, An
             {"id": "mp4", "desc": "Volumetric flask identification", "marks": 1, "editable": True},
         ],
     }
-    return _build_q("10_standard_solution_preparation", prompt, ans, hints, schema, diag=None)
+    return _build_q("10_standard_solution_preparation", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -842,7 +847,7 @@ def builder_11_titration_apparatus_identification(rng: random.Random) -> Dict[st
         "diagram_type": "titration_apparatus",
         "burette_reading": b_val,
     }
-    return _build_q("11_titration_apparatus_identification", prompt, ans, hints, schema, diag=diag_spec)
+    return _build_q("11_titration_apparatus_identification", prompt, ans, hints, schema, diag=diag_spec, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -882,7 +887,7 @@ def builder_12_titration_pipette_burette_technique(rng: random.Random) -> Dict[s
             {"id": "mp4", "desc": "Meniscus reading at eye level", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("12_titration_pipette_burette_technique", prompt, ans, hints, schema, diag=None)
+    return _build_q("12_titration_pipette_burette_technique", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -927,7 +932,7 @@ def builder_13_indicator_selection_strong_acid_strong_base(rng: random.Random) -
             {"id": "mp4", "desc": "Colour change description", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("13_indicator_selection_strong_acid_strong_base", prompt, ans, hints, schema, diag=None)
+    return _build_q("13_indicator_selection_strong_acid_strong_base", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -973,7 +978,7 @@ def builder_14_indicator_selection_strong_acid_weak_base(rng: random.Random) -> 
             {"id": "mp4", "desc": "Colour transition description", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("14_indicator_selection_strong_acid_weak_base", prompt, ans, hints, schema, diag=None)
+    return _build_q("14_indicator_selection_strong_acid_weak_base", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -1022,7 +1027,7 @@ def builder_15_indicator_selection_weak_acid_strong_base(rng: random.Random) -> 
             {"id": "mp4", "desc": "Colour change colourless to pale pink", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("15_indicator_selection_weak_acid_strong_base", prompt, ans, hints, schema, diag=None)
+    return _build_q("15_indicator_selection_weak_acid_strong_base", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -1069,7 +1074,7 @@ def builder_16_titration_volumetric_calculation_monoprotic(rng: random.Random) -
             {"id": "mp3", "desc": "Concentration of base calculation", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("16_titration_volumetric_calculation_monoprotic", prompt, ans, hints, schema, diag=None)
+    return _build_q("16_titration_volumetric_calculation_monoprotic", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -1120,7 +1125,7 @@ def builder_17_titration_volumetric_calculation_diprotic(rng: random.Random) -> 
             {"id": "mp3", "desc": "Final concentration answer with units", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("17_titration_volumetric_calculation_diprotic", prompt, ans, hints, schema, diag=None)
+    return _build_q("17_titration_volumetric_calculation_diprotic", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -1167,7 +1172,7 @@ def builder_18_titration_volumetric_calculation_carbonate(rng: random.Random) ->
             {"id": "mp3", "desc": "Acid concentration calculation", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("18_titration_volumetric_calculation_carbonate", prompt, ans, hints, schema, diag=None)
+    return _build_q("18_titration_volumetric_calculation_carbonate", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -1244,7 +1249,7 @@ def builder_19_oxidation_number_rules(rng: random.Random) -> Dict[str, Any]:
             {"id": "mp3", "desc": "Stepwise oxidation number calculation and answer", "marks": 3, "editable": True},
         ],
     }
-    return _build_q("19_oxidation_number_rules", prompt, ans, hints, schema, diag=None)
+    return _build_q("19_oxidation_number_rules", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -1322,7 +1327,7 @@ def builder_20_oxidation_number_polyatomic_ions(rng: random.Random) -> Dict[str,
             {"id": "mp4", "desc": "Mandatory sign rule", "marks": 1, "editable": True},
         ],
     }
-    return _build_q("20_oxidation_number_polyatomic_ions", prompt, ans, hints, schema, diag=None)
+    return _build_q("20_oxidation_number_polyatomic_ions", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -1397,7 +1402,7 @@ def builder_21_redox_identifying_oxidising_reducing_agents(rng: random.Random) -
             {"id": "mp5", "desc": "Reducing agent and justification", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("21_redox_identifying_oxidising_reducing_agents", prompt, ans, hints, schema, diag=None)
+    return _build_q("21_redox_identifying_oxidising_reducing_agents", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -1456,7 +1461,7 @@ def builder_22_redox_half_reactions_electron_transfer(rng: random.Random) -> Dic
             {"id": "mp3", "desc": "Total electrons transferred", "marks": 1, "editable": True},
         ],
     }
-    return _build_q("22_redox_half_reactions_electron_transfer", prompt, ans, hints, schema, diag=None)
+    return _build_q("22_redox_half_reactions_electron_transfer", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -1511,7 +1516,7 @@ def builder_23_redox_balancing_acidic_medium(rng: random.Random) -> Dict[str, An
             {"id": "mp3", "desc": "Overall balanced equation", "marks": 3, "editable": True},
         ],
     }
-    return _build_q("23_redox_balancing_acidic_medium", prompt, ans, hints, schema, diag=None)
+    return _build_q("23_redox_balancing_acidic_medium", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -1573,7 +1578,7 @@ def builder_24_redox_displacement_spectator_ions(rng: random.Random) -> Dict[str
             {"id": "mp4", "desc": "Net ionic equation", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("24_redox_displacement_spectator_ions", prompt, ans, hints, schema, diag=None)
+    return _build_q("24_redox_displacement_spectator_ions", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #
@@ -1613,7 +1618,7 @@ def builder_25_types_of_reaction_synthesis_autopsy(rng: random.Random) -> Dict[s
             {"id": "mp4", "desc": "Autopsy refutation of pH 7 equivalence misconception", "marks": 2, "editable": True},
         ],
     }
-    return _build_q("25_types_of_reaction_synthesis_autopsy", prompt, ans, hints, schema, diag=None)
+    return _build_q("25_types_of_reaction_synthesis_autopsy", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #

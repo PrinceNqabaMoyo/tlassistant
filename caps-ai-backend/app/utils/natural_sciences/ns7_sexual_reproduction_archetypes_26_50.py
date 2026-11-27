@@ -46,7 +46,7 @@ def arch_26_purpose_of_human_reproduction_species_continuation(rng: random.Rando
         "hints": {
             "tier_1": "Think about what happens to a species if no individuals have offspring.",
             "tier_2": "Reproduction replaces dying individuals and ensures the species does not go extinct.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for purpose of human reproduction species continuation, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["individual_vs_species_survival_confusion"],
     }
@@ -94,7 +94,7 @@ def arch_27_puberty_definition_and_hormonal_trigger(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "The master gland at the base of the brain is the pituitary gland.",
             "tier_2": "Testosterone regulates male changes; estrogen/progesterone regulate female changes.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for puberty definition and hormonal trigger, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["puberty_hormone_trigger_confusion"],
     }
@@ -139,7 +139,7 @@ def arch_28_male_secondary_sexual_characteristics(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Match the physical male trait to what testosterone does in that body part.",
             "tier_2": "Voice changes are caused by larynx growth; muscle growth by protein synthesis.",
-            "tier_3": f"The answer is: {bio_explanation}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for male secondary sexual characteristics, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["male_puberty_trait_confusion"],
     }
@@ -184,7 +184,7 @@ def arch_29_female_secondary_sexual_characteristics(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Match the female physical trait to its biological purpose.",
             "tier_2": "Hips widen for childbearing; breasts develop for nursing; menstruation signals reproductive cycling.",
-            "tier_3": f"The answer is: {bio_explanation}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for female secondary sexual characteristics, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["female_puberty_trait_confusion"],
     }
@@ -250,7 +250,7 @@ def arch_30_growth_spurt_curve_graph_interpretation(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Look at the ages on the graph: girls peak around 11-12, boys around 14-15.",
             "tier_2": "Girls begin their growth spurt earlier; boys start later and grow for longer.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for growth spurt curve graph interpretation, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["growth_spurt_timing_inversion"],
     }
@@ -298,7 +298,7 @@ def arch_31_emotional_and_psychological_changes_during_puberty(rng: random.Rando
         "hints": {
             "tier_1": "Remember that emotional changes during puberty are normal biological reactions.",
             "tier_2": "Hormone fluctuations and brain development explain mood swings and independence seeking.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for emotional and psychological changes during puberty, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["adolescent_emotional_pathologizing"],
     }
@@ -341,7 +341,7 @@ def arch_32_male_reproductive_organs_testes_and_scrotum(rng: random.Random) -> D
         "hints": {
             "tier_1": "Why are testes outside the body? Think about temperature.",
             "tier_2": "Sperm cannot develop properly at normal 37°C body temperature; they need cooler conditions.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for male reproductive organs testes and scrotum, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["scrotal_thermoregulation_misconception"],
     }
@@ -354,7 +354,7 @@ def arch_33_male_reproductive_organs_epididymis_and_vas_deferens(rng: random.Ran
         ("Vas deferens (sperm duct)", "a muscular muscular tube that propels mature sperm by peristaltic contractions from the epididymis up into the pelvic cavity toward the urethra during ejaculation"),
     ]
     target, function = rng.choice(structures)
-    alt = structures[1] if target == structures[0] else structures[0]
+    alt = structures[1] if target == structures[0][0] else structures[0]
     prompt = (
         f"In the male reproductive tract, what is the specific anatomical role of the '{target[0]}'?"
     )
@@ -386,7 +386,7 @@ def arch_33_male_reproductive_organs_epididymis_and_vas_deferens(rng: random.Ran
         "hints": {
             "tier_1": "Epididymis stores and matures sperm; Vas deferens transports sperm to the urethra.",
             "tier_2": "Match the organ to storage vs conduit/duct.",
-            "tier_3": f"The answer is: {function}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for male reproductive organs epididymis and vas deferens, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["epididymis_vas_deferens_confusion"],
     }
@@ -430,7 +430,7 @@ def arch_34_male_reproductive_organs_accessory_glands_and_semen(rng: random.Rand
         "hints": {
             "tier_1": "Accessory glands produce fluids that feed sperm (fructose) and protect them from acid.",
             "tier_2": "Seminal vesicles provide fructose fuel; the prostate neutralizes acid.",
-            "tier_3": f"The answer is: {secretion_role}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for male reproductive organs accessory glands and semen, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["semen_vs_sperm_composition_confusion"],
     }
@@ -472,7 +472,7 @@ def arch_35_male_reproductive_organs_penis_and_urethra(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Does the male urethra carry urine, semen, or both at different times?",
             "tier_2": "It carries urine during urination and semen during ejaculation, but never both at once.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for male reproductive organs penis and urethra, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["male_urethra_dual_function_confusion"],
     }
@@ -513,7 +513,7 @@ def arch_36_female_reproductive_organs_ovaries_and_ova(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Ovaries do two things: make egg cells (ova) and make female hormones (estrogen/progesterone).",
             "tier_2": "They produce eggs and secrete reproductive hormones.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for female reproductive organs ovaries and ova, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["ovary_function_misunderstanding"],
     }
@@ -556,7 +556,7 @@ def arch_37_female_reproductive_organs_fallopian_tubes_site_of_fertilisation(rng
         "hints": {
             "tier_1": "Sperm meets egg in the Fallopian tube (oviduct), not in the uterus or vagina.",
             "tier_2": "Fertilisation happens in the Fallopian tube; implantation happens in the uterus.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for female reproductive organs fallopian tubes site of fertilisation, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["fertilisation_site_misplaced_in_uterus"],
     }
@@ -598,7 +598,7 @@ def arch_38_female_reproductive_organs_uterus_and_endometrium(rng: random.Random
         "hints": {
             "tier_1": "The endometrium is the inner lining of the womb.",
             "tier_2": "It thickens with blood vessels to feed an embryo or sheds as a period if not pregnant.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for female reproductive organs uterus and endometrium, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["endometrium_function_misunderstanding"],
     }
@@ -611,7 +611,7 @@ def arch_39_female_reproductive_organs_cervix_and_vagina(rng: random.Random) -> 
         ("Vagina", "an elastic muscular canal extending from the cervix to the exterior vulva, functioning as the receptacle for the penis during copulation and the birth canal during delivery"),
     ]
     target, desc = rng.choice(structures)
-    alt = structures[1] if target == structures[0] else structures[0]
+    alt = structures[1] if target == structures[0][0] else structures[0]
     prompt = (
         f"In the female reproductive anatomy, what is the anatomical definition and function of the '{target[0]}'?"
     )
@@ -644,7 +644,7 @@ def arch_39_female_reproductive_organs_cervix_and_vagina(rng: random.Random) -> 
         "hints": {
             "tier_1": "Cervix is the doorway/neck of the uterus; vagina is the birth canal.",
             "tier_2": "The cervix dilates during labour; the vagina connects to the outside.",
-            "tier_3": f"The answer is: {desc}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for female reproductive organs cervix and vagina, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["cervix_vagina_confusion"],
     }
@@ -714,7 +714,7 @@ def arch_40_menstrual_cycle_four_phases_timeline(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Day 14 is ovulation; Days 1-5 is menstruation; Days 15-28 is the luteal phase.",
             "tier_2": f"Find what occurs during {target_phase} ({days}).",
-            "tier_3": f"The answer is: {mechanism}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for menstrual cycle four phases timeline, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["menstrual_cycle_phase_timeline_confusion"],
     }
@@ -757,7 +757,7 @@ def arch_41_human_fertilisation_sperm_egg_fusion_in_oviduct(rng: random.Random) 
         "hints": {
             "tier_1": "How many sperm fertilise one egg cell? Only one.",
             "tier_2": "The egg hardens its outer coat immediately after one sperm enters to block others.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human fertilisation sperm egg fusion in oviduct, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["polyspermy_misconception"],
     }
@@ -801,7 +801,7 @@ def arch_42_embryo_implantation_in_uterine_lining(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "What is it called when the early embryo burrows into the womb wall? Implantation.",
             "tier_2": "The embryo embeds in the endometrium to begin receiving nutrients from the mother.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for embryo implantation in uterine lining, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["implantation_timing_confusion"],
     }
@@ -845,7 +845,7 @@ def arch_43_gestation_placenta_and_umbilical_cord_functions(rng: random.Random) 
         "hints": {
             "tier_1": "Do maternal and baby blood mix directly? No, substances diffuse across the placenta.",
             "tier_2": "The umbilical cord carries blood vessels between the baby and the placenta.",
-            "tier_3": f"The answer is: {details}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for gestation placenta and umbilical cord functions, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["maternal_foetal_blood_mixing_misconception"],
     }
@@ -887,7 +887,7 @@ def arch_44_gestation_amniotic_sac_and_fluid_protection(rng: random.Random) -> D
         "hints": {
             "tier_1": "Think about floating in a swimming pool: it cushions falls and keeps temperature steady.",
             "tier_2": "Shock absorption, temperature regulation, and freedom of movement.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for gestation amniotic sac and fluid protection, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["amniotic_fluid_function_confusion"],
     }
@@ -903,9 +903,9 @@ def arch_45_childbirth_stages_labour_dilation_and_delivery(rng: random.Random) -
     correct = "1. Dilation stage (uterine contractions widen the cervix to 10 cm and amniotic sac ruptures) -> 2. Expulsion stage (mother pushes and the baby is delivered through the vagina) -> 3. Placental stage (the placenta and foetal membranes are expelled as the afterbirth)"
     options = [
         correct,
-        "1. Placental expulsion -> 2. Ovulation of a new egg -> 3. Dilation of cervix -> 4. Baby delivery",
-        "1. Baby delivery -> 2. Uterine contractions begin -> 3. Amniotic sac forms",
-        "1. Implantation of embryo -> 2. Delivery of placenta -> 3. Cervix closes permanently",
+        "1. Placental expulsion from the uterus -> 2. Ovulation of a new egg -> 3. Dilation of cervix -> 4. Baby delivery",
+        "1. Baby delivery through the birth canal -> 2. Uterine contractions begin -> 3. Amniotic sac forms around foetus",
+        "1. Implantation of the early embryo -> 2. Delivery of the placenta -> 3. Cervix closes permanently after birth",
     ]
     rng.shuffle(options)
     sol = (
@@ -930,7 +930,7 @@ def arch_45_childbirth_stages_labour_dilation_and_delivery(rng: random.Random) -
         "hints": {
             "tier_1": "Contractions open the cervix first, then the baby is born, then the placenta comes out.",
             "tier_2": "Dilation -> Baby delivery -> Afterbirth (placenta).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for childbirth stages labour dilation and delivery, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["childbirth_stages_sequence_error"],
     }
@@ -972,7 +972,7 @@ def arch_46_contraception_barrier_methods_condoms(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Think about dual protection: pregnancy AND sexually transmitted infections like HIV.",
             "tier_2": "Hormone pills do not protect against STIs; only barrier condoms protect against both.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for contraception barrier methods condoms, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["contraception_dual_protection_confusion"],
     }
@@ -1015,7 +1015,7 @@ def arch_47_contraception_hormonal_and_permanent_methods(rng: random.Random) -> 
         "hints": {
             "tier_1": "Is it a hormone pill/shot that stops ovulation, or a surgery that cuts a tube?",
             "tier_2": "Vasectomy cuts sperm ducts; tubal ligation cuts fallopian tubes; pills stop ovulation.",
-            "tier_3": f"The answer is: {mechanism}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for contraception hormonal and permanent methods, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["contraceptive_mechanism_confusion"],
     }
@@ -1058,7 +1058,7 @@ def arch_48_sexually_transmitted_infections_pathogens_and_symptoms(rng: random.R
         "hints": {
             "tier_1": "Identify whether the STI is viral (HIV) or bacterial (gonorrhoea, syphilis).",
             "tier_2": "HIV destroys immune cells; gonorrhoea causes painful discharge; syphilis causes ulcers.",
-            "tier_3": f"The answer is: {profile}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for sexually transmitted infections pathogens and symptoms, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["sti_pathogen_type_confusion"],
     }
@@ -1087,7 +1087,7 @@ def arch_49_addressing_menstruation_and_pregnancy_myths(rng: random.Random) -> D
     options = [correct] + distractors
     rng.shuffle(options)
     sol = (
-        f"**Step 1:** Address reproductive myths using CAPS curriculum guidance:\n"
+        f"**Step 1:** Address reproductive myths using South African National Curriculum Standards guidance:\n"
         f"- Pregnancy can happen on the very first sexual encounter if ovulation has occurred.\n"
         f"- Menstruation is normal and healthy; exercise is beneficial.\n"
         f"- Showering after intercourse does not prevent sperm from reaching the Fallopian tubes.\n\n"
@@ -1108,7 +1108,7 @@ def arch_49_addressing_menstruation_and_pregnancy_myths(rng: random.Random) -> D
         "hints": {
             "tier_1": "Common myths about pregnancy and periods are scientifically false.",
             "tier_2": "Look for the evidence-based medical fact debunking the myth.",
-            "tier_3": f"The answer is: {scientific_fact}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for addressing menstruation and pregnancy myths, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["reproductive_myth_debunking"],
     }
@@ -1160,7 +1160,7 @@ def arch_50_synthetic_case_study_teenage_reproductive_health_counselling(rng: ra
         "hints": {
             "tier_1": "Think about adolescent rights and the benefits of delaying sexual activity until mature.",
             "tier_2": "Abstinence is 100% effective, and public clinics provide free confidential guidance.",
-            "tier_3": f"The answer is: {advice}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for synthetic case study teenage reproductive health counselling, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["adolescent_health_policy_misunderstanding"],
     }

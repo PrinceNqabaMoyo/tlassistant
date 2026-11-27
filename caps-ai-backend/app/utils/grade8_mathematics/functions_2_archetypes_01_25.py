@@ -32,9 +32,12 @@ def arch_01_evaluating_linear_formula_positive_slope(rng: random.Random) -> Dict
         "marking_schema": [
             f"Substitute x = {x_val}: y = {m}({x_val}) + {c} = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute x = {x_val}: y = {m}({x_val}) + {c} = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"Substitute {x_val} in place of $x$.",
-            f"$y = {m} \\times {x_val} + {c} = {m * x_val} + {c} = {ans_val}$.",
+            'Recall the governing rule, relationship, or classification for evaluating linear formula positive slope and write out the setup step.',
         ],
         "misconception_tags": ["linear_formula_substitution_error"],
         "diagram_spec": None,
@@ -64,9 +67,13 @@ def arch_02_evaluating_linear_formula_negative_slope(rng: random.Random) -> Dict
             f"Multiply -{m} by {x_val}: -{m * x_val} (1 mark)",
             f"Add {c}: -{m * x_val} + {c} = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply -{m} by {x_val}: -{m * x_val} (1 mark)",
+            f"Add {c}: -{m * x_val} + {c} = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"Substitute $x = {x_val}$: $y = -{m}({x_val}) + {c}$.",
-            f"$y = -{m * x_val} + {c} = {ans_val}$.",
+            'Recall the governing rule, relationship, or classification for evaluating linear formula negative slope and write out the setup step.',
         ],
         "misconception_tags": ["negative_slope_evaluation_error"],
         "diagram_spec": None,
@@ -97,9 +104,13 @@ def arch_03_evaluating_bracketed_formula_distributive(rng: random.Random) -> Dic
             f"Evaluate inside brackets: {b}({x_val}) + {c} = {b * x_val + c} (1 mark)",
             f"Multiply by {a}: {a} * {b * x_val + c} = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Evaluate inside brackets: {b}({x_val}) + {c} = {b * x_val + c} (1 mark)",
+            f"Multiply by {a}: {a} * {b * x_val + c} = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"Evaluate inside parentheses first: ${b}({x_val}) + {c} = {b * x_val + c}$.",
-            f"Then multiply by {a}: ${a} \\times {b * x_val + c} = {ans_val}$.",
+            'Recall the governing rule, relationship, or classification for evaluating bracketed formula distributive and write out the setup step.',
         ],
         "misconception_tags": ["bracket_evaluation_order_error"],
         "diagram_spec": None,
@@ -125,6 +136,9 @@ def arch_04_evaluating_quadratic_formula_simple(rng: random.Random) -> Dict[str,
         "marking_schema": [
             f"Square the input: {x_val}^2 = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Square the input: {x_val}^2 = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"$y = ({x_val})^2 = {x_val} \\times {x_val} = {ans_val}$.",
         ],
@@ -154,9 +168,13 @@ def arch_05_evaluating_quadratic_formula_with_constant(rng: random.Random) -> Di
             f"Square input: {x_val}^2 = {x_val ** 2} (1 mark)",
             f"Add constant: {x_val ** 2} + {c} = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Square input: {x_val}^2 = {x_val ** 2} (1 mark)",
+            f"Add constant: {x_val ** 2} + {c} = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"First square {x_val}: ${x_val}^2 = {x_val ** 2}$.",
-            f"Then add {c}: ${x_val ** 2} + {c} = {ans_val}$.",
+            'Recall the governing rule, relationship, or classification for evaluating quadratic formula with constant and write out the setup step.',
         ],
         "misconception_tags": ["quadratic_shift_evaluation_error"],
         "diagram_spec": None,
@@ -182,9 +200,12 @@ def arch_06_evaluating_exponential_formula_base_two(rng: random.Random) -> Dict[
         "marking_schema": [
             f"Evaluate power: 2^{exp} = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Evaluate power: 2^{exp} = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"Substitute $x = {exp}$: $y = 2^{{{exp}}}$.",
-            f"Multiply 2 by itself {exp} times: $2^{{{exp}}} = {ans_val}$.",
+            'Recall the governing rule, relationship, or classification for evaluating exponential formula base two and write out the setup step.',
         ],
         "misconception_tags": ["confusing_base_power_with_multiplication"],
         "diagram_spec": None,
@@ -210,9 +231,12 @@ def arch_07_evaluating_exponential_formula_base_three(rng: random.Random) -> Dic
         "marking_schema": [
             f"Evaluate 3^{exp} = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Evaluate 3^{exp} = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
-            f"$y = 3^{{{exp}}}$.",
-            f"Multiply 3 by itself {exp} times: $3^{{{exp}}} = {ans_val}$.",
+            'Focus on the core quantities and terms linked to evaluating exponential formula base three within Functions 2.',
+            'Recall the governing rule, relationship, or classification for evaluating exponential formula base three and write out the setup step.',
         ],
         "misconception_tags": ["exponential_powers_of_three_slip"],
         "diagram_spec": None,
@@ -239,9 +263,13 @@ def arch_08_evaluating_exponential_formula_shifted_exponent(rng: random.Random) 
             f"Add exponent: {x_val} + 1 = {x_val + 1} (1 mark)",
             f"Evaluate 3^{x_val + 1} = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add exponent: {x_val} + 1 = {x_val + 1} (1 mark)",
+            f"Evaluate 3^{x_val + 1} = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"First find the exponent: $x + 1 = {x_val} + 1 = {x_val + 1}$.",
-            f"Then compute $3^{{{x_val + 1}}} = {ans_val}$.",
+            'Recall the governing rule, relationship, or classification for evaluating exponential formula shifted exponent and write out the setup step.',
         ],
         "misconception_tags": ["shifted_exponent_evaluation_error"],
         "diagram_spec": None,
@@ -267,6 +295,9 @@ def arch_09_evaluating_cubic_formula(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Cube the input: {x_val}^3 = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Cube the input: {x_val}^3 = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"$y = ({x_val})^3 = {x_val} \\times {x_val} \\times {x_val} = {ans_val}$.",
         ],
@@ -297,9 +328,12 @@ def arch_10_evaluating_inverse_proportion_formula(rng: random.Random) -> Dict[st
         "marking_schema": [
             f"Divide {k} by {x_val}: {k} / {x_val} = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide {k} by {x_val}: {k} / {x_val} = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"Substitute $x = {x_val}$ into the denominator.",
-            f"$y = \\frac{{{k}}}{{{x_val}}} = {ans_val}$.",
+            'Recall the governing rule, relationship, or classification for evaluating inverse proportion formula and write out the setup step.',
         ],
         "misconception_tags": ["inverse_proportion_calculation_error"],
         "diagram_spec": None,
@@ -331,9 +365,12 @@ def arch_11_completing_table_for_exponential_function(rng: random.Random) -> Dic
         "marking_schema": [
             f"Substitute x = {target_x}: y = 2^{target_x} = {target_y} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute x = {target_x}: y = 2^{target_x} = {target_y} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"Use the rule $y = 2^x$.",
-            f"For $x = {target_x}$: $k = 2^{{{target_x}}} = {target_y}$.",
+            'Recall the governing rule, relationship, or classification for completing table for exponential function and write out the setup step.',
         ],
         "misconception_tags": ["exponential_table_missing_value_error"],
         "diagram_spec": None,
@@ -365,9 +402,12 @@ def arch_12_completing_table_for_quadratic_function(rng: random.Random) -> Dict[
         "marking_schema": [
             f"Substitute x = {target_x}: y = {target_x}^2 + {c} = {target_y} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute x = {target_x}: y = {target_x}^2 + {c} = {target_y} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"Square the input: ${target_x}^2 = {target_x ** 2}$.",
-            f"Add {c}: ${target_x ** 2} + {c} = {target_y}$.",
+            'Recall the governing rule, relationship, or classification for completing table for quadratic function and write out the setup step.',
         ],
         "misconception_tags": ["quadratic_table_substitution_slip"],
         "diagram_spec": None,
@@ -400,9 +440,12 @@ def arch_13_completing_table_non_consecutive_inputs_linear(rng: random.Random) -
         "marking_schema": [
             f"Substitute x = {target_x} into y = {m}x + {c}: {m}({target_x}) + {c} = {target_y} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute x = {target_x} into y = {m}x + {c}: {m}({target_x}) + {c} = {target_y} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"Do not simply add a difference to the previous term since the inputs jump from 10 to {target_x}.",
-            f"Substitute directly into the formula: $p = {m}({target_x}) + {c} = {m * target_x} + {c} = {target_y}$.",
+            'Recall the governing rule, relationship, or classification for completing table non consecutive inputs linear and write out the setup step.',
         ],
         "misconception_tags": ["recursive_addition_on_non_consecutive_inputs"],
         "diagram_spec": None,
@@ -431,6 +474,10 @@ def arch_14_solving_for_input_linear_equation(rng: random.Random) -> Dict[str, A
             f"Set up equation {m}x + {c} = {out_val} (1 mark)",
             f"Solve for x: x = ({out_val} - {c}) / {m} = {in_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Set up equation {m}x + {c} = {out_val} (1 mark)",
+            f"Solve for x: x = ({out_val} - {c}) / {m} = {in_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(in_val)}",
         "hints": [
             f"Set ${m}x + {c} = {out_val}$.",
             f"Subtract {c}: ${m}x = {out_val - c}$.",
@@ -463,9 +510,13 @@ def arch_15_solving_for_input_linear_with_brackets(rng: random.Random) -> Dict[s
             f"Divide by {a}: x - {b} = {out_val} / {a} = {out_val // a} (1 mark)",
             f"Add {b}: x = {out_val // a} + {b} = {in_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide by {a}: x - {b} = {out_val} / {a} = {out_val // a} (1 mark)",
+            f"Add {b}: x = {out_val // a} + {b} = {in_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(in_val)}",
         "hints": [
             f"Divide both sides by {a}: $x - {b} = \\frac{{{out_val}}}{{{a}}} = {out_val // a}$.",
-            f"Add {b} to both sides: $x = {out_val // a} + {b} = {in_val}$.",
+            'Recall the governing rule, relationship, or classification for solving for input linear with brackets and write out the setup step.',
         ],
         "misconception_tags": ["bracketed_equation_inverse_error"],
         "diagram_spec": None,
@@ -493,6 +544,10 @@ def arch_16_solving_for_input_quadratic_equation(rng: random.Random) -> Dict[str
             f"Subtract {c}: x^2 = {out_val - c} (1 mark)",
             f"Take square root: x = sqrt({out_val - c}) = {in_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract {c}: x^2 = {out_val - c} (1 mark)",
+            f"Take square root: x = sqrt({out_val - c}) = {in_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(in_val)}",
         "hints": [
             f"$x^2 + {c} = {out_val}$.",
             f"$x^2 = {out_val} - {c} = {out_val - c}$.",
@@ -523,6 +578,10 @@ def arch_17_solving_for_input_exponential_equation(rng: random.Random) -> Dict[s
             f"Express {target_y} as power of 2: {target_y} = 2^{exp} (1 mark)",
             f"Equate exponents: x = {exp} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Express {target_y} as power of 2: {target_y} = 2^{exp} (1 mark)",
+            f"Equate exponents: x = {exp} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(exp)}",
         "hints": [
             f"Write the equation: $2^x = {target_y}$.",
             f"Express {target_y} as a power of 2: ${target_y} = 2^{{{exp}}}$.",
@@ -554,6 +613,9 @@ def arch_18_solving_for_input_inverse_proportion_equation(rng: random.Random) ->
         "marking_schema": [
             f"Set up {out_val} = {k} / x => x = {k} / {out_val} = {in_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Set up {out_val} = {k} / x => x = {k} / {out_val} = {in_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(in_val)}",
         "hints": [
             f"${out_val} = \\frac{{{k}}}{{x}}$.",
             f"Multiply both sides by $x$: ${out_val}x = {k}$.",
@@ -597,6 +659,11 @@ def arch_19_matching_formula_to_linear_table_negative_slope(rng: random.Random) 
             f"Verify y-intercept / constant term: c = {c} (1 mark)",
             "Identify B as matching formula (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Determine common difference d = -{m} (1 mark)",
+            f"Verify y-intercept / constant term: c = {c} (1 mark)",
+            "Identify B as matching formula (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"B"}",
         "hints": [
             f"The table values decrease by {m} each step, so the gradient is $-{m}$.",
             f"When $x = 1$, $y = -{m}(1) + {c} = {y_vals[0]}$.",
@@ -669,6 +736,10 @@ def arch_21_matching_formula_to_exponential_table(rng: random.Random) -> Dict[st
             f"Identify constant ratio factor {base} (1 mark)",
             f"State exponential formula {correct_f} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify constant ratio factor {base} (1 mark)",
+            f"State exponential formula {correct_f} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{correct_f}",
         "hints": [
             f"The outputs are multiplied by {base} each time: $\\frac{{{y_vals[1]}}}{{{y_vals[0]}}} = {base}$.",
             f"This indicates an exponential function with base {base}.",
@@ -706,6 +777,11 @@ def arch_22_calculating_gradient_from_non_consecutive_table_points(rng: random.R
             f"Calculate delta x: {x2} - {x1} = {delta_x} (1 mark)",
             f"Divide to find gradient: {delta_y} / {delta_x} = {m} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate delta y: {y2} - {y1} = {delta_y} (1 mark)",
+            f"Calculate delta x: {x2} - {x1} = {delta_x} (1 mark)",
+            f"Divide to find gradient: {delta_y} / {delta_x} = {m} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             f"Change in $y$: ${y2} - {y1} = {delta_y}$.",
             f"Change in $x$: ${x2} - {x1} = {delta_x}$.",
@@ -739,6 +815,11 @@ def arch_23_deducing_linear_rule_from_two_distant_table_entries(rng: random.Rand
             f"Substitute to solve for c: c = {c} (1 mark)",
             f"State full equation y = {m}x + {c} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate rate of change m = ({y2} - {y1}) / ({x2} - {x1}) = {m} (1 mark)",
+            f"Substitute to solve for c: c = {c} (1 mark)",
+            f"State full equation y = {m}x + {c} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"y = {m}x + {c}"}",
         "hints": [
             f"Find gradient $m = \\frac{{{y2} - {y1}}}{{{x2} - {x1}}} = \\frac{{{y2 - y1}}}{{{x2 - x1}}} = {m}$.",
             f"Substitute $x = {x1}$: $y = {m}({x1}) + c = {y1} \\implies {m * x1} + c = {y1} \\implies c = {c}$.",
@@ -770,6 +851,10 @@ def arch_24_verbal_description_to_algebraic_formula_linear(rng: random.Random) -
             f"Represent multiplication: {m}x (1 mark)",
             f"Represent addition of constant: + {c} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Represent multiplication: {m}x (1 mark)",
+            f"Represent addition of constant: + {c} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"y = {m}x + {c}"}",
         "hints": [
             f"Multiplying $x$ by {m} gives ${m}x$.",
             f"Adding {c} gives ${m}x + {c}$.",
@@ -803,7 +888,7 @@ def arch_25_verbal_description_to_algebraic_formula_with_brackets(rng: random.Ra
         ],
         "hints": [
             f"Adding {a} first requires parentheses: $(x + {a})$.",
-            f"Then multiplying by {b}: $y = {b}(x + {a})$.",
+            'Recall the governing rule, relationship, or classification for verbal description to algebraic formula with brackets and write out the setup step.',
         ],
         "misconception_tags": ["bracket_omission_in_verbal_translation"],
         "diagram_spec": None,

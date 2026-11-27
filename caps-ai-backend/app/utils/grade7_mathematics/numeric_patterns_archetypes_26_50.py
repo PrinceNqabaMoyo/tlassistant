@@ -107,7 +107,7 @@ def arch_26_sequence_table_missing_output(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_26",
-        "hints": {"tier_1": "Substitute n = 8 into 3n + 4.", "tier_2": "3(8) + 4 = 28.", "tier_3": ans},
+        "hints": {"tier_1": "Substitute n = 8 into 3n + 4.", "tier_2": 'Recall the governing rule, relationship, or classification for sequence table missing output and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for sequence table missing output, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["table_missing_output_arithmetic_error"]
     }
 
@@ -143,7 +143,7 @@ def arch_27_sequence_table_missing_input(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_27",
-        "hints": {"tier_1": "5B - 3 = 47.", "tier_2": "5B = 50, so B = 10.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to sequence table missing input within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for sequence table missing input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for sequence table missing input, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["table_missing_input_equation_error"]
     }
 
@@ -179,7 +179,7 @@ def arch_28_missing_values_in_sequence_table(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_num_28",
-        "hints": {"tier_1": "For A: 4(6) + 2. For B: 4B + 2 = 50.", "tier_2": "A = 26; B = 12.", "tier_3": ans},
+        "hints": {"tier_1": "For A: 4(6) + 2. For B: 4B + 2 = 50.", "tier_2": 'Recall the governing rule, relationship, or classification for missing values in sequence table and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for missing values in sequence table, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["confusing_input_and_output_in_sequence_table"]
     }
 
@@ -333,7 +333,7 @@ def arch_32_matchstick_hexagons_pattern_svg(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_32",
-        "hints": {"tier_1": "Difference is 5.", "tier_2": "5(1) + 1 = 6.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to matchstick hexagons pattern svg within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for matchstick hexagons pattern svg and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for matchstick hexagons pattern svg, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["multiplying_hexagons_by_six"]
     }
 
@@ -368,7 +368,7 @@ def arch_33_dot_array_triangular_pattern_svg(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_33",
-        "hints": {"tier_1": "Add 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8.", "tier_2": "8 × 9 / 2 = 36.", "tier_3": ans},
+        "hints": {"tier_1": "Add 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8.", "tier_2": 'Recall the governing rule, relationship, or classification for dot array triangular pattern svg and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for dot array triangular pattern svg, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["triangular_dots_summation_error"]
     }
 
@@ -401,7 +401,7 @@ def arch_34_dot_array_square_pattern_svg(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_34",
-        "hints": {"tier_1": "Calculate 12 × 12.", "tier_2": "144.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to dot array square pattern svg within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for dot array square pattern svg and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for dot array square pattern svg, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["multiplying_by_four_instead_of_squaring_in_dot_array"]
     }
 
@@ -498,7 +498,7 @@ def arch_37_word_problem_tree_growth_pattern(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_37",
-        "hints": {"tier_1": "15 × 8 = 120.", "tier_2": "120 + 60 = 180.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem tree growth pattern within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem tree growth pattern and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem tree growth pattern, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["tree_growth_initial_height_omission"]
     }
 
@@ -533,7 +533,7 @@ def arch_38_word_problem_bacterial_growth_doubling(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_38",
-        "hints": {"tier_1": "Double the amount 5 times.", "tier_2": "5 -> 10 -> 20 -> 40 -> 80 -> 160.", "tier_3": ans},
+        "hints": {"tier_1": "Double the amount 5 times.", "tier_2": "5 -> 10 -> 20 -> 40 -> 80 -> 160.", "tier_3": 'Execute the full calculation or structured reasoning for word problem bacterial growth doubling, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["multiplying_by_five_instead_of_doubling"]
     }
 
@@ -584,7 +584,7 @@ def arch_39_flow_diagram_to_pattern(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_39",
-        "hints": {"tier_1": f"Multiply n by {m}, then subtract {c}.", "tier_2": f"{m}(1)-{c}={terms[0]}, {m}(2)-{c}={terms[1]}, etc.", "tier_3": ans},
+        "hints": {"tier_1": f"Multiply n by {m}, then subtract {c}.", "tier_2": f"{m}(1)-{c}={terms[0]}, {m}(2)-{c}={terms[1]}, etc.", "tier_3": 'Execute the full calculation or structured reasoning for flow diagram to pattern, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["flow_diagram_operations_order_error"]
     }
 
@@ -647,7 +647,7 @@ def arch_41_alternating_sign_pattern(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_41",
-        "hints": {"tier_1": "Next number is 12 with negative sign, then 14 with positive sign.", "tier_2": "-12, then 14.", "tier_3": ans},
+        "hints": {"tier_1": "Next number is 12 with negative sign, then 14 with positive sign.", "tier_2": 'Recall the governing rule, relationship, or classification for alternating sign pattern and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for alternating sign pattern, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["alternating_sign_sequence_sign_error"]
     }
 
@@ -685,7 +685,7 @@ def arch_42_second_order_difference_quadratic_pattern(rng: random.Random) -> Dic
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_42",
-        "hints": {"tier_1": "Differences are 3, 5, 7, 9. Next difference is 11.", "tier_2": "26 + 11 = 37.", "tier_3": ans},
+        "hints": {"tier_1": "Differences are 3, 5, 7, 9. Next difference is 11.", "tier_2": 'Recall the governing rule, relationship, or classification for second order difference quadratic pattern and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for second order difference quadratic pattern, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["second_order_difference_calculation_error"]
     }
 
@@ -716,7 +716,7 @@ def arch_43_arithmetic_vs_geometric_classification(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_num_43",
-        "hints": {"tier_1": "Does it add a fixed number each time?", "tier_2": "Adding a constant means arithmetic.", "tier_3": ans},
+        "hints": {"tier_1": "Does it add a fixed number each time?", "tier_2": "Adding a constant means arithmetic.", "tier_3": 'Execute the full calculation or structured reasoning for arithmetic vs geometric classification, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["confusing_arithmetic_and_geometric_definitions"]
     }
 
@@ -812,7 +812,7 @@ def arch_46_common_misconception_multiplying_instead_of_adding_in_formula(rng: r
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_46",
-        "hints": {"tier_1": "Order of operations: multiply 5 by 10, then add 2.", "tier_2": "50 + 2 = 52.", "tier_3": ans},
+        "hints": {"tier_1": "Order of operations: multiply 5 by 10, then add 2.", "tier_2": 'Recall the governing rule, relationship, or classification for common misconception multiplying instead of adding in formula and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for common misconception multiplying instead of adding in formula, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["multiplying_instead_of_adding_formula_constant"]
     }
 
@@ -846,7 +846,7 @@ def arch_47_finding_missing_intermediate_term(rng: random.Random) -> Dict[str, A
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_47",
-        "hints": {"tier_1": f"Add {t1} and {t3}, then divide by 2.", "tier_2": f"({t1} + {t3}) / 2 = 14.", "tier_3": ans},
+        "hints": {"tier_1": f"Add {t1} and {t3}, then divide by 2.", "tier_2": 'Recall the governing rule, relationship, or classification for finding missing intermediate term and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for finding missing intermediate term, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["arithmetic_mean_missing_term_error"]
     }
 
@@ -880,7 +880,7 @@ def arch_48_finding_two_missing_intermediate_terms(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_48",
-        "hints": {"tier_1": "There are 3 steps between 5 and 20. Divide (20 - 5) by 3.", "tier_2": "d = 5.", "tier_3": ans},
+        "hints": {"tier_1": "There are 3 steps between 5 and 20. Divide (20 - 5) by 3.", "tier_2": 'Recall the governing rule, relationship, or classification for finding two missing intermediate terms and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for finding two missing intermediate terms, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["dividing_total_difference_by_two_instead_of_three"]
     }
 
@@ -914,7 +914,7 @@ def arch_49_sum_of_first_n_terms_observation(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_49",
-        "hints": {"tier_1": "The sum is n^2.", "tier_2": "10^2 = 100.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to sum of first n terms observation within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for sum of first n terms observation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for sum of first n terms observation, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["adding_odd_numbers_manually_making_arithmetic_mistakes"]
     }
 

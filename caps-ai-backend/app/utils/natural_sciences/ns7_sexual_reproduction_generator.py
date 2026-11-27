@@ -162,3 +162,64 @@ def generate(
         questions.append(q)
 
     return questions
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['09_water_pollination_adaptations_aquatic_plants', '11_pollen_tube_germination_down_style', '12_plant_fertilisation_male_gamete_ovule_fusion', '15_seed_dispersal_importance_preventing_competition', '19_seed_dispersal_water_mechanisms_buoyant_husks', '21_seed_germination_requirements_water_oxygen_warmth', '24_angiosperm_life_cycle_chronological_sequence', '35_male_reproductive_organs_penis_and_urethra', '36_female_reproductive_organs_ovaries_and_ova', '37_female_reproductive_organs_fallopian_tubes_site_of_fertilisation', '38_female_reproductive_organs_uterus_and_endometrium', '43_gestation_placenta_and_umbilical_cord_functions', '44_gestation_amniotic_sac_and_fluid_protection', '46_contraception_barrier_methods_condoms'])
+_AUTO1_DOMAIN = 'Natural Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)

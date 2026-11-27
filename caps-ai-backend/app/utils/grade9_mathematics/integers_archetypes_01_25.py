@@ -103,8 +103,8 @@ def arch_02_integer_additive_inverse_concept(rng: random.Random) -> Dict[str, An
         "learning_objective_id": "math_g9_int_add_inv",
         "hints": {
             "tier_1": "The additive inverse is the number that sums to zero with the original number.",
-            "tier_2": f"-({n}) = {inv}.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for integer additive inverse concept and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for integer additive inverse concept, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["confusing_additive_inverse_with_multiplicative_reciprocal"],
     }
@@ -191,8 +191,8 @@ def arch_04_temperature_change_drop_and_rise_calculation(rng: random.Random) -> 
         "learning_objective_id": "math_g9_int_temp_change",
         "hints": {
             "tier_1": f"Add the rise ({t_rise}) to the starting temperature ({t_start}).",
-            "tier_2": f"{t_start} + {t_rise} = {t_end}.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for temperature change drop and rise calculation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for temperature change drop and rise calculation, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["subtracting_rise_from_starting_temperature"],
     }
@@ -235,8 +235,8 @@ def arch_05_elevation_and_depth_sea_level_difference(rng: random.Random) -> Dict
         "learning_objective_id": "math_g9_int_elev_depth",
         "hints": {
             "tier_1": "Vertical distance is the difference between peak and depth: top - bottom.",
-            "tier_2": f"{mountain} - ({depth}) = {mountain} + {abs(depth)}.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for elevation and depth sea level difference and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for elevation and depth sea level difference, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["subtracting_absolute_values_instead_of_accounting_for_negative_depth"],
         "diagram_spec": {
@@ -324,8 +324,8 @@ def arch_07_addition_of_two_negative_integers(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g9_int_add_two_neg",
         "hints": {
             "tier_1": "Adding two negative numbers always yields a more negative number.",
-            "tier_2": f"-({a} + {b}) = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for addition of two negative integers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for addition of two negative integers, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["applying_multiplication_sign_rule_to_addition_thinking_two_negatives_make_positive"],
     }
@@ -363,9 +363,9 @@ def arch_08_addition_of_positive_and_negative_integer(rng: random.Random) -> Dic
         "subskill": "08_addition_of_positive_and_negative_integer",
         "learning_objective_id": "math_g9_int_add_pos_neg",
         "hints": {
-            "tier_1": f"+ (-{neg}) becomes - {neg}.",
-            "tier_2": f"{pos} - {neg} = {ans}.",
-            "tier_3": str(ans),
+            "tier_1": 'Focus on the core quantities and terms linked to addition of positive and negative integer within Integers.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for addition of positive and negative integer and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for addition of positive and negative integer, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["adding_magnitudes_instead_of_subtracting_different_signs"],
     }
@@ -404,8 +404,8 @@ def arch_09_subtraction_positive_minus_larger_positive(rng: random.Random) -> Di
         "learning_objective_id": "math_g9_int_sub_pos_large",
         "hints": {
             "tier_1": "The answer must be negative because you are subtracting more than you have.",
-            "tier_2": f"-({large} - {small}) = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for subtraction positive minus larger positive and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for subtraction positive minus larger positive, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["inverting_order_giving_positive_difference"],
     }
@@ -446,8 +446,8 @@ def arch_10_subtraction_of_negative_integer_double_negative_rule(rng: random.Ran
         "learning_objective_id": "math_g9_int_double_neg",
         "hints": {
             "tier_1": "Subtracting a negative becomes addition: -(-b) = +b.",
-            "tier_2": f"{a} + {b} = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for subtraction of negative integer double negative rule and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for subtraction of negative integer double negative rule, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["keeping_subtraction_sign_despite_double_negative"],
     }
@@ -486,8 +486,8 @@ def arch_11_subtraction_negative_minus_positive_integer(rng: random.Random) -> D
         "learning_objective_id": "math_g9_int_neg_minus_pos",
         "hints": {
             "tier_1": "Both signs are negative, so combine their magnitudes and keep the negative sign.",
-            "tier_2": f"-({a} + {b}) = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for subtraction negative minus positive integer and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for subtraction negative minus positive integer, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["cancelling_signs_thinking_subtraction_makes_positive"],
     }
@@ -526,8 +526,8 @@ def arch_12_subtraction_negative_minus_negative_integer(rng: random.Random) -> D
         "learning_objective_id": "math_g9_int_neg_minus_neg",
         "hints": {
             "tier_1": "Convert -(-b) to +b.",
-            "tier_2": f"-{a} + {b} = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for subtraction negative minus negative integer and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for subtraction negative minus negative integer, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["combining_all_negatives_into_a_large_negative_sum"],
     }
@@ -572,7 +572,7 @@ def arch_13_mixed_addition_and_subtraction_three_terms(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Resolve consecutive signs (+ - becomes -, - - becomes +).",
             "tier_2": "Work from left to right.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for mixed addition and subtraction three terms, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["sign_resolution_error_in_multi_term_addition"],
     }
@@ -614,7 +614,7 @@ def arch_14_mixed_addition_and_subtraction_four_terms(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Simplify all double signs first.",
             "tier_2": "Group positive numbers together and negative numbers together.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for mixed addition and subtraction four terms, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["losing_track_of_signs_across_four_terms"],
     }
@@ -654,8 +654,8 @@ def arch_15_multiplication_positive_times_negative_integer(rng: random.Random) -
         "learning_objective_id": "math_g9_int_mult_pos_neg",
         "hints": {
             "tier_1": "Positive * Negative = Negative.",
-            "tier_2": f"-({pos} * {neg}) = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for multiplication positive times negative integer and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplication positive times negative integer, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["thinking_product_of_opposite_signs_is_positive"],
     }
@@ -695,8 +695,8 @@ def arch_16_multiplication_negative_times_negative_integer(rng: random.Random) -
         "learning_objective_id": "math_g9_int_mult_neg_neg",
         "hints": {
             "tier_1": "Negative * Negative = Positive.",
-            "tier_2": f"{a} * {b} = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for multiplication negative times negative integer and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplication negative times negative integer, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["forgetting_that_product_of_two_negatives_is_positive"],
     }
@@ -738,7 +738,7 @@ def arch_17_multiplication_three_signed_integers_odd_negatives(rng: random.Rando
         "hints": {
             "tier_1": "An odd number of negative factors gives a negative result.",
             "tier_2": f"Multiply {a} * {b} * {c} = {abs(ans)}, then apply negative sign.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplication three signed integers odd negatives, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["assuming_all_negative_products_turn_positive"],
     }
@@ -777,8 +777,8 @@ def arch_18_multiplication_four_signed_integers_even_negatives(rng: random.Rando
         "learning_objective_id": "math_g9_int_mult_4_neg",
         "hints": {
             "tier_1": "An even number of negative factors produces a POSITIVE answer.",
-            "tier_2": f"{a} * {b} * {c} * {d} = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for multiplication four signed integers even negatives and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplication four signed integers even negatives, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["assigning_negative_sign_to_product_with_even_negatives"],
     }
@@ -818,8 +818,8 @@ def arch_19_division_negative_divided_by_positive_integer(rng: random.Random) ->
         "learning_objective_id": "math_g9_int_div_neg_pos",
         "hints": {
             "tier_1": "Negative divided by positive is negative.",
-            "tier_2": f"-({dividend} / {divisor}) = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for division negative divided by positive integer and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for division negative divided by positive integer, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["sign_error_in_division"],
     }
@@ -859,8 +859,8 @@ def arch_20_division_positive_divided_by_negative_integer(rng: random.Random) ->
         "learning_objective_id": "math_g9_int_div_pos_neg",
         "hints": {
             "tier_1": "Positive / Negative = Negative.",
-            "tier_2": f"-({dividend} / {divisor}) = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for division positive divided by negative integer and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for division positive divided by negative integer, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["thinking_negative_denominator_makes_fraction_undefined"],
     }
@@ -900,8 +900,8 @@ def arch_21_division_negative_divided_by_negative_integer(rng: random.Random) ->
         "learning_objective_id": "math_g9_int_div_neg_neg",
         "hints": {
             "tier_1": "Negative divided by negative is positive.",
-            "tier_2": f"{dividend} / {divisor} = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for division negative divided by negative integer and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for division negative divided by negative integer, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["keeping_negative_sign_in_quotient_of_two_negatives"],
     }
@@ -941,8 +941,8 @@ def arch_22_combined_multiplication_and_division_of_signed_integers(rng: random.
         "learning_objective_id": "math_g9_int_mult_div",
         "hints": {
             "tier_1": "Multiply the numerator first, then divide by the denominator.",
-            "tier_2": f"({a * b}) / ({c}) = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for combined multiplication and division of signed integers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for combined multiplication and division of signed integers, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["double_sign_flip_error_in_fractional_division"],
     }
@@ -985,8 +985,8 @@ def arch_23_properties_distributive_law_with_negative_multiplier(rng: random.Ran
         "learning_objective_id": "math_g9_int_distrib_neg",
         "hints": {
             "tier_1": f"Multiply {k} by {x_val}, and {k} by {y_val}.",
-            "tier_2": f"({term1}) + ({term2}) = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for properties distributive law with negative multiplier and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for properties distributive law with negative multiplier, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["distributing_negative_sign_only_to_first_bracket_term"],
     }
@@ -1023,8 +1023,8 @@ def arch_24_properties_commutative_and_associative_signed_integers(rng: random.R
         "learning_objective_id": "math_g9_int_comm_assoc",
         "hints": {
             "tier_1": "Changing the order of addition is commutative.",
-            "tier_2": "a + b = b + a.",
-            "tier_3": prop,
+            "tier_2": 'Recall the governing rule, relationship, or classification for properties commutative and associative signed integers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for properties commutative and associative signed integers, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["confusing_commutative_with_associative_property"],
     }
@@ -1072,8 +1072,8 @@ def arch_25_difference_between_integers_distance_on_number_line(rng: random.Rand
         "learning_objective_id": "math_g9_int_distance",
         "hints": {
             "tier_1": "Distance between a and b is |b - a|.",
-            "tier_2": f"{p2} - ({p1}) = {dist}.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for difference between integers distance on number line and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for difference between integers distance on number line, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["reporting_negative_distance"],
         "diagram_spec": {

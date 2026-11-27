@@ -68,7 +68,7 @@ def arch_26_carrying_capacity_and_limiting_factors_in_ecosystems(rng: random.Ran
         "hints": {
             "tier_1": "What do ecologists call the maximum number of animals a game reserve can feed?",
             "tier_2": "It is called the carrying capacity (K).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for carrying capacity and limiting factors in ecosystems, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["carrying_capacity_definition_misconception"],
     }
@@ -124,7 +124,7 @@ def arch_27_population_growth_parameters_natality_mortality_migration(rng: rando
         "hints": {
             "tier_1": "Add the additions (births + immigration) and subtract the losses (deaths + emigration).",
             "tier_2": f"({births} + {immigration}) - ({deaths} + {emigration}) = +{net_growth}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for population growth parameters natality mortality migration, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["population_growth_formula_misconception"],
     }
@@ -175,7 +175,7 @@ def arch_28_estimating_population_size_quadrat_sampling_method(rng: random.Rando
         "hints": {
             "tier_1": "Find the average number of plants in 1 quadrat, then multiply by the total field area.",
             "tier_2": f"Average is {avg_count:.1f}. Multiply by {field_area} m^2.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for estimating population size quadrat sampling method, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["quadrat_sampling_calculation_misconception"],
     }
@@ -253,7 +253,7 @@ def arch_29_estimating_population_size_mark_recapture_lincoln_index(rng: random.
         "hints": {
             "tier_1": f"Multiply {M} by {C}, then divide by {R}.",
             "tier_2": f"({M} * {C}) / {R} = {N_est}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for estimating population size mark recapture lincoln index, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["lincoln_index_formula_misconception"],
     }
@@ -294,9 +294,9 @@ def arch_30_ecosystem_balance_dynamic_equilibrium_concept(rng: random.Random) ->
         "canonical_solution": sol,
         "marks": 2,
         "hints": {
-            "tier_1": "What kind of equilibrium is active and fluctuating, not stationary?",
-            "tier_2": "It is called dynamic equilibrium.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_1": "Notice that grass, antelope, and predator numbers rise and fall each season rather than staying frozen.",
+            "tier_2": "Think about how predator-prey feedback and resource limits keep fluctuating populations stable over centuries.",
+            "tier_3": "Eliminate options implying rigidity, extinction, or monoculture; identify the self-regulating ecological state of ongoing fluctuation around long-term stability.",
         },
         "misconception_tags": ["dynamic_equilibrium_concept_misconception"],
     }
@@ -345,7 +345,7 @@ def arch_31_impact_of_removing_top_predator_trophic_cascade(rng: random.Random) 
         "hints": {
             "tier_1": "What happens to herbivore numbers when there are no carnivores to hunt them?",
             "tier_2": "Herbivores overpopulate and overgraze the plants, causing ecosystem collapse.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for impact of removing top predator trophic cascade, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["top_predator_keystone_role_misconception"],
     }
@@ -395,7 +395,7 @@ def arch_32_impact_of_removing_keystone_producer_or_pollinator(rng: random.Rando
         "hints": {
             "tier_1": "Does a keystone species have a small or huge impact on its ecosystem?",
             "tier_2": "It has a disproportionately large impact relative to its numbers.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for impact of removing keystone producer or pollinator, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["keystone_species_definition_misconception"],
     }
@@ -444,7 +444,7 @@ def arch_33_natural_disruptions_prolonged_drought_impact(rng: random.Random) -> 
         "hints": {
             "tier_1": "What happens to the base of the food chain (plants) when there is no rain?",
             "tier_2": "Plants cannot photosynthesise without water, starving all consumer levels above them.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for natural disruptions prolonged drought impact, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["drought_ecosystem_cascade_misconception"],
     }
@@ -491,7 +491,7 @@ def arch_34_natural_disruptions_flooding_and_soil_loss(rng: random.Random) -> Di
         "hints": {
             "tier_1": "How long does it take for nature to create new fertile soil?",
             "tier_2": "Soil formation takes centuries; losing topsoil strips the nutrients needed for plant regrowth.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for natural disruptions flooding and soil loss, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["topsoil_loss_recovery_misconception"],
     }
@@ -541,7 +541,7 @@ def arch_35_natural_disruptions_veldfires_and_fynbos_regeneration(rng: random.Ra
         "hints": {
             "tier_1": "Do fynbos plants need fire to release seeds and clear the canopy?",
             "tier_2": "Periodic fires stimulate seed germination, clear competition, and recycle nutrients in ash.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for natural disruptions veldfires and fynbos regeneration, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["fynbos_fire_ecology_misconception"],
     }
@@ -591,7 +591,7 @@ def arch_36_human_impact_habitat_destruction_and_fragmentation(rng: random.Rando
         "hints": {
             "tier_1": "What happens when animals are trapped in small isolated patches with fences?",
             "tier_2": "Isolated groups suffer from inbreeding and cannot migrate to find food or mates.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human impact habitat destruction and fragmentation, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["habitat_fragmentation_consequences_misconception"],
     }
@@ -642,7 +642,7 @@ def arch_37_human_impact_poaching_and_illegal_wildlife_trade(rng: random.Random)
         "hints": {
             "tier_1": "Can wild populations survive when hunted faster than they can breed?",
             "tier_2": "Poaching drives species toward extinction and destabilizes ecosystems.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human impact poaching and illegal wildlife trade, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["poaching_ecological_impact_misconception"],
     }
@@ -694,7 +694,7 @@ def arch_38_human_impact_rhino_and_elephant_conservation_crisis(rng: random.Rand
         "hints": {
             "tier_1": "What methods do South African national parks use to stop rhino poachers?",
             "tier_2": "Rangers, drones, DNA forensics, and strict legal protection.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human impact rhino and elephant conservation crisis, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["rhino_elephant_conservation_strategy_misconception"],
     }
@@ -714,9 +714,9 @@ def arch_39_invasive_alien_species_water_hyacinth_aquatic_choking(rng: random.Ra
     )
     options = [
         correct,
-        "It drinks all the water within 2 hours, turning the dam into a dry sandy desert.",
-        "It produces high-voltage electricity that electrocutes all passing motorboats.",
-        "It transforms freshwater into boiling mineral oil.",
+        "It absorbs all river water within 2 hours, turning the entire dam into a dry sandy desert.",
+        "It generates high-voltage electricity that electrocutes all passing motorboats and fish.",
+        "It chemically transforms freshwater into boiling mineral oil that dissolves riverbanks.",
     ]
     rng.shuffle(options)
     sol = (
@@ -741,7 +741,7 @@ def arch_39_invasive_alien_species_water_hyacinth_aquatic_choking(rng: random.Ra
         "hints": {
             "tier_1": "What happens to underwater life when floating weeds block all sunlight and rot in the water?",
             "tier_2": "Sunlight is blocked and oxygen is depleted, killing fish and native plants.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for invasive alien species water hyacinth aquatic choking, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["water_hyacinth_ecological_impact_misconception"],
     }
@@ -792,7 +792,7 @@ def arch_40_invasive_alien_species_black_wattle_water_depletion(rng: random.Rand
         "hints": {
             "tier_1": "How do deep-rooted Australian wattle and gum trees affect South African river levels?",
             "tier_2": "They consume enormous amounts of water, drying up streams and outcompeting native plants.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for invasive alien species black wattle water depletion, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["invasive_trees_water_consumption_misconception"],
     }
@@ -843,7 +843,7 @@ def arch_41_biological_control_of_invasive_species_agent_selection(rng: random.R
         "hints": {
             "tier_1": "What is it called when you use one living organism to control another?",
             "tier_2": "It is biological control, and the agent must be strictly host-specific.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for biological control of invasive species agent selection, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["biocontrol_host_specificity_misconception"],
     }
@@ -863,9 +863,9 @@ def arch_42_chemical_vs_mechanical_clearing_of_invasive_plants(rng: random.Rando
     )
     options = [
         correct,
-        "Because water dissolves herbicide into nutritious orange fruit juice.",
-        "Because herbicides cause rivers to turn into solid granite rocks.",
-        "Because aerial herbicide attracts hungry sharks into freshwater dams.",
+        "Because water reacts with chemical herbicide to form nutritious sweet orange fruit juice.",
+        "Because sprayed herbicides cause river sediments to fuse into solid granite rocks.",
+        "Because aerial herbicide spray attracts large marine sharks into freshwater dams.",
     ]
     rng.shuffle(options)
     sol = (
@@ -890,7 +890,7 @@ def arch_42_chemical_vs_mechanical_clearing_of_invasive_plants(rng: random.Rando
         "hints": {
             "tier_1": "What happens when toxic weedkiller washes into a river?",
             "tier_2": "It poisons fish, native plants, and human drinking water.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for chemical vs mechanical clearing of invasive plants, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["chemical_herbicide_water_pollution_misconception"],
     }
@@ -963,7 +963,7 @@ def arch_43_human_pollution_water_eutrophication_algal_blooms(rng: random.Random
         "hints": {
             "tier_1": "What organism eats the dead algae and uses up all the oxygen in the water?",
             "tier_2": "Decomposing bacteria multiply and use up all the dissolved oxygen, suffocating fish.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human pollution water eutrophication algal blooms, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["eutrophication_mechanism_misconception"],
     }
@@ -988,9 +988,9 @@ def arch_44_human_pollution_plastic_accumulation_in_marine_webs(rng: random.Rand
     )
     options = [
         correct,
-        "Plastics dissolve into liquid gold that makes ocean water too heavy for fish to swim through.",
-        "Plastics emit radio waves that force sea turtles to fly into the upper atmosphere.",
-        "Plastics turn marine fish into land-dwelling reptiles within 48 hours.",
+        "Plastics dissolve into liquid gold that makes ocean water too heavy for marine fish to swim through.",
+        "Plastics emit high-frequency radio waves that force sea turtles to fly into the upper atmosphere.",
+        "Plastics genetically transform marine fish into land-dwelling reptiles within 48 hours of contact.",
     ]
     rng.shuffle(options)
     sol = (
@@ -1015,7 +1015,7 @@ def arch_44_human_pollution_plastic_accumulation_in_marine_webs(rng: random.Rand
         "hints": {
             "tier_1": "Can natural bacteria easily decompose synthetic plastic bottles and bags? No.",
             "tier_2": "Plastics persist for centuries, choking digestive systems and poisoning food webs.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human pollution plastic accumulation in marine webs, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["marine_plastic_pollution_misconception"],
     }
@@ -1040,9 +1040,9 @@ def arch_45_human_pollution_acid_mine_drainage_on_the_highveld(rng: random.Rando
     )
     options = [
         correct,
-        "AMD turns stream water into sparkling fresh spring water with zero minerals.",
-        "AMD acts as fertilizer that causes indigenous wetland grasses to turn into solid gold.",
-        "AMD cools water to absolute zero so that aquatic animals hibernate happily.",
+        "AMD neutralizes stream water into sparkling fresh spring water with zero dissolved minerals.",
+        "AMD acts as a beneficial fertilizer that causes indigenous wetland grasses to grow into solid gold.",
+        "AMD cools river water to absolute zero so that aquatic animals hibernate comfortably all year.",
     ]
     rng.shuffle(options)
     sol = (
@@ -1067,7 +1067,7 @@ def arch_45_human_pollution_acid_mine_drainage_on_the_highveld(rng: random.Rando
         "hints": {
             "tier_1": "Can fish and water plants survive in water as acidic as lemon juice with dissolved toxic metals?",
             "tier_2": "Extreme acidity and toxic heavy metals kill aquatic organisms and sterilize ecosystems.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human pollution acid mine drainage on the highveld, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["acid_mine_drainage_impact_misconception"],
     }
@@ -1089,9 +1089,9 @@ def arch_46_bioaccumulation_and_biomagnification_of_toxins(rng: random.Random) -
     )
     options = [
         correct,
-        "Bioaccumulation occurs only in outer space, while biomagnification occurs only inside volcanic lava.",
-        "Bioaccumulation cleans toxins from animal bodies, while biomagnification creates brand new vitamins.",
-        "There is zero difference; both words refer to how plants manufacture sugar using sunlight.",
+        "Bioaccumulation occurs only in deep outer space, while biomagnification occurs only inside molten volcanic lava.",
+        "Bioaccumulation removes toxins from animal bodies, while biomagnification synthesizes brand new essential vitamins.",
+        "There is zero scientific difference; both terms refer to how green plants manufacture sugar using sunlight.",
     ]
     rng.shuffle(options)
     sol = (
@@ -1116,7 +1116,7 @@ def arch_46_bioaccumulation_and_biomagnification_of_toxins(rng: random.Random) -
         "hints": {
             "tier_1": "Which term describes toxin buildup in one individual, and which describes buildup up the food chain?",
             "tier_2": "Bioaccumulation is within an individual; biomagnification is across trophic levels.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for bioaccumulation and biomagnification of toxins, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["bioaccumulation_vs_biomagnification_misconception"],
     }
@@ -1166,7 +1166,7 @@ def arch_47_south_african_conservation_kruger_and_transfrontier_parks(rng: rando
         "hints": {
             "tier_1": "What happens when you take down fences between national parks in different countries?",
             "tier_2": "It restores natural migration corridors and expands unbroken habitats.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for south african conservation kruger and transfrontier parks, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["transfrontier_conservation_benefits_misconception"],
     }
@@ -1190,9 +1190,9 @@ def arch_48_sustainable_resource_management_and_ecotourism(rng: random.Random) -
     )
     options = [
         correct,
-        "Local communities can transform all wild animals into plastic electronic toys.",
-        "Local involvement allows developers to pave national parks with asphalt highways.",
-        "Because wild ecosystems survive better when all humans abandon agriculture forever.",
+        "Local communities can convert all wild mammal populations into plastic electronic museum models.",
+        "Local community involvement allows developers to pave national parks with asphalt highways.",
+        "Because wild ecosystems survive better when all human populations abandon agriculture forever.",
     ]
     rng.shuffle(options)
     sol = (
@@ -1217,7 +1217,7 @@ def arch_48_sustainable_resource_management_and_ecotourism(rng: random.Random) -
         "hints": {
             "tier_1": "Will people protect animals if the animals help bring them jobs and community income?",
             "tier_2": "Economic benefits make local communities active partners in conservation.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for sustainable resource management and ecotourism, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["community_conservation_ecotourism_misconception"],
     }
@@ -1243,9 +1243,9 @@ def arch_49_ecological_footprint_and_individual_conservation_actions(rng: random
     )
     options = [
         correct,
-        "To force the Earth to stop spinning on its axis during winter months.",
-        "To make all wild animals migrate into domestic kitchens for shelter.",
-        "To completely eradicate all solar radiation from reaching the planet.",
+        "To force the Earth to stop rotating on its axis during the cold southern winter months.",
+        "To make all wild terrestrial animals migrate into domestic kitchens for permanent shelter.",
+        "To completely block all incoming solar radiation from reaching the surface of the planet.",
     ]
     rng.shuffle(options)
     sol = (
@@ -1270,7 +1270,7 @@ def arch_49_ecological_footprint_and_individual_conservation_actions(rng: random
         "hints": {
             "tier_1": "What does living sustainably mean for future generations?",
             "tier_2": "Living within Earth's regenerative capacity ensures resources remain for the future.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for ecological footprint and individual conservation actions, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["ecological_footprint_objective_misconception"],
     }
@@ -1321,7 +1321,7 @@ def arch_50_synthetic_case_study_ecosystem_collapse_and_recovery(rng: random.Ran
         "hints": {
             "tier_1": "Can damaged ecosystems be restored if humans help replant native plants?",
             "tier_2": "Yes, degraded ecosystems can recover resilience and dynamic equilibrium.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for synthetic case study ecosystem collapse and recovery, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["ecosystem_restoration_resilience_misconception"],
     }

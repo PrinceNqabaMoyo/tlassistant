@@ -353,7 +353,7 @@ def arch_30_cyclic_quad_exterior_angle_algebraic(r: random.Random, difficulty: s
         },
         hints={
             "1_nudge": "Equate the exterior angle $D\\hat{C}E$ to the interior opposite angle $\\hat{A}$.",
-            "2_concept": "$3x - {a_val}^\\circ = 2x + {b_val}^\\circ$ (ext $\\angle$ of cyclic quad).",
+            "2_concept": f"$3x - {a_val}^\\circ = 2x + {b_val}^\\circ$ (ext $\\angle$ of cyclic quad).",
             "3_breakdown": f"$x = {b_val}^\\circ + {a_val}^\\circ = {x_val}^\\circ$.",
         },
         misconception_tags=["added_exterior_and_interior_opposite_to_180", "omitted_geometric_reason"],
@@ -1089,7 +1089,7 @@ def arch_41_tan_chord_with_isosceles_chord_triangle(r: random.Random, difficulty
         },
         hints={
             "1_nudge": "First find $\\hat{C}$ using the tan-chord theorem, then use $AB = AC$ in $\\triangle ABC$.",
-            "2_concept": "$\\hat{C} = T\\hat{A}B = {ang_tab}^\\circ$ (tan chord theorem) and $\\hat{B} = \\hat{C}$ ($\\angle$s opp equal sides).",
+            "2_concept": f"$\\hat{{C}} = T\\hat{{A}}B = {ang_tab}^\\circ$ (tan chord theorem) and $\\hat{{B}} = \\hat{{C}}$ ($\\angle$s opp equal sides).",
             "3_breakdown": f"$B\\hat{{A}}C = 180^\\circ - 2({ang_tab}^\\circ) = {ang_bac}^\\circ$.",
         },
         misconception_tags=["tangent_chord_error", "omitted_geometric_reason"],
@@ -1229,7 +1229,7 @@ def arch_43_tan_chord_algebraic_x(r: random.Random, difficulty: str = "medium") 
         },
         hints={
             "1_nudge": "By the tan-chord theorem, $T\\hat{A}B = \\hat{C}$.",
-            "2_concept": "$2x + {a_val}^\\circ = x + {b_val}^\\circ$ (tan chord theorem).",
+            "2_concept": f"$2x + {a_val}^\\circ = x + {b_val}^\\circ$ (tan chord theorem).",
             "3_breakdown": f"$x = {b_val}^\\circ - {a_val}^\\circ = {x_val}^\\circ$.",
         },
         misconception_tags=["tangent_chord_error", "omitted_geometric_reason"],
@@ -1508,7 +1508,7 @@ def arch_47_rider_cyclic_quad_and_tan_chord(r: random.Random, difficulty: str = 
         },
         hints={
             "1_nudge": "First find $A\\hat{C}B$ using the tan-chord theorem, then combine it with $D\\hat{C}A$ to get the full angle $B\\hat{C}D$.",
-            "2_concept": "$A\\hat{C}B = T\\hat{A}B = {ang_tab}^\\circ$ (tan chord theorem) and $B\\hat{A}D = 180^\\circ - B\\hat{C}D$ (opp $\\angle$s of cyclic quad).",
+            "2_concept": f"$A\\hat{{C}}B = T\\hat{{A}}B = {ang_tab}^\\circ$ (tan chord theorem) and $B\\hat{{A}}D = 180^\\circ - B\\hat{{C}}D$ (opp $\\angle$s of cyclic quad).",
             "3_breakdown": f"$B\\hat{{C}}D = {ang_acb}^\\circ + {ang_dca}^\\circ = {ang_bcd}^\\circ \\implies B\\hat{{A}}D = 180^\\circ - {ang_bcd}^\\circ = {ang_bad}^\\circ$.",
         },
         misconception_tags=["tangent_chord_error", "omitted_geometric_reason"],

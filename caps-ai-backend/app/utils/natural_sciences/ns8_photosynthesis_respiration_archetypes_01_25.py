@@ -51,7 +51,7 @@ def arch_01_photosynthesis_radiant_to_chemical_energy_conversion(rng: random.Ran
         "hints": {
             "tier_1": "Recall the process plants use to make food using sunlight.",
             "tier_2": "The word combines 'photo' (light) and 'synthesis' (putting together).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for photosynthesis radiant to chemical energy conversion, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["photosynthesis_energy_conversion_confusion"],
     }
@@ -94,7 +94,7 @@ def arch_02_photosynthesis_word_equation_and_chemical_symbols(rng: random.Random
         "hints": {
             "tier_1": "What two raw materials go in, and what food and gas come out?",
             "tier_2": "Carbon dioxide and water react to form glucose and oxygen.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for photosynthesis word equation and chemical symbols, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["photosynthesis_equation_reversal_error"],
     }
@@ -143,7 +143,7 @@ def arch_03_photosynthesis_reactants_carbon_dioxide_and_water(rng: random.Random
         "hints": {
             "tier_1": f"Where does a plant take in {target_gas}: air or soil?",
             "tier_2": f"Consider whether {target_gas} is taken in via leaves or roots.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for photosynthesis reactants carbon dioxide and water, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["plant_nutrient_source_misconception"],
     }
@@ -189,7 +189,7 @@ def arch_04_photosynthesis_products_glucose_and_oxygen(rng: random.Random) -> Di
         "hints": {
             "tier_1": f"How is {product} used by living things?",
             "tier_2": "Glucose provides energy; oxygen provides gas for aerobic breathing.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for photosynthesis products glucose and oxygen, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["photosynthesis_product_roles_misconception"],
     }
@@ -236,7 +236,7 @@ def arch_05_role_of_chlorophyll_trapping_radiant_energy(rng: random.Random) -> D
         "hints": {
             "tier_1": "Is chlorophyll a fuel that gets burned up, or a pigment that absorbs light?",
             "tier_2": "Chlorophyll traps radiant energy and is not consumed in the reaction.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for role of chlorophyll trapping radiant energy, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["chlorophyll_consumed_misconception"],
     }
@@ -310,7 +310,7 @@ def arch_06_chloroplast_organelle_structure_and_function(rng: random.Random) -> 
         "hints": {
             "tier_1": "Can animals produce their own food from sunlight?",
             "tier_2": "Plants are producers (autotrophs) while animals are consumers (heterotrophs).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for chloroplast organelle structure and function, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["autotroph_heterotroph_chloroplast_misconception"],
     }
@@ -357,8 +357,8 @@ def arch_07_leaf_adaptations_for_photosynthesis_stomata_and_mesophyll(rng: rando
         "marks": 2,
         "hints": {
             "tier_1": f"Think about how {feature} helps the leaf capture light or gases.",
-            "tier_2": f"It {advantage}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for leaf adaptations for photosynthesis stomata and mesophyll and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for leaf adaptations for photosynthesis stomata and mesophyll, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["leaf_adaptation_photosynthesis_misconception"],
     }
@@ -404,7 +404,7 @@ def arch_08_glucose_solubility_and_translocation_as_sucrose(rng: random.Random) 
         "hints": {
             "tier_1": "Which vascular tissue transports organic sugars: xylem or phloem?",
             "tier_2": "Phloem transports dissolved food substances to non-photosynthetic organs.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for glucose solubility and translocation as sucrose, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["xylem_phloem_translocation_confusion"],
     }
@@ -455,7 +455,7 @@ def arch_09_glucose_conversion_to_insoluble_storage_starch(rng: random.Random) -
         "hints": {
             "tier_1": "What would happen to cell water balance if thousands of soluble sugar particles dissolved inside?",
             "tier_2": "Insoluble starch prevents water from being drawn in by osmosis and stays stored safely.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for glucose conversion to insoluble storage starch, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["starch_storage_osmotic_misconception"],
     }
@@ -503,8 +503,8 @@ def arch_10_other_glucose_fates_cellulose_proteins_lipids(rng: random.Random) ->
         "marks": 2,
         "hints": {
             "tier_1": f"Think about what plant structure or reserve is made from {substance}.",
-            "tier_2": f"It is used for {function}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for other glucose fates cellulose proteins lipids and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for other glucose fates cellulose proteins lipids, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["glucose_fate_cellulose_protein_misconception"],
     }
@@ -556,7 +556,7 @@ def arch_11_iodine_test_for_starch_colour_change(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "What colour does iodine turn when dropped on bread or potato?",
             "tier_2": "Iodine turns blue-black in the presence of starch.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for iodine test for starch colour change, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["iodine_colour_test_misconception"],
     }
@@ -577,9 +577,9 @@ def arch_12_destarching_plants_purpose_and_protocol(rng: random.Random) -> Dict[
     )
     options = [
         correct,
-        "To kill the plant completely so that it stops absorbing water from the soil.",
-        "To bleach the green chlorophyll out of the leaves using darkness.",
-        "To convert all cellulose in the cell walls into pure crystalline cane sugar.",
+        "To kill the potted plant completely so that it stops absorbing water from the soil.",
+        "To bleach all the green chlorophyll pigment out of the leaves using prolonged darkness.",
+        "To convert all structural cellulose in the cell walls into pure crystalline cane sugar.",
     ]
     rng.shuffle(options)
     sol = (
@@ -604,7 +604,7 @@ def arch_12_destarching_plants_purpose_and_protocol(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Why must you start with leaves that have zero starch inside them?",
             "tier_2": "Destarching ensures any starch detected after the experiment was made during the test.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for destarching plants purpose and protocol, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["destarching_purpose_misconception"],
     }
@@ -651,7 +651,7 @@ def arch_13_testing_leaf_for_starch_step_boiling_water_kills_cells(rng: random.R
         "hints": {
             "tier_1": "What happens to living cells and enzymes when placed in boiling water?",
             "tier_2": "It kills cells, halts reactions, and softens cell membranes.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for testing leaf for starch step boiling water kills cells, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["leaf_boiling_water_purpose_misconception"],
     }
@@ -718,7 +718,7 @@ def arch_14_testing_leaf_for_starch_step_ethanol_water_bath_safety(rng: random.R
         "hints": {
             "tier_1": "What property of alcohol makes it dangerous near fire, and what green substance does it remove?",
             "tier_2": "Ethanol extracts green chlorophyll, and it is flammable so it requires a water bath.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for testing leaf for starch step ethanol water bath safety, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["ethanol_water_bath_safety_misconception"],
     }
@@ -765,7 +765,7 @@ def arch_15_testing_light_requirement_opaque_foil_stencil_investigation(rng: ran
         "hints": {
             "tier_1": "Can the covered part of the leaf perform photosynthesis without light?",
             "tier_2": "Only the uncovered, light-exposed regions can make starch.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for testing light requirement opaque foil stencil investigation, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["light_requirement_stencil_misconception"],
     }
@@ -812,7 +812,7 @@ def arch_16_testing_chlorophyll_requirement_variegated_leaf_investigation(rng: r
         "hints": {
             "tier_1": "Which part of a variegated leaf contains the pigment that traps sunlight?",
             "tier_2": "Only the green parts with chlorophyll can make starch.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for testing chlorophyll requirement variegated leaf investigation, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["variegated_leaf_chlorophyll_misconception"],
     }
@@ -862,7 +862,7 @@ def arch_17_testing_carbon_dioxide_requirement_sodium_hydroxide_investigation(rn
         "hints": {
             "tier_1": "What does sodium hydroxide or potassium hydroxide do to carbon dioxide in an enclosed space?",
             "tier_2": "It absorbs CO2, starving the plant of the raw material needed to make glucose.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for testing carbon dioxide requirement sodium hydroxide investigation, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["co2_absorber_naoh_misconception"],
     }
@@ -932,7 +932,7 @@ def arch_18_testing_oxygen_production_elodea_glowing_splint_test(rng: random.Ran
         "hints": {
             "tier_1": "What gas is released as a by-product during photosynthesis?",
             "tier_2": "Oxygen relights a glowing splint.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for testing oxygen production elodea glowing splint test, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["oxygen_glowing_splint_test_misconception"],
     }
@@ -988,7 +988,7 @@ def arch_19_rate_of_photosynthesis_light_intensity_bubbles_per_minute(rng: rando
         "hints": {
             "tier_1": "Does more light speed up or slow down photosynthesis?",
             "tier_2": "More light provides more radiant energy, speeding up the reaction.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for rate of photosynthesis light intensity bubbles per minute, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["light_intensity_rate_misconception"],
     }
@@ -1041,7 +1041,7 @@ def arch_20_rate_of_photosynthesis_carbon_dioxide_concentration(rng: random.Rand
         "hints": {
             "tier_1": "What happens when you supply more of a required ingredient to a factory?",
             "tier_2": "More CO2 reactant allows more glucose and oxygen products to be formed.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for rate of photosynthesis carbon dioxide concentration, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["co2_limiting_factor_misconception"],
     }
@@ -1089,7 +1089,7 @@ def arch_21_rate_of_photosynthesis_temperature_and_enzyme_limits(rng: random.Ran
         "hints": {
             "tier_1": "What happens to cellular protein enzymes when exposed to extreme heat?",
             "tier_2": "High heat denatures enzymes, stopping the chemical reactions.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for rate of photosynthesis temperature and enzyme limits, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["enzyme_denaturation_temperature_misconception"],
     }
@@ -1136,7 +1136,7 @@ def arch_22_identifying_variables_independent_dependent_fixed_in_photosynthesis(
         "hints": {
             "tier_1": "Which variable is changed by the experimenter, and which is measured as the outcome?",
             "tier_2": "The independent variable is changed; the dependent variable is measured.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for identifying variables independent dependent fixed in photosynthesis, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["independent_dependent_variable_confusion"],
     }
@@ -1224,7 +1224,7 @@ def arch_23_scientific_graphing_photosynthesis_rate_vs_light_distance(rng: rando
         "hints": {
             "tier_1": "Look at the trend: as distance increases, what happens to bubbles per minute?",
             "tier_2": "The rate drops steadily as the lamp is moved further away.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for scientific graphing photosynthesis rate vs light distance, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["graph_interpretation_photosynthesis_misconception"],
     }
@@ -1271,7 +1271,7 @@ def arch_24_stomata_and_guard_cells_gas_exchange_mechanism(rng: random.Random) -
         "hints": {
             "tier_1": "What two things move through stomata: gases and water vapor?",
             "tier_2": f"Guard cells control stomata by {function}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for stomata and guard cells gas exchange mechanism, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["stomata_guard_cells_mechanism_misconception"],
     }
@@ -1317,8 +1317,8 @@ def arch_25_xylem_and_phloem_transport_vessels_in_photosynthesis(rng: random.Ran
         "marks": 2,
         "hints": {
             "tier_1": "Remember: Xylem = water up from roots; Phloem = food from leaves.",
-            "tier_2": f"{target_vessel.capitalize()} transports {transport_role}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for xylem and phloem transport vessels in photosynthesis and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for xylem and phloem transport vessels in photosynthesis, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["xylem_phloem_distinction_misconception"],
     }

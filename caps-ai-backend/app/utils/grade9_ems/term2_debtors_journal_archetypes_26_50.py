@@ -58,7 +58,7 @@ def arch_26_why_document_is_called_credit_note(rng: random.Random, mode: str = "
         hints={
             "tier_1": "Debtors are Asset accounts: Debits increase them, Credits decrease them.",
             "tier_2": "Crediting a debtor's account writes down/reduces the amount they owe.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["thinking_credit_note_grants_extra_credit"],
     )
@@ -97,8 +97,8 @@ def arch_27_daj_cost_of_sales_reversal_calculation(rng: random.Random, mode: str
         marks=3,
         hints={
             "tier_1": "Use the exact same mark-up relationship as in the Debtors Journal.",
-            "tier_2": f"Cost of Sales returned = {sp_ret} × 100 / {100 + markup}.",
-            "tier_3": f"DAJ Cost of Sales = {cp_ret}.",
+            "tier_2": f"Evaluate Cost of Sales returned carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Applies 100/{100 + markup} to {sp_ret} = {cp_ret}", "marks": 3, "editable": True},
@@ -141,8 +141,8 @@ def arch_28_daj_overcharge_allowance_no_stock_return_calc(rng: random.Random, mo
         ),
         hints={
             "tier_1": "Ask whether any physical trading stock returned onto the shelves.",
-            "tier_2": f"Allowance = {fmt_r(billed)} - {fmt_r(correct_amt)} = {fmt_r(overcharge)}; Cost of Sales = R0 for pure overcharges.",
-            "tier_3": correct,
+            "tier_2": f"Evaluate Evaluate Allowance = {fmt_r(billed)} - {fmt_r(correct_amt)} carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["calculating_cost_of_sales_on_overcharge_allowance"],
     )
@@ -209,8 +209,8 @@ def arch_29_daj_complete_4row_table(rng: random.Random, mode: str = "practice") 
         marks=12,
         hints={
             "tier_1": "Record Credit Note numbers, Days, Debtors, Folios, Allowance amounts, and Cost of Sales (except overcharges).",
-            "tier_2": f"Day 21 overcharge ({fmt_r(overcharge)}) has blank Cost of Sales; compute CP = SP × 100/{100+markup} for Days 7, 14, 28.",
-            "tier_3": f"Total DAJ Allowance = {tot_allow}; Total DAJ Cost of Sales = {tot_cos}.",
+            "tier_2": f"Evaluate Day 21 overcharge ({fmt_r(overcharge)}) has blank Cost of Sales; compute CP carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Returns Days 7, 14, 28 with CoS ({cp1}, {cp2}, {cp3})", "marks": 9, "editable": True},
@@ -259,7 +259,7 @@ def arch_30_daj_vs_dj_side_by_side_comparison_table(rng: random.Random, mode: st
         hints={
             "tier_1": "DJ records credit sales (invoices); DAJ reverses them on returns/allowances (credit notes).",
             "tier_2": "Recall source documents (Duplicate Invoice vs Duplicate Credit Note) and opposite effects on debtor debt.",
-            "tier_3": "; ".join(f"{a}: DJ={b}, DAJ={c}" for a, b, c in rows_spec),
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.".join(f"{a}: DJ={b}, DAJ={c}" for a, b, c in rows_spec),
         },
         marking_points=[
             {"id": "mp_1", "desc": "Accurate DJ vs DAJ entries across all dimensions", "marks": 6, "editable": True},
@@ -315,7 +315,7 @@ def arch_31_crj_debtor_receipt_source_document_svg(rng: random.Random, mode: str
         hints={
             "tier_1": "Was this goods sold today, or a customer paying off an older invoice?",
             "tier_2": "Collecting from a debtor enters Analysis of Receipts, Bank, and Debtors Control.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["double_counting_debtor_receipt_as_sales"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -353,7 +353,7 @@ def arch_32_crj_debtors_control_column_recording_rule(rng: random.Random, mode: 
         hints={
             "tier_1": "Remember when Sales was already counted for that credit purchase.",
             "tier_2": "Putting debtor payments into Sales would count the exact same revenue twice.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["double_counting_debtor_receipt_as_sales"],
     )
@@ -395,7 +395,7 @@ def arch_33_crj_settlement_full_opening_debt_calc(rng: random.Random, mode: str 
         hints={
             "tier_1": "Read the exact cutoff date carefully: 'debt as at 1st of the month'.",
             "tier_2": f"Ignore the 10 {m_name} invoice ({fmt_r(new_sale)}); pay only the 1 {m_name} balance.",
-            "tier_3": f"Receipt amount = {bal1}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Selects opening balance {bal1} (excludes 10th sale)", "marks": 2, "editable": True},
@@ -445,7 +445,7 @@ def arch_34_crj_settlement_up_to_date_after_credit_sale_calc(rng: random.Random,
         hints={
             "tier_1": "Track every transaction UP TO the payment date (22nd), and exclude anything dated after.",
             "tier_2": f"Compute Opening ({open_bal}) + 08th Invoice ({inv1}) - 14th Credit Note ({ret1}).",
-            "tier_3": f"Settlement received on 22nd = {due_to_date}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Adds DJ invoice and subtracts DAJ return up to 22nd", "marks": 2, "editable": True},
@@ -487,8 +487,8 @@ def arch_35_crj_partial_settlement_and_remaining_debt_calc(rng: random.Random, m
         marks=3,
         hints={
             "tier_1": "First find the amount paid into CRJ, then subtract it from total debt.",
-            "tier_2": f"Paid = {total_owed} × {pct}/100 = {paid}.",
-            "tier_3": f"Remaining debt = {total_owed} - {paid} = {remaining}.",
+            "tier_2": f"Evaluate Evaluate Paid carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"CRJ payment = {fmt_r(paid)}", "marks": 1, "editable": True},
@@ -569,7 +569,7 @@ def arch_36_crj_complete_with_debtors_control_table(rng: random.Random, mode: st
         hints={
             "tier_1": "Direct EFT skips Analysis; Cash Sales fills Sales + CoS; Debtor receipts fill Debtors Control.",
             "tier_2": f"Day 15 ({deb1}) and Day 24 ({deb2}) belong in Debtors Control, NOT Sales.",
-            "tier_3": f"Bank Total = {bank_tot}; Debtors Control Total = {deb_tot}; CoS = {cos1}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Direct EFT Capital {cap_amt} skips Analysis", "marks": 2, "editable": True},
@@ -615,7 +615,7 @@ def arch_37_crj_same_day_banking_cash_sales_and_debtor_receipt(rng: random.Rando
         hints={
             "tier_1": "Cash sitting in the till on the same calendar day is deposited at the bank in ONE combined batch.",
             "tier_2": f"Sum {fmt_r(crr_amt)} and {fmt_r(debt_amt)}.",
-            "tier_3": f"Bank deposit = {bank_day}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Combined daily Bank deposit = {bank_day}", "marks": 2, "editable": True},
@@ -656,7 +656,7 @@ def arch_38_crj_direct_eft_payment_by_debtor_rule(rng: random.Random, mode: str 
         hints={
             "tier_1": "Did the cash ever touch the physical till drawer?",
             "tier_2": "Direct EFTs bypass Analysis of Receipts and enter Bank + Debtors Control directly.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["entering_direct_eft_in_analysis_of_receipts"],
     )
@@ -694,8 +694,8 @@ def arch_39_crj_discount_allowed_vs_settlement_amount_check(rng: random.Random, 
         marks=3,
         hints={
             "tier_1": "Subtract the settlement discount from the total debt owed.",
-            "tier_2": f"Discount = {owed} × {disc_pct}/100 = {disc_amt}.",
-            "tier_3": f"Cash banked = {owed} - {disc_amt} = {cash_rec}.",
+            "tier_2": f"Evaluate Evaluate Discount carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Discount = {disc_amt}", "marks": 1, "editable": True},
@@ -743,7 +743,7 @@ def arch_40_combined_dj_and_crj_transaction_routing_table(rng: random.Random, mo
         hints={
             "tier_1": "Pair each credit sale/return/receipt with its matching duplicate document.",
             "tier_2": "Credit sale = DJ (Duplicate Invoice); Return = DAJ (Duplicate Credit Note); Receipts/Cash sales = CRJ.",
-            "tier_3": "; ".join(f"{b} -> {c}" for _, b, c, _ in items),
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.".join(f"{b} -> {c}" for _, b, c, _ in items),
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Row {i+1}: {b} + {c}", "marks": 2, "editable": True}
@@ -790,7 +790,7 @@ def arch_41_debtors_control_opening_plus_dj_minus_crj_daj_calc(rng: random.Rando
         hints={
             "tier_1": "Credit sales increase debt; allowances and receipts decrease debt.",
             "tier_2": f"Compute {open_bal} + {dj_sales} - {daj_ret} - {crj_rec}.",
-            "tier_3": f"Closing Debtors Control = {closing}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Closing balance = {closing}", "marks": 3, "editable": True},
@@ -843,7 +843,7 @@ def arch_42_evaluate_debtor_credit_limit_compliance_table(rng: random.Random, mo
         hints={
             "tier_1": "If Closing Balance > Credit Limit, the debtor has exceeded their authorised ceiling.",
             "tier_2": "Check each pair carefully row by row.",
-            "tier_3": "; ".join(f"{r[0]} -> {r[3]}" for r in data_rows),
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.".join(f"{r[0]} -> {r[3]}" for r in data_rows),
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{r[0]} classified as {r[3]}", "marks": 1, "editable": True}
@@ -866,7 +866,7 @@ def arch_43_evaluate_debtor_payment_within_30_days_policy(rng: random.Random, mo
         f"**{debtor}** has a credit limit of **{fmt_r(limit)}** with 30-day credit terms at **{biz}**.\n"
         f"Currently **{debtor}** owes **{fmt_r(bal)}** (still below the limit), but the balance has remained unpaid for **{days_unpaid} days**, "
         f"yet **{biz}** allows {debtor} to buy even more stock on credit.\n\n"
-        "How should management evaluate **{debtor}**'s account?"
+        f"How should management evaluate **{debtor}**'s account?"
     )
     correct = f"Not managed well: although {debtor} stayed below the {fmt_r(limit)} limit, payment exceeded the 30-day credit term and granting additional credit risks reckless lending."
     distractors = [
@@ -889,7 +889,7 @@ def arch_43_evaluate_debtor_payment_within_30_days_policy(rng: random.Random, mo
         hints={
             "tier_1": "Must a well-managed debtor satisfy ONLY the limit, or BOTH limit and credit terms?",
             "tier_2": f"{days_unpaid} days exceeds the 30-day term, and granting more credit to an overdue debtor is unsafe.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["assuming_credit_limit_alone_determines_account_health"],
     )
@@ -906,7 +906,7 @@ def arch_44_irresponsible_lending_additional_credit_over_limit(rng: random.Rando
     prompt = (
         f"**{debtor}** already owes **{fmt_r(owed)}** against a **{fmt_r(limit)}** credit limit (30-day terms, currently overdue) "
         f"and asks **{biz}** to sell another **{fmt_r(new_req)}** of goods on account.\n\n"
-        "What is the **best credit-control action** for **{biz}** to take?"
+        f"What is the **best credit-control action** for **{biz}** to take?"
     )
     correct = f"Decline further credit immediately and insist {debtor} settles the overdue excess balance first to avoid reckless lending and bad debts."
     distractors = [
@@ -929,7 +929,7 @@ def arch_44_irresponsible_lending_additional_credit_over_limit(rng: random.Rando
         hints={
             "tier_1": "Should a store extend more credit to a debtor who has broken both limit and repayment terms?",
             "tier_2": "Suspend additional credit purchases until arrears are settled.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["extending_credit_to_overlimit_debtors"],
     )
@@ -983,7 +983,7 @@ def arch_45_credit_control_age_analysis_management_ranking_table(rng: random.Ran
         hints={
             "tier_1": "Even a large balance can be Well Managed if within the credit limit and paid within 30 days!",
             "tier_2": "A balance > Limit OR Days Taken > 30 makes the account Poorly Managed.",
-            "tier_3": "; ".join(f"{r[0]} -> {r[4]}" for r in data_rows),
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.".join(f"{r[0]} -> {r[4]}" for r in data_rows),
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{r[0]} = {r[4]}", "marks": 1, "editable": True}
@@ -1022,8 +1022,8 @@ def arch_46_nca_credit_limit_enforcement_threshold_calc(rng: random.Random, mode
         marks=2,
         hints={
             "tier_1": "Subtract what the debtor already owes from their approved credit limit.",
-            "tier_2": f"Headroom = {limit} - {current}.",
-            "tier_3": f"Maximum additional purchase = {headroom}.",
+            "tier_2": f"Evaluate Headroom carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Headroom = {headroom}", "marks": 2, "editable": True},
@@ -1062,7 +1062,7 @@ def arch_47_calculate_debtors_allowance_percentage_of_sales(rng: random.Random, 
         hints={
             "tier_1": "Express Debtors Allowance as a fraction of total Credit Sales, then multiply by 100.",
             "tier_2": f"Calculate ({allow_tot} / {sales_tot}) × 100.",
-            "tier_3": f"Return rate = {pct}%.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Calculates {pct}% return rate", "marks": 2, "editable": True},
@@ -1105,7 +1105,7 @@ def arch_48_detect_duplicate_entry_or_missing_cos_in_dj_audit(rng: random.Random
         hints={
             "tier_1": "Check the two golden rules of the Debtors Journal: credit-only AND dual price/cost recording.",
             "tier_2": "CRR cash sales move to CRJ; every DJ row needs Cost of Sales calculated.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["omitting_cost_of_sales_in_dj"],
     )
@@ -1142,7 +1142,7 @@ def arch_49_unethical_high_markup_pricing_and_consumer_protection(rng: random.Ra
         hints={
             "tier_1": "Think about fairness to low-income households buying essentials on credit.",
             "tier_2": "Excessive mark-ups exploit consumers and increase bad-debt / over-indebtedness risk.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["ignoring_ethical_pricing_responsibilities"],
     )
@@ -1209,8 +1209,8 @@ def arch_50_capstone_dj_daj_crj_and_credit_management_audit_table(rng: random.Ra
         marks=6,
         hints={
             "tier_1": "First recover Cost of Sales from Selling Price, then compute Opening + DJ - DAJ - CRJ.",
-            "tier_2": f"CoS = {sp_sale} × 100/{100 + markup}; Closing = {open_bal} + {sp_sale} - {sp_ret} - {crj_paid}.",
-            "tier_3": f"CoS = {cp_sale}; Closing = {closing}; Limit Check = {status}.",
+            "tier_2": f"Evaluate Evaluate CoS carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"DJ Cost of Sales = {cp_sale}", "marks": 2, "editable": True},

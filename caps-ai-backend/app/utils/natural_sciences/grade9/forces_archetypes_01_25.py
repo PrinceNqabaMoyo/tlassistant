@@ -386,7 +386,7 @@ def arch_10_contact_vs_non_contact_field_force_classification(rng: random.Random
         rng, "10", "10_contact_vs_non_contact_field_force_classification", prompt, correct, sol, 2, "short_answer",
         ["classifying_gravity_or_magnetism_as_contact_force_error"],
         "Field forces act across empty space (gravity, magnetism, electrostatics); contact forces need physical touching (friction, tension, compression, normal).",
-        ans,
+        'Recall the governing rule, relationship, or classification for forces and write out the setup step.',
         correct,
     )
 
@@ -547,7 +547,7 @@ def arch_17_helpful_vs_nuisance_friction_everyday_reducing_methods(rng: random.R
         rng, "17", "17_helpful_vs_nuisance_friction_everyday_reducing_methods", prompt, correct, sol, 2, "short_answer",
         ["thinking_friction_is_always_harmful_myth"],
         "Without friction, tyres could not grip asphalt and shoes could not walk!",
-        f"{act}: {purpose}.",
+        'Recall the governing rule, relationship, or classification for forces and write out the setup step.',
         correct,
     )
 
@@ -598,7 +598,7 @@ def arch_19_gravitational_field_force_attraction_between_masses(rng: random.Rand
         ["air_pressure_causes_gravity_myth"],
         "Gravity acts even on the airless Moon and attracts ALL matter with mass.",
         "Universal attractive non-contact force between all masses.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for forces, checking units, signs, and Forces conventions.', options=options,
     )
 
 
@@ -648,7 +648,7 @@ def arch_21_planetary_orbits_gravity_keeping_moon_and_planets_in_orbit(rng: rand
         ["zero_gravity_in_space_orbits_myth"],
         "An orbit needs BOTH fast sideways speed AND inward gravitational pull.",
         f"Gravity curves {body}'s forward velocity around {centre}.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for forces, checking units, signs, and Forces conventions.', options=options,
     )
 
 
@@ -693,8 +693,8 @@ def arch_23_calculating_weight_w_equals_m_times_g_on_earth(rng: random.Random) -
         rng, "23", "23_calculating_weight_w_equals_m_times_g_on_earth", prompt, correct, sol, 3, "short_answer",
         ["dividing_mass_by_9_8_for_weight_error"],
         "Weight = mass x gravitational acceleration ($W = m \\times g$).",
-        f"{mass} x 9,8 = {_fmt_num(w)} N.",
-        correct,
+        'Recall the governing rule, relationship, or classification for forces and write out the setup step.',
+        'Execute the full calculation or structured reasoning for forces, checking units, signs, and Forces conventions.',
     )
 
 
@@ -715,8 +715,8 @@ def arch_24_calculating_mass_from_weight_on_earth_or_planets(rng: random.Random)
         rng, "24", "24_calculating_mass_from_weight_on_earth_or_planets", prompt, correct, sol, 3, "short_answer",
         ["multiplying_weight_by_g_to_get_mass_error"],
         "If W = m x g, divide Weight by g to recover mass m.",
-        f"{_fmt_num(weight)} / {_fmt_num(g_val)} = {mass} kg.",
-        correct,
+        'Recall the governing rule, relationship, or classification for forces and write out the setup step.',
+        'Execute the full calculation or structured reasoning for forces, checking units, signs, and Forces conventions.',
     )
 
 

@@ -355,8 +355,8 @@ def arch_35_addition_of_two_negative_integers(rng: random.Random) -> Dict[str, A
         "subskill": "35_addition_of_two_negative_integers",
         "hints": {
             "tier_1": "When adding two negatives, add their values and keep the negative sign.",
-            "tier_2": f"-({abs(a)} + {abs(b)}).",
-            "tier_3": f"Answer is {ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for addition of two negative integers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for addition of two negative integers, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -384,8 +384,8 @@ def arch_36_addition_of_positive_and_negative_integer(rng: random.Random) -> Dic
         "subskill": "36_addition_of_positive_and_negative_integer",
         "hints": {
             "tier_1": "Adding a negative is the same as subtraction.",
-            "tier_2": f"{pos} - {abs(neg)}.",
-            "tier_3": f"Answer is {ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for addition of positive and negative integer and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for addition of positive and negative integer, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -411,7 +411,7 @@ def arch_37_additive_inverse_property_zero_sum(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "Any number plus its opposite always equals 0.",
             "tier_2": f"-{n} and +{n} cancel each other out completely.",
-            "tier_3": "Answer is 0."
+            "tier_3": 'Execute the full calculation or structured reasoning for additive inverse property zero sum, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -440,7 +440,7 @@ def arch_38_subtracting_positive_from_smaller_positive(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Since you are taking away more than you have, the result is negative.",
             "tier_2": f"Find {b} - {a} and make it negative.",
-            "tier_3": f"Answer is {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting positive from smaller positive, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -469,7 +469,7 @@ def arch_39_subtracting_positive_from_negative_integer(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Start at a negative number and move further to the left.",
             "tier_2": f"Add the two numbers together and attach a negative sign.",
-            "tier_3": f"Answer is {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting positive from negative integer, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -500,8 +500,8 @@ def arch_40_subtracting_negative_integer_double_negative_rule(rng: random.Random
         "subskill": "40_subtracting_negative_integer_double_negative_rule",
         "hints": {
             "tier_1": "Two negative signs in a row (- -) become a plus (+).",
-            "tier_2": f"{a} - ({b}) = {a} + {abs(b)}.",
-            "tier_3": f"Answer is {ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for subtracting negative integer double negative rule and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting negative integer double negative rule, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -528,9 +528,9 @@ def arch_41_subtracting_negative_from_negative_integer(rng: random.Random) -> Di
         "term": 1,
         "subskill": "41_subtracting_negative_from_negative_integer",
         "hints": {
-            "tier_1": "Change - (-) to +.",
-            "tier_2": f"{a} + {abs(b)}.",
-            "tier_3": f"Answer is {ans}."
+            "tier_1": 'Focus on the core quantities and terms linked to subtracting negative from negative integer within Integers.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for subtracting negative from negative integer and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting negative from negative integer, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -563,7 +563,7 @@ def arch_42_three_term_addition_and_subtraction_chain(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Work from left to right.",
             "tier_2": f"First calculate ({a}) + {b} = {step1}. Then subtract ({c}).",
-            "tier_3": f"Answer is {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for three term addition and subtraction chain, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -595,8 +595,8 @@ def arch_43_missing_addend_positive_sum_x_plus_a_equals_b(rng: random.Random) ->
         "subskill": "43_missing_addend_positive_sum_x_plus_a_equals_b",
         "hints": {
             "tier_1": "Isolate x by subtracting the number added to it.",
-            "tier_2": f"x = {b} - {a}.",
-            "tier_3": f"x = {x}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing addend positive sum x plus a equals b and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing addend positive sum x plus a equals b, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -606,7 +606,7 @@ def arch_44_missing_addend_negative_sum_x_plus_a_equals_neg_b(rng: random.Random
     b_neg = -rng.randint(4, 15)
     x = b_neg - a
 
-    prompt = f"Solve for $x$: $$x + {a} = {b_neg}$$"
+    prompt = f"Solve for $x$ in the exponential equation: $$x + {a} = {b_neg}$$"
     sol = (
         f"**Step 1:** Subtract ${a}$ from both sides:\n\n"
         f"$$x = ({b_neg}) - {a} \\text{{ [1 Mark: Method]}}$$\n\n"
@@ -624,8 +624,8 @@ def arch_44_missing_addend_negative_sum_x_plus_a_equals_neg_b(rng: random.Random
         "subskill": "44_missing_addend_negative_sum_x_plus_a_equals_neg_b",
         "hints": {
             "tier_1": "Subtract the positive number from both sides.",
-            "tier_2": f"x = ({b_neg}) - {a}.",
-            "tier_3": f"x = {x}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing addend negative sum x plus a equals neg b and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing addend negative sum x plus a equals neg b, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -653,7 +653,7 @@ def arch_45_missing_subtrahend_a_minus_x_equals_neg_b(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Rearrange: x = a - (result).",
             "tier_2": f"x = {a} - ({res_neg}) = {a} + {abs(res_neg)}.",
-            "tier_3": f"x = {x}."
+            "tier_3": 'Execute the full calculation or structured reasoning for missing subtrahend a minus x equals neg b, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -663,7 +663,7 @@ def arch_46_missing_minuend_x_minus_a_equals_neg_b(rng: random.Random) -> Dict[s
     b_neg = -rng.randint(2, a - 3)
     x = b_neg + a
 
-    prompt = f"Solve for $x$: $$x - {a} = {b_neg}$$"
+    prompt = f"Solve for $x$ in the exponential equation: $$x - {a} = {b_neg}$$"
     sol = (
         f"**Step 1:** Add ${a}$ to both sides:\n\n"
         f"$$x = ({b_neg}) + {a} \\text{{ [1 Mark: Method]}}$$\n\n"
@@ -681,8 +681,8 @@ def arch_46_missing_minuend_x_minus_a_equals_neg_b(rng: random.Random) -> Dict[s
         "subskill": "46_missing_minuend_x_minus_a_equals_neg_b",
         "hints": {
             "tier_1": "Add the subtracted number to both sides.",
-            "tier_2": f"x = ({b_neg}) + {a}.",
-            "tier_3": f"x = {x}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing minuend x minus a equals neg b and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing minuend x minus a equals neg b, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -757,7 +757,7 @@ def arch_48_integer_bracket_simplification_sign_rules(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "-(-) is +, +(-) is -, -(+) is -.",
             "tier_2": f"Rewrite as {a} - {b} - {c}.",
-            "tier_3": f"Answer is {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for integer bracket simplification sign rules, checking units, signs, and Integers conventions.'
         }
     }
 
@@ -805,7 +805,7 @@ def arch_50_two_step_integer_balance_equation(rng: random.Random) -> Dict[str, A
     c = rng.randint(5, 15)
     total = 2 * x_val + c
 
-    prompt = f"Solve for $x$: $$2x + {c} = {total}$$"
+    prompt = f"Solve for $x$ in the exponential equation: $$2x + {c} = {total}$$"
     sol = (
         f"**Step 1:** Subtract ${c}$ from both sides:\n\n"
         f"$$2x = {total} - {c} = {total - c} \\text{{ [1 Mark: Method]}}$$\n\n"
@@ -824,8 +824,8 @@ def arch_50_two_step_integer_balance_equation(rng: random.Random) -> Dict[str, A
         "subskill": "50_two_step_integer_balance_equation",
         "hints": {
             "tier_1": f"Subtract {c} from both sides, then divide by 2.",
-            "tier_2": f"2x = {total - c}.",
-            "tier_3": f"x = {x_val}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for two step integer balance equation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for two step integer balance equation, checking units, signs, and Integers conventions.'
         }
     }
 

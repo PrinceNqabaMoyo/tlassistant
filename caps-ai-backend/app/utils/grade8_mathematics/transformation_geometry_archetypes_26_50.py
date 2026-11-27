@@ -205,7 +205,7 @@ def arch_29_rotation_order_of_rotational_symmetry_2d_shapes(rng: random.Random) 
         "hints": {
             "tier_1": "Count how many times the shape looks identical within a full 360° turn.",
             "tier_2": f"For a regular polygon with n sides, order is n. For a rectangle/parallelogram, order is 2.",
-            "tier_3": f"Order is {order}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for rotation order of rotational symmetry 2d shapes, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["confusing_order_of_rotational_symmetry_with_lines_of_symmetry"],
     }
@@ -246,8 +246,8 @@ def arch_30_rotation_angle_of_rotational_symmetry_calculation(rng: random.Random
         "learning_objective_id": "math_g8_trans_rot_angle",
         "hints": {
             "tier_1": "Divide 360° by the order of rotational symmetry.",
-            "tier_2": f"360° ÷ {n}.",
-            "tier_3": f"{angle}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for rotation angle of rotational symmetry calculation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for rotation angle of rotational symmetry calculation, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["dividing_180_instead_of_360_for_rotational_angle"],
     }
@@ -292,7 +292,7 @@ def arch_31_enlargement_scale_factor_coordinates_origin(rng: random.Random) -> D
         "hints": {
             "tier_1": f"Multiply both the x-coordinate and the y-coordinate by {k}.",
             "tier_2": f"x' = {k} * {px}, y' = {k} * {py}.",
-            "tier_3": f"P'({ex}; {ey}).",
+            "tier_3": 'Execute the full calculation or structured reasoning for enlargement scale factor coordinates origin, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["adding_scale_factor_instead_of_multiplying"],
         "diagram_spec": {
@@ -343,7 +343,7 @@ def arch_32_reduction_scale_factor_coordinates_origin(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Multiply each coordinate by 1/2 (divide each by 2).",
             "tier_2": f"{ex} / 2 = {rx}; {ey} / 2 = {ry}.",
-            "tier_3": f"Q'({rx}; {ry}).",
+            "tier_3": 'Execute the full calculation or structured reasoning for reduction scale factor coordinates origin, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["subtracting_half_instead_of_multiplying_by_half"],
         "diagram_spec": {
@@ -391,8 +391,8 @@ def arch_33_enlargement_triangle_vertices_scale_factor_2(rng: random.Random) -> 
         "learning_objective_id": "math_g8_trans_enl_tri_k2",
         "hints": {
             "tier_1": "Multiply both x and y of each vertex by 2.",
-            "tier_2": f"A' is ({trans[0][0]}; {trans[0][1]}).",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for enlargement triangle vertices scale factor 2 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for enlargement triangle vertices scale factor 2, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["multiplying_only_one_coordinate_by_scale_factor"],
         "diagram_spec": {
@@ -440,8 +440,8 @@ def arch_34_reduction_triangle_vertices_fractional_scale_factor(rng: random.Rand
         "learning_objective_id": "math_g8_trans_red_tri_half",
         "hints": {
             "tier_1": "Halve each coordinate of all three vertices.",
-            "tier_2": f"A' is ({trans[0][0]}; {trans[0][1]}).",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for reduction triangle vertices fractional scale factor and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for reduction triangle vertices fractional scale factor, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["dividing_by_2_incorrectly_with_negative_or_fractional_values"],
         "diagram_spec": {
@@ -489,8 +489,8 @@ def arch_35_determine_scale_factor_from_original_and_image_lengths(rng: random.R
         "learning_objective_id": "math_g8_trans_calc_k",
         "hints": {
             "tier_1": "Divide the enlarged length by the original length.",
-            "tier_2": f"{img_len} ÷ {orig_len}.",
-            "tier_3": f"k = {k}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for determine scale factor from original and image lengths and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for determine scale factor from original and image lengths, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["dividing_original_by_image_inverting_scale_factor"],
     }
@@ -534,8 +534,8 @@ def arch_36_determine_scale_factor_from_coordinates(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g8_trans_k_coords",
         "hints": {
             "tier_1": "Divide any image coordinate by its corresponding original coordinate.",
-            "tier_2": f"{px_prime} ÷ {px}.",
-            "tier_3": f"k = {k}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for determine scale factor from coordinates and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for determine scale factor from coordinates, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["subtracting_coordinates_instead_of_dividing_for_scale_factor"],
     }
@@ -578,8 +578,8 @@ def arch_37_enlargement_perimeter_relationship_k(rng: random.Random) -> Dict[str
         "learning_objective_id": "math_g8_trans_perim_k",
         "hints": {
             "tier_1": "Perimeter is multiplied directly by k.",
-            "tier_2": f"Multiply {orig_p} by {k}.",
-            "tier_3": f"{new_p} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for enlargement perimeter relationship k and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for enlargement perimeter relationship k, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["multiplying_perimeter_by_k_squared_instead_of_k"],
     }
@@ -624,7 +624,7 @@ def arch_38_enlargement_area_relationship_k_squared(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Area scales by k² (scale factor squared).",
             "tier_2": f"Calculate {k}² = {k_sq}, then multiply by {orig_a}.",
-            "tier_3": f"{new_a} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for enlargement area relationship k squared, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["multiplying_area_by_k_instead_of_k_squared"],
     }
@@ -667,8 +667,8 @@ def arch_39_reduction_area_relationship_k_squared(rng: random.Random) -> Dict[st
         "learning_objective_id": "math_g8_trans_red_area",
         "hints": {
             "tier_1": f"Square the fractional scale factor: (1/{k_inv})² = 1/{k_sq}.",
-            "tier_2": f"Divide {orig_a} by {k_sq}.",
-            "tier_3": f"{new_a} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for reduction area relationship k squared and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for reduction area relationship k squared, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["dividing_area_by_k_instead_of_k_squared"],
     }
@@ -761,8 +761,8 @@ def arch_41_composite_translation_then_reflection_across_x_axis(rng: random.Rand
         "learning_objective_id": "math_g8_trans_comp_trans_refl",
         "hints": {
             "tier_1": f"First add {dx} to x: ({px + dx}; {py}). Then negate y.",
-            "tier_2": f"P'({t1[0]}; {t1[1]}) becomes P''({t2[0]}; {-t1[1]}).",
-            "tier_3": f"P''({t2[0]}; {t2[1]}).",
+            "tier_2": 'Recall the governing rule, relationship, or classification for composite translation then reflection across x axis and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for composite translation then reflection across x axis, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["performing_composite_transformations_in_wrong_sequence"],
         "diagram_spec": {
@@ -858,7 +858,7 @@ def arch_43_composite_rotation_180_then_translation(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "180° rotation negates both x and y.",
             "tier_2": f"R'({-px}; {-py}), then add {dx} to the x-coordinate.",
-            "tier_3": f"R''({t2[0]}; {t2[1]}).",
+            "tier_3": 'Execute the full calculation or structured reasoning for composite rotation 180 then translation, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["adding_translation_to_y_instead_of_x"],
     }

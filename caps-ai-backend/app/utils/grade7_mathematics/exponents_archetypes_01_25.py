@@ -72,7 +72,7 @@ def arch_02_repeated_multiplication_to_power(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": f"Count how many times {base} is multiplied by itself.",
             "tier_2": f"There are {n} factors of {base}.",
-            "tier_3": f"{base}^{n}."
+            "tier_3": 'Execute the full calculation or structured reasoning for repeated multiplication to power, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -99,8 +99,8 @@ def arch_03_power_expanded_to_repeated_multiplication(rng: random.Random) -> Dic
         "subskill": "03_power_expanded_to_repeated_multiplication",
         "hints": {
             "tier_1": f"Write {base} multiplied by itself {exp} times.",
-            "tier_2": f"{expanded}.",
-            "tier_3": f"= {val}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for power expanded to repeated multiplication and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for power expanded to repeated multiplication, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -125,8 +125,8 @@ def arch_04_evaluating_small_base_powers(rng: random.Random) -> Dict[str, Any]:
         "subskill": "04_evaluating_small_base_powers",
         "hints": {
             "tier_1": f"Multiply {b} by itself {e} times.",
-            "tier_2": f"{b}^{e}.",
-            "tier_3": f"Value = {val}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for evaluating small base powers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for evaluating small base powers, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -153,8 +153,8 @@ def arch_05_powers_of_ten_evaluation(rng: random.Random) -> Dict[str, Any]:
         "subskill": "05_powers_of_ten_evaluation",
         "hints": {
             "tier_1": f"10 raised to power {exp} has {exp} zeros after the digit 1.",
-            "tier_2": f"1 with {exp} zeros.",
-            "tier_3": f"{val_s}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for powers of ten evaluation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for powers of ten evaluation, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -181,8 +181,8 @@ def arch_06_zero_exponent_law(rng: random.Random) -> Dict[str, Any]:
         "subskill": "06_zero_exponent_law",
         "hints": {
             "tier_1": "Any non-zero number to power 0 always equals 1.",
-            "tier_2": f"{n}^0 = 1.",
-            "tier_3": "Answer is 1."
+            "tier_2": 'Recall the governing rule, relationship, or classification for zero exponent law and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for zero exponent law, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -190,7 +190,7 @@ def arch_06_zero_exponent_law(rng: random.Random) -> Dict[str, Any]:
 def arch_07_first_power_identity(rng: random.Random) -> Dict[str, Any]:
     n = rng.randint(23, 145)
 
-    prompt = f"Evaluate: $${n}^1$$"
+    prompt = f"Evaluate the numerical exponential expression: $${n}^1$$"
     sol = (
         f"**Step 1:** Any base raised to the power of 1 is equal to the base itself: $a^1 = a$ [1 Mark: Method].\n\n"
         f"**Step 2:** Value: $\\mathbf{{{n}}}$ [1 Mark: Accuracy]."
@@ -206,8 +206,8 @@ def arch_07_first_power_identity(rng: random.Random) -> Dict[str, Any]:
         "subskill": "07_first_power_identity",
         "hints": {
             "tier_1": "Raising a number to power 1 means taking that number once.",
-            "tier_2": f"{n}^1 = {n}.",
-            "tier_3": f"Answer is {n}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for first power identity and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for first power identity, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -243,8 +243,8 @@ def arch_08_comparing_powers_inequality(rng: random.Random) -> Dict[str, Any]:
         "subskill": "08_comparing_powers_inequality",
         "hints": {
             "tier_1": f"Calculate {b1}^{e1} and {b2}^{e2} separately.",
-            "tier_2": f"{v1} vs {v2}.",
-            "tier_3": f"{b1}^{e1} {sym} {b2}^{e2}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for comparing powers inequality and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for comparing powers inequality, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -273,8 +273,8 @@ def arch_09_calculating_squares_1_to_15(rng: random.Random) -> Dict[str, Any]:
         "subskill": "09_calculating_squares_1_to_15",
         "hints": {
             "tier_1": f"Multiply {n} by itself.",
-            "tier_2": f"{n} × {n}.",
-            "tier_3": f"{sq}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculating squares 1 to 15 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculating squares 1 to 15, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -300,8 +300,8 @@ def arch_10_calculating_squares_multiples_of_ten(rng: random.Random) -> Dict[str
         "subskill": "10_calculating_squares_multiples_of_ten",
         "hints": {
             "tier_1": f"Square {base // 10} and attach two zeros.",
-            "tier_2": f"{(base // 10)**2} followed by 00.",
-            "tier_3": f"{sq_s}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculating squares multiples of ten and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculating squares multiples of ten, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -326,8 +326,8 @@ def arch_11_square_root_perfect_squares_1_to_144(rng: random.Random) -> Dict[str
         "subskill": "11_square_root_perfect_squares_1_to_144",
         "hints": {
             "tier_1": f"What number multiplied by itself gives {n}?",
-            "tier_2": f"{r} × {r} = {n}.",
-            "tier_3": f"sqrt({n}) = {r}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for square root perfect squares 1 to 144 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for square root perfect squares 1 to 144, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -352,8 +352,8 @@ def arch_12_square_root_perfect_squares_169_to_400(rng: random.Random) -> Dict[s
         "subskill": "12_square_root_perfect_squares_169_to_400",
         "hints": {
             "tier_1": f"Between 10 and 20, find the number that squares to {sq}.",
-            "tier_2": f"{r} × {r} = {sq}.",
-            "tier_3": f"sqrt({sq}) = {r}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for square root perfect squares 169 to 400 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for square root perfect squares 169 to 400, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -379,8 +379,8 @@ def arch_13_square_root_of_multiples_of_hundred(rng: random.Random) -> Dict[str,
         "subskill": "13_square_root_of_multiples_of_hundred",
         "hints": {
             "tier_1": f"sqrt({sq // 100}) = {r // 10}, then multiply by 10.",
-            "tier_2": f"{r} × {r} = {sq}.",
-            "tier_3": f"Answer is {r}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for square root of multiples of hundred and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for square root of multiples of hundred, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -439,8 +439,8 @@ def arch_15_geometric_area_to_side_length_square_root(rng: random.Random) -> Dic
         "subskill": "15_geometric_area_to_side_length_square_root",
         "hints": {
             "tier_1": "The side of a square is the square root of its area.",
-            "tier_2": f"s = sqrt({area}).",
-            "tier_3": f"Side = {side} m."
+            "tier_2": 'Recall the governing rule, relationship, or classification for geometric area to side length square root and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for geometric area to side length square root, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -466,8 +466,8 @@ def arch_16_sum_and_difference_of_two_squares(rng: random.Random) -> Dict[str, A
         "subskill": "16_sum_and_difference_of_two_squares",
         "hints": {
             "tier_1": f"Square {a} and {b} before adding.",
-            "tier_2": f"{a*a} + {b*b}.",
-            "tier_3": f"Sum = {sum_sq}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for sum and difference of two squares and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for sum and difference of two squares, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -527,8 +527,8 @@ def arch_18_difference_of_squares_evaluation(rng: random.Random) -> Dict[str, An
         "subskill": "18_difference_of_squares_evaluation",
         "hints": {
             "tier_1": f"Square {a} and square {b}, then subtract.",
-            "tier_2": f"{a*a} - {b*b}.",
-            "tier_3": f"Difference = {diff}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for difference of squares evaluation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for difference of squares evaluation, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -558,7 +558,7 @@ def arch_19_calculating_cubes_1_to_6(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": f"Multiply {n} by itself, then multiply by {n} again.",
             "tier_2": f"{n} × {n} = {n*n}, then {n*n} × {n}.",
-            "tier_3": f"Cube = {cube}."
+            "tier_3": 'Execute the full calculation or structured reasoning for calculating cubes 1 to 6, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -583,8 +583,8 @@ def arch_20_calculating_cubes_7_to_10(rng: random.Random) -> Dict[str, Any]:
         "subskill": "20_calculating_cubes_7_to_10",
         "hints": {
             "tier_1": f"{n} cubed is {n} × {n} × {n}.",
-            "tier_2": f"{n*n} × {n}.",
-            "tier_3": f"{cube}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculating cubes 7 to 10 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculating cubes 7 to 10, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -609,8 +609,8 @@ def arch_21_cube_root_perfect_cubes_1_to_125(rng: random.Random) -> Dict[str, An
         "subskill": "21_cube_root_perfect_cubes_1_to_125",
         "hints": {
             "tier_1": f"What number multiplied by itself three times gives {c}?",
-            "tier_2": f"{r} × {r} × {r} = {c}.",
-            "tier_3": f"cbrt({c}) = {r}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for cube root perfect cubes 1 to 125 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for cube root perfect cubes 1 to 125, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -635,8 +635,8 @@ def arch_22_cube_root_perfect_cubes_216_to_1000(rng: random.Random) -> Dict[str,
         "subskill": "22_cube_root_perfect_cubes_216_to_1000",
         "hints": {
             "tier_1": f"Find the number that cubes to {c}.",
-            "tier_2": f"{r}^3 = {c}.",
-            "tier_3": f"Answer is {r}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for cube root perfect cubes 216 to 1000 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for cube root perfect cubes 216 to 1000, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -664,8 +664,8 @@ def arch_23_geometric_volume_to_edge_length_cube_root(rng: random.Random) -> Dic
         "subskill": "23_geometric_volume_to_edge_length_cube_root",
         "hints": {
             "tier_1": "The side of a cube is the cube root of its volume.",
-            "tier_2": f"s = cbrt({vol}).",
-            "tier_3": f"Edge length = {edge} cm."
+            "tier_2": 'Recall the governing rule, relationship, or classification for geometric volume to edge length cube root and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for geometric volume to edge length cube root, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -691,8 +691,8 @@ def arch_24_cube_of_multiples_of_ten(rng: random.Random) -> Dict[str, Any]:
         "subskill": "24_cube_of_multiples_of_ten",
         "hints": {
             "tier_1": f"Cube {b // 10} and attach three zeros.",
-            "tier_2": f"{(b // 10)**3} with 000.",
-            "tier_3": f"{cube_s}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for cube of multiples of ten and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for cube of multiples of ten, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -718,7 +718,7 @@ def arch_25_cube_root_of_multiples_of_thousand(rng: random.Random) -> Dict[str, 
         "subskill": "25_cube_root_of_multiples_of_thousand",
         "hints": {
             "tier_1": f"cbrt({c // 1000}) = {r // 10}, then multiply by 10.",
-            "tier_2": f"{r}^3 = {c}.",
-            "tier_3": f"Answer is {r}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for cube root of multiples of thousand and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for cube root of multiples of thousand, checking units, signs, and Exponents conventions.'
         }
     }

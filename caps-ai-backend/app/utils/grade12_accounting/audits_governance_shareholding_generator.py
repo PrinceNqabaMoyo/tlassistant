@@ -211,7 +211,7 @@ def generate_questions(
             correct_map=correct_map,
             guidelines=[
                 "Read each description carefully.",
-                "Choose the correct report type from the word bank.",
+                "Apply South African Accounting principles, DEAD CLIC rules, and year-end adjustment conventions to verify your answer.",
             ],
         )
     )

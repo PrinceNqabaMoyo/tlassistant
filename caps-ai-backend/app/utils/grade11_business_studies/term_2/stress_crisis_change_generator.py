@@ -1,221 +1,174 @@
-"""Grade 11 Business Studies - Term 2 - Topic 9: Stress, crisis and change
-management.
+"""Grade 11 Business Studies Term 2 Topic 9: Stress, crisis and change management.
+Central 50-Archetype Dispatcher & Generator Module.
 
-Deterministic generator (seeded RNG + curated CAPS content banks).
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
 """
+
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
-from .._g11_common import TopicMeta, hint_sections, make_generate, with_metadata
-
-META = TopicMeta(
-    topic_id='grade11_business_studies',
-    subtopic_id='stress_crisis_change',
-    curriculum_reference='Term 2 > Stress, crisis and change management',
-    id_prefix='g11_bs_stress',
+from app.utils.grade11_business_studies.term_2.stress_crisis_change_archetypes_01_25 import (
+    BUILDERS_01_25,
+)
+from app.utils.grade11_business_studies.term_2.stress_crisis_change_archetypes_26_50 import (
+    BUILDERS_26_50,
+)
+from app.utils.grade11_business_studies.term_2.stress_crisis_change_legacy_generator import (
+    generate as generate_legacy,
 )
 
-LO_STRESS = 'lo_stress_management'
-LO_CRISIS = 'lo_crisis_management'
-LO_CHANGE = 'lo_change_management'
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
+
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+ARCHETYPE_BUILDERS.update(BUILDERS_01_25)
+ARCHETYPE_BUILDERS.update(BUILDERS_26_50)
+
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
 
 
-def _concept_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Stress',
-            'prompt': 'A state of mental or emotional strain or tension resulting from adverse or demanding circumstances is …',
-            'options': ['crisis', 'stress', 'change', 'morale'],
-            'correct_index': 1,
-            'explanation': 'Stress is a state of mental or emotional strain or tension resulting from adverse or demanding circumstances.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify the mental/emotional strain.',
-                'Stress is tension from demanding circumstances.',
-                'A crisis is a sudden emergency event, not the strain itself.',
-            ),
-            'guidelines': ['Link "mental/emotional strain" to stress.'],
-        }, subskill='concepts', learning_objective_id=LO_STRESS, question_family_id='stress_definition', concept_id='stress', concept_group='stress', misconception_tags=['confuses_stress_with_crisis'], diagnostic_tags=['definition', 'stress']),
-        with_metadata({
-            'title': 'Crisis management',
-            'prompt': 'The process that a business uses to deal with an emergency is called …',
-            'options': ['change management', 'crisis management', 'stress management', 'risk bearing'],
-            'correct_index': 1,
-            'explanation': 'Crisis management is the process that a business uses to deal with an emergency event or situation.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match the process to an emergency.',
-                'Crisis management deals with emergencies.',
-                'Change management deals with planned/ongoing change.',
-            ),
-            'guidelines': ['Link "emergency" to crisis management.'],
-        }, subskill='concepts', learning_objective_id=LO_CRISIS, question_family_id='crisis_management_definition', concept_id='crisis_management', concept_group='crisis', misconception_tags=['confuses_crisis_with_change'], diagnostic_tags=['definition', 'crisis']),
-        with_metadata({
-            'title': 'Change management',
-            'prompt': 'The process that a business uses to deal with change and development within the business is called …',
-            'options': ['crisis management', 'change management', 'stress management', 'production control'],
-            'correct_index': 1,
-            'explanation': 'Change management is the process that a business uses to deal with change and development within the business.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match the process to change.',
-                'Change management facilitates and implements change.',
-                'Crisis management responds to emergencies.',
-            ),
-            'guidelines': ['Link "change and development" to change management.'],
-        }, subskill='concepts', learning_objective_id=LO_CHANGE, question_family_id='change_management_definition', concept_id='change_management', concept_group='change', misconception_tags=['confuses_change_with_crisis'], diagnostic_tags=['definition', 'change']),
-        with_metadata({
-            'title': 'Causes of stress',
-            'prompt': 'Which of the following is a cause of stress in the business environment?',
-            'options': ['Reasonable workload', 'Work overload and unrealistic deadlines', 'Supportive managers', 'Flexible working hours'],
-            'correct_index': 1,
-            'explanation': 'Causes of stress include work overload, long working hours, time pressures and deadlines, and incompetent managers.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify a demanding circumstance.',
-                'Overload and tight deadlines cause stress.',
-                'Supportive managers and flexible hours reduce stress.',
-            ),
-            'guidelines': ['Look for demanding/pressured conditions.'],
-        }, subskill='concepts', learning_objective_id=LO_STRESS, question_family_id='causes_of_stress_identification', concept_id='causes_of_stress', concept_group='stress', misconception_tags=['confuses_stressor_with_relief'], diagnostic_tags=['identification', 'stress']),
-        with_metadata({
-            'title': 'Kotter step 1',
-            'prompt': 'According to John P Kotter\'s 8 steps of leading change, the FIRST step is to …',
-            'options': [
-                'anchor the changes in corporate culture',
-                'establish a sense of urgency',
-                'form a powerful coalition',
-                'celebrate short-term wins',
-            ],
-            'correct_index': 1,
-            'explanation': 'Kotter\'s first step is to establish a sense of urgency by motivating employees about the need for change.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Recall the order of Kotter\'s steps.',
-                'Change starts by creating urgency.',
-                'Anchoring in culture is the LAST step.',
-            ),
-            'guidelines': ['First step = sense of urgency.'],
-        }, subskill='concepts', learning_objective_id=LO_CHANGE, question_family_id='kotter_step1', concept_id='kotter_model', concept_group='change', misconception_tags=['confuses_first_step_with_last'], diagnostic_tags=['recall', 'change']),
-        with_metadata({
-            'title': 'Major changes',
-            'prompt': 'Which of the following is an example of a major change that businesses and people must deal with?',
-            'options': ['Buying stationery', 'Globalisation and affirmative action', 'Cleaning the office', 'Daily team meetings'],
-            'correct_index': 1,
-            'explanation': 'Major changes include unemployment, retrenchment, globalisation and affirmative action.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify a large-scale change.',
-                'Globalisation and affirmative action are major changes.',
-                'Routine tasks are not "major changes".',
-            ),
-            'guidelines': ['Look for large-scale, structural change.'],
-        }, subskill='concepts', learning_objective_id=LO_CHANGE, question_family_id='major_changes_identification', concept_id='major_changes', concept_group='change', misconception_tags=['confuses_routine_with_major_change'], diagnostic_tags=['identification', 'change']),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _application_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Manage workplace stress',
-            'prompt': 'Employees at a call centre report high stress from work overload and tight deadlines. Recommend TWO ways the business can help employees manage this stress. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'Balance workloads / set realistic deadlines.',
-                'Provide employee wellness/counselling support.',
-                'Encourage breaks, exercise and work-life balance.',
-                'Provide training/time-management support.',
-            ],
-            'sample_answer': 'The business can balance workloads and set realistic deadlines, and provide wellness support such as counselling. It can also encourage regular breaks and a healthy work-life balance, and offer time-management training to help employees cope.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Target the causes of the stress.',
-                'Overload/deadlines call for workload and time fixes.',
-                'Wellness support also helps employees cope.',
-            ),
-            'answer_part_hints': ['Give two ways.', 'Link them to the causes.'],
-            'guidelines': ['Recommendations must address the scenario causes.'],
-            'teaching_note': 'Reward two practical, relevant stress-management measures.',
-            'keywords': ['stress', 'workload', 'deadlines', 'wellness', 'breaks', 'balance'],
-        }, subskill='application', learning_objective_id=LO_STRESS, question_family_id='manage_stress_scenario', concept_id='management_of_stress', concept_group='stress', scenario_family_id='call_centre_stress', diagnostic_tags=['scenario_analysis', 'stress'], answer_structure_tags=['recommend', 'apply'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Identify the cause of change',
-            'prompt': 'A retailer must adopt new online systems because competitors now sell internationally and customers shop online. Identify whether this is an internal or external cause of change and motivate. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'This is an external cause of change.',
-                'Driven by competitors and customer behaviour (outside the business).',
-                'Globalisation/technology are external forces.',
-                'Motivation references factors beyond the business\'s control.',
-            ],
-            'sample_answer': 'This is an external cause of change because it is driven by competitors selling internationally and customers shopping online - forces outside the business such as globalisation and technology, which the business cannot control.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Decide where the cause originates.',
-                'Competitors and customers are external forces.',
-                'Internal causes come from inside the business.',
-            ),
-            'answer_part_hints': ['Classify the cause.', 'Motivate your choice.'],
-            'guidelines': ['Use scenario evidence.'],
-            'teaching_note': 'Reward correct internal/external classification plus motivation.',
-            'keywords': ['external', 'competitors', 'customers', 'globalisation', 'technology'],
-        }, subskill='application', learning_objective_id=LO_CHANGE, question_family_id='cause_of_change_scenario', concept_id='causes_of_change', concept_group='change', scenario_family_id='retailer_online_change', diagnostic_tags=['scenario_analysis', 'change'], answer_structure_tags=['identify', 'motivate'], minimum_mastery_score=0.6),
-    ]
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-def _discussion_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': "Kotter's 8 steps of leading change",
-            'prompt': 'Elaborate on John P Kotter\'s eight steps of leading change. (8 marks)',
-            'marks': 8,
-            'marking_points': [
-                'Establish a sense of urgency.',
-                'Form a powerful coalition of influential people.',
-                'Create a vision for change and develop strategies.',
-                'Communicate the vision to everyone.',
-                'Empower/remove obstacles and act on the vision.',
-                'Create and celebrate short-term wins.',
-                'Build on the change (consolidate gains).',
-                'Anchor the changes in the corporate culture.',
-            ],
-            'sample_answer': 'Kotter\'s steps are: establish a sense of urgency; form a powerful coalition of influential people; create a vision for change; communicate that vision; empower employees and remove obstacles; create and celebrate short-term wins; build on the change to consolidate gains; and finally anchor the changes in the corporate culture so they become part of how the business works.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'List the steps in order.',
-                'Start with urgency, end with anchoring in culture.',
-                'Short-term wins come before consolidating gains.',
-            ),
-            'answer_part_hints': ['Name each step.', 'Keep them in order.'],
-            'guidelines': ['Provide the steps clearly and in a logical order.'],
-            'teaching_note': 'Reward correct steps; order strengthens the answer.',
-            'keywords': ['urgency', 'coalition', 'vision', 'communicate', 'short-term wins', 'culture'],
-        }, subskill='discussion', learning_objective_id=LO_CHANGE, question_family_id='kotter_steps_discussion', concept_id='kotter_model', concept_group='change', diagnostic_tags=['discussion', 'change'], answer_structure_tags=['list', 'sequence'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Dealing with a crisis',
-            'prompt': 'Recommend ways in which businesses can deal with a crisis in the workplace. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'Have a crisis management plan and team ready.',
-                'Communicate quickly, honestly and clearly with stakeholders.',
-                'Act decisively to contain the crisis and protect people.',
-                'Review and learn from the crisis to prevent recurrence.',
-            ],
-            'sample_answer': 'Businesses should have a crisis management plan and team in place, communicate quickly and honestly with stakeholders, act decisively to contain the crisis and protect people, and afterwards review what happened to learn from it and prevent a recurrence.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Recommend steps for handling emergencies.',
-                'Think plan, communicate, act, review.',
-                'Crisis management protects people and reputation.',
-            ),
-            'answer_part_hints': ['Give several ways.', 'Explain each.'],
-            'guidelines': ['Provide at least three ways.'],
-            'teaching_note': 'Reward distinct, practical crisis responses.',
-            'keywords': ['crisis', 'plan', 'communicate', 'act', 'contain', 'review'],
-        }, subskill='discussion', learning_objective_id=LO_CRISIS, question_family_id='deal_with_crisis_discussion', concept_id='crisis_management', concept_group='crisis', diagnostic_tags=['discussion', 'crisis'], answer_structure_tags=['list', 'explain'], minimum_mastery_score=0.6),
-    ]
+def generate(seed: Optional[int] = None, subskill_id: Optional[str] = None, **kwargs: Any) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 11 Stress, Crisis & Change Management.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        **kwargs: Optional legacy parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    # Legacy subskill parameter forwarding
+    subskill = subskill_id or kwargs.get("subskill")
+    if subskill and subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
 
 
-generate = make_generate(META, _concept_pool, _application_pool, _discussion_pool)
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise KeyError(f"Archetype subskill '{subskill_id}' not found in registry.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(seed: int = 101, **kwargs: Any) -> Dict[str, Any]:
+    """Variant dispatcher compatible with backend query params."""
+    subskill_id = kwargs.get("subskill") or kwargs.get("subskill_id")
+    return generate(seed=seed, subskill_id=subskill_id, **kwargs)
+
+
+def generate_batch(seeds: List[int], subskill_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Generates a batch of questions across multiple seeds."""
+    return [generate(seed=s, subskill_id=subskill_id) for s in seeds]
+
+
+def generate_questions(seed: int = 101, count: int = 1) -> List[Dict[str, Any]]:
+    """Legacy question list interface."""
+    return [generate(seed=seed + i) for i in range(count)]
+
+
+# Legacy router aliases
+generate_stress = generate
+generate_stress_crisis_change = generate
+generate_crisis = generate
+generate_change = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['01_meaning_of_workplace_stress', '03_causes_of_stress_long_hours_and_shift_work', '04_causes_of_stress_incompetent_management', '05_causes_of_stress_job_insecurity_and_bullying', '06_causes_of_stress_technological_advancement', '07_causes_of_stress_inadequate_training_and_resources', '08_causes_of_stress_poor_working_conditions', '09_causes_of_stress_interpersonal_conflict_and_values', '11_effects_of_stress_productivity_and_morale', '12_effects_of_stress_decision_making_errors', '13_importance_of_stress_management_in_workplace', '14_employee_stress_management_time_management', '15_employee_stress_management_balanced_lifestyle', '16_employee_stress_management_self_awareness_and_breaks', '18_meaning_and_nature_of_workplace_crisis', '19_crisis_examples_fire_flood_and_property_loss', '20_crisis_examples_power_outages_and_load_shedding', '21_crisis_examples_machinery_breakdown_and_supply_chain', '22_crisis_examples_strikes_and_labour_unrest', '23_crisis_examples_theft_fraud_and_cyberattacks', '24_crisis_management_pre_crisis_planning_and_contingency', '27_crisis_management_stakeholder_communication', '28_crisis_management_post_crisis_debriefing_and_evaluation', '29_meaning_and_nature_of_organizational_change', '30_internal_causes_of_change_objectives_and_restructuring', '31_internal_causes_of_change_new_management_and_policies', '32_external_causes_of_change_economic_and_legal_shifts', '33_external_causes_of_change_technological_and_market_forces', '34_external_causes_of_change_social_and_political_factors', '35_major_change_retrenchment_mechanisms_and_impact', '36_major_change_unemployment_socio_economic_impact', '37_major_change_globalisation_challenges', '38_major_change_affirmative_action_and_eea_compliance', '39_business_strategies_to_deal_with_globalisation', '40_business_strategies_to_deal_with_affirmative_action', '41_kotter_step_1_establish_sense_of_urgency', '42_kotter_step_2_form_powerful_guiding_coalition', '43_kotter_step_3_create_vision_and_strategy', '44_kotter_step_4_communicate_vision', '45_kotter_step_5_empower_broad_based_action', '46_kotter_step_6_generate_short_term_wins', '47_kotter_step_7_consolidate_gains_and_produce_more_change', '48_kotter_step_8_anchor_changes_in_corporate_culture', '49_managing_employee_resistance_to_change', '50_master_stress_crisis_and_change_synthesis'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_questions = _auto1_wrap_gen(generate_questions)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_change = _auto2_wrap_pedagogy(generate_change)
+generate_crisis = _auto2_wrap_pedagogy(generate_crisis)
+generate_questions = _auto2_wrap_pedagogy(generate_questions)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_stress = _auto2_wrap_pedagogy(generate_stress)
+generate_stress_crisis_change = _auto2_wrap_pedagogy(generate_stress_crisis_change)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

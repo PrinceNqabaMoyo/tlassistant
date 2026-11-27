@@ -158,12 +158,14 @@ export default function LearnerAppContainer({
 
     if (normalized !== 'desk') {
       setActiveReelSubjectId(normalized);
+      setIsRailCollapsed(true); // Distraction-free Focus Mode when entering question workspace
       studentStore.setActiveSession({
         subjectId: normalized,
         topic: chosenTopic,
         lastActiveTab: normalized
       });
     } else {
+      setIsRailCollapsed(false); // Restore Command Rail on Subject Hub
       studentStore.setActiveSession({
         lastActiveTab: 'desk'
       });
@@ -272,8 +274,11 @@ export default function LearnerAppContainer({
     const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     try {
+      const seedParam = options.seed !== undefined && options.seed !== null ? options.seed : Date.now();
+      const subskillQuery = options.subskill ? `&subskill=${encodeURIComponent(options.subskill)}` : '';
+      const excludeSeedQuery = options.excludeSeed !== undefined && options.excludeSeed !== null ? `&exclude_seed=${encodeURIComponent(options.excludeSeed)}` : '';
       const url = buildApiUrl(
-        `/api/generate?subject=${encodeURIComponent(subjectId)}&grade=${currentGrade}&topic=${encodeURIComponent(topicName || '')}&stage=${encodeURIComponent(resolvedStage)}&diagnostic_step=${encodeURIComponent(resolvedDiagStep)}&seed=${Date.now()}`
+        `/api/generate?subject=${encodeURIComponent(subjectId)}&grade=${currentGrade}&topic=${encodeURIComponent(topicName || '')}&stage=${encodeURIComponent(resolvedStage)}&diagnostic_step=${encodeURIComponent(resolvedDiagStep)}&seed=${encodeURIComponent(seedParam)}${subskillQuery}${excludeSeedQuery}`
       );
       const res = await fetch(url, { signal: controller.signal });
       if (res.ok) {
@@ -347,6 +352,7 @@ export default function LearnerAppContainer({
 
     setActiveTab(normalized);
     setActiveReelSubjectId(normalized);
+    setIsRailCollapsed(true); // Auto-collapse Command Rail into Focus Mode
     const chosenTopic = topicName || getDefaultTopicForSubject(normalized);
     setActiveTopic(chosenTopic);
     setResult(null);
@@ -563,9 +569,7 @@ export default function LearnerAppContainer({
               subjId === 'natsci' ? 'natural_sciences' :
               subjId;
             setActiveReelSubjectId(normalized);
-            if (activeTab !== 'desk') {
-              handleSelectTab('desk');
-            }
+            handleSelectTab(normalized);
           }
         }}
         activeDeskMode={deskMode}
@@ -602,6 +606,7 @@ export default function LearnerAppContainer({
             onSelectReelSubject={setActiveReelSubjectId}
             enabledSubjects={enabledSubjects}
             onOpenSubject={handleOpenSubjectFromDesk}
+            onOpenManageSubjects={() => setShowSubjectManagerModal(true)}
             onOpenJoinClassModal={() => setShowJoinClassModal(true)}
             onOpenLinkGuardian={() => setShowLinkGuardianModal(true)}
             onOpenOfflinePacks={() => setShowOfflinePackModal(true)}
@@ -636,6 +641,7 @@ export default function LearnerAppContainer({
               question={question}
               isGenerating={isGenerating}
               isChecking={isChecking}
+              onBack={() => handleSelectTab('desk')}
               onCheck={handleCheckAnswer}
               onNext={handleNextQuestion}
               onSelectTopic={handleSelectTopic}
@@ -645,6 +651,7 @@ export default function LearnerAppContainer({
               isEmbedded={true}
               formativeMastery={activeSubData.formativeMastery}
               evaluativeScore={activeSubData.evaluativeScore}
+              studentFirstName={String(studentName || '').trim().split(/\s+/)[0] || ''}
             />
           </div>
         )}

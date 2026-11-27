@@ -47,7 +47,7 @@ class HuggingFaceProvider(BaseLLMProvider):
         self.model = model or os.getenv("HF_MODEL", "google/gemma-2-2b-it")
         self.api_key = api_key or os.getenv("HF_API_KEY")
         self.client = InferenceClient(
-            provider="serverless",
+            provider="auto",
             api_key=self.api_key,
         )
 
@@ -77,13 +77,10 @@ class GoogleGeminiProvider(BaseLLMProvider):
     """
 
     DEFAULT_MODELS_POOL = [
-        "models/gemini-flash-latest",
         "models/gemini-flash-lite-latest",
-        "models/gemini-3.8-flash",
-        "models/gemini-3.6-flash",
         "models/gemini-3.5-flash-lite",
-        "models/gemini-3.1-flash-lite",
-        "models/gemma-4-31b-it",
+        "models/gemini-flash-latest",
+        "models/gemini-3.8-flash",
     ]
 
     def __init__(self, model: Optional[str] = None, api_key: Optional[str] = None, keys: Optional[List[str]] = None):

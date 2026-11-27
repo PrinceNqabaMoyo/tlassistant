@@ -386,7 +386,7 @@ def _b01_inputs_vs_outputs_production(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Ask: What goes INTO the baking process vs what comes OUT ready for sale?",
             "tier_2": "Inputs = resources/factors put in; Outputs = finished goods/services produced.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["swaps_production_inputs_and_outputs"],
         question_family_id="inputs_vs_outputs",
@@ -419,7 +419,7 @@ def _b02_four_factors_identification(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Match each concrete example (timber, carpenters, saws/money, owner risk) to a factor name.",
             "tier_2": "The 4 factors are Natural Resources/Land, Labour, Capital, and Entrepreneurship.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["lists_accounting_books_as_factors_of_production"],
         question_family_id="four_factors_id",
@@ -453,7 +453,7 @@ def _b03_factor_remuneration_matching(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Remember the 4 classic factor rewards: Rent, Salaries/Wages, Interest, Profit.",
             "tier_2": "Natural Resources->Rent | Labour->Salaries/Wages | Capital->Interest | Entrepreneurship->Profit.",
-            "tier_3": f"Remuneration for {factor}: {remun}.",
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["confuses_factor_remuneration_names"],
         question_family_id="factor_remun_mcq",
@@ -492,7 +492,7 @@ def _b04_factors_and_remuneration_table(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Match premises -> Land, payroll -> Labour, loan cost -> Capital, owner net gain -> Entrepreneurship.",
             "tier_2": "Land->Rent | Labour->Salaries / Wages | Capital->Interest | Entrepreneurship->Profit.",
-            "tier_3": " | ".join(f"{f}: {r}" for _, f, r in pool),
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.".join(f"{f}: {r}" for _, f, r in pool),
         },
         misconception_tags=["mixes_up_factor_and_remuneration_columns"],
         question_family_id="factors_remun_table",
@@ -525,7 +525,7 @@ def _b05_natural_resources_land_definition(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Notice 'Land' in economics includes air, oceans, minerals, forests, and solar energy — not just soil!",
             "tier_2": "Any raw gift provided by nature (not man-made) is Natural Resources (Land).",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["limits_land_only_to_agricultural_soil"],
         question_family_id="land_definition",
@@ -566,7 +566,7 @@ def _b06_renewable_vs_non_renewable_resources(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Compare finite minerals mined out of rock vs solar/wind/replanted trees.",
             "tier_2": "Finite/irreplaceable = Non-renewable; naturally replenishable = Renewable.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["thinks_coal_and_gold_are_renewable"],
         question_family_id="renewable_vs_non_renewable",
@@ -600,7 +600,7 @@ def _b07_sustainability_and_pollution_risk(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Think about future raw materials, community health/water, and environmental fines.",
             "tier_2": "Discuss resource exhaustion, pollution harm to downstream users, and legal/reputational costs.",
-            "tier_3": sample,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["ignores_long_term_economic_cost_of_pollution"],
         question_family_id="sustainability_rubric",
@@ -641,8 +641,8 @@ def _b08_natural_resource_depletion_calc(rng: random.Random) -> Dict[str, Any]:
         steps=steps,
         hints={
             "tier_1": "Divide total finite reserves by the yearly rate of extraction.",
-            "tier_2": f"{reserve} / {annual}.",
-            "tier_3": f"{years} years.",
+            "tier_2": f"Compute {reserve} / {annual} carefully and verify the Rand or unit value.",
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["multiplies_reserves_by_extraction_rate"],
         question_family_id="resource_depletion_calc",
@@ -676,7 +676,7 @@ def _b09_labour_definition_human_effort(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Does office computing/problem-solving count as Labour alongside physical factory work?",
             "tier_2": "Labour covers ALL physical and mental human productive work paid via salaries/wages.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["limits_labour_only_to_manual_physical_work"],
         question_family_id="labour_definition",
@@ -709,7 +709,7 @@ def _b10_unskilled_labour_characteristics(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Notice the tasks take under an hour to learn with zero prior certification.",
             "tier_2": "Minimal training + abundant supply + hourly/weekly wages = Unskilled labour.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["confuses_unskilled_and_semi_skilled_labour"],
         question_family_id="unskilled_labour",
@@ -745,7 +745,7 @@ def _b11_semi_skilled_labour_characteristics(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "It needs some specific course/on-the-job machine training, though not a university degree.",
             "tier_2": "Machine operators, drivers, and trained cashiers = Semi-skilled labour.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["classifies_machine_operators_as_capital_goods_or_unskilled"],
         question_family_id="semi_skilled_labour",
@@ -782,7 +782,7 @@ def _b12_skilled_labour_characteristics(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Look for accredited multi-year artisan or professional degrees.",
             "tier_2": "High qualification + scarce supply + monthly salary = Skilled labour.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["confuses_artisan_skilled_trades_with_unskilled"],
         question_family_id="skilled_labour",
@@ -816,7 +816,7 @@ def _b13_classify_labour_skill_levels_table(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Sort from no formal training -> short machine/course training -> full degree/artisan qualification.",
             "tier_2": "Cleaner = Unskilled; Forklift = Semi-skilled; Engineer/Plumber = Skilled.",
-            "tier_3": " | ".join(f"{j}: {l}" for j, l, _ in pool),
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.".join(f"{j}: {l}" for j, l, _ in pool),
         },
         misconception_tags=["mislabels_skill_levels_in_table"],
         question_family_id="labour_skills_table",
@@ -859,7 +859,7 @@ def _b14_human_capital_experience_growth(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think of the skills, knowledge, and experience embodied inside workers (Human Capital).",
             "tier_2": "Training + experience raise efficiency and quality -> stronger Human Capital.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["confuses_human_capital_with_physical_machinery"],
         question_family_id="human_capital_growth",
@@ -897,8 +897,8 @@ def _b15_training_pathways_tvet_learnership(rng: random.Random) -> Dict[str, Any
         explanation=exp,
         hints={
             "tier_1": "Distinguish artisan Trade Tests, SETA Learnerships, and vocational TVET colleges.",
-            "tier_2": f"Match the exact description to {pathway[0]}.",
-            "tier_3": ans,
+            "tier_2": "Match the training pathway to whether it is a trade test, workplace learnership, or college qualification.",
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["unaware_of_vocational_learnership_pathways"],
         question_family_id="sa_training_pathways",
@@ -930,7 +930,7 @@ def _b16_worker_value_creativity_innovation(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Consider cost-saving ideas from frontline workers AND employee morale/loyalty.",
             "tier_2": "Address operational innovation (waste cut) and staff motivation/retention.",
-            "tier_3": sample,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["views_labour_purely_as_mechanical_clocking_hours"],
         question_family_id="worker_creativity_rubric",
@@ -964,7 +964,7 @@ def _b17_sa_critical_skills_shortages(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Look for technical, STEM, ICT, artisan, and management fields in short supply.",
             "tier_2": "SA experiences critical shortages in Engineering, Maths, Science, ICT, Artisans, and Project Management.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["misses_sa_scarce_skills_priorities"],
         question_family_id="sa_scarce_skills",
@@ -997,8 +997,8 @@ def _b18_labour_productivity_output_per_worker(rng: random.Random) -> Dict[str, 
         steps=steps,
         hints={
             "tier_1": "Divide the NEW total daily output by the number of workers.",
-            "tier_2": f"{total_after} / {workers}.",
-            "tier_3": f"New labour productivity = {ans}.",
+            "tier_2": f"Compute {total_after} / {workers} carefully and verify the Rand or unit value.",
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["computes_productivity_gain_instead_of_new_rate"],
         question_family_id="labour_productivity_calc",
@@ -1032,7 +1032,7 @@ def _b19_labour_shortage_business_impact_rubric(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Think about stalled operations, higher wages/repair bills, and lost expansion jobs.",
             "tier_2": "Cover production delays, higher labour costs, and fewer support jobs created.",
-            "tier_3": sample,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["assumes_skills_shortages_only_affect_big_corporations"],
         question_family_id="skills_shortage_impact",
@@ -1075,7 +1075,7 @@ def _b20_capital_financial_vs_physical_goods(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Money used to invest = Financial Capital; Man-made machines/tools used to produce = Physical Capital Goods.",
             "tier_2": "Distinguish cash funding from productive equipment.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["confuses_financial_capital_with_physical_machinery"],
         question_family_id="financial_vs_physical_capital",
@@ -1109,7 +1109,7 @@ def _b21_consumer_good_vs_capital_good(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Notice classification depends on PURPOSE of use, not what the object looks like.",
             "tier_2": "Personal household enjoyment = Consumer Good; producing business goods/services = Capital Good.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["thinks_goods_classification_is_fixed_regardless_of_use"],
         question_family_id="consumer_vs_capital_use",
@@ -1143,7 +1143,7 @@ def _b22_own_vs_borrowed_capital_comparison(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Ask: Which option creates mandatory debt and interest obligations?",
             "tier_2": "Borrowed capital = fixed repayment + interest cost; Own capital = debt-free.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["ignores_repayment_and_interest_burden_of_borrowed_capital"],
         question_family_id="own_vs_borrowed_capital",
@@ -1188,8 +1188,8 @@ def _b23_borrowed_capital_interest_cost_calc(rng: random.Random) -> Dict[str, An
         steps=steps,
         hints={
             "tier_1": "First find simple interest across all years, then add the original loan principal.",
-            "tier_2": f"Interest = {fmt_r(loan)} x {rate}% x {years}. Add to {fmt_r(loan)}.",
-            "tier_3": f"Total Repayable = {ans}.",
+            "tier_2": f"Evaluate Interest carefully and verify the Rand amount.",
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["answers_interest_only_instead_of_total_repayment"],
         question_family_id="borrowed_capital_calc",
@@ -1262,7 +1262,7 @@ def _b25_entrepreneurship_combining_factors_role(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Who takes the financial risk of loss vs profit and coordinates the other three factors?",
             "tier_2": "Entrepreneurship initiates, organises the 3 factors, and bears risk for Profit.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["treats_entrepreneurship_as_ordinary_salaried_labour"],
         question_family_id="entrepreneurship_role",

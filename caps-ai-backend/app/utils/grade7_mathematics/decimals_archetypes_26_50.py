@@ -27,7 +27,7 @@ def _svg_100_grid(shaded: int, width: int = 240, height: int = 240) -> str:
             
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px;">'
+        f'width="100%" style="background-color:#ffffff; max-width:{width}px;">'
         f'<rect x="{start_x}" y="{start_y}" width="{grid_size * cell_size}" height="{grid_size * cell_size}" '
         f'fill="none" stroke="#1e293b" stroke-width="2"/>'
         f'{"".join(rects)}'
@@ -66,8 +66,8 @@ def arch_26_dividing_whole_numbers_yielding_decimal_quotient(rng: random.Random)
         "learning_objective_id": "math_g7_dec_26",
         "hints": {
             "tier_1": f"Write {a} as {a},0 and continue dividing.",
-            "tier_2": f"{a} / {b} = {res_str}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for dividing whole numbers yielding decimal quotient and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for dividing whole numbers yielding decimal quotient, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["stopped_at_remainder_instead_of_decimal"]
     }
@@ -102,9 +102,9 @@ def arch_27_common_fraction_half_quarter_to_decimal(rng: random.Random) -> Dict[
         "marks": 2,
         "learning_objective_id": "math_g7_dec_27",
         "hints": {
-            "tier_1": f"Scale {d} to 100.",
-            "tier_2": f"{n}/{d} = {n * mult}/100.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to common fraction half quarter to decimal within Decimals.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for common fraction half quarter to decimal and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for common fraction half quarter to decimal, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["benchmark_fraction_decimal_memorization_error"]
     }
@@ -139,8 +139,8 @@ def arch_28_common_fraction_fifths_to_decimal(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g7_dec_28",
         "hints": {
             "tier_1": "Multiply top and bottom by 2.",
-            "tier_2": f"{n * 2}/10 = {dec}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for common fraction fifths to decimal and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for common fraction fifths to decimal, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["fifths_decimal_conversion_error"]
     }
@@ -173,8 +173,8 @@ def arch_29_common_fraction_eighths_to_decimal(rng: random.Random) -> Dict[str, 
         "learning_objective_id": "math_g7_dec_29",
         "hints": {
             "tier_1": "Multiply top and bottom by 125.",
-            "tier_2": f"{n * 125}/1000 = {dec}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for common fraction eighths to decimal and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for common fraction eighths to decimal, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["eighths_to_thousandths_scaling_error"]
     }
@@ -206,9 +206,9 @@ def arch_30_percentage_to_decimal_conversion(rng: random.Random) -> Dict[str, An
         "marks": 1,
         "learning_objective_id": "math_g7_dec_30",
         "hints": {
-            "tier_1": f"Divide {pct} by 100.",
+            "tier_1": 'Focus on the core quantities and terms linked to percentage to decimal conversion within Decimals.',
             "tier_2": "Shift decimal comma 2 places left.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for percentage to decimal conversion, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["percentage_to_decimal_shift_error"]
     }
@@ -240,9 +240,9 @@ def arch_31_decimal_to_percentage_conversion(rng: random.Random) -> Dict[str, An
         "marks": 1,
         "learning_objective_id": "math_g7_dec_31",
         "hints": {
-            "tier_1": f"Multiply {dec} by 100.",
-            "tier_2": f"Move comma 2 places right: {pct}%.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to decimal to percentage conversion within Decimals.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for decimal to percentage conversion and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for decimal to percentage conversion, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["decimal_to_percentage_shift_error"]
     }
@@ -315,9 +315,9 @@ def arch_33_decimal_on_a_number_line_reading(rng: random.Random) -> Dict[str, An
         "marks": 1,
         "learning_objective_id": "math_g7_dec_33",
         "hints": {
-            "tier_1": "Each mark is 0,1.",
-            "tier_2": f"Count {t} marks: 0,{t}.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to decimal on a number line reading within Decimals.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for decimal on a number line reading and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for decimal on a number line reading, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["number_line_decimal_tick_error"]
     }
@@ -441,7 +441,7 @@ def arch_36_money_rand_cents_addition_total_cost(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Line up the decimal commas for the three prices.",
             "tier_2": "14,50 + 28,75 + 9,25 = 52,50.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for money rand cents addition total cost, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["money_decimal_addition_error"]
     }
@@ -477,7 +477,7 @@ def arch_37_money_rand_cents_subtraction_calculating_change(rng: random.Random) 
         "hints": {
             "tier_1": "Write 100 as 100,00.",
             "tier_2": "Subtract 63,45 from 100,00 with borrowing.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for money rand cents subtraction calculating change, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["change_subtraction_borrowing_error"]
     }
@@ -512,9 +512,9 @@ def arch_38_money_multiplication_unit_price(rng: random.Random) -> Dict[str, Any
         "marks": 2,
         "learning_objective_id": "math_g7_dec_38",
         "hints": {
-            "tier_1": f"Multiply 4,25 by {quantity}.",
-            "tier_2": f"4 * {quantity} + 0,25 * {quantity}.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to money multiplication unit price within Decimals.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for money multiplication unit price and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for money multiplication unit price, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["unit_price_decimal_multiplication_error"]
     }
@@ -548,9 +548,9 @@ def arch_39_money_division_equal_split(rng: random.Random) -> Dict[str, Any]:
         "marks": 2,
         "learning_objective_id": "math_g7_dec_39",
         "hints": {
-            "tier_1": "Divide 75 by 4.",
-            "tier_2": "75 / 4 = 18,75.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to money division equal split within Decimals.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for money division equal split and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for money division equal split, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["money_division_remainder_error"]
     }
@@ -586,9 +586,9 @@ def arch_40_measurement_length_metres_to_centimetres_decimal(rng: random.Random)
         "marks": 2,
         "learning_objective_id": "math_g7_dec_40",
         "hints": {
-            "tier_1": "Multiply by 100.",
-            "tier_2": f"Move comma 2 places right: {cm_str} cm.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to measurement length metres to centimetres decimal within Decimals.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for measurement length metres to centimetres decimal and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for measurement length metres to centimetres decimal, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["divided_instead_of_multiplied_for_metric_conversion"]
     }
@@ -622,9 +622,9 @@ def arch_41_measurement_mass_kilograms_to_grams_decimal(rng: random.Random) -> D
         "marks": 2,
         "learning_objective_id": "math_g7_dec_41",
         "hints": {
-            "tier_1": "Multiply by 1 000.",
-            "tier_2": f"Move comma 3 places right: {g} g.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to measurement mass kilograms to grams decimal within Decimals.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for measurement mass kilograms to grams decimal and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for measurement mass kilograms to grams decimal, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["metric_mass_conversion_factor_error"]
     }
@@ -658,9 +658,9 @@ def arch_42_measurement_capacity_litres_to_millilitres_decimal(rng: random.Rando
         "marks": 2,
         "learning_objective_id": "math_g7_dec_42",
         "hints": {
-            "tier_1": "Multiply by 1 000.",
-            "tier_2": f"{l_str} * 1000 = {ml} ml.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to measurement capacity litres to millilitres decimal within Decimals.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for measurement capacity litres to millilitres decimal and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for measurement capacity litres to millilitres decimal, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["capacity_conversion_factor_error"]
     }
@@ -835,8 +835,8 @@ def arch_47_practical_context_fuel_pump_litres_and_cost(rng: random.Random) -> D
         "learning_objective_id": "math_g7_dec_47",
         "hints": {
             "tier_1": "Multiply 20 by 22,50.",
-            "tier_2": "20 * 22,5 = 450.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for practical context fuel pump litres and cost and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for practical context fuel pump litres and cost, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["petrol_cost_multiplication_error"]
     }
@@ -912,8 +912,8 @@ def arch_49_practical_context_supermarket_till_slip_rounding(rng: random.Random)
         "learning_objective_id": "math_g7_dec_49",
         "hints": {
             "tier_1": "Look at the last digit (cents).",
-            "tier_2": f"Round to one decimal place: R{r_str}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for practical context supermarket till slip rounding and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for practical context supermarket till slip rounding, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["cash_rounding_nearest_ten_cents_error"]
     }

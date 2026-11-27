@@ -213,7 +213,7 @@ def arch_01_definition_of_government_and_state_authority(rng: random.Random) -> 
         hints={
             "tier_1": "Think about who sets laws, policies, and runs the country across multiple spheres.",
             "tier_2": "Government administers the State, makes policies/laws, and delivers public services.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confusing_government_with_private_business"],
     )
@@ -246,7 +246,7 @@ def arch_02_administering_the_state_three_goals(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Consider efficiency, rule of law, and services/infrastructure.",
             "tier_2": "State runs efficiently + laws are obeyed + services/infrastructure support growth.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Ensure State runs efficiently", "marks": 1, "editable": True},
@@ -283,7 +283,7 @@ def arch_03_economic_participants_households_businesses_government(rng: random.R
         hints={
             "tier_1": "Identify who supplies labour/buys goods, who manufactures/sells, and who governs.",
             "tier_2": "Families = Households; Shops/Factories = Businesses; Public authorities = Government.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["omitting_households_from_economy"],
     )
@@ -336,7 +336,7 @@ def arch_04_producers_vs_consumers_role_distinction(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Every participant can be both a Producer (selling something) and a Consumer (buying/using something).",
             "tier_2": "Households produce labour; Businesses consume labour; Government consumes labour & supplies public utilities.",
-            "tier_3": sample,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"Row {i+1}: {chosen[i][1]} as {chosen[i][2]}", "marks": 2, "editable": True} for i in range(4)],
         misconception_tags=["assuming_households_never_produce"],
@@ -369,7 +369,7 @@ def arch_05_households_as_labour_producers_and_goods_consumers(rng: random.Rando
         hints={
             "tier_1": "What resource do adults in a household supply to employers?",
             "tier_2": "Selling labour = Producer; buying goods/water/electricity = Consumer.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["assuming_households_never_produce"],
     )
@@ -401,7 +401,7 @@ def arch_06_businesses_as_output_producers_and_resource_consumers(rng: random.Ra
         hints={
             "tier_1": "List what the construction firm buys/uses versus what it builds/supplies.",
             "tier_2": "Consumes labour, utilities, tender contracts; produces road infrastructure.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Explains business consuming labour/utilities/tenders", "marks": 2, "editable": True},
@@ -448,7 +448,7 @@ def arch_07_three_levels_of_government_hierarchy(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Order from widest jurisdiction (country) to closest community level (municipality).",
             "tier_2": f"Jurisdiction: {scope}.",
-            "tier_3": f"{correct_sphere}.",
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confuses_local_with_provincial_government"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -459,7 +459,7 @@ def arch_08_national_government_scope_and_leadership(rng: random.Random) -> Dict
     aspect = rng.choice([
         ("executive leaders", "The State President, Deputy President, and Cabinet Ministers", ["The Premier and Provincial MECs", "The Municipal Mayor and Ward Councillors", "The Board of JSE Shareholders"]),
         ("legislative product", "National laws (Acts of Parliament) binding across all nine provinces", ["By-laws affecting only one neighbourhood street", "Private shop price stickers", "Commercial bank interest terms"]),
-        ("exclusive national responsibility", "National defence (SANDF), policing policy (SAPS), foreign affairs, and national budget legislation", ["Household doorstep refuse collection", "Repairing residential water taps", "Issuing municipal library cards"]),
+        ("exclusive national responsibility", "National defence (SANDF), policing policy (SAPS), foreign affairs, and national budget legislation", ["Household doorstep refuse collection, storm-water drainage, and local street cleaning", "Repairing residential water taps, municipal street lights, and local traffic signals", "Issuing municipal library cards, local building permits, and municipal market licences"]),
     ])
     focus, correct, wrongs = aspect
     prompt = (
@@ -478,7 +478,7 @@ def arch_08_national_government_scope_and_leadership(rng: random.Random) -> Dict
         hints={
             "tier_1": "National government operates at the level of the whole Republic of South Africa.",
             "tier_2": "Think of the State President, Parliament, and countrywide Acts.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confusing_national_with_provincial"],
     )
@@ -510,7 +510,7 @@ def arch_09_provincial_government_scope_leadership_and_funding(rng: random.Rando
         hints={
             "tier_1": "Provincial head is not President or Mayor; funding comes from the top sphere.",
             "tier_2": "Premier + MECs; funded by National Government; hospitals, schools, regional roads.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Premier (and MECs)", "marks": 1, "editable": True},
@@ -546,7 +546,7 @@ def arch_10_local_government_municipalities_and_leadership(rng: random.Random) -
         hints={
             "tier_1": "Who sits on a town or city council alongside the Mayor?",
             "tier_2": "Mayor and Councillors lead a municipality.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confusing_mayor_with_premier"],
     )
@@ -575,7 +575,7 @@ def arch_11_constitutional_objectives_of_local_government(rng: random.Random) ->
         hints={
             "tier_1": "Spot the function that belongs exclusively to National Government rather than a municipality.",
             "tier_2": "Municipalities deliver water, safety, and local development—not military defence.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confusing_local_and_national_mandates"],
     )
@@ -624,7 +624,7 @@ def arch_12_three_branches_of_national_government(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Legislative = law-making; Executive = leading/running; Judicial = courts/justice.",
             "tier_2": "Parliament vs President & Ministers vs Constitutional/Supreme/High Courts.",
-            "tier_3": sample,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"Responsibility & composition of {branches[i][0]}", "marks": 2, "editable": True} for i in range(3)],
         misconception_tags=["confusing_branches_with_levels_of_gov"],
@@ -655,7 +655,7 @@ def arch_13_legislative_branch_parliament_lawmaking(rng: random.Random) -> Dict[
         hints={
             "tier_1": "'Legislate' means to create or make laws.",
             "tier_2": "Parliament = Legislative branch.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confusing_parliament_with_executive"],
     )
@@ -685,7 +685,7 @@ def arch_14_executive_branch_president_and_cabinet(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Think of the 'Chief Executive' running operations daily.",
             "tier_2": "President + Deputy President + Ministers = Executive branch.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confusing_executive_with_judicial"],
     )
@@ -715,7 +715,7 @@ def arch_15_judicial_branch_constitutional_supreme_high_courts(rng: random.Rando
         hints={
             "tier_1": "'Judicial' relates to judges and the justice system.",
             "tier_2": "Courts enforce justice when laws are broken.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confusing_judicial_with_legislative"],
     )
@@ -752,7 +752,7 @@ def arch_16_national_government_departments_functions(rng: random.Random) -> Dic
         hints={
             "tier_1": "Name two major national ministries alongside the one already stated.",
             "tier_2": "Examples: Education, Health, Defence, National Treasury, Police, Transport.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correct function for {dept}", "marks": 1, "editable": True},
@@ -791,7 +791,7 @@ def arch_17_local_municipal_essential_utility_services(rng: random.Random) -> Di
         hints={
             "tier_1": "Daily household utilities like tap water and refuse removal happen at neighbourhood level.",
             "tier_2": "Local Government operates through town and city municipalities.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confusing_municipal_with_national_services"],
     )
@@ -839,7 +839,7 @@ def arch_18_government_funding_flows_between_spheres(rng: random.Random) -> Dict
         hints={
             "tier_1": f"Multiply R{total_bn} billion by {prov_share}% and {muni_share}%.",
             "tier_2": "Remember National collects major taxes centrally and transfers funds to Provinces/Municipalities.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Provincial share: R{prov_bn} billion", "marks": 1, "editable": True},
@@ -876,7 +876,7 @@ def arch_19_ward_councillor_civic_engagement_and_accountability(rng: random.Rand
         hints={
             "tier_1": "Each municipal voting district (ward) elects one representative.",
             "tier_2": "This local councillor takes community complaints directly to the municipal council.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["bypassing_local_councillor_structure"],
     )
@@ -891,9 +891,9 @@ def arch_20_economic_diversity_unequal_service_access(rng: random.Random) -> Dic
     )
     correct = "Economic diversity and historical infrastructure gaps mean households access essential services differently—some directly via municipal household connections, others via communal infrastructure or alternative methods."
     distractors = [
-        "Households in rural areas do not consume water, shelter, or energy at all.",
-        "Government is legally banned from installing infrastructure outside Gauteng cities.",
-        "Businesses only operate in areas where zero municipal electricity exists.",
+        "Households in rural areas do not consume water, shelter, or energy at all because they rely strictly on subsistence farming without services.",
+        "National government is constitutionally prohibited from building water pipelines or electrical grids outside major metropolitan cities.",
+        "Formal and informal businesses only operate in regions where no municipal electricity or piped water infrastructure has been installed.",
     ]
     return _build_mcq(
         rng,
@@ -907,7 +907,7 @@ def arch_20_economic_diversity_unequal_service_access(rng: random.Random) -> Dic
         hints={
             "tier_1": "Compare urban municipal grid access with rural alternative/communal supply.",
             "tier_2": "All families consume essential resources, though delivery infrastructure differs.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["assuming_uniform_infrastructure_access"],
     )
@@ -937,7 +937,7 @@ def arch_21_government_assisting_households_public_goods_nonprofit(rng: random.R
         hints={
             "tier_1": "Ask: Can a private company make high profits running rural post offices or public streetlights?",
             "tier_2": "Government fills gaps where essential needs are unprofitable for the private sector.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["assuming_private_sector_funds_all_public_goods"],
     )
@@ -970,7 +970,7 @@ def arch_22_government_food_subsidies_affordability_mechanism(rng: random.Random
         hints={
             "tier_1": f"Compare {_fmt_r(paid)} (subsidised price) vs {_fmt_r(mkt_p)} (unsubsidised price).",
             "tier_2": "Government covers part of the cost to keep staple food prices lower.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confusing_subsidies_with_taxes"],
     )
@@ -1002,7 +1002,7 @@ def arch_23_social_grants_supporting_vulnerable_households(rng: random.Random) -
         hints={
             "tier_1": "First think of poverty relief for families; second think of where that cash is spent.",
             "tier_2": "Helps vulnerable people buy needs + increases local shop sales.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Enables disadvantaged households to meet basic needs", "marks": 2, "editable": True},
@@ -1037,7 +1037,7 @@ def arch_24_government_as_employer_civil_servants(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Hiring workers means buying/consuming labour; delivering teaching/healthcare means producing services.",
             "tier_2": "Consumer of labour + Producer of public services.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["forgetting_gov_consumes_household_labour"],
     )
@@ -1056,9 +1056,9 @@ def arch_25_state_owned_enterprises_soes_role(rng: random.Random) -> Dict[str, A
     )
     correct = f"To produce strategic national utilities and infrastructure ({mandate}) that are capital-intensive or essential for the whole economy and cannot be left exclusively to private profit motives."
     distractors = [
-        f"So that {name} can act solely as a private sole trader owned by a single ward councillor.",
-        "To prevent any household or factory from using electricity, rail transport, or broadcasting.",
-        "Because private companies never employ workers or pay corporate taxes.",
+        f"So that {name} can operate as a small private sole trader owned and managed by a single local ward councillor for personal profit.",
+        "To prevent any South African household or manufacturing factory from accessing grid electricity, rail freight transport, or public broadcasting.",
+        "Because private sector companies in South Africa are legally prohibited from employing workers, owning capital equipment, or paying corporate taxes.",
     ]
     return _build_mcq(
         rng,
@@ -1072,7 +1072,7 @@ def arch_25_state_owned_enterprises_soes_role(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": f"Think about the scale and strategic importance of {mandate}.",
             "tier_2": "SOEs provide critical infrastructure/services across the whole country.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confusing_soes_with_private_public_companies"],
     )

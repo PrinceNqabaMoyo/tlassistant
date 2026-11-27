@@ -268,7 +268,7 @@ def arch_01_business_function_definition_and_interdependence(rng: random.Random)
         hints={
             "tier_1": "Think of specialised departmental roles that depend on each other.",
             "tier_2": "A business function is a specific activity set working interdependently toward business goals.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["viewing_business_departments_as_isolated_silos"],
     )
@@ -323,7 +323,7 @@ def arch_02_eight_business_functions_classification_table(rng: random.Random) ->
         hints={
             "tier_1": "Connect records -> Admin, money -> Financial, staff -> Human Resources, goods -> Production, goodwill -> PR.",
             "tier_2": "Use exact names: Administration, Purchasing, Marketing, Financial, Public Relations, Human Resources, Production, General Management.",
-            "tier_3": sample,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Identifies {chosen[i][1]}", "marks": 1, "editable": True}
@@ -359,7 +359,7 @@ def arch_03_general_management_polc_framework(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Think of the four pillars of management: setting plans, arranging teams, inspiring staff, checking results.",
             "tier_2": "P = Planning, O = Organising, L = Leading, C = Controlling.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["confusing_management_tasks_with_production_tasks"],
     )
@@ -371,7 +371,7 @@ def arch_04_three_levels_of_management_hierarchy_svg(rng: random.Random) -> Dict
     mid_n = rng.choice([6, 8, 10])
     low_n = rng.choice([14, 18, 22])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" width="100%">'
         '<rect x="0" y="0" width="640" height="245" fill="#f8fafc" rx="10"/>'
         f'<text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Management Levels at {_esc(sc["business"])} ({_esc(sc["area"])})</text>'
         '<polygon points="320,42 225,95 415,95" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>'
@@ -410,7 +410,7 @@ def arch_04_three_levels_of_management_hierarchy_svg(rng: random.Random) -> Dict
         hints={
             "tier_1": "Top = long-term whole company; Middle = departmental tactics; Lower = daily floor supervision.",
             "tier_2": "Give decision scope + one concrete example for Top and Lower Management.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Top management: long-term strategic company-wide decisions + example", "marks": 2, "editable": True},
@@ -449,7 +449,7 @@ def arch_05_planning_and_organising_in_general_management(rng: random.Random) ->
         hints={
             "tier_1": "Planning happens first (goals & strategy); Organising arranges staff and resources next.",
             "tier_2": "Planning = deciding goals/steps; Organising = assigning people, tasks & resources.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Planning: setting goals and action steps in advance", "marks": 2, "editable": True},
@@ -465,7 +465,7 @@ def arch_06_leading_and_controlling_in_general_management(rng: random.Random) ->
     actual_units = target_units - rng.choice([180, 240])
     prompt = (
         f"At **{sc['business']}** in **{sc['area']}**, monthly output was planned at **{target_units} units**, but actual production reached **{actual_units} units**.\n\n"
-        "1. Which POLC management task compares **{actual_units}** against **{target_units}** and corrects the shortfall?\n"
+        f"1. Which POLC management task compares **{actual_units}** against **{target_units}** and corrects the shortfall?\n"
         "2. Explain how **Leading** helps staff close that output gap without lowering morale."
     )
     expected = (
@@ -489,7 +489,7 @@ def arch_06_leading_and_controlling_in_general_management(rng: random.Random) ->
         hints={
             "tier_1": "Checking numbers against targets is Control; inspiring people is Leading.",
             "tier_2": "1. Controlling (measure vs standard + correct); 2. Leading (motivate, guide, communicate).",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Controlling: comparing actual vs target & correcting", "marks": 2, "editable": True},
@@ -525,7 +525,7 @@ def arch_07_administration_function_information_lifecycle(rng: random.Random) ->
         hints={
             "tier_1": "Think about paperwork, digital databases, and accurate records.",
             "tier_2": "Administration manages the collection, processing, filing, and distribution of information.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["confusing_administration_with_finance_or_hr"],
     )
@@ -558,7 +558,7 @@ def arch_08_administration_importance_for_decision_making(rng: random.Random) ->
         hints={
             "tier_1": "Consider what Finance, Purchasing, and Management do when paperwork goes missing.",
             "tier_2": "Mention broken billing/tax compliance and poor management decisions / POPIA breaches.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Disrupts billing, supplier payments, or SARS tax records", "marks": 2, "editable": True},
@@ -595,7 +595,7 @@ def arch_09_purchasing_function_right_inputs_definition(rng: random.Random) -> D
         hints={
             "tier_1": "Purchasing balances quality, quantity, delivery timing, cost, and supplier reliability.",
             "tier_2": "Five rights: right quality, quantity, time, price, and supplier.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["thinking_purchasing_only_means_finding_lowest_price"],
     )
@@ -607,7 +607,7 @@ def arch_10_purchasing_cash_vs_credit_buying_and_stock_control(rng: random.Rando
     order_val = rng.choice([45000, 62000, 80000])
     prompt = (
         f"**{sc['business']}** needs **{_fmt_r(order_val)}** of raw materials from **{supplier}** in **{sc['area']}**.\n\n"
-        "1. State **one** advantage for **{sc['business']}** of buying from **{supplier}** on **30-day credit** instead of paying cash upfront.\n"
+        f"1. State **one** advantage for **{sc['business']}** of buying from **{supplier}** on **30-day credit** instead of paying cash upfront.\n"
         "2. Explain **one** danger of holding **excessively high stock** (overstocking) in the storeroom."
     )
     expected = (
@@ -631,7 +631,7 @@ def arch_10_purchasing_cash_vs_credit_buying_and_stock_control(rng: random.Rando
         hints={
             "tier_1": "Think of cash flow timing on 30-day terms, and storage costs/spoilage on excess stock.",
             "tier_2": "1. Preserves cash until sales occur; 2. Ties up cash / storage costs / spoilage or obsolescence.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Preserves working capital / sell before paying supplier", "marks": 2, "editable": True},
@@ -646,7 +646,7 @@ def arch_11_production_function_input_process_output_svg(rng: random.Random) -> 
     raw_kg = rng.choice([250, 400, 500])
     out_units = rng.choice([800, 1200, 1600])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 215" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 215" width="100%">'
         '<rect x="0" y="0" width="680" height="215" fill="#f8fafc" rx="10"/>'
         f'<text x="340" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Production System: {_esc(sc["business"])} ({_esc(sc["area"])})</text>'
         '<rect x="24" y="55" width="165" height="90" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>'
@@ -694,7 +694,7 @@ def arch_11_production_function_input_process_output_svg(rng: random.Random) -> 
         hints={
             "tier_1": "Read Stage 2 and the footer note on quality inspections.",
             "tier_2": "Transformation = combining inputs via labour/machinery to add value; QC cuts waste & protects reputation.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Combines inputs (raw materials, labour, machines) to create finished outputs", "marks": 2, "editable": True},
@@ -737,8 +737,8 @@ def arch_12_production_quality_control_and_unit_cost_calc(rng: random.Random) ->
         marks=4,
         hints={
             "tier_1": "Add materials + direct labour + factory overheads, then divide by units produced.",
-            "tier_2": f"Total = {_fmt_r(total_cost)}; divide by {units} units.",
-            "tier_3": expected,
+            "tier_2": "Combine the given amounts carefully and verify the final Rand value.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total production cost {_fmt_r(total_cost)}", "marks": 2, "editable": True},
@@ -774,7 +774,7 @@ def arch_13_marketing_function_four_ps_overview(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Remember the four P words connecting goods, value, location, and persuasion.",
             "tier_2": "Product, Price, Place, and Promotion.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["equating_marketing_solely_with_advertising"],
     )
@@ -825,7 +825,7 @@ def arch_14_marketing_mix_four_ps_classification_table(rng: random.Random) -> Di
         hints={
             "tier_1": "Match item/design -> Product, Rand value -> Price, outlets/delivery -> Place, ads/samples -> Promotion.",
             "tier_2": "Use exact terms: Product, Price, Place, Promotion.",
-            "tier_3": sample,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Classifies {items[i][1]}", "marks": 1, "editable": True}
@@ -861,7 +861,7 @@ def arch_15_financial_function_capital_budgeting_and_cash_flow(rng: random.Rando
         hints={
             "tier_1": "Look for money sourcing, budgets, investments, and financial statements.",
             "tier_2": "Finance manages capital raising, budgeting, cash flow, and solvency.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["confusing_financial_function_with_general_admin_or_marketing"],
     )
@@ -897,7 +897,7 @@ def arch_16_financial_own_vs_borrowed_capital_comparison(rng: random.Random) -> 
         hints={
             "tier_1": "Think: Who gets paid interest even if the firm has a slow month?",
             "tier_2": "Own = no repayment/no interest; Borrowed = fixed repayment + mandatory interest.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Own capital: no fixed repayment or interest obligation", "marks": 2, "editable": True},
@@ -933,7 +933,7 @@ def arch_17_human_resources_function_recruitment_to_retention(rng: random.Random
         hints={
             "tier_1": "HR deals with people from recruitment through training and workplace welfare.",
             "tier_2": "Recruitment, selection, induction, training, benefits, and labour compliance.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["limiting_hr_strictly_to_firing_staff"],
     )
@@ -985,7 +985,7 @@ def arch_18_human_resources_sa_labour_legislation_table(rng: random.Random) -> D
         hints={
             "tier_1": "Use the initials of each full statute listed in Column 2.",
             "tier_2": "BCEA (hours/leave), EEA (equity), LRA (unions/CCMA), SDA (training).",
-            "tier_3": sample,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Matches {laws[i][1]}", "marks": 1, "editable": True}
@@ -1021,7 +1021,7 @@ def arch_19_public_relations_function_vs_advertising(rng: random.Random) -> Dict
         hints={
             "tier_1": "Separate overall company reputation/goodwill from direct product sales messages.",
             "tier_2": "PR builds long-term goodwill and trust; advertising sells specific offerings.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["treating_public_relations_and_paid_advertising_as_identical"],
     )
@@ -1057,7 +1057,7 @@ def arch_20_publicity_crisis_communication_and_csr(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Publicity is free media attention (unlike paid adverts); transparency restores trust.",
             "tier_2": "Define unpaid publicity + CSR goodwill benefit + honest rapid crisis response.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Defines publicity as unpaid media/public exposure", "marks": 1, "editable": True},
@@ -1095,7 +1095,7 @@ def arch_21_purchasing_vs_production_vs_marketing_handoff(rng: random.Random) ->
         hints={
             "tier_1": "Trace an item from supplier delivery, through the factory, out to paying shoppers.",
             "tier_2": "Buy inputs (Purchasing) -> Make item (Production) -> Sell/deliver (Marketing).",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["confusing_purchasing_buying_with_marketing_selling"],
     )
@@ -1128,7 +1128,7 @@ def arch_22_admin_and_finance_record_keeping_link(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Finance relies on clean paperwork from Admin to prepare ledgers, budgets, and tax filings.",
             "tier_2": "Give two examples: invoices/receipts for ledgers and timesheets/tax records for payroll & SARS.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Admin captures/files invoices & receipts used in Financial ledgers", "marks": 2, "editable": True},
@@ -1165,7 +1165,7 @@ def arch_23_management_span_of_control_and_delegation(rng: random.Random) -> Dic
         hints={
             "tier_1": "You can hand over authority to do a task, but can a boss wash their hands of final results?",
             "tier_2": "Authority is delegated down; ultimate accountability remains with the manager.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["believing_delegation_removes_manager_accountability"],
     )
@@ -1175,7 +1175,7 @@ def arch_24_eight_functions_organisational_ecosystem_svg(rng: random.Random) -> 
     sc = get_ems_scenario(rng)
     staff_total = rng.choice([48, 64, 80])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 265" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 265" width="100%">'
         '<rect x="0" y="0" width="680" height="265" fill="#f8fafc" rx="10"/>'
         f'<text x="340" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">{_esc(sc["business"])} ({staff_total} Staff): 8-Function Ecosystem</text>'
         '<line x1="340" y1="138" x2="105" y2="68" stroke="#64748b" stroke-width="1.8"/>'
@@ -1230,7 +1230,7 @@ def arch_24_eight_functions_organisational_ecosystem_svg(rng: random.Random) -> 
         hints={
             "tier_1": "Look at how General Management sits at the centre linking every box.",
             "tier_2": "Explain central coordination plus concrete duties from 4 named specialist functions.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "General Management coordinates goals across all departments", "marks": 2, "editable": True},
@@ -1271,7 +1271,7 @@ def arch_25_ntuli_beauty_style_scenario_function_identification(rng: random.Rand
         hints={
             "tier_1": "Loan/cash = money; hiring/induction = people; jar supplier = buying inputs.",
             "tier_2": "Financial (A), Human Resources (B), Purchasing (C).",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Task A: Financial", "marks": 1, "editable": True},

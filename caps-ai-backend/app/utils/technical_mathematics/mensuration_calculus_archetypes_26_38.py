@@ -18,14 +18,18 @@ def make_math_question(*args: Any, **kwargs: Any) -> Dict[str, Any]:
     h = kwargs.get("hints", [])
     if isinstance(h, list):
         h_dict = {
-            "tier_1": h[0] if len(h) > 0 else "Recall the formula.",
-            "tier_2": h[1] if len(h) > 1 else "Apply step-by-step substitution.",
-            "tier_3": h[2] if len(h) > 2 else f"The final answer is {ans}.",
+            "tier_1": h[0] if len(h) > 0 else "Identify the relevant mensuration or integration formula for this cross-section.",
+            "tier_2": h[1] if len(h) > 1 else "Substitute the given interval bounds and ordinate values step by step.",
+            "tier_3": h[2] if len(h) > 2 else "Evaluate each term carefully and check the final units of area or volume.",
         }
     elif isinstance(h, dict):
         h_dict = h
     else:
-        h_dict = {"tier_1": "Hint 1", "tier_2": "Hint 2", "tier_3": "Hint 3"}
+        h_dict = {
+            "tier_1": "Identify the relevant mensuration or integration formula for this cross-section.",
+            "tier_2": "Substitute the given interval bounds and ordinate values step by step.",
+            "tier_3": "Evaluate each term carefully and check the final units of area or volume.",
+        }
 
     ms = kwargs.get("marking_schema") or {
         "total_marks": 4,
@@ -450,7 +454,7 @@ def build_30_mid_ordinate_rule_with_prismoidal_volume(r: random.Random) -> Dict[
             "length": length,
             "h": h,
             "volume": volume,
-            "svg": f"""<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#f8fafc"/><text x="20" y="30" font-size="12" fill="#0f172a">Trench Section: L={length}m, h={h}m</text><polygon points="40,110 80,60 220,60 260,110" fill="#e2e8f0" stroke="#475569" stroke-width="2"/></svg>""",
+            "svg": f"""<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><rect width="300" height="150" fill="#f8fafc"/><text x="20" y="30" font-size="12" fill="#0f172a">Trench Section: L={length}m, h={h}m</text><polygon points="40,110 80,60 220,60 260,110" fill="#e2e8f0" stroke="#475569" stroke-width="2"/></svg>""",
         },
     )
 
@@ -743,7 +747,7 @@ def build_34_trapezoidal_rule_volume_of_embankment(r: random.Random) -> Dict[str
             "length": length_m,
             "h": h,
             "volume": volume,
-            "svg": f"""<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="150" fill="#f8fafc"/><text x="20" y="30" font-size="12" fill="#0f172a">Embankment: L={length_m}m, h={h}m</text><polygon points="40,120 150,40 260,120" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/></svg>""",
+            "svg": f"""<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><rect width="300" height="150" fill="#f8fafc"/><text x="20" y="30" font-size="12" fill="#0f172a">Embankment: L={length_m}m, h={h}m</text><polygon points="40,120 150,40 260,120" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/></svg>""",
         },
     )
 

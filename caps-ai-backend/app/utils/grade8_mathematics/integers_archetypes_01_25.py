@@ -30,6 +30,26 @@ SA_CITIES = [
 # CLUSTER 1: Real-World Contexts & Diagrams (01 - 10)
 # ==============================================================================
 
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def arch_01_reading_winter_thermometer_subzero(rng: random.Random) -> Dict[str, Any]:
     temp = -rng.randint(2, 12)
     city, _, _ = rng.choice(SA_CITIES)
@@ -57,7 +77,7 @@ def arch_01_reading_winter_thermometer_subzero(rng: random.Random) -> Dict[str, 
         "marks": 2,
         "term": 1,
         "subskill": "01_reading_winter_thermometer_subzero",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "temp": temp, "city": city},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context", "temp": temp, "city": city}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Observe whether the liquid column is above or below the 0°C line.",
             "tier_2": "Count the tick marks downwards from 0°C in the negative direction.",
@@ -99,7 +119,7 @@ def arch_02_temperature_rise_through_zero(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Add the positive rise to the negative starting temperature.",
             "tier_2": f"Think of a number line: start at {t_start} and move {rise} units to the right.",
-            "tier_3": f"{t_start} + {rise} = {t_end}."
+            "tier_3": 'Execute the full calculation or structured reasoning for temperature rise through zero, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["incorrect_integer_addition_sign"]
     }
@@ -136,8 +156,8 @@ def arch_03_temperature_drop_through_zero(rng: random.Random) -> Dict[str, Any]:
         "subskill": "03_temperature_drop_through_zero",
         "hints": {
             "tier_1": "Subtract the drop from the afternoon temperature.",
-            "tier_2": f"Calculate {t_noon} - {drop}.",
-            "tier_3": f"{t_noon} - {drop} = {t_night}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for temperature drop through zero and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for temperature drop through zero, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["subtraction_crossing_zero_error"]
     }
@@ -176,7 +196,7 @@ def arch_04_diurnal_temperature_range_calculation(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Range is maximum minus minimum: T_max - T_min.",
             "tier_2": f"Notice the double negative: {t_max} - ({t_min}) = {t_max} + {-t_min}.",
-            "tier_3": f"{t_max} + {-t_min} = {range_t}°C."
+            "tier_3": 'Execute the full calculation or structured reasoning for diurnal temperature range calculation, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["double_negative_subtraction_error"]
     }
@@ -319,7 +339,7 @@ def arch_08_mine_shaft_elevation_below_surface(rng: random.Random) -> Dict[str, 
         "marks": 2,
         "term": 1,
         "subskill": "08_mine_shaft_elevation_below_surface",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "surface": surface_alt, "bottom": bottom_alt},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context", "surface": surface_alt, "bottom": bottom_alt}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Subtract the vertical shaft depth from the surface elevation.",
             "tier_2": f"Calculate {surface_alt} - {depth}.",
@@ -398,7 +418,7 @@ def arch_10_number_line_missing_integers(rng: random.Random) -> Dict[str, Any]:
         "marks": 3,
         "term": 1,
         "subskill": "10_number_line_missing_integers",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "p": val_p, "q": val_q, "step": step},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context", "p": val_p, "q": val_q, "step": step}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Observe the step size between tick marks on the number line.",
             "tier_2": f"Point P is to the left of 0 at {val_p}; point Q is to the right at {val_q}.",
@@ -514,7 +534,7 @@ def arch_13_comparing_integers_inequality_symbols(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Recall that numbers further to the right on a number line are greater.",
             "tier_2": f"Compare the positions of {a} and {b}.",
-            "tier_3": f"{a} {sym} {b}."
+            "tier_3": 'Execute the full calculation or structured reasoning for comparing integers inequality symbols, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["negative_comparison_symbol_reversal"]
     }
@@ -548,7 +568,7 @@ def arch_14_absolute_value_and_distance_from_zero(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Distance from zero is the definition of absolute value.",
             "tier_2": "Absolute value is always non-negative.",
-            "tier_3": f"|{val}| = {abs_val}."
+            "tier_3": 'Execute the full calculation or structured reasoning for absolute value and distance from zero, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["absolute_value_negative_output"]
     }
@@ -620,7 +640,7 @@ def arch_16_midpoint_between_positive_and_negative_integer(rng: random.Random) -
         "hints": {
             "tier_1": "Add the two numbers together and divide by 2.",
             "tier_2": f"Calculate ({a} + {b}) / 2.",
-            "tier_3": f"{a + b} / 2 = {mid}."
+            "tier_3": 'Execute the full calculation or structured reasoning for midpoint between positive and negative integer, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["midpoint_difference_confusion"]
     }
@@ -690,11 +710,11 @@ def arch_18_number_line_vector_jump_addition(rng: random.Random) -> Dict[str, An
         "marks": 2,
         "term": 1,
         "subskill": "18_number_line_vector_jump_addition",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "start": start, "jump": jump, "end": end},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context", "start": start, "jump": jump, "end": end}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Identify the start of the arrow and the direction and length of the jump.",
             "tier_2": f"The arrow starts at {start} and jumps {jump} units right.",
-            "tier_3": f"({start}) + {jump} = {end}."
+            "tier_3": 'Execute the full calculation or structured reasoning for number line vector jump addition, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["vector_jump_direction_confusion"]
     }
@@ -729,11 +749,11 @@ def arch_19_number_line_vector_jump_subtraction(rng: random.Random) -> Dict[str,
         "marks": 2,
         "term": 1,
         "subskill": "19_number_line_vector_jump_subtraction",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "start": start, "jump": jump, "end": end},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context", "start": start, "jump": jump, "end": end}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Moving to the left represents subtraction on a number line.",
             "tier_2": f"Start at {start} and subtract {jump}.",
-            "tier_3": f"{start} - {jump} = {end}."
+            "tier_3": 'Execute the full calculation or structured reasoning for number line vector jump subtraction, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["subtraction_leftward_movement_confusion"]
     }
@@ -853,8 +873,8 @@ def arch_22_addition_of_positive_and_negative_integer(rng: random.Random) -> Dic
         "subskill": "22_addition_of_positive_and_negative_integer",
         "hints": {
             "tier_1": "Adding a negative number is the same as subtracting.",
-            "tier_2": f"Rewrite as {a} - {b}.",
-            "tier_3": f"{a} - {b} = {ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for addition of positive and negative integer and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for addition of positive and negative integer, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["positive_negative_addition_sign_confusion"]
     }
@@ -889,7 +909,7 @@ def arch_23_subtraction_of_positive_from_smaller_positive(rng: random.Random) ->
         "hints": {
             "tier_1": "Since you are subtracting a larger number from a smaller one, the result is negative.",
             "tier_2": f"Find the difference ({b} - {a}) and add a minus sign.",
-            "tier_3": f"{a} - {b} = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for subtraction of positive from smaller positive, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["subtraction_order_inversion_error"]
     }
@@ -958,7 +978,7 @@ def arch_25_subtraction_of_negative_double_negative_rule(rng: random.Random) -> 
         "hints": {
             "tier_1": "Two negative signs in a row (-(-b)) turn into a plus sign.",
             "tier_2": f"Rewrite {a} - (-{b}) as {a} + {b}.",
-            "tier_3": f"{a} + {b} = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for subtraction of negative double negative rule, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["double_negative_rule_forgotten"]
     }

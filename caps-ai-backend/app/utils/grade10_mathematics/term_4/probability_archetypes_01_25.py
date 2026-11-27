@@ -1,5 +1,5 @@
 """Grade 10 Mathematics — Term 4: Probability Archetypes 01 to 25.
-100% aligned with South African CAPS Curriculum (Grade 10 Mathematics: Probability).
+100% aligned with South African South African National Curriculum Standards (Grade 10 Mathematics: Probability).
 Covers:
 - Relative frequency vs theoretical probability, Law of Large Numbers
 - Sample space and theoretical probability for single-stage experiments (dice, words, cards)
@@ -37,7 +37,7 @@ def _fmt_dec(val: float | int, places: int = 2) -> str:
 
 
 def _fmt_katex(val: float | int, places: int = 2) -> str:
-    """Format number for KaTeX with {{,}} separator."""
+    """Format number for KaTeX with {,} separator."""
     dec = _fmt_dec(val, places)
     return dec.replace(",", "{,}")
 
@@ -52,7 +52,7 @@ def _make_venn_diagram_svg(
     title: str = "Venn Diagram of Two Events",
 ) -> str:
     """Generates an SVG Venn diagram for two overlapping events in sample space S."""
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220" width="100%" height="auto" style="background:#FFFFFF; font-family:sans-serif;">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220" width="100%" style="background:#FFFFFF; font-family:sans-serif;">
     <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A202C">{title}</text>
     <!-- Sample Space Box -->
     <rect x="40" y="30" width="420" height="175" rx="8" fill="#F8FAFC" stroke="#4A5568" stroke-width="2"/>

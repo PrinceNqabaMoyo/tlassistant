@@ -293,8 +293,17 @@ export default function StudentWorkspaceView(props) {
       <SimuLearnPlayer
         isOpen={showSimuLearn}
         archetypeKey={getSimuLearnKey()}
+        activeQuestion={props.activeQuestion || (typeof window !== 'undefined' ? window.__FUNDILE_ACTIVE_QUESTION__ : null)}
+        subject={currentSubject}
+        grade={currentGrade}
+        topic={topic?.name || topic?.title}
         onClose={() => setShowSimuLearn(false)}
-        onComplete={() => setShowSimuLearn(false)}
+        onComplete={() => {
+          setShowSimuLearn(false);
+          if (typeof props.onSimuLearnComplete === 'function') {
+            props.onSimuLearnComplete();
+          }
+        }}
       />
 
       {/* 3-Question Micro-Benchmark Modal */}

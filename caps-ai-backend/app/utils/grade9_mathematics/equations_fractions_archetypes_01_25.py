@@ -50,7 +50,7 @@ def arch_01_fraction_linear_basic_monomial_denominator(rng: random.Random) -> Di
         "hints": [
             f"Clear the fraction by applying the multiplicative inverse of $\\frac{{1}}{{{b}}}$.",
             f"Multiply both sides of the equation by ${b}$: $x = {c} \\times {b}$.",
-            f"$x = {ans}$.",
+            'Execute the full calculation or structured reasoning for fraction linear basic monomial denominator, checking units, signs, and Equations Fractions conventions.',
         ],
     }
 
@@ -264,7 +264,7 @@ def arch_08_fraction_balance_scale_model_visual(rng: random.Random) -> Dict[str,
         "hints": [
             f"Remove ${a}$ from both sides of the balance: $\\frac{{x}}{{{b}}} = {c} - {a} = {k}$.",
             f"Multiply by ${b}$ to find the total value of block $x$: $x = {k} \\times {b}$.",
-            f"$x = {x_val}$.",
+            'Execute the full calculation or structured reasoning for fraction balance scale model visual, checking units, signs, and Equations Fractions conventions.',
         ],
     }
 
@@ -291,7 +291,7 @@ def arch_09_fraction_linear_both_sides_monomial(rng: random.Random) -> Dict[str,
         ],
         "hints": [
             f"Multiply every term across both sides by the Lowest Common Denominator (LCD), which is ${lcd}$.",
-            f"${d}x = {b}x + {lcd * k}$.",
+            'Recall the governing rule, relationship, or classification for fraction linear both sides monomial and write out the setup step.',
             f"Subtract ${b}x$ from both sides to obtain $x = {x_val}$.",
         ],
     }
@@ -350,7 +350,7 @@ def arch_11_fraction_linear_sum_two_fractions_lcd_coprime(rng: random.Random) ->
         ],
         "hints": [
             f"The Lowest Common Denominator of ${a}$ and ${b}$ is ${lcd}$.",
-            f"Multiply every term by ${lcd}$: ${b}x + ${a}x = {lcd * c_val}$.",
+            'Recall the governing rule, relationship, or classification for fraction linear sum two fractions lcd coprime and write out the setup step.',
             f"${a + b}x = {lcd * c_val} \\implies x = {x_val}$.",
         ],
     }
@@ -379,7 +379,7 @@ def arch_12_fraction_linear_diff_two_fractions_lcd(rng: random.Random) -> Dict[s
         ],
         "hints": [
             f"Multiply every term across both sides by the LCD ${lcd}$.",
-            f"${b}x - {a}x = {lcd} \\times {c_val} = {lcd * c_val}$.",
+            'Recall the governing rule, relationship, or classification for fraction linear diff two fractions lcd and write out the setup step.',
             f"${diff}x = {lcd * c_val} \\implies x = {x_val}$.",
         ],
     }

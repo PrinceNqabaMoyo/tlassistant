@@ -1,5 +1,5 @@
 """Grade 8 Mathematics - Geometry of 2D Shapes Generator.
-Fully expanded to 50 distinct semantic archetypes grounded in the South African CAPS curriculum:
+Fully expanded to 50 distinct semantic archetypes grounded in the South African South African National Curriculum Standards:
   - Triangles: Interior angle sum (180 deg), exterior angle theorem, isosceles, equilateral, right-angled.
   - Quadrilaterals: Interior sum (360 deg), parallelogram, rectangle, rhombus, square, trapezium, kite.
   - Circles: Radius, diameter, chord, tangent, sector, segment.
@@ -8,7 +8,7 @@ Fully expanded to 50 distinct semantic archetypes grounded in the South African 
   - Multi-step composite geometric proofs and deductions.
 
 Follows the 6-Pillar Generator Contract:
-  1. Authentic South African CAPS curriculum alignment.
+  1. Authentic South African South African National Curriculum Standards alignment.
   2. 50 distinct semantic subskills (01 to 50), zero shims.
   3. Deterministic execution via random.Random(seed).
   4. Publication-grade SVG diagrams via DiagramSpec.
@@ -184,3 +184,41 @@ def generate_grade8_geometry_2d_question(
 
 
 generate = generate_grade8_geometry_2d_question
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['20_rhombus_diagonals_perpendicular_bisectors', '25_kite_diagonals_perpendicular_and_axis_of_symmetry', '26_circle_parts_identification_radius_diameter_chord', '28_circle_tangent_and_secant_definitions', '29_circle_sector_and_segment_identification', '40_convex_vs_concave_polygons', '50_geometric_proof_isosceles_triangle_base_angles'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_grade8_geometry_2d_question = _auto1_wrap_gen(generate_grade8_geometry_2d_question)

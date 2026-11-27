@@ -131,6 +131,26 @@ DISPATCH_TABLE: Dict[str, Callable[[random.Random], Dict[str, Any]]] = {
 SUBSKILLS: List[str] = list(DISPATCH_TABLE.keys())
 
 
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def get_subskills() -> List[str]:
     return list(SUBSKILLS)
 
@@ -196,3 +216,32 @@ def generate(
             )
         )
     return out
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['06_total_sample_size_from_bar_chart', '09_histogram_modal_class_identification', '10_histogram_learners_above_threshold', '16_broken_line_graph_max_and_min', '17_broken_line_graph_rate_of_change', '18_misleading_graphs_truncated_vertical_axis', '19_misleading_graphs_non_uniform_scale', '21_reconstruct_data_from_stem_and_leaf', '25_choosing_mean_vs_median_for_skewed_data', '27_scatter_plot_positive_correlation', '28_scatter_plot_negative_correlation', '29_scatter_plot_no_correlation', '30_scatter_plot_line_of_best_fit_purpose', '33_frequency_polygon_concept', '35_cumulative_frequency_calculation', '38_pie_chart_unknown_slice_percentage', '39_interpreting_slope_of_broken_line_graph', '40_steepest_increase_on_broken_line_graph', '41_identifying_outliers_on_scatter_plot', '42_effect_of_outliers_on_mean_vs_median', '43_pictogram_misleading_representation', '44_histogram_total_count_from_intervals', '46_estimating_mean_from_grouped_frequency_histogram', '47_reading_interval_with_highest_frequency', '48_identifying_cluster_of_data_on_scatter_plot', '49_comparing_two_datasets_using_double_bar_graph_totals', '50_compound_multi_stage_data_representation_synthesis'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)

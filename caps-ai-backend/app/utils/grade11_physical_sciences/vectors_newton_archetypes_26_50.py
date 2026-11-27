@@ -773,7 +773,7 @@ def builder_36(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"fs^max = {_fmt_sa(fs_max)} N. Test force = {_fmt_sa(f_test)} N.",
     }
     svg = (
-        f'<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<line x1="20" y1="140" x2="400" y2="140" stroke="#94a3b8" stroke-width="3"/><rect x="150" y="80" width="80" height="60" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>'
         f'<text x="190" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">{mass} kg</text><text x="190" y="165" text-anchor="middle" font-size="11" fill="#64748b">μs = {_fmt_sa(mu_s)}, F_test = {_fmt_sa(f_test)} N</text></svg>'
     )
@@ -832,7 +832,7 @@ def builder_37(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"FN = {_fmt_sa(fn)} N. mu_k = {_fmt_sa(fk)} / {_fmt_sa(fn)} = {_fmt_sa(mu_k, 2)}.",
     }
     svg = (
-        f'<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<line x1="20" y1="140" x2="400" y2="140" stroke="#94a3b8" stroke-width="3"/><rect x="150" y="80" width="80" height="60" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>'
         f'<text x="190" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">{mass} kg</text><text x="190" y="165" text-anchor="middle" font-size="11" fill="#64748b">Fpull = {_fmt_sa(fk)} N (constant velocity)</text></svg>'
     )
@@ -902,7 +902,7 @@ def builder_38(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"FN,A = {_fmt_sa(fn_horiz, 1)} N, FN,B = {_fmt_sa(fn_angled, 2)} N, Δfk = {_fmt_sa(delta_fk, 2)} N.",
     }
     svg = (
-        f'<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<line x1="20" y1="140" x2="400" y2="140" stroke="#94a3b8" stroke-width="3"/><rect x="150" y="80" width="80" height="60" rx="4" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/>'
         f'<text x="190" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#312e81">{mass} kg</text><text x="190" y="165" text-anchor="middle" font-size="11" fill="#64748b">Pull = {f_pull} N at {theta_deg}°</text></svg>'
     )
@@ -967,7 +967,7 @@ def builder_39(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"FN,flat = {_fmt_sa(fn_flat, 1)} N, FN,push = {_fmt_sa(fn_push, 2)} N, Extra fk = {_fmt_sa(extra_fric, 2)} N.",
     }
     svg = (
-        f'<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<line x1="20" y1="140" x2="400" y2="140" stroke="#94a3b8" stroke-width="3"/><rect x="160" y="80" width="80" height="60" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>'
         f'<text x="200" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#7f1d1d">{mass} kg</text><text x="200" y="165" text-anchor="middle" font-size="11" fill="#64748b">Push = {f_push} N at {theta_deg}° below horiz</text></svg>'
     )
@@ -1090,7 +1090,7 @@ def builder_41(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"a = 9.8 * sin({theta_deg}°) = {_fmt_sa(accel)} m/s^2. Mass has no effect.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 220" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 220" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<polygon points="40,180 380,180 380,60" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>'
         f'<rect x="180" y="90" width="50" height="35" rx="3" transform="rotate(-{theta_deg} 180 90)" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>'
         f'<text x="210" y="205" text-anchor="middle" font-size="11" fill="#475569">Smooth ramp inclined at {theta_deg}°</text></svg>'
@@ -1164,7 +1164,7 @@ def builder_42(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"FN = {_fmt_sa(fn, 2)} N, fk = {_fmt_sa(fk, 2)} N, a = {_fmt_sa(accel, 2)} m/s^2.",
     }
     svg = (
-        f'<svg viewBox="0 0 450 220" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 450 220" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<polygon points="40,180 380,180 380,60" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>'
         f'<rect x="180" y="90" width="50" height="35" rx="3" transform="rotate(-{theta_deg} 180 90)" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>'
         f'<text x="210" y="205" text-anchor="middle" font-size="11" fill="#475569">Ramp angle = {theta_deg}°, μk = {_fmt_sa(mu_k)}</text></svg>'
@@ -1318,7 +1318,7 @@ def builder_44(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"theta_c = arctan({_fmt_sa(mu_s)}) = {_fmt_sa(theta_c_deg)}°. Compare {test_theta}° to {_fmt_sa(theta_c_deg)}°.",
     }
     svg = (
-        f'<svg viewBox="0 0 450 200" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 450 200" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<polygon points="40,160 380,160 380,50" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>'
         f'<text x="210" y="185" text-anchor="middle" font-size="11" fill="#475569">μs = {_fmt_sa(mu_s)}, critical angle θc = arctan(μs)</text></svg>'
     )

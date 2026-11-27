@@ -63,7 +63,7 @@ def _make_mcq(
         "term": 2,
         "caps_weight_percent": 30,
         "suggested_duration_mins": max(2, marks + 1),
-        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": f"Select: {correct}"},
+        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": "Separate personal income from wealth/assets and calculate net worth as Total Assets minus Total Liabilities."},
         "marking_points": [correct],
         "marking_schema": {
             "total_marks": marks,
@@ -121,7 +121,7 @@ def _make_calc(
         "term": 2,
         "caps_weight_percent": 30,
         "suggested_duration_mins": max(2, marks + 1),
-        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": f"Expected answer: {disp}"},
+        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": "Separate personal income from wealth/assets and calculate net worth as Total Assets minus Total Liabilities."},
         "marking_points": [disp],
         "marking_schema": {
             "total_marks": marks,
@@ -178,7 +178,7 @@ def _make_typed(
         "term": 2,
         "caps_weight_percent": 30,
         "suggested_duration_mins": max(3, marks + 1),
-        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": sample_answer},
+        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": "Separate personal income from wealth/assets and calculate net worth as Total Assets minus Total Liabilities."},
         "guidelines": [f"Cover {len(marking_points)} core marking points clearly."],
         "marking_schema": {
             "total_marks": marks,
@@ -407,7 +407,7 @@ def build_04_gross_wage_commission_income_calc(rng: random.Random) -> Dict[str, 
         rng, "04_gross_wage_commission_income_calc", "Basic Pay + Commission Calculation", prompt,
         total, "Total Income = Retainer + (Commission Rate × Sales)", sol,
         f"First compute {rate}% of {_fmt_r(sales_val)}, then add the {_fmt_r(retainer)} retainer.",
-        f"{sales_val} × {rate}/100 = {comm}; add {retainer}.",
+        f"Evaluate {sales_val} × {rate}/100 step by step to find the Rand amount.",
         ["ems_commission_calculation_error"],
     )
 
@@ -656,8 +656,8 @@ def build_13_net_worth_equation_surplus_deficit_concept(rng: random.Random) -> D
     )
     correct = f"Net Worth = Total Assets - Total Liabilities, and {name} currently has a net worth deficit because debts exceed assets."
     distractors = [
-        f"Net Worth = Total Assets + Total Liabilities, and {name} currently has a financial surplus.",
-        f"Net Worth = Total Liabilities - Total Assets, meaning {name} holds extra spare cash.",
+        f"Net Worth = Total Assets + Total Liabilities, and {name} currently has a net worth surplus from combining both.",
+        f"Net Worth = Total Liabilities - Total Assets, so {name} has a positive net worth surplus because debts are larger.",
         f"Net Worth ignores liabilities whenever assets exceed {_fmt_r(assets // 2)}.",
     ]
     sol = f"Formula: Net Worth = Assets ({_fmt_r(assets)}) - Liabilities ({_fmt_r(liab)}) = **{_fmt_r(nw)}** (< R0 = deficit)."
@@ -695,7 +695,7 @@ def build_14_remaining_loan_balance_from_paid_portion(rng: random.Random) -> Dic
         rng, "14_remaining_loan_balance_from_paid_portion", "Bond Paid vs Remaining Net Worth", prompt,
         nw, "Net Worth = Total Assets - (Bond Owing + Car Loan)", sol,
         "Watch carefully: amount 'paid off' is NOT the liability — subtract paid off from property value first!",
-        f"Flat owing = {flat_val - flat_paid}; Total Assets = {tot_a}; Total Liabilities = {tot_l}.",
+        f"Evaluate Flat owing = {flat_val - flat_paid}; Total Assets = {tot_a}; Total Liabilities step by step to find the Rand amount.",
         ["ems_uses_paid_amount_as_liability"], marks=5,
     )
 
@@ -725,7 +725,7 @@ def build_15_net_worth_surplus_calculation(rng: random.Random) -> Dict[str, Any]
         rng, "15_net_worth_surplus_calculation", "Net Worth Surplus Calculation", prompt,
         nw, "Net Worth = Total Assets - Total Liabilities", sol,
         "Sum all 4 assets first, then sum the 2 liabilities.",
-        f"{tot_a} - {tot_l} = {nw}.",
+        f"Evaluate {tot_a} - {tot_l} step by step to find the Rand amount.",
         ["ems_net_worth_arithmetic_error"], marks=4,
     )
 
@@ -752,7 +752,7 @@ def build_16_net_worth_deficit_calculation(rng: random.Random) -> Dict[str, Any]
         rng, "16_net_worth_deficit_calculation", "Net Worth Deficit Calculation", prompt,
         nw, "Net Worth = Total Assets - Total Liabilities", sol,
         "Subtract Total Liabilities from Total Assets even when Liabilities are larger.",
-        f"{tot_a} - {tot_l} = {nw} (negative net worth).",
+        f"Evaluate {tot_a} - {tot_l} step by step to find the Rand amount.",
         ["ems_drops_negative_sign_net_worth"], marks=4,
     )
 
@@ -796,7 +796,7 @@ def build_18_missing_asset_or_liability_reverse_calc(rng: random.Random) -> Dict
         rng, "18_missing_asset_or_liability_reverse_calc", "Reverse Missing Asset Calculation", prompt,
         sav, "Missing Asset = (Net Worth + Liabilities) - Known Assets", sol,
         "Rearrange Net Worth = Assets - Liabilities to get Total Assets = Net Worth + Liabilities first.",
-        f"{nw} + {tot_l} - {known_a} = {sav}.",
+        f"Evaluate {nw} + {tot_l} - {known_a} step by step to find the Rand amount.",
         ["ems_reverse_net_worth_error"], marks=4,
     )
 
@@ -847,7 +847,7 @@ def build_19_household_room_inventory_statement_net_worth_table(rng: random.Rand
         rng, "19_household_room_inventory_statement_net_worth_table", "Room Inventory Net Worth Schedule",
         prompt, headers, rows, cmap, chints, md_memo,
         "Sum all three room assets before subtracting the personal debt.",
-        f"Total Assets = {bed} + {desk} + {phone}; Net Worth = Total Assets - {owe_parent}.",
+        f"Evaluate Total Assets = {bed} + {desk} + {phone}; Net Worth step by step to find the Rand amount.",
         ["ems_inventory_net_worth_table_error"], marks=6,
     )
 
@@ -879,7 +879,7 @@ def build_20_fractional_instalment_debt_net_worth_calc(rng: random.Random) -> Di
         rng, "20_fractional_instalment_debt_net_worth_calc", "Fractional Instalment Net Worth", prompt,
         nw, "Net Worth = Sum of full Asset values - (1/3 owing + Cousin Loan)", sol,
         "List the full value of the audio system under Assets, and only the unpaid 1/3 under Liabilities.",
-        f"1/3 of {audio} = {owed_audio}; Total Assets = {tot_a}; Total Liabilities = {tot_l}.",
+        f"Evaluate 1/3 of {audio} = {owed_audio}; Total Assets = {tot_a}; Total Liabilities step by step to find the Rand amount.",
         ["ems_fractional_debt_misread"], marks=5,
     )
 
@@ -942,7 +942,7 @@ def build_21_complete_donovan_statement_net_worth_table(rng: random.Random) -> D
         rng, "21_complete_donovan_statement_net_worth_table", "Complete Statement of Net Worth",
         prompt, headers, rows, cmap, chints, md_memo,
         "Market value goes in Assets; unpaid balance goes in Liabilities.",
-        f"Bond owing = {flat_val} - {flat_paid} = {bond_owed}.",
+        f"Evaluate Bond owing = {flat_val} - {flat_paid} step by step to find the Rand amount.",
         ["ems_statement_net_worth_table_error"], marks=8,
     )
 

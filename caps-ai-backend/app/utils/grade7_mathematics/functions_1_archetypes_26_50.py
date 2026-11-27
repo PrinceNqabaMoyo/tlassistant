@@ -37,7 +37,7 @@ def arch_26_fraction_input_flow_diagram_multiplication(rng: random.Random) -> Di
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_26",
-        "hints": {"tier_1": f"Multiply 3 by {mult}, then divide by 4.", "tier_2": f"{3 * mult} / 4 = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": f"Multiply 3 by {mult}, then divide by 4.", "tier_2": 'Recall the governing rule, relationship, or classification for fraction input flow diagram multiplication and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for fraction input flow diagram multiplication, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["fraction_multiplication_error"]
     }
 
@@ -71,7 +71,7 @@ def arch_27_fraction_operator_flow_diagram_one_half(rng: random.Random) -> Dict[
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_27",
-        "hints": {"tier_1": f"Half of {x} is {x // 2}.", "tier_2": f"{x // 2} + {c}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to fraction operator flow diagram one half within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for fraction operator flow diagram one half and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for fraction operator flow diagram one half, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["multiplying_fraction_misconception"]
     }
 
@@ -106,7 +106,7 @@ def arch_28_decimal_input_flow_diagram_addition(rng: random.Random) -> Dict[str,
         "marks": 1,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_28",
-        "hints": {"tier_1": "Add tenths to tenths, units to units.", "tier_2": f"{a_str} + {b_str}.", "tier_3": ans},
+        "hints": {"tier_1": "Add tenths to tenths, units to units.", "tier_2": 'Recall the governing rule, relationship, or classification for decimal input flow diagram addition and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for decimal input flow diagram addition, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["decimal_addition_alignment"]
     }
 
@@ -138,7 +138,7 @@ def arch_29_decimal_operator_flow_diagram_multiply_ten(rng: random.Random) -> Di
         "marks": 1,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_29",
-        "hints": {"tier_1": "Shift the comma 1 place right.", "tier_2": f"{inp_str} * 10 = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": "Shift the comma 1 place right.", "tier_2": 'Recall the governing rule, relationship, or classification for decimal operator flow diagram multiply ten and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for decimal operator flow diagram multiply ten, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["decimal_comma_shift_direction"]
     }
 
@@ -171,7 +171,7 @@ def arch_30_flow_diagram_with_three_sequential_inputs(rng: random.Random) -> Dic
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_fn1_30",
-        "hints": {"tier_1": "Apply 3x - 1 to each input separately.", "tier_2": "Outputs are 5, 14, 23.", "tier_3": ans},
+        "hints": {"tier_1": "Apply 3x - 1 to each input separately.", "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram with three sequential inputs and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram with three sequential inputs, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["batch_input_confusion"]
     }
 
@@ -205,7 +205,7 @@ def arch_31_flow_diagram_with_three_sequential_outputs(rng: random.Random) -> Di
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_fn1_31",
-        "hints": {"tier_1": "Subtract 5 then divide by 2 for each output.", "tier_2": "Inputs are 3, 6, 10.", "tier_3": ans},
+        "hints": {"tier_1": "Subtract 5 then divide by 2 for each output.", "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram with three sequential outputs and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram with three sequential outputs, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["batch_inverse_error"]
     }
 
@@ -239,7 +239,7 @@ def arch_32_flow_diagram_matching_rule_in_words(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn1_32",
-        "hints": {"tier_1": "Read the operation boxes from left to right.", "tier_2": f"Multiply by {m}, then subtract {c}.", "tier_3": ans},
+        "hints": {"tier_1": "Read the operation boxes from left to right.", "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram matching rule in words and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["verbalizing_operations_in_reverse"]
     }
 
@@ -270,7 +270,7 @@ def arch_33_flow_diagram_translating_words_to_operators(rng: random.Random) -> D
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn1_33",
-        "hints": {"tier_1": "First step is divide by 3.", "tier_2": "Second step is add 8.", "tier_3": ans},
+        "hints": {"tier_1": "First step is divide by 3.", "tier_2": "Second step is add 8.", "tier_3": 'Execute the full calculation or structured reasoning for flow diagram translating words to operators, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["word_problem_operation_transposition"]
     }
 
@@ -301,7 +301,7 @@ def arch_34_flow_diagram_writing_algebraic_formula(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn1_34",
-        "hints": {"tier_1": "Combine 5 times x with + 2.", "tier_2": "y = 5x + 2.", "tier_3": ans},
+        "hints": {"tier_1": "Combine 5 times x with + 2.", "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram writing algebraic formula and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram writing algebraic formula, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["writing_formula_without_variable"]
     }
 
@@ -335,7 +335,7 @@ def arch_35_flow_diagram_evaluating_zero_input(rng: random.Random) -> Dict[str, 
         "marks": 1,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_35",
-        "hints": {"tier_1": "0 times anything is 0.", "tier_2": f"0 + {c} = {c}.", "tier_3": ans},
+        "hints": {"tier_1": "0 times anything is 0.", "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram evaluating zero input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram evaluating zero input, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["zero_multiplication_property_error"]
     }
 
@@ -366,7 +366,7 @@ def arch_36_flow_diagram_evaluating_fractional_output(rng: random.Random) -> Dic
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn1_36",
-        "hints": {"tier_1": "5 * 2 + 1 = 11.", "tier_2": "11 / 4.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to flow diagram evaluating fractional output within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram evaluating fractional output and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram evaluating fractional output, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["fractional_division_simplification"]
     }
 
@@ -398,7 +398,7 @@ def arch_37_flow_diagram_inverse_machine_complete_reversal(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn1_37",
-        "hints": {"tier_1": "Reverse the operations and their sequence.", "tier_2": "First + 5, then ÷ 3.", "tier_3": ans},
+        "hints": {"tier_1": "Reverse the operations and their sequence.", "tier_2": "First + 5, then ÷ 3.", "tier_3": 'Execute the full calculation or structured reasoning for flow diagram inverse machine complete reversal, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["inverting_operations_without_reversing_order"]
     }
 
@@ -438,7 +438,7 @@ def arch_38_flow_diagram_detecting_calculation_error(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn1_38",
-        "hints": {"tier_1": f"Calculate ({x_val} + {c}) * {m}.", "tier_2": f"{x_val + c} * {m} = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": f"Calculate ({x_val} + {c}) * {m}.", "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram detecting calculation error and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram detecting calculation error, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["flattening_flow_diagram_without_brackets"]
     }
 
@@ -473,7 +473,7 @@ def arch_39_flow_diagram_comparing_two_different_rules_for_same_input(rng: rando
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_fn1_39",
-        "hints": {"tier_1": "Evaluate P(10) and Q(10).", "tier_2": "35 vs 37.", "tier_3": ans},
+        "hints": {"tier_1": "Evaluate P(10) and Q(10).", "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram comparing two different rules for same input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram comparing two different rules for same input, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["arithmetic_substitution_slip"]
     }
 
@@ -506,7 +506,7 @@ def arch_40_flow_diagram_identifying_fixed_point_where_input_equals_output(rng: 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn1_40",
-        "hints": {"tier_1": "Set 2x - 5 = x.", "tier_2": "2x - x = 5.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to flow diagram identifying fixed point where input equals output within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram identifying fixed point where input equals output and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram identifying fixed point where input equals output, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["fixed_point_algebra_confusion"]
     }
 
@@ -539,7 +539,7 @@ def arch_41_geometric_context_square_perimeter_flow_diagram(rng: random.Random) 
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_41",
-        "hints": {"tier_1": "Multiply side length by 4.", "tier_2": f"4 * {s} = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply side length by 4.", "tier_2": 'Recall the governing rule, relationship, or classification for geometric context square perimeter flow diagram and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometric context square perimeter flow diagram, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["confusing_perimeter_with_area_in_flow_diagram"]
     }
 
@@ -570,7 +570,7 @@ def arch_42_geometric_context_cube_faces_flow_diagram(rng: random.Random) -> Dic
         "marks": 1,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_42",
-        "hints": {"tier_1": f"Multiply {n_cubes} by 6.", "tier_2": f"{n_cubes} * 6 = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to geometric context cube faces flow diagram within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for geometric context cube faces flow diagram and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometric context cube faces flow diagram, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["times_tables_slip"]
     }
 
@@ -602,7 +602,7 @@ def arch_43_financial_context_taxi_fare_fixed_plus_per_km_flow(rng: random.Rando
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_43",
-        "hints": {"tier_1": f"{km} * 10 = {10 * km}.", "tier_2": f"{10 * km} + 15.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to financial context taxi fare fixed plus per km flow within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for financial context taxi fare fixed plus per km flow and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for financial context taxi fare fixed plus per km flow, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["fixed_cost_added_before_variable"]
     }
 
@@ -634,7 +634,7 @@ def arch_44_financial_context_hourly_wage_flow_diagram(rng: random.Random) -> Di
         "marks": 1,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_44",
-        "hints": {"tier_1": f"{hours} * {rate}.", "tier_2": f"Earnings = R{ans}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to financial context hourly wage flow diagram within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for financial context hourly wage flow diagram and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for financial context hourly wage flow diagram, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["rate_multiplication_error"]
     }
 
@@ -665,7 +665,7 @@ def arch_45_financial_context_cellphone_airtime_flow_diagram(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn1_45",
-        "hints": {"tier_1": "15 * 2 = 30.", "tier_2": "50 - 30.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to financial context cellphone airtime flow diagram within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for financial context cellphone airtime flow diagram and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for financial context cellphone airtime flow diagram, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["adding_cost_to_balance_instead_of_subtracting"]
     }
 
@@ -696,7 +696,7 @@ def arch_46_flow_diagram_with_squared_operator(rng: random.Random) -> Dict[str, 
         "marks": 1,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_46",
-        "hints": {"tier_1": f"Multiply {x} by itself.", "tier_2": f"{x} * {x}.", "tier_3": ans},
+        "hints": {"tier_1": f"Multiply {x} by itself.", "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram with squared operator and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram with squared operator, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["multiplying_by_2_instead_of_squaring"]
     }
 
@@ -728,7 +728,7 @@ def arch_47_flow_diagram_square_root_operator(rng: random.Random) -> Dict[str, A
         "marks": 1,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_47",
-        "hints": {"tier_1": f"What number squared equals {sq}?", "tier_2": f"{root} * {root} = {sq}.", "tier_3": ans},
+        "hints": {"tier_1": f"What number squared equals {sq}?", "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram square root operator and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram square root operator, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["dividing_by_2_instead_of_square_root"]
     }
 
@@ -759,7 +759,7 @@ def arch_48_flow_diagram_with_consecutive_multipliers_factoring(rng: random.Rand
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn1_48",
-        "hints": {"tier_1": "Multiply the two operators: 2 * 3.", "tier_2": "× 6.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply the two operators: 2 * 3.", "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram with consecutive multipliers factoring and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram with consecutive multipliers factoring, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["adding_multipliers_instead_of_multiplying"]
     }
 
@@ -795,7 +795,7 @@ def arch_49_flow_diagram_reverse_with_two_step_integers(rng: random.Random) -> D
         "marks": 3,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_49",
-        "hints": {"tier_1": f"{out_val} + {c} = {inp_val * m}.", "tier_2": f"{inp_val * m} / {m} = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to flow diagram reverse with two step integers within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram reverse with two step integers and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram reverse with two step integers, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["integer_negative_addition_in_reverse"]
     }
 
@@ -830,6 +830,6 @@ def arch_50_flow_diagram_multi_branch_input_output_autopsy(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_fn1_50",
-        "hints": {"tier_1": "Part 1: 3(6) - 4; Part 2: (23 + 4) / 3.", "tier_2": "14 and 9.", "tier_3": ans},
+        "hints": {"tier_1": "Part 1: 3(6) - 4; Part 2: (23 + 4) / 3.", "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram multi branch input output autopsy and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for flow diagram multi branch input output autopsy, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["forward_inverse_dual_slip"]
     }

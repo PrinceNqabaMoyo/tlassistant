@@ -54,6 +54,11 @@ def arch_01_surface_area_cube_integer_side(r: random.Random) -> Dict[str, Any]:
             {"step": f"Substitution: 6 × ({s})²", "marks": 1},
             {"step": f"Answer: {sa}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: SA = 6s²", "marks": 1},
+            {"step": f"Substitution: 6 × ({s})²", "marks": 1},
+            {"step": f"Answer: {sa}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "A cube has 6 identical square faces.",
             f"Calculate the area of one face: ${s} \\times {s} = {s**2}\\text{{ {unit}}}^2$.",
@@ -94,6 +99,10 @@ def arch_02_surface_area_cube_decimal_side(r: random.Random) -> Dict[str, Any]:
             {"step": "Formula: SA = 6s²", "marks": 1},
             {"step": f"Calculation: 6 × ({s})² = {sa}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: SA = 6s²", "marks": 1},
+            {"step": f"Calculation: 6 × ({s})² = {sa}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Formula for cube surface area: $SA = 6s^2$.",
             f"Square the side: $({_fmt(s, 1)})^2 = {_fmt(s_sq, 2)}$.",
@@ -134,6 +143,10 @@ def arch_03_find_cube_edge_given_total_surface_area(r: random.Random) -> Dict[st
             {"step": f"Divide total surface area by 6: {sa} / 6 = {s**2}", "marks": 1},
             {"step": f"Take square root: sqrt({s**2}) = {s}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Divide total surface area by 6: {sa} / 6 = {s**2}", "marks": 1},
+            {"step": f"Take square root: sqrt({s**2}) = {s}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Divide the total surface area by 6 to find the area of one face.",
             f"Area of one face: ${sa} \\div 6 = {s**2}\\text{{ cm}}^2$.",
@@ -177,6 +190,11 @@ def arch_04_surface_area_rectangular_prism_integer_dims(r: random.Random) -> Dic
             {"step": f"Substitution: 2({l*b} + {l*h} + {b*h})", "marks": 1},
             {"step": f"Answer: {sa}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: SA = 2(lb + lh + bh)", "marks": 1},
+            {"step": f"Substitution: 2({l*b} + {l*h} + {b*h})", "marks": 1},
+            {"step": f"Answer: {sa}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "A rectangular prism has 3 pairs of opposite identical rectangular faces.",
             f"Calculate the 3 face areas: $lb = {l*b}$, $lh = {l*h}$, $bh = {b*h}$.",
@@ -223,6 +241,11 @@ def arch_05_surface_area_rectangular_prism_decimal_dims(r: random.Random) -> Dic
             {"step": f"Face sum: {_fmt(f1+f2+f3, 2)}", "marks": 1},
             {"step": f"Total: {sa}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: SA = 2(lb + lh + bh)", "marks": 1},
+            {"step": f"Face sum: {_fmt(f1+f2+f3, 2)}", "marks": 1},
+            {"step": f"Total: {sa}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Compute each face area: $l \\times b$, $l \\times h$, and $b \\times h$.",
             f"Sum of three faces: {_fmt(f1+f2+f3, 2)} m².",
@@ -270,6 +293,11 @@ def arch_06_surface_area_rectangular_box_without_lid(r: random.Random) -> Dict[s
             {"step": f"Calculate 4 walls: 2lh + 2bh = {2*l*h + 2*b*h}", "marks": 1},
             {"step": f"Total surface area: {sa}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Recognize only 1 base face: lb", "marks": 1},
+            {"step": f"Calculate 4 walls: 2lh + 2bh = {2*l*h + 2*b*h}", "marks": 1},
+            {"step": f"Total surface area: {sa}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Be careful: The box has no lid, so include only ONE base face ($lb$).",
             f"Base area: ${l} \\times {b} = {l*b}\\text{{ {unit}}}^2$.",
@@ -315,6 +343,10 @@ def arch_07_find_rectangular_prism_height_given_surface_area(r: random.Random) -
             {"step": f"Set up equation: 2({l*b} + {l+b}h) = {sa}", "marks": 1},
             {"step": f"Solve linear equation for h: h = {h}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set up equation: 2({l*b} + {l+b}h) = {sa}", "marks": 1},
+            {"step": f"Solve linear equation for h: h = {h}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Divide the total surface area by 2: ${sa} \\div 2 = {sa // 2}$.",
             f"Subtract the base area: ${sa // 2} - {l*b} = {sa // 2 - l*b}$.",
@@ -369,6 +401,12 @@ def arch_08_surface_area_right_triangular_prism_pythagoras_needed(r: random.Rand
             {"step": f"Lateral area: {lateral_area}", "marks": 1},
             {"step": f"Total surface area: {total_sa}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Find hypotenuse via Pythagoras: {c_hyp}", "marks": 1},
+            {"step": f"Area of 2 triangular bases: {2 * base_area}", "marks": 1},
+            {"step": f"Lateral area: {lateral_area}", "marks": 1},
+            {"step": f"Total surface area: {total_sa}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Use Pythagoras to find the slant side (hypotenuse): $\\sqrt{{{a}^2 + {b_leg}^2}} = {c_hyp}$.",
             f"Area of 2 bases: $2 \\times (\\frac{{1}}{{2}} \\times {a} \\times {b_leg}) = {2 * base_area}$.",
@@ -420,6 +458,11 @@ def arch_09_surface_area_equilateral_triangular_prism(r: random.Random) -> Dict[
             {"step": f"Lateral area: {int(lateral_area)}", "marks": 1},
             {"step": f"Total: {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Area of 2 bases: {_fmt(bases_area, 1)}", "marks": 1},
+            {"step": f"Lateral area: {int(lateral_area)}", "marks": 1},
+            {"step": f"Total: {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "All 3 lateral faces are identical rectangles of dimensions $s \\times L$.",
             f"Lateral area: $3 \\times ({s} \\times {l_prism}) = {int(lateral_area)}$.",
@@ -470,6 +513,11 @@ def arch_10_surface_area_isosceles_triangular_prism(r: random.Random) -> Dict[st
             {"step": f"Lateral area: {lateral_area}", "marks": 1},
             {"step": f"Total surface area: {total_sa}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Area of 2 bases: {two_bases}", "marks": 1},
+            {"step": f"Lateral area: {lateral_area}", "marks": 1},
+            {"step": f"Total surface area: {total_sa}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"The triangle has sides ${b}$, ${slant}$, and ${slant}$.",
             f"Perimeter of triangle: ${b} + {slant} + {slant} = {b + 2*slant}\\text{{ cm}}$.",
@@ -515,6 +563,11 @@ def arch_11_surface_area_closed_cylinder_given_radius_and_height(r: random.Rando
             {"step": f"Substitution: 2π({radius})² + 2π({radius})({h})", "marks": 1},
             {"step": f"Answer: {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: SA = 2πr² + 2πrh", "marks": 1},
+            {"step": f"Substitution: 2π({radius})² + 2π({radius})({h})", "marks": 1},
+            {"step": f"Answer: {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Formula for closed cylinder: $SA = 2\\pi r^2 + 2\\pi rh$.",
             f"Two circular ends: $2 \\times \\pi \\times {radius}^2 = {2 * radius**2}\\pi$.",
@@ -560,6 +613,11 @@ def arch_12_surface_area_closed_cylinder_given_diameter_and_height(r: random.Ran
             {"step": "Formula: SA = 2πr² + 2πrh", "marks": 1},
             {"step": f"Answer: {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Halve diameter to find radius: r = {int(radius)}", "marks": 1},
+            {"step": "Formula: SA = 2πr² + 2πrh", "marks": 1},
+            {"step": f"Answer: {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Always halve the diameter first: $r = {diam} \\div 2 = {int(radius)}\\text{{ {unit}}}$.",
             "Use the formula $SA = 2\\pi r^2 + 2\\pi rh$.",
@@ -605,6 +663,11 @@ def arch_13_surface_area_cylinder_open_at_one_end(r: random.Random) -> Dict[str,
             {"step": f"Substitution: π({radius})² + 2π({radius})({h})", "marks": 1},
             {"step": f"Answer: {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: SA = πr² + 2πrh (only 1 circular base)", "marks": 1},
+            {"step": f"Substitution: π({radius})² + 2π({radius})({h})", "marks": 1},
+            {"step": f"Answer: {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Because the cylinder is open at the top, only include ONE circle: $\\pi r^2$.",
             f"Base area: $\\pi \\times {radius}^2 = {radius**2}\\pi$.",
@@ -648,6 +711,10 @@ def arch_14_curved_lateral_surface_area_of_cylinder_pipe(r: random.Random) -> Di
             {"step": "Formula: Curved SA = 2πrh (no circular ends)", "marks": 1},
             {"step": f"Answer: {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: Curved SA = 2πrh (no circular ends)", "marks": 1},
+            {"step": f"Answer: {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "A hollow pipe has both ends open, so circular base area is 0.",
             "Use only the curved rectangle formula: $\\text{Area} = 2\\pi r h$.",
@@ -689,6 +756,10 @@ def arch_15_find_cylinder_height_given_curved_surface_area(r: random.Random) -> 
             {"step": f"Rearrange formula: h = Curved SA / (2πr)", "marks": 1},
             {"step": f"Calculate height: {h} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Rearrange formula: h = Curved SA / (2πr)", "marks": 1},
+            {"step": f"Calculate height: {h} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Formula: $\\text{Curved SA} = 2\\pi r h$.",
             f"Circumference of base: $2\\pi r = 2 \\times \\pi \\times {radius} \\approx {_fmt(2*math.pi*radius, 2)}$.",
@@ -729,6 +800,10 @@ def arch_16_find_cylinder_radius_given_curved_surface_area(r: random.Random) -> 
             {"step": "Formula: r = Curved SA / (2πh)", "marks": 1},
             {"step": f"Answer: {radius} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: r = Curved SA / (2πh)", "marks": 1},
+            {"step": f"Answer: {radius} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Formula: $\\text{Curved SA} = 2\\pi r h$.",
             f"Divide curved area by $2\\pi h = 2 \\times \\pi \\times {h}$.",
@@ -779,6 +854,11 @@ def arch_17_paint_coverage_calculation_for_rectangular_room_or_box(r: random.Ran
             {"step": f"Divide by coverage: {wall_area} / {coverage_per_litre}", "marks": 1},
             {"step": f"Round up to whole tins: {litres_needed}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Area of 4 walls: 2lh + 2bh = {wall_area} m²", "marks": 1},
+            {"step": f"Divide by coverage: {wall_area} / {coverage_per_litre}", "marks": 1},
+            {"step": f"Round up to whole tins: {litres_needed}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Calculate only the 4 vertical walls: $2lh + 2bh$ (exclude floor and ceiling).",
             f"Wall area: ${2*l*h} + ${2*b*h} = {wall_area}\\text{{ m}}^2$.",
@@ -822,6 +902,10 @@ def arch_18_paint_coverage_calculation_for_cylindrical_water_tank(r: random.Rand
             {"step": "Formula: SA = πr² + 2πrh (exclude ground contact base)", "marks": 1},
             {"step": f"Answer: {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: SA = πr² + 2πrh (exclude ground contact base)", "marks": 1},
+            {"step": f"Answer: {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "The tank rests on the ground, so only paint 1 circular top lid plus the curved side.",
             f"Top lid: $\\pi \\times {radius}^2 = {radius**2}\\pi$.",
@@ -908,9 +992,13 @@ def arch_20_surface_area_scaling_effect_factor_k(r: random.Random) -> Dict[str, 
             {"step": f"Scale factor for area: k² = {k}² = {k**2}", "marks": 1},
             {"step": f"Multiply: {k**2} × {orig_sa} = {new_sa}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Scale factor for area: k² = {k}² = {k**2}", "marks": 1},
+            {"step": f"Multiply: {k**2} × {orig_sa} = {new_sa}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Square the scale factor: $k^2 = {k}^2 = {k**2}$.",
-            f"Multiply the original area by ${k**2}$: ${orig_sa} \\times {k**2} = {new_sa}$.",
+            'Recall the governing rule, relationship, or classification for surface area scaling effect factor k and write out the setup step.',
             f"The new surface area is {new_sa} cm².",
         ],
         "misconception_tags": ["scaled_surface_area_by_k_instead_of_k_squared"],
@@ -947,9 +1035,13 @@ def arch_21_surface_area_of_t_net_unfolded_cube(r: random.Random) -> Dict[str, A
             {"step": f"Area of 1 square: {s**2}", "marks": 1},
             {"step": f"Total area of 6 squares: {total_sa}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Area of 1 square: {s**2}", "marks": 1},
+            {"step": f"Total area of 6 squares: {total_sa}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Find the area of one square face: ${s} \\times {s} = {s**2}\\text{{ cm}}^2$.",
-            f"Multiply by 6 to find the total net area: $6 \\times {s**2} = {total_sa}\\text{{ cm}}^2$.",
+            'Recall the governing rule, relationship, or classification for surface area of t net unfolded cube and write out the setup step.',
         ],
         "misconception_tags": ["net_face_count_error"],
     }
@@ -995,6 +1087,11 @@ def arch_22_surface_area_of_triangular_prism_net(r: random.Random) -> Dict[str, 
             {"step": f"Area of 3 rectangles: {16 * prism_l}", "marks": 1},
             {"step": f"Total area: {total_sa}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Area of 2 triangles: 24", "marks": 1},
+            {"step": f"Area of 3 rectangles: {16 * prism_l}", "marks": 1},
+            {"step": f"Total area: {total_sa}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Sum the area of all 5 parts of the net: 2 triangles and 3 rectangles.",
             f"Triangles: 24 cm². Rectangles: $(6 + 5 + 5) \\times {prism_l} = {16 * prism_l}\\text{{ cm}}^2$.",
@@ -1043,6 +1140,12 @@ def arch_23_surface_area_of_cylinder_net_rectangle_plus_two_circles(r: random.Ra
             {"step": "2 Circles area = 2πr²", "marks": 1},
             {"step": f"Total area: {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Rectangle length = 2πr", "marks": 1},
+            {"step": "Rectangle area = 2πrh", "marks": 1},
+            {"step": "2 Circles area = 2πr²", "marks": 1},
+            {"step": f"Total area: {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "The length of the rectangle is the circumference of the circle: $2\\pi r$.",
             f"Rectangle area: $2\\pi \\times {radius} \\times {h} = {2*radius*h}\\pi$.",
@@ -1091,6 +1194,11 @@ def arch_24_surface_area_composite_cube_with_smaller_cube_on_top(r: random.Rando
             {"step": f"4 vertical faces of small cube: 4 × {s2}² = {4*s2**2}", "marks": 1},
             {"step": f"Total: {total_sa}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Exterior of large cube (including replaced top patch): 6 × {s1}² = {6*s1**2}", "marks": 1},
+            {"step": f"4 vertical faces of small cube: 4 × {s2}² = {4*s2**2}", "marks": 1},
+            {"step": f"Total: {total_sa}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "The top face of the small cube replaces the covered area on the large cube.",
             f"So the large cube contributes all 6 faces: $6 \\times {s1}^2 = {6*s1**2}\\text{{ cm}}^2$.",
@@ -1151,10 +1259,15 @@ def arch_25_surface_area_composite_rectangular_prism_and_triangular_roof(r: rand
             {"step": "Exposed roof area (2 gables + 2 roof slopes): 124 m²", "marks": 1},
             {"step": f"Total surface area: {total_sa} m²", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Exposed box area (floor + 4 walls): 188 m²", "marks": 1},
+            {"step": "Exposed roof area (2 gables + 2 roof slopes): 124 m²", "marks": 1},
+            {"step": f"Total surface area: {total_sa} m²", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Do NOT include the ceiling where the roof joins the box; it is an interior wall.",
-            "Box surface: floor ($60$) + 4 walls ($128$) = $188\\text{{ m}}^2$.",
-            "Roof surface: 2 triangles ($24$) + 2 roof slopes ($100$) = $124\\text{{ m}}^2$.",
+            "Box surface: floor ($60$) + 4 walls ($128$) = $188\\text{ m}^2$.",
+            "Roof surface: 2 triangles ($24$) + 2 roof slopes ($100$) = $124\\text{ m}^2$.",
             f"Total = $188 + 124 = {total_sa}\\text{{ m}}^2$.",
         ],
         "misconception_tags": ["included_internal_ceiling_in_composite_shed"],

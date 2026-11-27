@@ -115,7 +115,7 @@ def arch_03_convert_tenth_fraction_to_decimal(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Tenths means one digit after the decimal comma.",
             "tier_2": f"Write 0, followed by {n}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for convert tenth fraction to decimal, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["added_extra_leading_zero_to_tenths"]
     }
@@ -148,7 +148,7 @@ def arch_04_convert_hundredth_fraction_to_decimal(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Hundredths means two digits after the decimal comma.",
             "tier_2": f"For single-digit numbers like 4/100, write 0,04.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for convert hundredth fraction to decimal, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["omitted_placeholder_zero_in_hundredths"]
     }
@@ -181,7 +181,7 @@ def arch_05_convert_thousandth_fraction_to_decimal(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Thousandths means three digits after the decimal comma.",
             "tier_2": f"Pad with zeros if fewer than 3 digits.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for convert thousandth fraction to decimal, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["omitted_placeholder_zeros_thousandths"]
     }
@@ -215,7 +215,7 @@ def arch_06_convert_mixed_fraction_to_decimal(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": f"The whole number {w} goes before the comma.",
             "tier_2": f"The fraction {n}/100 goes after the comma.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for convert mixed fraction to decimal, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["whole_number_lost_in_decimal_conversion"]
     }
@@ -251,9 +251,9 @@ def arch_07_convert_decimal_to_common_fraction_simplified(rng: random.Random) ->
         "marks": 2,
         "learning_objective_id": "math_g7_dec_07",
         "hints": {
-            "tier_1": f"Write {num} over {denom}.",
+            "tier_1": 'Focus on the core quantities and terms linked to convert decimal to common fraction simplified within Decimals.',
             "tier_2": "Simplify top and bottom.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for convert decimal to common fraction simplified, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["unsimplified_common_fraction_from_decimal"]
     }
@@ -295,7 +295,7 @@ def arch_08_expanded_notation_to_decimal_standard_form(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Place each digit in its correct column after the decimal comma.",
             "tier_2": f"Tenths={t}, Hundredths={h}, Thousandths={th}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for expanded notation to decimal standard form, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["expanded_decimal_place_order_confusion"]
     }
@@ -329,7 +329,7 @@ def arch_09_decimal_to_expanded_fraction_form(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g7_dec_09",
         "hints": {
             "tier_1": f"Split into {u} (whole), {t}/10, and {h}/100.",
-            "tier_2": f"Write as {u} + {t}/10 + {h}/100.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for decimal to expanded fraction form and write out the setup step.',
             "tier_3": ans
         },
         "misconception_tags": ["expanded_fraction_breakdown_error"]
@@ -488,7 +488,7 @@ def arch_13_rounding_to_one_decimal_place_tenths(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": f"Look at the second digit after comma ({h}).",
             "tier_2": f"Round tenths digit {t} accordingly.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for rounding to one decimal place tenths, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["rounded_wrong_decimal_column"]
     }
@@ -529,7 +529,7 @@ def arch_14_rounding_to_two_decimal_places_hundredths(rng: random.Random) -> Dic
         "hints": {
             "tier_1": f"Look at the third digit ({th}).",
             "tier_2": f"Keep 2 digits after comma: {rounded_str}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for rounding to two decimal places hundredths, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["thousandths_rounding_error"]
     }
@@ -568,8 +568,8 @@ def arch_15_adding_decimals_same_decimal_places(rng: random.Random) -> Dict[str,
         "learning_objective_id": "math_g7_dec_15",
         "hints": {
             "tier_1": "Line up the decimal commas.",
-            "tier_2": f"Add {a_str} and {b_str}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for adding decimals same decimal places and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for adding decimals same decimal places, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["decimal_addition_carry_over_error"]
     }
@@ -606,9 +606,9 @@ def arch_16_adding_decimals_different_decimal_places_padding(rng: random.Random)
         "marks": 2,
         "learning_objective_id": "math_g7_dec_16",
         "hints": {
-            "tier_1": "Write 4,7 as 4,70.",
-            "tier_2": "Add: 4,70 + 3,25 = 7,95.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to adding decimals different decimal places padding within Decimals.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for adding decimals different decimal places padding and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for adding decimals different decimal places padding, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["misaligned_ragged_decimal_addition"]
     }
@@ -649,7 +649,7 @@ def arch_17_adding_three_decimal_numbers(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Line up commas and pad: 12,40 + 5,08 + 0,35.",
             "tier_2": "Add carefully with carry-over.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for adding three decimal numbers, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["three_decimal_carry_over_error"]
     }
@@ -687,8 +687,8 @@ def arch_18_subtracting_decimals_same_decimal_places(rng: random.Random) -> Dict
         "learning_objective_id": "math_g7_dec_18",
         "hints": {
             "tier_1": "Subtract straight down.",
-            "tier_2": "8,74 - 3,21 = 5,53.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for subtracting decimals same decimal places and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting decimals same decimal places, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["decimal_subtraction_arithmetic_error"]
     }
@@ -726,7 +726,7 @@ def arch_19_subtracting_decimals_with_borrowing(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "You cannot subtract 8 from 4. Regroup 1 tenth into 10 hundredths.",
             "tier_2": "Regroup again across the comma.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting decimals with borrowing, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["subtracted_top_from_bottom_digit"]
     }
@@ -764,9 +764,9 @@ def arch_20_subtracting_decimal_from_whole_number(rng: random.Random) -> Dict[st
         "marks": 2,
         "learning_objective_id": "math_g7_dec_20",
         "hints": {
-            "tier_1": f"Write {whole} as {whole},00.",
+            "tier_1": 'Focus on the core quantities and terms linked to subtracting decimal from whole number within Decimals.',
             "tier_2": f"Borrow from {whole} to get 00 - {dec_str[2:]}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for subtracting decimal from whole number, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["subtracted_from_zero_without_borrowing_whole"]
     }
@@ -886,8 +886,8 @@ def arch_23_multiplying_decimal_by_single_digit_whole_number(rng: random.Random)
         "learning_objective_id": "math_g7_dec_23",
         "hints": {
             "tier_1": f"Multiply as whole numbers first, then insert comma.",
-            "tier_2": f"{dec_str} * {mult} = {res_str}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for multiplying decimal by single digit whole number and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplying decimal by single digit whole number, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["decimal_comma_lost_in_multiplication"]
     }
@@ -965,9 +965,9 @@ def arch_25_dividing_decimal_by_whole_number(rng: random.Random) -> Dict[str, An
         "marks": 2,
         "learning_objective_id": "math_g7_dec_25",
         "hints": {
-            "tier_1": f"Divide {num_str} by {div}.",
+            "tier_1": 'Focus on the core quantities and terms linked to dividing decimal by whole number within Decimals.',
             "tier_2": "Keep the comma aligned.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for dividing decimal by whole number, checking units, signs, and Decimals conventions.'
         },
         "misconception_tags": ["decimal_comma_dropped_in_long_division"]
     }

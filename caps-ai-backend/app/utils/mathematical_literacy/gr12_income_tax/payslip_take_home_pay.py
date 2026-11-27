@@ -40,7 +40,7 @@ def gen_subskill_41(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Sum all four listed payroll deduction amounts."
     t2 = f"{_fmt_curr(pension)} + {_fmt_curr(uif)} + {_fmt_curr(med_aid)} + {_fmt_curr(loan)}."
-    t3 = f"Total = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_41", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -79,7 +79,7 @@ def gen_subskill_42(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Subtract deductions and income tax from gross income, then add the medical tax credit."
     t2 = f"{_fmt_curr(gross)} - {_fmt_curr(deductions)} - {_fmt_curr(tax_owed)} + {_fmt_curr(mtc)}."
-    t3 = f"Take-home pay = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_42", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -115,8 +115,8 @@ def gen_subskill_43(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans}"
     )
     t1 = "Subtract annual tax from annual income, then divide the result by 12."
-    t2 = f"{_fmt_curr(gross_taxable)} - {_fmt_curr(annual_tax)} = {_fmt_curr(net_annual)}; divide by 12."
-    t3 = f"Results: {correct_ans}."
+    t2 = f"Evaluate {_fmt_curr(gross_taxable)} - {_fmt_curr(annual_tax)} carefully and check the units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_43", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -171,8 +171,8 @@ def gen_subskill_44(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Net increase [1 Mark]: {_fmt_curr(increase)} - {_fmt_curr(total_deductions_on_inc)} = {correct_ans}"
     )
     t1 = "Calculate total deductions on the increase (25% + 7.5% + 1% = 33.5%)."
-    t2 = f"Deductions = {_fmt_curr(increase)} × 33,5% = {_fmt_curr(total_deductions_on_inc)}."
-    t3 = f"Net increase = {_fmt_curr(increase)} - {_fmt_curr(total_deductions_on_inc)} = {correct_ans}."
+    t2 = f"Evaluate Deductions = {_fmt_curr(increase)} × 33,5% carefully and check the units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_44", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard",
@@ -206,7 +206,7 @@ def gen_subskill_45(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Remember that tax brackets in South Africa are marginal, not retroactive."
     t2 = "The higher rate only applies to the extra money earned above the boundary."
-    t3 = f"Correct conclusion: {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_45", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -236,7 +236,7 @@ def gen_subskill_46(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Divide total deductions by gross salary and multiply by 100%."
     t2 = f"({_fmt_curr(total_deductions)} ÷ {_fmt_curr(gross)}) × 100."
-    t3 = f"Percentage = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_46", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"

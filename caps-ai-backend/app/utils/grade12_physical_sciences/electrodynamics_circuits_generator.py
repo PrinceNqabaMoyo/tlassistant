@@ -345,3 +345,70 @@ def generate(seed: Optional[int] = None, mode: str = "compound", **kwargs) -> Di
 
     # Default to electrodynamics / circuits
     return generate_electrodynamics(seed=seed, mode=mode, **kwargs)
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['07_ac_generator_slip_rings_and_brushes_function', '08_ac_generator_induced_emf_sinusoidal_waveform', '09_ac_generator_coil_orientation_and_induced_emf', '11_dc_generator_split_ring_commutator_function', '12_dc_generator_pulsating_direct_current_waveform', '13_comparison_ac_generator_versus_dc_generator', '14_dc_electric_motor_operating_principle_motor_effect', '16_dc_motor_split_ring_commutator_role_in_rotation', '17_comparison_electric_motor_versus_electric_generator', '18_methods_to_increase_motor_torque_and_power', '20_root_mean_square_rms_voltage_and_current_definitions', '37_graphical_analysis_terminal_voltage_vs_current_intercept_and_slope', '47_circuit_dynamics_opening_switch_effect_on_bulb_brightness'])
+_AUTO1_DOMAIN = 'Physical Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_electric_circuits = _auto1_wrap_gen(generate_electric_circuits)
+generate_electrodynamics = _auto1_wrap_gen(generate_electrodynamics)
+generate_question = _auto1_wrap_gen(generate_question)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_electric_circuits = _auto2_wrap_pedagogy(generate_electric_circuits)
+generate_electrodynamics = _auto2_wrap_pedagogy(generate_electrodynamics)
+generate_question = _auto2_wrap_pedagogy(generate_question)

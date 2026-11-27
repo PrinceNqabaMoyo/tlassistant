@@ -58,7 +58,7 @@ def arch_01_four_spheres_definitions_and_core_domains(rng: random.Random) -> Dic
         "hints": {
             "tier_1": f"What does the root of {sphere} mean?",
             "tier_2": f"It encompasses {domain}.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for four spheres definitions and core domains, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["four_earth_spheres_definitions"]
     }
@@ -100,7 +100,7 @@ def arch_02_biosphere_vertical_limits_and_photic_zone(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "What essential energy source drives photosynthesis in the upper ocean?",
             "tier_2": "Sunlight penetrates only the top 200 meters (the photic zone).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for biosphere vertical limits and photic zone, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["biosphere_marine_photic_zone_limits"]
     }
@@ -143,7 +143,7 @@ def arch_03_hydrosphere_water_distribution_oceans_vs_freshwater(rng: random.Rand
         "hints": {
             "tier_1": "Is most freshwater in rivers or locked in polar ice and groundwater?",
             "tier_2": "Over 99% of freshwater is locked in ice caps/glaciers and deep aquifers.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hydrosphere water distribution oceans vs freshwater, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["hydrosphere_freshwater_distribution"]
     }
@@ -190,7 +190,7 @@ def arch_04_atmosphere_composition_and_gravitational_envelope(rng: random.Random
         "hints": {
             "tier_1": f"Recall the proportion of {gas} in air.",
             "tier_2": f"{gas} makes up {pct} of the atmosphere.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for atmosphere composition and gravitational envelope, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["atmospheric_gas_composition_and_roles"]
     }
@@ -232,7 +232,7 @@ def arch_05_lithosphere_crust_and_upper_rigid_mantle(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Does the lithosphere include only the crust or also the upper mantle?",
             "tier_2": "It includes the entire crust plus the uppermost rigid mantle.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lithosphere crust and upper rigid mantle, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["lithosphere_crust_and_mantle_distinction"]
     }
@@ -273,7 +273,7 @@ def arch_06_earth_closed_system_for_matter_principle(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Does matter enter or leave Earth in large amounts?",
             "tier_2": "No, Earth is closed to matter, meaning atoms must be continuously recycled.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earth closed system for matter principle, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["closed_matter_system_conservation"]
     }
@@ -314,7 +314,7 @@ def arch_07_earth_open_system_for_energy_solar_flux(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Does energy enter and leave Earth?",
             "tier_2": "Yes: solar radiant energy enters, and infrared heat radiation leaves.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earth open system for energy solar flux, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["open_energy_system_flux_balance"]
     }
@@ -356,7 +356,7 @@ def arch_08_biogeochemical_cycles_conservation_of_atoms(rng: random.Random) -> D
         "hints": {
             "tier_1": "Can atoms be created or destroyed on Earth?",
             "tier_2": "No, matter is conserved and recycled across spheres.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for biogeochemical cycles conservation of atoms, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["biogeochemical_cycles_conservation_of_matter"]
     }
@@ -403,7 +403,7 @@ def arch_09_water_cycle_cross_sphere_matter_exchange(rng: random.Random) -> Dict
         "hints": {
             "tier_1": f"Where does {step} move water from and to?",
             "tier_2": f"From {from_s} to {to_s}.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for water cycle cross sphere matter exchange, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["water_cycle_sphere_interactions"]
     }
@@ -449,7 +449,7 @@ def arch_10_carbon_cycle_transfers_between_all_four_spheres(rng: random.Random) 
         "hints": {
             "tier_1": f"Where does {transfer} take carbon from, and where does it go?",
             "tier_2": f"From {from_sph} to {to_sph}.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for carbon cycle transfers between all four spheres, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["carbon_cycle_inter_sphere_transfers"]
     }
@@ -491,7 +491,7 @@ def arch_11_nitrogen_cycle_atmospheric_fixation_to_biosphere(rng: random.Random)
         "hints": {
             "tier_1": "What biological organisms fix nitrogen in soil and root nodules?",
             "tier_2": "Nitrogen-fixing bacteria (and lightning).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for nitrogen cycle atmospheric fixation to biosphere, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["nitrogen_fixation_biological_mechanism"]
     }
@@ -532,7 +532,7 @@ def arch_12_phosphorus_cycle_sedimentary_rock_to_living_cells(rng: random.Random
         "hints": {
             "tier_1": "Does phosphorus exist as a common gas in the atmosphere?",
             "tier_2": "No, it has no atmospheric phase; it is stored in sedimentary rocks.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for phosphorus cycle sedimentary rock to living cells, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["phosphorus_cycle_sedimentary_no_gas"]
     }
@@ -574,7 +574,7 @@ def arch_13_lithosphere_hydrosphere_river_weathering_erosion(rng: random.Random)
         "hints": {
             "tier_1": "How does flowing water shape rock canyons?",
             "tier_2": "Through hydraulic action, abrasion, and erosion.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lithosphere hydrosphere river weathering erosion, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["lithosphere_hydrosphere_erosion_weathering"]
     }
@@ -617,7 +617,7 @@ def arch_14_lithosphere_hydrosphere_groundwater_karst_cave_formation(rng: random
         "hints": {
             "tier_1": "What acid dissolves limestone underground?",
             "tier_2": "Weak carbonic acid formed from rainwater and carbon dioxide.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lithosphere hydrosphere groundwater karst cave formation, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["karst_topography_carbonic_acid_dissolution"]
     }
@@ -658,7 +658,7 @@ def arch_15_lithosphere_atmosphere_volcanic_gas_injection(rng: random.Random) ->
         "hints": {
             "tier_1": "What gases erupt from volcanoes (steam, CO2, sulfur)?",
             "tier_2": "Water vapor, carbon dioxide, sulfur dioxide, and nitrogen.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lithosphere atmosphere volcanic gas injection, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["volcanic_outgassing_atmospheric_evolution"]
     }
@@ -700,7 +700,7 @@ def arch_16_lithosphere_atmosphere_aeolian_wind_erosion_dust_transport(rng: rand
         "hints": {
             "tier_1": "What nutrients does desert dust carry to oceans and forests?",
             "tier_2": "Iron and phosphorus that fertilize phytoplankton and soil.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lithosphere atmosphere aeolian wind erosion dust transport, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["aeolian_dust_nutrient_fertilization"]
     }
@@ -714,9 +714,9 @@ def arch_17_lithosphere_biosphere_pedogenesis_soil_formation(rng: random.Random)
     correct = "Lichens and plant roots secrete organic acids that chemically break down rock, while decaying organic matter (humus) and burrowing earthworms enrich the mineral fragments with nutrients, aerating the soil structure."
     options = [
         correct,
-        "Animals drop rocks from tree branches to crush boulders into fine dust.",
-        "Soil is produced exclusively by artificial fertilizers manufactured in factories.",
-        "Earthworms melt stone into molten magma that cools into fertile topsoil."
+        "Animals drop large rocks from tree branches to crush surface boulders into fine mineral dust.",
+        "Soil is produced exclusively by synthetic chemical fertilizers manufactured in industrial factories.",
+        "Burrowing earthworms melt granite stone into molten magma that cools into fertile topsoil."
     ]
     rng.shuffle(options)
     sol = (
@@ -741,7 +741,7 @@ def arch_17_lithosphere_biosphere_pedogenesis_soil_formation(rng: random.Random)
         "hints": {
             "tier_1": "How do plants and lichens help make soil from rock?",
             "tier_2": "Organic acids break down minerals, and decaying tissues form humus.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lithosphere biosphere pedogenesis soil formation, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["pedogenesis_soil_formation_biological_weathering"]
     }
@@ -759,9 +759,9 @@ def arch_18_lithosphere_biosphere_fossil_fuel_formation_coal_oil(rng: random.Ran
     correct = f"Originated from {precursor}; under {env}, heat and extreme pressure over millions of years compressed the organic carbon into {fuel}."
     options = [
         correct,
-        "Originated from volcanic lava that absorbed sunlight during dinosaur times.",
-        "Originated from iron meteorites that crashed into polar ice sheets.",
-        "Originated from lightning strikes that solidified ocean salt into black rock."
+        "Originated from molten volcanic lava that absorbed solar radiation during prehistoric dinosaur eras.",
+        "Originated from iron-rich meteorites that crashed into polar continental ice sheets.",
+        "Originated from intense lightning strikes that solidified ocean salt into black carbon rock."
     ]
     rng.shuffle(options)
     sol = (
@@ -786,7 +786,7 @@ def arch_18_lithosphere_biosphere_fossil_fuel_formation_coal_oil(rng: random.Ran
         "hints": {
             "tier_1": f"What ancient living things formed {fuel}?",
             "tier_2": f"Formed from {precursor[:35]} under heat and pressure.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lithosphere biosphere fossil fuel formation coal oil, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["fossil_fuel_formation_biosphere_origin"]
     }
@@ -800,9 +800,9 @@ def arch_19_hydrosphere_atmosphere_evaporation_precipitation_dynamics(rng: rando
     correct = "Solar radiation heats the ocean surface, causing evaporation that transfers both water vapor and latent heat into the atmosphere; when water vapor condenses into clouds, latent heat is released, powering storm winds."
     options = [
         correct,
-        "The atmosphere pumps cold liquid nitrogen into the oceans to freeze tropical fish.",
-        "Ocean waves push the atmosphere upward, creating a permanent vacuum above continents.",
-        "Clouds absorb all magnetic energy from Earth's core and convert it into lightning."
+        "The atmosphere pumps cold liquid nitrogen into the oceans to freeze surface tropical waters.",
+        "Ocean waves push the atmosphere upward, creating a permanent low-pressure vacuum above continents.",
+        "Clouds absorb magnetic energy from Earth's outer core and convert it into atmospheric lightning."
     ]
     rng.shuffle(options)
     sol = (
@@ -827,7 +827,7 @@ def arch_19_hydrosphere_atmosphere_evaporation_precipitation_dynamics(rng: rando
         "hints": {
             "tier_1": "What heat energy does water vapor release when it condenses into clouds?",
             "tier_2": "Latent heat, which powers atmospheric winds and storms.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hydrosphere atmosphere evaporation precipitation dynamics, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["latent_heat_hydrosphere_atmosphere_dynamics"]
     }
@@ -842,9 +842,9 @@ def arch_20_hydrosphere_atmosphere_ocean_currents_climate_regulation(rng: random
     correct = "The warm Agulhas Current warms the overlying air and increases evaporation, producing humid subtropical weather and high summer rainfall on the east coast, while the cold Benguela Current chills the air, causing atmospheric stability and arid desert conditions on the west coast."
     options = [
         correct,
-        "Both currents pump boiling steam into the atmosphere, causing permanent hurricanes across the entire country.",
-        "The Benguela current causes daily blizzards of snow across Durban and Cape Town.",
-        "Ocean currents have zero effect on atmospheric temperatures or rainfall."
+        "Both ocean currents pump boiling steam into the atmosphere, causing permanent hurricanes across the entire country.",
+        "The cold Benguela Current causes daily blizzards of snow across both Durban and Cape Town.",
+        "Ocean currents have zero measurable effect on coastal atmospheric temperatures or regional rainfall."
     ]
     rng.shuffle(options)
     sol = (
@@ -869,7 +869,7 @@ def arch_20_hydrosphere_atmosphere_ocean_currents_climate_regulation(rng: random
         "hints": {
             "tier_1": "What climate does the warm Agulhas current create vs the cold Benguela current?",
             "tier_2": "Agulhas brings humid warm rain (east); Benguela brings cold arid conditions (west).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hydrosphere atmosphere ocean currents climate regulation, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["ocean_currents_coastal_climate_impact"]
     }
@@ -910,7 +910,7 @@ def arch_21_hydrosphere_biosphere_aquatic_habitats_and_hydration(rng: random.Ran
         "hints": {
             "tier_1": "Does ice float or sink?",
             "tier_2": "Ice floats because it is less dense, insulating the liquid water below.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hydrosphere biosphere aquatic habitats and hydration, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["water_density_anomaly_aquatic_survival"]
     }
@@ -952,7 +952,7 @@ def arch_22_hydrosphere_biosphere_transpiration_leaf_water_loss(rng: random.Rand
         "hints": {
             "tier_1": "What does transpiration add to the atmosphere?",
             "tier_2": "Water vapor, which forms clouds and generates rainfall.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hydrosphere biosphere transpiration leaf water loss, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["transpiration_evapotranspiration_rainfall"]
     }
@@ -994,7 +994,7 @@ def arch_23_atmosphere_biosphere_photosynthesis_and_respiration(rng: random.Rand
         "hints": {
             "tier_1": "What gas does photosynthesis take in and release? What about respiration?",
             "tier_2": "Photosynthesis takes CO2 and releases O2; respiration takes O2 and releases CO2.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for atmosphere biosphere photosynthesis and respiration, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["photosynthesis_respiration_gas_exchange_balance"]
     }
@@ -1035,7 +1035,7 @@ def arch_24_atmosphere_biosphere_stratospheric_ozone_dna_shield(rng: random.Rand
         "hints": {
             "tier_1": "What dangerous rays from the Sun does the ozone layer absorb?",
             "tier_2": "Ultraviolet (UV) radiation that damages DNA.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for atmosphere biosphere stratospheric ozone dna shield, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["ozone_shield_uv_dna_protection"]
     }
@@ -1050,9 +1050,9 @@ def arch_25_atmosphere_biosphere_greenhouse_effect_temperature_stability(rng: ra
     correct = "It absorbs longwave infrared thermal radiation emitted by Earth's warmed surface and re-radiates it in all directions, maintaining an average global temperature of +15 °C rather than a frozen -18 °C."
     options = [
         correct,
-        "It creates nuclear explosions in the clouds that heat the ground directly.",
-        "It reflects all incoming visible sunlight away into space to keep Earth cool.",
-        "It stops all wind from blowing so heat cannot escape across the equator."
+        "It creates continuous nuclear explosions in the clouds that warm the planetary surface directly.",
+        "It reflects 100% of incoming visible sunlight back into outer space to keep Earth uniformly cool.",
+        "It stops all atmospheric wind from blowing so thermal energy cannot escape across the equator."
     ]
     rng.shuffle(options)
     sol = (
@@ -1077,7 +1077,7 @@ def arch_25_atmosphere_biosphere_greenhouse_effect_temperature_stability(rng: ra
         "hints": {
             "tier_1": "What would Earth's temperature be without the natural greenhouse effect?",
             "tier_2": "About -18 °C (frozen); natural greenhouse gases keep it at a comfortable +15 °C.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for atmosphere biosphere greenhouse effect temperature stability, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["natural_greenhouse_effect_temperature_regulation"]
     }

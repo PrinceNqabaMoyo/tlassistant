@@ -267,7 +267,7 @@ def build_27_empirical_formula_from_combustion_or_synthesis_masses(r: random.Ran
         r, "27_empirical_formula_from_combustion_or_synthesis_masses", 27, prompt, ans, sol, 4,
         ["subtraction_error_in_synthesis_masses", "ratio_miscalculation"],
         [{"step": 1, "criterion": f"Mass of nonmetal = {_fmt(m_nm)} g", "marks": 1}, {"step": 2, "criterion": "Moles of both elements calculated", "marks": 1}, {"step": 3, "criterion": "Simplest mole ratio 1:1", "marks": 1}, {"step": 4, "criterion": f"Empirical formula ${p['formula']}$", "marks": 1}],
-        {"tier_1": "Subtract the metal mass from the product mass to find the mass of oxygen reacted.", "tier_2": "Calculate moles for both metal and oxygen using n = m/M.", "tier_3": ans},
+        {"tier_1": "Subtract the metal mass from the product mass to find the mass of oxygen reacted.", "tier_2": "Calculate moles for both metal and oxygen using n = m/M.", "tier_3": "Divide both mole values by the smallest mole count to obtain the simplest whole-number ratio."},
     )
 
 
@@ -362,7 +362,7 @@ def build_30_molar_gas_volume_at_stp_volume_to_moles(r: random.Random) -> Dict[s
         r, "30_molar_gas_volume_at_stp_volume_to_moles", 30, prompt, ans, sol, 3,
         ["forgot_stp_molar_volume_22_4"],
         [{"step": 1, "criterion": "State Vm = 22,4 dm^3/mol", "marks": 1}, {"step": 2, "criterion": "Formula: n = V / Vm", "marks": 1}, {"step": 3, "criterion": f"Answer n = {_fmt(n)} mol", "marks": 1}],
-        {"tier_1": "Recall that 1 mole of any gas occupies 22,4 dm^3 at STP.", "tier_2": "Use formula n = V / Vm where Vm = 22,4 dm^3/mol.", "tier_3": ans},
+        {"tier_1": "Recall that 1 mole of any gas occupies 22,4 dm^3 at STP.", "tier_2": "Use formula n = V / Vm where Vm = 22,4 dm^3/mol.", "tier_3": "Divide the given gas volume in dm^3 by 22,4 to obtain moles (mol)."},
     )
 
 
@@ -386,7 +386,7 @@ def build_31_molar_gas_volume_at_stp_moles_to_volume(r: random.Random) -> Dict[s
         r, "31_molar_gas_volume_at_stp_moles_to_volume", 31, prompt, ans, sol, 2,
         ["inverted_gas_volume_formula"],
         [{"step": 1, "criterion": "Formula V = n * Vm", "marks": 1}, {"step": 2, "criterion": f"Answer V = {_fmt(v_dm3)} dm^3", "marks": 1}],
-        {"tier_1": "Multiply moles by the molar gas volume at STP.", "tier_2": "V = n * 22,4 dm^3.", "tier_3": ans},
+        {"tier_1": "Multiply moles by the molar gas volume at STP.", "tier_2": "Apply V = n * 22,4 dm^3/mol using the given moles.", "tier_3": "Evaluate n * 22,4 and express the gas volume at STP in dm^3."},
     )
 
 
@@ -418,7 +418,7 @@ def build_32_gas_volume_at_stp_from_mass(r: random.Random) -> Dict[str, Any]:
         r, "32_gas_volume_at_stp_from_mass", 32, prompt, ans, sol, 3,
         ["skipped_mole_conversion_in_gas_calc"],
         [{"step": 1, "criterion": f"Calculate n = m/M = {_fmt(n)} mol", "marks": 1}, {"step": 2, "criterion": "Formula V = n * Vm", "marks": 1}, {"step": 3, "criterion": f"Answer V = {_fmt(v_dm3)} dm^3", "marks": 1}],
-        {"tier_1": "Convert mass to moles using n = m/M first.", "tier_2": "Multiply moles by 22,4 dm^3/mol to find volume at STP.", "tier_3": ans},
+        {"tier_1": "Convert mass to moles using n = m/M first.", "tier_2": "Multiply moles by 22,4 dm^3/mol to find volume at STP.", "tier_3": "Evaluate n * 22,4 and express the STP gas volume in dm^3."},
     )
 
 
@@ -449,7 +449,7 @@ def build_33_mass_of_gas_at_stp_from_volume(r: random.Random) -> Dict[str, Any]:
         r, "33_mass_of_gas_at_stp_from_volume", 33, prompt, ans, sol, 3,
         ["forgot_to_multiply_moles_by_molar_mass"],
         [{"step": 1, "criterion": f"Calculate n = V/Vm = {_fmt(n)} mol", "marks": 1}, {"step": 2, "criterion": "Formula m = n * M", "marks": 1}, {"step": 3, "criterion": f"Answer m = {_fmt(m)} g", "marks": 1}],
-        {"tier_1": "Divide volume by 22,4 dm^3/mol to obtain moles.", "tier_2": "Multiply moles by molar mass M to obtain mass in grams.", "tier_3": ans},
+        {"tier_1": "Divide volume by 22,4 dm^3/mol to obtain moles.", "tier_2": "Multiply moles by molar mass M to obtain mass in grams.", "tier_3": "Evaluate (V / 22,4) * M and express the gas mass in grams (g)."},
     )
 
 
@@ -475,7 +475,7 @@ def build_34_unit_conversions_for_gas_volume_cm3_to_dm3(r: random.Random) -> Dic
         r, "34_unit_conversions_for_gas_volume_cm3_to_dm3", 34, prompt, ans, sol, 3,
         ["failed_cm3_to_dm3_conversion"],
         [{"step": 1, "criterion": f"Convert to {_fmt(v_dm3, 3)} dm^3 (divide by 1000)", "marks": 1}, {"step": 2, "criterion": "Formula n = V / Vm", "marks": 1}, {"step": 3, "criterion": f"Answer n = {_fmt(n, 4)} mol", "marks": 1}],
-        {"tier_1": "1 dm^3 = 1000 cm^3, so divide cm^3 by 1000 to convert to dm^3.", "tier_2": "Then use n = V / 22,4 dm^3/mol.", "tier_3": ans},
+        {"tier_1": "1 dm^3 = 1000 cm^3, so divide cm^3 by 1000 to convert to dm^3.", "tier_2": "Then use n = V / 22,4 dm^3/mol.", "tier_3": "Divide the converted volume in dm^3 by 22,4 to express moles (mol)."},
     )
 
 
@@ -502,7 +502,7 @@ def build_35_concentration_of_solution_moles_and_volume(r: random.Random) -> Dic
         r, "35_concentration_of_solution_moles_and_volume", 35, prompt, ans, sol, 3,
         ["forgot_to_convert_cm3_to_dm3_in_concentration"],
         [{"step": 1, "criterion": f"Convert V = {_fmt(v_dm3)} dm^3", "marks": 1}, {"step": 2, "criterion": "Formula c = n / V", "marks": 1}, {"step": 3, "criterion": f"Concentration c = {_fmt(c)} mol/dm^3", "marks": 1}],
-        {"tier_1": "Volume must always be in dm^3 when calculating molar concentration.", "tier_2": "Divide cm^3 by 1000 to get dm^3, then apply c = n / V.", "tier_3": ans},
+        {"tier_1": "Volume must always be in dm^3 when calculating molar concentration.", "tier_2": "Divide cm^3 by 1000 to get dm^3, then apply c = n / V.", "tier_3": "Evaluate n / V and express the molar concentration in mol*dm^-3."},
     )
 
 
@@ -539,7 +539,7 @@ def build_36_concentration_of_solution_mass_molar_mass_volume(r: random.Random) 
         r, "36_concentration_of_solution_mass_molar_mass_volume", 36, prompt, ans, sol, 3,
         ["forgot_to_convert_cm3_to_dm3_in_concentration", "confused_moles_and_mass"],
         [{"step": 1, "criterion": f"Calculate n = m/M = {_fmt(n)} mol", "marks": 1}, {"step": 2, "criterion": f"Convert V = {_fmt(v_dm3)} dm^3", "marks": 1}, {"step": 3, "criterion": f"Answer c = {_fmt(c)} mol/dm^3", "marks": 1}],
-        {"tier_1": "Calculate moles using n = m/M, then convert volume to dm^3.", "tier_2": "Use c = n / V or c = m / (M * V).", "tier_3": ans},
+        {"tier_1": "Calculate moles using n = m/M, then convert volume to dm^3.", "tier_2": "Use c = n / V or c = m / (M * V).", "tier_3": "Evaluate m / (M * V) with V in dm^3 and express concentration in mol*dm^-3."},
     )
 
 
@@ -578,7 +578,7 @@ def build_37_mass_of_solute_required_for_standard_solution(r: random.Random) -> 
         r, "37_mass_of_solute_required_for_standard_solution", 37, prompt, ans, sol, 4,
         ["standard_solution_mass_formula_inversion"],
         [{"step": 1, "criterion": "Definition: solution of known concentration", "marks": 1}, {"step": 2, "criterion": f"Convert V = {_fmt(v_dm3)} dm^3", "marks": 1}, {"step": 3, "criterion": "Formula m = c * M * V", "marks": 1}, {"step": 4, "criterion": f"Answer m = {_fmt(m)} g", "marks": 1}],
-        {"tier_1": "Rearrange c = m / (M * V) to solve for mass: m = c * M * V.", "tier_2": "Ensure volume is in dm^3 by dividing cm^3 by 1000.", "tier_3": ans},
+        {"tier_1": "Rearrange c = m / (M * V) to solve for mass: m = c * M * V.", "tier_2": "Ensure volume is in dm^3 by dividing cm^3 by 1000.", "tier_3": "Multiply concentration c, molar mass M, and volume V (in dm^3) to get mass in grams (g)."},
     )
 
 
@@ -606,7 +606,7 @@ def build_38_dilution_of_standard_solutions_c1v1_c2v2(r: random.Random) -> Dict[
         r, "38_dilution_of_standard_solutions_c1v1_c2v2", 38, prompt, ans, sol, 3,
         ["inversion_of_dilution_formula"],
         [{"step": 1, "criterion": "Dilution principle c1V1 = c2V2", "marks": 1}, {"step": 2, "criterion": "Substitution of values", "marks": 1}, {"step": 3, "criterion": f"Answer V1 = {_fmt(v1_cm3)} cm^3", "marks": 1}],
-        {"tier_1": "Use the dilution equation c1 * V1 = c2 * V2.", "tier_2": "Solve for V1 = (c2 * V2) / c1.", "tier_3": ans},
+        {"tier_1": "Use the dilution equation c1 * V1 = c2 * V2.", "tier_2": "Solve for V1 = (c2 * V2) / c1.", "tier_3": "Evaluate (c2 * V2) / c1 and express the stock solution volume in cm^3."},
     )
 
 
@@ -678,7 +678,7 @@ def build_40_stoichiometric_mass_mass_calculations_basic(r: random.Random) -> Di
         r, "40_stoichiometric_mass_mass_calculations_basic", 40, prompt, ans, sol, 3,
         ["direct_mass_ratio_misconception"],
         [{"step": 1, "criterion": f"Calculate n(Mg) = {_fmt(n_mg)} mol", "marks": 1}, {"step": 2, "criterion": "Mole ratio 1:1 applied", "marks": 1}, {"step": 3, "criterion": f"Mass of MgO = {_fmt(m_mgo)} g", "marks": 1}],
-        {"tier_1": "Never use masses directly in chemical equations; convert mass to moles first.", "tier_2": "Apply mole ratio, then multiply moles of product by product molar mass.", "tier_3": ans},
+        {"tier_1": "Never use masses directly in chemical equations; convert mass to moles first.", "tier_2": "Apply mole ratio, then multiply moles of product by product molar mass.", "tier_3": "Evaluate n(product) * M(product) and express the product mass in grams (g)."},
     )
 
 
@@ -759,7 +759,7 @@ def build_42_stoichiometric_mass_to_gas_volume_at_stp(r: random.Random) -> Dict[
         r, "42_stoichiometric_mass_to_gas_volume_at_stp", 42, prompt, ans, sol, 4,
         ["gas_volume_unit_conversion_error", "forgot_stp_molar_volume_22_4"],
         [{"step": 1, "criterion": f"Calculate n(Mg) = {_fmt(n_mg, 4)} mol", "marks": 1}, {"step": 2, "criterion": "Mole ratio 1:1 applied", "marks": 1}, {"step": 3, "criterion": f"Calculate V in dm^3 = {_fmt(v_h2_dm3, 3)} dm^3", "marks": 1}, {"step": 4, "criterion": f"Convert to cm^3 = {_fmt(v_h2_cm3)} cm^3", "marks": 1}],
-        {"tier_1": "Calculate moles of Mg, use 1:1 mole ratio for H2, then multiply by 22,4 dm^3/mol.", "tier_2": "Remember to multiply by 1000 to convert dm^3 to cm^3.", "tier_3": ans},
+        {"tier_1": "Calculate moles of Mg, use 1:1 mole ratio for H2, then multiply by 22,4 dm^3/mol.", "tier_2": "Remember to multiply by 1000 to convert dm^3 to cm^3.", "tier_3": "Evaluate n(H2) * 22,4 * 1000 and express the STP gas volume in cm^3."},
         svg=svg,
     )
 
@@ -798,7 +798,7 @@ def build_43_stoichiometric_solution_volume_to_mass(r: random.Random) -> Dict[st
         r, "43_stoichiometric_solution_volume_to_mass", 43, prompt, ans, sol, 3,
         ["stoichiometric_ratio_inversion"],
         [{"step": 1, "criterion": f"Calculate n(HCl) = {_fmt(n_hcl, 4)} mol", "marks": 1}, {"step": 2, "criterion": f"Mole ratio 1:2 -> n(Zn) = {_fmt(n_zn, 4)} mol", "marks": 1}, {"step": 3, "criterion": f"Mass of Zn = {_fmt(m_zn)} g", "marks": 1}],
-        {"tier_1": "Calculate moles of acid using n = c * V.", "tier_2": "Note the 1:2 ratio: moles of Zn is half the moles of HCl.", "tier_3": ans},
+        {"tier_1": "Calculate moles of acid using n = c * V.", "tier_2": "Note the 1:2 ratio: moles of Zn is half the moles of HCl.", "tier_3": "Multiply n(Zn) by the molar mass of zinc (65 g/mol) to find mass in grams (g)."},
     )
 
 
@@ -831,7 +831,7 @@ def build_44_stoichiometric_solution_neutralisation_titration(r: random.Random) 
         r, "44_stoichiometric_solution_neutralisation_titration", 44, prompt, ans, sol, 3,
         ["titration_formula_acid_base_inversion"],
         [{"step": 1, "criterion": "Formula caVa/cbVb = na/nb", "marks": 1}, {"step": 2, "criterion": "Correct substitution of known values", "marks": 1}, {"step": 3, "criterion": f"Answer ca = {_fmt(c_acid)} mol/dm^3", "marks": 1}],
-        {"tier_1": "Use the formula (ca * Va) / (cb * Vb) = na / nb.", "tier_2": "Because the mole ratio is 1:1, ca = (cb * Vb) / Va.", "tier_3": ans},
+        {"tier_1": "Use the formula (ca * Va) / (cb * Vb) = na / nb.", "tier_2": "Because the mole ratio is 1:1, ca = (cb * Vb) / Va.", "tier_3": "Evaluate (cb * Vb) / Va and express the acid concentration in mol*dm^-3."},
         svg=svg,
     )
 
@@ -876,7 +876,7 @@ def build_45_limiting_reactant_determination_from_initial_moles(r: random.Random
         r, "45_limiting_reactant_determination_from_initial_moles", 45, prompt, ans, sol, 3,
         ["limiting_reactant_determined_by_smaller_mass_or_moles_alone"],
         [{"step": 1, "criterion": "Definition of limiting reactant", "marks": 1}, {"step": 2, "criterion": "Mole ratio comparison shown", "marks": 1}, {"step": 3, "criterion": f"Identified limiting reactant: {p['limiting']}", "marks": 1}],
-        {"tier_1": "The limiting reactant is NOT simply the one with fewer moles; compare required moles using the balanced equation.", "tier_2": "Divide each reactant's moles by its stoichiometric coefficient; the smaller value is limiting.", "tier_3": ans},
+        {"tier_1": "The limiting reactant is NOT simply the one with fewer moles; compare required moles using the balanced equation.", "tier_2": "Divide each reactant's moles by its stoichiometric coefficient; the smaller value is limiting.", "tier_3": "Compare the available mole ratio to the balanced stoichiometric ratio to identify which reactant runs out first."},
     )
 
 
@@ -980,7 +980,7 @@ def build_47_mass_of_excess_reactant_remaining_unreacted(r: random.Random) -> Di
         r, "47_mass_of_excess_reactant_remaining_unreacted", 47, prompt, ans, sol, 4,
         ["excess_reactant_mass_subtraction_before_moles"],
         [{"step": 1, "criterion": "Identified excess reactant as O2", "marks": 1}, {"step": 2, "criterion": f"Moles reacted = {_fmt(n_o2_used)} mol", "marks": 1}, {"step": 3, "criterion": f"Moles remaining = {_fmt(n_o2_excess)} mol", "marks": 1}, {"step": 4, "criterion": f"Mass remaining = {_fmt(m_o2_excess)} g", "marks": 1}],
-        {"tier_1": "Determine how many moles of the excess reactant are actually used up by the limiting reactant.", "tier_2": "Subtract used moles from initial moles, then multiply by molar mass.", "tier_3": ans},
+        {"tier_1": "Determine how many moles of the excess reactant are actually used up by the limiting reactant.", "tier_2": "Subtract used moles from initial moles, then multiply by molar mass.", "tier_3": "Evaluate (n_initial - n_used) * M(excess) and express the remaining mass in grams (g)."},
     )
 
 
@@ -1014,7 +1014,7 @@ def build_48_theoretical_yield_and_actual_yield_percentage(r: random.Random) -> 
         r, "48_theoretical_yield_and_actual_yield_percentage", 48, prompt, ans, sol, 4,
         ["inverting_percentage_yield_formula"],
         [{"step": 1, "criterion": "Definition of percentage yield", "marks": 1}, {"step": 2, "criterion": f"Calculation giving {_fmt(pct_yield)}%", "marks": 2}, {"step": 3, "criterion": "Two valid practical reasons for yield loss", "marks": 1}],
-        {"tier_1": "Percentage yield = (actual yield / theoretical yield) * 100%.", "tier_2": "Actual yield is what was weighed in the lab; theoretical is what stoichiometry predicted.", "tier_3": ans},
+        {"tier_1": "Percentage yield = (actual yield / theoretical yield) * 100%.", "tier_2": "Actual yield is what was weighed in the lab; theoretical is what stoichiometry predicted.", "tier_3": "Divide actual yield by theoretical yield, then multiply by 100 (%)."},
     )
 
 
@@ -1057,7 +1057,7 @@ def build_49_percentage_purity_of_impure_reactant_sample(r: random.Random) -> Di
         r, "49_percentage_purity_of_impure_reactant_sample", 49, prompt, ans, sol, 4,
         ["percentage_purity_inverted_ratio", "used_impure_sample_mass_in_mole_formula"],
         [{"step": 1, "criterion": f"Calculate n(CO2) = {_fmt(n_co2)} mol", "marks": 1}, {"step": 2, "criterion": f"Pure mass = {_fmt(m_pure_caco3)} g", "marks": 1}, {"step": 3, "criterion": "Formula % purity = (m_pure / m_sample) * 100%", "marks": 1}, {"step": 4, "criterion": f"Answer % purity = {_fmt(actual_purity)}%", "marks": 1}],
-        {"tier_1": "Never calculate moles using the impure sample mass; find moles of pure reactant from the gas product.", "tier_2": "% purity = (mass of pure substance / total mass of impure sample) * 100%.", "tier_3": ans},
+        {"tier_1": "Never calculate moles using the impure sample mass; find moles of pure reactant from the gas product.", "tier_2": "% purity = (mass of pure substance / total mass of impure sample) * 100%.", "tier_3": "Evaluate (m_pure / m_impure) * 100 and express percentage purity (%)."},
     )
 
 

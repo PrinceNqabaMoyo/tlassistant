@@ -64,7 +64,7 @@ def _gen_bank_acc_types_comparison_savings_cheque_fixed(r: random.Random) -> Dic
     hints = {
         "tier_1": "Consider whether the funds need to be locked away for interest, used for daily transactions, or saved informally.",
         "tier_2": "Fixed deposits lock money away; cheque accounts handle regular salaries and debit orders; savings accounts offer flexible deposits.",
-        "tier_3": f"For this scenario, the most suitable choice is the {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q(
         "bank_acc_types_comparison_savings_cheque_fixed",
@@ -116,7 +116,7 @@ def _gen_bank_acc_fica_requirements_verification(r: random.Random) -> Dict[str, 
     hints = {
         "tier_1": "FICA requires proof of who you are, where you live, and where your money comes from.",
         "tier_2": "The client has provided proof of identity and proof of employment, but not where they reside.",
-        "tier_3": f"The client must provide a {ans_str} (e.g. a water or electricity bill)."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q(
         "bank_acc_fica_requirements_verification",
@@ -160,7 +160,7 @@ def _gen_bank_acc_debit_vs_credit_card_mechanics(r: random.Random) -> Dict[str, 
     hints = {
         "tier_1": "Think about whose money is being spent at the exact moment the card is swiped.",
         "tier_2": "A debit card spends money already in your bank account; a credit card borrows money from the bank.",
-        "tier_3": f"The correct answer states: {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q(
         "bank_acc_debit_vs_credit_card_mechanics",
@@ -205,7 +205,7 @@ def _gen_bank_acc_overdraft_facility_interest_cost(r: random.Random) -> Dict[str
     hints = {
         "tier_1": f"The annual interest rate is {_fmt(annual_rate)}%, but the funds were overdrawn for only {days} days.",
         "tier_2": f"Calculate: {overdraft_amt} × ({annual_rate}/100) × ({days}/365).",
-        "tier_3": f"{overdraft_amt} × {annual_rate/100:.4f} × {days/365:.4f} = {interest_val:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_acc_overdraft_facility_interest_cost", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -246,7 +246,7 @@ def _gen_bank_acc_stop_order_vs_debit_order(r: random.Random) -> Dict[str, Any]:
     hints = {
         "tier_1": "Consider who initiates the deduction: the third-party company or your own bank.",
         "tier_2": "A third party collects via debit order; you instruct your bank directly via stop order.",
-        "tier_3": f"The correct definition is: {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q(
         "bank_acc_stop_order_vs_debit_order",
@@ -287,7 +287,7 @@ def _gen_bank_acc_notice_deposit_penalty_terms(r: random.Random) -> Dict[str, An
     hints = {
         "tier_1": f"Find {_fmt(penalty_pct)}% of the total amount of {_fmt_curr(deposit_val)}.",
         "tier_2": f"Multiply {deposit_val} by {penalty_pct / 100}.",
-        "tier_3": f"{deposit_val} × {penalty_pct / 100} = {penalty_fee:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_acc_notice_deposit_penalty_terms", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -335,7 +335,7 @@ def _gen_bank_acc_atms_branch_electronic_comparison(r: random.Random) -> Dict[st
     hints = {
         "tier_1": f"Compare the cost of using the branch teller ({_fmt_curr(branch_teller_fee)}) with the till point ({_fmt_curr(till_fee)}).",
         "tier_2": f"Subtract: {branch_teller_fee:.2f} - {till_fee:.2f}.",
-        "tier_3": f"{branch_teller_fee:.2f} - {till_fee:.2f} = {savings:.2f}, which is {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_acc_atms_branch_electronic_comparison", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -386,7 +386,7 @@ def _gen_bank_acc_security_fraud_prevention_pin(r: random.Random) -> Dict[str, A
     hints = {
         "tier_1": "Remember that your PIN and OTP must never be shared with anyone, not even someone claiming to be a bank official.",
         "tier_2": "Banks never ask for your confidential PIN or OTP via text message or telephone.",
-        "tier_3": f"The correct action is: {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q(
         "bank_acc_security_fraud_prevention_pin",

@@ -53,7 +53,7 @@ def arch_26_cash_float_t_account_posting_and_increase(rng: random.Random) -> Dic
         hints={
             "tier_1": "Cash Float is an Asset in the Balance Sheet section (DEAD -> Debit increases).",
             "tier_2": f"Add Opening Cash Float ({_fmt_r(open_cf)}) + CPJ increase ({_fmt_r(topup)}).",
-            "tier_3": f"Closing Cash Float = {expected}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Debit Cash Float increases to {_fmt_r(close_cf)}", "marks": 2, "editable": True},
@@ -103,7 +103,7 @@ def arch_27_rent_income_vs_rent_expense_classification(rng: random.Random) -> Di
         hints={
             "tier_1": "Check whether the business is receiving cash (CRJ -> Income -> Cr) or paying cash (CPJ -> Expense -> Dr).",
             "tier_2": "All incomes and expenses appear in the Nominal section of the Trial Balance.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["confusing_rent_income_and_rent_expense"],
     )
@@ -147,8 +147,8 @@ def arch_28_stock_control_theft_or_shrinkage_detection(rng: random.Random) -> Di
         marks=3,
         hints={
             "tier_1": "First calculate expected Closing Stock from Trading Stock (B6), then subtract the physical count.",
-            "tier_2": f"Ledger stock = {_fmt_r(theo_close)}; Physical = {_fmt_r(phys_count)}.",
-            "tier_3": f"Stock shortage = {expected}.",
+            "tier_2": f"Evaluate Evaluate Ledger stock carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Theoretical stock balance = {_fmt_r(theo_close)}", "marks": 2, "editable": True},
@@ -224,8 +224,8 @@ def arch_29_bank_ledger_extract_with_subskill_bank_table(rng: random.Random) -> 
         marks=6,
         hints={
             "tier_1": "Receipts increase Debit; Payments decrease Credit; Balance c/d = Total Dr - Total Cr.",
-            "tier_2": f"Dr total = {tot_dr}; Closing balance = {tot_dr} - {cpj_pay} = {close_b}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Dr total = {tot_dr}; Closing balance carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Total receipts & Total payments wording + amounts", "marks": 4, "editable": True},
@@ -296,8 +296,8 @@ def arch_30_trading_stock_ledger_with_shrinkage_check(rng: random.Random) -> Dic
         marks=5,
         hints={
             "tier_1": "Debit Trading Stock with CPJ Bank purchases; Credit with CRJ Cost of Sales.",
-            "tier_2": f"Closing Balance c/d = {open_s} + {pur_s} - {cos_s}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Closing Balance c/d carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Dr Bank {pur_s} & Cr Cost of Sales {cos_s}", "marks": 4, "editable": True},
@@ -337,7 +337,7 @@ def arch_31_trial_balance_purpose_and_structure_mcq(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Remember: General Ledger = no date in main heading; Trial Balance = 'on <closing date>'.",
             "tier_2": "A Trial Balance lists ALL active Balance Sheet (B) and Nominal (N) accounts to test Total Debits == Total Credits.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["omitting_date_on_trial_balance_heading"],
     )
@@ -399,7 +399,7 @@ def arch_32_balance_sheet_vs_nominal_section_sorting_table(rng: random.Random) -
         hints={
             "tier_1": "B-accounts = Capital, Drawings, Land/Buildings, Vehicles, Equipment, Trading Stock, Bank, Cash Float; N-accounts = Incomes & Expenses.",
             "tier_2": "Apply DEAD (Debit) and CLIC (Credit).",
-            "tier_3": sample,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"{acc}: {sec}, {col}", "marks": 2, "editable": True} for i, (acc, sec, col) in enumerate(chosen)],
         misconception_tags=["balance_sheet_vs_nominal_confusion"],
@@ -433,7 +433,7 @@ def arch_33_trial_balance_favourable_bank_placement(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Check the side of the final `Balance b/d` in Bank (B7).",
             "tier_2": "Debit `b/d` goes straight into the Debit column of the Balance Sheet section.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["crediting_favourable_bank_in_trial_balance"],
     )
@@ -469,7 +469,7 @@ def arch_34_trial_balance_bank_overdraft_placement(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Match the Trial Balance column to the side where `Balance b/d` rests in the T-account.",
             "tier_2": "A Bank Overdraft is a Liability (CLIC -> Credit).",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["assuming_bank_always_has_debit_balance"],
     )
@@ -505,7 +505,7 @@ def arch_35_trial_balance_capital_and_drawings_opposite_columns(rng: random.Rand
         hints={
             "tier_1": "Remember: D in DEAD stands for Drawings (Debit); C in CLIC stands for Capital (Credit).",
             "tier_2": "Both belong to Owner's Equity (Balance Sheet section), acting in opposite directions.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["placing_drawings_in_credit_column"],
     )
@@ -543,7 +543,7 @@ def arch_36_trial_balance_sales_and_cost_of_sales_placement(rng: random.Random) 
         hints={
             "tier_1": "Income -> Credit; Cost of Sales (Expense) -> Debit; Gross Profit = Sales - Cost of Sales.",
             "tier_2": f"Sales Cr {_fmt_r(sales)}, Cost of Sales Dr {_fmt_r(cos)}.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["swapping_sales_and_cost_of_sales_sides"],
     )
@@ -587,7 +587,7 @@ def arch_37_trial_balance_operating_incomes_vs_expenses(rng: random.Random) -> D
         hints={
             "tier_1": "Only Income accounts sit in the Credit column of the Nominal section.",
             "tier_2": f"Add Sales ({_fmt_r(sales)}) and Rent Income ({_fmt_r(rent_inc)}).",
-            "tier_3": f"Credit Nominal total = {expected}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Sums Sales + Rent Income = {_fmt_r(tot_cr_nom)}", "marks": 2, "editable": True},
@@ -666,8 +666,8 @@ def arch_38_missing_capital_balance_from_trial_balance_table(rng: random.Random)
         marks=4,
         hints={
             "tier_1": "First sum the complete Debit column, then remember Total Credits = Total Debits.",
-            "tier_2": f"Total Debits = {tot_dr}; Capital = {tot_dr} - {sales}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Total Debits carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Totals Debit & Credit = {tot_dr}", "marks": 2, "editable": True},
@@ -711,8 +711,8 @@ def arch_39_missing_bank_or_drawings_from_trial_balance(rng: random.Random) -> D
         marks=3,
         hints={
             "tier_1": "In a balanced Trial Balance, all Debit items must add up to the same total as the Credit items.",
-            "tier_2": f"Bank = {_fmt_r(tot)} - ({_fmt_r(veh)} + {_fmt_r(stock)} + {_fmt_r(cos)}).",
-            "tier_3": f"Bank = {expected}.",
+            "tier_2": "Combine the given amounts carefully and verify the final Rand value.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Subtracts known Debits from {_fmt_r(tot)} = {_fmt_r(bank)}", "marks": 3, "editable": True},
@@ -807,8 +807,8 @@ def arch_40_full_sole_trader_trial_balance_compilation(rng: random.Random) -> Di
         marks=11,
         hints={
             "tier_1": "Apply DEAD to Debit items (Drawings, Expenses, Assets) and CLIC to Credit items (Capital, Income).",
-            "tier_2": f"Credit accounts = Capital ({cap}), Sales ({sales}), Rent Income ({rent_inc}); both Totals equal {tot}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Credit accounts carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Balance Sheet section placements (Capital Cr; Drawings/Assets Dr)", "marks": 5, "editable": True},
@@ -900,8 +900,8 @@ def arch_41_post_journals_to_trial_balance_end_to_end(rng: random.Random) -> Dic
         marks=6,
         hints={
             "tier_1": "Update Capital (+CRJ), Trading Stock (+CPJ - CRJ COS), and Bank (+CRJ - CPJ) first.",
-            "tier_2": f"Bank = {close_bank}; Stock = {close_stock}; Capital = {close_cap}; check Totals = {tb_tot}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Bank = {close_bank}; Stock = {close_stock}; Capital carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Capital ({close_cap}), Stock ({close_stock}), Bank ({close_bank})", "marks": 3, "editable": True},
@@ -972,8 +972,8 @@ def arch_42_visual_trial_balance_error_spot_diagram(rng: random.Random) -> Dict[
         ),
         hints={
             "tier_1": "Compare `Credit - Debit`, divide the difference by 2, and spot the account matching half the imbalance.",
-            "tier_2": f"Imbalance = {_fmt_r(2 * cos)}; half = {_fmt_r(cos)} (Cost of Sales on the wrong side!).",
-            "tier_3": correct,
+            "tier_2": f"Evaluate Evaluate Imbalance carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["swapping_sales_and_cost_of_sales_sides"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -1009,7 +1009,7 @@ def arch_43_trial_balance_side_reversal_double_difference_rule(rng: random.Rando
         hints={
             "tier_1": "Putting a Credit figure into Debit causes an imbalance equal to TWICE the balance.",
             "tier_2": f"Divide the total Trial Balance difference ({_fmt_r(diff)}) by 2.",
-            "tier_3": f"Account balance = {expected}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Divides {_fmt_r(diff)} by 2 = {_fmt_r(bal)}", "marks": 2, "editable": True},
@@ -1048,7 +1048,7 @@ def arch_44_errors_not_revealed_by_trial_balance_mcq(rng: random.Random) -> Dict
         hints={
             "tier_1": "Ask whether `Total Debits` still equals `Total Credits` when one Debit expense replaces another Debit expense.",
             "tier_2": "A balanced Trial Balance catches uneven Dr/Cr postings, not same-side misclassifications or complete omissions.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["assuming_balanced_trial_balance_means_zero_errors"],
     )
@@ -1088,7 +1088,7 @@ def arch_45_diagnose_sundry_posted_at_month_end_error(rng: random.Random) -> Dic
         hints={
             "tier_1": "Check if 'Sundry Account' exists in the General Ledger or Trial Balance.",
             "tier_2": "Sundry entries always post individually on their transaction day to their named account.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["posting_sundry_column_total_as_one_account", "posting_sundry_on_month_end_date"],
     )
@@ -1126,7 +1126,7 @@ def arch_46_diagnose_cost_of_sales_posted_to_bank_error(rng: random.Random) -> D
         hints={
             "tier_1": "Check whether Cost of Sales represents cash deposited into the bank.",
             "tier_2": "Cost of Sales never enters Bank; it pairs Debit Cost of Sales with Credit Trading Stock.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["posting_cost_of_sales_to_bank"],
     )
@@ -1172,8 +1172,8 @@ def arch_47_calculate_net_profit_from_nominal_section_trial_balance(rng: random.
         marks=4,
         hints={
             "tier_1": "Only use Nominal (N) accounts: sum all Credits (Sales + Rent Income) and subtract all Debits (Cost of Sales + Expenses).",
-            "tier_2": f"Incomes = {_fmt_r(sales + rent_inc)}; Debits = {_fmt_r(cos + wages + rent_exp + stat)}.",
-            "tier_3": f"Net Profit = {expected}.",
+            "tier_2": f"Evaluate Evaluate Incomes carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Gross Profit = {_fmt_r(sales - cos)}", "marks": 1, "editable": True},
@@ -1217,8 +1217,8 @@ def arch_48_calculate_closing_equity_from_trial_balance(rng: random.Random) -> D
         marks=3,
         hints={
             "tier_1": "Net Profit increases Owner's Equity; Drawings reduces Owner's Equity.",
-            "tier_2": f"Equity = {_fmt_r(cap)} + {_fmt_r(net_profit)} - {_fmt_r(draw)}.",
-            "tier_3": f"Closing Owner's Equity = {expected}.",
+            "tier_2": f"Evaluate Equity carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Capital + Net Profit - Drawings = {_fmt_r(close_eq)}", "marks": 3, "editable": True},
@@ -1291,7 +1291,7 @@ def arch_49_accounting_equation_from_general_ledger_entries(rng: random.Random) 
         hints={
             "tier_1": "Debit Expenses reduce OE; Credit Trading Stock reduces Assets; Capital & Bank increase OE & Assets.",
             "tier_2": f"Cost of Sales uses CRJ (-{cos_amt}); Wages uses CPJ (-{wages_amt}); Capital uses CRJ (+{cap_amt}).",
-            "tier_3": sample,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"COS/Trading Stock: CRJ, A-{cos_amt}, OE-{cos_amt}", "marks": 3, "editable": True},
@@ -1374,8 +1374,8 @@ def arch_50_comprehensive_sole_trader_gl_and_trial_balance_audit(rng: random.Ran
         marks=8,
         hints={
             "tier_1": "Update each B-account balance using opening + inflows - outflows, then sum Credits = Capital + Sales.",
-            "tier_2": f"Capital = {close_cap}; Stock = {close_stock}; Bank = {close_bank}; Totals = {close_cap} + {crj_sales} = {tb_tot}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Capital = {close_cap}; Stock = {close_stock}; Bank = {close_bank}; Totals carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Closing Capital = {close_cap}", "marks": 2, "editable": True},

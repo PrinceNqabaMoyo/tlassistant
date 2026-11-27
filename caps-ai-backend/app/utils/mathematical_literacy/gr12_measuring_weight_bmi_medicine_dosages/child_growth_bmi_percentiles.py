@@ -69,8 +69,8 @@ def gen_subskill_09(r: random.Random) -> Dict[str, Any]:
         f"2. For a {age}-year-old girl, {_fmt(b, 2)} kg/m² places her at {perc}."
     )
     t1 = "Calculate Weight ÷ Height², then find the corresponding percentile column for her age."
-    t2 = f"{w} ÷ ({h})² = {_fmt(b, 2)} kg/m². Compare with table row for {age} years."
-    t3 = f"Growth position: {correct_ans}."
+    t2 = f"Evaluate {w} ÷ ({h})² carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -144,8 +144,8 @@ def gen_subskill_10(r: random.Random) -> Dict[str, Any]:
         f"2. In the {age}-year row, {_fmt(b, 2)} kg/m² aligns with {perc}."
     )
     t1 = "Calculate Weight ÷ Height², then look up the value in the table row for his age."
-    t2 = f"{w} ÷ ({h})² = {_fmt(b, 2)} kg/m². Compare with {age}-year-old benchmarks."
-    t3 = f"Position: {correct_ans}."
+    t2 = f"Evaluate {w} ÷ ({h})² carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -194,7 +194,7 @@ def gen_subskill_11(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Check which category corresponds to a percentile lower than 5."
     t2 = f"{percentile}th percentile is less than the 5th percentile cutoff."
-    t3 = f"Classification = {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -241,7 +241,7 @@ def gen_subskill_12(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Check where the given percentile lies relative to 5 and 85."
     t2 = f"{percentile} is between 5 and 85."
-    t3 = f"Weight status = {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -295,7 +295,7 @@ def gen_subskill_13(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Check the classification for percentiles between 85 and 95."
     t2 = f"{percentile} falls between 85 and 95."
-    t3 = f"Classification = {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -338,7 +338,7 @@ def gen_subskill_14(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Identify the category corresponding to percentiles at or above 95."
     t2 = f"{percentile} ≥ 95 indicates Overweight."
-    t3 = f"Classification = {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -380,7 +380,7 @@ def gen_subskill_15(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Think about growth: children change in height and body fat ratio as they get older."
     t2 = "A single numerical BMI cannot be evaluated without comparing it to peers of the exact same age and gender."
-    t3 = f"Core reason: {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -422,7 +422,7 @@ def gen_subskill_16(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Normal growth follows the same percentile curve; crossing multiple channels upward indicates rapid weight gain."
     t2 = "Jumping from 52nd to 92nd percentile is abnormal."
-    t3 = f"Clinical assessment: {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,

@@ -160,3 +160,33 @@ def generate(
         questions.append(ARCHETYPE_BUILDERS[s](rng))
 
     return questions
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['02_calculate_mean_formula_and_definition', '08_calculate_median_unordered_list_sorting', '12_calculate_mode_no_mode_dataset', '13_calculate_mode_categorical_survey_data', '17_data_extremes_outliers_effect_on_mean', '18_outlier_impact_mean_vs_median_comparison', '19_population_vs_sample_definitions', '20_population_vs_sample_representative_size', '22_frequency_table_finding_total_and_frequencies', '23_bar_graph_interpretation_single_bars_svg', '24_bar_graph_read_highest_lowest_frequencies', '25_double_bar_graph_compare_two_groups_svg', '26_double_bar_graph_gender_comparison_census', '27_histogram_interpretation_grouped_intervals_svg', '28_histogram_modal_interval_identification', '29_histogram_count_learners_above_threshold', '30_pie_chart_interpretation_percentage_sectors_svg', '33_pie_chart_fractional_shares_budget', '34_line_graph_temperature_trend_over_time_svg', '35_line_graph_interpolate_and_predict', '36_stem_and_leaf_display_reading_values_svg', '37_stem_and_leaf_find_median_and_mode', '38_stem_and_leaf_calculate_range', '39_identifying_bias_in_survey_sample', '40_identifying_bias_in_leading_survey_questions', '42_misleading_graph_unequal_scaling_or_width', '44_choosing_appropriate_measure_mean_vs_median', '45_choosing_appropriate_measure_mode_for_shoe_sizes', '46_drawing_valid_statistical_conclusions', '47_data_summary_report_writing_three_points', '48_common_error_forgetting_to_order_for_median', '49_common_error_confusing_mode_with_frequency_count', '50_data_measures_comprehensive_diagnostic_autopsy'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

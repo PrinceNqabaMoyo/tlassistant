@@ -61,8 +61,8 @@ def generate_subskill_28(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the three perpendicular dimensions: length × width × height.",
-        tier_2=f"Volume = {l} × {w} × {h}.",
-        tier_3=f"Volume = {correct_ans}.",
+        tier_2=f"Evaluate Volume carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -115,8 +115,8 @@ def generate_subskill_29(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Volume = l × w × d. Then multiply by 1 000 to convert m³ to litres.",
-        tier_2=f"Volume = {length} × {width} × {avg_depth} = {vol_m3} m³. Multiply by 1 000.",
-        tier_3=f"Capacity = {correct_ans}.",
+        tier_2=f"Evaluate Volume = {length} × {width} × {avg_depth} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -170,8 +170,8 @@ def generate_subskill_30(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract the freeboard distance (in metres) from wall height to find water depth, then multiply by length and width.",
-        tier_2=f"Water depth = {wall_height} - {freeboard_m} = {water_depth} m. Volume = {l} × {w} × {water_depth} × 1 000.",
-        tier_3=f"Water capacity = {correct_ans}.",
+        tier_2=f"Evaluate Water depth = {wall_height} - {freeboard_m} = {water_depth} m. Volume carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -225,8 +225,8 @@ def generate_subskill_31(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Volume of a cylinder = π × r² × h. Multiply by 1 000 to get litres.",
-        tier_2=f"Volume = 3,142 × ({radius_m})² × {height_m} m³. Multiply by 1 000.",
-        tier_3=f"Capacity = {correct_ans}.",
+        tier_2=f"Evaluate Volume carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -273,8 +273,8 @@ def generate_subskill_32(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Volume = π × r² × h in cm³. Since 1 cm³ = 1 mℓ, the numerical answer is identical.",
-        tier_2=f"Volume = 3,142 × ({radius_cm})² × {height_cm}.",
-        tier_3=f"Liquid Volume = {correct_ans}.",
+        tier_2=f"Evaluate Volume carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -325,8 +325,8 @@ def generate_subskill_33(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Volume of triangular prism = 0,5 × base × height × length. Multiply by 1 000 for litres.",
-        tier_2=f"Volume = 0,5 × {tri_base_m} × {tri_depth_m} × {trough_length_m} = {vol_m3} m³.",
-        tier_3=f"Capacity = {correct_ans}.",
+        tier_2=f"Evaluate Volume = 0,5 × {tri_base_m} × {tri_depth_m} × {trough_length_m} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -377,8 +377,8 @@ def generate_subskill_34(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="First convert flow rate from L/min to L/hour by multiplying by 60, then divide total volume by hourly rate.",
-        tier_2=f"Hourly rate = {flow_rate_l_min} × 60 = {flow_rate_l_min * 60} ℓ/h. Time = {pool_litres} ÷ {flow_rate_l_min * 60}.",
-        tier_3=f"Time = {correct_ans}.",
+        tier_2=f"Evaluate Hourly rate = {flow_rate_l_min} × 60 = {flow_rate_l_min * 60} ℓ/h. Time carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -433,8 +433,8 @@ def generate_subskill_35(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="1 mm on 1 m² = 1 litre. Multiply roof area by rainfall in mm, then multiply by 0,85.",
-        tier_2=f"Gross = {roof_area} × {rainfall_mm} = {gross_litres} ℓ. Multiply by 0,85.",
-        tier_3=f"Harvested Volume = {correct_ans}.",
+        tier_2=f"Evaluate Gross = {roof_area} × {rainfall_mm} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -498,7 +498,7 @@ def generate_subskill_36(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Break the volume across the 3 step tiers: 6 kL free, next 19 kL at R 18,50, remaining at R 34,00.",
-        tier_2=f"Block 2 = 19 × R 18,50 = R {cost_block2:.2f}. Block 3 = ({fill_volume_kl} - 25) × R 34,00 = {excess_kl} × R 34,00 = R {cost_block3:.2f}.",
-        tier_3=f"Total Water Bill = {correct_ans}.",
+        tier_2=f"Evaluate Block 2 = 19 × R 18,50 = R {cost_block2:.2f}. Block 3 = ({fill_volume_kl} - 25) × R 34,00 = {excess_kl} × R 34,00 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

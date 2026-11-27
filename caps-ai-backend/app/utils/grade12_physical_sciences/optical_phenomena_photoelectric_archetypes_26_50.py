@@ -368,7 +368,7 @@ def _build_27(rng: random.Random) -> Dict[str, Any]:
         "photons to strike the emitter cathode every second. "
         "Assume that every incident photon ejects exactly one photoelectron and that all photoelectrons are collected by the anode.\n\n"
         "1. Calculate the rate at which charge is transferred to the collector anode in Coulombs per second.\n"
-        "2. State the saturation photocurrent ($I_{{\\text{{sat}}}}$) in microamperes ($\\mu\\text{{A}}$)."
+        "2. State the saturation photocurrent ($I_{\\text{sat}}$) in microamperes ($\\mu\\text{A}$)."
     )
     ans = f"Charge rate $= {_fmt_sci(current_a)}\\text{{ C}}\\cdot\\text{{s}}^{{-1}}$, $I_{{\\text{{sat}}}} = {_fmt_sa(current_ua)}\\text{{ }}\\mu\\text{{A}}$"
     steps = [
@@ -443,7 +443,7 @@ def _build_29(rng: random.Random) -> Dict[str, Any]:
     )
     ans = f"Directly proportional ($I_{{\\text{{sat}}}} \\propto \\text{{Intensity}}$); New photocurrent $= {_fmt_sa(i2)}\\text{{ }}\\mu\\text{{A}}$"
     steps = [
-        {"rule": "State direct proportionality between photocurrent and intensity", "op": "I_{{\\text{{sat}}}} \\propto \\text{{Intensity (for constant }} f)", "to": "\\text{Linear direct proportionality through origin}"},
+        {"rule": "State direct proportionality between photocurrent and intensity", "op": "I_{\\text{sat}} \\propto \\text{Intensity (for constant } f)", "to": "\\text{Linear direct proportionality through origin}"},
         {"rule": "Calculate scaled photocurrent", "op": f"I_2 = {_fmt_sa(factor)} \\times I_1 = {_fmt_sa(factor)} \\times {_fmt_sa(i1)}", "to": f"{_fmt_sa(i2)}\\text{{ }}\\mu\\text{{A}}"},
     ]
     return _base_contract(
@@ -470,14 +470,14 @@ def _build_30(rng: random.Random) -> Dict[str, Any]:
         "Refer to the accompanying vector graph showing the photocurrent ($I$) versus potential difference ($V$) "
         "characteristic curves for a photocell at two different light intensities (Intensity 1 and Intensity 2).\n\n"
         f"For Intensity 1, the saturation current is ${_fmt_sa(i_sat)}\\text{{ }}\\mu\\text{{A}}$, and the stopping potential is $-{_fmt_sa(v_stop)}\\text{{ V}}$.\n\n"
-        "1. Identify the feature of the curve that gives the stopping potential ($V_{{\\text{{stop}}}}$).\n"
-        "2. Explain why the photocurrent levels off to a constant value ($I_{{\\text{{sat}}}}$) when the forward potential difference is made large and positive.\n"
-        "3. Calculate the maximum kinetic energy of the photoelectrons in electron-volts ($\\text{{eV}}$)."
+        "1. Identify the feature of the curve that gives the stopping potential ($V_{\\text{stop}}$).\n"
+        "2. Explain why the photocurrent levels off to a constant value ($I_{\\text{sat}}$) when the forward potential difference is made large and positive.\n"
+        "3. Calculate the maximum kinetic energy of the photoelectrons in electron-volts ($\\text{eV}$)."
     )
     ans = f"Stopping potential is the negative voltage where current drops to zero ($-{_fmt_sa(v_stop)}\\text{{ V}}$); Saturation occurs because all emitted electrons are being collected; $K_{{\\max}} = {_fmt_sa(v_stop)}\\text{{ eV}}$"
     steps = [
-        {"rule": "Identify stopping potential on horizontal axis", "op": "I(V) = 0 \\implies V = -V_{{\\text{{stop}}}}", "to": f"V_{{\\text{{stop}}}} = {_fmt_sa(v_stop)}\\text{{ V}}"},
-        {"rule": "Explain saturation photocurrent physically", "op": "\\text{{Collection rate = emission rate}}", "to": "\\text{{All photoelectrons emitted per second are collected by the anode}}"},
+        {"rule": "Identify stopping potential on horizontal axis", "op": "I(V) = 0 \\implies V = -V_{\\text{stop}}", "to": f"V_{{\\text{{stop}}}} = {_fmt_sa(v_stop)}\\text{{ V}}"},
+        {"rule": "Explain saturation photocurrent physically", "op": "\\text{Collection rate = emission rate}", "to": "\\text{All photoelectrons emitted per second are collected by the anode}"},
         {"rule": "State maximum kinetic energy in eV", "op": f"K_{{\\max}} = e V_{{\\text{{stop}}}} = {_fmt_sa(v_stop)}\\text{{ eV}}", "to": f"{_fmt_sa(v_stop)}\\text{{ eV}}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Photocurrent vs Potential Difference (I-V) Curves"}
@@ -506,13 +506,13 @@ def _build_31(rng: random.Random) -> Dict[str, Any]:
     prompt = (
         "Refer to the accompanying vector graph displaying the $I\\text{–}V$ curves for a photocell illuminated by "
         "monochromatic light of constant frequency at two different intensities ($L_1$ and $L_2 = 2 L_1$).\n\n"
-        "1. Explain why both curves cross the voltage axis at the exact same stopping potential ($-V_{{\\text{{stop}}}}$).\n"
+        "1. Explain why both curves cross the voltage axis at the exact same stopping potential ($-V_{\\text{stop}}$).\n"
         "2. Explain why the saturation photocurrent for Intensity 2 is exactly double that for Intensity 1."
     )
     ans = "1. Stopping potential depends only on frequency and work function ($e V_{\\text{stop}} = hf - W_0$), which are unchanged; 2. Doubling intensity doubles the number of photons per second, doubling the number of photoelectrons emitted per second ($I_{\\text{sat}} \\propto \\text{Intensity}$)."
     steps = [
-        {"rule": "Explain common stopping potential", "op": "e V_{{\\text{{stop}}}} = hf - W_0", "to": "\\text{{Frequency and metal are identical, so stopping potential is identical}}"},
-        {"rule": "Explain doubled saturation current", "op": "I_{{\\text{{sat}}}} \\propto \\text{{Photon flux}} \\propto \\text{{Intensity}}", "to": "\\text{{Twice as many photons per second liberate twice as many photoelectrons}}"},
+        {"rule": "Explain common stopping potential", "op": "e V_{\\text{stop}} = hf - W_0", "to": "\\text{Frequency and metal are identical, so stopping potential is identical}"},
+        {"rule": "Explain doubled saturation current", "op": "I_{\\text{sat}} \\propto \\text{Photon flux} \\propto \\text{Intensity}", "to": "\\text{Twice as many photons per second liberate twice as many photoelectrons}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Effect of Doubling Intensity on I-V Characteristic"}
     return _base_contract(
@@ -535,13 +535,13 @@ def _build_32(rng: random.Random) -> Dict[str, Any]:
     prompt = (
         "In a photocell investigation, the frequency of incident radiation is increased from $f_1$ to $f_2$ ($f_2 > f_1$), "
         "while the total beam power (photon arrival rate) is adjusted so that the saturation current remains constant.\n\n"
-        "1. State the effect of this frequency increase on the stopping potential ($V_{{\\text{{stop}}}}$). (Choose from *shifts further to the left (more negative)*, *shifts to the right*, or *remains unchanged*).\n"
+        "1. State the effect of this frequency increase on the stopping potential ($V_{\\text{stop}}$). (Choose from *shifts further to the left (more negative)*, *shifts to the right*, or *remains unchanged*).\n"
         "2. Explain your answer using Einstein's photoelectric equation."
     )
     ans = "Shifts further to the left (more negative / greater magnitude); Explanation: Higher frequency photons possess more energy ($E = hf$), producing photoelectrons with greater maximum kinetic energy ($K_{\\max} = hf - W_0$), requiring a larger retarding potential to stop them ($V_{\\text{stop}} = K_{\\max}/e$)."
     steps = [
-        {"rule": "State direction of stopping potential shift on I-V graph", "op": "\\text{{Higher frequency effect}}", "to": "\\text{{Shifts further left (more negative)}}"},
-        {"rule": "Explain via photoelectric equation", "op": "e V_{{\\text{{stop}}}} = hf - W_0", "to": "\\text{{Higher }} f \\implies \\text{greater } K_{{\\max}} \\implies \\text{larger magnitude of } V_{{\\text{{stop}}}}"},
+        {"rule": "State direction of stopping potential shift on I-V graph", "op": "\\text{Higher frequency effect}", "to": "\\text{Shifts further left (more negative)}"},
+        {"rule": "Explain via photoelectric equation", "op": "e V_{\\text{stop}} = hf - W_0", "to": "\\text{Higher } f \\implies \\text{greater } K_{\\max} \\implies \\text{larger magnitude of } V_{\\text{stop}}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -565,14 +565,14 @@ def _build_33(rng: random.Random) -> Dict[str, Any]:
     svg_str = _svg_kmax_vs_f(f0_exp, w0_19, "Sodium")
 
     prompt = (
-        "Refer to the accompanying vector graph of maximum kinetic energy ($K_{{\\max}}$) versus incident frequency ($f$) for a metal cathode.\n\n"
+        "Refer to the accompanying vector graph of maximum kinetic energy ($K_{\\max}$) versus incident frequency ($f$) for a metal cathode.\n\n"
         "1. State what physical quantity is represented by the **gradient** (slope) of this graph.\n"
         f"2. Write down the accepted scientific value and unit for this gradient from the physical constants data sheet."
     )
     ans = f"Gradient represents Planck's constant ($h$); Value $= 6{{,}}63 \\times 10^{-34}\\text{{ J}}\\cdot\\text{{s}}$"
     steps = [
-        {"rule": "Identify physical meaning of gradient from equation of straight line", "op": "K_{{\\max}} = h f - W_0 \\iff y = m x + c", "to": "\\text{Gradient } m = h \\text{ (Planck's constant)}"},
-        {"rule": "State accepted value with correct SI unit", "op": "h = 6{{,}}63 \\times 10^{{-34}}\\text{{ J}}\\cdot\\text{{s}}", "to": "6{,}63 \\times 10^{-34}\\text{ J}\\cdot\\text{s}"},
+        {"rule": "Identify physical meaning of gradient from equation of straight line", "op": "K_{\\max} = h f - W_0 \\iff y = m x + c", "to": "\\text{Gradient } m = h \\text{ (Planck's constant)}"},
+        {"rule": "State accepted value with correct SI unit", "op": "h = 6{,}63 \\times 10^{-34}\\text{ J}\\cdot\\text{s}", "to": "6{,}63 \\times 10^{-34}\\text{ J}\\cdot\\text{s}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "K_max vs Frequency Graph (Planck Gradient)"}
     return _base_contract(
@@ -598,15 +598,15 @@ def _build_34(rng: random.Random) -> Dict[str, Any]:
     svg_str = _svg_kmax_vs_f(f0_exp, w0_19, "Zinc")
 
     prompt = (
-        "Refer to the accompanying vector graph of maximum kinetic energy ($K_{{\\max}}$) versus frequency ($f$) for a zinc cathode.\n\n"
+        "Refer to the accompanying vector graph of maximum kinetic energy ($K_{\\max}$) versus frequency ($f$) for a zinc cathode.\n\n"
         "1. State what physical quantity is represented by the horizontal intercept on the frequency axis.\n"
         "2. State what physical quantity is represented by the magnitude of the vertical intercept on the energy axis.\n"
         f"3. Using the values on the graph, state the threshold frequency ($f_0$) and the work function ($W_0$) of the metal."
     )
     ans = f"Horizontal intercept = Threshold frequency ($f_0 = {_fmt_sa(f0_exp)} \\times 10^{{14}}\\text{{ Hz}}$); Vertical intercept magnitude = Work function ($W_0 = {_fmt_sa(w0_19)} \\times 10^{{-19}}\\text{{ J}}$)"
     steps = [
-        {"rule": "Identify horizontal intercept as threshold frequency", "op": "K_{{\\max}} = 0 \\implies f = f_0", "to": "\\text{Threshold frequency } f_0"},
-        {"rule": "Identify vertical intercept as negative work function", "op": "f = 0 \\implies K_{{\\max}} = -W_0", "to": "\\text{Magnitude of vertical intercept equals work function } W_0"},
+        {"rule": "Identify horizontal intercept as threshold frequency", "op": "K_{\\max} = 0 \\implies f = f_0", "to": "\\text{Threshold frequency } f_0"},
+        {"rule": "Identify vertical intercept as negative work function", "op": "f = 0 \\implies K_{\\max} = -W_0", "to": "\\text{Magnitude of vertical intercept equals work function } W_0"},
         {"rule": "Read values from graph", "op": f"f_0 = {_fmt_sa(f0_exp)} \\times 10^{{14}}\\text{{ Hz}},\\; W_0 = {_fmt_sa(w0_19)} \\times 10^{{-19}}\\text{{ J}}", "to": "Values extracted"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Interpreting Intercepts on K_max vs Frequency Graph"}
@@ -633,7 +633,7 @@ def _build_35(rng: random.Random) -> Dict[str, Any]:
     svg_str = _svg_kmax_vs_f(f0_a, w0_a, "Metal A and Metal B")
 
     prompt = (
-        "Refer to the accompanying vector graph illustrating $K_{{\\max}}$ versus frequency for two different metal cathodes (Metal A and Metal B).\n\n"
+        "Refer to the accompanying vector graph illustrating $K_{\\max}$ versus frequency for two different metal cathodes (Metal A and Metal B).\n\n"
         f"The threshold frequency of Metal A is $f_{{0,A}} = {_fmt_sa(f0_a)} \\times 10^{{14}}\\text{{ Hz}}$ and "
         f"for Metal B is $f_{{0,B}} = {_fmt_sa(f0_b)} \\times 10^{{14}}\\text{{ Hz}}$.\n\n"
         "1. Explain why the lines for Metal A and Metal B on this graph are parallel to each other.\n"
@@ -641,8 +641,8 @@ def _build_35(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "1. Both lines have the exact same gradient, which is Planck's constant ($h$), a universal physical constant; 2. Metal B has the larger work function because its threshold frequency is greater ($W_0 = h f_0$ and $f_{0,B} > f_{0,A}$)."
     steps = [
-        {"rule": "Explain parallel lines via constant gradient", "op": "\\text{{Gradient of both lines}} = h", "to": "\\text{{Planck's constant is universal, so all metals yield parallel lines}}"},
-        {"rule": "Identify metal with larger work function", "op": f"W_0 = h f_0 \\text{{ and }} f_{{0,B}} ({_fmt_sa(f0_b)}) > f_{{0,A}} ({_fmt_sa(f0_a)})", "to": "\\text{{Metal B has the larger work function}}"},
+        {"rule": "Explain parallel lines via constant gradient", "op": "\\text{Gradient of both lines} = h", "to": "\\text{Planck's constant is universal, so all metals yield parallel lines}"},
+        {"rule": "Identify metal with larger work function", "op": f"W_0 = h f_0 \\text{{ and }} f_{{0,B}} ({_fmt_sa(f0_b)}) > f_{{0,A}} ({_fmt_sa(f0_a)})", "to": "\\text{Metal B has the larger work function}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Parallel Lines for Different Metals"}
     return _base_contract(
@@ -668,14 +668,14 @@ def _build_36(rng: random.Random) -> Dict[str, Any]:
     slope = H / QE
 
     prompt = (
-        "In a laboratory investigation, a learner plots a graph of stopping potential ($V_{{\\text{{stop}}}}$) on the vertical axis "
+        "In a laboratory investigation, a learner plots a graph of stopping potential ($V_{\\text{stop}}$) on the vertical axis "
         "versus incident frequency ($f$) on the horizontal axis for a photoelectric cell.\n\n"
-        "1. State the formula for the gradient of this $V_{{\\text{{stop}}}}$ versus $f$ graph in terms of physical constants.\n"
+        "1. State the formula for the gradient of this $V_{\\text{stop}}$ versus $f$ graph in terms of physical constants.\n"
         f"2. If the horizontal intercept is ${_fmt_sa(f0_exp)} \\times 10^{{14}}\\text{{ Hz}}$, calculate the work function of the cathode in Joules."
     )
     ans = f"Gradient $= \\frac{{h}}{{e}}$; $W_0 = {_fmt_sci(w0_j)}\\text{{ J}}$"
     steps = [
-        {"rule": "Derive slope of stopping potential vs frequency graph", "op": "e V_{{\\text{{stop}}}} = hf - W_0 \\implies V_{{\\text{{stop}}}} = \\left(\\frac{{h}}{{e}}\\right) f - \\frac{{W_0}}{{e}}", "to": "\\text{Gradient} = \\frac{h}{e}"},
+        {"rule": "Derive slope of stopping potential vs frequency graph", "op": "e V_{\\text{stop}} = hf - W_0 \\implies V_{\\text{stop}} = \\left(\\frac{h}{e}\\right) f - \\frac{W_0}{e}", "to": "\\text{Gradient} = \\frac{h}{e}"},
         {"rule": "Calculate work function from horizontal intercept", "op": f"W_0 = h f_0 = (6{{,}}63 \\times 10^{{-34}})({_fmt_sa(f0_exp)} \\times 10^{{14}})", "to": f"{_fmt_sci(w0_j)}\\text{{ J}}"},
     ]
     return _base_contract(
@@ -702,9 +702,9 @@ def _build_37(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "1. Continuous spectrum: An emission spectrum that consists of all wavelengths and frequencies of visible light without gaps; 2. An incandescent tungsten bulb filament / hot glowing dense solid; 3. In dense hot solids, atoms are tightly packed together, causing their electron energy levels to overlap into broad continuous energy bands."
     steps = [
-        {"rule": "Define continuous spectrum", "op": "\\text{{Definition}}", "to": "\\text{{Spectrum containing all continuous wavelengths of visible light with no dark gaps}}"},
-        {"rule": "Identify incandescent source", "op": "\\text{{Hot dense matter}}", "to": "\\text{{Incandescent filament bulb / glowing solid}}"},
-        {"rule": "Explain atomic physical origin", "op": "\\text{{Close atomic packing}}", "to": "\\text{{Overlapping energy levels form continuous energy bands}}"},
+        {"rule": "Define continuous spectrum", "op": "\\text{Definition}", "to": "\\text{Spectrum containing all continuous wavelengths of visible light with no dark gaps}"},
+        {"rule": "Identify incandescent source", "op": "\\text{Hot dense matter}", "to": "\\text{Incandescent filament bulb / glowing solid}"},
+        {"rule": "Explain atomic physical origin", "op": "\\text{Close atomic packing}", "to": "\\text{Overlapping energy levels form continuous energy bands}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -737,8 +737,8 @@ def _build_38(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "1. Line emission spectrum: A spectrum of discrete, separate bright coloured lines on a dark background; 2. When electrons in excited gas atoms drop from higher to lower discrete energy levels, they emit photons of specific, discrete frequencies ($\\Delta E = hf$), producing sharp colored lines."
     steps = [
-        {"rule": "State definition of line emission spectrum", "op": "\\text{{Definition}}", "to": "\\text{{Discrete pattern of sharp bright lines on a dark background}}"},
-        {"rule": "Explain atomic mechanism of emission", "op": "\\Delta E = E_{{\\text{{high}}}} - E_{{\\text{{low}}}} = hf", "to": "\\text{{Downward electron transitions between discrete energy levels emit photons of specific frequencies}}"},
+        {"rule": "State definition of line emission spectrum", "op": "\\text{Definition}", "to": "\\text{Discrete pattern of sharp bright lines on a dark background}"},
+        {"rule": "Explain atomic mechanism of emission", "op": "\\Delta E = E_{\\text{high}} - E_{\\text{low}} = hf", "to": "\\text{Downward electron transitions between discrete energy levels emit photons of specific frequencies}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Line Emission Spectrum"}
     return _base_contract(
@@ -774,8 +774,8 @@ def _build_39(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "1. Line absorption spectrum: A continuous spectrum crossed by discrete dark lines; 2. Gas atoms absorb specific photon frequencies matching the exact energy differences required to excite electrons to higher energy levels ($\\Delta E = hf$); when these electrons re-emit the photons, they do so in random directions, leaving dark lines in the transmitted beam."
     steps = [
-        {"rule": "Define line absorption spectrum", "op": "\\text{{Definition}}", "to": "\\text{{Continuous rainbow spectrum crossed by discrete dark absorption lines}}"},
-        {"rule": "Explain atomic absorption mechanism", "op": "\\Delta E = hf", "to": "\\text{{Cool gas atoms absorb specific photon energies to excite electrons; re-emission in all directions creates dark lines}}"},
+        {"rule": "Define line absorption spectrum", "op": "\\text{Definition}", "to": "\\text{Continuous rainbow spectrum crossed by discrete dark absorption lines}"},
+        {"rule": "Explain atomic absorption mechanism", "op": "\\Delta E = hf", "to": "\\text{Cool gas atoms absorb specific photon energies to excite electrons; re-emission in all directions creates dark lines}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Line Absorption Spectrum"}
     return _base_contract(
@@ -802,8 +802,8 @@ def _build_40(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "1. Every element has a unique nuclear charge and unique, distinct electron energy level configurations, resulting in a unique set of allowable energy transitions ($\\Delta E$); 2. YES, they correspond exactly, because the energy differences ($\\Delta E$) between the same pair of levels are identical whether absorbing or emitting a photon."
     steps = [
-        {"rule": "Explain atomic spectral uniqueness", "op": "\\text{{Unique atomic energy levels}}", "to": "\\text{{Each element has a unique arrangement of discrete electron energy levels}}"},
-        {"rule": "Confirm reciprocity of emission and absorption wavelengths", "op": "\\Delta E_{{\\text{{absorb}}}} = \\Delta E_{{\\text{{emit}}}}", "to": "\\text{{Yes, identical wavelengths because identical energy differences are involved}}"},
+        {"rule": "Explain atomic spectral uniqueness", "op": "\\text{Unique atomic energy levels}", "to": "\\text{Each element has a unique arrangement of discrete electron energy levels}"},
+        {"rule": "Confirm reciprocity of emission and absorption wavelengths", "op": "\\Delta E_{\\text{absorb}} = \\Delta E_{\\text{emit}}", "to": "\\text{Yes, identical wavelengths because identical energy differences are involved}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -830,9 +830,9 @@ def _build_41(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "1. Line absorption spectrum; 2. The Sun's dense, hot core emits a continuous spectrum; as this light passes outward through the cooler vaporized gases in the Sun's outer atmosphere (chromosphere), specific wavelengths are absorbed; 3. Spectral lines were observed that did not match any known terrestrial element, proving the existence of a new element (helium, from Greek Helios = Sun)."
     steps = [
-        {"rule": "Identify spectrum type", "op": "\\text{{Spectral classification}}", "to": "\\text{{Line absorption spectrum}}"},
-        {"rule": "Explain solar mechanism", "op": "\\text{{Hot core continuous emission + cool outer gas absorption}}", "to": "\\text{{Outer atmosphere gases absorb specific frequencies}}"},
-        {"rule": "Explain historical discovery of helium", "op": "\\text{{Spectral matching}}", "to": "\\text{{Unmatched spectral absorption lines indicated an unknown element}}"},
+        {"rule": "Identify spectrum type", "op": "\\text{Spectral classification}", "to": "\\text{Line absorption spectrum}"},
+        {"rule": "Explain solar mechanism", "op": "\\text{Hot core continuous emission + cool outer gas absorption}", "to": "\\text{Outer atmosphere gases absorb specific frequencies}"},
+        {"rule": "Explain historical discovery of helium", "op": "\\text{Spectral matching}", "to": "\\text{Unmatched spectral absorption lines indicated an unknown element}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -856,8 +856,8 @@ def _build_42(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "If electrons could have continuous energies, all possible energy changes would occur, producing a continuous rainbow spectrum. Because only discrete, sharp spectral lines are observed, electrons can only transition between fixed, specific energy states, emitting photons of precise frequencies ($\\Delta E = hf$)."
     steps = [
-        {"rule": "Contrast continuous vs discrete spectral prediction", "op": "\\text{{Continuous energy levels would predict continuous emission}}", "to": "\\text{{Line spectrum disproves continuous electron energies}}"},
-        {"rule": "State quantum inference", "op": "\\Delta E = E_2 - E_1 = hf", "to": "\\text{{Discrete lines prove electrons exist only in quantized energy levels}}"},
+        {"rule": "Contrast continuous vs discrete spectral prediction", "op": "\\text{Continuous energy levels would predict continuous emission}", "to": "\\text{Line spectrum disproves continuous electron energies}"},
+        {"rule": "State quantum inference", "op": "\\Delta E = E_2 - E_1 = hf", "to": "\\text{Discrete lines prove electrons exist only in quantized energy levels}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -890,8 +890,8 @@ def _build_43(rng: random.Random) -> Dict[str, Any]:
         "Refer to the accompanying vector diagram displaying discrete electron energy levels for a hydrogen atom.\n\n"
         f"An electron transitions from energy level $n = {n_high}$ ($E_{{{n_high}}} = {_fmt_sa(e_high)}\\text{{ eV}}$) to "
         f"energy level $n = {n_low}$ ($E_{{{n_low}}} = {_fmt_sa(e_low)}\\text{{ eV}}$).\n\n"
-        "1. Calculate the energy of the emitted photon in electron-volts ($\\text{{eV}}$).\n"
-        "2. Convert this energy to Joules ($\\text{{J}}$).\n"
+        "1. Calculate the energy of the emitted photon in electron-volts ($\\text{eV}$).\n"
+        "2. Convert this energy to Joules ($\\text{J}$).\n"
         "3. Calculate the frequency of the emitted photon in Hertz."
     )
     ans = f"$\\Delta E = {_fmt_sa(delta_e_ev)}\\text{{ eV}}$, $\\Delta E = {_fmt_sci(delta_e_j)}\\text{{ J}}$, $f = {_fmt_sci(f_emitted)}\\text{{ Hz}}$"
@@ -926,7 +926,7 @@ def _build_44(rng: random.Random) -> Dict[str, Any]:
     prompt = (
         f"An electron in an excited atom transitions between two discrete energy levels with an energy difference of "
         f"$\\Delta E = {_fmt_sa(delta_ev)}\\text{{ eV}}$, emitting a single photon.\n\n"
-        "1. Calculate the wavelength of the emitted photon in nanometres ($\\text{{nm}}$).\n"
+        "1. Calculate the wavelength of the emitted photon in nanometres ($\\text{nm}$).\n"
         "2. State whether this radiation lies in the ultraviolet, visible, or infrared region of the electromagnetic spectrum. (Visible light spans $\\approx 400\\text{ nm}$ to $700\\text{ nm}$)."
     )
     region = "visible" if 400 <= wlen_nm <= 700 else ("ultraviolet" if wlen_nm < 400 else "infrared")
@@ -962,12 +962,12 @@ def _build_45(rng: random.Random) -> Dict[str, Any]:
         f"A hydrogen atom has a ground state energy of $E_1 = {_fmt_sa(e1)}\\text{{ eV}}$ and a first excited state energy of "
         f"$E_2 = {_fmt_sa(e2)}\\text{{ eV}}$.\n\n"
         "1. Calculate the exact photon energy required to excite an electron from the ground state to the first excited state in Joules.\n"
-        "2. Explain why a photon with an energy of $11{{,}}0\\text{ eV}$ will NOT be absorbed by this hydrogen atom."
+        "2. Explain why a photon with an energy of $11{,}0\\text{ eV}$ will NOT be absorbed by this hydrogen atom."
     )
     ans = f"$\\Delta E = {_fmt_sci(delta_j)}\\text{{ J}}$ ($10{{,}}2\\text{{ eV}}$); It will not be absorbed because atomic absorption is an all-or-nothing process: the photon energy must EXACTLY match the difference between discrete levels ($\\Delta E = 10{{,}}2\\text{{ eV}}$); $11{{,}}0\\text{{ eV}}$ does not correspond to any allowed energy transition."
     steps = [
         {"rule": "Calculate excitation energy difference", "op": f"\\Delta E = E_2 - E_1 = ({_fmt_sa(e2)}) - ({_fmt_sa(e1)}) = {_fmt_sa(delta_ev)}\\text{{ eV}}", "to": f"{_fmt_sci(delta_j)}\\text{{ J}}"},
-        {"rule": "Explain selective absorption in bound atoms", "op": "\\text{{Quantized all-or-nothing absorption}}", "to": "\\text{{Photon energy must match an exact transition gap}}"},
+        {"rule": "Explain selective absorption in bound atoms", "op": "\\text{Quantized all-or-nothing absorption}", "to": "\\text{Photon energy must match an exact transition gap}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -993,14 +993,14 @@ def _build_46(rng: random.Random) -> Dict[str, Any]:
 
     prompt = (
         f"The ground state energy of an electron in a hydrogen atom is $E_1 = {_fmt_sa(e1_ev)}\\text{{ eV}}$, "
-        "and the energy at infinity (ionization level) is $E_\\infty = 0\\text{{ eV}}$.\n\n"
+        "and the energy at infinity (ionization level) is $E_\\infty = 0\\text{ eV}$.\n\n"
         "1. Define the term **ionization energy** of an atom.\n"
-        "2. State the ionization energy of hydrogen in electron-volts ($\\text{{eV}}$) and in Joules ($\\text{{J}}$).\n"
+        "2. State the ionization energy of hydrogen in electron-volts ($\\text{eV}$) and in Joules ($\\text{J}$).\n"
         "3. Calculate the minimum frequency of radiation required to ionize a ground-state hydrogen atom."
     )
     ans = f"Ionization energy: The minimum energy needed to remove an electron completely from an atom in its ground state; $E_{{\\text{{ion}}}} = {_fmt_sa(ion_ev)}\\text{{ eV}} = {_fmt_sci(ion_j)}\\text{{ J}}$; $f = {_fmt_sci(f_ion)}\\text{{ Hz}}$"
     steps = [
-        {"rule": "State definition of ionization energy", "op": "\\text{{Definition}}", "to": "\\text{{Minimum energy required to completely remove an electron from the ground state}}"},
+        {"rule": "State definition of ionization energy", "op": "\\text{Definition}", "to": "\\text{Minimum energy required to completely remove an electron from the ground state}"},
         {"rule": "State ionization energy in eV and Joules", "op": f"E_{{\\text{{ion}}}} = 0 - ({_fmt_sa(e1_ev)}) = {_fmt_sa(ion_ev)}\\text{{ eV}}", "to": f"{_fmt_sci(ion_j)}\\text{{ J}}"},
         {"rule": "Calculate minimum ionization frequency", "op": f"f = \\frac{{E_{{\\text{{ion}}}}}}{{h}} = \\frac{{{_fmt_sci(ion_j)}}}{{6{{,}}63 \\times 10^{{-34}}}}", "to": f"{_fmt_sci(f_ion)}\\text{{ Hz}}"},
     ]
@@ -1028,9 +1028,9 @@ def _build_47(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "1. Balmer series, lower level $n = 2$; 2. Lyman series, Ultraviolet (UV) region; 3. Paschen series (Infrared region)"
     steps = [
-        {"rule": "Identify visible hydrogen spectral series", "op": "\\text{{Visible transitions}}", "to": "\\text{{Balmer series, lower level }} n = 2"},
-        {"rule": "Identify ground state transitions", "op": "\\text{{Transitions to }} n = 1", "to": "\\text{{Lyman series, Ultraviolet region}}"},
-        {"rule": "Identify infrared transitions", "op": "\\text{{Transitions to }} n = 3", "to": "\\text{{Paschen series, Infrared region}}"},
+        {"rule": "Identify visible hydrogen spectral series", "op": "\\text{Visible transitions}", "to": "\\text{Balmer series, lower level } n = 2"},
+        {"rule": "Identify ground state transitions", "op": "\\text{Transitions to } n = 1", "to": "\\text{Lyman series, Ultraviolet region}"},
+        {"rule": "Identify infrared transitions", "op": "\\text{Transitions to } n = 3", "to": "\\text{Paschen series, Infrared region}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -1057,9 +1057,9 @@ def _build_48(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "1. Wave evidence: Interference, diffraction, and polarization; 2. Particle evidence: Photoelectric effect and emission/absorption line spectra; 3. Light propagates through space like a wave (producing interference/diffraction), but exchanges energy with matter in discrete, localized particle-like packets called photons."
     steps = [
-        {"rule": "State wave phenomena", "op": "\\text{{Wave behavior}}", "to": "\\text{{Interference, diffraction, polarization}}"},
-        {"rule": "State particulate phenomena", "op": "\\text{{Particle behavior}}", "to": "\\text{{Photoelectric effect, line spectra, Compton scattering}}"},
-        {"rule": "State unified dual description", "op": "\\text{{Duality synthesis}}", "to": "\\text{{Propagates as wave, interacts with matter as particles (photons)}}"},
+        {"rule": "State wave phenomena", "op": "\\text{Wave behavior}", "to": "\\text{Interference, diffraction, polarization}"},
+        {"rule": "State particulate phenomena", "op": "\\text{Particle behavior}", "to": "\\text{Photoelectric effect, line spectra, Compton scattering}"},
+        {"rule": "State unified dual description", "op": "\\text{Duality synthesis}", "to": "\\text{Propagates as wave, interacts with matter as particles (photons)}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -1084,11 +1084,11 @@ def _build_49(rng: random.Random) -> Dict[str, Any]:
     pct_err = round((abs(h_exp - h_accepted) / h_accepted) * 100.0, 2)
 
     prompt = (
-        "In a laboratory investigation, learners measure the stopping potential ($V_{{\\text{{stop}}}}$) at different frequencies ($f$) "
-        "and determine the gradient of the resulting $V_{{\\text{{stop}}}}$ versus $f$ graph to be "
+        "In a laboratory investigation, learners measure the stopping potential ($V_{\\text{stop}}$) at different frequencies ($f$) "
+        "and determine the gradient of the resulting $V_{\\text{stop}}$ versus $f$ graph to be "
         f"**${_fmt_sci(slope_exp)}\\text{{ V}}\\cdot\\text{{s}}$**.\n\n"
-        "1. Using this gradient and the elementary charge ($e = 1{{,}}6 \\times 10^{-19}\\text{{ C}}$), calculate the experimental value of Planck's constant ($h_{{\\text{{exp}}}}$).\n"
-        "2. Calculate the percentage error of this experimental result relative to the accepted value ($6{{,}}63 \\times 10^{-34}\\text{{ J}}\\cdot\\text{{s}}$)."
+        "1. Using this gradient and the elementary charge ($e = 1{,}6 \\times 10^{-19}\\text{ C}$), calculate the experimental value of Planck's constant ($h_{\\text{exp}}$).\n"
+        "2. Calculate the percentage error of this experimental result relative to the accepted value ($6{,}63 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$)."
     )
     ans = f"$h_{{\\text{{exp}}}} = {_fmt_sci(h_exp)}\\text{{ J}}\\cdot\\text{{s}}$, Percentage error $= {_fmt_sa(pct_err)}\\%$"
     steps = [
@@ -1126,10 +1126,10 @@ def _build_50(rng: random.Random) -> Dict[str, Any]:
         f"($W_0 = 3{{,}}68 \\times 10^{{-19}}\\text{{ J}}$) inside a vacuum photocell connected in a circuit with a variable retarding power supply.\n\n"
         "1. Define the term *work function*.\n"
         "2. Calculate the threshold frequency ($f_0$) of potassium.\n"
-        "3. Calculate the maximum kinetic energy ($K_{{\\max}}$) of the emitted photoelectrons in Joules.\n"
-        "4. Calculate the maximum speed ($v_{{\\max}}$) of the emitted photoelectrons.\n"
-        "5. Calculate the stopping potential ($V_{{\\text{{stop}}}}$) required to reduce the photocurrent to zero.\n"
-        "6. State the effect on $K_{{\\max}}$ and on the saturation photocurrent if the intensity of the UV beam is doubled while keeping the wavelength constant."
+        "3. Calculate the maximum kinetic energy ($K_{\\max}$) of the emitted photoelectrons in Joules.\n"
+        "4. Calculate the maximum speed ($v_{\\max}$) of the emitted photoelectrons.\n"
+        "5. Calculate the stopping potential ($V_{\\text{stop}}$) required to reduce the photocurrent to zero.\n"
+        "6. State the effect on $K_{\\max}$ and on the saturation photocurrent if the intensity of the UV beam is doubled while keeping the wavelength constant."
     )
     ans = (
         f"Work function: Minimum energy required to emit an electron; $f_0 = {_fmt_sci(f0)}\\text{{ Hz}}$, "
@@ -1137,12 +1137,12 @@ def _build_50(rng: random.Random) -> Dict[str, Any]:
         f"$V_{{\\text{{stop}}}} = {_fmt_sa(v_stop)}\\text{{ V}}$; $K_{{\\max}}$ remains unchanged, saturation photocurrent doubles"
     )
     steps = [
-        {"rule": "Define work function", "op": "\\text{{Definition}}", "to": "\\text{{Minimum energy needed to eject an electron from a metal surface}}"},
+        {"rule": "Define work function", "op": "\\text{Definition}", "to": "\\text{Minimum energy needed to eject an electron from a metal surface}"},
         {"rule": "Calculate threshold frequency", "op": f"f_0 = \\frac{{W_0}}{{h}} = \\frac{{3{{,}}68 \\times 10^{{-19}}}}{{6{{,}}63 \\times 10^{{-34}}}}", "to": f"{_fmt_sci(f0)}\\text{{ Hz}}"},
         {"rule": "Calculate photon energy and maximum kinetic energy", "op": f"K_{{\\max}} = \\frac{{hc}}{{\\lambda}} - W_0 = {_fmt_sci(e_photon)} - 3{{,}}68 \\times 10^{{-19}}", "to": f"{_fmt_sci(k_max)}\\text{{ J}}"},
         {"rule": "Calculate maximum photoelectron speed", "op": f"v_{{\\max}} = \\sqrt{{\\frac{{2 K_{{\\max}}}}{{m_e}}}} = \\sqrt{{\\frac{{2({_fmt_sci(k_max)})}}{{9{{,}}11 \\times 10^{{-31}}}}}}", "to": f"{_fmt_sci(v_max)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
         {"rule": "Calculate stopping potential", "op": f"V_{{\\text{{stop}}}} = \\frac{{K_{{\\max}}}}{{e}} = \\frac{{{_fmt_sci(k_max)}}}{{1{{,}}6 \\times 10^{{-19}}}}", "to": f"{_fmt_sa(v_stop)}\\text{{ V}}"},
-        {"rule": "State effects of doubling intensity", "op": "\\text{{Effect of intensity}}", "to": "\\text{K_max remains unchanged; saturation photocurrent doubles}"},
+        {"rule": "State effects of doubling intensity", "op": "\\text{Effect of intensity}", "to": "\\text{K_max remains unchanged; saturation photocurrent doubles}"},
     ]
     return _base_contract(
         subskill=sub,

@@ -45,7 +45,7 @@ def arch_01_sun_characteristics_star_fusion(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": "Stars do not burn fuel with oxygen like campfires.",
             "tier_2": "Hydrogen atoms fuse together into helium.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sun characteristics star fusion, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["sun_chemical_burning_fallacy"]
     }
@@ -88,7 +88,7 @@ def arch_02_sun_distance_and_light_travel_time(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "Divide 150 million km by light speed (300 000 km/s).",
             "tier_2": "500 seconds is just over 8 minutes.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sun distance and light travel time, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["instantaneous_light_travel_myth"]
     }
@@ -128,7 +128,7 @@ def arch_03_earth_rotation_axis_poles(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Think about spinning a globe: what two opposite points does the spindle touch?",
             "tier_2": "The North and South poles.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earth rotation axis poles, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["physical_axis_misconception"]
     }
@@ -213,7 +213,7 @@ def arch_05_earth_rotation_direction_west_to_east(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "If the Sun appears to move east to west, which way must Earth spin?",
             "tier_2": "Earth spins opposite to the apparent motion: from west to east.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earth rotation direction west to east, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["earth_rotation_direction_inversion"]
     }
@@ -263,7 +263,7 @@ def arch_06_day_and_night_cycle_cause(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Can light pass through a solid sphere?",
             "tier_2": "Rotation brings each side into and out of sunlight.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for day and night cycle cause, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["sun_extinguishes_at_night_myth"]
     }
@@ -305,7 +305,7 @@ def arch_07_apparent_motion_sun_east_to_west(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "Think about looking out of a moving bus window: do trees move or does the bus move?",
             "tier_2": "Earth rotates eastward, causing apparent westward solar motion.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for apparent motion sun east to west, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["geocentric_apparent_motion_fallacy"]
     }
@@ -347,7 +347,7 @@ def arch_08_solar_noon_shadow_length_and_direction(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "When is the Sun directly overhead or highest?",
             "tier_2": "Highest Sun produces the shortest shadow at midday.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar noon shadow length and direction, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["shadow_length_solar_altitude_misconception"]
     }
@@ -394,7 +394,7 @@ def arch_09_shadow_diurnal_progression_morning_to_evening(rng: random.Random) ->
         "hints": {
             "tier_1": "Where does a shadow point relative to the Sun?",
             "tier_2": "Opposite the Sun: morning Sun in east means shadow in west.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for shadow diurnal progression morning to evening, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["shadow_direction_vs_sun_position_confusion"]
     }
@@ -437,7 +437,7 @@ def arch_10_time_zones_and_longitudinal_rotation(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "What system changes your clock when you fly to another country?",
             "tier_2": "Time zones are based on 15 degrees longitude per hour.",
-            "tier_3": f"Correct option is: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for time zones and longitudinal rotation, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["time_zones_arbitrary_convention_fallacy"]
     }
@@ -448,7 +448,7 @@ def arch_11_earth_revolution_period_365_days(rng: random.Random) -> Dict[str, An
         "In addition to rotating on its axis, Earth revolves in an orbit around the Sun.\n\n"
         "What is the exact astronomical period required for Earth to complete ONE full revolution around the Sun?"
     )
-    correct = "Approximately 365.25 days (365 days and 6 hours / 1 solar year)"
+    correct = "Approximately 365.25 days"
     options = [
         correct,
         "Exactly 24 hours",
@@ -479,7 +479,7 @@ def arch_11_earth_revolution_period_365_days(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "Revolution is the journey around the Sun.",
             "tier_2": "Takes one year (365 and 1/4 days).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earth revolution period 365 days, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["rotation_revolution_confusion"]
     }
@@ -521,7 +521,7 @@ def arch_12_leap_year_astronomical_basis(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "What happens to the 0.25 (1/4) of a day each year?",
             "tier_2": "4 × 0.25 = 1 extra day added every four years.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for leap year astronomical basis, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["leap_year_mechanism_misunderstanding"]
     }
@@ -565,7 +565,7 @@ def arch_13_earth_orbit_elliptical_perihelion_aphelion(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Notice that Earth is closest to the Sun in January (Southern Hemisphere summer, Northern winter).",
             "tier_2": "Distance variation does NOT cause the seasons.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earth orbit elliptical perihelion aphelion, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["seasons_caused_by_distance_myth"]
     }
@@ -606,7 +606,7 @@ def arch_14_distance_to_sun_not_cause_of_seasons_debunk(rng: random.Random) -> D
         "hints": {
             "tier_1": "Do South Africa and England experience winter at the same time?",
             "tier_2": "Opposite hemispheres experience opposite seasons simultaneously.",
-            "tier_3": f"Correct option is: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for distance to sun not cause of seasons debunk, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["distance_from_sun_seasons_fallacy"]
     }
@@ -649,7 +649,7 @@ def arch_15_earth_axial_tilt_angle_23_5_degrees(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "What is the primary cause of seasons on Earth?",
             "tier_2": "The 23.5 degree axial tilt.",
-            "tier_3": f"Answer is: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earth axial tilt angle 23 5 degrees, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["axial_tilt_significance_error"]
     }
@@ -691,7 +691,7 @@ def arch_16_axial_parallelism_polar_star_orientation(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Does Earth's tilt point in a fixed direction or wobble wildly?",
             "tier_2": "The axis stays parallel to itself: axial parallelism.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for axial parallelism polar star orientation, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["axial_parallelism_misunderstanding"]
     }
@@ -720,7 +720,7 @@ def arch_17_angle_of_incidence_direct_vs_indirect_sunlight(rng: random.Random) -
     beam_w = rng.choice([38, 40, 42])
     spec = {
         "kind": "inline_svg",
-        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" width="100%" height="130"><line x1="20" y1="110" x2="300" y2="110" stroke="#64748b" stroke-width="2"/><rect x="40" y="105" width="{beam_w}" height="10" fill="#f59e0b"/><text x="40" y="95" font-size="10" fill="#f59e0b">90° Direct (Concentrated)</text><rect x="180" y="105" width="{beam_w * 2}" height="10" fill="#fde68a"/><text x="180" y="95" font-size="10" fill="#d97706">30° Oblique (Spread Out)</text></svg>',
+        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" width="100%" height="130"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><line x1="20" y1="110" x2="300" y2="110" stroke="#64748b" stroke-width="2"/><rect x="40" y="105" width="{beam_w}" height="10" fill="#f59e0b"/><text x="40" y="95" font-size="10" fill="#f59e0b">90° Direct (Concentrated)</text><rect x="180" y="105" width="{beam_w * 2}" height="10" fill="#fde68a"/><text x="180" y="95" font-size="10" fill="#d97706">30° Oblique (Spread Out)</text></svg>',
         "diagram_role": "context"
     }
     return {
@@ -740,7 +740,7 @@ def arch_17_angle_of_incidence_direct_vs_indirect_sunlight(rng: random.Random) -
         "hints": {
             "tier_1": "Does spreading light over a wider area make it hotter or cooler?",
             "tier_2": "Spread out (indirect) light delivers less heat per unit area.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for angle of incidence direct vs indirect sunlight, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["angle_of_incidence_heating_effect"]
     }
@@ -780,7 +780,7 @@ def arch_18_solar_energy_concentration_per_unit_surface_area(rng: random.Random)
         "hints": {
             "tier_1": "Consider how high the Sun is in the sky in summer vs winter.",
             "tier_2": "Higher Sun angle delivers more direct, concentrated energy.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar energy concentration per unit surface area, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["seasonal_sun_altitude_misconception"]
     }
@@ -820,7 +820,7 @@ def arch_19_seasonal_temperature_variations_mechanism(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Think about Sun angle and how long the Sun shines each day.",
             "tier_2": "Angle of light and length of days.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for seasonal temperature variations mechanism, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["seasons_dual_factor_confusion"]
     }
@@ -862,7 +862,7 @@ def arch_20_day_length_variations_summer_vs_winter(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Does rotation speed change, or does the tilt change exposure time?",
             "tier_2": "Tilting towards the Sun puts more of the latitude circle in light.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for day length variations summer vs winter, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["day_length_rotation_speed_fallacy"]
     }
@@ -904,7 +904,7 @@ def arch_21_southern_hemisphere_summer_solstice_december(rng: random.Random) -> 
         "hints": {
             "tier_1": "December in South Africa is summer.",
             "tier_2": "Summer solstice is the longest daylight day of the year.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for southern hemisphere summer solstice december, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["summer_solstice_hemisphere_inversion_error"]
     }
@@ -946,7 +946,7 @@ def arch_22_southern_hemisphere_winter_solstice_june(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "June is winter in the Southern Hemisphere.",
             "tier_2": "Winter solstice has the shortest day and longest night.",
-            "tier_3": f"Answer: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for southern hemisphere winter solstice june, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["winter_solstice_misunderstanding"]
     }
@@ -992,7 +992,7 @@ def arch_23_vernal_autumnal_equinoxes_equal_day_night(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "What does 'equi' sound like? Equal.",
             "tier_2": "12 hours of day and 12 hours of night.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for vernal autumnal equinoxes equal day night, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["equinox_equal_day_night_definition"]
     }
@@ -1034,7 +1034,7 @@ def arch_24_tropic_of_capricorn_zenith_sun(rng: random.Random) -> Dict[str, Any]
         "hints": {
             "tier_1": "The latitude 23.5° S matches Earth's 23.5° tilt.",
             "tier_2": "The Sun is directly overhead (90°) at noon on 21 December.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for tropic of capricorn zenith sun, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["tropic_of_capricorn_significance_error"]
     }
@@ -1076,7 +1076,7 @@ def arch_25_tropic_of_cancer_zenith_sun(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "When is it summer in the Northern Hemisphere?",
             "tier_2": "June is Northern summer solstice.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for tropic of cancer zenith sun, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["tropic_of_cancer_date_confusion"]
     }

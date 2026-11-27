@@ -66,8 +66,8 @@ def generate_33_reading_intersection_venn(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The intersection is the middle overlapping region where learners do both activities.",
-        tier_2=f"P(Both) = {both} ÷ {total}.",
-        tier_3=f"Simplified fraction: {frac_str} ({_fmt_pct(pct, 1)}).",
+        tier_2=f"Evaluate P(Both) carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -116,8 +116,8 @@ def generate_34_exclusive_subsets_only_a(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract the learners who study both subjects from the total studying Accounting.",
-        tier_2=f"{total_acc} - {both} = {only_acc}. Then divide by {total}.",
-        tier_3=f"{only_acc} learners; P = {frac_str} ({_fmt_pct(pct, 1)}).",
+        tier_2=f"Evaluate {total_acc} - {both} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -167,8 +167,8 @@ def generate_35_union_rule_venn(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add Soccer only + Both + Rugby only, or calculate Total minus Neither.",
-        tier_2=f"{only_a} + {both} + {only_b} = {union_count}. P = {union_count}/{total}.",
-        tier_3=f"n(A ∪ B) = {union_count}; P = {frac_str} ({_fmt_pct(pct, 1)}).",
+        tier_2=f"Evaluate {only_a} + {both} + {only_b} = {union_count}. P carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -215,8 +215,8 @@ def generate_36_outside_region_neither(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Sum all learners with at least one connection type, then subtract from the class total.",
-        tier_2=f"Total connected = {only_a + both + only_b}. Neither = {total} - {only_a + both + only_b} = {neither}.",
-        tier_3=f"{neither} learners; P = {frac_str} ({_fmt_pct(pct, 1)}).",
+        tier_2=f"Evaluate Total connected = {only_a + both + only_b}. Neither = {total} - {only_a + both + only_b} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -277,8 +277,8 @@ def generate_37_three_set_venn_categorization(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Remember that the Mathematics circle contains 4 separate regions: M only, M & P only, M & L only, and all three.",
-        tier_2=f"Sum: {maths_only} + {m_p_only} + {m_l_only} + {all_three} = {total_maths}.",
-        tier_3=f"n(Maths) = {total_maths}; P = {_fmt_frac(total_maths, total)} ({_fmt_pct(pct_maths, 1)}).",
+        tier_2=f"Evaluate Sum: {maths_only} + {m_p_only} + {m_l_only} + {all_three} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -322,8 +322,8 @@ def generate_38_deducting_double_counted_overlap(r: random.Random) -> Dict[str, 
         options=options,
         explanation=explanation,
         tier_1="Learners in both activities were added twice. Subtract the overlap once to get the true union.",
-        tier_2=f"{num_a} + {num_b} - {overlap} = {true_union}.",
-        tier_3=f"Double-counted {overlap} learners; True unique total = {true_union} learners.",
+        tier_2=f"Evaluate {num_a} + {num_b} - {overlap} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -373,8 +373,8 @@ def generate_39_solve_unknown_overlap_x(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Equation: (Drama - x) + x + (Music - x) + Neither = Total.",
-        tier_2=f"{total_drama} + {total_music} + {outside} - x = {total}.",
-        tier_3=f"x = {x_true} learners.",
+        tier_2=f"Evaluate {total_drama} + {total_music} + {outside} - x carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -424,7 +424,7 @@ def generate_40_conditional_probability_from_venn(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="The condition restricts the denominator to all learners who passed Theory, NOT the entire class.",
-        tier_2=f"Total passed Theory = {only_a} + {both} = {total_a}. Favorable (both) = {both}.",
-        tier_3=f"P = {both}/{total_a} = {frac_str} ({_fmt_pct(pct, 1)}).",
+        tier_2=f"Evaluate Total passed Theory = {only_a} + {both} = {total_a}. Favorable (both) carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )

@@ -37,6 +37,10 @@ def arch_26_evaluate_representativeness_of_school_tuckshop_sample(r: random.Rand
             {"step": "Identify grade restriction (Grade 9 only)", "marks": 1},
             {"step": "Identify location bias (tuckshop customers only)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify grade restriction (Grade 9 only)", "marks": 1},
+            {"step": "Identify location bias (tuckshop customers only)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Grade bias and location self-selection bias"}",
         "hints": [
             "Are all grades (Grades 8 to 12) represented in this sample?",
             "Do learners who pack lunch from home queue at the tuckshop?",
@@ -67,6 +71,10 @@ def arch_27_evaluate_representativeness_of_online_poll(r: random.Random) -> Dict
             {"step": "Identify demographic bias (younger app users vs rate-paying homeowners)", "marks": 1},
             {"step": "Identify digital exclusion (those without internet access excluded)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify demographic bias (younger app users vs rate-paying homeowners)", "marks": 1},
+            {"step": "Identify digital exclusion (those without internet access excluded)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Digital exclusion and age demographic bias"}",
         "hints": [
             "Who uses Instagram most often, and do they own taxable property?",
             "Are elderly residents or underprivileged households with no internet included?",
@@ -97,6 +105,10 @@ def arch_28_detect_suppression_of_negative_data_in_report(r: random.Random) -> D
             {"step": "Identify cherry-picking / selective reporting", "marks": 1},
             {"step": "Explain that suppressing unfavourable data gives a false general impression", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify cherry-picking / selective reporting", "marks": 1},
+            {"step": "Explain that suppressing unfavourable data gives a false general impression", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Selective reporting / cherry-picking favorable data"}",
         "hints": [
             "What happened to the data from the other areas?",
             "Highlighting only the best result while hiding the rest is called cherry-picking.",
@@ -203,6 +215,10 @@ def arch_31_distinguish_between_continuous_trend_and_extrapolation_risk(r: rando
             {"step": "Identify extrapolation beyond observed range", "marks": 1},
             {"step": "Explain that biological growth rates slow down and stop", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify extrapolation beyond observed range", "marks": 1},
+            {"step": "Explain that biological growth rates slow down and stop", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Unwarranted extrapolation beyond observed data domain"}",
         "hints": [
             "Extrapolation means predicting far beyond the recorded data points.",
             "Do humans grow at a constant speed forever?",
@@ -233,6 +249,10 @@ def arch_32_identify_confounding_variable_in_health_claim(r: random.Random) -> D
             {"step": "Identify confounding variable (intoxication / exhaustion / illness)", "marks": 1},
             {"step": "Explain that confounding variable causes both phenomena", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify confounding variable (intoxication / exhaustion / illness)", "marks": 1},
+            {"step": "Explain that confounding variable causes both phenomena", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Alcohol intoxication / hangover"}",
         "hints": [
             "What state makes someone forget to take off their shoes before sleeping?",
             "That same state causes dehydration and a headache next morning.",
@@ -263,6 +283,10 @@ def arch_33_compare_bimodal_distribution_interpretations(r: random.Random) -> Di
             {"step": "Identify that data is bimodal (two separate clusters)", "marks": 1},
             {"step": "Explain that 60% represents neither group accurately", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify that data is bimodal (two separate clusters)", "marks": 1},
+            {"step": "Explain that 60% represents neither group accurately", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Mean masks two distinct performance groups in bimodal data"}",
         "hints": [
             "Did anyone actually score 60%?",
             "The class is divided into two distinct groups, which the average hides.",
@@ -292,6 +316,10 @@ def arch_34_assess_impact_of_changing_class_intervals_on_histogram_shape(r: rand
             {"step": "State that data distribution shape and peaks are lost", "marks": 1},
             {"step": "Explain that optimal interval widths balance summary with detail", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that data distribution shape and peaks are lost", "marks": 1},
+            {"step": "Explain that optimal interval widths balance summary with detail", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Wide intervals obscure distribution details and skewness"}",
         "hints": [
             "Can you tell if learners scored 55% or 95% within the 50–100% interval?",
             "Information about variation and spread is lost.",
@@ -363,6 +391,10 @@ def arch_36_evaluate_conclusion_drawn_from_biased_phone_survey(r: random.Random)
             {"step": "Identify daytime timing bias", "marks": 1},
             {"step": "Explain that working individuals are unable to participate", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify daytime timing bias", "marks": 1},
+            {"step": "Explain that working individuals are unable to participate", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Time-of-day sampling bias excludes full-time workers"}",
         "hints": [
             "Who has time to listen to the radio and call in on a Tuesday afternoon?",
             "Most full-time employees are busy working at that time.",
@@ -392,6 +424,10 @@ def arch_37_identify_circular_reasoning_or_unsubstantiated_claim(r: random.Rando
             {"step": "Identify circular reasoning / begging the question", "marks": 1},
             {"step": "Note the absence of independent empirical evidence", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify circular reasoning / begging the question", "marks": 1},
+            {"step": "Note the absence of independent empirical evidence", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Circular reasoning (begging the question)"}",
         "hints": [
             "The argument goes in a loop without proving anything.",
             "This is known as circular reasoning.",
@@ -421,6 +457,10 @@ def arch_38_interpret_effect_of_doubling_sample_size_on_reliability(r: random.Ra
             {"step": "State that margin of error decreases", "marks": 1},
             {"step": "State that reliability / precision of estimate increases", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that margin of error decreases", "marks": 1},
+            {"step": "State that reliability / precision of estimate increases", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Reduces margin of error and increases reliability"}",
         "hints": [
             "As sample size grows, does random error increase or decrease?",
             "Larger samples provide a closer reflection of the overall population.",
@@ -452,6 +492,10 @@ def arch_39_critique_marketing_claim_based_on_9_out_of_10_dentists(r: random.Ran
             {"step": "Identify false implication of exclusive preference", "marks": 1},
             {"step": "Explain that dentists merely listed it alongside other brands", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify false implication of exclusive preference", "marks": 1},
+            {"step": "Explain that dentists merely listed it alongside other brands", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Implies exclusive preference when question allowed multiple selections"}",
         "hints": [
             "Did the dentists choose Sparkle Paste as their favourite brand?",
             "No, it was just one of many acceptable options checked off.",
@@ -482,6 +526,10 @@ def arch_40_identify_omission_of_non_respondents_non_response_bias(r: random.Ran
             {"step": "Define non-response bias (low response rate 8%)", "marks": 1},
             {"step": "Explain that non-respondents likely had different (more satisfied) experiences", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Define non-response bias (low response rate 8%)", "marks": 1},
+            {"step": "Explain that non-respondents likely had different (more satisfied) experiences", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Non-response bias: unhappy patients are more motivated to reply"}",
         "hints": [
             "What percentage of patients actually replied? (80 ÷ 1 000 = 8%).",
             "People who had a normal, peaceful stay rarely fill out complaint surveys.",
@@ -774,6 +822,10 @@ def arch_47_draw_reasoned_conclusion_from_customer_feedback_table(r: random.Rand
             {"step": f"Calculate 170/200 = {_fmt(pct)}%", "marks": 1},
             {"step": "Provide objective data-backed conclusion", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate 170/200 = {_fmt(pct)}%", "marks": 1},
+            {"step": "Provide objective data-backed conclusion", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{_fmt(pct)}%"}",
         "hints": [
             "Add the counts for Excellent and Good: 120 + 50.",
             "Divide 170 by the total of 200 and multiply by 100.",
@@ -804,6 +856,10 @@ def arch_48_recommend_policy_decision_based_on_bimodal_transport_survey(r: rando
             {"step": "Identify inefficiency of uniform scheduling for non-uniform demand", "marks": 1},
             {"step": "Recommend targeted peak-hour bus deployment", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify inefficiency of uniform scheduling for non-uniform demand", "marks": 1},
+            {"step": "Recommend targeted peak-hour bus deployment", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Concentrate bus frequency during peak intervals and reduce during trough"}",
         "hints": [
             "When are people actually travelling? (Two distinct rush hour peaks).",
             "Buses should be scheduled to match actual commuter demand patterns.",
@@ -835,6 +891,11 @@ def arch_49_summarise_key_findings_for_formal_statistical_report(r: random.Rando
             {"step": "State summary measures of center and spread", "marks": 1},
             {"step": "State discussion of limitations / potential bias", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State data source and sample size", "marks": 1},
+            {"step": "State summary measures of center and spread", "marks": 1},
+            {"step": "State discussion of limitations / potential bias", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Data source/N, summary statistics, discussion of limitations"}",
         "hints": [
             "A complete report states where the data came from, what the numbers summarize, and what flaws exist.",
             "Include sample size, averages, and limitations.",

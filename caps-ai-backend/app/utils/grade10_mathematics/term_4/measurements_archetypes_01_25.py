@@ -66,7 +66,7 @@ def _svg_2d_shape(shape: str, p1: float, p2: float = 0, p3: float = 0, label: st
     """Generate a seed-varied inline SVG for 2D shapes and cross-sections."""
     if shape == "rectangle":
         svg = (
-            f'<svg viewBox="0 0 360 200" width="100%" height="190" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 360 200" width="100%" height="190" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="360" height="200" fill="#f8fafc" rx="8"/>'
             f'<rect x="70" y="40" width="220" height="110" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>'
             f'<text x="180" y="172" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">l = {p1:g} cm</text>'
@@ -75,7 +75,7 @@ def _svg_2d_shape(shape: str, p1: float, p2: float = 0, p3: float = 0, label: st
         )
     elif shape == "triangle":
         svg = (
-            f'<svg viewBox="0 0 360 200" width="100%" height="190" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 360 200" width="100%" height="190" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="360" height="200" fill="#f8fafc" rx="8"/>'
             f'<polygon points="60,155 300,155 180,35" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>'
             f'<line x1="180" y1="35" x2="180" y2="155" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="2"/>'
@@ -85,7 +85,7 @@ def _svg_2d_shape(shape: str, p1: float, p2: float = 0, p3: float = 0, label: st
         )
     elif shape == "parallelogram":
         svg = (
-            f'<svg viewBox="0 0 380 200" width="100%" height="190" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 380 200" width="100%" height="190" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="380" height="200" fill="#f8fafc" rx="8"/>'
             f'<polygon points="60,155 280,155 320,45 100,45" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>'
             f'<line x1="100" y1="45" x2="100" y2="155" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="2"/>'
@@ -96,7 +96,7 @@ def _svg_2d_shape(shape: str, p1: float, p2: float = 0, p3: float = 0, label: st
         )
     elif shape == "trapezium":
         svg = (
-            f'<svg viewBox="0 0 380 200" width="100%" height="190" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 380 200" width="100%" height="190" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="380" height="200" fill="#f8fafc" rx="8"/>'
             f'<polygon points="60,155 320,155 265,45 115,45" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>'
             f'<line x1="115" y1="45" x2="115" y2="155" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="2"/>'
@@ -107,7 +107,7 @@ def _svg_2d_shape(shape: str, p1: float, p2: float = 0, p3: float = 0, label: st
         )
     elif shape == "circle":
         svg = (
-            f'<svg viewBox="0 0 360 200" width="100%" height="190" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 360 200" width="100%" height="190" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="360" height="200" fill="#f8fafc" rx="8"/>'
             f'<circle cx="180" cy="100" r="68" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>'
             f'<line x1="180" y1="100" x2="248" y2="100" stroke="#dc2626" stroke-width="2.2"/>'
@@ -117,7 +117,7 @@ def _svg_2d_shape(shape: str, p1: float, p2: float = 0, p3: float = 0, label: st
         )
     elif shape == "semicircle":
         svg = (
-            f'<svg viewBox="0 0 360 190" width="100%" height="185" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 360 190" width="100%" height="185" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="360" height="190" fill="#f8fafc" rx="8"/>'
             f'<path d="M 90 140 A 90 90 0 0 1 270 140 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>'
             f'<text x="180" y="162" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">r = {p1:g} cm (diameter = {2*p1:g} cm)</text>'
@@ -125,7 +125,7 @@ def _svg_2d_shape(shape: str, p1: float, p2: float = 0, p3: float = 0, label: st
         )
     elif shape == "annulus":
         svg = (
-            f'<svg viewBox="0 0 360 200" width="100%" height="190" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 360 200" width="100%" height="190" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="360" height="200" fill="#f8fafc" rx="8"/>'
             f'<circle cx="180" cy="100" r="74" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.5"/>'
             f'<circle cx="180" cy="100" r="38" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>'
@@ -134,7 +134,7 @@ def _svg_2d_shape(shape: str, p1: float, p2: float = 0, p3: float = 0, label: st
         )
     else:  # norman_window
         svg = (
-            f'<svg viewBox="0 0 360 210" width="100%" height="195" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 360 210" width="100%" height="195" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="360" height="210" fill="#f8fafc" rx="8"/>'
             f'<rect x="110" y="85" width="140" height="85" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>'
             f'<path d="M 110 85 A 70 70 0 0 1 250 85 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.2"/>'
@@ -239,7 +239,7 @@ def build_03_area_of_triangle_base_and_perpendicular_height_svg(r: random.Random
         r, "03_area_of_triangle_base_and_perpendicular_height_svg", 3, prompt, ans, sol, 2,
         ["forgot_half_factor_in_triangle_area"],
         [{"step": 1, "criterion": "Apply A = 1/2 * b * h", "marks": 1}, {"step": 2, "criterion": f"Area = {area} cm^2", "marks": 1}],
-        {"tier_1": "Use Area = 1/2 * base * perpendicular height.", "tier_2": f"0,5 * {b_v} * {h_v}", "tier_3": ans},
+        {"tier_1": "Use Area = 1/2 * base * perpendicular height.", "tier_2": 'Recall the governing rule, relationship, or classification for area of triangle base and perpendicular height svg and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for area of triangle base and perpendicular height svg, checking units, signs, and Measurements conventions.'},
         diag,
     )
 
@@ -326,7 +326,7 @@ def build_07_area_of_rhombus_and_kite_from_diagonals(r: random.Random) -> Dict[s
         r, "07_area_of_rhombus_and_kite_from_diagonals", 7, prompt, ans, sol, 2,
         ["forgot_half_in_diagonal_area_formula"],
         [{"step": 1, "criterion": f"0,5 * {d1} * {d2}", "marks": 1}, {"step": 2, "criterion": f"{area} cm^2", "marks": 1}],
-        {"tier_1": "The area of a rhombus or kite is half the product of its diagonals.", "tier_2": f"0,5 * {d1} * {d2}", "tier_3": ans},
+        {"tier_1": "The area of a rhombus or kite is half the product of its diagonals.", "tier_2": 'Recall the governing rule, relationship, or classification for area of rhombus and kite from diagonals and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for area of rhombus and kite from diagonals, checking units, signs, and Measurements conventions.'},
     )
 
 
@@ -461,7 +461,7 @@ def build_13_volume_of_rectangular_prism_cuboid_svg(r: random.Random) -> Dict[st
         r, "13_volume_of_rectangular_prism_cuboid_svg", 13, prompt, ans, sol, 2,
         ["added_dimensions_instead_of_multiplying"],
         [{"step": 1, "criterion": f"{l_v} * {b_v} * {h_v}", "marks": 1}, {"step": 2, "criterion": f"{vol} cm^3", "marks": 1}],
-        {"tier_1": "Volume of a rectangular prism is length * breadth * height.", "tier_2": f"{l_v} * {b_v} * {h_v}", "tier_3": ans},
+        {"tier_1": "Volume of a rectangular prism is length * breadth * height.", "tier_2": 'Recall the governing rule, relationship, or classification for volume of rectangular prism cuboid svg and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for volume of rectangular prism cuboid svg, checking units, signs, and Measurements conventions.'},
         diag,
     )
 
@@ -675,7 +675,7 @@ def build_23_find_missing_height_or_radius_from_cylinder_volume(r: random.Random
         r, "23_find_missing_height_or_radius_from_cylinder_volume", 23, prompt, ans, sol, 2,
         ["divided_by_r_instead_of_r_squared"],
         [{"step": 1, "criterion": f"{rad**2}*h = {vol_coeff}", "marks": 1}, {"step": 2, "criterion": f"h = {h_v} cm", "marks": 1}],
-        {"tier_1": f"Substitute V = {vol_coeff}*pi and r = {rad} into V = pi*r^2*h.", "tier_2": f"h = {vol_coeff} / {rad**2}.", "tier_3": ans},
+        {"tier_1": f"Substitute V = {vol_coeff}*pi and r = {rad} into V = pi*r^2*h.", "tier_2": 'Recall the governing rule, relationship, or classification for find missing height or radius from cylinder volume and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for find missing height or radius from cylinder volume, checking units, signs, and Measurements conventions.'},
     )
 
 

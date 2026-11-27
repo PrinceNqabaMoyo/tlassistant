@@ -43,6 +43,10 @@ export const VISUAL_AIDS = {
       'chemical reaction', 'chemical change', 'bonding', 'stoichiometry',
       'acid', 'base', 'neutral', 'electrochemistry', 'galvanic', 'redox',
       'solution', 'titration', 'concentration', 'mole', 'valency',
+      'chemistry of life', 'introduction to life sciences', 'chemical equilibrium',
+      'rate of reaction', 'mixtures', 'materials', 'compounds', 'metals',
+      'non metals', 'types of reaction', 'chemical industry', 'mining',
+      'particles', 'skills for science', 'units applied',
     ],
   },
   aid_atomic_bonding_lattice: {
@@ -89,6 +93,7 @@ export const VISUAL_AIDS = {
       'electric circuit', 'circuit', 'ohm', 'resistor', 'resistance',
       'internal resistance', 'series', 'parallel', 'current', 'potential difference',
       'voltage', 'emf', 'power', 'energy and change', 'electricity',
+      'electrostatics', 'magnetism', 'electromagnet',
     ],
   },
   aid_newton_mechanics_atlas: {
@@ -103,7 +108,8 @@ export const VISUAL_AIDS = {
     matchKeywords: [
       'newton', 'force', 'incline', 'slope', 'friction', 'normal force',
       'free-body', 'free body', 'vector', 'work', 'energy and power',
-      'momentum', 'impulse', 'equilibrium', 'mechanics',
+      'momentum', 'impulse', 'equilibrium', 'mechanics', 'mechanical energy',
+      'sources of energy', 'energy transfer', 'transverse',
     ],
   },
   aid_kinematics_projectile_atlas: {
@@ -119,6 +125,7 @@ export const VISUAL_AIDS = {
       'projectile', 'vertical projectile', 'equations of motion', 'kinematics',
       'free fall', 'velocity', 'acceleration', 'doppler', 'wavefront',
       'frequency', 'pitch', 'redshift', 'motion in one dimension',
+      'waves', 'sound', 'light', 'optics', 'geometrical optics', 'photoelectric',
     ],
   },
   aid_electrochemistry_titration_atlas: {
@@ -177,7 +184,7 @@ export const VISUAL_AIDS = {
     matchKeywords: [
       'calculus', 'first principles', 'derivative', 'gradient', 'tangent',
       'stationary point', 'optimization', 'maxima', 'minima', 'cubic',
-      'differential', 'rate of change',
+      'differential', 'rate of change', 'differentiation',
     ],
   },
   aid_euclidean_circle_theorem: {
@@ -192,6 +199,8 @@ export const VISUAL_AIDS = {
     matchKeywords: [
       'euclidean', 'circle geometry', 'tangent', 'chord', 'cyclic quad',
       'angle at centre', 'circumference', 'subtended', 'theorem', 'similarity',
+      'geometry', 'construction', 'transformation', 'pythagoras', 'triangle',
+      'quadrilateral', 'parallel', 'congruen', 'mensuration',
     ],
   },
   aid_polynomial_functions_atlas: {
@@ -207,7 +216,12 @@ export const VISUAL_AIDS = {
       'function', 'functions and relationships', 'polynomial', 'parabola',
       'quadratic', 'hyperbola', 'exponential', 'cubic', 'graph', 'intercept',
       'asymptote', 'turning point', 'concavity', 'inflection', 'inverse',
-      'algebraic expressions', 'equations and inequalities',
+      'algebraic expressions', 'equations and inequalities', 'equations',
+      'exponents', 'surds', 'logarithm', 'linear programming', 'analytical geometry',
+      'complex numbers', 'algebra', 'relationships between variables', 'statistics',
+      'probability', 'financial mathematics', 'data', 'fractions', 'decimals',
+      'whole numbers', 'ratio', 'rate', 'investigation', 'number sentences',
+      'equalities', 'number systems', 'introduction',
     ],
   },
   aid_number_patterns_growth: {
@@ -268,6 +282,9 @@ export const VISUAL_AIDS = {
       'gaseous exchange', 'breathing', 'ventilation', 'diaphragm', 'alveol',
       'excretion', 'kidney', 'nephron', 'loop of henle', 'osmoregulation',
       'adh', 'homeostasis', 'population ecology', 'carrying capacity', 'logistic',
+      'photosynthesis', 'cellular respiration', 'respiration', 'human impact',
+      'environment', 'biodiversity', 'ecology', 'ecosystem', 'biosphere',
+      'support systems', 'plant', 'animal', 'microorganism', 'classification',
     ],
   },
   aid_genetics_meiosis: {
@@ -283,6 +300,9 @@ export const VISUAL_AIDS = {
       'meiosis', 'chiasma', 'crossing over', 'crossing-over', 'bivalent',
       'homologous', 'non-disjunction', 'trisomy', 'down syndrome',
       'karyotype', 'genetics', 'inheritance', 'gamete', 'cell division',
+      'reproduction', 'evolution', 'natural selection', 'history of life',
+      'mitosis', 'vertebrate', 'endocrine', 'human responses', 'variation',
+      'systems in the human body',
     ],
   },
   aid_biomolecular_structure: {
@@ -421,6 +441,8 @@ export const VISUAL_AIDS = {
     component: React.lazy(() => import('./Grade7InteractiveAids').then((m) => ({ default: m.EarthMoonSunSeasonsTidesAid }))),
     matchKeywords: [
       'relationship of the sun', 'relationship of the moon', 'seasons', 'tides', 'axial tilt', 'solstice', 'equinox', 'gravity',
+      'astronomy', 'solar system', 'earth', 'lithosphere', 'atmosphere', 'planet',
+      'looking into space', 'star',
     ],
   },
   aid_mathlit_maps_and_plans: {
@@ -483,7 +505,13 @@ export const VISUAL_AIDS = {
       'vat', 'cost of sales', 'debtor', 'creditor', 'cash receipts', 'cash payments',
       'petty cash', 'depreciation', 'bank reconciliation', 'manufacturing', 'budget',
       'break-even', 'business environment', 'pestle', 'circular flow', 'factors of production',
-      'ems', 'business studies',
+      'ems', 'business studies', 'ownership', 'creative thinking', 'quality',
+      'stress', 'crisis', 'ethics', 'professionalism', 'sectors', 'legislation',
+      'entrepreneur', 'management', 'government', 'economy', 'trade union',
+      'reconciliation', 'inventor', 'fixed asset', 'control account', 'sole trader',
+      'partnership', 'compan', 'social responsibility', 'csr', 'csi', 'human resource',
+      'marketing', 'production', 'public relation', 'team', 'conflict', 'investment',
+      'insurance', 'presentation', 'micro environment', 'market environment', 'macro environment',
     ],
   },
 };

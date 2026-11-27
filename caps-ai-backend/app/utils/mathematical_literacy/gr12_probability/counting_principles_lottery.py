@@ -58,7 +58,7 @@ def generate_41_fundamental_counting_principle(r: random.Random) -> Dict[str, An
         explanation=explanation,
         tier_1="Multiply the number of choices available at each stage.",
         tier_2=f"Calculate: {tops} × {bottoms} × {shoes} × {jackets}.",
-        tier_3=f"{total_outfits} distinct combinations.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -99,8 +99,8 @@ def generate_42_pin_codes_with_repetition(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="There are 10 choices for each of the 4 positions because repetition is allowed.",
-        tier_2=f"Total = 10 × 10 × 10 × 10 = 10 000. Probability of first attempt = 1 ÷ 10 000.",
-        tier_3=f"10 000 possible PINs; Probability = 1/10 000 (0,01%).",
+        tier_2=f"Evaluate Total = 10 × 10 × 10 × 10 = 10 000. Probability of first attempt carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -143,7 +143,7 @@ def generate_43_arrangements_without_repetition(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="Since the roles are distinct and nobody can hold two roles, multiply: n × (n - 1) × (n - 2).",
         tier_2=f"Calculate: {n_candidates} × {n_candidates - 1} × {n_candidates - 2}.",
-        tier_3=f"{_fmt(perms, 0)} possible executive committees.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -183,8 +183,8 @@ def generate_44_sa_national_lottery_odds(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Order does not matter in Lotto, so use combinations (nCr) with n = 52 and r = 6.",
-        tier_2=f"Combinations = 52 C 6 = 20 358 520. Probability = 1 ÷ 20 358 520.",
-        tier_3=f"20 358 520 combinations; Probability = 1/20 358 520.",
+        tier_2=f"Evaluate Combinations = 52 C 6 = 20 358 520. Probability carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -225,8 +225,8 @@ def generate_45_raffle_draw_probabilities(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide the number of tickets bought by the total number of tickets sold.",
-        tier_2=f"P = {tickets_bought} ÷ {total_tickets}.",
-        tier_3=f"P(Win) = {frac_str} ({_fmt(pct, 2)}%).",
+        tier_2="Substitute the given values into the formula and compute the result carefully.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -273,7 +273,7 @@ def generate_46_expected_value_commercial_competitions(r: random.Random) -> Dict
         options=options,
         explanation=explanation,
         tier_1="Expected value = (probability × prize) summed for all prizes, minus ticket price.",
-        tier_2=f"Expected gross = (1/10 000 × 50 000) + (4/10 000 × 5 000) = R 7,00. Subtract R 10 ticket cost.",
-        tier_3=f"Expected Value = {_fmt_curr(expected_net)} per ticket.",
+        tier_2=f"Evaluate Expected gross = (1/10 000 × 50 000) + (4/10 000 × 5 000) carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )

@@ -51,7 +51,7 @@ def arch_26_lunar_eclipse_alignment_order(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Which body casts its shadow onto the Moon?",
             "tier_2": "Earth is in the middle, blocking sunlight from the Moon.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lunar eclipse alignment order, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["lunar_eclipse_alignment_confusion"]
     }
@@ -134,7 +134,7 @@ def arch_28_lunar_eclipse_red_blood_moon_refraction(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Think about why sunsets on Earth appear red.",
             "tier_2": "Earth's atmosphere refracts red sunlight into the shadow cone.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lunar eclipse red blood moon refraction, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["blood_moon_mythological_misconception", "refraction_scattering_confusion"]
     }
@@ -177,7 +177,7 @@ def arch_29_lunar_eclipse_night_hemisphere_visibility(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Is Earth bigger than the Moon?",
             "tier_2": "The entire night side of Earth faces the eclipsed Moon.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lunar eclipse night hemisphere visibility, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["solar_vs_lunar_eclipse_geographic_visibility_confusion"]
     }
@@ -220,7 +220,7 @@ def arch_30_eclipse_scarcity_orbital_plane_tilt(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Think about whether the Moon's path is flat with Earth's orbit or tilted.",
             "tier_2": "A 5° tilt means the Moon usually passes above or below the shadow.",
-            "tier_3": f"Correct option: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for eclipse scarcity orbital plane tilt, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["coplanar_orbit_fallacy"]
     }
@@ -261,7 +261,7 @@ def arch_31_gravity_definition_non_contact_attraction(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Does gravity push or pull? Does it require physical contact?",
             "tier_2": "Gravity is a non-contact attractive (pulling) force.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for gravity definition non contact attraction, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["gravity_as_pushing_force_fallacy", "gravity_is_magnetic_confusion"]
     }
@@ -301,7 +301,7 @@ def arch_32_gravity_factors_mass_and_distance(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Heavier objects pull more; closer objects pull more.",
             "tier_2": "Mass and distance.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for gravity factors mass and distance, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["gravity_factors_confusion"]
     }
@@ -342,7 +342,7 @@ def arch_33_gravity_keeps_moon_in_orbit(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Think about swinging a ball on a string: what happens if the string snaps?",
             "tier_2": "The Moon's inertia carries it forward in a straight line.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for gravity keeps moon in orbit, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["orbital_motion_inertia_misconception"]
     }
@@ -385,7 +385,7 @@ def arch_34_mass_concept_invariance_kg(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Does the number of atoms in your body change when you travel to the Moon?",
             "tier_2": "Mass in kg stays constant regardless of gravity.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mass concept invariance kg, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["confusing_mass_with_weight", "mass_changes_with_gravity_fallacy"]
     }
@@ -426,7 +426,7 @@ def arch_35_weight_concept_gravitational_force_newtons(rng: random.Random) -> Di
         "hints": {
             "tier_1": "What is the SI unit of force?",
             "tier_2": "Mass is in kg; force (weight) is in Newtons.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for weight concept gravitational force newtons, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["everyday_mass_weight_unit_confusion"]
     }
@@ -503,8 +503,8 @@ def arch_37_weight_calculation_moon_gravity(rng: random.Random) -> Dict[str, Any
         "marks": 2,
         "hints": {
             "tier_1": "Multiply mass by 1.6 N/kg.",
-            "tier_2": f"{m} × 1.6.",
-            "tier_3": f"Result is {correct}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for weight calculation moon gravity and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for weight calculation moon gravity, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["lunar_weight_calculation_error"]
     }
@@ -545,8 +545,8 @@ def arch_38_weight_comparison_earth_vs_moon_ratio(rng: random.Random) -> Dict[st
         "marks": 2,
         "hints": {
             "tier_1": "Divide Earth's weight by 6.",
-            "tier_2": "360 / 6 = 60.",
-            "tier_3": f"Correct answer is {correct}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for weight comparison earth vs moon ratio and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for weight comparison earth vs moon ratio, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["weight_ratio_multiplication_inversion_error"]
     }
@@ -587,7 +587,7 @@ def arch_39_bathroom_scale_vs_beam_balance_physics(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Springs measure force directly; balances compare masses.",
             "tier_2": "Does lunar gravity affect both sides of a balance equally?",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for bathroom scale vs beam balance physics, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["balance_scale_physics_misconception"]
     }
@@ -628,7 +628,7 @@ def arch_40_astronaut_motion_reduced_gravity(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "Weaker gravity means slower downward acceleration.",
             "tier_2": "Lower gravitational pull allows higher, longer bounds.",
-            "tier_3": f"Correct option is: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for astronaut motion reduced gravity, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["projectile_motion_under_reduced_gravity"]
     }
@@ -669,7 +669,7 @@ def arch_41_ocean_tides_gravitational_pull_cause(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Which celestial body is closest and exerts the strongest tidal gravitational pull?",
             "tier_2": "The Moon's gravitational pull on ocean water.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ocean tides gravitational pull cause, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["tide_origin_misconception"]
     }
@@ -712,7 +712,7 @@ def arch_42_two_high_and_two_low_tides_daily(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "Water bulges toward the Moon AND on the exact opposite side.",
             "tier_2": "Near side is gravitational pull; far side is inertia.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for two high and two low tides daily, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["single_bulge_tide_myth"]
     }
@@ -754,7 +754,7 @@ def arch_43_tidal_cycle_period_24_hours_50_minutes(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Does the Moon stay frozen in one spot while Earth spins?",
             "tier_2": "The Moon advances forward in its orbit, adding ~50 minutes to the alignment.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for tidal cycle period 24 hours 50 minutes, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["lunar_day_vs_solar_day_confusion"]
     }
@@ -804,7 +804,7 @@ def arch_44_spring_tides_syzygy_alignment(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Straight line alignment adds the Sun and Moon's pulls.",
             "tier_2": "This produces high spring tides at New and Full Moon.",
-            "tier_3": f"Correct answer is {correct}."
+            "tier_3": 'Execute the full calculation or structured reasoning for spring tides syzygy alignment, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["spring_tides_season_misconception"]
     }
@@ -844,7 +844,7 @@ def arch_45_spring_tides_maximum_tidal_range(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "Does spring tide mean bigger tidal range or smaller?",
             "tier_2": "Spring tides have the largest difference between high and low.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for spring tides maximum tidal range, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["spring_tide_water_level_confusion"]
     }
@@ -894,7 +894,7 @@ def arch_46_neap_tides_quadrature_right_angle(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Right angle alignment causes partial cancellation.",
             "tier_2": "Occurs at First and Third Quarter phases; called Neap tides.",
-            "tier_3": f"The answer is {correct}."
+            "tier_3": 'Execute the full calculation or structured reasoning for neap tides quadrature right angle, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["neap_tide_alignment_confusion"]
     }
@@ -934,7 +934,7 @@ def arch_47_neap_tides_minimum_tidal_range(rng: random.Random) -> Dict[str, Any]
         "hints": {
             "tier_1": "Neap tides have subdued water height differences.",
             "tier_2": "Minimum tidal range: lower high tides, higher low tides.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for neap tides minimum tidal range, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["neap_tide_range_confusion"]
     }
@@ -1024,7 +1024,7 @@ def arch_49_coastal_tides_maritime_and_ecological_impact(rng: random.Random) -> 
         "hints": {
             "tier_1": "How does water depth change at high tide vs low tide?",
             "tier_2": "Shipping needs depth; intertidal marine life adapts to exposure.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for coastal tides maritime and ecological impact, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["intertidal_ecology_misconception"]
     }
@@ -1069,7 +1069,7 @@ def arch_50_moon_earth_comprehensive_diagnostic_autopsy(rng: random.Random) -> D
         "hints": {
             "tier_1": "Identify the scientific flaw in the student's statement.",
             "tier_2": "Carefully check the definitions of light, phases, gravity, and tides.",
-            "tier_3": f"Correct option is: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for moon earth comprehensive diagnostic autopsy, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["comprehensive_lunar_diagnostic_error"]
     }

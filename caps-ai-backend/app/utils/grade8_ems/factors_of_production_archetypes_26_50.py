@@ -53,7 +53,7 @@ def _b26_entrepreneur_seven_qualities_id(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Match the exact behaviour in the sentence to one of the 7 entrepreneurial qualities.",
             "tier_2": "Consider risk-taking, perseverance, creativity, and planning/organising.",
-            "tier_3": f"Quality shown: {ans}.",
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["confuses_entrepreneurial_qualities"],
         question_family_id="entrepreneur_qualities",
@@ -86,7 +86,7 @@ def _b27_calculated_vs_reckless_risk(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Compare how the two entrepreneurs prepare, research, and protect against failure.",
             "tier_2": "Focus on market research/budgeting AND risk-mitigation reserves/insurance.",
-            "tier_3": sample,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["equates_entrepreneurship_with_reckless_gambling"],
         question_family_id="calculated_risk_rubric",
@@ -132,7 +132,7 @@ def _b28_entrepreneurial_profit_loss_calc(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Profit is the residual left after paying Rent, Labour, and Capital Interest.",
             "tier_2": f"{fmt_r(rev)} - ({fmt_r(rent)} + {fmt_r(wages)} + {fmt_r(interest)}).",
-            "tier_3": f"Entrepreneurial Profit = {ans}.",
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["forgets_to_deduct_interest_or_rent_before_profit"],
         question_family_id="entrepreneur_profit_calc",
@@ -165,8 +165,8 @@ def _b29_lra_labour_relations_act_purpose(rng: random.Random) -> Dict[str, Any]:
         explanation=exp,
         hints={
             "tier_1": "Look for the law covering employer-employee *relations*, trade unions, and collective bargaining.",
-            "tier_2": "Trade unions, strikes, and collective bargaining fall under the Labour Relations Act (LRA).",
-            "tier_3": ans,
+            "tier_2": "Identify the South African statute governing trade unions, strikes, and collective bargaining.",
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["confuses_lra_and_bcea"],
         question_family_id="lra_purpose",
@@ -200,7 +200,7 @@ def _b30_bcea_working_hours_overtime(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Recall the standard BCEA weekly hour cap (45 hours) and overtime rate (1,5x).",
             "tier_2": "45 ordinary hrs + max 10 hrs overtime/week at 1,5x normal hourly wage.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["thinks_bcea_allows_60_hour_ordinary_weeks"],
         question_family_id="bcea_hours_overtime",
@@ -234,7 +234,7 @@ def _b31_bcea_sick_leave_36_month_rule(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Check the BCEA rule triggered when someone misses MORE than 2 consecutive days.",
             "tier_2": "Absence > 2 consecutive days requires a valid medical certificate.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["ignores_bcea_2_day_medical_certificate_threshold"],
         question_family_id="bcea_sick_leave_rule",
@@ -266,8 +266,8 @@ def _b32_bcea_sick_leave_case_calc(rng: random.Random) -> Dict[str, Any]:
         steps=steps,
         hints={
             "tier_1": "Subtract sick days already used from the 30-day 36-month cycle entitlement.",
-            "tier_2": f"{entitlement} - {used}.",
-            "tier_3": f"Remaining paid sick days = {ans}.",
+            "tier_2": f"Compute {entitlement} - {used} carefully and verify the Rand or unit value.",
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["multiplies_30_days_per_year_instead_of_36_months"],
         question_family_id="bcea_sick_leave_calc",
@@ -300,7 +300,7 @@ def _b33_bcea_annual_and_family_leave(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Recall the standard SA paid annual vacation minimum (21 consecutive days) and family leave (3 days).",
             "tier_2": "BCEA grants 21 consecutive days annual leave + 3 days family responsibility leave.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["underestimates_bcea_annual_leave_entitlement"],
         question_family_id="bcea_annual_family_leave",
@@ -333,7 +333,7 @@ def _b34_ohsa_occupational_health_safety(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Notice safety guards, ventilation, and protective PPE.",
             "tier_2": "Physical workplace hazards and PPE fall under OHSA.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["confuses_ohsa_safety_with_coida_compensation"],
         question_family_id="ohsa_purpose",
@@ -367,7 +367,7 @@ def _b35_coida_workplace_injury_compensation(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "OHSA prevents accidents BEFORE they happen; which Act pays medical/injury compensation AFTER an on-duty injury?",
             "tier_2": "COIDA = Compensation for Occupational Injuries and Diseases Act.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["confuses_ohsa_prevention_with_coida_compensation"],
         question_family_id="coida_purpose",
@@ -399,8 +399,8 @@ def _b36_eea_employment_equity_anti_discrimination(rng: random.Random) -> Dict[s
         explanation=exp,
         hints={
             "tier_1": "Look for the law protecting equal treatment and banning discrimination.",
-            "tier_2": "Anti-discrimination & equal employment fairness = Employment Equity Act (EEA).",
-            "tier_3": ans,
+            "tier_2": "Identify the South African statute promoting workplace fairness and prohibiting unfair discrimination.",
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["confuses_eea_with_ohsa_or_coida"],
         question_family_id="eea_purpose",
@@ -434,7 +434,7 @@ def _b37_ccma_dispute_resolution_role(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Recall the national commission where workers refer unfair dismissal cases.",
             "tier_2": "CCMA = Commission for Conciliation, Mediation and Arbitration.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["confuses_ccma_with_sars_or_jse"],
         question_family_id="ccma_role",
@@ -467,7 +467,7 @@ def _b38_sa_labour_laws_matching_table(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Distinguish unions (LRA), hours/leave (BCEA), physical PPE (OHSA), injury payouts (COIDA), discrimination (EEA).",
             "tier_2": "Write concise key duties next to each Act.",
-            "tier_3": " | ".join(f"{a}: {p}" for a, p in chosen),
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.".join(f"{a}: {p}" for a, p in chosen),
         },
         misconception_tags=["swaps_ohsa_and_coida_or_lra_and_bcea"],
         question_family_id="labour_laws_table",
@@ -500,7 +500,7 @@ def _b39_fair_vs_unfair_dismissal_procedure(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "What steps must occur BEFORE a dismissal is legally fair?",
             "tier_2": "Investigation, notice, fair hearing, and right to defend/representation are required.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["believes_bosses_can_fire_on_the_spot_without_hearing"],
         question_family_id="fair_dismissal_procedure",
@@ -533,7 +533,7 @@ def _b40_grievance_procedure_workplace_steps(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Start internally at the closest supervisor before escalating upwards.",
             "tier_2": "Informal supervisor discussion -> Written grievance -> Management hearing -> Union / CCMA.",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["skips_internal_grievance_steps"],
         question_family_id="grievance_procedure",
@@ -604,7 +604,7 @@ def _b42_impact_of_unfair_practices_on_business(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Think about worker motivation, staff quitting, strikes, and CCMA legal penalties.",
             "tier_2": "Cover morale/productivity, staff turnover, strikes, and CCMA fines/reputation.",
-            "tier_3": sample,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["assumes_mistreating_staff_permanently_boosts_profit"],
         question_family_id="unfair_practices_impact",
@@ -638,7 +638,7 @@ def _b43_benefits_of_fair_employment_practices(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Think of the positive opposites of strikes and high turnover.",
             "tier_2": "Discuss quality/productivity, retained Human Capital, and industrial harmony/brand goodwill.",
-            "tier_3": sample,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["views_labour_compliance_strictly_as_wasted_cost"],
         question_family_id="fair_practices_benefits",
@@ -673,7 +673,7 @@ def _b44_trade_unions_role_and_collective_bargaining(rng: random.Random) -> Dict
         hints={
             "tier_1": "Show strength in numbers for workers, disciplinary representation, and structured dialogue for management.",
             "tier_2": "Give two worker protections and one management stability benefit.",
-            "tier_3": sample,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["views_trade_unions_as_purely_adversarial"],
         question_family_id="trade_unions_rubric",
@@ -714,8 +714,8 @@ def _b45_combine_4_factors_case_calculation(rng: random.Random) -> Dict[str, Any
         steps=steps,
         hints={
             "tier_1": "First compute Total Revenue (units x price), then add ALL four cost categories.",
-            "tier_2": f"{fmt_r(rev)} - {fmt_r(total_cost)}.",
-            "tier_3": f"Entrepreneurial Profit = {ans}.",
+            "tier_2": f"Compute {fmt_r(rev)} - {fmt_r(total_cost)} carefully and verify the Rand or unit value.",
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["omits_raw_materials_or_interest_when_computing_profit"],
         question_family_id="four_factors_profit_calc",
@@ -755,7 +755,7 @@ def _b46_spot_labour_law_misconceptions(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Test the manager's claim directly against OHSA and BCEA statutory rules.",
             "tier_2": "Employers supply PPE free (OHSA) and may ask for medical certificates after > 2 sick days (BCEA).",
-            "tier_3": ans,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["accepts_illegal_ppe_deduction_or_sick_leave_myth"],
         question_family_id="labour_law_audit",
@@ -786,7 +786,7 @@ def _b47_rural_vs_urban_factor_constraints(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Weigh rural land/raw produce access against urban infrastructure and scarce skilled specialists.",
             "tier_2": "Compare Land/Rent AND Skilled Labour/Logistics across rural vs urban SA regions.",
-            "tier_3": sample,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["assumes_rural_and_urban_factor_availability_are_identical"],
         question_family_id="rural_urban_factors",
@@ -819,7 +819,7 @@ def _b48_sustainable_production_capital_labour_balance(rng: random.Random) -> Di
         hints={
             "tier_1": "Think about investing in Human Capital (retraining) alongside Physical Capital (machines).",
             "tier_2": "Focus on reskilling/redeployment + transparent LRA consultation.",
-            "tier_3": sample,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["assumes_new_machinery_always_requires_retrenchments"],
         question_family_id="capital_labour_balance_rubric",
@@ -855,7 +855,7 @@ def _b49_case_study_labour_dispute_ccma(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Link hours/overtime -> BCEA, safety boots -> OHSA, firing without hearing -> LRA/CCMA.",
             "tier_2": "Name specific breached Acts, state CCMA, and prescribe corrective workplace compliance.",
-            "tier_3": sample,
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["omits_ccma_or_mixes_up_bcea_and_ohsa_violations"],
         question_family_id="labour_case_study_ccma",
@@ -906,8 +906,8 @@ def _b50_comprehensive_factors_capstone(rng: random.Random) -> Dict[str, Any]:
         marking_points=pts,
         hints={
             "tier_1": "Compute Revenue - (Rent + Wages + Interest), check BCEA 45h & OHSA PPE rules, and explain Human Capital.",
-            "tier_2": f"Profit = {fmt_r(profit)}; 42h <= 45h BCEA; PPE meets OHSA.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Profit carefully and verify the Rand amount.",
+            "tier_3": "Distinguish natural resources (land), labour, capital, and entrepreneurship along with their respective remunerations.",
         },
         misconception_tags=["misses_profit_cost_deduction_or_statutory_compliance"],
         question_family_id="factors_capstone",

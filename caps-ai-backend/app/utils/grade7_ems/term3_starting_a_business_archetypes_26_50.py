@@ -22,9 +22,9 @@ def arch_26_budget_definition_receipts_and_payments(rng: random.Random) -> Dict[
     )
     correct = "A forward-looking list estimating expected cash receipts (income) and expected payments (expenses) over a specific period to guide spending, saving, or borrowing"
     distractors = [
-        "A list solely of bank loans already repaid ten years ago",
-        "An artistic poster designed to decorate a shop window",
-        "A government certificate registering company VAT numbers",
+        "A backward-looking historical ledger listing only bank loans and supplier debts already repaid ten years earlier",
+        "A promotional marketing poster designed to advertise seasonal discounts and decorate a retail shop window",
+        "A statutory SARS registration certificate confirming a company's Value-Added Tax number and annual tax compliance",
     ]
     sol = (
         f"Step 1: Budget definition:\n"
@@ -35,7 +35,7 @@ def arch_26_budget_definition_receipts_and_payments(rng: random.Random) -> Dict[
         "Defining a Startup Budget", prompt, correct, distractors, sol,
         {"tier_1": "Think of receipts vs payments projected into the future.",
          "tier_2": "A budget plans expected earnings and expenses before spending begins.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["confuses_budget_with_past_statement"]
     )
 
@@ -68,7 +68,7 @@ def arch_27_four_categories_in_startup_budget(rng: random.Random) -> Dict[str, A
         "Four Entrepreneur's Day Budget Categories", prompt, correct, distractors, sol,
         {"tier_1": "Match the item to production, stand building, stand decoration, or promotion.",
          "tier_2": "Focus on what task the materials perform on the day.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["miscategorises_budget_expense_group"]
     )
 
@@ -94,8 +94,8 @@ def arch_28_recycled_materials_cost_and_profit(rng: random.Random) -> Dict[str, 
         rng, f"g7_sb_28_{rng.randint(100000, 999999)}", "28_recycled_materials_cost_and_profit",
         "Using Recycled Materials to Cut Costs", prompt, ans, sol,
         {"tier_1": "Multiply recycled units by the avoided cost per new container.",
-         "tier_2": f"Avoided expense = {jars} * R{new_cost}; connect lower expenses directly to profit.",
-         "tier_3": ans},
+         "tier_2": f"Evaluate Avoided expense carefully and verify the Rand amount.",
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["omits_profit_link_of_recycling"]
     )
 
@@ -122,7 +122,7 @@ def arch_29_fixed_costs_definition_examples(rng: random.Random) -> Dict[str, Any
         "Defining Fixed Costs", prompt, correct, distractors, sol,
         {"tier_1": "Look at the clue: 'stays identical whether 10 or 120 items are made'.",
          "tier_2": "Costs 'fixed' independently of production output = ...",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["confuses_fixed_and_variable_costs"]
     )
 
@@ -148,8 +148,8 @@ def arch_30_variable_costs_definition_examples(rng: random.Random) -> Dict[str, 
         rng, f"g7_sb_30_{rng.randint(100000, 999999)}", "30_variable_costs_definition_examples",
         "Defining Variable Costs", prompt, correct, distractors, sol,
         {"tier_1": "Notice that total material spending 'varies' directly from R" + f"{q_low*rate} to R{q_high*rate}.",
-         "tier_2": "Costs moving with production count = variable costs.",
-         "tier_3": correct},
+         "tier_2": "Identify costs that rise or fall directly in proportion to the number of units produced.",
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["treats_ingredients_as_fixed_costs"]
     )
 
@@ -177,7 +177,7 @@ def arch_31_fixed_vs_variable_cost_graph_svg(rng: random.Random) -> Dict[str, An
     distractors = [
         f"Total Cost actually stays lower than R{fc} whenever production increases",
         "Fixed costs climb higher with every extra item made",
-        "At 0 units produced, Total Cost equals R0 even with R{fc} stand rent".replace("{fc}", str(fc)),
+        "At 0 units produced, Total Cost equals R0 even with R{fc} stand rent".replace(f"{fc}", str(fc)),
     ]
     sol = f"At Q=0, Total Cost = R{fc} (fixed). At Q={max_q}, Total Cost = R{fc} + ({max_q}*R{vc_u}) = R{tc_max}."
     return _mcq_q(
@@ -185,7 +185,7 @@ def arch_31_fixed_vs_variable_cost_graph_svg(rng: random.Random) -> Dict[str, An
         "Interpreting Fixed vs Total Cost Graph", prompt, correct, distractors, sol,
         {"tier_1": "Observe the flat blue line height (R" + f"{fc}) vs the rising red slope.",
          "tier_2": "Total Cost starts at Fixed Cost and slopes upward by Variable Cost per item.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["thinks_total_cost_starts_at_zero_when_fixed_costs_exist"],
         diagram_spec=_svg_spec(svg_body, 580, 220),
     )
@@ -209,7 +209,7 @@ def arch_32_total_cost_formula_calc(rng: random.Random) -> Dict[str, Any]:
         "Total Cost = Fixed + Variable", prompt, ans, sol,
         {"tier_1": "Multiply variable unit cost by number of bracelets, then add fixed cost once.",
          "tier_2": f"R{fc} + ({units} * R{vc_u}).",
-         "tier_3": ans},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["multiplies_fixed_cost_by_unit_quantity"]
     )
 
@@ -230,8 +230,8 @@ def arch_33_cost_per_item_unit_calculation(rng: random.Random) -> Dict[str, Any]
         rng, f"g7_sb_33_{rng.randint(100000, 999999)}", "33_cost_per_item_unit_calculation",
         "Cost Per Item Formula", prompt, ans, sol,
         {"tier_1": "Divide total cost by the total number of packs made.",
-         "tier_2": f"R{tot_cost} / {qty}.",
-         "tier_3": ans},
+         "tier_2": f"Compute R{tot_cost} / {qty} carefully and verify the Rand or unit value.",
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["divides_units_by_total_cost"]
     )
 
@@ -255,8 +255,8 @@ def arch_34_selling_price_formula_meaning(rng: random.Random) -> Dict[str, Any]:
         rng, f"g7_sb_34_{rng.randint(100000, 999999)}", "34_selling_price_formula_meaning",
         "Selling Price Formula", prompt, correct, distractors, sol,
         {"tier_1": "Mark-up is the extra profit margin added ON TOP of cost price.",
-         "tier_2": f"Add R{cost_u} + R{markup}.",
-         "tier_3": correct},
+         "tier_2": f"Add the cost price (R{cost_u}) and the mark-up (R{markup}) to find selling price.",
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["subtracts_markup_from_cost"]
     )
 
@@ -283,7 +283,7 @@ def arch_35_fudge_profit_target_selling_price(rng: random.Random) -> Dict[str, A
         "Pricing Fudge Bags for Desired Profit", prompt, ans, sol,
         {"tier_1": "Remember income must recover BOTH R" + f"{tot_cost} cost AND R{desired_profit} profit.",
          "tier_2": f"(R{tot_cost} + R{desired_profit}) / {qty}.",
-         "tier_3": ans},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["forgets_cost_when_calculating_target_selling_price"]
     )
 
@@ -310,8 +310,8 @@ def arch_36_markup_from_cost_and_selling_price(rng: random.Random) -> Dict[str, 
         rng, f"g7_sb_36_{rng.randint(100000, 999999)}", "36_markup_from_cost_and_selling_price",
         "Calculating Mark-up Per Item", prompt, ans, sol,
         {"tier_1": "Find the unit cost of ONE bag first.",
-         "tier_2": f"Unit cost = R{tot_c}/{qty}; subtract from R{sp}.",
-         "tier_3": ans},
+         "tier_2": f"Evaluate Unit cost carefully and verify the Rand amount.",
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["subtracts_selling_price_from_batch_cost"]
     )
 
@@ -337,7 +337,7 @@ def arch_37_percentage_markup_on_cost_pricing(rng: random.Random) -> Dict[str, A
         "Percentage Mark-up Calculation", prompt, ans, sol,
         {"tier_1": f"First calculate {pct}% of R{cost_u}.",
          "tier_2": f"Add the Rand mark-up to R{cost_u}.",
-         "tier_3": ans},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["treats_percentage_number_as_rand_amount"]
     )
 
@@ -379,7 +379,7 @@ def arch_38_herb_gifts_entrepreneurs_day_budget_table(rng: random.Random) -> Dic
         headers, rows, cmap, chints, f"Total Receipts = R{tot_rec}; Total Payments = R{tot_pay}; Cash Surplus = R{surplus}", sol,
         {"tier_1": "Note that recycled jars and soil cost R0.",
          "tier_2": f"Multiply {qty}*R{sp} for receipts and {qty}*R{herb_c} for seedlings, then total payments.",
-         "tier_3": f"Rec {tot_rec}, Pay {tot_pay}, Surplus {surplus}."},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["counts_recycled_jars_as_expense"], marks=10,
     )
 
@@ -414,7 +414,7 @@ def arch_39_bookmarks_cards_budget_surplus_table(rng: random.Random) -> Dict[str
         headers, rows, cmap, chints, f"Total Payments = R{tot_pay}; Cash Surplus = R{surplus}", sol,
         {"tier_1": "Sum all four payment lines first.",
          "tier_2": f"Subtract Total Payments from R{tot_rec}.",
-         "tier_3": f"Payments {tot_pay}; Surplus {surplus}."},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["omits_packaging_and_glue_rows"], marks=6,
     )
 
@@ -447,7 +447,7 @@ def arch_40_budget_revision_when_costs_rise(rng: random.Random) -> Dict[str, Any
         headers, rows, cmap, chints, f"New Ing = R{new_ing}; New Pay = R{new_pay}; New Surplus = R{new_surp}", sol,
         {"tier_1": f"Add R{hike} only to Ingredients, leaving stand & ad fees unchanged.",
          "tier_2": f"Recompute Total Payments and Cash Surplus from R{rec} receipts.",
-         "tier_3": f"Ing {new_ing}, Pay {new_pay}, Surplus {new_surp}."},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["fails_to_recompute_surplus_after_cost_hike"], marks=6,
     )
 
@@ -488,7 +488,7 @@ def arch_41_advertising_channel_cost_efficiency_svg(rng: random.Random) -> Dict[
         "Advertising Cost Efficiency Comparison", prompt, correct, distractors, sol,
         {"tier_1": "Divide Total Cost by Target Buyers Reached in each box.",
          "tier_2": "Lower Rand per target buyer reached gives better budget efficiency.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["picks_largest_headline_spend_as_best_value"],
         diagram_spec=_svg_spec(svg_body, 580, 175),
     )
@@ -525,8 +525,8 @@ def arch_42_display_stand_budget_fixed_vs_variable_table(rng: random.Random) -> 
         f"Classify each expense as Fixed or Variable and compute the Variable and Total cost figures for {person}'s {units}-unit startup budget.",
         headers, rows, cmap, chints, f"Fixed; Fixed; Variable (R{tot_var}); Total R{tot_all}", sol,
         {"tier_1": "Stand & posters are paid once (Fixed); per-unit materials & bags scale with units (Variable).",
-         "tier_2": f"Variable total = {units} * R{mat_u + 1}.",
-         "tier_3": f"Fixed, Fixed, Variable, Var={tot_var}, Total={tot_all}."},
+         "tier_2": f"Evaluate Variable total carefully and verify the Rand amount.",
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["classifies_stand_decor_as_variable"], marks=10,
     )
 
@@ -556,7 +556,7 @@ def arch_43_breakeven_covering_fixed_costs(rng: random.Random) -> Dict[str, Any]
         "Units Needed to Cover Fixed Setup Costs", prompt, ans, sol,
         {"tier_1": "Divide Fixed Costs by the mark-up profit earned on each bag—not the full selling price!",
          "tier_2": f"R{fc} / (R{sp} - R{cost_u}).",
-         "tier_3": ans},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["divides_fixed_cost_by_full_selling_price"]
     )
 
@@ -584,7 +584,7 @@ def arch_44_budget_deficit_prevention_scenario(rng: random.Random) -> Dict[str, 
         "Resolving a Startup Budget Deficit", prompt, correct, distractors, sol,
         {"tier_1": "How do you shift Payments below Receipts legitimately?",
          "tier_2": f"Cut unnecessary costs by R{shortfall}+ (such as reusing jars) or adjust viable sales.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["deletes_budget_lines_without_cutting_real_costs"]
     )
 
@@ -610,7 +610,7 @@ def arch_45_compilation_of_business_portfolio(rng: random.Random) -> Dict[str, A
         "Compiling a Complete Startup Presentation", prompt, correct, distractors, sol,
         {"tier_1": "Every startup section contributes evidence toward one cohesive proposal.",
          "tier_2": "Choose a creative format showcasing all five steps completely.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["submits_incomplete_or_unstructured_portfolio"]
     )
 
@@ -641,7 +641,7 @@ def arch_46_comparing_competing_business_ideas_table(rng: random.Random) -> Dict
         headers, rows, cmap, chints, f"A=R{p_a}, B=R{p_b}, C=R{p_c}; Winner: Idea B", sol,
         {"tier_1": "Multiply mark-up per unit by verified demand on rows 1-3.",
          "tier_2": "Pick the Idea yielding the largest projected profit.",
-         "tier_3": f"Profits: {p_a}, {p_b}, {p_c}; Winner: Idea B."},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["chooses_lowest_demand_product"], marks=8,
     )
 
@@ -671,8 +671,8 @@ def arch_47_rural_recycling_microenterprise_costing(rng: random.Random) -> Dict[
         rng, f"g7_sb_47_{rng.randint(100000, 999999)}", "47_rural_recycling_microenterprise_costing",
         "Rural Transport and Recycled Craft Profit", prompt, ans, sol,
         {"tier_1": "Include the round-trip taxi cost alongside per-can varnish!",
-         "tier_2": f"Sales = {units}*R{sp}; Costs = R{taxi_fixed} + ({units}*R{var_paint}).",
-         "tier_3": f"R{profit}"},
+         "tier_2": f"Evaluate Evaluate Sales carefully and verify the Rand amount.",
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["ignores_fixed_taxi_procurement_cost"]
     )
 
@@ -695,7 +695,7 @@ def arch_48_matching_startup_terms_exam_matrix(rng: random.Random) -> Dict[str, 
         "Key Business Startup Terminology Match", prompt, correct, distractors, sol,
         {"tier_1": "Read the exact keywords in the definition carefully.",
          "tier_2": "Match audit vs profit margin vs broad media vs unit division.",
-         "tier_3": term},
+         "tier_3": "Match the key startup term to whether it describes an audit, profit margin, broad media, or unit cost."},
         ["confuses_markup_with_cost_per_item"]
     )
 
@@ -728,8 +728,8 @@ def arch_49_pricing_volume_vs_margin_tradeoff(rng: random.Random) -> Dict[str, A
         rng, f"g7_sb_49_{rng.randint(100000, 999999)}", "49_pricing_volume_vs_margin_tradeoff",
         "Pricing Volume vs Per-Unit Margin Tradeoff", prompt, ans, sol,
         {"tier_1": "Compute total profit = (selling price - unit cost)*units - fixed fee for BOTH strategies.",
-         "tier_2": f"A profit = R{prof_a}; B profit = R{prof_b}. Subtract A from B.",
-         "tier_3": ans},
+         "tier_2": f"Evaluate Evaluate A profit carefully and verify the Rand amount.",
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["picks_highest_unit_price_ignoring_demand_drop"]
     )
 
@@ -772,8 +772,8 @@ def arch_50_comprehensive_business_startup_blueprint(rng: random.Random) -> Dict
         f"{person} prepares to launch a new craft venture in {area}. Complete every calculated cell (numeric Rand amounts) in the startup budget and pricing schedule.",
         headers, rows, cmap, chints, f"Payments = R{tot_pay}; Selling Price = R{sp_u}; Receipts = R{tot_rec}; Surplus = R{surplus}", sol,
         {"tier_1": "Work downwards through Variable Cost, Total Payments, Selling Price, Receipts, and Surplus.",
-         "tier_2": f"Remember Fixed Setup = R{fc_stand} must be deducted before finding final Cash Surplus.",
-         "tier_3": f"Var {tot_var}, Pay {tot_pay}, SP {sp_u}, Rec {tot_rec}, Surplus {surplus}."},
+         "tier_2": f"Evaluate Remember Fixed Setup carefully and verify the Rand amount.",
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["omits_fixed_cost_from_cash_surplus"], marks=10,
     )
 

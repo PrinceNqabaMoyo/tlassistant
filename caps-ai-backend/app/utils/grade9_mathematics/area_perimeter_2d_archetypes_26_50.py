@@ -76,6 +76,10 @@ def arch_26_area_of_circular_ring_annulus_washer(rng: random.Random) -> Dict[str
             {"step": "State formula: Area = pi * (R^2 - r^2)", "marks": 1},
             {"step": f"Calculate: (22/7) * ({r_out}^2 - {r_in}^2) = (22/7) * ({r_out**2 - r_in**2}) = {area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State formula: Area = pi * (R^2 - r^2)", "marks": 1},
+            {"step": f"Calculate: (22/7) * ({r_out}^2 - {r_in}^2) = (22/7) * ({r_out**2 - r_in**2}) = {area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "Subtract the inner circle area from the outer circle area: $\\text{Area} = \\pi R^2 - \\pi r^2 = \\pi(R^2 - r^2)$.",
             f"Calculate ${r_out}^2 - {r_in}^2 = {r_out**2} - {r_in**2} = {r_out**2 - r_in**2}$.",
@@ -115,6 +119,10 @@ def arch_27_arc_length_of_circle_sector(rng: random.Random) -> Dict[str, Any]:
             {"step": "State arc length formula: Arc = (theta / 360) * 2 * pi * r", "marks": 1},
             {"step": f"Calculate: ({theta}/360) * 2 * (22/7) * {r} = {arc} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State arc length formula: Arc = (theta / 360) * 2 * pi * r", "marks": 1},
+            {"step": f"Calculate: ({theta}/360) * 2 * (22/7) * {r} = {arc} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(arc)}",
         "hints": [
             "Formula for arc length: $\\text{Arc} = \\frac{\\theta}{360^\\circ} \\times 2\\pi r$.",
             f"Fraction of circle: $\\frac{{{theta}}}{{360}} = \\frac{{{theta // math.gcd(theta, 360)}}}{{{360 // math.gcd(theta, 360)}}}$.",
@@ -150,6 +158,10 @@ def arch_28_area_of_circle_sector(rng: random.Random) -> Dict[str, Any]:
             {"step": "State sector area formula: Area = (theta / 360) * pi * r^2", "marks": 1},
             {"step": f"Calculate: ({theta}/360) * (22/7) * {r}^2 = {area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State sector area formula: Area = (theta / 360) * pi * r^2", "marks": 1},
+            {"step": f"Calculate: ({theta}/360) * (22/7) * {r}^2 = {area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "Formula for area of a sector: $\\text{Area} = \\frac{\\theta}{360^\\circ} \\times \\pi r^2$.",
             f"Full circle area: $\\frac{{22}}{{7}} \\times {r}^2 = {area * 360 // theta}\\text{{ cm}}^2$.",
@@ -188,6 +200,10 @@ def arch_29_perimeter_of_l_shaped_composite_figure(rng: random.Random) -> Dict[s
             {"step": "Recognize that sum of horizontal and vertical steps equals 2 * (Width + Height)", "marks": 1},
             {"step": f"Calculate: 2 * ({w} + {h}) = 2 * {w + h} = {perimeter} metres", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Recognize that sum of horizontal and vertical steps equals 2 * (Width + Height)", "marks": 1},
+            {"step": f"Calculate: 2 * ({w} + {h}) = 2 * {w + h} = {perimeter} metres", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(perimeter)}",
         "hints": [
             "In an L-shaped figure with perpendicular corners, the sum of all horizontal edges is $2 \\times \\text{Width}$, and vertical edges is $2 \\times \\text{Height}$.",
             f"Perimeter $= 2(W + H) = 2({w} + {h})$.",
@@ -226,6 +242,11 @@ def arch_30_area_of_l_shaped_composite_figure(rng: random.Random) -> Dict[str, A
             {"step": f"Calculate cutout area: {cut_w} * {cut_h} = {cut_w * cut_h} m^2", "marks": 1},
             {"step": f"Subtract: {w * h} - {cut_w * cut_h} = {area} m^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate bounding rectangle area: {w} * {h} = {w * h} m^2", "marks": 1},
+            {"step": f"Calculate cutout area: {cut_w} * {cut_h} = {cut_w * cut_h} m^2", "marks": 1},
+            {"step": f"Subtract: {w * h} - {cut_w * cut_h} = {area} m^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "Use the subtraction method: $\\text{Area} = \\text{Bounding Rectangle} - \\text{Corner Cutout}$.",
             f"Bounding area $= {w} \\times {h} = {w * h}\\text{{ m}}^2$. Cutout $= {cut_w} \\times {cut_h} = {cut_w * cut_h}\\text{{ m}}^2$.",
@@ -263,6 +284,11 @@ def arch_31_area_of_t_shaped_or_u_shaped_composite_polygon(rng: random.Random) -
             {"step": f"Calculate stem area: {stem_h} * {stem_w} = {stem_h * stem_w} m^2", "marks": 1},
             {"step": f"Add areas: {bar_l * bar_w} + {stem_h * stem_w} = {area} m^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate top bar area: {bar_l} * {bar_w} = {bar_l * bar_w} m^2", "marks": 1},
+            {"step": f"Calculate stem area: {stem_h} * {stem_w} = {stem_h * stem_w} m^2", "marks": 1},
+            {"step": f"Add areas: {bar_l * bar_w} + {stem_h * stem_w} = {area} m^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "Divide the composite shape into two simple rectangles and add their areas.",
             f"Top bar: ${bar_l} \\times {bar_w} = {bar_l * bar_w}$. Stem: ${stem_h} \\times {stem_w} = {stem_h * stem_w}$.",
@@ -301,6 +327,11 @@ def arch_32_composite_rectangle_with_triangular_gable_area(rng: random.Random) -
             {"step": f"Calculate triangle gable area: 1/2 * {w} * {h_roof} = {area_tri} m^2", "marks": 1},
             {"step": f"Add: {area_rect} + {area_tri} = {total_area} m^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate rectangle area: {w} * {h_wall} = {area_rect} m^2", "marks": 1},
+            {"step": f"Calculate triangle gable area: 1/2 * {w} * {h_roof} = {area_tri} m^2", "marks": 1},
+            {"step": f"Add: {area_rect} + {area_tri} = {total_area} m^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(total_area)}",
         "hints": [
             "Calculate the area of the rectangle and the triangle separately, then add them together.",
             f"Wall area $= {w} \\times {h_wall} = {area_rect}\\text{{ m}}^2$.",
@@ -342,6 +373,11 @@ def arch_33_composite_rectangle_with_semicircular_end_perimeter(rng: random.Rand
             {"step": f"Calculate circle circumference: (22/7) * {d} = {circle_c} m", "marks": 1},
             {"step": f"Add the two straight sides: {circle_c} + 2 * {length} = {total_p} m", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that two semicircular ends form one complete circle: Circumference = pi * d", "marks": 1},
+            {"step": f"Calculate circle circumference: (22/7) * {d} = {circle_c} m", "marks": 1},
+            {"step": f"Add the two straight sides: {circle_c} + 2 * {length} = {total_p} m", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(total_p)}",
         "hints": [
             "The two semicircular ends combine to form one complete circle of diameter $d$: $C = \\pi d$.",
             f"Curved distance $= \\frac{{22}}{{7}} \\times {d} = {circle_c}\\text{{ m}}$.",
@@ -383,6 +419,11 @@ def arch_34_composite_rectangle_with_semicircular_end_area(rng: random.Random) -
             {"step": f"Calculate semicircle area: 1/2 * (22/7) * {r}^2 = {area_semi} cm^2", "marks": 1},
             {"step": f"Add areas: {area_rect} + {area_semi} = {total_area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate rectangle area: {d} * {h_rect} = {area_rect} cm^2", "marks": 1},
+            {"step": f"Calculate semicircle area: 1/2 * (22/7) * {r}^2 = {area_semi} cm^2", "marks": 1},
+            {"step": f"Add areas: {area_rect} + {area_semi} = {total_area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(total_area)}",
         "hints": [
             f"Radius of the semicircle is half the width: $r = \\frac{{{d}}}{{2}} = {r}\\text{{ cm}}$.",
             f"Rectangle area $= {d} \\times {h_rect} = {area_rect}\\text{{ cm}}^2$.",
@@ -426,6 +467,11 @@ def arch_35_shaded_area_square_minus_inscribed_circle(rng: random.Random) -> Dic
             {"step": f"Calculate inscribed circle area: (22/7) * {r}^2 = {area_circ} cm^2", "marks": 1},
             {"step": f"Subtract: {area_sq} - {area_circ} = {shaded} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate square area: {s}^2 = {area_sq} cm^2", "marks": 1},
+            {"step": f"Calculate inscribed circle area: (22/7) * {r}^2 = {area_circ} cm^2", "marks": 1},
+            {"step": f"Subtract: {area_sq} - {area_circ} = {shaded} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(shaded)}",
         "hints": [
             f"The inscribed circle has diameter equal to the side of the square (${s}\\text{{ cm}}$), so radius $r = {r}\\text{{ cm}}$.",
             f"Square area $= {s}^2 = {area_sq}\\text{{ cm}}^2$. Circle area $= \\frac{{22}}{{7}} \\times {r}^2 = {area_circ}\\text{{ cm}}^2$.",
@@ -466,6 +512,11 @@ def arch_36_shaded_area_circle_minus_inscribed_square(rng: random.Random) -> Dic
             {"step": f"Calculate inscribed square area using diagonal: 1/2 * ({2 * r})^2 = {area_sq} cm^2", "marks": 1},
             {"step": f"Subtract: {area_circ} - {area_sq} = {shaded} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate circle area: (22/7) * {r}^2 = {area_circ} cm^2", "marks": 1},
+            {"step": f"Calculate inscribed square area using diagonal: 1/2 * ({2 * r})^2 = {area_sq} cm^2", "marks": 1},
+            {"step": f"Subtract: {area_circ} - {area_sq} = {shaded} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(shaded)}",
         "hints": [
             f"Circle area $= \\frac{{22}}{{7}} \\times {r}^2 = {area_circ}\\text{{ cm}}^2$.",
             f"The diagonal of the inscribed square is $2r = {2 * r}\\text{{ cm}}$. Area $= \\frac{{1}}{{2}} d^2 = {area_sq}\\text{{ cm}}^2$.",
@@ -506,6 +557,12 @@ def arch_37_shaded_area_rectangle_minus_internal_rectangle_path(rng: random.Rand
             {"step": f"Calculate inner lawn area: {l_in} * {b_in} = {area_in} m^2", "marks": 1},
             {"step": f"Subtract: {area_out} - {area_in} = {path_area} m^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Determine outer dimensions: {l_in} + 2({w_path}) = {l_out} m and {b_in} + 2({w_path}) = {b_out} m", "marks": 1},
+            {"step": f"Calculate outer area: {l_out} * {b_out} = {area_out} m^2", "marks": 1},
+            {"step": f"Calculate inner lawn area: {l_in} * {b_in} = {area_in} m^2", "marks": 1},
+            {"step": f"Subtract: {area_out} - {area_in} = {path_area} m^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(path_area)}",
         "hints": [
             f"The border adds ${w_path}\\text{{ m}}$ to both sides, so outer length is ${l_in} + 2({w_path}) = {l_out}\\text{{ m}}$.",
             f"Outer area $= {l_out} \\times {b_out} = {area_out}\\text{{ m}}^2$. Inner area $= {l_in} \\times {b_in} = {area_in}\\text{{ m}}^2$.",
@@ -554,9 +611,12 @@ def arch_38_linear_unit_conversion_mm_cm_m_km(rng: random.Random) -> Dict[str, A
         "marking_schema": [
             {"step": f"Apply linear conversion factor: {exp}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Apply linear conversion factor: {exp}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "$1\\text{ m} = 100\\text{ cm}$, $1\\text{ cm} = 10\\text{ mm}$, $1\\text{ km} = 1000\\text{ m}$.",
-            f"Calculation: {exp}.",
+            'Recall the governing rule, relationship, or classification for linear unit conversion mm cm m km and write out the setup step.',
             f"Answer: **{ans}**.",
         ],
         "misconception_tags": ["metric_linear_conversion_factor_error"],
@@ -598,6 +658,10 @@ def arch_39_area_unit_conversion_mm2_to_cm2_and_m2(rng: random.Random) -> Dict[s
             {"step": f"Apply area squared conversion factor ({factor})", "marks": 1},
             {"step": f"Result: {ans} {unit}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Apply area squared conversion factor ({factor})", "marks": 1},
+            {"step": f"Result: {ans} {unit}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Remember that area units square the linear factor: $1\\text{ cm}^2 = 10^2 = 100\\text{ mm}^2$, and $1\\text{ m}^2 = 100^2 = 10\\,000\\text{ cm}^2$.",
             f"Use conversion factor: {factor}.",
@@ -629,6 +693,10 @@ def arch_40_area_unit_conversion_m2_to_hectares_and_km2(rng: random.Random) -> D
             {"step": f"State hectare definition: 1 ha = 10 000 m^2", "marks": 1},
             {"step": f"Calculate: {m2_val} / 10 000 = {ha_val} ha", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"State hectare definition: 1 ha = 10 000 m^2", "marks": 1},
+            {"step": f"Calculate: {m2_val} / 10 000 = {ha_val} ha", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ha_val)}",
         "hints": [
             "One hectare is equivalent to $10\\,000\\text{ m}^2$.",
             f"Divide by $10\\,000$: ${m2_val} \\div 10\\,000$.",
@@ -662,6 +730,10 @@ def arch_41_effect_of_scaling_dimensions_by_k_on_perimeter(rng: random.Random) -
             {"step": f"Recall property: when dimensions scale by k, perimeter scales by k: P' = k * P", "marks": 1},
             {"step": f"Calculate: {k} * {orig_p} = {new_p} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Recall property: when dimensions scale by k, perimeter scales by k: P' = k * P", "marks": 1},
+            {"step": f"Calculate: {k} * {orig_p} = {new_p} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(new_p)}",
         "hints": [
             "Perimeter is a one-dimensional (linear) measurement, so it scales by the exact same factor $k$.",
             f"Multiply original perimeter by $k$: ${orig_p} \\times {k}$.",
@@ -695,6 +767,10 @@ def arch_42_effect_of_scaling_dimensions_by_k_on_area(rng: random.Random) -> Dic
             {"step": f"Recall scaling law: when linear dimensions scale by k, area scales by k^2: A' = k^2 * A", "marks": 1},
             {"step": f"Calculate: {k}^2 * {orig_area} = {k**2} * {orig_area} = {new_area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Recall scaling law: when linear dimensions scale by k, area scales by k^2: A' = k^2 * A", "marks": 1},
+            {"step": f"Calculate: {k}^2 * {orig_area} = {k**2} * {orig_area} = {new_area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(new_area)}",
         "hints": [
             "Area is a two-dimensional measurement, so it scales by $k^2$ (not just $k$).",
             f"Scale factor squared $= {k}^2 = {k**2}$.",
@@ -728,10 +804,14 @@ def arch_43_calculate_scale_factor_given_ratio_of_areas(rng: random.Random) -> D
             {"step": f"State relation: Area ratio = k^2 => k = √(Area ratio)", "marks": 1},
             {"step": f"Calculate: k = √({area_ratio}) = {k}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"State relation: Area ratio = k^2 => k = √(Area ratio)", "marks": 1},
+            {"step": f"Calculate: k = √({area_ratio}) = {k}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(k)}",
         "hints": [
             "Because $\\text{Area ratio} = k^2$, take the square root to find the linear scale factor $k$.",
-            f"$k = \\sqrt{{{area_ratio}}}$.",
-            f"$k = {k}$.",
+            'Recall the governing rule, relationship, or classification for calculate scale factor given ratio of areas and write out the setup step.',
+            'Execute the full calculation or structured reasoning for calculate scale factor given ratio of areas, checking units, signs, and Area Perimeter 2D conventions.',
         ],
         "misconception_tags": ["halved_area_ratio_instead_of_square_root"],
     }
@@ -763,6 +843,10 @@ def arch_44_contextual_fencing_cost_perimeter_application(rng: random.Random) ->
             {"step": f"Calculate perimeter: 2 * ({l} + {b}) = {perimeter} metres", "marks": 1},
             {"step": f"Calculate cost: {perimeter} * R{rate} = R{cost}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate perimeter: 2 * ({l} + {b}) = {perimeter} metres", "marks": 1},
+            {"step": f"Calculate cost: {perimeter} * R{rate} = R{cost}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(cost)}",
         "hints": [
             "Fencing surrounds the perimeter of the field.",
             f"Perimeter $= 2({l} + {b}) = {perimeter}\\text{{ m}}$.",
@@ -798,6 +882,10 @@ def arch_45_contextual_turfing_or_tiling_cost_area_application(rng: random.Rando
             {"step": f"Calculate area: {l} * {b} = {area} m^2", "marks": 1},
             {"step": f"Calculate total cost: {area} * R{rate} = R{total_cost}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate area: {l} * {b} = {area} m^2", "marks": 1},
+            {"step": f"Calculate total cost: {area} * R{rate} = R{total_cost}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(total_cost)}",
         "hints": [
             "Lawn covers the surface area of the garden.",
             f"Area $= {l} \\times {b} = {area}\\text{{ m}}^2$.",
@@ -835,6 +923,10 @@ def arch_46_contextual_painting_walls_deducting_doors_windows(rng: random.Random
             {"step": f"Calculate gross wall area: {wall_l} * {wall_h} = {total_wall} m^2", "marks": 1},
             {"step": f"Subtract openings: {total_wall} - ({door_area} + {window_area}) = {net_area} m^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate gross wall area: {wall_l} * {wall_h} = {total_wall} m^2", "marks": 1},
+            {"step": f"Subtract openings: {total_wall} - ({door_area} + {window_area}) = {net_area} m^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(net_area)}",
         "hints": [
             f"Gross wall area $= {wall_l} \\times {wall_h} = {total_wall}\\text{{ m}}^2$.",
             f"Unpainted openings $= {door_area} + {window_area} = {door_area + window_area}\\text{{ m}}^2$.",
@@ -870,6 +962,10 @@ def arch_47_error_analysis_confusing_perimeter_and_area(rng: random.Random) -> D
             {"step": "Diagnose error: learner calculated perimeter (2*(l+b)) instead of area (l*b)", "marks": 1},
             {"step": f"Calculate correct area: {l} * {b} = {correct_area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Diagnose error: learner calculated perimeter (2*(l+b)) instead of area (l*b)", "marks": 1},
+            {"step": f"Calculate correct area: {l} * {b} = {correct_area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(correct_area)}",
         "hints": [
             f"The value ${wrong_p}$ comes from $2({l} + {b})$, which is the perimeter.",
             "Area requires multiplication: $l \\times b$.",
@@ -899,6 +995,9 @@ def arch_48_error_analysis_slanted_side_used_as_perpendicular_height(rng: random
         "marking_schema": [
             {"step": "Explain that area of a parallelogram requires perpendicular height, and the hypotenuse/slanted side is always strictly longer than perpendicular height", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Explain that area of a parallelogram requires perpendicular height, and the hypotenuse/slanted side is always strictly longer than perpendicular height", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"the slanted side is not perpendicular to the base"}",
         "hints": [
             "In any slanted parallelogram, the perpendicular height is shorter than the slanted side.",
             "Using the slanted side overestimates the true surface area.",
@@ -928,6 +1027,9 @@ def arch_49_error_analysis_forgetting_flat_base_in_semicircle_perimeter(rng: ran
         "marking_schema": [
             {"step": "Identify that pi * r gives only the curved boundary arc, omitting the flat straight diameter line", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify that pi * r gives only the curved boundary arc, omitting the flat straight diameter line", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"the diameter"}",
         "hints": [
             "A closed semicircle has two boundaries: the curved arc and the straight diameter line across the bottom.",
             "The learner only calculated the curved arc.",
@@ -967,6 +1069,11 @@ def arch_50_compound_multi_stage_park_layout_synthesis(rng: random.Random) -> Di
             {"step": f"Calculate circular flowerbed area: (22/7) * {r_flower}^2 = {flower_area} m^2", "marks": 1},
             {"step": f"Subtract flowerbed from park: {park_area} - {flower_area} = {turf_area} m^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate rectangular park area: {l} * {b} = {park_area} m^2", "marks": 1},
+            {"step": f"Calculate circular flowerbed area: (22/7) * {r_flower}^2 = {flower_area} m^2", "marks": 1},
+            {"step": f"Subtract flowerbed from park: {park_area} - {flower_area} = {turf_area} m^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(turf_area)}",
         "hints": [
             f"Total park area $= {l} \\times {b} = {park_area}\\text{{ m}}^2$.",
             f"Flower bed area $= \\frac{{22}}{{7}} \\times {r_flower}^2 = {flower_area}\\text{{ m}}^2$.",

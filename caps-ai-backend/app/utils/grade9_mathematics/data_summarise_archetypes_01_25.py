@@ -87,6 +87,10 @@ def arch_01_population_vs_sample_identification(rng: random.Random) -> Dict[str,
             {"step": "Recall definition: a sample is a smaller subset selected from the larger population to represent it", "marks": 1},
             {"step": f"Identify sample: {samp}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Recall definition: a sample is a smaller subset selected from the larger population to represent it", "marks": 1},
+            {"step": f"Identify sample: {samp}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{samp}",
         "hints": [
             "The population is the complete group of individuals or objects being studied.",
             "The sample is the specific smaller group from which data is actually gathered.",
@@ -134,6 +138,10 @@ def arch_02_data_collection_methods_survey_vs_observation_vs_experiment(rng: ran
             {"step": f"Identify data collection method: {method}", "marks": 1},
             {"step": f"Justify: {reason}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify data collection method: {method}", "marks": 1},
+            {"step": f"Justify: {reason}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{method}",
         "hints": [
             "Surveys use questionnaires/interviews. Observation involves watching without intervening. Experiments test variables.",
             f"In this scenario, {reason}.",
@@ -173,6 +181,10 @@ def arch_03_random_sampling_vs_stratified_sampling(rng: random.Random) -> Dict[s
             {"step": f"Identify sampling technique: {ans}", "marks": 1},
             {"step": f"Justify: {reason}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify sampling technique: {ans}", "marks": 1},
+            {"step": f"Justify: {reason}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Simple random sampling gives every individual an equal chance (e.g. names from a hat).",
             "Stratified sampling divides the population into proportional groups (e.g. by grade or gender).",
@@ -202,6 +214,9 @@ def arch_04_identifying_bias_in_survey_questions(rng: random.Random) -> Dict[str
         "marking_schema": [
             {"step": "State that a leading question influences the respondent towards a specific opinion rather than remaining neutral", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that a leading question influences the respondent towards a specific opinion rather than remaining neutral", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"it is a leading question that suggests the desired answer"}",
         "hints": [
             "Unbiased survey questions must remain neutral and not encourage one specific answer.",
             "Phrasing like 'Don't you agree...' leads respondents to agree.",
@@ -234,6 +249,9 @@ def arch_05_tally_chart_reading_and_frequency_counts(rng: random.Random) -> Dict
         "marking_schema": [
             {"step": f"Locate row for {target_sport} and count tally bundles: {target_freq}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Locate row for {target_sport} and count tally bundles: {target_freq}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_freq)}",
         "hints": [
             "Each complete bundle with a diagonal slash represents $5$ tally marks.",
             f"Count the tallies in the **{target_sport}** row.",
@@ -273,6 +291,9 @@ def arch_06_completing_ungrouped_frequency_distribution_table(rng: random.Random
         "marking_schema": [
             {"step": f"Tally occurrences of score {target_num}: count = {target_count}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Tally occurrences of score {target_num}: count = {target_count}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_count)}",
         "hints": [
             f"Carefully count every occurrence of the number {target_num} in the list.",
             f"The number {target_num} appears {target_count} times.",
@@ -312,6 +333,10 @@ def arch_07_mean_of_ungrouped_data_integer_result(rng: random.Random) -> Dict[st
             {"step": f"Sum all values: {total_sum}", "marks": 1},
             {"step": f"Divide by count (n = 5): {total_sum} / 5 = {mean_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Sum all values: {total_sum}", "marks": 1},
+            {"step": f"Divide by count (n = 5): {total_sum} / 5 = {mean_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(mean_val)}",
         "hints": [
             "Formula for mean: $\\bar{x} = \\frac{\\sum x}{n}$.",
             f"Add all 5 numbers: ${total_sum}$.",
@@ -350,9 +375,13 @@ def arch_08_mean_of_ungrouped_data_decimal_result(rng: random.Random) -> Dict[st
             {"step": f"Sum temperatures: {total}", "marks": 1},
             {"step": f"Divide by 6: {total} / 6 = {total / 6:.2f} => {mean_exact:.1f}°C", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Sum temperatures: {total}", "marks": 1},
+            {"step": f"Divide by 6: {total} / 6 = {total / 6:.2f} => {mean_exact:.1f}°C", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{mean_exact:.1f}"}",
         "hints": [
             "Sum all 6 temperatures and divide by 6.",
-            f"Sum $= {total}$. Divide by $6$: ${total} \\div 6 \\approx {mean_exact:.1f}$.",
+            'Recall the governing rule, relationship, or classification for mean of ungrouped data decimal result and write out the setup step.',
             f"Mean $= {mean_exact:.1f}^\\circ\\text{{C}}$.",
         ],
         "misconception_tags": ["decimal_rounding_error_in_mean"],
@@ -388,6 +417,10 @@ def arch_09_median_of_ungrouped_data_odd_number_of_items(rng: random.Random) -> 
             {"step": f"Order the numbers from smallest to largest: {sorted_str}", "marks": 1},
             {"step": f"Select middle (4th) element: {median_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Order the numbers from smallest to largest: {sorted_str}", "marks": 1},
+            {"step": f"Select middle (4th) element: {median_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(median_val)}",
         "hints": [
             "First arrange all 7 numbers in ascending order from smallest to largest.",
             f"Ordered list: {sorted_str}.",
@@ -428,6 +461,10 @@ def arch_10_median_of_ungrouped_data_even_number_of_items(rng: random.Random) ->
             {"step": f"Order scores in ascending order: {sorted_str}", "marks": 1},
             {"step": f"Average the 3rd and 4th scores: ({mid1} + {mid2}) / 2 = {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Order scores in ascending order: {sorted_str}", "marks": 1},
+            {"step": f"Average the 3rd and 4th scores: ({mid1} + {mid2}) / 2 = {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "When the number of data values is even, the median is the average of the two middle values.",
             f"Ordered data: {sorted_str}. The two middle values are {mid1} and {mid2}.",
@@ -463,6 +500,10 @@ def arch_11_mode_of_ungrouped_data_unimodal(rng: random.Random) -> Dict[str, Any
             {"step": "State definition: the mode is the value that occurs most frequently in the dataset", "marks": 1},
             {"step": f"Identify mode: {mode_val} (occurs 3 times)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State definition: the mode is the value that occurs most frequently in the dataset", "marks": 1},
+            {"step": f"Identify mode: {mode_val} (occurs 3 times)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(mode_val)}",
         "hints": [
             "The mode is the number that appears most often.",
             f"Count how many times each number appears in the list.",
@@ -508,6 +549,10 @@ def arch_12_mode_of_ungrouped_data_bimodal_or_no_mode(rng: random.Random) -> Dic
             {"step": f"Analyse frequency of values: {desc}", "marks": 1},
             {"step": f"State answer: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Analyse frequency of values: {desc}", "marks": 1},
+            {"step": f"State answer: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "If two numbers tie for the highest frequency, the dataset is bimodal.",
             "If every number appears with the same frequency, there is no mode.",
@@ -545,6 +590,10 @@ def arch_13_range_of_ungrouped_data_maximum_minus_minimum(rng: random.Random) ->
             {"step": f"Identify maximum ({max_val}) and minimum ({min_val}) values", "marks": 1},
             {"step": f"Calculate range: {max_val} - {min_val} = {r_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify maximum ({max_val}) and minimum ({min_val}) values", "marks": 1},
+            {"step": f"Calculate range: {max_val} - {min_val} = {r_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(r_val)}",
         "hints": [
             "Formula for range: $\\text{Range} = \\text{Maximum} - \\text{Minimum}$.",
             f"Maximum $= {max_val}$, Minimum $= {min_val}$.",
@@ -587,6 +636,11 @@ def arch_14_find_missing_data_value_given_mean(rng: random.Random) -> Dict[str, 
             {"step": f"Sum known values: {sum(vals)}", "marks": 1},
             {"step": f"Solve for x: {total} - {sum(vals)} = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate total required sum: 5 * {target_mean} = {total}", "marks": 1},
+            {"step": f"Sum known values: {sum(vals)}", "marks": 1},
+            {"step": f"Solve for x: {total} - {sum(vals)} = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"If the mean of $5$ numbers is ${target_mean}$, their total sum must be $5 \\times {target_mean} = {total}$.",
             f"Add the 4 known numbers: ${' + '.join(str(v) for v in vals)} = {sum(vals)}$.",
@@ -625,6 +679,10 @@ def arch_15_find_missing_frequency_in_distribution_given_total(rng: random.Rando
             {"step": f"Sum known frequencies: {f1} + {f2} + {f3} = {f1 + f2 + f3}", "marks": 1},
             {"step": f"Subtract from total: {tot} - {f1 + f2 + f3} = {missing_f}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Sum known frequencies: {f1} + {f2} + {f3} = {f1 + f2 + f3}", "marks": 1},
+            {"step": f"Subtract from total: {tot} - {f1 + f2 + f3} = {missing_f}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(missing_f)}",
         "hints": [
             "The sum of all frequencies must equal the total number of surveyed learners.",
             f"Sum known frequencies: ${f1} + {f2} + {f3} = {f1 + f2 + f3}$.",
@@ -659,6 +717,9 @@ def arch_16_identifying_outliers_in_raw_dataset(rng: random.Random) -> Dict[str,
         "marking_schema": [
             {"step": f"Recognize that {outlier} lies far away from the main cluster of values (around 20-28)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Recognize that {outlier} lies far away from the main cluster of values (around 20-28)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(outlier)}",
         "hints": [
             "An outlier is a value that lies an abnormal distance from other values in the dataset.",
             "Look for a number that is much higher or much lower than the rest.",
@@ -688,6 +749,9 @@ def arch_17_effect_of_outlier_on_mean_vs_median(rng: random.Random) -> Dict[str,
         "marking_schema": [
             {"step": "State that the mean uses the sum of all numerical values and is heavily distorted by extreme outliers, while the median depends only on position", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that the mean uses the sum of all numerical values and is heavily distorted by extreme outliers, while the median depends only on position", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"mean"}",
         "hints": [
             "The median depends only on the rank order of values, so an extreme number barely changes it.",
             "The mean sums every value, so an outlier has a dramatic effect on it.",
@@ -718,6 +782,9 @@ def arch_18_choosing_appropriate_measure_of_central_tendency_skewed_vs_symmetric
         "marking_schema": [
             {"step": "State that for skewed data with extreme outliers (executive salary), the median is the best measure because it is resistant to extreme values", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that for skewed data with extreme outliers (executive salary), the median is the best measure because it is resistant to extreme values", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"median"}",
         "hints": [
             "The mean salary would be artificially inflated by the director's R350 000 salary.",
             "The median is not distorted by extreme outliers and represents the typical worker.",
@@ -758,6 +825,11 @@ def arch_19_mean_from_ungrouped_frequency_table_sum_fx_over_n(rng: random.Random
             {"step": f"Calculate total frequency: Σf = {tot_f}", "marks": 1},
             {"step": f"Calculate mean: {tot_fx} / {tot_f} = {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate sum of products: Σ(f·x) = {tot_fx}", "marks": 1},
+            {"step": f"Calculate total frequency: Σf = {tot_f}", "marks": 1},
+            {"step": f"Calculate mean: {tot_fx} / {tot_f} = {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Formula: $\\bar{x} = \\frac{\\sum f \\cdot x}{\\sum f}$.",
             f"Total product $\\sum (f \\cdot x) = {tot_fx}$, Total frequency $\\sum f = {tot_f}$.",
@@ -804,6 +876,10 @@ def arch_20_median_from_ungrouped_frequency_table_cumulative_frequency(rng: rand
             {"step": f"Find middle position: (n + 1)/2 = ({tot_f} + 1)/2 = {mid_pos}", "marks": 1},
             {"step": f"Locate cumulative frequency interval: score {med_score}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Find middle position: (n + 1)/2 = ({tot_f} + 1)/2 = {mid_pos}", "marks": 1},
+            {"step": f"Locate cumulative frequency interval: score {med_score}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(med_score)}",
         "hints": [
             f"Total responses $n = {tot_f}$. The median is located at position $\\frac{{{tot_f} + 1}}{{2}} = {mid_pos}$.",
             "Add the frequencies down the table until you reach or pass this position.",
@@ -841,9 +917,13 @@ def arch_21_mode_from_ungrouped_frequency_table_highest_frequency(rng: random.Ra
             {"step": f"Identify highest frequency: {freqs[mode_idx]}", "marks": 1},
             {"step": f"State corresponding score (mode): {mode_score}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify highest frequency: {freqs[mode_idx]}", "marks": 1},
+            {"step": f"State corresponding score (mode): {mode_score}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(mode_score)}",
         "hints": [
             "Look for the largest number in the Frequency column.",
-            f"The highest frequency is {freqs[mode_idx]}, which corresponds to age {mode_score}.",
+            'Recall the governing rule, relationship, or classification for mode from ungrouped frequency table highest frequency and write out the setup step.',
             f"The mode is **{mode_score}** (do not state the frequency).",
         ],
         "misconception_tags": ["reported_frequency_instead_of_score_as_mode"],
@@ -875,6 +955,10 @@ def arch_22_lower_quartile_q1_calculation(rng: random.Random) -> Dict[str, Any]:
             {"step": "Identify that for 11 items, the median splits the data into lower half of 5 items", "marks": 1},
             {"step": f"Find median of the lower 5 items (3rd value): Q1 = {q1}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify that for 11 items, the median splits the data into lower half of 5 items", "marks": 1},
+            {"step": f"Find median of the lower 5 items (3rd value): Q1 = {q1}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(q1)}",
         "hints": [
             "The median is the 6th item. The lower half consists of the first 5 numbers.",
             f"Lower half: {', '.join(str(x) for x in vals[:5])}.",
@@ -908,6 +992,10 @@ def arch_23_upper_quartile_q3_calculation(rng: random.Random) -> Dict[str, Any]:
             {"step": "Identify that the upper half consists of the last 5 numbers", "marks": 1},
             {"step": f"Find median of the upper half (9th value): Q3 = {q3}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify that the upper half consists of the last 5 numbers", "marks": 1},
+            {"step": f"Find median of the upper half (9th value): Q3 = {q3}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(q3)}",
         "hints": [
             "The median is the 6th number. The upper half consists of the last 5 numbers.",
             f"Upper half: {', '.join(str(x) for x in vals[6:])}.",
@@ -943,6 +1031,10 @@ def arch_24_interquartile_range_iqr_q3_minus_q1(rng: random.Random) -> Dict[str,
             {"step": "State IQR formula: IQR = Q3 - Q1", "marks": 1},
             {"step": f"Calculate: {q3} - {q1} = {iqr}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State IQR formula: IQR = Q3 - Q1", "marks": 1},
+            {"step": f"Calculate: {q3} - {q1} = {iqr}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(iqr)}",
         "hints": [
             "The Interquartile Range is the difference between the upper and lower quartiles: $\\text{IQR} = Q_3 - Q_1$.",
             f"Subtract $Q_1$ from $Q_3$: ${q3} - {q1}$.",
@@ -976,6 +1068,10 @@ def arch_25_semi_interquartile_range_calculation(rng: random.Random) -> Dict[str
             {"step": f"Calculate IQR: Q3 - Q1 = {q3} - {q1} = {iqr}", "marks": 1},
             {"step": f"Divide by 2: {iqr} / 2 = {semi_iqr}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate IQR: Q3 - Q1 = {q3} - {q1} = {iqr}", "marks": 1},
+            {"step": f"Divide by 2: {iqr} / 2 = {semi_iqr}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(semi_iqr)}",
         "hints": [
             "Semi-interquartile range is half of the interquartile range: $\\frac{Q_3 - Q_1}{2}$.",
             f"$\\text{{IQR}} = {q3} - {q1} = {iqr}$.",

@@ -54,7 +54,7 @@ def _gen_data_cycle_stages_sequence_identification(r: random.Random) -> Dict[str
         custom_options=opts,
         tier_1_hint="You must formulate a question before you can collect answers.",
         tier_2_hint="After collecting data, you must organise it into a table before calculating the mean or drawing a graph.",
-        tier_3_hint="Correct sequence: 2 → 4 → 5 → 1 → 3.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -88,8 +88,8 @@ def _gen_data_pop_vs_sample_identification(r: random.Random) -> Dict[str, Any]:
         s1, s2, s3, r,
         custom_options=opts,
         tier_1_hint="The population is the entire group of interest; the sample is the smaller group actually asked.",
-        tier_2_hint=f"Total enrolled = {total_school} (population); surveyed = {sample_size} (sample).",
-        tier_3_hint=f"{ans}",
+        tier_2_hint=f"Evaluate Total enrolled = {total_school} (population); surveyed carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -138,7 +138,7 @@ def _gen_data_sample_bias_and_fairness_audit(r: random.Random) -> Dict[str, Any]
         custom_options=opts,
         tier_1_hint="Who is excluded from this sample? Does the sample reflect the whole target group?",
         tier_2_hint="A convenience sample taken from a specific unrepresentative location creates bias.",
-        tier_3_hint=f"Correct critique: {critique}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -194,7 +194,7 @@ def _gen_data_collection_instruments_selection(r: random.Random) -> Dict[str, An
         custom_options=opts,
         tier_1_hint=f"What kind of data is being collected in: {task_desc}?",
         tier_2_hint="Physical measurements need measuring tools; opinions need surveys; traffic counts need tally sheets.",
-        tier_3_hint=f"The most appropriate tool is: {best_tool}.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -276,7 +276,7 @@ def _gen_data_classification_categorical_vs_numerical(r: random.Random) -> Dict[
         custom_options=opts,
         tier_1_hint="Are the values recorded in words/labels or in numbers?",
         tier_2_hint="Words = Categorical (Qualitative); Numbers = Numerical (Quantitative).",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -315,7 +315,7 @@ def _gen_data_classification_discrete_vs_continuous(r: random.Random) -> Dict[st
         custom_options=opts,
         tier_1_hint="Can this variable have decimal fractions, or is it obtained only by counting whole units?",
         tier_2_hint="Counted = Discrete (whole numbers); Measured = Continuous (decimals/fractions).",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 

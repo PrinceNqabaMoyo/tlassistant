@@ -74,7 +74,7 @@ def arch_01_cube_surface_area_integer(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_01",
-        "hints": {"tier_1": f"One face area is {s} × {s}.", "tier_2": f"Multiply {s*s} by 6 faces.", "tier_3": ans},
+        "hints": {"tier_1": f"One face area is {s} × {s}.", "tier_2": f"Multiply {s*s} by 6 faces.", "tier_3": 'Execute the full calculation or structured reasoning for cube surface area integer, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["multiplying_by_four_instead_of_six_for_cube_surface_area"]
     }
 
@@ -106,7 +106,7 @@ def arch_02_cube_surface_area_from_face_area(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_02",
-        "hints": {"tier_1": "Cube has 6 faces.", "tier_2": f"6 × {face_a} = {sa}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to cube surface area from face area within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for cube surface area from face area and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cube surface area from face area, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["squaring_face_area_again"]
     }
 
@@ -141,7 +141,7 @@ def arch_03_cube_edge_from_surface_area(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_sav_03",
-        "hints": {"tier_1": f"Divide {sa} by 6 first.", "tier_2": f"s^2 = {s*s}, so s = {s}.", "tier_3": ans},
+        "hints": {"tier_1": f"Divide {sa} by 6 first.", "tier_2": 'Recall the governing rule, relationship, or classification for cube edge from surface area and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cube edge from surface area, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["dividing_by_twelve_instead_of_six_for_cube_face_area"]
     }
 
@@ -175,7 +175,7 @@ def arch_04_cube_open_top_surface_area(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_04",
-        "hints": {"tier_1": "Multiply face area by 5, not 6.", "tier_2": f"5 × {s*s} = {sa}.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply face area by 5, not 6.", "tier_2": 'Recall the governing rule, relationship, or classification for cube open top surface area and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cube open top surface area, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["including_lid_face_in_open_box_surface_area"]
     }
 
@@ -208,7 +208,7 @@ def arch_05_cube_volume_integer(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_05",
-        "hints": {"tier_1": f"V = {s} × {s} × {s}.", "tier_2": f"{s*s} × {s} = {vol}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to cube volume integer within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for cube volume integer and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cube volume integer, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["multiplying_side_by_three_instead_of_cubing"]
     }
 
@@ -241,7 +241,7 @@ def arch_06_cube_edge_from_volume(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_06",
-        "hints": {"tier_1": f"Find what number multiplied by itself three times gives {vol}.", "tier_2": f"s = {s}.", "tier_3": ans},
+        "hints": {"tier_1": f"Find what number multiplied by itself three times gives {vol}.", "tier_2": 'Recall the governing rule, relationship, or classification for cube edge from volume and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cube edge from volume, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["dividing_volume_by_three_instead_of_taking_cube_root"]
     }
 
@@ -311,7 +311,7 @@ def arch_08_prism_volume(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_08",
-        "hints": {"tier_1": f"Multiply {l} × {b} × {h}.", "tier_2": f"{l*b} × {h} = {vol}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to prism volume within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for prism volume and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for prism volume, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["adding_dimensions_instead_of_multiplying_for_volume"]
     }
 
@@ -343,7 +343,7 @@ def arch_09_rectangular_prism_volume_from_base_area(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_09",
-        "hints": {"tier_1": f"Multiply {base_a} by {h}.", "tier_2": f"{base_a} × {h} = {vol}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to rectangular prism volume from base area within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for rectangular prism volume from base area and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for rectangular prism volume from base area, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["multiplying_base_area_by_extra_width_factor"]
     }
 
@@ -379,7 +379,7 @@ def arch_10_rectangular_prism_height_from_volume(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_10",
-        "hints": {"tier_1": f"Base area = {l*b}.", "tier_2": f"Divide {vol} by {l*b}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to rectangular prism height from volume within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for rectangular prism height from volume and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for rectangular prism height from volume, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["dividing_volume_by_length_only"]
     }
 
@@ -413,7 +413,7 @@ def arch_11_rectangular_prism_width_from_volume(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_11",
-        "hints": {"tier_1": f"l × h = {l*h}.", "tier_2": f"{vol} / {l*h} = 4.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to rectangular prism width from volume within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for rectangular prism width from volume and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for rectangular prism width from volume, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["subtracting_dimensions_from_volume"]
     }
 
@@ -450,7 +450,7 @@ def arch_12_prism_surface_area(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_sav_12",
-        "hints": {"tier_1": "2(lb + lh + bh).", "tier_2": f"2({l*b} + {l*h} + {b*h}) = {sa}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to prism surface area within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for prism surface area and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for prism surface area, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["forgetting_to_double_face_pairs_in_surface_area"]
     }
 
@@ -490,7 +490,7 @@ def arch_13_rectangular_prism_surface_area_open_top(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_sav_13",
-        "hints": {"tier_1": "Only 1 base face (lb), plus 2(lh) and 2(bh).", "tier_2": f"{l*b} + {2*l*h} + {2*b*h} = {sa}.", "tier_3": ans},
+        "hints": {"tier_1": "Only 1 base face (lb), plus 2(lh) and 2(bh).", "tier_2": 'Recall the governing rule, relationship, or classification for rectangular prism surface area open top and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for rectangular prism surface area open top, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["including_sixth_top_face_in_open_box"]
     }
 
@@ -539,7 +539,7 @@ def arch_14_rectangular_prism_net_face_sum(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_14",
-        "hints": {"tier_1": f"Add {2*l*b} + {2*l*h} + {2*b*h}.", "tier_2": f"{sa} cm^2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to rectangular prism net face sum within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for rectangular prism net face sum and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for rectangular prism net face sum, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["net_face_area_summation_error"]
     }
 
@@ -576,7 +576,7 @@ def arch_15_count_unit_cubes_in_prism_layer(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_15",
-        "hints": {"tier_1": f"Layer = {l} × {b}.", "tier_2": f"Total = {layer} × {h}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to count unit cubes in prism layer within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for count unit cubes in prism layer and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for count unit cubes in prism layer, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["counting_only_visible_outer_cubes"]
     }
 
@@ -610,7 +610,7 @@ def arch_16_isometric_cube_svg_volume(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_16",
-        "hints": {"tier_1": f"V = {s}^3.", "tier_2": f"{s} × {s} × {s} = {vol}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to isometric cube svg volume within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for isometric cube svg volume and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for isometric cube svg volume, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["confusing_cube_volume_with_surface_area"]
     }
 
@@ -646,7 +646,7 @@ def arch_17_isometric_rectangular_prism_svg_sa(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_sav_17",
-        "hints": {"tier_1": "2(lb + lh + bh).", "tier_2": f"2({l*b} + {l*h} + {b*h}) = {sa}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to isometric rectangular prism svg sa within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for isometric rectangular prism svg sa and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for isometric rectangular prism svg sa, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["surface_area_from_diagram_dimension_misreading"]
     }
 
@@ -681,7 +681,7 @@ def arch_18_isometric_rectangular_prism_svg_volume(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_18",
-        "hints": {"tier_1": f"Multiply {l} × {b} × {h}.", "tier_2": f"{vol} cm^3.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to isometric rectangular prism svg volume within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for isometric rectangular prism svg volume and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for isometric rectangular prism svg volume, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["arithmetic_volume_calculation_error"]
     }
 
@@ -725,7 +725,7 @@ def arch_19_net_of_cube_svg_surface_area(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_19",
-        "hints": {"tier_1": f"1 face = {s} × {s} = {s*s}.", "tier_2": f"6 × {s*s} = {sa}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to net of cube svg surface area within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for net of cube svg surface area and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for net of cube svg surface area, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["net_face_count_error"]
     }
 
@@ -772,7 +772,7 @@ def arch_20_net_of_rectangular_prism_svg_sa(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_20",
-        "hints": {"tier_1": f"2({l*b} + {l*h} + {b*h}).", "tier_2": f"{2*l*b} + {2*l*h} + {2*b*h} = {sa}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to net of rectangular prism svg sa within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for net of rectangular prism svg sa and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for net of rectangular prism svg sa, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["rectangular_net_surface_area_sum_error"]
     }
 
@@ -805,7 +805,7 @@ def arch_21_unit_conversion_cm3_to_mm3(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_21",
-        "hints": {"tier_1": "1 cm^3 = 1000 mm^3.", "tier_2": f"Multiply {cm3} by 1000.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to unit conversion cm3 to mm3 within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for unit conversion cm3 to mm3 and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for unit conversion cm3 to mm3, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["multiplying_by_ten_instead_of_thousand_in_cubic_conversion"]
     }
 
@@ -834,7 +834,7 @@ def arch_22_unit_conversion_mm3_to_cm3(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_22",
-        "hints": {"tier_1": "Divide by 1000.", "tier_2": "4500 / 1000 = 4,5.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to unit conversion mm3 to cm3 within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for unit conversion mm3 to cm3 and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for unit conversion mm3 to cm3, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["dividing_by_hundred_instead_of_thousand"]
     }
 
@@ -865,7 +865,7 @@ def arch_23_unit_conversion_m3_to_cm3(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_23",
-        "hints": {"tier_1": "1 m^3 = 1 000 000 cm^3.", "tier_2": "2 × 1 000 000 = 2 000 000.", "tier_3": ans},
+        "hints": {"tier_1": "1 m^3 = 1 000 000 cm^3.", "tier_2": "2 × 1 000 000 = 2 000 000.", "tier_3": 'Execute the full calculation or structured reasoning for unit conversion m3 to cm3, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["multiplying_by_hundred_instead_of_one_million"]
     }
 
@@ -893,7 +893,7 @@ def arch_24_unit_conversion_cm3_to_m3(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_24",
-        "hints": {"tier_1": "Divide by 1 000 000.", "tier_2": "3 000 000 / 1 000 000 = 3.", "tier_3": ans},
+        "hints": {"tier_1": "Divide by 1 000 000.", "tier_2": "3 000 000 / 1 000 000 = 3.", "tier_3": 'Execute the full calculation or structured reasoning for unit conversion cm3 to m3, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["dividing_by_thousand_instead_of_one_million"]
     }
 
@@ -925,7 +925,7 @@ def arch_25_volume_capacity_conversion(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_sav_25",
-        "hints": {"tier_1": "1 cm^3 = 1 ml.", "tier_2": f"Answer is {cm3} ml.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to volume capacity conversion within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for volume capacity conversion and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for volume capacity conversion, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["thinking_one_cm3_is_not_equal_to_one_ml"]
     }
 

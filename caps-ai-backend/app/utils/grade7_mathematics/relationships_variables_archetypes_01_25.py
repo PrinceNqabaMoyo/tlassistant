@@ -188,7 +188,7 @@ def arch_06_independent_variable_concept_input(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_rel_06",
-        "hints": {"tier_1": "It is the independent input quantity.", "tier_2": "Chosen freely.", "tier_3": ans},
+        "hints": {"tier_1": "It is the independent input quantity.", "tier_2": 'Recall the governing rule, relationship, or classification for independent variable concept input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for independent variable concept input, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["independent_variable_misconception"]
     }
 
@@ -398,7 +398,7 @@ def arch_13_verbal_description_translate_to_formula_simple(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_rel_13",
-        "hints": {"tier_1": "Write 7 multiplied by x.", "tier_2": "y = 7x.", "tier_3": ans},
+        "hints": {"tier_1": "Write 7 multiplied by x.", "tier_2": 'Recall the governing rule, relationship, or classification for verbal description translate to formula simple and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for verbal description translate to formula simple, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["omitting_equals_sign_in_formula"]
     }
 
@@ -429,7 +429,7 @@ def arch_14_verbal_description_translate_to_formula_two_step(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_14",
-        "hints": {"tier_1": "3 times x, then + 5.", "tier_2": "y = 3x + 5.", "tier_3": ans},
+        "hints": {"tier_1": "3 times x, then + 5.", "tier_2": 'Recall the governing rule, relationship, or classification for verbal description translate to formula two step and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for verbal description translate to formula two step, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["verbal_two_step_translation_slip"]
     }
 
@@ -460,7 +460,7 @@ def arch_15_verbal_description_translate_to_formula_brackets(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_15",
-        "hints": {"tier_1": "Put (x + 4) in brackets and multiply by 6.", "tier_2": "y = 6(x + 4).", "tier_3": ans},
+        "hints": {"tier_1": "Put (x + 4) in brackets and multiply by 6.", "tier_2": 'Recall the governing rule, relationship, or classification for verbal description translate to formula brackets and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for verbal description translate to formula brackets, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["omitting_brackets_in_sum_multiplication"]
     }
 
@@ -525,7 +525,7 @@ def arch_17_table_of_variables_forward_evaluation_consecutive(rng: random.Random
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_17",
-        "hints": {"tier_1": "Evaluate 3(1)+1, 3(2)+1, 3(3)+1.", "tier_2": "4, 7, 10.", "tier_3": ans},
+        "hints": {"tier_1": "Evaluate 3(1)+1, 3(2)+1, 3(3)+1.", "tier_2": 'Recall the governing rule, relationship, or classification for table of variables forward evaluation consecutive and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table of variables forward evaluation consecutive, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["batch_evaluation_error"]
     }
 
@@ -561,7 +561,7 @@ def arch_18_table_of_variables_forward_evaluation_stepped(rng: random.Random) ->
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_18",
-        "hints": {"tier_1": "Substitute 2, 5, 8 into 2x + 4.", "tier_2": "8, 14, 20.", "tier_3": ans},
+        "hints": {"tier_1": "Substitute 2, 5, 8 into 2x + 4.", "tier_2": 'Recall the governing rule, relationship, or classification for table of variables forward evaluation stepped and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table of variables forward evaluation stepped, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["assuming_x_step_is_one"]
     }
 
@@ -591,7 +591,7 @@ def arch_19_table_of_variables_forward_evaluation_large_input(rng: random.Random
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_19",
-        "hints": {"tier_1": "6 * 40 = 240.", "tier_2": "240 - 5 = 235.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table of variables forward evaluation large input within Relationships Variables.', "tier_2": 'Recall the governing rule, relationship, or classification for table of variables forward evaluation large input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table of variables forward evaluation large input, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["large_input_multiplication_slip"]
     }
 
@@ -622,7 +622,7 @@ def arch_20_table_of_variables_reverse_calculation_solve_input(rng: random.Rando
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_20",
-        "hints": {"tier_1": "Subtract 7 from 47, then divide by 4.", "tier_2": "40 / 4 = 10.", "tier_3": ans},
+        "hints": {"tier_1": "Subtract 7 from 47, then divide by 4.", "tier_2": 'Recall the governing rule, relationship, or classification for table of variables reverse calculation solve input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table of variables reverse calculation solve input, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["reverse_linear_algebra_slip"]
     }
 
@@ -659,7 +659,7 @@ def arch_21_table_of_variables_finding_the_rule_between_rows(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_21",
-        "hints": {"tier_1": "Step size is 3 (3x).", "tier_2": "3(1) + 2 = 5.", "tier_3": ans},
+        "hints": {"tier_1": "Step size is 3 (3x).", "tier_2": 'Recall the governing rule, relationship, or classification for table of variables finding the rule between rows and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table of variables finding the rule between rows, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["row_rule_detection_slip"]
     }
 
@@ -694,7 +694,7 @@ def arch_22_table_of_variables_identifying_constant_ratio(rng: random.Random) ->
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_rel_22",
-        "hints": {"tier_1": "16 / 2 = 8.", "tier_2": "Ratio is 8.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table of variables identifying constant ratio within Relationships Variables.', "tier_2": 'Recall the governing rule, relationship, or classification for table of variables identifying constant ratio and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table of variables identifying constant ratio, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["constant_ratio_inversion"]
     }
 
@@ -783,7 +783,7 @@ def arch_24_match_pattern_of_tiles_to_variable_relationship(rng: random.Random) 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_24",
-        "hints": {"tier_1": "Yellow squares increase by 2 each time.", "tier_2": "y = 2r + 2.", "tier_3": ans},
+        "hints": {"tier_1": "Yellow squares increase by 2 each time.", "tier_2": 'Recall the governing rule, relationship, or classification for match pattern of tiles to variable relationship and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for match pattern of tiles to variable relationship, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["geometric_tile_pattern_formula_slip"]
     }
 
@@ -817,6 +817,6 @@ def arch_25_match_matchstick_pattern_to_variable_relationship(rng: random.Random
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_25",
-        "hints": {"tier_1": "Each new triangle adds 2 matchsticks.", "tier_2": "M = 2n + 1.", "tier_3": ans},
+        "hints": {"tier_1": "Each new triangle adds 2 matchsticks.", "tier_2": 'Recall the governing rule, relationship, or classification for match matchstick pattern to variable relationship and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for match matchstick pattern to variable relationship, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["matchstick_shared_side_miscount"]
     }

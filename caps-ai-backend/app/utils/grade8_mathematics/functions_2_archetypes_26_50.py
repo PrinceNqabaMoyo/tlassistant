@@ -30,6 +30,9 @@ def arch_26_translating_flow_diagram_to_algebraic_equation(rng: random.Random) -
         "marking_schema": [
             f"Write linear equation y = {m}x + {c} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Write linear equation y = {m}x + {c} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"y = {m}x + {c}"}",
         "hints": [
             f"First stage multiplies $x$ by {m}: ${m}x$.",
             f"Second stage adds {c}: ${m}x + {c}$.",
@@ -63,6 +66,10 @@ def arch_27_translating_algebraic_equation_to_flow_diagram(rng: random.Random) -
             f"Identify operation 1: Multiply by {m} (1 mark)",
             f"Identify operation 2: Subtract {c} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify operation 1: Multiply by {m} (1 mark)",
+            f"Identify operation 2: Subtract {c} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"Multiply by {m}, then subtract {c}"}",
         "hints": [
             f"Order of operations dictates multiplication by {m} occurs first.",
             f"Then subtraction of {c} occurs second.",
@@ -97,10 +104,13 @@ def arch_28_definition_of_function_one_to_one_and_many_to_one(rng: random.Random
         "marking_schema": [
             f"Apply function definition: Exactly one output per input => {ans} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Apply function definition: Exactly one output per input => {ans} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "A relationship is a function as long as no single input produces multiple different outputs.",
             "Both one-to-one and many-to-one relations are functions.",
-            "Answer: Yes.",
+            'Execute the full calculation or structured reasoning for definition of function one to one and many to one, checking units, signs, and Functions 2 conventions.',
         ],
         "misconception_tags": ["function_definition_many_to_one_confusion"],
         "diagram_spec": None,
@@ -128,6 +138,10 @@ def arch_29_identifying_non_function_relation_one_to_many(rng: random.Random) ->
             "Identify that single input yields two outputs (1 mark)",
             "Conclude it is not a function: No (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify that single input yields two outputs (1 mark)",
+            "Conclude it is not a function: No (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"No"}",
         "hints": [
             "A function must assign exactly one output to each input.",
             f"Here, the single input {x_val} gives two outputs (+{r_val} and -{r_val}).",
@@ -160,9 +174,12 @@ def arch_30_identifying_domain_and_range_discrete_set(rng: random.Random) -> Dic
         "marking_schema": [
             f"Evaluate each input: {out_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Evaluate each input: {out_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{out_str}",
         "hints": [
             f"Substitute each input into $y = {m}x + 1$.",
-            f"The range is the set of all outputs: {out_str}.",
+            'Recall the governing rule, relationship, or classification for identifying domain and range discrete set and write out the setup step.',
         ],
         "misconception_tags": ["domain_vs_range_confusion"],
         "diagram_spec": None,
@@ -190,6 +207,9 @@ def arch_31_completing_table_with_fractional_outputs(rng: random.Random) -> Dict
         "marking_schema": [
             f"Substitute x = {x_val}: y = {ans_fraction} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute x = {x_val}: y = {ans_fraction} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_fraction}",
         "hints": [
             f"Substitute $x = {x_val}$ in the numerator: $y = \\frac{{{x_val}}}{{{den}}}$.",
         ],
@@ -222,9 +242,13 @@ def arch_32_completing_table_with_negative_outputs(rng: random.Random) -> Dict[s
             f"Multiply {m} * {x_val} = {m * x_val} (1 mark)",
             f"Subtract: {c} - {m * x_val} = {out_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply {m} * {x_val} = {m * x_val} (1 mark)",
+            f"Subtract: {c} - {m * x_val} = {out_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(out_val)}",
         "hints": [
             f"$y = {c} - {m}({x_val}) = {c} - {m * x_val}$.",
-            f"${c} - {m * x_val} = {out_val}$.",
+            'Recall the governing rule, relationship, or classification for completing table with negative outputs and write out the setup step.',
         ],
         "misconception_tags": ["signed_integer_subtraction_slip"],
         "diagram_spec": None,
@@ -255,10 +279,14 @@ def arch_33_equivalent_linear_formulae_verification(rng: random.Random) -> Dict[
             f"Apply distributive law to Formula 1: {a}({k} - x) = {c_val} - {a}x (1 mark)",
             "Conclude equivalence: Yes (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Apply distributive law to Formula 1: {a}({k} - x) = {c_val} - {a}x (1 mark)",
+            "Conclude equivalence: Yes (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Yes"}",
         "hints": [
             f"Expand Formula 1: ${a} \\times {k} = {c_val}$ and ${a} \\times (-x) = -{a}x$.",
             f"This gives ${c_val} - {a}x$, which matches Formula 2 exactly.",
-            "Answer: Yes.",
+            'Execute the full calculation or structured reasoning for equivalent linear formulae verification, checking units, signs, and Functions 2 conventions.',
         ],
         "misconception_tags": ["distributive_bracket_expansion_error"],
         "diagram_spec": None,
@@ -288,6 +316,10 @@ def arch_34_real_world_electricity_stepped_or_linear_tariff(rng: random.Random) 
             f"Energy charge: {kwh} * {rate_str} = R{int(rate * kwh)} (1 mark)",
             f"Add standing charge: R{standing} + R{int(rate * kwh)} = R{int(total)} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Energy charge: {kwh} * {rate_str} = R{int(rate * kwh)} (1 mark)",
+            f"Add standing charge: R{standing} + R{int(rate * kwh)} = R{int(total)} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R{int(total) if total.is_integer() else total}"}",
         "hints": [
             f"Consumption cost = ${kwh} \\times \\text{{R}}{rate_str} = \\text{{R}}{int(rate * kwh)}$.",
             f"Total = $\\text{{R}}{standing} + \\text{{R}}{int(rate * kwh)} = \\text{{R}}{int(total)}$.",
@@ -319,6 +351,10 @@ def arch_35_real_world_plumber_callout_plus_hourly_rate(rng: random.Random) -> D
             f"Labour cost: {hourly} * {hours} = R{hourly * hours} (1 mark)",
             f"Total invoice: R{callout} + R{hourly * hours} = R{total} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Labour cost: {hourly} * {hours} = R{hourly * hours} (1 mark)",
+            f"Total invoice: R{callout} + R{hourly * hours} = R{total} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R{total}"}",
         "hints": [
             f"Formula: $C = {hourly}h + {callout}$.",
             f"Labour: ${hourly} \\times {hours} = \\text{{R}}{hourly * hours}$.",
@@ -351,6 +387,10 @@ def arch_36_real_world_car_rental_daily_plus_per_km(rng: random.Random) -> Dict[
             f"Distance charge: {km_driven} * {rate_km} = R{km_driven * rate_km} (1 mark)",
             f"Total: R{daily} + R{km_driven * rate_km} = R{total} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Distance charge: {km_driven} * {rate_km} = R{km_driven * rate_km} (1 mark)",
+            f"Total: R{daily} + R{km_driven * rate_km} = R{total} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R{total}"}",
         "hints": [
             f"Kilometer cost = ${km_driven} \\times \\text{{R}}{rate_km} = \\text{{R}}{km_driven * rate_km}$.",
             f"Total = $\\text{{R}}{daily} + \\text{{R}}{km_driven * rate_km} = \\text{{R}}{total}$.",
@@ -380,6 +420,9 @@ def arch_37_real_world_baking_ingredient_ratio_function(rng: random.Random) -> D
         "marking_schema": [
             f"Multiply {flour_per_cake} * {cakes} = {total_flour} g (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply {flour_per_cake} * {cakes} = {total_flour} g (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{total_flour} g"}",
         "hints": [
             f"$F = {flour_per_cake} \\times {cakes} = {total_flour}\\text{{ g}}$.",
         ],
@@ -408,6 +451,9 @@ def arch_38_real_world_currency_conversion_exchange_rate_function(rng: random.Ra
         "marking_schema": [
             f"Multiply {rate} * {usd} = R{rand_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply {rate} * {usd} = R{rand_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R{rand_val}"}",
         "hints": [
             f"Multiply ${usd} by the exchange rate {rate}: ${usd} \\times {rate} = \\text{{R}}{rand_val}$.",
         ],
@@ -437,9 +483,12 @@ def arch_39_geometry_perimeter_of_regular_polygon_function(rng: random.Random) -
         "marking_schema": [
             f"Multiply {sides} * {side_len} = {p_val} cm (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply {sides} * {side_len} = {p_val} cm (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(p_val)}",
         "hints": [
             f"A {polygon_name} has {sides} equal sides.",
-            f"$P = {sides} \\times {side_len} = {p_val}\\text{{ cm}}$.",
+            'Recall the governing rule, relationship, or classification for geometry perimeter of regular polygon function and write out the setup step.',
         ],
         "misconception_tags": ["polygon_side_count_error"],
         "diagram_spec": None,
@@ -465,6 +514,9 @@ def arch_40_geometry_area_of_square_as_quadratic_function(rng: random.Random) ->
         "marking_schema": [
             f"Calculate s^2: {s}^2 = {area} cm^2 (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate s^2: {s}^2 = {area} cm^2 (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             f"$A = ({s})^2 = {s} \\times {s} = {area}\\text{{ cm}}^2$.",
         ],
@@ -493,6 +545,9 @@ def arch_41_geometry_area_of_rectangle_fixed_width_linear_function(rng: random.R
         "marking_schema": [
             f"Calculate A = {width} * {length} = {area} cm^2 (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate A = {width} * {length} = {area} cm^2 (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             f"$A = {width} \\times {length} = {area}\\text{{ cm}}^2$.",
         ],
@@ -521,6 +576,9 @@ def arch_42_geometry_circumference_of_circle_function(rng: random.Random) -> Dic
         "marking_schema": [
             f"Calculate C = (22/7) * {d} = {c_val} cm (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate C = (22/7) * {d} = {c_val} cm (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{c_val} cm"}",
         "hints": [
             f"Substitute $d = {d}$: $C = \\frac{{22}}{{7}} \\times {d} = 22 \\times {d // 7} = {c_val}\\text{{ cm}}$.",
         ],
@@ -550,9 +608,12 @@ def arch_43_finding_output_for_very_large_input_in_linear_model(rng: random.Rand
         "marking_schema": [
             f"Substitute x = {x_val}: y = {m}({x_val}) + {c} = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute x = {x_val}: y = {m}({x_val}) + {c} = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"${m} \\times {x_val} = {m * x_val}$.",
-            f"${m * x_val} + {c} = {ans_val}$.",
+            'Recall the governing rule, relationship, or classification for finding output for very large input in linear model and write out the setup step.',
         ],
         "misconception_tags": ["large_number_arithmetic_slip"],
         "diagram_spec": None,
@@ -581,9 +642,13 @@ def arch_44_finding_input_for_very_large_output_in_linear_model(rng: random.Rand
             f"Set up {m}x + {c} = {out_val} (1 mark)",
             f"Solve for x: x = ({out_val} - {c}) / {m} = {in_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Set up {m}x + {c} = {out_val} (1 mark)",
+            f"Solve for x: x = ({out_val} - {c}) / {m} = {in_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(in_val)}",
         "hints": [
             f"Subtract {c}: ${m}x = {out_val} - {c} = {out_val - c}$.",
-            f"Divide by {m}: $x = \\frac{{{out_val - c}}}{{{m}}} = {in_val}$.",
+            'Recall the governing rule, relationship, or classification for finding input for very large output in linear model and write out the setup step.',
         ],
         "misconception_tags": ["inverse_operations_large_numbers_error"],
         "diagram_spec": None,
@@ -617,6 +682,11 @@ def arch_45_comparing_two_delivery_services_cheaper_option(rng: random.Random) -
             f"Compute Courier B cost: 16({dist}) + 20 = R{cost_b} (1 mark)",
             f"Conclude cheaper service: {cheaper} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Compute Courier A cost: 12({dist}) + 40 = R{cost_a} (1 mark)",
+            f"Compute Courier B cost: 16({dist}) + 20 = R{cost_b} (1 mark)",
+            f"Conclude cheaper service: {cheaper} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{cheaper}",
         "hints": [
             f"Courier A: $12({dist}) + 40 = \\text{{R}}{cost_a}$.",
             f"Courier B: $16({dist}) + 20 = \\text{{R}}{cost_b}$.",
@@ -654,6 +724,10 @@ def arch_46_break_even_distance_for_two_car_hire_companies(rng: random.Random) -
             f"Equate costs: {rate_a}d + {base_a} = {rate_b}d + {base_b} (1 mark)",
             f"Solve for d: {rate_diff}d = {base_a - base_b} => d = {d_break} km (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Equate costs: {rate_a}d + {base_a} = {rate_b}d + {base_b} (1 mark)",
+            f"Solve for d: {rate_diff}d = {base_a - base_b} => d = {d_break} km (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(d_break)}",
         "hints": [
             f"Set ${rate_a}d + {base_a} = {rate_b}d + {base_b}$.",
             f"Subtract ${rate_a}d$: ${base_a} = {rate_diff}d + {base_b}$.",
@@ -687,9 +761,13 @@ def arch_47_evaluating_two_step_function_with_integers(rng: random.Random) -> Di
             f"Multiply {m} * {x_val} = {m * x_val} (1 mark)",
             f"Subtract {abs(c)}: {m * x_val} - {abs(c)} = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply {m} * {x_val} = {m * x_val} (1 mark)",
+            f"Subtract {abs(c)}: {m * x_val} - {abs(c)} = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"Substitute $x = {x_val}$: $y = {m}({x_val}) - {abs(c)}$.",
-            f"$y = {m * x_val} - {abs(c)} = {ans_val}$.",
+            'Recall the governing rule, relationship, or classification for evaluating two step function with integers and write out the setup step.',
         ],
         "misconception_tags": ["double_negative_multiplication_confusion"],
         "diagram_spec": None,
@@ -718,6 +796,11 @@ def arch_48_mystery_formula_identification_from_three_points(rng: random.Random)
             f"Determine constant c = {c} (1 mark)",
             f"State formula y = {m}x + {c} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Determine slope m = {m} (1 mark)",
+            f"Determine constant c = {c} (1 mark)",
+            f"State formula y = {m}x + {c} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"y = {m}x + {c}"}",
         "hints": [
             f"Find the constant difference in $y$: ${pts[1][1]} - {pts[0][1]} = {m}$.",
             f"Substitute $x = 1$: $y = {m}(1) + c = {pts[0][1]} \\implies c = {c}$.",
@@ -763,6 +846,10 @@ def arch_49_distinguishing_linear_quadratic_exponential_tables(rng: random.Rando
             f"Analyze differences/ratios: {reason} (1 mark)",
             f"Classify as {ans} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Analyze differences/ratios: {reason} (1 mark)",
+            f"Classify as {ans} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Check first differences: if constant, it is linear.",
             "Check second differences: if constant, it is quadratic.",
@@ -798,6 +885,9 @@ def arch_50_full_representation_conversion_quad_verbal_table_formula(rng: random
         "marking_schema": [
             f"Evaluate y = {m}({x_val}) + {c} = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Evaluate y = {m}({x_val}) + {c} = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"Substitute $x = {x_val}$: $y = {m}({x_val}) + {c} = {m * x_val} + {c} = {ans_val}$.",
         ],

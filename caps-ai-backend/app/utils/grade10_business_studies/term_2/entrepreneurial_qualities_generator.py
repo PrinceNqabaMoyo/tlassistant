@@ -1,233 +1,216 @@
-"""Grade 10 Business Studies - Term 2 - Topic 9: Entrepreneurial qualities.
+"""Grade 10 Business Studies - Term 2 - Topic 19: Entrepreneurial qualities.
+Central 50-Archetype Dispatcher & Generator Module.
 
-Deterministic generator (no LLM). Content hand-authored from CAPS notes and
-activities. Subskills: concepts (mcq), discussion (typed), mixed.
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
 """
+
 from __future__ import annotations
 
-from typing import Any, Callable, Dict, List
+import random
+from typing import Any, Callable, Dict, List, Optional
 
-from .._bs_common import build_generate, make_mcq, make_typed
+from app.utils.grade10_business_studies.term_2.entrepreneurial_qualities_archetypes_01_25 import (
+    BUILDERS_01_25,
+    SUBSKILLS_01_25,
+)
+from app.utils.grade10_business_studies.term_2.entrepreneurial_qualities_archetypes_26_50 import (
+    BUILDERS_26_50,
+    SUBSKILLS_26_50,
+)
+from app.utils.grade10_business_studies.term_2.entrepreneurial_qualities_legacy_generator import (
+    generate_entrepreneurial_qualities as generate_legacy_questions,
+)
 
-PREFIX = "g10bs_entrequal"
-VAID = "entrepreneurial_qualities"
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
 
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+ARCHETYPE_BUILDERS.update(BUILDERS_01_25)
+ARCHETYPE_BUILDERS.update(BUILDERS_26_50)
 
-def _concepts(r) -> List[Callable[[], Dict[str, Any]]]:
-    return [
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A person who starts a business, taking on financial risks to make a profit, is a/an …",
-            options=["employee", "entrepreneur", "shareholder", "regulator"],
-            correct_index=1,
-            explanation="An entrepreneur starts a business and takes on financial risks in the hope of making a profit.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="The quality of being able to change and adapt to different circumstances is called …",
-            options=["flexibility", "commitment", "ambition", "perseverance"],
-            correct_index=0,
-            explanation="Flexibility is the ability to change and adapt to different circumstances.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A strong desire to achieve something describes …",
-            options=["ambition", "confidence", "passion", "flexibility"],
-            correct_index=0,
-            explanation="Ambition is a strong desire to achieve something.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A person who introduces a new method, idea or product is a/an …",
-            options=["innovator", "risk-taker", "investor", "manager"],
-            correct_index=0,
-            explanation="An innovator introduces a new method, idea or product.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Persistence in doing something despite difficulty or delay in achieving success is …",
-            options=["confidence", "perseverance", "passion", "autonomy"],
-            correct_index=1,
-            explanation="Perseverance is persistence despite difficulty or delay in achieving success.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="An entrepreneur who measures risks carefully and then dares to see a decision through shows the quality of being a …",
-            options=["risk-taker", "follower", "spectator", "regulator"],
-            correct_index=0,
-            explanation="Risk-takers measure risks carefully and commit to seeing their decisions through.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Independence in one's thoughts and actions is known as …",
-            options=["autonomy", "mediocrity", "passion", "stamina"],
-            correct_index=0,
-            explanation="Autonomy means being independent in one's thoughts and actions.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="An entrepreneur who can plan, lead, organise and control the activities of the business shows …",
-            options=["management and leadership skills", "risk aversion", "mediocrity", "dependence"],
-            correct_index=0,
-            explanation="Management and leadership skills allow the entrepreneur to plan, lead, organise and control the business.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="The activity of setting up a business and taking financial risks in the hope of making a profit is …",
-            options=["entrepreneurship", "administration", "regulation", "intermediation"],
-            correct_index=0,
-            explanation="Entrepreneurship is the activity of setting up businesses and taking financial risks for profit.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="An entrepreneur who has high standards and cannot tolerate mediocrity displays a high degree of …",
-            options=["commitment", "flexibility", "risk-taking", "autonomy"],
-            correct_index=0,
-            explanation="A high degree of commitment means having high standards and not tolerating mediocrity.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="An entrepreneur who likes to be self-employed and make their own decisions shows a …",
-            options=["desire for responsibility", "fear of risk", "lack of confidence", "preference for instruction"],
-            correct_index=0,
-            explanation="A desire for responsibility means preferring self-employment and making one's own decisions.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Great physical stamina and the ability to work long hours and handle stress reflect …",
-            options=["high motivation/energy levels", "flexibility", "mediocrity", "autonomy"],
-            correct_index=0,
-            explanation="High motivation/energy levels give the entrepreneur stamina to work long hours and handle stress.",
-            visual_aid_key=VAID,
-        ),
-    ]
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
+VALID_SUBSKILLS: List[str] = ALL_SUBSKILLS
+AVAILABLE_SUBSKILLS: List[str] = ALL_SUBSKILLS
 
 
-def _discussion(r) -> List[Callable[[], Dict[str, Any]]]:
-    return [
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Explain the meaning of an entrepreneur. (4)",
-            marking_points=[
-                "A person who sets up a business with the aim of making a profit.",
-                "Creates a new business, bearing most of the risks and enjoying most of the rewards.",
-                "Seen as an innovator and source of new ideas, goods and services.",
-                "Able to look at the environment and identify opportunities/new ways of making a product.",
-            ],
-            sample_answer="An entrepreneur is a person who sets up a business to make a profit, bearing most of the risks and enjoying most of the rewards. They are innovators and a source of new ideas, goods and services, able to look at the environment and identify opportunities.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss flexibility/the ability to adapt quickly as a quality of an entrepreneur. (4)",
-            marking_points=[
-                "Entrepreneurs adapt quickly to changing circumstances because they are open to change.",
-                "They listen to other ideas and use them to correct mistakes.",
-                "They continuously update skills and knowledge for the latest technology/market trends.",
-                "They are always ready to expand by seeking new opportunities.",
-            ],
-            sample_answer="Flexible entrepreneurs adapt quickly to changing circumstances because they are open to change. They listen to others' ideas to correct mistakes, continuously update their skills for the latest technology and trends, and are always ready to seek new opportunities to expand.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss being a risk-taker as a quality of an entrepreneur. (4)",
-            marking_points=[
-                "Entrepreneurs are willing to take risks to achieve their goals.",
-                "They measure risks carefully and dare to see a decision through.",
-                "They risk by putting capital together to start their business.",
-                "They are flexible in their decisions, even when one turns out to be wrong.",
-            ],
-            sample_answer="Risk-taking entrepreneurs are willing to take risks to achieve their goals. They measure risks carefully, commit to seeing decisions through, risk their capital to start the business, and remain flexible even when a decision turns out to be wrong.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss management and leadership skills as a quality of an entrepreneur. (4)",
-            marking_points=[
-                "Management skills enable them to plan, lead, organise and control the business.",
-                "They are good leaders who listen to others and inspire them.",
-                "They are good communicators, skilled at resolving conflict.",
-                "They know their weaknesses and get others to complement their strengths.",
-            ],
-            sample_answer="Entrepreneurs with management and leadership skills can plan, lead, organise and control the business. They are good leaders who listen to and inspire others, are good communicators who resolve conflict, and they recognise their weaknesses, getting others to complement their strengths.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss perseverance as a quality of an entrepreneur. (4)",
-            marking_points=[
-                "Entrepreneurs keep going even if things are difficult or failing.",
-                "They do not give up easily and stay motivated.",
-                "They are goal-driven and cannot tolerate failure.",
-                "Their motivation keeps them going through challenges.",
-            ],
-            sample_answer="Perseverance means entrepreneurs keep going even when things are difficult or failing. They do not give up easily, stay motivated, are goal-driven and cannot tolerate failure, using their motivation to push through challenges.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss ambition and self-confidence as a quality of an entrepreneur. (4)",
-            marking_points=[
-                "Entrepreneurs always strive to reach their future dreams.",
-                "They are self-driven to achieve their goals.",
-                "They have a high level of enthusiasm.",
-                "They are willing to learn from their mistakes.",
-            ],
-            sample_answer="Ambitious, self-confident entrepreneurs always strive to reach their future dreams and are self-driven to achieve their goals. They have a high level of enthusiasm and are willing to learn from their mistakes.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss a high degree of commitment as a quality of an entrepreneur. (4)",
-            marking_points=[
-                "Entrepreneurs are not afraid to make sacrifices to realise their dreams.",
-                "They are open-minded towards learning about people and the future.",
-                "They have high standards and cannot tolerate mediocrity.",
-                "They are committed to their business idea and work hard to achieve goals.",
-            ],
-            sample_answer="A high degree of commitment means entrepreneurs are not afraid to make sacrifices for their dreams. They are open-minded about learning, have high standards that do not tolerate mediocrity, and work hard to achieve their goals.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss willpower to overcome obstacles as a quality of an entrepreneur. (4)",
-            marking_points=[
-                "Entrepreneurs can solve problems and establish a successful business.",
-                "They are ambitious, set goals and work to achieve them.",
-                "They are motivated to keep going even when things are not in their favour.",
-                "Their hard work ensures success can be achieved.",
-            ],
-            sample_answer="Willpower to overcome obstacles means entrepreneurs can solve problems and build a successful business. They are ambitious, set and work towards goals, stay motivated even when things are not in their favour, and their hard work ensures success.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _pools(r):
-    return {
-        "concepts": _concepts(r),
-        "discussion": _discussion(r),
-    }
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-generate_entrepreneurial_qualities = build_generate(_pools)
+def generate(
+    seed: Optional[int] = None,
+    subskill_id: Optional[str] = None,
+    subskill: Optional[str] = None,
+    archetype: Optional[str] = None,
+    mode: Optional[str] = None,
+    count: int = 1,
+    difficulty: str = "medium",
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 10 Business Studies Entrepreneurial Qualities.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        subskill: Alias for subskill_id.
+        archetype: Alias for subskill_id.
+        mode: Optional mode filter.
+        count: Number of questions.
+        difficulty: Question difficulty setting.
+        **kwargs: Optional parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    target_subskill = (
+        subskill_id
+        or subskill
+        or archetype
+        or (mode if mode in ARCHETYPE_BUILDERS else None)
+    )
+
+    if target_subskill and target_subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[target_subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
+
+
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}. Must be one of {len(ALL_SUBSKILLS)} archetypes.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a question variant for a specific subskill (test suite alias)."""
+    return generate_single_archetype(subskill_id, seed)
+
+
+def generate_batch(subskill_id: str, count: int = 5, start_seed: int = 100) -> List[Dict[str, Any]]:
+    """Generates a batch of distinct variants for a given subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}")
+    return [ARCHETYPE_BUILDERS[subskill_id](start_seed + i) for i in range(count)]
+
+
+def generate_questions(
+    seed: Optional[int] = None,
+    count: int = 1,
+    subskill: Optional[str] = None,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    """Multi-item generator adapter."""
+    if seed is None:
+        seed = random.randint(100, 999_999)
+    rng = random.Random(seed)
+    questions = []
+    for _ in range(count):
+        s = rng.randint(1, 1_000_000)
+        questions.append(generate(seed=s, subskill_id=subskill, **kwargs))
+    return questions
+
+
+# Backward compatibility alias for legacy route registrations
+generate_entrepreneurial_qualities = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['12_quality_calculated_risk_taking_vs_gambling', '15_quality_persistence_in_achieving_goals', '23_quality_high_degree_of_commitment_and_dedication', '27_distinction_entrepreneur_vs_intrapreneur_resource_ownership', '28_intrapreneurship_corporate_innovation_benefits', '35_role_in_economy_gdp_growth_and_wealth_generation', '39_case_study_basetsana_kumalo_media_venture', '40_case_study_herman_mashaba_black_like_me', '41_case_study_dr_judy_dlamini_medical_and_retail', '42_case_study_evaluating_entrepreneurial_weaknesses', '43_case_study_remediating_poor_risk_management', '44_case_study_remediating_lack_of_perseverance', '45_case_study_remediating_authoritarian_leadership', '46_self_assessment_personal_entrepreneurial_audit', '47_self_assessment_swot_of_personal_qualities', '48_overcoming_fear_of_failure_and_mindset_shift'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_batch = _auto1_wrap_gen(generate_batch)
+generate_entrepreneurial_qualities = _auto1_wrap_gen(generate_entrepreneurial_qualities)
+generate_questions = _auto1_wrap_gen(generate_questions)
+generate_single_archetype = _auto1_wrap_gen(generate_single_archetype)
+generate_variant = _auto1_wrap_gen(generate_variant)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_entrepreneurial_qualities = _auto2_wrap_pedagogy(generate_entrepreneurial_qualities)
+generate_questions = _auto2_wrap_pedagogy(generate_questions)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

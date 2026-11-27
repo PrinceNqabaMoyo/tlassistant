@@ -304,7 +304,7 @@ def _b01(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ask whether the items have physical form that you can hold in your hands.",
             "tier_2": "Distinguish tangible physical objects from actions or advice performed for a customer.",
-            "tier_3": "Select 'Goods'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["confuses_physical_goods_with_services"],
     )
@@ -325,9 +325,9 @@ def _b02(rng: random.Random) -> Dict[str, Any]:
         ["Tangible durable goods", "Raw natural commodities", "Manufactured capital machinery"],
         "Services are intangible economic activities or tasks performed by people or firms for consumers, consumed at the moment of delivery.",
         {
-            "tier_1": "Notice {client} paid for an action/expertise rather than owning a physical object.".format(client=client),
+            "tier_1": f"Notice {client} paid for an action/expertise rather than owning a physical object.".format(client=client),
             "tier_2": "Intangible actions consumed while performed belong outside physical goods.",
-            "tier_3": "Choose 'Services'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["classifies_all_paid_transactions_as_goods"],
     )
@@ -380,7 +380,7 @@ def _b04(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Check whether any factory machinery altered these items before collection.",
             "tier_2": "Unaltered resources gathered directly from the environment carry a specific goods name.",
-            "tier_3": "Select 'Natural goods'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["thinks_only_minerals_are_natural_goods"],
     )
@@ -447,7 +447,7 @@ def _b06(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Think of the word meaning 'practical everyday usefulness'.",
             "tier_2": "Contrast soap, brooms, and stationery against luxury jewellery or factory lathes.",
-            "tier_3": "Select 'Utility goods'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["classifies_household_soap_as_luxury_or_capital_good"],
     )
@@ -547,7 +547,7 @@ def _b09(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ask who uses this machinery and why: a private kitchen dinner or commercial production?",
             "tier_2": "Man-made machines that manufacture other items belong to a distinct goods category.",
-            "tier_3": "Select 'Capital goods'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["labels_factory_machines_as_consumer_goods"],
     )
@@ -604,7 +604,7 @@ def _b11(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Test whether public health, safety, or basic education suffers if the service stops.",
             "tier_2": "Ambulances, water sanitation, and schooling are Essential; cinemas, theme parks, and luxury grooming are Non-essential.",
-            "tier_3": "Fill in 'Essential Service' or 'Non-essential Service'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["treats_entertainment_venues_as_essential_services"],
     )
@@ -664,7 +664,7 @@ def _b13(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ask whether this person is buying final goods to eat/use, or creating/supplying them.",
             "tier_2": "Anyone making goods or performing paid services acts in this production role.",
-            "tier_3": "Choose 'Producer'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["thinks_only_large_factories_are_producers"],
     )
@@ -687,7 +687,7 @@ def _b14(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Notice who is buying final goods and services to use personally rather than to manufacture or resell.",
             "tier_2": "Individuals satisfying personal needs/wants act in the demand role.",
-            "tier_3": "Select 'Consumer'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["confuses_buying_final_goods_with_producing"],
     )
@@ -757,7 +757,7 @@ def _b16(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ask whether these workers are extracting raw materials directly from soil, mines, forests, or oceans.",
             "tier_2": "Recall the three economic sectors: extracting raw goods is Stage 1.",
-            "tier_3": "Select 'Primary sector'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["confuses_primary_extraction_with_secondary_factories"],
     )
@@ -819,7 +819,7 @@ def _b18(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Notice these firms neither dig raw materials out of the ground nor run assembly factories.",
             "tier_2": "Shops, transport, banks, and personal care services belong to Stage 3.",
-            "tier_3": "Select 'Tertiary sector'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["classifies_supermarkets_as_secondary_producers"],
     )
@@ -940,7 +940,7 @@ def _b21(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Subtract the raw farm selling price from the final supermarket selling price (or sum the two post-farm jumps).",
             "tier_2": f"Compute ({_fmt_rand(p_sec)} - {_fmt_rand(p_farm)}) + ({_fmt_rand(p_ter)} - {_fmt_rand(p_sec)}).",
-            "tier_3": f"Subtract {_fmt_rand(p_farm)} from {_fmt_rand(p_ter)} to get {_fmt_rand(added_after_farm)}.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["adds_all_three_prices_together_causing_double_counting"],
         [
@@ -1074,7 +1074,7 @@ def _b24(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "First add goods spending and services spending to find the total monthly spend.",
             "tier_2": f"Divide {_fmt_rand(serv_amt)} by the combined total and multiply by 100.",
-            "tier_3": f"Compute ({serv_amt} / {total}) x 100 = {serv_pct}%.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["divides_services_by_goods_instead_of_total_spending"],
         [

@@ -42,7 +42,7 @@ def _gen_meas_len_est_body_parts(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 large pace or an outstretched arm from shoulder to fingertips is roughly 1 metre.",
             "tier_2": f"Estimate the reasonable size of {item}.",
-            "tier_3": f"The standard benchmark estimate is {ans_str}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         options=options,
         r=r
@@ -83,7 +83,7 @@ def _gen_meas_len_instrument_selection(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Consider whether the distance is small (mm/cm), flexible (curves), large outdoor (m), or vehicle (km).",
             "tier_2": f"Which tool is specifically designed for {task}?",
-            "tier_3": f"Correct tool: {correct_tool}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         options=opts,
         r=r
@@ -121,7 +121,7 @@ def _gen_meas_len_ruler_reading_subdivisions(r: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Each small tick mark on a centimetre ruler represents 0,1 cm (1 mm).",
             "tier_2": f"Add {mm_ticks} mm (0,{mm_ticks} cm) to {cm_base} cm.",
-            "tier_3": f"{cm_base} + 0,{mm_ticks} = {_fmt(total_cm)} cm."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -162,8 +162,8 @@ def _gen_meas_len_tape_measure_furniture(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – convert mm to cm and compare", f"1 Mark: Accuracy – {ans_text}"],
         hints={
             "tier_1": "Divide millimetres by 10 to obtain centimetres.",
-            "tier_2": f"{width_mm} ÷ 10 = {_fmt(width_cm)} cm. Check if {_fmt(width_cm)} <= {door_cm}.",
-            "tier_3": f"Result: {ans_text}."
+            "tier_2": f"Evaluate {width_mm} ÷ 10 = {_fmt(width_cm)} cm. Check if {_fmt(width_cm)} < carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         options=[ans_text, wrong_pass, wrong_conv1, wrong_conv2],
         r=r
@@ -205,7 +205,7 @@ def _gen_meas_len_trundle_wheel_sports_field(r: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Each revolution or click of a trundle wheel equals 1 metre.",
             "tier_2": f"Multiply {clicks} clicks by 1 m.",
-            "tier_3": f"{clicks} clicks = {clicks} m."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -243,7 +243,7 @@ def _gen_meas_len_odometer_reading_trip(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Trip distance = Ending odometer reading - Starting odometer reading.",
             "tier_2": f"Subtract {_fmt(start_km)} from {_fmt(end_km)}.",
-            "tier_3": f"{_fmt(end_km)} - {_fmt(start_km)} = {_fmt(trip_km)} km."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -291,7 +291,7 @@ def _gen_meas_len_cost_per_metre_fabric(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "You cannot buy a fraction of a metre; round up to the next whole metre.",
             "tier_2": f"Round {_fmt(actual_width)} m up to {metres_to_buy} m, then multiply by {_fmt_curr(price_per_m)}.",
-            "tier_3": f"{metres_to_buy} × {_fmt_curr(price_per_m)} = {_fmt_curr(total_cost)}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         options=opts,
         r=r
@@ -339,7 +339,7 @@ def _gen_meas_len_cost_ribbon_binding(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Calculate total metres: {items_count} × {_fmt(m_per_item)} m = {_fmt(total_m_needed)} m.",
             "tier_2": f"Divide {_fmt(total_m_needed)} by {roll_len} m and round up to whole rolls.",
-            "tier_3": f"{rolls_to_buy} rolls × {_fmt_curr(price_per_roll)} = {_fmt_curr(total_cost)}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         options=opts,
         r=r
@@ -385,7 +385,7 @@ def _gen_meas_len_fencing_perimeter_wire(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Perimeter = 2 × (Length + Width) = 2 × ({length} + {width}) = {perimeter} m.",
             "tier_2": f"Multiply the perimeter ({perimeter} m) by {strands} strands.",
-            "tier_3": f"{perimeter} × {strands} = {total_wire} m."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -430,7 +430,7 @@ def _gen_meas_len_fencing_poles_spacing(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Divide total length by spacing: {boundary_len} ÷ {spacing} = {intervals} intervals.",
             "tier_2": "Add 1 to include the initial post at the start of the fence.",
-            "tier_3": f"{intervals} + 1 = {posts_needed} posts."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -478,8 +478,8 @@ def _gen_meas_len_timber_planks_cutting_wastage(r: random.Random) -> Dict[str, A
         rubric=["1 Mark: Method – 240 ÷ shelf length with remainder", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide {plank_len_cm} cm by {shelf_len_cm} cm using integer division.",
-            "tier_2": f"{plank_len_cm} ÷ {shelf_len_cm} = {shelves_cut} with remainder {wastage_cm}.",
-            "tier_3": f"Result: {ans_str}."
+            "tier_2": f"Evaluate {plank_len_cm} ÷ {shelf_len_cm} carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -518,8 +518,8 @@ def _gen_meas_len_tablecloth_overhang(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – adding overhang to both sides", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Remember to add {overhang_cm} cm ({_fmt(overhang_m)} m) to BOTH sides (2 × {_fmt(overhang_m)} = {_fmt(round(2 * overhang_m, 2))} m).",
-            "tier_2": f"Length = {_fmt(table_l)} + {_fmt(round(2 * overhang_m, 2))} m; Width = {_fmt(table_w)} + {_fmt(round(2 * overhang_m, 2))} m.",
-            "tier_3": f"Result: {ans_str}."
+            "tier_2": f"Evaluate Evaluate Length carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )

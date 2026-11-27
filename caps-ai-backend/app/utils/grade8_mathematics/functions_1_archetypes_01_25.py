@@ -31,10 +31,13 @@ def arch_01_single_step_flow_diagram_multiplication(rng: random.Random) -> Dict[
         "marking_schema": [
             f"Multiply input by {m}: {in_val} * {m} = {out_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply input by {m}: {in_val} * {m} = {out_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(out_val)}",
         "hints": [
             f"The rule directs you to multiply the input $x$ by {m}.",
             f"Substitute $x = {in_val}$: $y = {in_val} \\times {m}$.",
-            f"$y = {out_val}$.",
+            'Execute the full calculation or structured reasoning for single step flow diagram multiplication, checking units, signs, and Functions 1 conventions.',
         ],
         "misconception_tags": ["multiplication_arithmetic_slip"],
         "diagram_spec": None,
@@ -62,9 +65,12 @@ def arch_02_single_step_flow_diagram_addition(rng: random.Random) -> Dict[str, A
         "marking_schema": [
             f"Add {c} to input {in_val}: {in_val} + {c} = {out_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add {c} to input {in_val}: {in_val} + {c} = {out_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(out_val)}",
         "hints": [
             f"Add the constant {c} to the input.",
-            f"${in_val} + {c} = {out_val}$.",
+            'Recall the governing rule, relationship, or classification for single step flow diagram addition and write out the setup step.',
         ],
         "misconception_tags": ["addition_arithmetic_slip"],
         "diagram_spec": None,
@@ -94,9 +100,13 @@ def arch_03_two_step_flow_diagram_multiply_then_add(rng: random.Random) -> Dict[
             f"Stage 1: {in_val} * {m} = {in_val * m} (1 mark)",
             f"Stage 2: {in_val * m} + {c} = {out_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Stage 1: {in_val} * {m} = {in_val * m} (1 mark)",
+            f"Stage 2: {in_val * m} + {c} = {out_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(out_val)}",
         "hints": [
             f"First multiply {in_val} by {m}: ${in_val} \\times {m} = {in_val * m}$.",
-            f"Then add {c}: ${in_val * m} + {c} = {out_val}$.",
+            'Recall the governing rule, relationship, or classification for two step flow diagram multiply then add and write out the setup step.',
         ],
         "misconception_tags": ["two_step_operator_precedence_error"],
         "diagram_spec": None,
@@ -126,9 +136,13 @@ def arch_04_two_step_flow_diagram_multiply_then_subtract(rng: random.Random) -> 
             f"Stage 1: {in_val} * {m} = {in_val * m} (1 mark)",
             f"Stage 2: {in_val * m} - {c} = {out_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Stage 1: {in_val} * {m} = {in_val * m} (1 mark)",
+            f"Stage 2: {in_val * m} - {c} = {out_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(out_val)}",
         "hints": [
             f"Stage 1: Multiply $x$ by {m}: ${in_val} \\times {m} = {in_val * m}$.",
-            f"Stage 2: Subtract {c}: ${in_val * m} - {c} = {out_val}$.",
+            'Recall the governing rule, relationship, or classification for two step flow diagram multiply then subtract and write out the setup step.',
         ],
         "misconception_tags": ["subtraction_order_error"],
         "diagram_spec": None,
@@ -158,9 +172,13 @@ def arch_05_two_step_flow_diagram_add_then_multiply_brackets(rng: random.Random)
             f"Stage 1: {in_val} + {a} = {in_val + a} (1 mark)",
             f"Stage 2: {in_val + a} * {b} = {out_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Stage 1: {in_val} + {a} = {in_val + a} (1 mark)",
+            f"Stage 2: {in_val + a} * {b} = {out_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(out_val)}",
         "hints": [
             f"Follow the arrows in order: first perform addition.",
-            f"${in_val} + {a} = {in_val + a}$.",
+            'Recall the governing rule, relationship, or classification for two step flow diagram add then multiply brackets and write out the setup step.',
             f"Then multiply by {b}: $({in_val + a}) \\times {b} = {out_val}$.",
         ],
         "misconception_tags": ["bracket_operation_order_error"],
@@ -192,9 +210,13 @@ def arch_06_two_step_flow_diagram_divide_then_add(rng: random.Random) -> Dict[st
             f"Stage 1: {in_val} / {d} = {in_val // d} (1 mark)",
             f"Stage 2: {in_val // d} + {c} = {out_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Stage 1: {in_val} / {d} = {in_val // d} (1 mark)",
+            f"Stage 2: {in_val // d} + {c} = {out_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(out_val)}",
         "hints": [
             f"First divide: ${in_val} \\div {d} = {in_val // d}$.",
-            f"Then add {c}: ${in_val // d} + {c} = {out_val}$.",
+            'Recall the governing rule, relationship, or classification for two step flow diagram divide then add and write out the setup step.',
         ],
         "misconception_tags": ["division_flow_diagram_error"],
         "diagram_spec": None,
@@ -224,9 +246,13 @@ def arch_07_flow_diagram_with_negative_integer_inputs(rng: random.Random) -> Dic
             f"Multiply negative input: {in_val} * {m} = {in_val * m} (1 mark)",
             f"Add constant: {in_val * m} + {c} = {out_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply negative input: {in_val} * {m} = {in_val * m} (1 mark)",
+            f"Add constant: {in_val * m} + {c} = {out_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(out_val)}",
         "hints": [
             f"Multiplying a negative by a positive yields a negative: $({in_val}) \\times {m} = {in_val * m}$.",
-            f"Now add {c}: ${in_val * m} + {c} = {out_val}$.",
+            'Recall the governing rule, relationship, or classification for flow diagram with negative integer inputs and write out the setup step.',
         ],
         "misconception_tags": ["negative_integer_multiplication_sign_error"],
         "diagram_spec": None,
@@ -259,9 +285,13 @@ def arch_08_flow_diagram_with_fractional_inputs(rng: random.Random) -> Dict[str,
             f"Multiply fraction: {m} * ({num}/{den}) = {(m * num) // den} (1 mark)",
             f"Add constant: {(m * num) // den} + {c} = {out_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply fraction: {m} * ({num}/{den}) = {(m * num) // den} (1 mark)",
+            f"Add constant: {(m * num) // den} + {c} = {out_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(out_val)}",
         "hints": [
             f"Stage 1: ${m} \\times \\frac{{{num}}}{{{den}}} = \\frac{{{m * num}}}{{{den}}} = {(m * num) // den}$.",
-            f"Stage 2: ${(m * num) // den} + {c} = {out_val}$.",
+            'Recall the governing rule, relationship, or classification for flow diagram with fractional inputs and write out the setup step.',
         ],
         "misconception_tags": ["fraction_multiplication_in_function_error"],
         "diagram_spec": None,
@@ -294,6 +324,10 @@ def arch_09_flow_diagram_with_decimal_inputs(rng: random.Random) -> Dict[str, An
             f"Multiply decimal: {in_str} * {m} = {str(round(m * in_val, 2)).replace('.', ',')} (1 mark)",
             f"Add decimal: {ans_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply decimal: {in_str} * {m} = {str(round(m * in_val, 2)).replace('.', ',')} (1 mark)",
+            f"Add decimal: {ans_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"${in_val} \\times {m} = {round(m * in_val, 2)}$.",
             f"${round(m * in_val, 2)} + {c} = {out_val}$.",
@@ -325,6 +359,10 @@ def arch_10_inverse_flow_diagram_one_step_reversal(rng: random.Random) -> Dict[s
             f"Apply inverse operation: x = {out_val} / {m} (1 mark)",
             f"Calculate input x = {in_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Apply inverse operation: x = {out_val} / {m} (1 mark)",
+            f"Calculate input x = {in_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(in_val)}",
         "hints": [
             f"The inverse of multiplying by {m} is dividing by {m}.",
             f"$x = {out_val} \\div {m} = {in_val}$.",
@@ -357,9 +395,13 @@ def arch_11_inverse_flow_diagram_two_step_subtraction_then_division(rng: random.
             f"Inverse stage 1: {out_val} - {c} = {out_val - c} (1 mark)",
             f"Inverse stage 2: {out_val - c} / {m} = {in_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Inverse stage 1: {out_val} - {c} = {out_val - c} (1 mark)",
+            f"Inverse stage 2: {out_val - c} / {m} = {in_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(in_val)}",
         "hints": [
             f"Undo the addition of {c} first: ${out_val} - {c} = {out_val - c}$.",
-            f"Then undo multiplication by {m}: ${out_val - c} \\div {m} = {in_val}$.",
+            'Recall the governing rule, relationship, or classification for inverse flow diagram two step subtraction then division and write out the setup step.',
         ],
         "misconception_tags": ["inverse_order_of_operations_reversal"],
         "diagram_spec": None,
@@ -389,6 +431,10 @@ def arch_12_inverse_flow_diagram_addition_then_division(rng: random.Random) -> D
             f"Add constant: {out_val} + {c} = {out_val + c} (1 mark)",
             f"Divide by multiplier: {out_val + c} / {m} = {in_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add constant: {out_val} + {c} = {out_val + c} (1 mark)",
+            f"Divide by multiplier: {out_val + c} / {m} = {in_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(in_val)}",
         "hints": [
             f"Work backwards: The inverse of subtracting {c} is adding {c}: ${out_val} + {c} = {out_val + c}$.",
             f"The inverse of multiplying by {m} is dividing by {m}: ${out_val + c} \\div {m} = {in_val}$.",
@@ -426,6 +472,10 @@ def arch_13_equivalent_flow_diagrams_order_of_operations_comparison(rng: random.
             f"Test with input x = {x_test}: Diagram A gives {out_a}, Diagram B gives {out_b} (1 mark)",
             "Conclude that order of operations produces different results: No (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Test with input x = {x_test}: Diagram A gives {out_a}, Diagram B gives {out_b} (1 mark)",
+            "Conclude that order of operations produces different results: No (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{is_equal}",
         "hints": [
             f"Diagram A evaluates $y = {m}x + {c}$.",
             f"Diagram B evaluates $y = {m}(x + {c}) = {m}x + {m * c}$.",
@@ -461,6 +511,10 @@ def arch_14_equivalent_flow_diagrams_distributive_equivalence(rng: random.Random
             f"Expand distributive brackets: {mult}(x + {a}) = {mult}x + {expanded_c} (1 mark)",
             "Identify matching flow diagram: Option 2 (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand distributive brackets: {mult}(x + {a}) = {mult}x + {expanded_c} (1 mark)",
+            "Identify matching flow diagram: Option 2 (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Option 2"}",
         "hints": [
             f"Use the distributive law: ${mult}(x + {a}) = {mult}x + {mult * a} = {mult}x + {expanded_c}$.",
             f"This matches multiplying by {mult} then adding {expanded_c}.",
@@ -495,6 +549,10 @@ def arch_15_deducing_missing_multiplier_in_flow_diagram(rng: random.Random) -> D
             f"Calculate change in output: {y2} - {y1} = {m} (1 mark)",
             f"Deduce multiplier m = {m} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate change in output: {y2} - {y1} = {m} (1 mark)",
+            f"Deduce multiplier m = {m} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             f"When input increases by 1 (from {x1} to {x2}), the output increases by ${y2} - {y1} = {m}$.",
             f"Therefore, the multiplier $m$ must be {m}.",
@@ -527,6 +585,10 @@ def arch_16_deducing_missing_constant_in_flow_diagram(rng: random.Random) -> Dic
             f"Set up equation: {m}({in_val}) + c = {out_val} (1 mark)",
             f"Solve for c: {out_val} - {m * in_val} = {c} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Set up equation: {m}({in_val}) + c = {out_val} (1 mark)",
+            f"Solve for c: {out_val} - {m * in_val} = {c} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c)}",
         "hints": [
             f"${m} \\times {in_val} = {m * in_val}$.",
             f"We need ${m * in_val} + c = {out_val}$.",
@@ -597,9 +659,12 @@ def arch_18_completing_table_outputs_from_linear_rule_positive_coeff(rng: random
         "marking_schema": [
             f"Substitute x = {target_x}: y = {m}({target_x}) + {c} = {target_y} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute x = {target_x}: y = {m}({target_x}) + {c} = {target_y} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"Use the formula $y = {m}x + {c}$.",
-            f"Substitute $x = {target_x}$: $k = {m}({target_x}) + {c} = {m * target_x} + {c} = {target_y}$.",
+            'Recall the governing rule, relationship, or classification for completing table outputs from linear rule positive coeff and write out the setup step.',
         ],
         "misconception_tags": ["table_substitution_error"],
         "diagram_spec": None,
@@ -633,9 +698,12 @@ def arch_19_completing_table_outputs_from_linear_rule_negative_coeff(rng: random
         "marking_schema": [
             f"Substitute x = {target_x}: y = -{m}({target_x}) + {c} = {target_y} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute x = {target_x}: y = -{m}({target_x}) + {c} = {target_y} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"Substitute $x = {target_x}$ into $y = -{m}x + {c}$.",
-            f"$p = -{m}({target_x}) + {c} = -{m * target_x} + {c} = {target_y}$.",
+            'Recall the governing rule, relationship, or classification for completing table outputs from linear rule negative coeff and write out the setup step.',
         ],
         "misconception_tags": ["negative_gradient_evaluation_slip"],
         "diagram_spec": None,
@@ -664,6 +732,10 @@ def arch_20_completing_table_inputs_from_outputs_using_inverses(rng: random.Rand
             f"Set up equation {m}x + {c} = {target_y} (1 mark)",
             f"Solve for x: x = ({target_y} - {c}) / {m} = {target_x} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Set up equation {m}x + {c} = {target_y} (1 mark)",
+            f"Solve for x: x = ({target_y} - {c}) / {m} = {target_x} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_x)}",
         "hints": [
             f"Set $y = {target_y}$ in $y = {m}x + {c}$.",
             f"${m}x + {c} = {target_y} \\implies {m}x = {target_y - c}$.",
@@ -733,6 +805,9 @@ def arch_22_identifying_independent_and_dependent_variables_in_context(rng: rand
         "marking_schema": [
             f"Identify independent variable correctly: {indep_desc} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify independent variable correctly: {indep_desc} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{indep_desc}",
         "hints": [
             "The independent variable is the input that changes freely.",
             "The dependent variable is the output that depends on the chosen input.",
@@ -770,6 +845,11 @@ def arch_23_formulating_algebraic_rule_from_two_column_table(rng: random.Random)
             f"Determine constant c = y_1 - m = {c} (1 mark)",
             f"State formula y = {m}x + {c} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Determine rate of change / multiplier m = {m} (1 mark)",
+            f"Determine constant c = y_1 - m = {c} (1 mark)",
+            f"State formula y = {m}x + {c} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"y = {m}x + {c}"}",
         "hints": [
             f"Observe how $y$ changes as $x$ increases by 1: ${y_vals[1]} - {y_vals[0]} = {m}$.",
             f"So the formula begins $y = {m}x + c$.",
@@ -848,6 +928,10 @@ def arch_25_testing_which_formula_matches_a_given_table(rng: random.Random) -> D
             f"Test values into formulae (1 mark)",
             "Identify B as the matching formula (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Test values into formulae (1 mark)",
+            "Identify B as the matching formula (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"B"}",
         "hints": [
             f"Test $x = 1$: Formula B gives $y = {m}(1) + {c} = {y_vals[0]}$, matching the table.",
             f"Test $x = 2$: Formula B gives $y = {m}(2) + {c} = {y_vals[1]}$, matching the table.",

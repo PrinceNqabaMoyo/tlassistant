@@ -86,23 +86,23 @@ def build_01_magnetic_flux_definition_and_calculation(r: random.Random) -> Dict[
         f"2. Convert the cross-sectional area to square metres ($\\text{{m}}^2$).\n"
         f"3. Calculate the total magnetic flux linking the coil in webers ($\\text{{Wb}}$)."
     )
-    ans = f"Phi = {_fmt_tex(flux)} Wb"
+    ans = f"Phi = {_fmt_tex(flux, 5)} Wb"
     sol = (
         f"1. **Magnetic flux** is the product of the magnetic field strength ($B$) and the perpendicular area ($A$) "
         f"through which the field lines pass ($\\Phi = B A \\cos\\theta$).\n"
-        f"2. $A = \\frac{{{area_cm2}}}{{10\\ 000}} = {_fmt_tex(area_m2)}\\text{{ m}}^2$.\n"
+        f"2. $A = \\frac{{{area_cm2}}}{{10\\ 000}} = {_fmt_tex(area_m2, 4)}\\text{{ m}}^2$.\n"
         f"3. When the plane of the coil is perpendicular to the field lines, the normal to the surface is parallel to $B$ ($\\theta = 0^\\circ$):\n"
-        f"   $\\Phi = B A \\cos(0^\\circ) = ({b_val})({_fmt_tex(area_m2)})(1) = {_fmt_tex(flux)}\\text{{ Wb}}$."
+        f"   $\\Phi = B A \\cos(0^\\circ) = ({b_val})({_fmt_tex(area_m2, 4)})(1) = {_fmt_tex(flux, 5)}\\text{{ Wb}}$."
     )
     rubric = [
         {"step": 1, "criterion": "Definition of magnetic flux", "marks": 1},
-        {"step": 2, "criterion": f"Conversion of area to m^2 = {_fmt_tex(area_m2)}", "marks": 1},
-        {"step": 3, "criterion": f"Calculated magnetic flux = {_fmt_tex(flux)} Wb", "marks": 2},
+        {"step": 2, "criterion": f"Conversion of area to m^2 = {_fmt_tex(area_m2, 4)}", "marks": 1},
+        {"step": 3, "criterion": f"Calculated magnetic flux = {_fmt_tex(flux, 5)} Wb", "marks": 2},
     ]
     hints = {
         "tier_1": "Magnetic flux is Phi = B * A * cos(theta). Divide cm^2 by 10 000 to get m^2.",
-        "tier_2": f"Phi = {b_val} * {_fmt(area_m2)} * cos(0) = {_fmt(flux)} Wb.",
-        "tier_3": ans,
+        "tier_2": f"Substitute B = {b_val} T, A = {_fmt(area_m2, 4)} m^2, and cos(0 deg) = 1 into Phi = B*A*cos(theta).",
+        "tier_3": "Evaluate the product B * A * 1 and express your final magnetic flux in Webers (Wb).",
     }
     return _make_q(r, "01_magnetic_flux_definition_and_calculation", 1, prompt, ans, sol, 4, ["used_90_degrees_instead_of_0_degrees_for_normal_angle"], rubric, hints)
 
@@ -138,8 +138,8 @@ def build_02_faradays_law_induced_emf_calculation(r: random.Random) -> Dict[str,
     ]
     hints = {
         "tier_1": "Faraday's law relates induced emf to the rate of change of magnetic flux: emf = N * Delta Phi / dt.",
-        "tier_2": f"emf = {n_turns} * ({phi_f} / {_fmt(dt)}) = {_fmt(emf)} V.",
-        "tier_3": ans,
+        "tier_2": f"Substitute N = {n_turns}, Delta Phi = {phi_f} Wb, and Delta t = {_fmt(dt)} s into Faraday's law.",
+        "tier_3": "Multiply N by (Delta Phi / Delta t) and express the induced emf magnitude in Volts (V).",
     }
     return _make_q(r, "02_faradays_law_induced_emf_calculation", 2, prompt, ans, sol, 5, ["forgot_multiplying_by_number_of_turns_N"], rubric, hints)
 

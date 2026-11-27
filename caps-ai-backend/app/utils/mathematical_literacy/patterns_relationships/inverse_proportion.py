@@ -55,8 +55,8 @@ def _gen_pat_inv_constant_product_rule(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="In inverse proportion, multiply x by y: k = x × y.",
-        tier_2=f"Calculate {x1} × {y1} = {k}.",
-        tier_3=f"The constant product is {correct_ans}.",
+        tier_2=f"Evaluate Calculate {x1} × {y1} carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -99,7 +99,7 @@ def _gen_pat_inv_sharing_cash_prize_among_winners(r: random.Random) -> Dict[str,
         explanation=explanation,
         tier_1="Divide the total prize money by the number of winners.",
         tier_2=f"Calculate {_fmt_curr(total_prize)} ÷ {winners}.",
-        tier_3=f"Payout per winner = {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -151,8 +151,8 @@ def _gen_pat_inv_workers_and_days_to_complete_task(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1="More workers mean the job takes FEWER days: Total man-days = w1 × days1.",
-        tier_2=f"Total effort = {w1} × {days1} = {man_days} carpenter-days. Divide by {w2} workers.",
-        tier_3=f"Days needed = {correct_ans}.",
+        tier_2=f"Evaluate Total effort = {w1} × {days1} carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -198,7 +198,7 @@ def _gen_pat_inv_rectangle_dimensions_fixed_area(r: random.Random) -> Dict[str, 
         explanation=explanation,
         tier_1="Breadth = Area ÷ Length.",
         tier_2=f"Calculate {area} ÷ {length}.",
-        tier_3=f"Breadth = {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -241,7 +241,7 @@ def _gen_pat_inv_travel_speed_and_time_fixed_distance(r: random.Random) -> Dict[
         explanation=explanation,
         tier_1="Time = Distance ÷ Speed.",
         tier_2=f"Calculate {dist} ÷ {speed}.",
-        tier_3=f"Travel time = {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -284,7 +284,7 @@ def _gen_pat_inv_pump_flow_rate_and_tank_emptying_time(r: random.Random) -> Dict
         explanation=explanation,
         tier_1="Time = Volume ÷ Discharge rate.",
         tier_2=f"Calculate {vol} ÷ {flow}.",
-        tier_3=f"Emptying time = {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -331,8 +331,8 @@ def _gen_pat_inv_table_missing_value_calculation(r: random.Random) -> Dict[str, 
         options=options,
         explanation=explanation,
         tier_1="In inverse proportion, x × y = constant product k.",
-        tier_2=f"Constant k = {k}. Calculate {k} ÷ {target_x}.",
-        tier_3=f"Value M = {correct_ans}.",
+        tier_2=f"Evaluate Constant k carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -382,7 +382,7 @@ def _gen_pat_inv_graph_characteristics_and_shape(r: random.Random) -> Dict[str, 
         explanation=explanation,
         tier_1="Does the product x × y equal a constant?",
         tier_2="As x gets bigger, y gets smaller, creating a smooth downward curve called a hyperbola.",
-        tier_3=f"{correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -420,7 +420,7 @@ def _gen_pat_inv_graph_characteristics_and_shape(r: random.Random) -> Dict[str, 
         explanation=explanation,
         tier_1="Recall the graph of y = k/x.",
         tier_2="It is a curve that decreases and never touches the axes.",
-        tier_3=f"The answer is: {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -473,6 +473,6 @@ def _gen_pat_inv_compare_direct_vs_inverse_proportion(r: random.Random) -> Dict[
         explanation=explanation,
         tier_1="Do both variables increase together, or does one decrease as the other increases?",
         tier_2=f"{context}. This means {reason}.",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )

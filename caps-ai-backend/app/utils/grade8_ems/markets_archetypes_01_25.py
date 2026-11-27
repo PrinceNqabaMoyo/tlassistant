@@ -411,7 +411,7 @@ def _b01_market_definition_non_physical(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Must a market have physical walls and open-air stalls?",
             "tier_2": "A market exists whenever buyers and sellers communicate to agree on price and exchange.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["equates_market_solely_with_physical_venue"],
         question_family_id="market_definition",
@@ -453,7 +453,7 @@ def _b02_physical_vs_virtual_online_markets(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Check whether buyers and sellers meet in person at a physical stall or connect digitally.",
             "tier_2": "Internet/app/phone = Virtual market; face-to-face stall/shop = Physical market.",
-            "tier_3": f"Correct answer: {ans}.",
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["ignores_virtual_markets"],
         question_family_id="physical_vs_virtual_market",
@@ -488,7 +488,7 @@ def _b03_two_main_market_categories(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Look at the top and bottom boxes in the circular model.",
             "tier_2": "Outputs trade in the Goods & Services Market; Inputs trade in the Factor Market.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["omits_factor_market_category"],
         question_family_id="two_main_markets",
@@ -522,7 +522,7 @@ def _b04_buyers_and_sellers_roles_swap(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Ask: What is Nomsa supplying vs what is Nomsa purchasing?",
             "tier_2": "Households sell Factors (Labour) and buy Goods & Services.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["thinks_households_are_buyers_in_factor_market"],
         question_family_id="buyer_seller_swap",
@@ -558,7 +558,7 @@ def _b05_goods_vs_services_classification(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Test whether the buyer can touch and carry away a physical object.",
             "tier_2": "Tangible = Goods; Intangible skill/performance = Services.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["confuses_tangible_goods_with_intangible_services"],
         question_family_id="goods_vs_services",
@@ -592,7 +592,7 @@ def _b06_wholesale_market_definition_role(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Notice the purchase is 25–80 bulk cartons bought FOR RESALE.",
             "tier_2": "Wholesale markets bridge manufacturers and retail businesses via bulk trade.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["confuses_wholesale_and_retail_buyers"],
         question_family_id="wholesale_market_role",
@@ -625,7 +625,7 @@ def _b07_retail_market_role_to_consumers(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Notice Thabo buys single consumer units for family consumption, not bulk cartons for resale.",
             "tier_2": "Retail markets break bulk down into convenient small units for households.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["confuses_retail_and_wholesale_markets"],
         question_family_id="retail_market_role",
@@ -668,8 +668,8 @@ def _b08_wholesale_vs_retail_price_markup_calc(rng: random.Random) -> Dict[str, 
         steps=steps,
         hints={
             "tier_1": "Compare Total Retail Sales Revenue against the Wholesale Cost.",
-            "tier_2": f"Gross Profit = ({qty} x {fmt_r(retail_unit)}) - {fmt_r(cost_box)}.",
-            "tier_3": f"Gross Profit = {ans}.",
+            "tier_2": f"Evaluate Gross Profit carefully and verify the Rand amount.",
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["subtracts_unit_price_instead_of_total_cost"],
         question_family_id="wholesale_retail_profit",
@@ -703,7 +703,7 @@ def _b09_farmer_craft_and_flea_markets(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Look for local growers, craft makers, and periodic weekend stalls.",
             "tier_2": "Informal weekend venues with growers and crafters are farmer/craft/flea markets.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["confuses_flea_markets_with_financial_markets"],
         question_family_id="farmer_craft_flea_markets",
@@ -737,7 +737,7 @@ def _b10_distribution_chain_table(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Trace goods moving from Factory -> Wholesaler -> Retailer -> Consumer.",
             "tier_2": "Each link breaks bulk down further until households buy single units.",
-            "tier_3": " | ".join(f"{l}: {b}" for l, _, b in pool),
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.".join(f"{l}: {b}" for l, _, b in pool),
         },
         misconception_tags=["swaps_wholesaler_and_retailer_order"],
         question_family_id="distribution_chain_table",
@@ -769,7 +769,7 @@ def _b11_services_market_intangible_examples(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Look for professions paid for their skilled work/time rather than selling boxes of stock.",
             "tier_2": "Doctors, plumbers, electricians, mechanics, and hairstylists operate in the Services Market.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["classifies_mechanics_or_salons_as_physical_goods_only"],
         question_family_id="services_market_examples",
@@ -803,7 +803,7 @@ def _b12_utilities_airtime_as_service_market(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Can you hold 1 GB of mobile data or 50 kWh of electricity in your hand?",
             "tier_2": "Electricity and mobile airtime/data are intangible services.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["thinks_prepaid_tokens_are_physical_goods"],
         question_family_id="utilities_services_market",
@@ -845,7 +845,7 @@ def _b13_consumer_goods_durable_vs_non_durable(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Compare how long the product lasts during normal household use.",
             "tier_2": "Appliances lasting years = Durable; food/fuel consumed rapidly = Non-durable.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["confuses_durable_and_non_durable_goods"],
         question_family_id="durable_non_durable",
@@ -914,7 +914,7 @@ def _b15_local_spaza_wholesale_vs_direct_sourcing(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Compare bulk discount savings against cash-flow and storage constraints.",
             "tier_2": "Give two benefits (lower unit cost, bulk supply) and one challenge (upfront cash/storage).",
-            "tier_3": sample,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["assumes_wholesalers_sell_single_items_on_zero_capital"],
         question_family_id="wholesale_sourcing_rubric",
@@ -948,7 +948,7 @@ def _b16_ecommerce_delivery_growth_sa(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think about customer reach, shop rent vs courier delivery, and online trust.",
             "tier_2": "Include wider 24/7 reach & lower physical rent vs courier/cyber risk.",
-            "tier_3": sample,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["ignores_logistics_and_fraud_risks_in_virtual_markets"],
         question_family_id="virtual_market_rubric",
@@ -983,7 +983,7 @@ def _b17_price_negotiation_in_flea_market(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"First calculate {disc_pct}% of {fmt_r(list_price)}.",
             "tier_2": "Subtract that Rand discount from the asking price.",
-            "tier_3": f"Agreed market price = {ans}.",
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["reports_discount_amount_instead_of_final_price"],
         question_family_id="flea_market_bargaining",
@@ -1016,7 +1016,7 @@ def _b18_consumer_rights_in_goods_market(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Consider South African consumer rights regarding defective electrical goods.",
             "tier_2": "Consumers are entitled to safe quality goods and repair/replacement/refund.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["assumes_no_returns_apply_to_defective_goods"],
         question_family_id="consumer_rights_market",
@@ -1051,7 +1051,7 @@ def _b19_circular_flow_goods_market_trace(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Follow the top loop labelled Goods & Services Market.",
             "tier_2": "Households spend consumption income in the Goods Market to buy products from Businesses.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["confuses_goods_market_spending_with_factor_wages"],
         question_family_id="circular_goods_flow",
@@ -1086,7 +1086,7 @@ def _b20_local_informal_market_economic_value(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Think about employment, transport savings for shoppers, and where vendors spend their profits.",
             "tier_2": "Cover low-barrier jobs, local affordability, and community income circulation.",
-            "tier_3": sample,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["dismisses_informal_markets_as_economically_unimportant"],
         question_family_id="informal_market_value",
@@ -1122,7 +1122,7 @@ def _b21_wholesale_break_bulk_unit_cost_calc(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Don't forget to add delivery transport before dividing by the number of bottles!",
             "tier_2": f"({fmt_r(crate_cost)} + {fmt_r(transport)}) / {units}.",
-            "tier_3": f"Landed unit cost = {ans}.",
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["ignores_transport_cost_in_unit_pricing"],
         question_family_id="wholesale_unit_cost",
@@ -1155,7 +1155,7 @@ def _b22_service_provider_quote_vs_rate_calc(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Separate the one-time call-out fee from the hourly rate.",
             "tier_2": f"{fmt_r(callout)} + ({hours} x {fmt_r(rate)}).",
-            "tier_3": f"Total service charge = {ans}.",
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["multiplies_call_out_fee_by_hours"],
         question_family_id="services_fee_calc",
@@ -1193,7 +1193,7 @@ def _b23_match_market_venue_to_type_table(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Distinguish bulk B2B supply, single consumer sales, informal stalls, and intangible labour skills.",
             "tier_2": "Makro = Wholesale; Spaza = Retail; Stalls = Craft/Flea; Plumbing = Services.",
-            "tier_3": " | ".join(f"{mt}: {tr}" for _, mt, tr in pool),
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.".join(f"{mt}: {tr}" for _, mt, tr in pool),
         },
         misconception_tags=["mislabels_wholesale_retail_and_services_venues"],
         question_family_id="market_venues_table",
@@ -1226,7 +1226,7 @@ def _b24_spot_market_classification_misconception(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Does economic theory limit markets strictly to physical produce stalls?",
             "tier_2": "Include intangible services and virtual financial exchanges in the definition of markets.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["restricts_markets_to_tangible_physical_places"],
         question_family_id="market_misconception",
@@ -1259,7 +1259,7 @@ def _b25_goods_market_case_comparison(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Distinguish WHO is buying in each channel: tuckshops (for resale) vs families (for eating).",
             "tier_2": "Bulk to tuckshops = Wholesale; Single units to households = Retail.",
-            "tier_3": sample,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["assumes_business_can_only_use_one_market_channel"],
         question_family_id="dual_wholesale_retail_case",

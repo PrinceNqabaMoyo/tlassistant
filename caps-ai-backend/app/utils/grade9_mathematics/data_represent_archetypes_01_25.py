@@ -60,6 +60,10 @@ def arch_01_discrete_vs_continuous_data_identification(r: random.Random) -> Dict
             {"step": f"Correct classification: {data_type}", "marks": 1},
             {"step": "Reason based on counting vs measuring", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Correct classification: {data_type}", "marks": 1},
+            {"step": "Reason based on counting vs measuring", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Ask yourself: Is this variable *counted* in separate items or *measured* on a continuous scale?",
             f"The answer is {data_type}.",
@@ -103,9 +107,13 @@ def arch_02_select_appropriate_graph_for_data_type(r: random.Random) -> Dict[str
             {"step": f"Correct graph type: {graph_choice}", "marks": 1},
             {"step": "Justification based on data structure", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Correct graph type: {graph_choice}", "marks": 1},
+            {"step": "Justification based on data structure", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Consider whether the data is grouped intervals, separate categories, or time-series.",
-            f"The best choice is {graph_choice}.",
+            'Recall the governing rule, relationship, or classification for select appropriate graph for data type and write out the setup step.',
         ],
         "misconception_tags": ["inappropriate_graph_selection"],
     }
@@ -144,9 +152,12 @@ def arch_03_read_frequency_from_single_bar_graph(r: random.Random) -> Dict[str, 
         "marking_schema": [
             {"step": f"Read vertical height for {target_cat}: {target_count}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Read vertical height for {target_cat}: {target_count}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Look along the horizontal axis to find the bar labeled '{target_cat}'.",
-            f"Read across to the vertical axis: the height is {target_count}.",
+            'Recall the governing rule, relationship, or classification for read frequency from single bar graph and write out the setup step.',
         ],
         "misconception_tags": ["bar_graph_scale_reading_error"],
     }
@@ -170,7 +181,7 @@ def arch_04_identify_most_and_least_popular_category(r: random.Random) -> Dict[s
     svg = draw_bar_chart_svg(cats, counts, title="Fruit Sold at Tuckshop", y_label="Quantity Sold", seed=seed_val)
 
     prompt = (
-        f"The bar chart shows the fruit quantities sold at a school tuckshop. "
+        f"The bar chart shows the fruit quantities sold at a school tuckshop ({', '.join(cats)}). "
         f"Which fruit was the **{target} popular** item?"
     )
     ans_str = target_cat
@@ -190,6 +201,9 @@ def arch_04_identify_most_and_least_popular_category(r: random.Random) -> Dict[s
         "marking_schema": [
             {"step": f"Identify {target} bar: {target_cat}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify {target} bar: {target_cat}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Find the {'tallest' if target == 'most' else 'shortest'} bar in the chart.",
             f"The {target} popular fruit is {target_cat}.",
@@ -231,9 +245,13 @@ def arch_05_difference_in_frequency_between_two_bars(r: random.Random) -> Dict[s
             {"step": f"Subtract frequencies: |{counts[i1]} - {counts[i2]}|", "marks": 1},
             {"step": f"Answer: {diff}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Subtract frequencies: |{counts[i1]} - {counts[i2]}|", "marks": 1},
+            {"step": f"Answer: {diff}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Subtract the smaller value from the larger value: $|{counts[i1]} - {counts[i2]}|$.",
-            f"The difference is {diff}.",
+            'Recall the governing rule, relationship, or classification for difference in frequency between two bars and write out the setup step.',
         ],
         "misconception_tags": ["subtraction_order_confusion"],
     }
@@ -272,9 +290,13 @@ def arch_06_total_sample_size_from_bar_chart(r: random.Random) -> Dict[str, Any]
             {"step": f"Sum all bar values: {sum_expr}", "marks": 1},
             {"step": f"Total: {total_n}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Sum all bar values: {sum_expr}", "marks": 1},
+            {"step": f"Total: {total_n}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Add the heights of all the bars together.",
-            f"${sum_expr} = {total_n}$.",
+            'Recall the governing rule, relationship, or classification for total sample size from bar chart and write out the setup step.',
         ],
         "misconception_tags": ["omitted_category_in_sum"],
     }
@@ -320,6 +342,10 @@ def arch_07_calculate_percentage_of_category_from_bar_chart(r: random.Random) ->
             {"step": f"Fraction: {counts[target_idx]} / {total}", "marks": 1},
             {"step": f"Percentage: {target_pct}%", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Fraction: {counts[target_idx]} / {total}", "marks": 1},
+            {"step": f"Percentage: {target_pct}%", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Frequency of {target_cat} is {counts[target_idx]} out of a total of {total}.",
             f"Divide ${counts[target_idx]} \\div {total}$ and multiply by $100\\%$.",
@@ -360,9 +386,12 @@ def arch_08_histogram_class_interval_identification(r: random.Random) -> Dict[st
         "marking_schema": [
             {"step": f"Read height of bin {target_bin}: {target_count}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Read height of bin {target_bin}: {target_count}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Locate the bar labeled '{target_bin}' on the horizontal axis.",
-            f"Its height is {target_count}.",
+            'Recall the governing rule, relationship, or classification for histogram class interval identification and write out the setup step.',
         ],
         "misconception_tags": ["histogram_bin_reading_error"],
     }
@@ -381,7 +410,7 @@ def arch_09_histogram_modal_class_identification(r: random.Random) -> Dict[str, 
     svg = draw_histogram_svg(bins, counts, title="Ages of Community Volunteers", x_label="Age Group", y_label="Frequency", seed=seed_val)
 
     prompt = (
-        f"A histogram represents the ages of community volunteers. "
+        f"A histogram represents the ages of community volunteers across the intervals {', '.join(bins)}. "
         f"Identify the **modal class** of the distribution."
     )
     ans_str = modal_class
@@ -400,6 +429,9 @@ def arch_09_histogram_modal_class_identification(r: random.Random) -> Dict[str, 
         "marking_schema": [
             {"step": f"Identify highest frequency bin: {modal_class}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify highest frequency bin: {modal_class}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "The modal class is the interval with the tallest bar.",
             f"The tallest bar is {modal_class}.",
@@ -441,9 +473,13 @@ def arch_10_histogram_learners_above_threshold(r: random.Random) -> Dict[str, An
             {"step": f"Identify relevant intervals: {counts[3]} and {counts[4]}", "marks": 1},
             {"step": f"Sum: {above_60}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify relevant intervals: {counts[3]} and {counts[4]}", "marks": 1},
+            {"step": f"Sum: {above_60}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Combine the bars for 60–79% ({counts[3]}) and 80–99% ({counts[4]}).",
-            f"${counts[3]} + {counts[4]} = {above_60}$.",
+            'Recall the governing rule, relationship, or classification for histogram learners above threshold and write out the setup step.',
         ],
         "misconception_tags": ["threshold_boundary_reading_error"],
     }
@@ -478,10 +514,14 @@ def arch_11_pie_chart_angle_calculation(r: random.Random) -> Dict[str, Any]:
             {"step": f"Formula: ({freq} / {total_n}) × 360°", "marks": 1},
             {"step": f"Answer: {angle}°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Formula: ({freq} / {total_n}) × 360°", "marks": 1},
+            {"step": f"Answer: {angle}°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "A full circle has $360^\\circ$.",
             f"Multiply the fraction $\\frac{{{freq}}}{{{total_n}}}$ by $360^\\circ$.",
-            f"Angle is {angle}°.",
+            'Execute the full calculation or structured reasoning for pie chart angle calculation, checking units, signs, and Data Represent conventions.',
         ],
         "misconception_tags": ["multiplied_by_100_instead_of_360_for_angle"],
     }
@@ -514,9 +554,13 @@ def arch_12_pie_chart_percentage_from_degrees(r: random.Random) -> Dict[str, Any
             {"step": f"Divide angle by 360: {angle} / 360", "marks": 1},
             {"step": f"Multiply by 100%: {pct}%", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Divide angle by 360: {angle} / 360", "marks": 1},
+            {"step": f"Multiply by 100%: {pct}%", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Divide the sector angle by the total circle angle ($360^\\circ$): $\\frac{{{angle}}}{{360}}$.",
-            f"Multiply by $100\\%$ to get {pct}%.",
+            'Recall the governing rule, relationship, or classification for pie chart percentage from degrees and write out the setup step.',
         ],
         "misconception_tags": ["angle_to_percentage_formula_confusion"],
     }
@@ -560,9 +604,13 @@ def arch_13_determine_frequency_from_pie_chart_percentage_and_total(r: random.Ra
             {"step": f"Multiply total by percentage: {pct}/100 × {total_people}", "marks": 1},
             {"step": f"Answer: {freq}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Multiply total by percentage: {pct}/100 × {total_people}", "marks": 1},
+            {"step": f"Answer: {freq}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Calculate ${pct}\\%$ of ${total_people}$.",
-            f"$\\frac{{{pct}}}{{100}} \\times {total_people} = {freq}$.",
+            'Recall the governing rule, relationship, or classification for determine frequency from pie chart percentage and total and write out the setup step.',
         ],
         "misconception_tags": ["percentage_of_total_calculation_error"],
     }
@@ -606,9 +654,13 @@ def arch_14_determine_frequency_from_pie_chart_angle_and_total(r: random.Random)
             {"step": f"Fraction: {angle} / 360", "marks": 1},
             {"step": f"Multiply by total: ({angle}/360) × {total_items} = {freq}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Fraction: {angle} / 360", "marks": 1},
+            {"step": f"Multiply by total: ({angle}/360) × {total_items} = {freq}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"The fraction of the circle is $\\frac{{{angle}}}{{360}}$.",
-            f"Multiply this fraction by the total ${total_items}$: $\\frac{{{angle}}}{{360}} \\times {total_items} = {freq}$.",
+            'Recall the governing rule, relationship, or classification for determine frequency from pie chart angle and total and write out the setup step.',
         ],
         "misconception_tags": ["angle_fraction_multiplication_error"],
     }
@@ -647,9 +699,12 @@ def arch_15_broken_line_graph_reading_value(r: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             {"step": f"Read value at {target_time}: {target_temp}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Read value at {target_time}: {target_temp}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Find '{target_time}' on the horizontal axis.",
-            f"Read the value on the vertical axis: {target_temp}°C.",
+            'Recall the governing rule, relationship, or classification for broken line graph reading value and write out the setup step.',
         ],
         "misconception_tags": ["line_graph_point_reading_error"],
     }
@@ -672,7 +727,7 @@ def arch_16_broken_line_graph_max_and_min(r: random.Random) -> Dict[str, Any]:
     svg = draw_broken_line_graph_svg(days, sales, title="Daily Canteen Sales", x_label="Day of Week", y_label="Sales (Rands)", seed=seed_val)
 
     prompt = (
-        f"The line graph illustrates canteen sales over 5 consecutive days. "
+        f"The line graph illustrates canteen sales over 5 consecutive days ({', '.join(days)}). "
         f"On which day were sales the **{target}**?"
     )
     ans_str = target_day
@@ -690,6 +745,9 @@ def arch_16_broken_line_graph_max_and_min(r: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             {"step": f"Identify {target} point: {target_day}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify {target} point: {target_day}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Find the {'highest' if target == 'highest' else 'lowest'} peak on the line graph.",
             f"It occurs on {target_day}.",
@@ -731,9 +789,12 @@ def arch_17_broken_line_graph_rate_of_change(r: random.Random) -> Dict[str, Any]
         "marking_schema": [
             {"step": f"Subtract distances: {y_vals[i2]} - {y_vals[i1]} = {change}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Subtract distances: {y_vals[i2]} - {y_vals[i1]} = {change}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Subtract the distance at {hours[i1]} from the distance at {hours[i2]}.",
-            f"${y_vals[i2]} - {y_vals[i1]} = {change}\\text{{ km}}$.",
+            'Recall the governing rule, relationship, or classification for broken line graph rate of change and write out the setup step.',
         ],
         "misconception_tags": ["interval_subtraction_error"],
     }
@@ -761,6 +822,10 @@ def arch_18_misleading_graphs_truncated_vertical_axis(r: random.Random) -> Dict[
             {"step": "Identify vertical axis truncation (does not start at 0)", "marks": 1},
             {"step": "Explain effect: exaggerates the visual difference between categories", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify vertical axis truncation (does not start at 0)", "marks": 1},
+            {"step": "Explain effect: exaggerates the visual difference between categories", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Axis does not start at zero (exaggerates differences)"}",
         "hints": [
             "Look at the origin of the vertical axis.",
             "When an axis starts above 0, small differences appear disproportionately large.",
@@ -791,6 +856,10 @@ def arch_19_misleading_graphs_non_uniform_scale(r: random.Random) -> Dict[str, A
             {"step": "Identify uneven time interval gap", "marks": 1},
             {"step": "Explain that rate of change / slope is distorted", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify uneven time interval gap", "marks": 1},
+            {"step": "Explain that rate of change / slope is distorted", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Inconsistent time spacing distorts rate of change"}",
         "hints": [
             "Notice that the jump from 2020 to 2024 is 4 years, while previous steps are only 1 year.",
             "Equal physical spacing for unequal time intervals distorts the slope of the line.",
@@ -829,9 +898,12 @@ def arch_20_stem_and_leaf_plot_key_reading(r: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             {"step": f"Apply key to stem and leaf: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Apply key to stem and leaf: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"The stem represents the tens digit and the leaf represents the units digit.",
-            f"Stem {stem_val + 1} and leaf {leaf_val + 1} make {ans}.",
+            'Recall the governing rule, relationship, or classification for stem and leaf plot key reading and write out the setup step.',
         ],
         "misconception_tags": ["stem_and_leaf_place_value_error"],
     }
@@ -876,6 +948,9 @@ def arch_21_reconstruct_data_from_stem_and_leaf(r: random.Random) -> Dict[str, A
         "marking_schema": [
             {"step": f"Count number of leaves: {total_items}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Count number of leaves: {total_items}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Count each digit in the 'leaf' columns; each leaf represents one data point.",
             f"There are {total_items} leaves in total.",
@@ -935,9 +1010,13 @@ def arch_22_finding_median_from_stem_and_leaf(r: random.Random) -> Dict[str, Any
             {"step": "Identify 5th ordered position for 9 items", "marks": 1},
             {"step": f"Answer: {median_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify 5th ordered position for 9 items", "marks": 1},
+            {"step": f"Answer: {median_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "With 9 items, the median is the 5th item from the top: $\\frac{9+1}{2} = 5$.",
-            f"The 5th value is {median_val}.",
+            'Recall the governing rule, relationship, or classification for finding median from stem and leaf and write out the setup step.',
         ],
         "misconception_tags": ["median_position_reading_error"],
     }
@@ -970,9 +1049,12 @@ def arch_23_finding_range_from_stem_and_leaf(r: random.Random) -> Dict[str, Any]
         "marking_schema": [
             {"step": f"Subtract min from max: {max_v} - {min_v} = {range_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Subtract min from max: {max_v} - {min_v} = {range_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Range = Maximum value − Minimum value.",
-            f"${max_v} - {min_v} = {range_val}$.",
+            'Recall the governing rule, relationship, or classification for finding range from stem and leaf and write out the setup step.',
         ],
         "misconception_tags": ["range_formula_error"],
     }
@@ -1013,6 +1095,9 @@ def arch_24_double_bar_graph_comparison(r: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             {"step": f"Calculate difference: |{b_val} - {g_val}| = {diff}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate difference: |{b_val} - {g_val}| = {diff}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Subtract the smaller count from the larger count: $|{b_val} - {g_val}|$.",
             f"The difference is {diff}.",
@@ -1047,6 +1132,10 @@ def arch_25_choosing_mean_vs_median_for_skewed_data(r: random.Random) -> Dict[st
             {"step": "Identify Median as appropriate measure", "marks": 1},
             {"step": "Explain that median is resistant to extreme outliers", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify Median as appropriate measure", "marks": 1},
+            {"step": "Explain that median is resistant to extreme outliers", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Outliers strongly distort the mean.",
             "The median is not affected by extreme high values.",

@@ -49,6 +49,9 @@ def arch_01_identifying_quadrant_from_coordinates(rng: random.Random) -> Dict[st
         "marking_schema": [
             f"Identify Quadrant {quad} based on signs: {x} and {y} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify Quadrant {quad} based on signs: {x} and {y} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"Quadrant {quad}"}",
         "hints": [
             "Remember quadrant signs: Q1 (+, +), Q2 (-, +), Q3 (-, -), Q4 (+, -).",
             f"For point ${pt_name}({x}; {y})$, {signs}.",
@@ -91,6 +94,9 @@ def arch_02_identifying_points_on_axes(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Identify axis location: '{ans}' (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify axis location: '{ans}' (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Any point where y = 0 lies on the x-axis.",
             "Any point where x = 0 lies on the y-axis.",
@@ -133,6 +139,10 @@ def arch_03_reading_coordinates_from_cartesian_plane_diagram(rng: random.Random)
             f"Read x-coordinate {x} [1M]",
             f"Read y-coordinate {y} and write ordered pair {ans} [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Read x-coordinate {x} [1M]",
+            f"Read y-coordinate {y} and write ordered pair {ans} [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Coordinates are always written in the order (x; y).",
             f"Look vertically down or up to the horizontal x-axis: x = {x}.",
@@ -180,6 +190,9 @@ def arch_04_identifying_letter_for_given_coordinate_pair(rng: random.Random) -> 
         "marking_schema": [
             f"Identify marked point: {target_letter} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify marked point: {target_letter} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{target_letter}",
         "hints": [
             f"Start at the origin (0; 0). Move along the x-axis to {target_x}.",
             f"From there, move parallel to the y-axis to {target_y}.",
@@ -215,6 +228,9 @@ def arch_05_plotting_reflection_in_x_axis(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Apply reflection rule across x-axis: (x; y) -> (x; -y) => ({refl_x}; {refl_y}) (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Apply reflection rule across x-axis: (x; y) -> (x; -y) => ({refl_x}; {refl_y}) (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"({refl_x}; {refl_y})"}",
         "hints": [
             "Under reflection in the x-axis, the x-coordinate stays the same and the y-coordinate changes sign.",
             f"Rule: $(x; y) \\longrightarrow (x; -y)$.",
@@ -246,6 +262,9 @@ def arch_06_plotting_reflection_in_y_axis(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Apply reflection rule across y-axis: (x; y) -> (-x; y) => ({refl_x}; {refl_y}) (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Apply reflection rule across y-axis: (x; y) -> (-x; y) => ({refl_x}; {refl_y}) (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"({refl_x}; {refl_y})"}",
         "hints": [
             "Under reflection in the y-axis, the y-coordinate stays the same and the x-coordinate changes sign.",
             f"Rule: $(x; y) \\longrightarrow (-x; y)$.",
@@ -283,6 +302,9 @@ def arch_07_identifying_independent_and_dependent_variables(rng: random.Random) 
         "marking_schema": [
             f"Identify {target} variable: '{ans}' (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify {target} variable: '{ans}' (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "The independent variable is the input (usually plotted on the horizontal x-axis).",
             "The dependent variable changes in response to the independent variable (vertical y-axis).",
@@ -317,6 +339,9 @@ def arch_08_discrete_vs_continuous_data_identification(rng: random.Random) -> Di
         "marking_schema": [
             f"Classify data type: '{classification}' (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Classify data type: '{classification}' (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{classification}",
         "hints": [
             "Discrete data can only take specific separate values (usually counted in whole numbers) and is plotted as separate points.",
             "Continuous data can take any value within a range (measurements like time, mass, temperature) and forms an unbroken line.",
@@ -348,6 +373,9 @@ def arch_09_reading_distance_between_points_on_same_horizontal_line(rng: random.
         "marking_schema": [
             f"Subtract x-coordinates: {x2} - ({x1}) = {dist} units (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract x-coordinates: {x2} - ({x1}) = {dist} units (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{dist} units"}",
         "hints": [
             "Because both points have the same y-coordinate, the segment is horizontal.",
             f"Distance = $x_2 - x_1 = {x2} - ({x1})$.",
@@ -379,6 +407,9 @@ def arch_10_reading_distance_between_points_on_same_vertical_line(rng: random.Ra
         "marking_schema": [
             f"Subtract y-coordinates: {y2} - ({y1}) = {dist} units (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract y-coordinates: {y2} - ({y1}) = {dist} units (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{dist} units"}",
         "hints": [
             "Because both points share the same x-coordinate, the segment is vertical.",
             f"Distance = $y_2 - y_1 = {y2} - ({y1})$.",
@@ -410,6 +441,10 @@ def arch_11_midpoint_of_horizontal_or_vertical_segment(rng: random.Random) -> Di
             f"Calculate midpoint y-coordinate: ({y1} + {y2})/2 = {mid_y} [1M]",
             f"Ordered pair: ({x}; {mid_y}) [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate midpoint y-coordinate: ({y1} + {y2})/2 = {mid_y} [1M]",
+            f"Ordered pair: ({x}; {mid_y}) [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"({x}; {mid_y})"}",
         "hints": [
             "The x-coordinate is constant at x.",
             f"Calculate average of y-coordinates: $\\frac{{{y1} + {y2}}}{{2}} = {mid_y}$.",
@@ -450,6 +485,9 @@ def arch_12_cartesian_coordinates_collinear_points(rng: random.Random) -> Dict[s
         "marking_schema": [
             f"Compute gradients m_AB and m_BC and state {ans}: 2 marks",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Compute gradients m_AB and m_BC and state {ans}: 2 marks",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Three points are collinear if the gradient of AB equals the gradient of BC.",
             f"Gradient AB = $\\frac{{{y2} - ({y1})}}{{{x2} - {x1}}} = {y2 - y1}$.",
@@ -484,10 +522,13 @@ def arch_13_completing_table_of_values_for_linear_graph(rng: random.Random) -> D
         "marking_schema": [
             f"Substitute x = {x_test}: y = {m}({x_test}) {sign} {abs_c} = {y_test} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute x = {x_test}: y = {m}({x_test}) {sign} {abs_c} = {y_test} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_test)}",
         "hints": [
             f"Substitute ${x_test}$ in place of $x$ in the equation.",
-            f"$y = {m}({x_test}) {sign} {abs_c} = {m * x_test} {sign} {abs_c}$.",
-            f"$y = {y_test}$.",
+            'Recall the governing rule, relationship, or classification for completing table of values for linear graph and write out the setup step.',
+            'Execute the full calculation or structured reasoning for completing table of values for linear graph, checking units, signs, and Graphs conventions.',
         ],
         "misconception_tags": ["substitution_negative_multiplication_error"],
         "diagram_spec": None,
@@ -522,6 +563,10 @@ def arch_14_matching_table_of_values_to_correct_linear_equation(rng: random.Rand
             f"Determine gradient m = {m} and y-intercept c = {c} [1M]",
             f"Equation: {correct_eq} [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Determine gradient m = {m} and y-intercept c = {c} [1M]",
+            f"Equation: {correct_eq} [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{correct_eq}",
         "hints": [
             f"Find the constant difference in y: ${p2[1]} - {p1[1]} = {m}$. Thus $m = {m}$.",
             f"Find $c$ by substituting $x = 1$: ${p1[1]} = {m}(1) + c \\implies c = {c}$.",
@@ -556,9 +601,12 @@ def arch_15_identifying_quadrant_signs_rule(rng: random.Random) -> Dict[str, Any
         "marking_schema": [
             f"State signs for Quadrant {q_target}: {ans} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"State signs for Quadrant {q_target}: {ans} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "In Q1, x > 0 and y > 0. In Q2, x < 0 and y > 0. In Q3, x < 0 and y < 0. In Q4, x > 0 and y < 0.",
-            f"Quadrant {q_target} sign rule is {ans}.",
+            'Recall the governing rule, relationship, or classification for identifying quadrant signs rule and write out the setup step.',
         ],
         "misconception_tags": ["quadrant_signs_inversion"],
         "diagram_spec": None,
@@ -588,6 +636,9 @@ def arch_16_calculating_gradient_from_two_positive_points(rng: random.Random) ->
         "marking_schema": [
             f"Apply formula m = (y2 - y1)/(x2 - x1): ({y2} - {y1})/({x2} - {x1}) = {m * dx}/{dx} = {m} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Apply formula m = (y2 - y1)/(x2 - x1): ({y2} - {y1})/({x2} - {x1}) = {m * dx}/{dx} = {m} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             "Gradient formula: $m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
             f"Substitute: $m = \\frac{{{y2} - {y1}}}{{{x2} - {x1}}} = \\frac{{{m * dx}}}{{{dx}}}$.",
@@ -621,10 +672,13 @@ def arch_17_calculating_gradient_with_negative_coordinates(rng: random.Random) -
         "marking_schema": [
             f"Substitute into m = (y2 - y1)/(x2 - x1) with negative signs: {m} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute into m = (y2 - y1)/(x2 - x1) with negative signs: {m} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             "Be careful with double negatives: $y_2 - y_1 = y_2 - (-y_1)$.",
             f"$m = \\frac{{{y2} - ({y1})}}{{{x2} - ({x1})}} = \\frac{{{y2 - y1}}}{{{x2 - x1}}}$.",
-            f"Slope $m = {m}$.",
+            'Execute the full calculation or structured reasoning for calculating gradient with negative coordinates, checking units, signs, and Graphs conventions.',
         ],
         "misconception_tags": ["gradient_double_negative_subtraction_slip"],
         "diagram_spec": None,
@@ -654,10 +708,13 @@ def arch_18_calculating_negative_gradient_from_coordinates(rng: random.Random) -
         "marking_schema": [
             f"Calculate negative gradient: ({y2} - {y1})/({x2} - {x1}) = {m} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate negative gradient: ({y2} - {y1})/({x2} - {x1}) = {m} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             "Since the line slopes downwards from left to right, its gradient must be negative.",
             f"$m = \\frac{{{y2} - {y1}}}{{{x2} - {x1}}} = \\frac{{{y2 - y1}}}{{{dx}}}$.",
-            f"Gradient = {m}.",
+            'Execute the full calculation or structured reasoning for calculating negative gradient from coordinates, checking units, signs, and Graphs conventions.',
         ],
         "misconception_tags": ["negative_gradient_sign_drop"],
         "diagram_spec": None,
@@ -682,6 +739,9 @@ def arch_19_gradient_of_horizontal_line_zero(rng: random.Random) -> Dict[str, An
         "marking_schema": [
             "Horizontal line has gradient m = 0: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Horizontal line has gradient m = 0: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"0"}",
         "hints": [
             "A horizontal line has zero vertical change (rise = 0).",
             "$m = \\frac{\\text{rise}}{\\text{run}} = \\frac{0}{\\text{run}} = 0$.",
@@ -710,6 +770,9 @@ def arch_20_gradient_of_vertical_line_undefined(rng: random.Random) -> Dict[str,
         "marking_schema": [
             "State gradient of vertical line is undefined: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "State gradient of vertical line is undefined: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"undefined"}",
         "hints": [
             "A vertical line has no horizontal change (run = 0).",
             "Division by zero is undefined in mathematics.",
@@ -741,6 +804,9 @@ def arch_21_reading_gradient_directly_from_y_equals_mx_plus_c(rng: random.Random
         "marking_schema": [
             f"Identify coefficient of x as gradient: m = {m} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify coefficient of x as gradient: m = {m} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             "In the standard form $y = mx + c$, $m$ is the coefficient of $x$ representing the gradient.",
             f"The number multiplying $x$ is {m}.",
@@ -771,6 +837,9 @@ def arch_22_reading_y_intercept_from_equation(rng: random.Random) -> Dict[str, A
         "marking_schema": [
             f"State y-intercept as coordinate pair: (0; {c}) (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"State y-intercept as coordinate pair: (0; {c}) (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"(0; {c})"}",
         "hints": [
             "The y-intercept occurs where the line crosses the y-axis (where x = 0).",
             f"Substitute $x = 0$: $y = {m}(0) {sign} {abs_c} = {c}$.",
@@ -805,6 +874,10 @@ def arch_23_finding_x_intercept_of_linear_graph(rng: random.Random) -> Dict[str,
             f"Set y = 0 and solve {m}x {sign} {abs_c} = 0 => x = {x_int} [1M]",
             f"State coordinate: ({x_int}; 0) [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Set y = 0 and solve {m}x {sign} {abs_c} = 0 => x = {x_int} [1M]",
+            f"State coordinate: ({x_int}; 0) [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"({x_int}; 0)"}",
         "hints": [
             "The x-intercept occurs where the graph crosses the x-axis, so set $y = 0$.",
             f"$0 = {m}x {sign} {abs_c} \\implies {m}x = {-c} \\implies x = {x_int}$.",
@@ -837,6 +910,9 @@ def arch_24_writing_equation_from_gradient_and_y_intercept(rng: random.Random) -
         "marking_schema": [
             f"Substitute m and c: {eq} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute m and c: {eq} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{eq}",
         "hints": [
             "Use the standard gradient-intercept form: $y = mx + c$.",
             f"Substitute $m = {m}$ and $c = {c}$.",
@@ -879,6 +955,10 @@ def arch_25_reading_gradient_and_intercept_from_cartesian_diagram(rng: random.Ra
             f"Read y-intercept (0; {c}) [1M]",
             f"Calculate rise/run m = {m} and write equation [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Read y-intercept (0; {c}) [1M]",
+            f"Calculate rise/run m = {m} and write equation [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"y = {m}x {sign} {abs_c}" if c != 0 else f"y = {m}x"}",
         "hints": [
             f"First find where the line crosses the y-axis: $c = {c}$.",
             f"Find the gradient by picking two points and dividing rise by run: $m = {m}$.",

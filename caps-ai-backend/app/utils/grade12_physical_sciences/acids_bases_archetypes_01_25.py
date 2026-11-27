@@ -648,7 +648,7 @@ def build_08_autoprotolysis_water_kw(seed: Optional[int] = None) -> Dict[str, An
         },
         "hints": {
             "tier_1": "Auto-protolysis of water: two water molecules react to produce one hydronium and one hydroxide ion.",
-            "tier_2": "Because the mole ratio is 1:1, $[H_3O^+] = [OH^-] = 1{{,}}0 \\times 10^{-7}\\text{ mol}\\cdot\\text{dm}^{-3}$.",
+            "tier_2": "Because the mole ratio is 1:1, $[H_3O^+] = [OH^-] = 1{,}0 \\times 10^{-7}\\text{ mol}\\cdot\\text{dm}^{-3}$.",
             "tier_3": f"$n = c \\times V = 1{{,}}0 \\times 10^{-7} \\times {_fmt_sa(vol_dm3)} = {_fmt_sci(moles_h3o)}\\text{{ mol}}$.",
         },
         "misconception_tags": ["kw_definition_error", "neutral_definition_misconception"],
@@ -1572,7 +1572,7 @@ def build_20_hydronium_concentration_from_ph(seed: Optional[int] = None) -> Dict
         },
         "hints": {
             "tier_1": "To invert the log: $[H_3O^+] = 10^{-pH}$.",
-            "tier_2": "Use the water ion product: $K_w = [H_3O^+][OH^-] = 1{{,}}0 \\times 10^{-14}$.",
+            "tier_2": "Use the water ion product: $K_w = [H_3O^+][OH^-] = 1{,}0 \\times 10^{-14}$.",
             "tier_3": f"$[H_3O^+] = 10^{{-{_fmt_sa(ph)}}} = {_fmt_sci(h3o)}$; $[OH^-] = {_fmt_sci(oh)}$.",
         },
         "misconception_tags": ["antilog_calculator_error", "kw_substitution_error"],
@@ -1935,7 +1935,7 @@ def build_25_ph_weak_base_equilibrium_calc(seed: Optional[int] = None) -> Dict[s
         },
         "hints": {
             "tier_1": "For a weak base: $[OH^-] = \\sqrt{K_b \\times c}$.",
-            "tier_2": "Convert $[OH^-]$ to $[H_3O^+]$ using $K_w = 1{{,}}0 \\times 10^{-14}$, then find pH.",
+            "tier_2": "Convert $[OH^-]$ to $[H_3O^+]$ using $K_w = 1{,}0 \\times 10^{-14}$, then find pH.",
             "tier_3": f"$[OH^-] = {_fmt_sci(oh)}$; $[H_3O^+] = {_fmt_sci(h3o)}$; $pH = {_fmt_sa(ph)}$.",
         },
         "misconception_tags": ["weak_base_treated_as_strong", "poh_confused_with_ph"],

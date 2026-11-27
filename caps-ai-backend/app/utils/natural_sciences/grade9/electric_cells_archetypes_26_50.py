@@ -372,7 +372,7 @@ def arch_36_ammeter_and_voltmeter_placement_on_zn_cu_cell(rng: random.Random) ->
         rng, "36", "36_ammeter_and_voltmeter_placement_on_zn_cu_cell", prompt, correct, sol, 2, "short_answer",
         ["wiring_bare_ammeter_across_battery_terminals_error"],
         "Remember: Zn gives off electrons (-), Cu attracts them (+); Ammeters have very low R!",
-        correct,
+        'Recall the governing rule, relationship, or classification for electric cells and write out the setup step.',
         correct,
     )
 
@@ -385,7 +385,7 @@ def arch_37_salt_bridge_suitable_electrolyte_kcl_or_na2so4_not_sugar(rng: random
     good, bad, winner = cand
     prompt = (
         f"When cotton wool soaked in liquid fills a U-tube salt bridge, a learner compares **{good}** against **{bad}**.\n\n"
-        "State which liquid will make the cell work and explain why the other causes **$0\\text{{ V}}$ / $0\\text{{ A}}$** [2]."
+        "State which liquid will make the cell work and explain why the other causes **$0\\text{ V}$ / $0\\text{ A}$** [2]."
     )
     correct = f"{winner} works because it dissociates into free mobile ions to conduct internally; {bad} has zero mobile ions (acts as an electrical insulator breaking the circuit)"
     sol = (
@@ -439,8 +439,8 @@ def arch_39_cells_in_series_total_voltage_sum_vtotal_formula(rng: random.Random)
         rng, "39", "39_cells_in_series_total_voltage_sum_vtotal_formula", prompt, correct, sol, 2, "short_answer",
         ["assuming_series_cells_stay_at_single_cell_voltage_error"],
         "In series, add the voltages: V_total = n x V_cell.",
-        f"{n_cells} x {_fmt_num(v_each)} = {_fmt_num(v_tot)} V.",
-        correct,
+        'Recall the governing rule, relationship, or classification for electric cells and write out the setup step.',
+        'Execute the full calculation or structured reasoning for electric cells, checking units, signs, and Electric Cells conventions.',
     )
 
 
@@ -461,8 +461,8 @@ def arch_40_calculating_single_cell_voltage_from_battery_total(rng: random.Rando
         rng, "40", "40_calculating_single_cell_voltage_from_battery_total", prompt, correct, sol, 2, "short_answer",
         ["multiplying_total_voltage_by_cell_count_error"],
         "Divide the total series voltage by the number of identical cells.",
-        f"{_fmt_num(v_tot)} / {n_cells} = {_fmt_num(v_cell)} V.",
-        correct,
+        'Recall the governing rule, relationship, or classification for electric cells and write out the setup step.',
+        'Execute the full calculation or structured reasoning for electric cells, checking units, signs, and Electric Cells conventions.',
     )
 
 
@@ -485,8 +485,8 @@ def arch_41_effect_of_one_reversed_backwards_cell_in_series_battery(rng: random.
         rng, "41", "41_effect_of_one_reversed_backwards_cell_in_series_battery", prompt, correct, sol, 3, "short_answer",
         ["adding_reversed_cell_voltage_as_positive_error"],
         "Notice one red backwards cell cancels ONE forward cell of equal voltage!",
-        f"{_fmt_num(n_forward * v_cell)} - {_fmt_num(v_cell)} = {_fmt_num(net_v)} V.",
-        correct, diagram_spec=spec,
+        'Recall the governing rule, relationship, or classification for electric cells and write out the setup step.',
+        'Execute the full calculation or structured reasoning for electric cells, checking units, signs, and Electric Cells conventions.', diagram_spec=spec,
     )
 
 
@@ -616,7 +616,7 @@ def arch_47_recharging_electrical_energy_back_into_chemical_energy(rng: random.R
         rng, "47", "47_recharging_electrical_energy_back_into_chemical_energy", prompt, correct, sol, 2, "short_answer",
         ["swapping_charge_and_discharge_energy_directions"],
         "Discharge = Chemical -> Electrical; Recharge = Electrical -> Chemical.",
-        correct,
+        'Recall the governing rule, relationship, or classification for electric cells and write out the setup step.',
         correct,
     )
 
@@ -682,7 +682,7 @@ def arch_50_electric_cell_troubleshooting_and_term3_synthesis(rng: random.Random
         rng, "50", "50_electric_cell_troubleshooting_and_term3_synthesis", prompt, correct, sol, 3, "short_answer",
         ["failing_systematic_cell_fault_diagnosis"],
         "Check the 3 golden rules of working cells: (1) dissimilar metals, (2) closed electrolyte/salt bridge, (3) aligned + to - polarity.",
-        fix,
+        'Recall the governing rule, relationship, or classification for electric cells and write out the setup step.',
         correct,
     )
 

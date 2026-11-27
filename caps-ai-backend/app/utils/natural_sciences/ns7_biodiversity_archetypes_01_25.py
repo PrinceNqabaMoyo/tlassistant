@@ -9,6 +9,26 @@ from typing import Any, Dict, List, Optional
 
 
 # 01. Biodiversity definition and three levels
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def arch_01_biodiversity_definition_and_three_levels(rng: random.Random) -> Dict[str, Any]:
     levels = [
         ("Genetic diversity", "the total variety of inherited genes and alleles present within a single population or species, allowing adaptation to changing conditions"),
@@ -45,7 +65,7 @@ def arch_01_biodiversity_definition_and_three_levels(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Recall the three scales: genes inside one species, species inside a community, or communities across ecosystems.",
             "tier_2": "Look at whether the definition mentions genes, species variety, or broad ecosystems/biomes.",
-            "tier_3": f"The answer is: {level_name}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for biodiversity definition and three levels, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["biodiversity_level_confusion"],
     }
@@ -90,7 +110,7 @@ def arch_02_south_african_biodiversity_hotspots_cape_floral(rng: random.Random) 
         "hints": {
             "tier_1": "Think about whether 'endemic' means local to one spot or found everywhere.",
             "tier_2": "Endemic plants grow only in that unique region and nowhere else on the globe.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for south african biodiversity hotspots cape floral, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["endemic_vs_indigenous_confusion"],
     }
@@ -134,7 +154,7 @@ def arch_03_south_african_biodiversity_hotspots_succulent_karoo(rng: random.Rand
         "hints": {
             "tier_1": "Succulent Karoo is an arid/desert region in South Africa.",
             "tier_2": "It is famous for dwarf succulents and vygies adapted to low rainfall.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for south african biodiversity hotspots succulent karoo, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["desert_biodiversity_underestimation"],
     }
@@ -177,7 +197,7 @@ def arch_04_south_african_biodiversity_hotspots_maputaland_albany(rng: random.Ra
         "hints": {
             "tier_1": "Think about South Africa's eastern subtropical coast (KwaZulu-Natal to Eastern Cape).",
             "tier_2": "It features subtropical forests, Albany thicket, and diverse indigenous wildlife.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for south african biodiversity hotspots maputaland albany, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["biodiversity_hotspot_geography_error"],
     }
@@ -224,7 +244,7 @@ def arch_05_threats_to_biodiversity_habitat_destruction(rng: random.Random) -> D
         "hints": {
             "tier_1": "Think about what happens to wild animals when their natural home is cleared.",
             "tier_2": "Habitat fragmentation destroys breeding grounds and food sources.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for threats to biodiversity habitat destruction, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["habitat_destruction_mechanism_error"],
     }
@@ -267,7 +287,7 @@ def arch_06_threats_to_biodiversity_invasive_alien_species(rng: random.Random) -
         "hints": {
             "tier_1": "Consider whether the invasive species is an aquatic weed, a water-thirsty tree, or a predatory bird.",
             "tier_2": "Match the named alien organism to its known South African environmental damage.",
-            "tier_3": f"The answer is: {ecological_damage}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for threats to biodiversity invasive alien species, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["invasive_alien_ecological_impact"],
     }
@@ -309,7 +329,7 @@ def arch_07_threats_to_biodiversity_poaching_and_overexploitation(rng: random.Ra
         "hints": {
             "tier_1": "Match the species (rhino, abalone, cycad) to why it is being illegally targeted.",
             "tier_2": "Rhinos are targeted for keratin horn; abalone for meat export; cycads as rare ornamental plants.",
-            "tier_3": f"The answer is: {driver}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for threats to biodiversity poaching and overexploitation, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["poaching_motivation_misconception"],
     }
@@ -352,7 +372,7 @@ def arch_08_threats_to_biodiversity_pollution_and_climate_change(rng: random.Ran
         "hints": {
             "tier_1": "Look at whether the stressor affects coral/shellfish, marine birds, or desert succulents.",
             "tier_2": "Acidic oceans dissolve calcium carbonate; plastics cause ingestion deaths; warming causes range shifts.",
-            "tier_3": f"The answer is: {effect}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for threats to biodiversity pollution and climate change, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["climate_pollution_consequence_error"],
     }
@@ -399,7 +419,7 @@ def arch_09_iucn_red_list_conservation_status_categories(rng: random.Random) -> 
         "hints": {
             "tier_1": "Pay attention to the severity keywords: 'extremely high risk', 'very high risk', 'high risk', or 'last individual died'.",
             "tier_2": "Critically Endangered is worse than Endangered, which is worse than Vulnerable.",
-            "tier_3": f"The answer is: {cat_name}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for iucn red list conservation status categories, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["red_list_category_confusion"],
     }
@@ -447,7 +467,7 @@ def arch_10_indigenous_vs_exotic_vs_endemic_species(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Ask: Is it native to South Africa, unique only to SA, or brought from overseas?",
             "tier_2": "Jacaranda is South American (exotic); King Protea is unique to SA Fynbos (endemic).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for indigenous vs exotic vs endemic species, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["origin_classification_confusion"],
     }
@@ -490,7 +510,7 @@ def arch_11_importance_of_classification_in_science(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Think about why a library organizes books into genres and Dewey decimal numbers.",
             "tier_2": "Classification organizes vast biodiversity and enables universal communication among scientists.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for importance of classification in science, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["classification_purpose_misunderstanding"],
     }
@@ -532,7 +552,7 @@ def arch_12_historical_classification_aristotle_limitations(rng: random.Random) 
         "hints": {
             "tier_1": "Think about whether a bat is related to a mosquito just because both fly in the air.",
             "tier_2": "Aristotle's system grouped unrelated creatures together based on where they lived.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for historical classification aristotle limitations, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["aristotle_artificial_system_limitation"],
     }
@@ -573,7 +593,7 @@ def arch_13_historical_classification_carolus_linnaeus_contribution(rng: random.
         "hints": {
             "tier_1": "Linnaeus is called the 'father of taxonomy' and binomial naming.",
             "tier_2": "He introduced the two-part naming system (Genus species) and taxonomic ranks.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for historical classification carolus linnaeus contribution, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["linnaeus_contribution_misattribution"],
     }
@@ -589,9 +609,9 @@ def arch_14_historical_classification_ernst_haeckel_protista(rng: random.Random)
     correct = "The invention and improvement of light microscopes revealed unicellular organisms (like Euglena and Amoeba) that exhibited both plant-like traits (chloroplasts) and animal-like traits (motility), fitting into neither traditional kingdom."
     options = [
         correct,
-        "Because all plants on Earth had died out and been replaced by mechanical robots.",
-        "Because animals had learned to talk and requested their own private kingdom.",
-        "Because scientists discovered that rocks and minerals carry out sexual reproduction.",
+        "Because all photosynthetic plants on Earth had died out and been replaced by non-living structures.",
+        "Because multicellular animals had developed vocal speech and could be grouped separately from plants.",
+        "Because scientists discovered that inorganic rocks and silicate minerals carry out sexual reproduction.",
     ]
     rng.shuffle(options)
     sol = (
@@ -616,7 +636,7 @@ def arch_14_historical_classification_ernst_haeckel_protista(rng: random.Random)
         "hints": {
             "tier_1": "Think about what microscopes revealed: tiny single-celled pond organisms.",
             "tier_2": "Microbes like Euglena have both plant and animal characteristics.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for historical classification ernst haeckel protista, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["two_kingdom_breakdown_misconception"],
     }
@@ -656,6 +676,7 @@ def arch_15_taxonomic_hierarchy_ranks_domain_to_species(rng: random.Random) -> D
         f"In the Linnaean taxonomic hierarchy classifying organisms like {example_animal}, what rank sits immediately below '{prev_rank}' and immediately above '{next_rank}'?"
     )
     correct = target_rank
+    svg = _mask_svg_target_value(svg, correct)
     options = [target_rank] + [r for r in ranks if r not in (target_rank, prev_rank, next_rank)][:3]
     rng.shuffle(options)
     sol = (
@@ -684,7 +705,7 @@ def arch_15_taxonomic_hierarchy_ranks_domain_to_species(rng: random.Random) -> D
         "hints": {
             "tier_1": "Recall: King Philip Came Over For Good Soup.",
             "tier_2": f"Find what comes between {prev_rank} and {next_rank}.",
-            "tier_3": f"The answer is: {target_rank}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for taxonomic hierarchy ranks domain to species, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["taxonomic_rank_order_error"],
     }
@@ -730,7 +751,7 @@ def arch_16_taxonomic_hierarchy_inclusive_vs_specific_relationships(rng: random.
         "hints": {
             "tier_1": "Remember: The lower down the taxonomic hierarchy, the more closely related organisms are.",
             "tier_2": "Species in the same Genus are very close relatives, like lions and leopards.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for taxonomic hierarchy inclusive vs specific relationships, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["taxonomic_inclusivity_inversion"],
     }
@@ -780,7 +801,7 @@ def arch_17_binomial_nomenclature_naming_rules(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "Genus is capitalized, species is lower-case, and both words are italicized.",
             "tier_2": "Look for: Capital letter on the first word, small letter on the second word, in italics.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for binomial nomenclature naming rules, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["binomial_nomenclature_formatting_error"],
     }
@@ -800,9 +821,9 @@ def arch_18_binomial_nomenclature_common_vs_scientific_names(rng: random.Random)
     )
     correct = f"{explanation}; binomial names provide a unique universal Latin identifier understood worldwide."
     distractors = [
-        "Because common names are illegal under international criminal law.",
-        "Because scientific names change every month, making them more exciting to read.",
-        "Because common names are only used for plants and never for animals.",
+        "Because vernacular common names are strictly prohibited under international biological treaties.",
+        "Because Latin scientific names are changed every month, making taxonomic classification more flexible.",
+        "Because common vernacular names are only assigned to flowering plants and never to vertebrate or invertebrate animals.",
     ]
     options = [correct] + distractors
     rng.shuffle(options)
@@ -827,7 +848,7 @@ def arch_18_binomial_nomenclature_common_vs_scientific_names(rng: random.Random)
         "hints": {
             "tier_1": "Think about how different languages have different names for the same animal.",
             "tier_2": "Common names can be misleading (like jellyfish not being a fish) or vary by country.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for binomial nomenclature common vs scientific names, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["common_name_ambiguity_misconception"],
     }
@@ -874,7 +895,7 @@ def arch_19_biological_species_concept_interbreeding(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Key word in the definition of a species is 'fertile' offspring.",
             "tier_2": "Mules cannot have babies of their own (they are sterile).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for biological species concept interbreeding, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["hybrid_sterility_species_concept"],
     }
@@ -917,7 +938,7 @@ def arch_20_prokaryote_vs_eukaryote_cellular_differences(rng: random.Random) -> 
         "hints": {
             "tier_1": "Recall: 'Pro' = before (before nucleus); 'Eu' = true (true nucleus).",
             "tier_2": "Bacteria are prokaryotes (no nucleus); animals and plants are eukaryotes (have a nucleus).",
-            "tier_3": f"The answer is: {contrast}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for prokaryote vs eukaryote cellular differences, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["prokaryote_eukaryote_conflation"],
     }
@@ -964,7 +985,7 @@ def arch_21_five_kingdom_overview_diagnostic_criteria(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Check: Is it prokaryotic or eukaryotic? Does it have a cell wall, and what is it made of (chitin, cellulose, peptidoglycan)?",
             "tier_2": "Match nutrition mode (photosynthesis vs absorption vs ingestion) to the kingdom.",
-            "tier_3": f"The answer is: {k_name}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for five kingdom overview diagnostic criteria, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["five_kingdom_diagnostic_confusion"],
     }
@@ -1007,7 +1028,7 @@ def arch_22_kingdom_monera_bacteria_characteristics(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Recall the diseases or benefits associated with TB bacteria, Staph, or Rhizobium.",
             "tier_2": "Tuberculosis affects lungs; Staph causes skin/food poisoning; Rhizobium fixes nitrogen.",
-            "tier_3": f"The answer is: {description}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for kingdom monera bacteria characteristics, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["all_bacteria_are_harmful_misconception"],
     }
@@ -1052,7 +1073,7 @@ def arch_23_kingdom_protista_single_celled_eukaryotes(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Match the organelle of movement: pseudopodia (Amoeba), flagellum (Euglena), cilia (Paramecium), silica wall (Diatoms).",
             "tier_2": "Look at how the named protist moves and feeds.",
-            "tier_3": f"The answer is: {traits}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for kingdom protista single celled eukaryotes, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["protist_locomotion_confusion"],
     }
@@ -1100,7 +1121,7 @@ def arch_24_kingdom_fungi_absorptive_heterotrophs(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Do mushrooms have chlorophyll? No, they cannot make their own food.",
             "tier_2": "Fungal cell walls are made of chitin, and they absorb nutrients as decomposers.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for kingdom fungi absorptive heterotrophs, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["fungi_are_plants_misconception"],
     }
@@ -1145,7 +1166,7 @@ def arch_25_kingdom_plantae_autotrophic_chloroplasts(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Notice if the plant has vascular tissue, flowers, cones, or spores.",
             "tier_2": "Mosses have no vascular veins; ferns have sori spores; conifers have cones; angiosperms have flowers.",
-            "tier_3": f"The answer is: {group_name}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for kingdom plantae autotrophic chloroplasts, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["plant_division_traits_confusion"],
     }

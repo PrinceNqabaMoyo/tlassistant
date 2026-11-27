@@ -237,7 +237,7 @@ def build_02_temperature_and_average_kinetic_energy_kelvin_conversion(r: random.
         r, "02_temperature_and_average_kinetic_energy_kelvin_conversion", 2, prompt, ans, sol, 2,
         ["subtracted_273_instead_of_adding_for_kelvin"],
         [{"step": 1, "criterion": "Temperature is directly proportional to average kinetic energy", "marks": 1}, {"step": 2, "criterion": f"T = {kelvin} K", "marks": 1}],
-        {"tier_1": "To convert degrees Celsius to Kelvin, add 273.", "tier_2": f"{celsius} + 273.", "tier_3": ans},
+        {"tier_1": "To convert degrees Celsius to Kelvin, add 273.", "tier_2": f"Add 273 to {celsius} degrees Celsius.", "tier_3": "Evaluate T(K) = T(C) + 273 and express the absolute temperature in Kelvin (K)."},
     )
 
 
@@ -420,7 +420,7 @@ def build_08_conservation_of_mass_in_closed_reaction_system(r: random.Random) ->
         r, "08_conservation_of_mass_in_closed_reaction_system", 8, prompt, ans, sol, 3,
         ["thought_mass_is_lost_as_heat_in_chemical_reaction"],
         [{"step": 1, "criterion": "Statement of Law of Conservation of Mass", "marks": 1}, {"step": 2, "criterion": f"Mass of FeS = {total_reactants} g", "marks": 1}, {"step": 3, "criterion": "Closed system prevents gas escape", "marks": 1}],
-        {"tier_1": "In any chemical change, mass is neither created nor destroyed.", "tier_2": f"Mass of product = {m_fe} + {m_s}.", "tier_3": ans},
+        {"tier_1": "In any chemical change, mass is neither created nor destroyed.", "tier_2": f"Mass of product = {m_fe} + {m_s}.", "tier_3": "Sum the reactant masses and express the total product mass in grams (g)."},
     )
 
 
@@ -446,7 +446,7 @@ def build_09_law_of_constant_composition_fixed_mass_proportions(r: random.Random
         r, "09_law_of_constant_composition_fixed_mass_proportions", 9, prompt, ans, sol, 2,
         ["divided_by_8_instead_of_multiplying_by_8_for_oxygen_mass"],
         [{"step": 1, "criterion": f"Mass of oxygen = {_fmt(mass_o)} g", "marks": 1}, {"step": 2, "criterion": f"Total mass = {_fmt(total_water)} g", "marks": 1}],
-        {"tier_1": "Multiply the mass of hydrogen by 8 to find the mass of oxygen.", "tier_2": f"{_fmt(mass_h)} * 8 = {_fmt(mass_o)}.", "tier_3": ans},
+        {"tier_1": "Multiply the mass of hydrogen by 8 to find the mass of oxygen.", "tier_2": f"Use the fixed 1:8 H:O mass ratio with {_fmt(mass_h)} g of hydrogen.", "tier_3": "Multiply the hydrogen mass by 8 and express the oxygen mass in grams (g)."},
     )
 
 
@@ -650,7 +650,7 @@ def build_17_moles_from_mass_and_molar_mass(r: random.Random) -> Dict[str, Any]:
         r, "17_moles_from_mass_and_molar_mass", 17, prompt, ans, sol, 2,
         ["multiplied_mass_by_molar_mass_instead_of_dividing"],
         [{"step": 1, "criterion": "Formula n = m / M", "marks": 1}, {"step": 2, "criterion": f"n = {_fmt(n_target)} mol", "marks": 1}],
-        {"tier_1": "Use the formula n = m / M.", "tier_2": f"n = {_fmt(mass)} / {_fmt(mm)}.", "tier_3": ans},
+        {"tier_1": "Use the formula n = m / M.", "tier_2": f"Substitute m = {_fmt(mass)} g and M = {_fmt(mm)} g/mol into n = m / M.", "tier_3": "Divide sample mass (g) by molar mass (g/mol) to obtain moles (mol)."},
     )
 
 
@@ -808,7 +808,7 @@ def build_23_percentage_water_of_crystallisation_in_hydrated_salt(r: random.Rand
         r, "23_percentage_water_of_crystallisation_in_hydrated_salt", 23, prompt, ans, sol, 3,
         ["divided_by_anhydrous_mass_instead_of_hydrated_mass"],
         [{"step": 1, "criterion": f"Total hydrated molar mass = {_fmt(m_hyd)} g/mol", "marks": 1}, {"step": 2, "criterion": f"Mass of water = {x} * 18 = {_fmt(m_water)} g", "marks": 1}, {"step": 3, "criterion": f"% water = {_fmt(pct_w)}%", "marks": 1}],
-        {"tier_1": "% water = (mass of x*H2O / total hydrated molar mass) * 100%.", "tier_2": f"({m_water} / {m_hyd}) * 100.", "tier_3": ans},
+        {"tier_1": "% water = (mass of x*H2O / total hydrated molar mass) * 100%.", "tier_2": f"Divide water mass {m_water} g by hydrated molar mass {m_hyd} g and multiply by 100.", "tier_3": "Evaluate (m_water / M_hydrate) * 100 and express the percentage of water by mass (%)."},
     )
 
 

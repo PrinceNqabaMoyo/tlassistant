@@ -61,8 +61,8 @@ def generate_47_medical_testing_false_positives(r: random.Random) -> Dict[str, A
         options=options,
         explanation=explanation,
         tier_1="Total positive tests include both true positives and false positives.",
-        tier_2=f"Total positive = {tp} + {fp} = {total_positives}. P(Infected | +) = {tp} ÷ {total_positives}.",
-        tier_3=f"P = {_fmt(prob_true, 1)}%.",
+        tier_2=f"Evaluate Total positive = {tp} + {fp} = {total_positives}. P(Infected | +) carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -108,8 +108,8 @@ def generate_48_insurance_risk_expected_claims(r: random.Random) -> Dict[str, An
         options=options,
         explanation=explanation,
         tier_1="Multiply total policies by the claim percentage, then multiply by average claim cost.",
-        tier_2=f"Claims = {n_policies} × {claim_rate_pct}%. Total = {expected_claims} × {_fmt_curr(avg_claim)}.",
-        tier_3=f"{expected_claims} claims; Total Cost = {_fmt_curr(total_claims_cost)}.",
+        tier_2=f"Evaluate Claims = {n_policies} × {claim_rate_pct}%. Total carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -153,8 +153,8 @@ def generate_49_actuarial_life_expectancy_risk_loading(r: random.Random) -> Dict
         options=options,
         explanation=explanation,
         tier_1="Add the two percentage loadings together (45% + 25% = 70%), then apply this to the base premium.",
-        tier_2=f"Loaded premium = {_fmt_curr(base_premium)} × 1,70.",
-        tier_3=f"Loaded Monthly Premium = {_fmt_curr(loaded_premium)}.",
+        tier_2=f"Evaluate Loaded premium carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -192,7 +192,7 @@ def generate_50_weather_probability_of_precipitation(r: random.Random) -> Dict[s
         explanation=explanation,
         tier_1="PoP represents the probability of measurable rain at any given spot within the forecast area.",
         tier_2="It is a statistical probability of rain occurring at a point, not duration of rain.",
-        tier_3=f"There is a {pop_pct}% probability that measurable rain will fall at any specific location.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -242,8 +242,8 @@ def generate_51_sports_betting_implied_probability(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1="Convert decimal odds to probability by dividing 1 by the odds (1 ÷ odds).",
-        tier_2=f"P(Team A) = 1 ÷ 2,20 = 45,5%. Sum all three implied percentages to find the total.",
-        tier_3=f"P(Team A) = {_fmt(p_a, 1)}%; Margin = {_fmt(bookmaker_margin, 1)}%.",
+        tier_2=f"Evaluate P(Team A) = 1 ÷ 2,20 carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -288,7 +288,7 @@ def generate_52_casino_house_edge_roulette(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="There are 37 pockets total (not 36). The green 0 ensures the player wins less than 50% of the time.",
-        tier_2=f"P(Red) = 18 ÷ 37 = 48,6%. Expected loss per R 100 = R 100 ÷ 37 = R 2,70.",
-        tier_3=f"House Edge = {_fmt(house_edge_pct, 2)}%; Expected return per R 100 = -{_fmt_curr(abs(ev_r100))}.",
+        tier_2=f"Evaluate P(Red) = 18 ÷ 37 = 48,6%. Expected loss per R 100 = R 100 ÷ 37 carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )

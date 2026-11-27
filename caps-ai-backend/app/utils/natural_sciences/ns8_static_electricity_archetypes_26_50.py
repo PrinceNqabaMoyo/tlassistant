@@ -16,9 +16,9 @@ def arch_26_charge_separation_in_thunderclouds(rng: random.Random) -> Dict[str, 
     correct_opt = "Violent updrafts and downdrafts cause collisions between rising ice crystals and falling graupel (soft hail); friction strips electrons, leaving lighter ice crystals positive at the cloud top and heavier graupel negative at the cloud base."
     options = [
         correct_opt,
-        "The cloud absorbs static electricity emitted by ground radio towers.",
-        "Protons evaporate from the ocean and float exclusively into the upper atmosphere.",
-        "Lightning bolts travel from the Moon into the cloud to deposit electrical charge."
+        "The towering thundercloud absorbs static electricity emitted by ground-based radio transmission towers.",
+        "Positively charged protons evaporate from the ocean surface and float exclusively into the upper atmosphere.",
+        "High-voltage lightning bolts travel downward from the Moon into the cloud to deposit electrical charge."
     ]
     rng.shuffle(options)
     sol = (
@@ -59,9 +59,9 @@ def arch_27_lightning_as_giant_electrostatic_discharge(rng: random.Random) -> Di
     correct_opt = "A gigantic electrostatic discharge spark: millions of volts overcome the insulating resistance of air, allowing billions of electrons to surge between the cloud and the Earth to neutralize charge."
     options = [
         correct_opt,
-        "A stream of pure liquid fire falling from the upper atmosphere to the ground.",
-        "A beam of radioactive gamma rays emitted by exploding nitrogen atoms.",
-        "A permanent electric cord that connects the sky to municipal power generators."
+        "A stream of pure liquid fire falling from the upper stratosphere to the ground below.",
+        "A focused beam of radioactive gamma rays emitted by exploding atmospheric nitrogen atoms.",
+        "A permanent invisible electric cord that connects the storm sky to municipal power generators."
     ]
     rng.shuffle(options)
     sol = (
@@ -230,9 +230,9 @@ def arch_31_lightning_safety_precautions_indoors(rng: random.Random) -> Dict[str
     correct_opt = "Taking a bath or shower, washing dishes, and using corded landline telephones, because lightning can conduct along metal plumbing pipes and electrical wiring."
     options = [
         correct_opt,
-        "Reading a printed paper book while sitting on a wooden sofa.",
-        "Wearing rubber-soled slippers on a carpeted floor.",
-        "Sleeping in a bed placed in the centre of an enclosed room."
+        "Reading a printed paper book while sitting quietly on a dry wooden living-room sofa.",
+        "Wearing thick insulated rubber-soled slippers while walking on a dry carpeted floor.",
+        "Sleeping in a wooden bed placed safely in the centre of an enclosed interior room."
     ]
     rng.shuffle(options)
     sol = (
@@ -576,9 +576,9 @@ def arch_39_static_cling_in_clothes_dryers(rng: random.Random) -> Dict[str, Any]
     correct_opt = "Tumbling clothes rub together in dry hot air, transferring electrons and creating opposite charges that attract; dryer sheets deposit a thin conductive coating that dissipates static charge."
     options = [
         correct_opt,
-        "Dryer heat melts synthetic fabrics so they chemically fuse together.",
-        "Clothes dryers generate magnetic fields that align fabric iron atoms.",
-        "Water in the clothes becomes radioactive from heating."
+        "Intense tumble dryer heat melts synthetic polymer fabrics so they chemically fuse together.",
+        "Tumble dryers generate strong magnetic fields that permanently align fabric iron atoms.",
+        "Trace water droplets in the damp clothes become radioactive from prolonged thermal heating."
     ]
     rng.shuffle(options)
     sol = (
@@ -1100,7 +1100,7 @@ def arch_50_static_electricity_comprehensive_diagnostic_evaluation(rng: random.R
         "hints": {
             "tier_1": "Are all 3 statements foundational laws of electrostatics?",
             "tier_2": "Every one of the three principles is true.",
-            "tier_3": "All three principles (1, 2, and 3) are foundational, scientifically proven laws."
+            "tier_3": 'Execute the full calculation or structured reasoning for static electricity comprehensive diagnostic evaluation, checking units, signs, and Static Electricity conventions.'
         },
         "misconception_tags": ["diagnostic_synthesis_error"]
     }

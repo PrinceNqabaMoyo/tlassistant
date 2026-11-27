@@ -87,7 +87,7 @@ def _generate_gr10_stepped_water_tariffs(r: random.Random, seed: Optional[int], 
         hints = {
             "tier_1": "Only water consumed above 6 kL is charged at the Block 2 rate.",
             "tier_2": f"Subtract 6 kL from 10 kL to get 4 kL. Multiply by R{r2:.2f}.",
-            "tier_3": f"4 kL * R{r2:.2f} = R{cost_b2_demo:.2f}.",
+            "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge.",
         }
         marks = 3
     else:
@@ -133,7 +133,7 @@ def _generate_gr10_stepped_water_tariffs(r: random.Random, seed: Optional[int], 
         hints = {
             "tier_1": "Do not multiply the total 22 kL by a single rate! Break the water into the 4 separate blocks.",
             "tier_2": "Calculate: Block 1 cost + Block 2 cost + Block 3 cost. Then add 15% VAT.",
-            "tier_3": f"Subtotal = R{subtotal_excl_vat:.2f}. VAT = R{vat_amount:.2f}. Total = R{total_incl_vat:.2f}.",
+            "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge.",
         }
         marks = 12
 
@@ -227,7 +227,7 @@ def _generate_gr12_sars_income_tax(r: random.Random, seed: Optional[int], idx: i
         hints = {
             "tier_1": f"Check the taxpayer's age ({age} years) against the 65 and 75 year thresholds.",
             "tier_2": f"Total rebate is R{rebate}. Subtract this directly from the gross tax.",
-            "tier_3": f"Rebate = R{rebate}. Net tax = R{gross_tax_before_rebates:.2f} - R{rebate} = R{annual_tax_payable:.2f}.",
+            "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge.",
         }
         marks = 4
     else:
@@ -281,7 +281,7 @@ def _generate_gr12_sars_income_tax(r: random.Random, seed: Optional[int], idx: i
         hints = {
             "tier_1": f"Identify the bracket for R{taxable_income}. Subtract threshold R{bracket['thresh']}, then multiply by {bracket['rate']*100}%.",
             "tier_2": f"Add base tax R{bracket['base']}. Then check age {age} to subtract correct rebates.",
-            "tier_3": f"Gross: R{gross_tax_before_rebates:.2f}. Net after R{rebate} rebate: R{annual_tax_payable:.2f}. Monthly PAYE: R{monthly_paye:.2f}.",
+            "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge.",
         }
         marks = 13
 

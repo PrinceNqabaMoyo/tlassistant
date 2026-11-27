@@ -268,8 +268,8 @@ def arch_07_adjacent_angles_straight_line_algebraic_three_angles(rng: random.Ran
         ],
         "hints": [
             f"Sum of angles on a straight line is $180^\\circ$: ${a}x + ${b}x + ${c}x = 180$.",
-            f"${a + b + c}x = 180$.",
-            f"$x = 180 \\div {a + b + c} = {x_val}$.",
+            'Recall the governing rule, relationship, or classification for adjacent angles straight line algebraic three angles and write out the setup step.',
+            'Execute the full calculation or structured reasoning for adjacent angles straight line algebraic three angles, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -338,7 +338,7 @@ def arch_09_perpendicular_adjacent_angles_algebraic(rng: random.Random) -> Dict[
         "hints": [
             f"The two angles sum to $90^\\circ$: $(2x + {b}) + (x + {d}) = 90$.",
             f"$3x + {b + d} = 90 \\implies 3x = {90 - (b + d)}$.",
-            f"$x = {x_val}$.",
+            'Execute the full calculation or structured reasoning for perpendicular adjacent angles algebraic, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -405,8 +405,8 @@ def arch_11_angles_around_a_point_revolution_algebraic(rng: random.Random) -> Di
         ],
         "hints": [
             f"The sum of angles around a point is $360^\\circ$: ${a}x + ${b}x + ${c}x + ${d}x = 360$.",
-            f"${a + b + c + d}x = 360$.",
-            f"$x = 360 \\div {a + b + c + d} = {x_val}$.",
+            'Recall the governing rule, relationship, or classification for angles around a point revolution algebraic and write out the setup step.',
+            'Execute the full calculation or structured reasoning for angles around a point revolution algebraic, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -504,8 +504,8 @@ def arch_14_parallel_lines_corresponding_angles_algebraic(rng: random.Random) ->
         ],
         "hints": [
             f"Corresponding angles on parallel lines are equal: ${a}x + {b} = x + {d}$.",
-            f"$2x = {d - b}$.",
-            f"$x = {x_val}$.",
+            'Recall the governing rule, relationship, or classification for parallel lines corresponding angles algebraic and write out the setup step.',
+            'Execute the full calculation or structured reasoning for parallel lines corresponding angles algebraic, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -540,7 +540,7 @@ def arch_15_parallel_lines_corresponding_angles_calculate_angle(rng: random.Rand
         ],
         "hints": [
             f"Equate: ${a}x + {b} = x + {d} \\implies 2x = {d - b} \\implies x = {x_val}$.",
-            f"Substitute $x = {x_val}$: ${a}({x_val}) + {b} = {angle_size}^\\circ$.",
+            'Recall the governing rule, relationship, or classification for parallel lines corresponding angles calculate angle and write out the setup step.',
             f"The angle size is ${angle_size}^\\circ$.",
         ],
     }
@@ -607,8 +607,8 @@ def arch_17_parallel_lines_alternate_angles_algebraic(rng: random.Random) -> Dic
         ],
         "hints": [
             f"Alternate angles are equal: ${a}x - {b} = {c}x + {d}$.",
-            f"${a - c}x = {d + b}$.",
-            f"$x = {x_val}$.",
+            'Recall the governing rule, relationship, or classification for parallel lines alternate angles algebraic and write out the setup step.',
+            'Execute the full calculation or structured reasoning for parallel lines alternate angles algebraic, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -643,7 +643,7 @@ def arch_18_parallel_lines_alternate_angles_calculate_angle(rng: random.Random) 
         ],
         "hints": [
             f"Equate: ${a}x - {b} = {c}x + {d} \\implies 2x = {d + b} \\implies x = {x_val}$.",
-            f"Substitute $x = {x_val}$: ${a}({x_val}) - {b} = {angle_size}^\\circ$.",
+            'Recall the governing rule, relationship, or classification for parallel lines alternate angles calculate angle and write out the setup step.',
             f"The angle size is ${angle_size}^\\circ$.",
         ],
     }
@@ -712,7 +712,7 @@ def arch_20_parallel_lines_cointerior_angles_algebraic(rng: random.Random) -> Di
         "hints": [
             f"Co-interior angles add to $180^\\circ$: $(2x + {b}) + (3x + {d}) = 180$.",
             f"$5x + {b + d} = 180 \\implies 5x = {180 - (b + d)}$.",
-            f"$x = {x_val}$.",
+            'Execute the full calculation or structured reasoning for parallel lines cointerior angles algebraic, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -747,7 +747,7 @@ def arch_21_parallel_lines_cointerior_angles_calculate_angle(rng: random.Random)
         ],
         "hints": [
             f"Sum to $180^\\circ$: $(2x + {b}) + (3x + {d}) = 180 \\implies 5x = {180 - (b + d)} \\implies x = {x_val}$.",
-            f"Substitute into $\\hat{{H}}_2$: $3({x_val}) + {d} = {obtuse_angle}^\\circ$.",
+            'Recall the governing rule, relationship, or classification for parallel lines cointerior angles calculate angle and write out the setup step.',
             f"The angle size is ${obtuse_angle}^\\circ$.",
         ],
     }

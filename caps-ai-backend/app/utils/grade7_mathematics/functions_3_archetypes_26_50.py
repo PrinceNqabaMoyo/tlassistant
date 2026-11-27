@@ -40,7 +40,7 @@ def arch_26_distance_time_graph_constant_speed_segment(rng: random.Random) -> Di
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_26",
-        "hints": {"tier_1": f"Divide total distance ({dist} km) by total time ({hrs} hours).", "tier_2": f"{dist} / {hrs} = {spd}.", "tier_3": ans},
+        "hints": {"tier_1": f"Divide total distance ({dist} km) by total time ({hrs} hours).", "tier_2": 'Recall the governing rule, relationship, or classification for distance time graph constant speed segment and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for distance time graph constant speed segment, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["speed_formula_inversion"]
     }
 
@@ -106,7 +106,7 @@ def arch_28_distance_time_graph_calculating_speed(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_28",
-        "hints": {"tier_1": "Divide change in distance (80) by change in time (2).", "tier_2": "80 / 2 = 40.", "tier_3": ans},
+        "hints": {"tier_1": "Divide change in distance (80) by change in time (2).", "tier_2": 'Recall the governing rule, relationship, or classification for distance time graph calculating speed and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for distance time graph calculating speed, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["dividing_final_distance_by_final_time_directly"]
     }
 
@@ -174,7 +174,7 @@ def arch_30_distance_time_graph_comparing_two_travellers(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_30",
-        "hints": {"tier_1": "Higher speed produces a steeper graph.", "tier_2": "Runner A (10 km/h vs 5 km/h).", "tier_3": ans},
+        "hints": {"tier_1": "Higher speed produces a steeper graph.", "tier_2": "Runner A (10 km/h vs 5 km/h).", "tier_3": 'Execute the full calculation or structured reasoning for distance time graph comparing two travellers, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["confusing_time_taken_with_steepness"]
     }
 
@@ -209,7 +209,7 @@ def arch_31_cost_graph_fixed_charge_plus_variable_rate(rng: random.Random) -> Di
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_31",
-        "hints": {"tier_1": "Call-out fee is R150, plus 3 * 100.", "tier_2": "150 + 300 = 450.", "tier_3": ans},
+        "hints": {"tier_1": "Call-out fee is R150, plus 3 * 100.", "tier_2": 'Recall the governing rule, relationship, or classification for cost graph fixed charge plus variable rate and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cost graph fixed charge plus variable rate, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["omitting_fixed_call_out_fee"]
     }
 
@@ -246,7 +246,7 @@ def arch_32_cost_graph_break_even_comparison_two_tariffs(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_fn3_32",
-        "hints": {"tier_1": "Solve 30n = 100 + 10n.", "tier_2": "20n = 100.", "tier_3": ans},
+        "hints": {"tier_1": "Solve 30n = 100 + 10n.", "tier_2": 'Recall the governing rule, relationship, or classification for cost graph break even comparison two tariffs and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cost graph break even comparison two tariffs, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["break_even_algebra_slip"]
     }
 
@@ -277,7 +277,7 @@ def arch_33_water_level_graph_filling_constant_rate(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_33",
-        "hints": {"tier_1": "Add 50 to 20 * 10.", "tier_2": "50 + 200 = 250.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to water level graph filling constant rate within Functions 3.', "tier_2": 'Recall the governing rule, relationship, or classification for water level graph filling constant rate and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for water level graph filling constant rate, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["rate_addition_slip"]
     }
 
@@ -309,7 +309,7 @@ def arch_34_water_level_graph_emptying_leaking_tank(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_34",
-        "hints": {"tier_1": "Divide total volume (300) by leak rate (15).", "tier_2": "300 / 15 = 20.", "tier_3": ans},
+        "hints": {"tier_1": "Divide total volume (300) by leak rate (15).", "tier_2": 'Recall the governing rule, relationship, or classification for water level graph emptying leaking tank and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for water level graph emptying leaking tank, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["multiplying_instead_of_dividing_for_empty_time"]
     }
 
@@ -342,7 +342,7 @@ def arch_35_temperature_graph_daily_fluctuation_cycle(rng: random.Random) -> Dic
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn3_35",
-        "hints": {"tier_1": "Subtract minimum (8) from maximum (26).", "tier_2": "26 - 8 = 18.", "tier_3": ans},
+        "hints": {"tier_1": "Subtract minimum (8) from maximum (26).", "tier_2": 'Recall the governing rule, relationship, or classification for temperature graph daily fluctuation cycle and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for temperature graph daily fluctuation cycle, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["temperature_range_calculation_error"]
     }
 
@@ -374,7 +374,7 @@ def arch_36_conversion_graph_currency_rand_to_dollar(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_36",
-        "hints": {"tier_1": "Find rate per dollar: 180 / 10 = 18.", "tier_2": "25 * 18 = 450.", "tier_3": ans},
+        "hints": {"tier_1": "Find rate per dollar: 180 / 10 = 18.", "tier_2": 'Recall the governing rule, relationship, or classification for conversion graph currency rand to dollar and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for conversion graph currency rand to dollar, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["currency_exchange_division_error"]
     }
 
@@ -406,7 +406,7 @@ def arch_37_conversion_graph_measurement_miles_to_kilometres(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_37",
-        "hints": {"tier_1": "25 is 5 times 5 miles.", "tier_2": "8 * 5 = 40 km.", "tier_3": ans},
+        "hints": {"tier_1": "25 is 5 times 5 miles.", "tier_2": 'Recall the governing rule, relationship, or classification for conversion graph measurement miles to kilometres and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for conversion graph measurement miles to kilometres, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["scaling_ratio_multiplication_error"]
     }
 
@@ -436,7 +436,7 @@ def arch_38_graph_interpreting_steepness_as_speed(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_38",
-        "hints": {"tier_1": "Steeper slope = higher speed.", "tier_2": "Section A is steeper.", "tier_3": ans},
+        "hints": {"tier_1": "Steeper slope = higher speed.", "tier_2": "Section A is steeper.", "tier_3": 'Execute the full calculation or structured reasoning for graph interpreting steepness as speed, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["steepness_speed_inverse_misunderstanding"]
     }
 
@@ -467,7 +467,7 @@ def arch_39_graph_identifying_maximum_and_minimum_turning_points(rng: random.Ran
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_39",
-        "hints": {"tier_1": "Max is highest point, min is lowest.", "tier_2": "1. (4; 35); 2. (9; 3).", "tier_3": ans},
+        "hints": {"tier_1": "Max is highest point, min is lowest.", "tier_2": 'Recall the governing rule, relationship, or classification for graph identifying maximum and minimum turning points and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["swapping_maximum_and_minimum"]
     }
 
@@ -499,7 +499,7 @@ def arch_40_graph_interpreting_average_speed_whole_journey(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_40",
-        "hints": {"tier_1": "Divide total distance by total time.", "tier_2": "240 / 4 = 60.", "tier_3": ans},
+        "hints": {"tier_1": "Divide total distance by total time.", "tier_2": 'Recall the governing rule, relationship, or classification for graph interpreting average speed whole journey and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for graph interpreting average speed whole journey, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["subtracting_rest_stops_from_total_journey_time"]
     }
 
@@ -593,7 +593,7 @@ def arch_43_graph_interpreting_horizontal_axis_units_and_scale(rng: random.Rando
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn3_43",
-        "hints": {"tier_1": "Divide 10 by 5.", "tier_2": "10 / 5 = 2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to graph interpreting horizontal axis units and scale within Functions 3.', "tier_2": 'Recall the governing rule, relationship, or classification for graph interpreting horizontal axis units and scale and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for graph interpreting horizontal axis units and scale, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["grid_scale_division_error"]
     }
 
@@ -624,7 +624,7 @@ def arch_44_graph_interpreting_vertical_axis_units_and_scale(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_44",
-        "hints": {"tier_1": "Each block is R50.", "tier_2": "7 * 50 = R350.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to graph interpreting vertical axis units and scale within Functions 3.', "tier_2": 'Recall the governing rule, relationship, or classification for graph interpreting vertical axis units and scale and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for graph interpreting vertical axis units and scale, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["axis_scaling_multiplication_slip"]
     }
 
@@ -720,7 +720,7 @@ def arch_47_graph_identifying_domain_and_range_concept(rng: random.Random) -> Di
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_47",
-        "hints": {"tier_1": "Inputs = Domain, Outputs = Range.", "tier_2": "1. Domain; 2. Range.", "tier_3": ans},
+        "hints": {"tier_1": "Inputs = Domain, Outputs = Range.", "tier_2": 'Recall the governing rule, relationship, or classification for graph identifying domain and range concept and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["swapping_domain_and_range"]
     }
 
@@ -755,7 +755,7 @@ def arch_48_graph_step_function_parking_fees(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_48",
-        "hints": {"tier_1": "Since time is between 2 and 3 hours, use the 2-to-3 hour bracket.", "tier_2": "Cost is R30.", "tier_3": ans},
+        "hints": {"tier_1": "Since time is between 2 and 3 hours, use the 2-to-3 hour bracket.", "tier_2": 'Recall the governing rule, relationship, or classification for graph step function parking fees and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for graph step function parking fees, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["rounding_down_step_function_rate"]
     }
 

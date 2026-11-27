@@ -67,7 +67,7 @@ def generate_subskill_19(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Check the parts table or diagram callouts for the component name.",
         tier_2=f"Look for '{target_part}' in the list of parts.",
-        tier_3=f"The required number is {target_qty}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -112,7 +112,7 @@ def generate_subskill_20(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Read the row for the specified component in the cutting table.",
         tier_2=f"Match Length ({_fmt(length_mm)} mm), Width ({_fmt(width_mm)} mm), and Thickness ({_fmt(thick_mm)} mm).",
-        tier_3=f"Correct format: {correct_ans}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -160,8 +160,8 @@ def generate_subskill_21(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the quantity of each piece by its length, sum the totals in mm, then divide by 1 000 to convert to metres.",
-        tier_2=f"Total mm = (4 × {_fmt(h_mm)}) + (4 × {_fmt(l_mm)}) + (4 × {_fmt(w_mm)}) = {_fmt(total_mm)} mm.",
-        tier_3=f"Divide by 1 000 to get {_fmt(total_m)} m.",
+        tier_2=f"Evaluate Evaluate Total mm carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -205,8 +205,8 @@ def generate_subskill_22(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Convert measurements to metres first, multiply length by width, then multiply by the number of shelves.",
-        tier_2=f"One shelf is {_fmt(panel_l_cm / 100)} m × {_fmt(panel_w_cm / 100)} m = {_fmt(area_single_m2)} m².",
-        tier_3=f"Total area for {num_shelves} shelves = {_fmt(total_area_m2)} m².",
+        tier_2=f"Evaluate One shelf is {_fmt(panel_l_cm / 100)} m × {_fmt(panel_w_cm / 100)} m carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -243,7 +243,7 @@ def generate_subskill_23(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Think about how a box is built: build the bottom and sides first, then the top, and square it with the back.",
         tier_2="Base and side panels must be joined before the top panel can be installed.",
-        tier_3=f"Correct sequence: {correct_ans}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -292,7 +292,7 @@ def generate_subskill_24(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Identify the hardware item by its shape and mechanical function.",
         tier_2=f"The description corresponds to: {f_name}.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -343,8 +343,8 @@ def generate_subskill_25(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply quantity by unit rate for each material item, then add the results.",
-        tier_2=f"Timber = {_fmt_curr(timber_total)}, Screws = {_fmt_curr(screw_total)}, Varnish = {_fmt_curr(varnish_total)}.",
-        tier_3=f"Grand total = {_fmt_curr(grand_total)}.",
+        tier_2=f"Evaluate Evaluate Timber = {_fmt_curr(timber_total)}, Screws carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -405,8 +405,8 @@ def generate_subskill_26(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Test both orientations: divide board dimensions by panel dimensions and multiply the whole numbers.",
-        tier_2=f"Orientation 1 yields {total_opt1} panels ({n1_along_l} × {n1_along_w}); Orientation 2 yields {total_opt2} panels ({n2_along_l} × {n2_along_w}).",
-        tier_3=f"The maximum whole panels cut is {max_panels}.",
+        tier_2=f"Compare the integer panels along length and width in both orientations to maximise yield.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -449,6 +449,6 @@ def generate_subskill_27(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Percentage waste = (Wasted Area ÷ Total Area) × 100%.",
         tier_2=f"Subtract useful area ({_fmt(useful_area, 2)} m²) from total area ({_fmt(board_area, 2)} m²) to get waste of {_fmt(wasted_area, 2)} m².",
-        tier_3=f"({_fmt(wasted_area, 2)} ÷ {_fmt(board_area, 2)}) × 100% = {_fmt(waste_percent, 1)}%.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )

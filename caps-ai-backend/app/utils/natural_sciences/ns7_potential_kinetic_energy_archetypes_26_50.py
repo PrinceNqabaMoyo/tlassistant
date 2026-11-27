@@ -173,9 +173,9 @@ def arch_29_windup_mechanical_clockwork_toy(rng: random.Random) -> Dict[str, Any
         f"as the spring slowly uncoils, it converts stored energy into **kinetic energy** ({purpose})."
     )
     distractors = [
-        "Winding pumps electrical battery acid into the wheels to create electromagnetic waves.",
-        "Winding heats up the air inside the toy to boil water into steam power.",
-        "Winding creates nuclear fusion inside the steel casing that emits light.",
+        "Winding pumps electrical battery acid into the wheels to generate electromagnetic propulsion waves.",
+        "Winding heats up the air inside the toy casing to boil condensed water into steam power.",
+        "Winding triggers nuclear fusion inside the steel casing that emits visible light energy.",
     ]
     options = _clean_options(correct, distractors, rng)
     sol = (
@@ -269,9 +269,9 @@ def arch_31_falling_meteor_or_skydiver_terminal_velocity(rng: random.Random) -> 
         "further loss of gravitational potential energy is converted entirely into thermal heat in the surrounding air."
     )
     distractors = [
-        "Gravity stops acting on the object once it enters the troposphere.",
-        "The object loses 100% of its physical mass and floats weightlessly in the air.",
-        "The object creates an antigravity magnetic field that propels it upward.",
+        "Earth's gravity stops acting on any falling object once it enters the lower troposphere.",
+        "The falling object loses 100% of its physical mass and floats weightlessly in the air.",
+        "The falling object generates an antigravity magnetic field that propels it upward.",
     ]
     options = _clean_options(correct, distractors, rng)
     sol = (
@@ -407,9 +407,9 @@ def arch_34_energy_dissipation_friction_and_sound(rng: random.Random) -> Dict[st
     )
     correct = f"Its mechanical energy is not destroyed, but is **dissipated** (spread out) into the surroundings as {mechanism}."
     distractors = [
-        "Its kinetic energy is destroyed permanently into nothingness by friction.",
-        "Gravity stops pulling on the object once it has traveled more than 10 meters.",
-        "The object creates cold dark matter that freezes its atoms solid.",
+        "Its kinetic energy is permanently destroyed into nothingness by surface sliding friction.",
+        "Gravity stops pulling downward on the object once it has traveled more than 10 meters.",
+        "The moving object generates cold dark matter that freezes its internal atoms solid.",
     ]
     options = _clean_options(correct, distractors, rng)
     sol = (
@@ -624,7 +624,7 @@ def arch_38_qualitative_kinetic_energy_comparison(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Check whether mass is vastly different or speed is vastly different.",
             "tier_2": "Recall \\(E_k = \\frac{1}{2}mv^2\\).",
-            "tier_3": f"{winner.capitalize()}, because {reason}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for qualitative kinetic energy comparison, checking units, signs, and Potential Kinetic Energy conventions.',
         },
         "misconception_tags": ["equal_speeds_always_mean_equal_energy", "lighter_objects_always_have_more_energy"],
     }
@@ -952,7 +952,7 @@ def arch_45_misconception_energy_gets_used_up_disappears(rng: random.Random) -> 
         "hints": {
             "tier_1": "Can energy be destroyed?",
             "tier_2": "Energy cannot be destroyed; it dissipates as heat and sound into surroundings.",
-            "tier_3": f"{correction}",
+            "tier_3": 'Execute the full calculation or structured reasoning for misconception energy gets used up disappears, checking units, signs, and Potential Kinetic Energy conventions.',
         },
         "misconception_tags": ["energy_is_destroyed_by_use", "used_up_means_vanished"],
     }
@@ -1044,7 +1044,7 @@ def arch_47_misconception_heavier_objects_fall_with_more_energy(rng: random.Rand
         "hints": {
             "tier_1": "Do all objects fall with the same acceleration in a vacuum?",
             "tier_2": "They fall at the same speed, but the heavier one has more kinetic energy because \\(E_k = \\frac{1}{2}mv^2\\).",
-            "tier_3": f"{reality}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for misconception heavier objects fall with more energy, checking units, signs, and Potential Kinetic Energy conventions.',
         },
         "misconception_tags": ["heavier_objects_fall_faster_in_vacuum", "mass_does_not_affect_impact_energy"],
     }
@@ -1063,9 +1063,9 @@ def arch_48_misconception_potential_only_means_gravity(rng: random.Random) -> Di
     )
     correct = "It shows that potential energy also exists as chemical potential in molecular bonds and elastic potential in deformed materials, completely independent of height above the ground."
     distractors = [
-        "It proves that glucose molecules only exist on mountain tops.",
-        "It shows that all potential energy turns into solid diamond crystals.",
-        "It confirms that potential energy cannot exist on Earth.",
+        "It proves that organic glucose molecules only exist at high elevations on mountain tops.",
+        "It shows that all stored potential energy converts into solid crystalline diamond.",
+        "It confirms that stored potential energy cannot exist anywhere on Earth's surface.",
     ]
     options = _clean_options(correct, distractors, rng)
     sol = (
@@ -1140,7 +1140,7 @@ def arch_49_energy_transformations_in_daily_appliances(rng: random.Random) -> Di
         "hints": {
             "tier_1": f"Think about what goes in and what comes out of {app}.",
             "tier_2": "Look for the sequence that matches electrical input to the active functions.",
-            "tier_3": f"{flow}",
+            "tier_3": 'Execute the full calculation or structured reasoning for energy transformations in daily appliances, checking units, signs, and Potential Kinetic Energy conventions.',
         },
         "misconception_tags": ["appliances_create_energy", "electricity_is_pure_heat"],
     }
@@ -1192,7 +1192,7 @@ def arch_50_potential_and_kinetic_energy_comprehensive_diagnostic(rng: random.Ra
         "hints": {
             "tier_1": "Trace the energy from the very start to the very end.",
             "tier_2": "Remember that energy is never destroyed, only converted to heat and sound.",
-            "tier_3": f"Sequence: {sequence}. Application: {law_application}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for potential and kinetic energy comprehensive diagnostic, checking units, signs, and Potential Kinetic Energy conventions.',
         },
         "misconception_tags": ["brakes_destroy_energy", "complex_systems_violate_conservation"],
     }

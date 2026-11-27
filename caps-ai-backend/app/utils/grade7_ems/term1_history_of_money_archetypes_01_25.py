@@ -322,7 +322,7 @@ def _b02(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Focus on how specialisation prevents each household from producing every daily item on its own.",
             "tier_2": "Compare modern wage earners who buy factory goods against self-sufficient subsistence households.",
-            "tier_3": "Select the option linking job specialisation with the everyday use of money.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["misunderstands_modern_specialisation"],
     )
@@ -358,7 +358,7 @@ def _b03(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "First define what 'self-sufficient' means when no shops or currency exist.",
             "tier_2": "Look at the two distinct categories of needs mentioned: nutrition and household equipment.",
-            "tier_3": f"Link growing {crops[0]}/{crops[1]} and crafting {craft} directly to independent survival.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["incomplete_self_sufficiency_definition"],
         [
@@ -525,7 +525,7 @@ def _b07(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Look at why the dry Karoo and forested Knysna could not naturally produce the exact same materials.",
             "tier_2": "Relate rainfall and soil/climate to the specific product each community holds in the diagram.",
-            "tier_3": f"Explain that exchanging {qty_k} {karoo_good} for {qty_n} {knysna_good} solved local resource scarcity.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["ignores_environmental_specialisation"],
         [
@@ -557,7 +557,7 @@ def _b08(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Notice that neither physical money nor a written promise to pay later is used here.",
             "tier_2": "Remember that goods can be swapped directly for services as well as other goods.",
-            "tier_3": "Select the term describing direct moneyless exchange.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["confuses_barter_with_credit_note"],
     )
@@ -595,7 +595,7 @@ def _b09(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Recall the formal EMS term used when two traders do not both want what the other is offering.",
             "tier_2": f"Trace why {p1} cannot trade directly with {p2} even though {p2} owns {item_b}.",
-            "tier_3": f"Name 'double coincidence of wants' and explain the extra step needed through {p3}.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["cannot_identify_double_coincidence_of_wants"],
         [
@@ -688,7 +688,7 @@ def _b11(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Compute the percentage as (wanted pots / total pot value) x 100, then identify the barter flaw.",
             "tier_2": "Ask whether a live animal can be divided into small pieces while staying alive and useful.",
-            "tier_3": f"Calculate {pots_wanted}/{pots_worth} x 100 and name 'lack of divisibility'.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["ignores_indivisibility_of_barter_assets"],
         [
@@ -724,7 +724,7 @@ def _b12(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Think about what happens to fresh milk, fruit, or fish if stored without modern refrigeration.",
             "tier_2": "Connect rotting or spoilage to the inability to store value for future purchases.",
-            "tier_3": "Pick the option explaining spoilage and loss of exchange value.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["confuses_perishable_with_durable_goods"],
     )
@@ -755,7 +755,7 @@ def _b13(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "First find how many clay pots equal all the goats.",
             "tier_2": f"Multiply {goats} by {pots_per_goat}, then multiply that intermediate amount by {loaves_per_pot}.",
-            "tier_3": f"Compute {goats} x {pots_per_goat} x {loaves_per_pot} loaves.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["adds_exchange_rates_instead_of_multiplying"],
         [
@@ -880,7 +880,7 @@ def _b16(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Think about what happens when regions trade goods they have in abundance for rare foreign goods.",
             "tier_2": "Look at the diagram arrows: each region supplies what it produces best in exchange for what it lacks.",
-            "tier_3": "Choose the answer connecting regional specialisation with access to new goods.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["misses_specialisation_effect_of_trade"],
         diagram_spec=diag,
@@ -905,7 +905,7 @@ def _b17(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ask whether these objects have value on their own (intrinsic value) or are purely paper/digital promises.",
             "tier_2": "Distinguish physical trade goods adopted as money from government-issued paper fiat notes.",
-            "tier_3": "Select the option naming physical goods used directly as currency.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["confuses_commodity_with_fiat_money"],
     )
@@ -973,7 +973,7 @@ def _b19(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Imagine buying cloth with an irregular lump of silver when no denomination is stamped on it.",
             "tier_2": "How would a cautious seller verify both how heavy and how pure an unstamped metal bar is?",
-            "tier_3": "Choose the answer describing weighing on scales and checking purity at each trade.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["assumes_ingots_had_fixed_face_value"],
     )
@@ -1132,7 +1132,7 @@ def _b23(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Multiply the number of pounds by 2 to convert pounds into Rand.",
             "tier_2": "Remember that 10 shillings equals half a pound, which converts to R1.",
-            "tier_3": f"Compute ({pounds} x 2)" + (" + 1" if shillings else "") + " in Rand.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking." + (" + 1" if shillings else "") + " in Rand.",
         },
         ["halves_pounds_instead_of_doubling"],
         [
@@ -1170,7 +1170,7 @@ def _b24(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Think of the physical difficulty and danger of moving sacks full of heavy metal along roads.",
             "tier_2": "Ignore false claims about coins decomposing quickly or needing electricity.",
-            "tier_3": "Pick the option describing weight and theft danger on long journeys.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["overlooks_coin_weight_and_robbery_risk"],
     )
@@ -1195,7 +1195,7 @@ def _b25(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Notice this document is a signed written promise to pay in the future, not proof of past payment.",
             "tier_2": "Distinguish a forward promise to pay from a till receipt confirming money already handed over.",
-            "tier_3": "Select the instrument whose name literally means a written promise to pay.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["confuses_promissory_note_with_receipt"],
     )

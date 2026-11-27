@@ -1,5 +1,5 @@
 import { buildApiUrl } from '../../utils/apiBaseUrl';
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { 
     ChevronLeft, Loader2, FilePlus, AlertTriangle, Trash2, PlusCircle, 
@@ -31,6 +31,9 @@ const AssessmentGenerator = ({ db, currentUser, setView }) => {
     const [selectedTopics, setSelectedTopics] = useState(['Algebraic Expressions']);
     const [selectedSubskills, setSelectedSubskills] = useState(['Trinomial factorisation', 'Linear factorisation']);
     const [numQuestions, setNumQuestions] = useState('3');
+    const [durationMinutes, setDurationMinutes] = useState('45');
+    const [assessmentMeta, setAssessmentMeta] = useState(null);
+    const [authoritativeRegistry, setAuthoritativeRegistry] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [assessmentData, setAssessmentData] = useState(null);
@@ -60,14 +63,31 @@ const AssessmentGenerator = ({ db, currentUser, setView }) => {
         { id: 'class_11c', name: 'Grade 11C Maths Lit' },
     ];
 
-    // Available topics for selected subject & grade from authoritative taxonomy
+    useEffect(() => {
+        let active = true;
+        fetch(buildApiUrl(`/api/teacher/curriculum-registry?subject=${encodeURIComponent(subject)}&grade=${encodeURIComponent(grade)}`))
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data) => {
+                if (active && data?.registry?.[subject]?.[grade]?.length > 0) {
+                    setAuthoritativeRegistry(data.registry);
+                }
+            })
+            .catch(() => {});
+        return () => { active = false; };
+    }, [subject, grade]);
+
+    // Available topics for selected subject & grade from authoritative backend registry (or local taxonomy)
     const availableGrades = useMemo(() => {
         return Object.keys(CAPS_TOPIC_TAXONOMY[subject] || { '10': [] }).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
     }, [subject]);
 
     const availableTopics = useMemo(() => {
+        const backendTopics = authoritativeRegistry?.[subject]?.[grade];
+        if (Array.isArray(backendTopics) && backendTopics.length > 0) {
+            return backendTopics;
+        }
         return CAPS_TOPIC_TAXONOMY[subject]?.[grade] || [];
-    }, [subject, grade]);
+    }, [authoritativeRegistry, subject, grade]);
 
     // Available subskills aggregated from all currently selected topics
     const availableSubskills = useMemo(() => {
@@ -289,6 +309,7 @@ const AssessmentGenerator = ({ db, currentUser, setView }) => {
                     subject,
                     grade, 
                     num_questions: Math.max(parseInt(numQuestions, 10), 1),
+                    durationMinutes: durationMinutes ? Math.max(15, Math.min(180, parseInt(durationMinutes, 10) || 45)) : undefined,
                     assessment_format: assessmentFormat
                 }),
             });
@@ -298,7 +319,13 @@ const AssessmentGenerator = ({ db, currentUser, setView }) => {
                 throw new Error(errorData.error || 'Server error occurred.'); 
             }
             const data = await response.json();
-            setAssessmentData(data.assessment);
+            setAssessmentData(data.assessment || data.questions);
+            setAssessmentMeta({
+                total_duration_mins: data.total_duration_mins,
+                target_duration_mins: data.target_duration_mins,
+                total_marks: data.total_marks,
+                topic_coverage_breakdown: data.topic_coverage_breakdown || {},
+            });
         } catch (err) {
             clearTimeout(timeoutId);
             // High-fidelity deterministic fallback matched to the teacher's selected scope
@@ -721,8 +748,24 @@ const AssessmentGenerator = ({ db, currentUser, setView }) => {
                             </div>
                         </div>
 
-                        {/* Question Count & Feedback Options */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 border-t border-slate-100">
+                        {/* Question Count, Exact Duration Packing & Feedback Options */}
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2 border-t border-slate-100">
+                            <div>
+                                <label htmlFor="durationMinutes" className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    Target Duration (15–180 min)
+                                </label>
+                                <input
+                                    id="durationMinutes"
+                                    type="number"
+                                    min="15"
+                                    max="180"
+                                    step="5"
+                                    data-testid="input-assessment-duration"
+                                    value={durationMinutes}
+                                    onChange={e => setDurationMinutes(e.target.value)}
+                                    className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-800"
+                                />
+                            </div>
                             <div>
                                 <label htmlFor="numQuestions" className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                                     Number of Question Units

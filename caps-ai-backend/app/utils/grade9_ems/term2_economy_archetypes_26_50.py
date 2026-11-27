@@ -54,8 +54,8 @@ def _build_26_market_disequilibrium_shortage_calculation(rng: random.Random, mod
         marking_guide="2 marks for Qd - Qs; 2 marks for upward price mechanism.",
         hints={
             "tier_1": "At a low price, buyers want more than firms offer.",
-            "tier_2": f"Compute Qd - Qs = {qd_low} - {qs_low}.",
-            "tier_3": ans,
+            "tier_2": f"Evaluate Compute Qd - Qs carefully and verify the Rand amount.",
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["subtracts_qd_from_qs_and_calls_negative_value_a_surplus"],
         diagram_spec=diagram,
@@ -90,7 +90,7 @@ def _build_27_price_adjustment_mechanism_to_equilibrium(rng: random.Random, mode
         hints={
             "tier_1": "First identify whether there is unsold surplus or unfilled queues (shortage).",
             "tier_2": "Surpluses push prices down; shortages push prices up.",
-            "tier_3": chain,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["thinks_surplus_pushes_prices_upward"],
         options=[chain] + distractors,
@@ -139,7 +139,7 @@ def _build_28_movement_along_vs_curve_shift_classification(rng: random.Random, m
         hints={
             "tier_1": "Ask: Did the good's own price change, or did an external factor change?",
             "tier_2": "External buyer factors shift D; external producer cost/weather factors shift S.",
-            "tier_3": md_table,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["treats_own_price_change_as_curve_shift"],
         table_payload={
@@ -203,7 +203,7 @@ def _build_29_demand_increase_shift_right_svg(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Compare coordinates of E1 against E0.",
             "tier_2": "A rightward demand shift increases BOTH Pe and Qe.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["thinks_demand_increase_lowers_equilibrium_price"],
         diagram_spec=diagram,
@@ -265,7 +265,7 @@ def _build_30_demand_decrease_shift_left_svg(rng: random.Random, mode: str) -> D
         hints={
             "tier_1": "Multiply P * Q at E0 and E1 separately.",
             "tier_2": "A leftward demand shift decreases both price and quantity.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["subtracts_prices_before_multiplying_quantities"],
         diagram_spec=diagram,
@@ -319,7 +319,7 @@ def _build_31_supply_increase_shift_right_svg(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Track coordinates moving from E0 to E1 along unchanged D.",
             "tier_2": "Rightward S lowers Pe and increases Qe.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["thinks_supply_increase_raises_market_price"],
         diagram_spec=diagram,
@@ -374,7 +374,7 @@ def _build_32_supply_decrease_shift_left_svg(rng: random.Random, mode: str) -> D
         hints={
             "tier_1": "Divide price increase by original equilibrium price E0 * 100.",
             "tier_2": "Leftward S shrinks available output and raises price.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["reverses_new_and_old_price_in_percentage_change"],
         diagram_spec=diagram,
@@ -414,7 +414,7 @@ def _build_33_agricultural_drought_maize_price_shock(rng: random.Random, mode: s
         hints={
             "tier_1": "Weather directly hits crop production (supply side).",
             "tier_2": f"Multiply price increase per bag by {bags_yr} bags.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["shifts_demand_curve_on_harvest_failure"],
     )
@@ -456,7 +456,7 @@ def _build_34_seasonal_demand_spike_retail_effect(rng: random.Random, mode: str)
         hints={
             "tier_1": "Seasonal urgency comes from the buyer/consumer side.",
             "tier_2": "A rightward Demand shift raises both Pe and Qe.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["shifts_supply_rightward_for_seasonal_shopping_rush"],
     )
@@ -498,8 +498,8 @@ def _build_35_total_market_revenue_comparison_across_prices(rng: random.Random, 
         marking_guide="2 marks for both revenues; 2 marks for explaining short-side exchange rule.",
         hints={
             "tier_1": "At a high price with excess supply, the lower number (Qd) limits how many units actually sell.",
-            "tier_2": f"Multiply R{p_hi} by Qd={qd_hi}, NOT by Qs.",
-            "tier_3": ans,
+            "tier_2": f"Evaluate Multiply R{p_hi} by Qd carefully and verify the Rand amount.",
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["multiplies_high_price_by_quantity_supplied_even_though_unsold"],
     )
@@ -541,7 +541,7 @@ def _build_36_linear_demand_equation_evaluation(rng: random.Random, mode: str) -
         hints={
             "tier_1": f"Substitute P={p1} and P={p2} into {a} - {b}P.",
             "tier_2": "Notice the minus sign confirms that higher prices yield smaller Qd.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["adds_bP_instead_of_subtracting"],
     )
@@ -583,7 +583,7 @@ def _build_37_linear_supply_equation_evaluation(rng: random.Random, mode: str) -
         hints={
             "tier_1": f"Substitute P={p1} and P={p2} into {c} + {d}P.",
             "tier_2": "Positive +dP reflects direct price-quantity response.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["interprets_plus_slope_as_excess_demand"],
     )
@@ -621,7 +621,7 @@ def _build_38_interpreting_slope_price_sensitivity(rng: random.Random, mode: str
         hints={
             "tier_1": f"Compare {drop_luxury}% against {drop_essential}% for the same {pct_p}% price rise.",
             "tier_2": "Think about whether households can survive without insulin vs movie popcorn.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["thinks_essentials_drop_more_than_luxuries_when_prices_rise"],
     )
@@ -661,7 +661,7 @@ def _build_39_price_ceiling_maximum_price_shortage(rng: random.Random, mode: str
         hints={
             "tier_1": "Subtract Qs from Qd at the regulated ceiling price.",
             "tier_2": "Ask how buyers react when supply is legally blocked from catching up to demand.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["thinks_price_ceilings_create_surpluses"],
     )
@@ -701,7 +701,7 @@ def _build_40_price_floor_minimum_price_surplus(rng: random.Random, mode: str) -
         hints={
             "tier_1": "Subtract Qd from Qs at the floor price.",
             "tier_2": "Legal minimum prices stop prices from falling to equilibrium.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["labels_price_floor_excess_as_shortage"],
     )
@@ -761,7 +761,7 @@ def _build_41_constructing_market_schedule_from_word_problem(rng: random.Random,
         hints={
             "tier_1": f"Step price by +R{step_p} on each row.",
             "tier_2": f"Subtract {step_q} down the Qd column; add {step_q} down the Qs column.",
-            "tier_3": md_table,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["adds_instead_of_subtracts_along_demand_column"],
         table_payload={
@@ -802,7 +802,7 @@ def _build_42_simultaneous_demand_supply_shift_direction(rng: random.Random, mod
         hints={
             "tier_1": "Check whether the two shifts push P in the same direction or opposite directions, then do the same for Q.",
             "tier_2": "When both shifts push one variable the same way, its direction is certain.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["assumes_both_price_and_quantity_are_always_unambiguous_under_dual_shifts"],
         options=[ans] + distractors,
@@ -858,7 +858,7 @@ def _build_43_keyring_market_reading_exam_case(rng: random.Random, mode: str) ->
         hints={
             "tier_1": "Read the vertical label for Y-axis and horizontal label for X-axis.",
             "tier_2": f"Locate R{ask_p} on Price axis and follow across to D; find crossing point E for Pe & Qe.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["swaps_x_and_y_axes"],
         diagram_spec=diagram,
@@ -904,7 +904,7 @@ def _build_44_number_of_buyers_market_demand_sum(rng: random.Random, mode: str) 
         hints={
             "tier_1": "Multiply individual household quantity by the total number of households.",
             "tier_2": "More buyers increase market demand at every price (rightward shift).",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["averages_individual_demand_instead_of_summing"],
     )
@@ -948,7 +948,7 @@ def _build_45_number_of_sellers_market_supply_sum(rng: random.Random, mode: str)
         hints={
             "tier_1": f"Multiply per-pottery supply by {firms_n}.",
             "tier_2": "Fewer sellers reduce supply -> leftward shift.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["claims_closing_firms_shift_supply_right"],
     )
@@ -988,7 +988,7 @@ def _build_46_consumers_substituting_to_cheaper_alternatives(rng: random.Random,
         hints={
             "tier_1": "Think of both rival products AND how far a shopper's R500 note stretches.",
             "tier_2": "Cover substitution + purchasing-power erosion.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["ignores_substitution_when_explaining_law_of_demand"],
     )
@@ -1029,7 +1029,7 @@ def _build_47_profit_incentive_behind_law_of_supply(rng: random.Random, mode: st
         hints={
             "tier_1": "Subtract production cost from both selling prices.",
             "tier_2": "Profit motive encourages producers to allocate more resources when price rises.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["assumes_higher_price_raises_firm_costs_equally"],
     )
@@ -1058,7 +1058,7 @@ def _build_48_diagnosing_graph_reading_and_axis_errors(rng: random.Random, mode:
         hints={
             "tier_1": "Check axis conventions, own-price vs non-price rules, or Qd vs Qs inequality.",
             "tier_2": "State the opposite accurate rule cleanly.",
-            "tier_3": correction,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["repeats_erroneous_student_statement"],
     )
@@ -1104,7 +1104,7 @@ def _build_49_complete_disequilibrium_and_shift_table(rng: random.Random, mode: 
         hints={
             "tier_1": "Demand shifts move Pe and Qe in the same direction; Supply shifts move Pe and Qe in opposite directions.",
             "tier_2": "Verify whether the shock affects consumers (D) or producer costs/tech (S).",
-            "tier_3": md_table,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["moves_price_and_quantity_same_way_under_supply_shift"],
         table_payload={
@@ -1161,7 +1161,7 @@ def _build_50_comprehensive_price_theory_market_synthesis(rng: random.Random, mo
         hints={
             "tier_1": "Equate Qd and Qs first, then substitute Pe to find Qe.",
             "tier_2": f"Check Qd and Qs at R{p_hi} separately to find Surplus = Qs - Qd.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["fails_to_distinguish_disequilibrium_from_shift"],
         duration_mins=7,

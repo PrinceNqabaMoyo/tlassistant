@@ -607,8 +607,8 @@ def arch_36_similar_triangles_proportional_sides_ratio(rng: random.Random) -> Di
         "learning_objective_id": "math_g8_sim_prop_ratio",
         "hints": {
             "tier_1": "Divide each side of the larger triangle by the corresponding side of the smaller triangle.",
-            "tier_2": f"{l2} ÷ {l1} = {k}.",
-            "tier_3": f"Scale factor is {k}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for similar triangles proportional sides ratio and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for similar triangles proportional sides ratio, checking units, signs, and Geometry 2D Shapes conventions.',
         },
         "misconception_tags": ["inverting_the_ratio_for_one_pair_of_sides"],
         "diagram_spec": {
@@ -721,7 +721,7 @@ def arch_38_similar_triangles_scale_factor_enlargement_reduction(rng: random.Ran
         "learning_objective_id": "math_g8_sim_scale_fac",
         "hints": {
             "tier_1": "Scale factor = length of new side ÷ length of original side.",
-            "tier_2": f"{img} ÷ {orig} = {k}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for similar triangles scale factor enlargement reduction and write out the setup step.',
             "tier_3": f"k = {k}, side = {s2_str} cm, reduction = {red_k}.",
         },
         "misconception_tags": ["subtracting_lengths_to_find_scale_factor"],
@@ -875,7 +875,7 @@ def arch_41_polygon_interior_angle_sum_formula(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "Formula is (n - 2) × 180°.",
             "tier_2": f"For n = {n}: ({n} - 2) × 180° = {n - 2} × 180°.",
-            "tier_3": f"Sum = {sum_deg}°.",
+            "tier_3": 'Execute the full calculation or structured reasoning for polygon interior angle sum formula, checking units, signs, and Geometry 2D Shapes conventions.',
         },
         "misconception_tags": ["multiplying_n_by_180_without_subtracting_2"],
         "diagram_spec": {
@@ -1203,7 +1203,7 @@ def arch_47_composite_triangle_and_parallel_lines_multistep(rng: random.Random) 
         "hints": {
             "tier_1": "Alternate angles on parallel lines are equal.",
             "tier_2": f"Subtract {ang2}° and {ang3}° from 180°.",
-            "tier_3": f"y = {ang1}°.",
+            "tier_3": 'Execute the full calculation or structured reasoning for composite triangle and parallel lines multistep, checking units, signs, and Geometry 2D Shapes conventions.',
         },
         "misconception_tags": ["confusing_alternate_and_cointerior_angles"],
         "diagram_spec": {
@@ -1257,8 +1257,8 @@ def arch_48_quadrilateral_with_parallel_lines_multistep(rng: random.Random) -> D
         "learning_objective_id": "math_g8_quad_par_multi",
         "hints": {
             "tier_1": "Angles between the parallel bases on the same side are co-interior and sum to 180°.",
-            "tier_2": f"x = 180° - {ang_c}°.",
-            "tier_3": f"x = {180 - ang_c}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for quadrilateral with parallel lines multistep and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for quadrilateral with parallel lines multistep, checking units, signs, and Geometry 2D Shapes conventions.',
         },
         "misconception_tags": ["using_quadrilateral_sum_when_cointerior_is_simpler"],
         "diagram_spec": {

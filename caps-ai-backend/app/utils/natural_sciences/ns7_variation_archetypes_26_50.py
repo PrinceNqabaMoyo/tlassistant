@@ -54,7 +54,7 @@ def arch_26_survival_value_of_variation_environmental_change(rng: random.Random)
         "hints": {
             "tier_1": "Think about what happens if every organism is identical when a lethal virus arrives.",
             "tier_2": "If all are identical, all die. If there is variation, resistant individuals survive.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for survival value of variation environmental change, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["variation_survival_misconception"],
     }
@@ -99,7 +99,7 @@ def arch_27_natural_selection_concept_and_mechanism(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Recall the order: more offspring born than resources, natural differences exist, only adapted survive.",
             "tier_2": "Overproduction leads to competition, where naturally adapted variants survive and reproduce.",
-            "tier_3": f"The correct sequence is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for natural selection concept and mechanism, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["natural_selection_stages_misconception"],
     }
@@ -166,7 +166,7 @@ def arch_28_peppered_moth_pre_industrial_lichen_camouflage(rng: random.Random) -
         "hints": {
             "tier_1": "Which moth blends into pale lichen on a tree trunk?",
             "tier_2": "Pale moths camouflage against pale lichens, avoiding bird predation.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for peppered moth pre industrial lichen camouflage, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["peppered_moth_camouflage_misconception"],
     }
@@ -211,7 +211,7 @@ def arch_29_peppered_moth_industrial_melanism_sooty_bark(rng: random.Random) -> 
         "hints": {
             "tier_1": "Did soot stain individual moths, or did birds eat the conspicuous ones?",
             "tier_2": "Birds ate pale moths that no longer matched the sooty trees, leaving dark moths to reproduce.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for peppered moth industrial melanism sooty bark, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["lamarckian_staining_misconception"],
     }
@@ -257,7 +257,7 @@ def arch_30_peppered_moth_clean_air_act_recovery(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "What happened to tree colour when the air became clean again?",
             "tier_2": "Trees became pale again, so pale moths had the survival advantage once more.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for peppered moth clean air act recovery, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["evolution_directionality_misconception"],
     }
@@ -283,9 +283,9 @@ def arch_31_antibiotic_resistance_as_natural_selection(rng: random.Random) -> Di
     )
     options = [
         correct,
-        f"The antibiotic changed into sugar and fed the bacteria so they grew much larger.",
-        f"The bacteria learned to love {antibiotic} and taught other bacteria how to drink it.",
-        f"The patient's immune system turned into bacteria to fight off the antibiotic.",
+        f"The antibiotic chemically broke down into glucose sugar and fed the bacteria so they grew much larger.",
+        f"The bacteria consciously learned to metabolize {antibiotic} and taught neighbouring bacteria how to digest it.",
+        f"The patient's own immune cells transformed into pathogenic bacteria to neutralize the {antibiotic} dose.",
     ]
     rng.shuffle(options)
     sol = (
@@ -310,7 +310,7 @@ def arch_31_antibiotic_resistance_as_natural_selection(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Which bacteria survive when an antibiotic dose is cut short?",
             "tier_2": "The naturally resistant bacteria survive, reproduce, and pass resistance genes to offspring.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for antibiotic resistance as natural selection, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["antibiotic_resistance_misconception"],
     }
@@ -363,7 +363,7 @@ def arch_32_pesticide_resistance_in_crop_pests(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "Did the chemical cause the insects to become immune intentionally, or did resistant ones survive?",
             "tier_2": "Resistant individuals already existed by chance and survived to produce the next generations.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for pesticide resistance in crop pests, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["pesticide_resistance_misconception"],
     }
@@ -414,7 +414,7 @@ def arch_33_predation_pressure_driving_cryptic_camouflage(rng: random.Random) ->
         "hints": {
             "tier_1": "Which prey animals get eaten first by hunting birds or carnivores?",
             "tier_2": "Those that do not blend in get eaten; camouflaged variants survive to reproduce.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for predation pressure driving cryptic camouflage, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["predation_camouflage_misconception"],
     }
@@ -461,7 +461,7 @@ def arch_34_sexual_selection_display_variation_peacock(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Which term describes selection based on mate attraction and reproductive competition?",
             "tier_2": "Selection driven by female mate choice is known as sexual selection.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for sexual selection display variation peacock, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["sexual_selection_concept_misconception"],
     }
@@ -513,7 +513,7 @@ def arch_35_drought_resistance_variation_in_wild_acacias(rng: random.Random) -> 
         "hints": {
             "tier_1": "Which trees survive when rain does not fall for years?",
             "tier_2": "Deep-rooted trees survive, reproduce, and pass on their deep-root genes.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for drought resistance variation in wild acacias, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["plant_drought_adaptation_misconception"],
     }
@@ -565,7 +565,7 @@ def arch_36_disease_resistance_variation_in_indigenous_crops(rng: random.Random)
         "hints": {
             "tier_1": "What happens to a field where all plants are identical clones when a disease strikes?",
             "tier_2": "Genetic diversity ensures some resistant plants survive, preventing total starvation.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for disease resistance variation in indigenous crops, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["crop_diversity_food_security_misconception"],
     }
@@ -617,7 +617,7 @@ def arch_37_sickle_cell_trait_and_malaria_resistance_in_africa(rng: random.Rando
         "hints": {
             "tier_1": "What disease does the sickle cell trait provide protection against?",
             "tier_2": "Carriers have resistance against malaria, so natural selection maintains the gene.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for sickle cell trait and malaria resistance in africa, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["sickle_cell_malaria_misconception"],
     }
@@ -668,7 +668,7 @@ def arch_38_human_skin_pigmentation_clinal_variation_uv(rng: random.Random) -> D
         "hints": {
             "tier_1": "What essential vitamin requires sunlight, and what nutrient is broken down by strong UV?",
             "tier_2": "Melanin balances protection of folate with synthesis of Vitamin D.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human skin pigmentation clinal variation uv, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["skin_pigmentation_adaptation_misconception"],
     }
@@ -716,7 +716,7 @@ def arch_39_lactose_tolerance_variation_pastoral_populations(rng: random.Random)
         "hints": {
             "tier_1": "How did farming and herding cattle change human diet and natural selection?",
             "tier_2": "Cattle herding provided milk, giving lactase-persistent individuals a survival advantage.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for lactose tolerance variation pastoral populations, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["lactase_persistence_evolution_misconception"],
     }
@@ -758,7 +758,7 @@ def arch_40_genetic_mutation_as_ultimate_source_of_new_variation(rng: random.Ran
         "hints": {
             "tier_1": "What process changes the base letters of DNA to create a new gene variant?",
             "tier_2": "Spontaneous DNA mutations are the only source of brand new alleles.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for genetic mutation as ultimate source of new variation, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["mutation_source_variation_misconception"],
     }
@@ -807,7 +807,7 @@ def arch_41_meiosis_and_crossing_over_generating_variation(rng: random.Random) -
         "hints": {
             "tier_1": "Read the description carefully: homologous chromosomes exchange segments.",
             "tier_2": "Exchange of chromosome parts during prophase I is called crossing over.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for meiosis and crossing over generating variation, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["meiosis_variation_mechanism_misconception"],
     }
@@ -854,7 +854,7 @@ def arch_42_identical_twins_vs_fraternal_twins_variation(rng: random.Random) -> 
         "hints": {
             "tier_1": "If identical twins have the exact same genes, why do they look slightly different?",
             "tier_2": "Environmental factors like diet, exercise, and sun exposure create phenotypic differences.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for identical twins vs fraternal twins variation, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["twin_genetics_environment_misconception"],
     }
@@ -903,9 +903,9 @@ def arch_43_selective_breeding_artificial_selection_in_crops(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "hints": {
-            "tier_1": "Who does the selecting in artificial selection: nature or humans?",
-            "tier_2": "When humans choose desirable traits to breed, it is called artificial selection or selective breeding.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_1": "Notice who decided which ancestral mustard plants were propagated across generations: nature or human farmers?",
+            "tier_2": "Contrast human-directed trait propagation in agriculture against natural environmental filtering in the wild.",
+            "tier_3": "Rule out wild predation, radioactive decay, and osmosis; identify the human-controlled breeding method used to cultivate desired plant traits.",
         },
         "misconception_tags": ["artificial_selection_concept_misconception"],
     }
@@ -956,7 +956,7 @@ def arch_44_selective_breeding_artificial_selection_in_animals(rng: random.Rando
         "hints": {
             "tier_1": "Who decides which individuals reproduce in artificial selection?",
             "tier_2": "Humans select traits in artificial selection, whereas the environment selects in natural selection.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for selective breeding artificial selection in animals, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["artificial_vs_natural_selection_misconception"],
     }
@@ -1007,7 +1007,7 @@ def arch_45_biodiversity_loss_through_artificial_monocultures(rng: random.Random
         "hints": {
             "tier_1": "What happens when all plants in a field are genetically identical and a deadly disease arrives?",
             "tier_2": "Because there is zero variation, none have resistance and all die.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for biodiversity loss through artificial monocultures, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["monoculture_vulnerability_misconception"],
     }
@@ -1100,7 +1100,7 @@ def arch_46_frequency_distribution_histogram_interpretation(rng: random.Random) 
         "hints": {
             "tier_1": "Which bar is the tallest in the frequency distribution?",
             "tier_2": "The tallest bar corresponds to 150-159 cm.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for frequency distribution histogram interpretation, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["histogram_interpretation_misconception"],
     }
@@ -1152,7 +1152,7 @@ def arch_47_normal_distribution_bell_curve_properties(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Where do most individuals lie on a normal bell curve: in the middle or at the extremes?",
             "tier_2": "Most individuals cluster around the central mean, with few at the extreme tails.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for normal distribution bell curve properties, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["normal_distribution_properties_misconception"],
     }
@@ -1200,7 +1200,7 @@ def arch_48_distinguishing_species_variation_vs_inter_species_differences(rng: r
         "hints": {
             "tier_1": "Do these organisms belong to the same species or two different species?",
             "tier_2": "Check if they can interbreed to produce fertile offspring.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for distinguishing species variation vs inter species differences, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["intra_vs_inter_specific_variation_misconception"],
     }
@@ -1252,7 +1252,7 @@ def arch_49_cloning_and_lack_of_variation_vulnerabilities(rng: random.Random) ->
         "hints": {
             "tier_1": "If all plants have identical genes, can any of them have a special resistance gene?",
             "tier_2": "No, because there is no variation; if one gets infected, all get infected.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cloning and lack of variation vulnerabilities, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["cloning_vulnerability_misconception"],
     }
@@ -1300,7 +1300,7 @@ def arch_50_synthetic_case_study_conservation_genetics_cheetah(rng: random.Rando
         "hints": {
             "tier_1": "What happens to an animal population when immune genes are almost identical across all individuals?",
             "tier_2": "A single disease can kill the entire population, and inbreeding lowers fertility.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for synthetic case study conservation genetics cheetah, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["conservation_bottleneck_misconception"],
     }

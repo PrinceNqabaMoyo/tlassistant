@@ -134,3 +134,33 @@ def generate(
         questions.append(q)
 
     return questions
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['02_failure_of_classical_wave_theory', '16_effect_of_doubling_frequency_on_kinetic_energy', '19_instantaneous_emission_no_time_lag', '21_stopping_potential_definition_and_principle', '31_effect_of_doubling_intensity_on_iv_curve', '32_effect_of_increasing_frequency_on_iv_curve', '33_kinetic_energy_vs_frequency_graph_planck_gradient', '34_kinetic_energy_vs_frequency_graph_work_function_intercept', '37_continuous_spectrum_definition_and_origin', '40_atomic_spectral_fingerprinting', '41_fraunhofer_lines_solar_absorption_spectrum', '42_discrete_energy_levels_in_atoms', '45_electron_excitation_energy_absorption', '46_atomic_ionization_energy', '47_hydrogen_emission_series_balmer_lyman_paschen', '48_wave_particle_duality_of_light'])
+_AUTO1_DOMAIN = 'Physical Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

@@ -224,7 +224,7 @@ def arch_30_hydrochloric_acid_plus_sodium_carbonate_balanced_equation(rng: rando
         rng, "30", "30_hydrochloric_acid_plus_sodium_carbonate_balanced_equation", prompt, correct, sol, 3, "short_answer",
         ["na2co3_leaves_one_nacl_unbalanced_error"],
         "Notice the subscript 2 in Na2CO3 means two sodium atoms enter the reaction.",
-        "2 Na -> 2 NaCl -> requires 2 HCl -> gives 2HCl + Na2CO3 -> 2NaCl + H2O + CO2.",
+        'Recall the governing rule, relationship, or classification for reactions acids bases and write out the setup step.',
         correct,
     )
 
@@ -302,7 +302,7 @@ def arch_33_comparing_gas_evolution_oxides_hydroxides_vs_carbonates(rng: random.
         ["metal_hydroxides_bubble_with_acid_myth"],
         "Ask yourself which functional group supplies carbon (C) to form CO2.",
         "Only carbonates (CO3) contain carbon to liberate CO2 gas with acids.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions acids bases, checking units, signs, and Reactions Acids Bases conventions.', options=options,
     )
 
 
@@ -401,7 +401,7 @@ def arch_37_sulfuric_acid_neutralisation_with_metal_bases(rng: random.Random) ->
         rng, "37", "37_sulfuric_acid_neutralisation_with_metal_bases", prompt, correct, sol, 3, "short_answer",
         ["h2so4_wrong_stoichiometry_error"],
         "Keep the SO4 sulfate ion intact as a single unit while counting atoms.",
-        f"Check H and metal counts to confirm: {eq}.",
+        'Recall the governing rule, relationship, or classification for reactions acids bases and write out the setup step.',
         correct,
     )
 
@@ -488,7 +488,7 @@ def arch_41_acid_mine_drainage_treatment_in_south_africa(rng: random.Random) -> 
     ])
     prompt = (
         f"Old mine workings in the **{basin}** release **acid mine drainage (AMD)** containing dissolved sulfuric acid at **pH {ph_val}**, threatening downstream rivers.\n\n"
-        "1. Explain chemically how environmental engineers pre-treat AMD water using powdered **limestone ($\\text{{CaCO}}_3$)** or **lime ($\\text{{Ca(OH)}}_2$)** before release [2].\n"
+        "1. Explain chemically how environmental engineers pre-treat AMD water using powdered **limestone ($\\text{CaCO}_3$)** or **lime ($\\text{Ca(OH)}_2$)** before release [2].\n"
         "2. Why must engineers avoid adding a massive excess of concentrated sodium hydroxide instead? [1]"
     )
     correct = "Lime neutralises the sulfuric acid in AMD, raising river pH towards 7 and precipitating toxic metals; Excess NaOH would overshoot pH above 7 creating caustic alkaline river pollution"
@@ -592,7 +592,7 @@ def arch_45_corrosive_laboratory_acids_vs_strong_alkalis_handling(rng: random.Ra
         ["bases_are_never_corrosive_myth"],
         "Evaluate whether danger applies only to low pH or to BOTH extremes of the pH scale.",
         "Extreme pH (<2 and >12) are both strongly corrosive -> wear goggles.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions acids bases, checking units, signs, and Reactions Acids Bases conventions.', options=options,
     )
 
 
@@ -618,7 +618,7 @@ def arch_46_red_cabbage_or_litmus_vs_universal_indicator_titration(rng: random.R
         ["litmus_measures_exact_ph_number_myth"],
         "Compare narrow two-state indicators with full-spectrum pH indicators.",
         "Universal indicator shows distinct colours across pH 0 to 14.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions acids bases, checking units, signs, and Reactions Acids Bases conventions.', options=options,
     )
 
 

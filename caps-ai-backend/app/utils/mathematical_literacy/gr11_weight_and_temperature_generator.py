@@ -122,7 +122,7 @@ def _subskill_1(r: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Square the height first before dividing into the mass.",
             "tier_2": f"Calculate ({height})^2, then divide {mass} by that result.",
-            "tier_3": f"{correct}."
+            "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."
         }
     }
 
@@ -158,8 +158,8 @@ def _subskill_2(r: random.Random) -> Dict[str, Any]:
         "explanation": expl,
         "hints": {
             "tier_1": "Divide height in cm by 100 to get height in metres.",
-            "tier_2": f"{height_cm} cm = {height_m} m. Now calculate {mass} / ({height_m})^2.",
-            "tier_3": f"{correct}."
+            "tier_2": f"Evaluate {height_cm} cm carefully and check the units.",
+            "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."
         }
     }
 
@@ -199,8 +199,8 @@ def _subskill_3(r: random.Random) -> Dict[str, Any]:
         "explanation": expl,
         "hints": {
             "tier_1": f"Check which boundary interval {_fmt_num(bmi, 1)} falls into.",
-            "tier_2": "Underweight < 18,5; Normal 18,5-24,9; Overweight 25,0-29,9; Obese >= 30,0.",
-            "tier_3": f"{category}."
+            "tier_2": "Evaluate Underweight < 18,5; Normal 18,5-24,9; Overweight 25,0-29,9; Obese > carefully and check the units.",
+            "tier_3": "Double-check your formula substitution, unit conversions, and rounding to two decimal places."
         }
     }
 
@@ -238,8 +238,8 @@ def _subskill_4(r: random.Random) -> Dict[str, Any]:
         "explanation": expl,
         "hints": {
             "tier_1": "First find the target mass using Target Mass = 24,9 × height².",
-            "tier_2": f"Target mass = 24,9 × {height}^2 = {target_mass} kg. Subtract from current mass {mass} kg.",
-            "tier_3": f"{correct}."
+            "tier_2": f"Evaluate Target mass = 24,9 × {height}^2 carefully and check the units.",
+            "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."
         }
     }
 
@@ -275,8 +275,8 @@ def _subskill_5(r: random.Random) -> Dict[str, Any]:
         "explanation": expl,
         "hints": {
             "tier_1": "Multiply 24,9 by the square of the height.",
-            "tier_2": f"24,9 × ({height})^2.",
-            "tier_3": f"{correct}."
+            "tier_2": f"Compute the step 24,9 × ({height})^2 carefully and check units.",
+            "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."
         }
     }
 
@@ -312,8 +312,8 @@ def _subskill_6(r: random.Random) -> Dict[str, Any]:
         "explanation": expl,
         "hints": {
             "tier_1": "Multiply 18,5 by height squared.",
-            "tier_2": f"18,5 × ({height})^2 = {min_mass}.",
-            "tier_3": f"{correct}."
+            "tier_2": f"Evaluate 18,5 × ({height})^2 carefully and check the units.",
+            "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."
         }
     }
 
@@ -349,8 +349,8 @@ def _subskill_7(r: random.Random) -> Dict[str, Any]:
         "explanation": expl,
         "hints": {
             "tier_1": "Divide mass by BMI, then take the square root of the answer.",
-            "tier_2": f"Height = sqrt({mass} / {bmi}).",
-            "tier_3": f"{correct}."
+            "tier_2": f"Evaluate Height carefully and check the units.",
+            "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."
         }
     }
 
@@ -388,8 +388,8 @@ def _subskill_8(r: random.Random) -> Dict[str, Any]:
         "explanation": expl,
         "hints": {
             "tier_1": "Subtract the smaller BMI from the larger BMI.",
-            "tier_2": f"{bmi2} - {bmi1} = {diff}.",
-            "tier_3": f"{correct}."
+            "tier_2": f"Compute the step {bmi2} - {bmi1} = {diff} carefully and check units.",
+            "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."
         }
     }
 
@@ -421,7 +421,7 @@ def _subskill_9(r: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Identify safe, evidence-based lifestyle changes.",
             "tier_2": "Gradual diet improvement and structured physical activity.",
-            "tier_3": f"{correct}."
+            "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."
         }
     }
 
@@ -459,7 +459,7 @@ def _subskill_10(r: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Calculate mass to lose divided by original mass, then multiply by 100.",
             "tier_2": f"({current_mass} - {target_mass}) / {current_mass} * 100.",
-            "tier_3": f"{correct}."
+            "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."
         }
     }
 
@@ -499,7 +499,7 @@ def _subskill_11(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Look at the row for {age_months} months.", "tier_2": "Read the Recorded Weight column.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Look at the row for {age_months} months.", "tier_2": "Read the Recorded Weight column.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_12(r: random.Random) -> Dict[str, Any]:
@@ -524,7 +524,7 @@ def _subskill_12(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Compare {actual} kg with {median} kg.", "tier_2": f"{actual} vs {median}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Compare {actual} kg with {median} kg.", "tier_2": f"Compute the step {actual} vs {median} carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_13(r: random.Random) -> Dict[str, Any]:
@@ -550,7 +550,7 @@ def _subskill_13(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Points below the 3rd percentile curve indicate insufficient weight gain.", "tier_2": "Underweight / nutritional risk.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Points below the 3rd percentile curve indicate insufficient weight gain.", "tier_2": "Underweight / nutritional risk.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_14(r: random.Random) -> Dict[str, Any]:
@@ -576,7 +576,7 @@ def _subskill_14(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "A flat growth curve means no weight has been gained over time.", "tier_2": "Weight faltering / growth plateau.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "A flat growth curve means no weight has been gained over time.", "tier_2": "Weight faltering / growth plateau.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_15(r: random.Random) -> Dict[str, Any]:
@@ -611,7 +611,7 @@ def _subskill_15(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Subtract month 3 weight from month 9 weight, then divide by 6.", "tier_2": f"({wt2} - {wt1}) / 6.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Subtract month 3 weight from month 9 weight, then divide by 6.", "tier_2": f"Compute the step ({wt2} - {wt1}) / 6 carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_16(r: random.Random) -> Dict[str, Any]:
@@ -645,7 +645,7 @@ def _subskill_16(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Subtract {actual_wt} from {median_wt}, then divide by {median_wt} and multiply by 100.", "tier_2": f"({deficit} / 10) * 100.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Subtract {actual_wt} from {median_wt}, then divide by {median_wt} and multiply by 100.", "tier_2": f"Compute the step ({deficit} / 10) * 100 carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_17(r: random.Random) -> Dict[str, Any]:
@@ -672,7 +672,7 @@ def _subskill_17(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Compare {length} cm to the 71,0 cm cutoff.", "tier_2": "Check if it is below 71,0 cm.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Compare {length} cm to the 71,0 cm cutoff.", "tier_2": "Check if it is below 71,0 cm.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_18(r: random.Random) -> Dict[str, Any]:
@@ -703,7 +703,7 @@ def _subskill_18(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Compare the recorded value against the minimum and maximum reference values.", "tier_2": "42,5 <= 44,5 <= 47,0.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Compare the recorded value against the minimum and maximum reference values.", "tier_2": "Compute the step 42,5 <= 44,5 <= 47,0 carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 # ----------------------------------------------------------------------------
@@ -738,7 +738,7 @@ def _subskill_19(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply the patient's weight by the mg/kg rate.", "tier_2": f"{mass} × {rate}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply the patient's weight by the mg/kg rate.", "tier_2": f"Compute the step {mass} × {rate} carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_20(r: random.Random) -> Dict[str, Any]:
@@ -769,7 +769,7 @@ def _subskill_20(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Divide total daily mg by the number of doses per day.", "tier_2": f"{total_daily_mg} / {doses_per_day}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Divide total daily mg by the number of doses per day.", "tier_2": f"Compute {total_daily_mg} / {doses_per_day} carefully and verify the final units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_21(r: random.Random) -> Dict[str, Any]:
@@ -802,7 +802,7 @@ def _subskill_21(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Divide {dose_mg} by {conc_mg}, then multiply by 5 ml.", "tier_2": f"({dose_mg} / {conc_mg}) * 5.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Divide {dose_mg} by {conc_mg}, then multiply by 5 ml.", "tier_2": f"({dose_mg} / {conc_mg}) * 5.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_22(r: random.Random) -> Dict[str, Any]:
@@ -836,7 +836,7 @@ def _subskill_22(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply dose per administration by doses per day by number of days.", "tier_2": f"{dose_ml} × {doses_per_day} × {days}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply dose per administration by doses per day by number of days.", "tier_2": f"Compute {dose_ml} × {doses_per_day} × {days} carefully and verify the final units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_23(r: random.Random) -> Dict[str, Any]:
@@ -868,7 +868,7 @@ def _subskill_23(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Divide total ml needed by bottle size and round UP to next whole bottle.", "tier_2": f"{total_ml_needed} / 100 = {total_ml_needed/100:.1f} -> Round up.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Divide total ml needed by bottle size and round UP to next whole bottle.", "tier_2": f"Evaluate {total_ml_needed} / 100 carefully and check the units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_24(r: random.Random) -> Dict[str, Any]:
@@ -899,7 +899,7 @@ def _subskill_24(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply body mass in kg by 15 mg.", "tier_2": f"{mass} × 15.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply body mass in kg by 15 mg.", "tier_2": f"Compute the step {mass} × 15 carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_25(r: random.Random) -> Dict[str, Any]:
@@ -936,7 +936,7 @@ def _subskill_25(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Multiply mass {mass} by 60 mg/kg to find the upper ceiling.", "tier_2": f"Limit = {mass} × 60 = {max_safe_daily}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Multiply mass {mass} by 60 mg/kg to find the upper ceiling.", "tier_2": f"Evaluate Limit = {mass} × 60 carefully and check the units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_26(r: random.Random) -> Dict[str, Any]:
@@ -971,7 +971,7 @@ def _subskill_26(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply mass × 10 ml/kg × number of episodes.", "tier_2": f"{mass} × 10 × {episodes}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply mass × 10 ml/kg × number of episodes.", "tier_2": f"Compute the step {mass} × 10 × {episodes} carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 # ----------------------------------------------------------------------------
@@ -1003,7 +1003,7 @@ def _subskill_27(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Divide grams by 1 000.", "tier_2": f"{grams} / 1000.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Divide grams by 1 000.", "tier_2": f"Compute the step {grams} / 1000 carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_28(r: random.Random) -> Dict[str, Any]:
@@ -1031,7 +1031,7 @@ def _subskill_28(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply metric tonnes by 1 000.", "tier_2": f"{tonnes} × 1 000.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply metric tonnes by 1 000.", "tier_2": f"Compute the step {tonnes} × 1 000 carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_29(r: random.Random) -> Dict[str, Any]:
@@ -1060,7 +1060,7 @@ def _subskill_29(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Divide pounds by 2,2.", "tier_2": f"{lbs} / 2,2.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Divide pounds by 2,2.", "tier_2": f"Compute the step {lbs} / 2,2 carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_30(r: random.Random) -> Dict[str, Any]:
@@ -1089,7 +1089,7 @@ def _subskill_30(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply ounces by 28,35.", "tier_2": f"{oz} × 28,35.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply ounces by 28,35.", "tier_2": f"Compute the step {oz} × 28,35 carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_31(r: random.Random) -> Dict[str, Any]:
@@ -1129,7 +1129,7 @@ def _subskill_31(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Find cost per 1 kg for both, then subtract.", "tier_2": f"Option A = R {rate1}/kg; Option B = R {rate2}/kg.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Find cost per 1 kg for both, then subtract.", "tier_2": f"Evaluate Option A = R {rate1}/kg; Option B carefully and check the units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_32(r: random.Random) -> Dict[str, Any]:
@@ -1168,7 +1168,7 @@ def _subskill_32(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Net mass = Gross mass - Tare mass.", "tier_2": f"{gross_kg} - {tare_kg}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Net mass = Gross mass - Tare mass.", "tier_2": f"Compute the step {gross_kg} - {tare_kg} carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_33(r: random.Random) -> Dict[str, Any]:
@@ -1199,7 +1199,7 @@ def _subskill_33(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Divide payload by box mass and round DOWN to the nearest integer.", "tier_2": f"{payload_kg} / {box_kg}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Divide payload by box mass and round DOWN to the nearest integer.", "tier_2": f"Compute the step {payload_kg} / {box_kg} carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_34(r: random.Random) -> Dict[str, Any]:
@@ -1233,7 +1233,7 @@ def _subskill_34(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Difference divided by 2023 value × 100.", "tier_2": f"({season2_t} - {season1_t}) / {season1_t} * 100.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Difference divided by 2023 value × 100.", "tier_2": f"({season2_t} - {season1_t}) / {season1_t} * 100.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 # ----------------------------------------------------------------------------
@@ -1265,7 +1265,7 @@ def _subskill_35(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply number of tick marks by 2 °C and add to 20 °C.", "tier_2": "20 + (3 * 2).", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply number of tick marks by 2 °C and add to 20 °C.", "tier_2": "Compute the step 20 + (3 * 2) carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_36(r: random.Random) -> Dict[str, Any]:
@@ -1298,7 +1298,7 @@ def _subskill_36(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(cat, distractors, r),
         "correct_answer": cat,
         "explanation": expl,
-        "hints": {"tier_1": f"Match {_fmt_num(temp, 1)} °C to the given bullet points.", "tier_2": "Check which range it falls in.", "tier_3": f"{cat}."}
+        "hints": {"tier_1": f"Match {_fmt_num(temp, 1)} °C to the given bullet points.", "tier_2": "Check which range it falls in.", "tier_3": "Double-check your formula substitution, unit conversions, and rounding to two decimal places."}
     }
 
 def _subskill_37(r: random.Random) -> Dict[str, Any]:
@@ -1329,7 +1329,7 @@ def _subskill_37(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Subtract 32 first, then divide by 1,8.", "tier_2": f"({deg_f} - 32) / 1,8.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Subtract 32 first, then divide by 1,8.", "tier_2": f"Compute the step ({deg_f} - 32) / 1,8 carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_38(r: random.Random) -> Dict[str, Any]:
@@ -1361,7 +1361,7 @@ def _subskill_38(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply Celsius by 1,8 and then add 32.", "tier_2": f"({deg_c} × 1,8) + 32.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply Celsius by 1,8 and then add 32.", "tier_2": f"Compute the step ({deg_c} × 1,8) + 32 carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_39(r: random.Random) -> Dict[str, Any]:
@@ -1390,7 +1390,7 @@ def _subskill_39(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Add 273 to the Celsius temperature.", "tier_2": f"{deg_c} + 273.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Add 273 to the Celsius temperature.", "tier_2": f"Compute the step {deg_c} + 273 carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_40(r: random.Random) -> Dict[str, Any]:
@@ -1430,7 +1430,7 @@ def _subskill_40(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Look at the row for Gas Mark {gas_mark}.", "tier_2": "Read the Celsius column value.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Look at the row for Gas Mark {gas_mark}.", "tier_2": "Read the Celsius column value.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_41(r: random.Random) -> Dict[str, Any]:
@@ -1464,7 +1464,7 @@ def _subskill_41(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply rate by hours, then subtract from initial temperature.", "tier_2": f"{initial_t} - ({rate} × {hours}).", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply rate by hours, then subtract from initial temperature.", "tier_2": f"{initial_t} - ({rate} × {hours}).", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_42(r: random.Random) -> Dict[str, Any]:
@@ -1496,7 +1496,7 @@ def _subskill_42(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Subtract minimum from maximum.", "tier_2": f"{max_t} - {min_t}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Subtract minimum from maximum.", "tier_2": f"Compute the step {max_t} - {min_t} carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_43(r: random.Random) -> Dict[str, Any]:
@@ -1522,7 +1522,7 @@ def _subskill_43(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Find the difference between 0 °C and the new freezing point.", "tier_2": f"0 - ({freezing_pt}) = {depression}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Find the difference between 0 °C and the new freezing point.", "tier_2": f"Evaluate 0 - ({freezing_pt}) carefully and check the units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_44(r: random.Random) -> Dict[str, Any]:
@@ -1550,7 +1550,7 @@ def _subskill_44(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Check if value is between 2,0 and 8,0.", "tier_2": f"2,0 <= {recorded_t} <= 8,0.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Check if value is between 2,0 and 8,0.", "tier_2": f"Evaluate 2,0 <= {recorded_t} < carefully and check the units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 # ----------------------------------------------------------------------------
@@ -1591,7 +1591,7 @@ def _subskill_45(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Convert ({f_high} - 32) / 1,8 to Celsius, then choose appropriate clothes.", "tier_2": f"{f_high} °F = {c_high} °C.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Convert ({f_high} - 32) / 1,8 to Celsius, then choose appropriate clothes.", "tier_2": f"Evaluate {f_high} °F carefully and check the units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_46(r: random.Random) -> Dict[str, Any]:
@@ -1621,7 +1621,7 @@ def _subskill_46(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Add up all 7 temperatures and divide by 7.", "tier_2": f"Sum = {sum(temps)}. Divide by 7.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Add up all 7 temperatures and divide by 7.", "tier_2": "Substitute the given values into the formula and compute the result carefully.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_47(r: random.Random) -> Dict[str, Any]:
@@ -1652,7 +1652,7 @@ def _subskill_47(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Subtract Tare mass from GVM.", "tier_2": f"{gvm} - {tare}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Subtract Tare mass from GVM.", "tier_2": f"Compute the step {gvm} - {tare} carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_48(r: random.Random) -> Dict[str, Any]:
@@ -1683,7 +1683,7 @@ def _subskill_48(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Subtract legal GVM from the scale reading.", "tier_2": f"{actual_mass} - {gvm_limit}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Subtract legal GVM from the scale reading.", "tier_2": f"Compute {actual_mass} - {gvm_limit} carefully and verify the final units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_49(r: random.Random) -> Dict[str, Any]:
@@ -1719,7 +1719,7 @@ def _subskill_49(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"({l} × {w} × {h}) / 5000, then choose the larger of the two values.", "tier_2": f"Volumetric = {vol_mass} kg. Compare with {actual_mass} kg.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"({l} × {w} × {h}) / 5000, then choose the larger of the two values.", "tier_2": f"Evaluate Volumetric carefully and check the units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_50(r: random.Random) -> Dict[str, Any]:
@@ -1749,7 +1749,7 @@ def _subskill_50(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Multiply {live_mass} by {dressing_pct} / 100.", "tier_2": f"{live_mass} × {dressing_pct / 100}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Multiply {live_mass} by {dressing_pct} / 100.", "tier_2": f"Compute {live_mass} × {dressing_pct / 100} carefully and verify the final units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_51(r: random.Random) -> Dict[str, Any]:
@@ -1782,7 +1782,7 @@ def _subskill_51(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Total ratio parts = 1 + 2 + 3 = 6. Stone is 3/6 of the total.", "tier_2": f"(3/6) × {total_batch_kg}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Total ratio parts = 1 + 2 + 3 = 6. Stone is 3/6 of the total.", "tier_2": f"Compute the step (3/6) × {total_batch_kg} carefully and check units.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 def _subskill_52(r: random.Random) -> Dict[str, Any]:
@@ -1827,7 +1827,7 @@ def _subskill_52(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Locate row {air_t} °C and column {humidity}%.", "tier_2": "Read the intersecting value.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Locate row {air_t} °C and column {humidity}%.", "tier_2": "Read the intersecting value.", "tier_3": "Check unit conversions (kg/g, cm/m, °C/°F), substitute into the formula carefully, and verify rounding."}
     }
 
 # ----------------------------------------------------------------------------
@@ -1962,3 +1962,32 @@ def generate(
         results.append(payload)
 
     return results
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['35_read_analogue_liquid_glass_thermometer_ratio_factor'])
+_AUTO1_DOMAIN = 'Mathematical Literacy'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)

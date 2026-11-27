@@ -1,239 +1,180 @@
-"""Grade 10 Business Studies - Term 3 - Topic 16: Presentation of business
-information.
+"""Grade 10 Business Studies Term 3 Topic 14: Presentation of business information.
+Central 50-Archetype Dispatcher & Generator Module.
 
-Deterministic generator (no LLM). Content hand-authored from CAPS notes and
-activities. Subskills: concepts (mcq), discussion (typed), mixed.
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
 """
+
 from __future__ import annotations
 
-from typing import Any, Callable, Dict, List
+import random
+from typing import Any, Callable, Dict, List, Optional
 
-from .._bs_common import build_generate, make_mcq, make_typed
+from app.utils.grade10_business_studies.term_3.presentation_archetypes_01_25 import (
+    BUILDERS_01_25,
+)
+from app.utils.grade10_business_studies.term_3.presentation_archetypes_26_50 import (
+    BUILDERS_26_50,
+)
+from app.utils.grade10_business_studies.term_3.presentation_legacy_generator import (
+    generate as generate_legacy,
+)
 
-PREFIX = "g10bs_present"
-VAID = "presentation"
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
 
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+ARCHETYPE_BUILDERS.update(BUILDERS_01_25)
+ARCHETYPE_BUILDERS.update(BUILDERS_26_50)
 
-def _concepts(r) -> List[Callable[[], Dict[str, Any]]]:
-    return [
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A presentation delivered through speech or orally is a … presentation.",
-            options=["verbal", "non-verbal", "written", "graphic"],
-            correct_index=0,
-            explanation="A verbal presentation is delivered through speech or orally.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="The transfer of information through business reports, handouts, charts and posters is a … presentation.",
-            options=["verbal", "non-verbal", "oral", "spoken"],
-            correct_index=1,
-            explanation="A non-verbal presentation transfers information through reports, handouts, charts and posters.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A key communication tool that provides an evaluation of a particular business issue is a …",
-            options=["business report", "poster", "slide", "handout"],
-            correct_index=0,
-            explanation="A business report is a key communication tool that evaluates a particular business issue.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A written summary of information dealt with in a presentation is a …",
-            options=["handout", "transparency", "graph", "poster"],
-            correct_index=0,
-            explanation="A handout is a written summary of information dealt with in a presentation.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A data structure that organises information into rows and columns is a …",
-            options=["table", "graph", "diagram", "poster"],
-            correct_index=0,
-            explanation="A table organises information into rows and columns.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Diagrams that show the relationship between two or more data sets or values are …",
-            options=["graphs", "handouts", "posters", "tables"],
-            correct_index=0,
-            explanation="Graphs are diagrams that show the relationship between two or more data sets or values.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Devices that make use of both sound and sight are called …",
-            options=["audio-visual aids", "handouts", "transparencies", "posters"],
-            correct_index=0,
-            explanation="Audio-visual aids make use of both sound (audio) and sight (visual).",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A device used to project computer output onto a screen is a …",
-            options=["data projector", "whiteboard", "poster", "handout"],
-            correct_index=0,
-            explanation="A data projector projects/displays computer output onto a screen.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A simple drawing showing the processes for each stage of a project is best presented as a …",
-            options=["flowchart/diagram", "bar graph", "illustration", "table"],
-            correct_index=0,
-            explanation="A flowchart/diagram is a simplified drawing that shows processes for each stage.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A set of sales figures shown in a series of rectangles is presented as a …",
-            options=["bar graph", "flowchart", "illustration", "poster"],
-            correct_index=0,
-            explanation="A bar graph presents figures in a series of rectangles (bars).",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Online technology allowing users in different locations to hold face-to-face meetings is …",
-            options=["video conferencing", "a data projector", "a transparency", "a handout"],
-            correct_index=0,
-            explanation="Video conferencing allows users in different locations to hold face-to-face meetings (e.g. Zoom).",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Which is a disadvantage of using graphs/diagrams in a presentation?",
-            options=[
-                "They display a lot of information in an easy format",
-                "Too many can confuse the audience",
-                "They help identify trends",
-                "They require little explanation",
-            ],
-            correct_index=1,
-            explanation="Too many diagrams and graphs can be confusing to the audience - a key disadvantage.",
-            visual_aid_key=VAID,
-        ),
-    ]
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
 
 
-def _discussion(r) -> List[Callable[[], Dict[str, Any]]]:
-    return [
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Outline the importance of business reports. (4)",
-            marking_points=[
-                "Provide a critical analysis of how the business is performing.",
-                "Used to guide decision-making in the business.",
-                "Allow owners/senior management to investigate and solve identified issues.",
-                "Provide timely and factual information and inform management of each department's work.",
-            ],
-            sample_answer="Business reports provide a critical analysis of how the business is performing, guide decision-making, and allow owners and senior management to investigate and solve identified issues. They provide timely and factual information and inform management of what each department is doing.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Outline guidelines for writing an effective business report. (6)",
-            marking_points=[
-                "Determine the scope, target audience and how the report should be presented.",
-                "Collect the necessary information and prepare an overview.",
-                "Write concisely using simple language and clear, short sentences.",
-                "Use accurate visual aids and revise/correct the report; ask someone to review it.",
-            ],
-            sample_answer="To write an effective business report, determine the scope, target audience and presentation method, collect the necessary information and prepare an overview. Write concisely using simple language and short clear sentences, use accurate visual aids, and revise the report for errors before asking someone to review it.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss the advantages of using graphs/diagrams (visual aids) in a presentation. (6)",
-            marking_points=[
-                "Help with understanding and identifying patterns and trends in data.",
-                "Enable quick analysis of large amounts of data and support predictions/decisions.",
-                "Display a lot of information in an easy-to-understand format.",
-                "Graphs require little explanation and simplify complex information.",
-            ],
-            sample_answer="Graphs and diagrams help with understanding and identifying patterns and trends, enable quick analysis of large amounts of data to support predictions and decisions, display a lot of information in an easy-to-understand format, require little explanation, and simplify complex information.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss the disadvantages of using graphs/diagrams in a presentation. (4)",
-            marking_points=[
-                "Too many diagrams and graphs can be confusing to the audience.",
-                "Information can easily be manipulated, causing false interpretations.",
-                "They may distract the audience from the speech.",
-                "Preparation of graphs and diagrams is time-consuming.",
-            ],
-            sample_answer="Disadvantages of graphs and diagrams include that too many can confuse the audience, information can be manipulated to cause false interpretations, they may distract the audience from the speech, and their preparation is time-consuming.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss factors that must be considered when preparing a verbal presentation. (6)",
-            marking_points=[
-                "Identify the purpose and main points and capture the main aim in the introduction.",
-                "Present relevant, accurate information and be fully conversant with the content.",
-                "Know the background of the audience to choose appropriate visual aids.",
-                "Prepare a draft (introduction, body, conclusion), practise, time it and anticipate questions.",
-            ],
-            sample_answer="When preparing a verbal presentation, identify the purpose and main points and capture the aim in the introduction, present relevant and accurate information while being fully conversant with the content, know the audience's background to choose appropriate visual aids, and prepare a draft with introduction, body and conclusion - practising it, timing it, checking the venue and equipment, and anticipating questions.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss factors that must be considered when designing a presentation. (6)",
-            marking_points=[
-                "Start with text and headings and use a legible font and font size.",
-                "Select a suitable, non-distracting background and use bright colours for visibility.",
-                "Choose simple, relevant images and graphics related to the content.",
-                "Structure information logically, limit information per slide and check for errors.",
-            ],
-            sample_answer="When designing a presentation, start with text and headings, use a legible font and size, and select a suitable non-distracting background with bright colours for visibility. Choose simple relevant images and graphics related to the content, structure information in a logical sequence, limit information on each slide, and check for grammatical and spelling errors.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Explain the purpose of audio-visual aids in a presentation. (4)",
-            marking_points=[
-                "They help the speaker present information more effectively.",
-                "They appeal to the audience's sight and hearing.",
-                "They solidify and reinforce the message.",
-                "Examples: data projector, interactive whiteboard, video conferencing.",
-            ],
-            sample_answer="Audio-visual aids help the speaker present business information more effectively by appealing to the audience's sight and hearing, thereby solidifying and reinforcing the message. Examples include a data projector, interactive whiteboard/smartboard and video conferencing.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Distinguish between verbal and non-verbal presentations. (4)",
-            marking_points=[
-                "A verbal presentation is delivered through speech or orally.",
-                "It involves what you say, how you say it and what the audience sees.",
-                "A non-verbal presentation transfers information through reports, handouts, charts and posters.",
-                "Non-verbal presentations use the support of visual aids.",
-            ],
-            sample_answer="A verbal presentation is delivered through speech or orally and involves what you say, how you say it with your voice, and everything the audience can see. A non-verbal presentation transfers information through business reports, handouts, charts and posters, with the support of visual aids.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _pools(r):
-    return {
-        "concepts": _concepts(r),
-        "discussion": _discussion(r),
-    }
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-generate_presentation = build_generate(_pools)
+def generate(seed: Optional[int] = None, subskill_id: Optional[str] = None, **kwargs: Any) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 10 Presentation of Business Information.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        **kwargs: Optional legacy parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    # Legacy subskill parameter forwarding
+    subskill = subskill_id or kwargs.get("subskill")
+    if subskill and subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
+
+
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise KeyError(f"Archetype subskill '{subskill_id}' not found in registry.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(seed: int = 101, **kwargs: Any) -> Dict[str, Any]:
+    """Variant dispatcher compatible with backend query params."""
+    subskill_id = kwargs.get("subskill") or kwargs.get("subskill_id")
+    return generate(seed=seed, subskill_id=subskill_id, **kwargs)
+
+
+def generate_batch(seeds: List[int], subskill_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Generates a batch of questions across multiple seeds."""
+    return [generate(seed=s, subskill_id=subskill_id) for s in seeds]
+
+
+def generate_questions(seed: int = 101, count: int = 1) -> List[Dict[str, Any]]:
+    """Legacy question list interface."""
+    return [generate(seed=seed + i) for i in range(count)]
+
+
+# Legacy router alias
+generate_presentation = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['18_slide_layout_contrast_and_the_six_by_six_rule'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_batch = _auto1_wrap_gen(generate_batch)
+generate_presentation = _auto1_wrap_gen(generate_presentation)
+generate_questions = _auto1_wrap_gen(generate_questions)
+generate_single_archetype = _auto1_wrap_gen(generate_single_archetype)
+generate_variant = _auto1_wrap_gen(generate_variant)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_presentation = _auto2_wrap_pedagogy(generate_presentation)
+generate_questions = _auto2_wrap_pedagogy(generate_questions)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

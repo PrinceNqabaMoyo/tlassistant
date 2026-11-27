@@ -238,7 +238,7 @@ def build_30_hire_purchase_solve_for_deposit_percentage(rng: random.Random) -> D
         hints={
             "tier_1": "Divide the deposit amount by the cash price, then multiply by 100.",
             "tier_2": f"({deposit} / {cash_price}) * 100.",
-            "tier_3": f"Result is {ans}.",
+            "tier_3": "Evaluate (deposit / cash_price) * 100 and express the deposit as a percentage (%).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Sets up ratio (Deposit / Cash Price) * 100", "marks": 1, "editable": True},
@@ -453,7 +453,7 @@ def build_35_inflation_purchasing_power_erosion(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Because inflation reduces what money can buy, divide the fixed cash by $(1 + i)^n$.",
             "tier_2": f"Divide {_fmt_r(amount)} by (1 + {_fmt_dec(i, 4)})^{years}.",
-            "tier_3": f"Result is {ans}.",
+            "tier_3": "Evaluate amount / (1 + i)^n and express the real purchasing power in Rands.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Sets up division by $(1 + i)^n$", "marks": 1, "editable": True},
@@ -919,7 +919,7 @@ def build_45_inflation_salary_adjustment_parity(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Apply the compound growth formula to increase the salary at the inflation rate.",
             "tier_2": f"Use $A = {salary}(1 + {_fmt_dec(i, 4)})^{years}$.",
-            "tier_3": f"Result is {ans}.",
+            "tier_3": "Evaluate salary * (1 + i)^n and express the inflation-adjusted salary in Rands.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Applies compound growth model $A = P(1+i)^n$", "marks": 1, "editable": True},

@@ -477,7 +477,7 @@ def build_34_le_chatelier_principle_statement(rng: random.Random) -> Dict[str, A
     ]
     f = rng.choice(factors)
     prompt = (
-        "1. State **Le Chatelier's Principle** verbatim according to the South African CAPS curriculum.\n"
+        "1. State **Le Chatelier's Principle** for a closed chemical system at dynamic equilibrium.\n"
         f"2. Explain how a closed equilibrium system responds when a **{f['name']}** is imposed on it."
     )
     ans = "When the equilibrium in a closed system is disturbed, the system will adjust in such a way as to counteract the disturbance (oppose the change) and establish a new equilibrium."

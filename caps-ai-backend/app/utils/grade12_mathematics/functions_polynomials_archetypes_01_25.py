@@ -131,9 +131,9 @@ def arch_01_function_definition_vertical_line_test(rng: random.Random) -> Dict[s
     )
     correct = f"{'YES' if is_func else 'NO'} — {reason}"
     distractors = [
-        f"{'NO' if is_func else 'YES'} — {'Every relation with real coefficients is automatically a function' if is_func else 'It passes the vertical line test everywhere'}",
-        f"{'YES' if is_func else 'NO'} — Because it has x-intercepts",
-        f"{'NO' if is_func else 'YES'} — Because it has a turning point",
+        f"{'NO' if is_func else 'YES'} — {'A vertical line x = k intersects the curve at two distinct points, violating the vertical line test' if is_func else 'Every vertical line intersects the curve at most once, so each x-value maps to one y-value'}",
+        f"{'YES' if is_func else 'NO'} — {'Every horizontal line intersects the graph only once across the real domain' if not is_func else 'The relation has real x-intercepts and a smooth continuous domain'}",
+        f"{'NO' if is_func else 'YES'} — {'The graph has a turning point where the gradient changes sign from negative to positive' if is_func else 'A horizontal line y = k intersects the curve at most once for all real k'}",
     ]
     sol = (
         f"Step 1: Definition of a function:\n"
@@ -147,7 +147,7 @@ def arch_01_function_definition_vertical_line_test(rng: random.Random) -> Dict[s
         "Function Definition and Vertical Line Test", prompt, correct, distractors, sol,
         {"tier_1": "Recall the vertical line test: if any vertical line touches the curve twice, it is NOT a function.",
          "tier_2": f"Test vertical lines on ${rel_name}$.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for function definition vertical line test, checking units, signs, and Functions Polynomials conventions.'},
         ["confuses_vertical_and_horizontal_line_tests"]
     )
 
@@ -196,7 +196,7 @@ def arch_02_horizontal_line_test_invertibility(rng: random.Random) -> Dict[str, 
         "Horizontal Line Test and Invertibility", prompt, correct, distractors, sol,
         {"tier_1": "The horizontal line test determines whether the inverse of a function will be a function.",
          "tier_2": f"Does any horizontal line cross ${fn_name}$ at more than one point?",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for horizontal line test invertibility, checking units, signs, and Functions Polynomials conventions.'},
         ["confuses_one_to_one_with_many_to_one"]
     )
 
@@ -366,7 +366,7 @@ def arch_07_quadratic_inverse_why_not_function(rng: random.Random) -> Dict[str, 
         "Why Quadratic Inverse Fails Function Definition", prompt, correct, distractors, sol,
         {"tier_1": "A relation is a function only if each input x produces exactly ONE output y.",
          "tier_2": "The plus-or-minus sign gives two outputs for every positive x.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for quadratic inverse why not function, checking units, signs, and Functions Polynomials conventions.'},
         ["assumed_parabola_inverse_is_always_a_function"]
     )
 
@@ -606,7 +606,7 @@ def arch_15_exponential_and_log_asymptote_interchange(rng: random.Random) -> Dic
         "Asymptote Interchange Under Reflection", prompt, correct, distractors, sol,
         {"tier_1": "Horizontal lines y = k reflect in y = x to become vertical lines x = k.",
          "tier_2": "The asymptote y = 0 of the exponential function becomes the vertical line x = 0 for the logarithm.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for exponential and log asymptote interchange, checking units, signs, and Functions Polynomials conventions.'},
         ["swapped_horizontal_and_vertical_asymptotes"]
     )
 
@@ -666,7 +666,7 @@ def arch_17_log_function_find_base_from_point(rng: random.Random) -> Dict[str, A
         "Determining Logarithmic Base from a Known Point", prompt, ans, sol,
         {"tier_1": f"Substitute x = {x_val} and y = {y_val} into y = log_b(x).",
          "tier_2": f"Rewrite as b^{{{y_val}}} = {x_val} and take the {y_val}-th root.",
-         "tier_3": f"b = {b}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for log function find base from point, checking units, signs, and Functions Polynomials conventions.'},
         ["confused_base_with_power"]
     )
 
@@ -691,7 +691,7 @@ def arch_18_exponential_function_find_base_from_point(rng: random.Random) -> Dic
         "Determining Exponential Base from a Known Point", prompt, ans, sol,
         {"tier_1": f"Substitute x = {x_val} and y = {y_val} into y = a^x.",
          "tier_2": f"Take the {x_val}-th root of {y_val}.",
-         "tier_3": f"a = {b}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for exponential function find base from point, checking units, signs, and Functions Polynomials conventions.'},
         ["divided_by_exponent_instead_of_taking_root"]
     )
 
@@ -718,9 +718,9 @@ def arch_19_log_function_evaluate_exact_values(rng: random.Random) -> Dict[str, 
     return _calc_q(
         rng, f"g12_fn_19_{rng.randint(100000, 999999)}", "19_log_function_evaluate_exact_values",
         "Evaluating Exact Logarithms without Calculator", prompt, ans, sol,
-        {"tier_1": f"Express {val_str} as {b}^k.",
-         "tier_2": f"log_b(b^k) = k.",
-         "tier_3": f"Value = {power}."},
+        {"tier_1": 'Focus on the core quantities and terms linked to log function evaluate exact values within Functions Polynomials.',
+         "tier_2": 'Recall the governing rule, relationship, or classification for log function evaluate exact values and write out the setup step.',
+         "tier_3": 'Execute the full calculation or structured reasoning for log function evaluate exact values, checking units, signs, and Functions Polynomials conventions.'},
         ["incorrect_sign_for_fractional_log_argument"]
     )
 
@@ -749,7 +749,7 @@ def arch_20_log_laws_simplification_in_functions(rng: random.Random) -> Dict[str
         "Simplifying Expressions with Logarithm Product Law", prompt, ans, sol,
         {"tier_1": "Apply the product law: log(A) + log(B) = log(A * B).",
          "tier_2": f"Multiply {arg1} * {arg2} = {arg1 * arg2}, then express as a power of {b}.",
-         "tier_3": f"Value = {total_pow}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for log laws simplification in functions, checking units, signs, and Functions Polynomials conventions.'},
         ["added_arguments_instead_of_multiplying_log_arguments"]
     )
 
@@ -803,7 +803,7 @@ def arch_22_solving_exponential_equations_using_logs(rng: random.Random) -> Dict
         "Solving Exponential Equations via Logarithms", prompt, ans, sol,
         {"tier_1": "Take log on both sides and bring the exponent x down to the front.",
          "tier_2": f"x = log({target}) / log({b}).",
-         "tier_3": f"x = {ans_val:.2f}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for solving exponential equations using logs, checking units, signs, and Functions Polynomials conventions.'},
         ["divided_target_by_base_instead_of_using_logs"]
     )
 
@@ -836,7 +836,7 @@ def arch_23_solving_logarithmic_equations_basic(rng: random.Random) -> Dict[str,
         "Solving Elementary Logarithmic Equations", prompt, ans, sol,
         {"tier_1": f"Rewrite in exponential form: 2x - {c_offset} = {b}^{{{p}}}.",
          "tier_2": f"Add {c_offset} to {rhs} and divide by 2.",
-         "tier_3": f"x = {x_val}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for solving logarithmic equations basic, checking units, signs, and Functions Polynomials conventions.'},
         ["forgot_to_convert_to_exponential_form"]
     )
 
@@ -878,7 +878,7 @@ def arch_24_inverse_functions_reflection_svg(rng: random.Random) -> Dict[str, An
         "Visual Symmetrical Reflection of Exponential and Logarithm", prompt, correct, distractors, sol,
         {"tier_1": "Look at the axis intercepts and how the line y = x acts as a mirror.",
          "tier_2": "Point (0, 1) reflects to (1, 0) across y = x.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for inverse functions reflection svg, checking units, signs, and Functions Polynomials conventions.'},
         ["confused_reflection_in_y_equals_x_with_axis_reflection"],
         diagram_spec=_svg_spec(svg_body, 580, 240)
     )
@@ -922,7 +922,7 @@ def arch_25_parabola_and_inverse_branches_svg(rng: random.Random) -> Dict[str, A
         "Visual Demonstration of Parabola Domain Restriction", prompt, correct, distractors, sol,
         {"tier_1": "Notice how the full sideways parabola has two branches that fail the vertical line test.",
          "tier_2": "Restricting x >= 0 keeps only the green upper branch y = sqrt(x).",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for parabola and inverse branches svg, checking units, signs, and Functions Polynomials conventions.'},
         ["failed_to_recognise_vertical_line_test_failure_on_full_inverse"],
         diagram_spec=_svg_spec(svg_body, 580, 250)
     )

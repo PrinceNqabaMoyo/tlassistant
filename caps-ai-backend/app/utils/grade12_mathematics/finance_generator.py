@@ -133,3 +133,34 @@ def generate_questions(
 ) -> List[Dict[str, Any]]:
     """Legacy alias supporting generator_registry adapt_multi_item_generator."""
     return generate(subskill=subskill, count=count, seed=seed, **kwargs)
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['08_future_value_annuity_interest_rate_change', '09_future_value_with_lump_sum_withdrawal', '10_future_value_with_additional_lump_sum_deposit', '13_present_value_annuity_solve_time_period_n_log', '14_present_value_deferred_loan_repayment', '15_loan_total_repayment_and_total_interest', '16_outstanding_balance_loan_backward_method', '17_outstanding_balance_loan_forward_method', '18_final_irregular_loan_payment', '21_sinking_fund_net_amount_required', '22_sinking_fund_monthly_deposit_calculation', '24_effective_to_nominal_interest_rate_quarterly', '25_comparing_two_loan_options_total_cost', '26_derivation_future_value_geometric_series', '27_derivation_present_value_geometric_series', '33_amortization_split_principal_interest_payment_k', '39_break_even_depreciation_and_outstanding_loan_balance', '40_effective_annual_rate_comparison_credit_options', '42_straight_line_vs_reducing_balance_depreciation_crossover', '46_sinking_fund_interest_rate_drop_shortfall_analysis', '48_loan_amortization_percentage_equity_after_half_term', '50_capstone_retirement_annuity_drawdown_and_bequest', 'loan_outstanding_balance', 'sinking_fund'])
+_AUTO1_DOMAIN = 'Technical Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)
+generate_questions = _auto1_wrap_gen(generate_questions)

@@ -34,7 +34,7 @@ def arch_01_collect_like_terms_simple_addition(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg2_01",
-        "hints": {"tier_1": f"Add {a} + {b} and keep the variable x.", "tier_2": f"({a} + {b})x.", "tier_3": ans},
+        "hints": {"tier_1": f"Add {a} + {b} and keep the variable x.", "tier_2": 'Recall the governing rule, relationship, or classification for collect like terms simple addition and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for collect like terms simple addition, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["adding_exponents_when_adding_terms"]
     }
 
@@ -66,7 +66,7 @@ def arch_02_collect_like_terms_simple_subtraction(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg2_02",
-        "hints": {"tier_1": f"Subtract {b} from {a}.", "tier_2": f"{diff}y.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to collect like terms simple subtraction within Algebraic Expressions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for collect like terms simple subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for collect like terms simple subtraction, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["subtraction_arithmetic_slip"]
     }
 
@@ -97,7 +97,7 @@ def arch_03_collect_like_terms_three_linear_terms(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_03",
-        "hints": {"tier_1": "7 - 3 = 4, then 4 + 5 = 9.", "tier_2": "9m.", "tier_3": ans},
+        "hints": {"tier_1": "7 - 3 = 4, then 4 + 5 = 9.", "tier_2": 'Recall the governing rule, relationship, or classification for collect like terms three linear terms and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for collect like terms three linear terms, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["left_to_right_evaluation_error"]
     }
 
@@ -107,7 +107,7 @@ def arch_04_collect_like_terms_with_implicit_one_coefficient(rng: random.Random)
     # 4a + a -> 5a
     ans = "5a"
     prompt = (
-        "Simplify: \\[ 4a + a \\]"
+        "Simplify the algebraic expression completely: \\[ 4a + a \\]"
     )
     sol = (
         "**Step 1:** Recall that \\(a = 1a\\):\n"
@@ -126,7 +126,7 @@ def arch_04_collect_like_terms_with_implicit_one_coefficient(rng: random.Random)
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg2_04",
-        "hints": {"tier_1": "The single 'a' has a coefficient of 1.", "tier_2": "4 + 1 = 5.", "tier_3": ans},
+        "hints": {"tier_1": "The single 'a' has a coefficient of 1.", "tier_2": 'Recall the governing rule, relationship, or classification for collect like terms with implicit one coefficient and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for collect like terms with implicit one coefficient, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["treating_bare_variable_as_zero"]
     }
 
@@ -156,7 +156,7 @@ def arch_05_collect_like_terms_resulting_in_zero(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg2_05",
-        "hints": {"tier_1": "6 minus 6 equals 0.", "tier_2": "0.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to collect like terms resulting in zero within Algebraic Expressions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for collect like terms resulting in zero and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for collect like terms resulting in zero, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["writing_zero_variable_instead_of_zero"]
     }
 
@@ -185,7 +185,7 @@ def arch_06_collect_like_terms_with_negative_coefficients(rng: random.Random) ->
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg2_06",
-        "hints": {"tier_1": "-8 + 3 = -5.", "tier_2": "-5x.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to collect like terms with negative coefficients within Algebraic Expressions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for collect like terms with negative coefficients and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for collect like terms with negative coefficients, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["negative_integer_addition_error"]
     }
 
@@ -218,7 +218,7 @@ def arch_07_collect_like_terms_two_variables_addition(rng: random.Random) -> Dic
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_07",
-        "hints": {"tier_1": "Combine the x-terms together, and the y-terms together.", "tier_2": "3x+5x=8x, 4y+2y=6y.", "tier_3": ans},
+        "hints": {"tier_1": "Combine the x-terms together, and the y-terms together.", "tier_2": 'Recall the governing rule, relationship, or classification for collect like terms two variables addition and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for collect like terms two variables addition, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["combining_unlike_variables_into_product"]
     }
 
@@ -228,7 +228,7 @@ def arch_08_collect_like_terms_two_variables_subtraction(rng: random.Random) -> 
     # 9a + 7b - 4a - 5b -> 5a + 2b
     ans = "5a + 2b"
     prompt = (
-        "Simplify: \\[ 9a + 7b - 4a - 5b \\]"
+        "Simplify the algebraic expression completely: \\[ 9a + 7b - 4a - 5b \\]"
     )
     sol = (
         "**Step 1:** Group \\(a\\)-terms and \\(b\\)-terms:\n"
@@ -249,7 +249,7 @@ def arch_08_collect_like_terms_two_variables_subtraction(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_08",
-        "hints": {"tier_1": "9a - 4a = 5a; 7b - 5b = 2b.", "tier_2": "5a + 2b.", "tier_3": ans},
+        "hints": {"tier_1": "9a - 4a = 5a; 7b - 5b = 2b.", "tier_2": 'Recall the governing rule, relationship, or classification for collect like terms two variables subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for collect like terms two variables subtraction, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["subtraction_grouping_sign_slip"]
     }
 
@@ -281,7 +281,7 @@ def arch_09_collect_like_terms_variable_and_constant(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_09",
-        "hints": {"tier_1": "Add 4x + 2x = 6x; 7 - 3 = 4.", "tier_2": "6x + 4 (do NOT write 10x!).", "tier_3": ans},
+        "hints": {"tier_1": "Add 4x + 2x = 6x; 7 - 3 = 4.", "tier_2": 'Recall the governing rule, relationship, or classification for collect like terms variable and constant and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for collect like terms variable and constant, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["adding_constants_into_variable_term"]
     }
 
@@ -313,7 +313,7 @@ def arch_10_collect_like_terms_multiple_variables_and_constants(rng: random.Rand
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_alg2_10",
-        "hints": {"tier_1": "Group x-terms, y-terms, and numbers.", "tier_2": "3x + 7y + 3.", "tier_3": ans},
+        "hints": {"tier_1": "Group x-terms, y-terms, and numbers.", "tier_2": 'Recall the governing rule, relationship, or classification for collect like terms multiple variables and constants and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for collect like terms multiple variables and constants, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["compound_term_collection_slip"]
     }
 
@@ -343,7 +343,7 @@ def arch_11_distributive_law_single_bracket_positive_multiplier(rng: random.Rand
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_11",
-        "hints": {"tier_1": "Multiply 3 by 2x, and 3 by 5.", "tier_2": "6x + 15.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply 3 by 2x, and 3 by 5.", "tier_2": 'Recall the governing rule, relationship, or classification for distributive law single bracket positive multiplier and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for distributive law single bracket positive multiplier, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["forgetting_to_multiply_second_term_in_bracket"]
     }
 
@@ -353,7 +353,7 @@ def arch_12_distributive_law_single_bracket_with_subtraction(rng: random.Random)
     # 4(3y - 7) -> 12y - 28
     ans = "12y - 28"
     prompt = (
-        "Expand: \\[ 4(3y - 7) \\]"
+        "Expand and simplify the algebraic expression completely: \\[ 4(3y - 7) \\]"
     )
     sol = (
         "**Step 1:** Multiply 4 across both terms:\n"
@@ -372,7 +372,7 @@ def arch_12_distributive_law_single_bracket_with_subtraction(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_12",
-        "hints": {"tier_1": "4 * 3y = 12y; 4 * 7 = 28.", "tier_2": "12y - 28.", "tier_3": ans},
+        "hints": {"tier_1": "4 * 3y = 12y; 4 * 7 = 28.", "tier_2": 'Recall the governing rule, relationship, or classification for distributive law single bracket with subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for distributive law single bracket with subtraction, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["distributive_subtraction_slip"]
     }
 
@@ -401,7 +401,7 @@ def arch_13_distributive_law_negative_outside_multiplier(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_13",
-        "hints": {"tier_1": "A negative times a positive is negative.", "tier_2": "-8x - 6.", "tier_3": ans},
+        "hints": {"tier_1": "A negative times a positive is negative.", "tier_2": 'Recall the governing rule, relationship, or classification for distributive law negative outside multiplier and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for distributive law negative outside multiplier, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["sign_rule_error_with_negative_multiplier"]
     }
 
@@ -411,7 +411,7 @@ def arch_14_distributive_law_negative_outside_with_subtraction(rng: random.Rando
     # -3(2x - 5) -> -6x + 15
     ans = "-6x + 15"
     prompt = (
-        "Expand: \\[ -3(2x - 5) \\]"
+        "Expand and simplify the algebraic expression completely: \\[ -3(2x - 5) \\]"
     )
     sol = (
         "**Step 1:** Multiply \\(-3\\) by \\(2x\\): \\(-6x\\)\n\n"
@@ -431,7 +431,7 @@ def arch_14_distributive_law_negative_outside_with_subtraction(rng: random.Rando
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_14",
-        "hints": {"tier_1": "Negative times negative is positive (+15).", "tier_2": "-6x + 15.", "tier_3": ans},
+        "hints": {"tier_1": "Negative times negative is positive (+15).", "tier_2": 'Recall the governing rule, relationship, or classification for distributive law negative outside with subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for distributive law negative outside with subtraction, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["negative_times_negative_sign_error"]
     }
 
@@ -441,7 +441,7 @@ def arch_15_distributive_law_variable_multiplier_x_times_x(rng: random.Random) -
     # x(x + 4) -> x^2 + 4x
     ans = "x^2 + 4x"
     prompt = (
-        "Expand: \\[ x(x + 4) \\]"
+        "Expand and simplify the algebraic expression completely: \\[ x(x + 4) \\]"
     )
     sol = (
         "**Step 1:** Multiply \\(x\\) by \\(x\\): \\(x \\times x = x^2\\)\n\n"
@@ -461,7 +461,7 @@ def arch_15_distributive_law_variable_multiplier_x_times_x(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_15",
-        "hints": {"tier_1": "x * x = x² (not 2x!).", "tier_2": "x² + 4x.", "tier_3": ans},
+        "hints": {"tier_1": "x * x = x² (not 2x!).", "tier_2": 'Recall the governing rule, relationship, or classification for distributive law variable multiplier x times x and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for distributive law variable multiplier x times x, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["confusing_x_times_x_with_2x"]
     }
 
@@ -493,7 +493,7 @@ def arch_16_expand_and_simplify_bracket_plus_term(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_16",
-        "hints": {"tier_1": "Expand 2(3x + 4) = 6x + 8.", "tier_2": "6x + 5x + 8 = 11x + 8.", "tier_3": ans},
+        "hints": {"tier_1": "Expand 2(3x + 4) = 6x + 8.", "tier_2": 'Recall the governing rule, relationship, or classification for expand and simplify bracket plus term and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for expand and simplify bracket plus term, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["expanding_bracket_then_collecting_error"]
     }
 
@@ -524,7 +524,7 @@ def arch_17_expand_and_simplify_bracket_minus_term(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_17",
-        "hints": {"tier_1": "12x - 6 - 5x.", "tier_2": "7x - 6.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to expand and simplify bracket minus term within Algebraic Expressions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for expand and simplify bracket minus term and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for expand and simplify bracket minus term, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["linear_bracket_simplification_slip"]
     }
 
@@ -556,7 +556,7 @@ def arch_18_expand_and_simplify_term_minus_bracket(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_18",
-        "hints": {"tier_1": "The minus changes both signs inside: - 3x - 4.", "tier_2": "7x - 4.", "tier_3": ans},
+        "hints": {"tier_1": "The minus changes both signs inside: - 3x - 4.", "tier_2": 'Recall the governing rule, relationship, or classification for expand and simplify term minus bracket and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for expand and simplify term minus bracket, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["failing_to_distribute_negative_to_second_term"]
     }
 
@@ -588,7 +588,7 @@ def arch_19_expand_and_simplify_two_added_brackets(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_alg2_19",
-        "hints": {"tier_1": "2x + 8 + 6x - 3.", "tier_2": "8x + 5.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to expand and simplify two added brackets within Algebraic Expressions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for expand and simplify two added brackets and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for expand and simplify two added brackets, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["double_bracket_expansion_slip"]
     }
 
@@ -621,7 +621,7 @@ def arch_20_expand_and_simplify_two_subtracted_brackets(rng: random.Random) -> D
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_alg2_20",
-        "hints": {"tier_1": "Watch the negative: -2 * (-1) = +2.", "tier_2": "8x - 6x + 12 + 2 = 2x + 14.", "tier_3": ans},
+        "hints": {"tier_1": "Watch the negative: -2 * (-1) = +2.", "tier_2": 'Recall the governing rule, relationship, or classification for expand and simplify two subtracted brackets and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for expand and simplify two subtracted brackets, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["double_bracket_negative_sign_error"]
     }
 
@@ -687,7 +687,7 @@ def arch_22_equivalent_expressions_verify_by_substitution(rng: random.Random) ->
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_22",
-        "hints": {"tier_1": "Evaluate 2(4+3) and 2(4)+3.", "tier_2": "14 vs 11.", "tier_3": ans},
+        "hints": {"tier_1": "Evaluate 2(4+3) and 2(4)+3.", "tier_2": 'Recall the governing rule, relationship, or classification for equivalent expressions verify by substitution and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for equivalent expressions verify by substitution, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["distributive_property_counterexample_failure"]
     }
 
@@ -721,7 +721,7 @@ def arch_23_equivalent_expressions_identify_from_four_choices(rng: random.Random
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg2_23",
-        "hints": {"tier_1": "Multiply 5 by both x and -2.", "tier_2": "Choice B.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply 5 by both x and -2.", "tier_2": 'Recall the governing rule, relationship, or classification for equivalent expressions identify from four choices and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for equivalent expressions identify from four choices, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["distributive_multiple_choice_trap"]
     }
 
@@ -753,7 +753,7 @@ def arch_24_perimeter_of_triangle_algebraic_simplification(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_24",
-        "hints": {"tier_1": "Add the x-terms: 2x+3x+4x. Add constants: 1-2+5.", "tier_2": "9x + 4.", "tier_3": ans},
+        "hints": {"tier_1": "Add the x-terms: 2x+3x+4x. Add constants: 1-2+5.", "tier_2": 'Recall the governing rule, relationship, or classification for perimeter of triangle algebraic simplification and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for perimeter of triangle algebraic simplification, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["triangle_perimeter_algebraic_collection_slip"]
     }
 
@@ -787,6 +787,6 @@ def arch_25_perimeter_of_rectangle_algebraic_simplification(rng: random.Random) 
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_alg2_25",
-        "hints": {"tier_1": "2(length) + 2(width).", "tier_2": "2(3x+2) + 2(x+5) = 8x + 14.", "tier_3": ans},
+        "hints": {"tier_1": "2(length) + 2(width).", "tier_2": 'Recall the governing rule, relationship, or classification for perimeter of rectangle algebraic simplification and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for perimeter of rectangle algebraic simplification, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["forgetting_to_double_both_dimensions_in_perimeter"]
     }

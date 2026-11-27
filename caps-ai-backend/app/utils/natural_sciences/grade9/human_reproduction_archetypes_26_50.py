@@ -59,7 +59,7 @@ def arch_26_implantation_blastocyst_trophoblast_and_endometrial_embedding(rng: r
         "hints": {
             "tier_1": f"Recall how {name} contributes to successful uterine implantation.",
             "tier_2": "Trophoblast invades endometrium; inner cell mass becomes embryo; hCG preserves corpus luteum.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for implantation blastocyst trophoblast and endometrial embedding, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["blastocyst_implantation_hcg_trophoblast_misconception"],
     }
@@ -112,7 +112,7 @@ def arch_27_gestation_and_trimesters_developmental_milestones(rng: random.Random
         "hints": {
             "tier_1": f"Think about what forms during the {tri_name}.",
             "tier_2": "1st trimester = organogenesis; 2nd = rapid growth and quickening; 3rd = fat storage and lung maturation.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for gestation and trimesters developmental milestones, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["gestational_trimester_developmental_milestones_misconception"],
     }
@@ -168,7 +168,7 @@ def arch_28_placenta_structure_and_function_barrier_and_nutrient_gas_exchange(rn
         "hints": {
             "tier_1": f"Recall how the placenta accomplishes: {fn_name}.",
             "tier_2": "Maternal and fetal blood do not mix directly; diffusion occurs across chorionic villi, and hormones like progesterone maintain pregnancy.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for placenta structure and function barrier and nutrient gas exchange, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["placental_circulation_and_maternal_fetal_barrier_misconception"],
     }
@@ -225,7 +225,7 @@ def arch_29_umbilical_cord_two_arteries_one_vein_circulation(rng: random.Random)
         "hints": {
             "tier_1": "Notice: In fetal circulation, the umbilical VEIN brings oxygen TO the baby, while ARTERIES take waste AWAY.",
             "tier_2": "Cord has 2 arteries (deoxygenated waste to placenta) and 1 vein (oxygenated blood to fetus).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for umbilical cord two arteries one vein circulation, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["umbilical_vessels_arteries_vs_vein_oxygenation_misconception"],
     }
@@ -281,7 +281,7 @@ def arch_30_amniotic_sac_and_fluid_cushioning_thermoregulation_protection(rng: r
         "hints": {
             "tier_1": f"Think about how liquid surrounding the baby performs: {fn_name}.",
             "tier_2": "Amniotic fluid acts as a hydraulic shock absorber, temperature buffer, and prevents skin adhesions.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for amniotic sac and fluid cushioning thermoregulation protection, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["amniotic_fluid_and_sac_protective_functions_misconception"],
     }
@@ -334,7 +334,7 @@ def arch_31_maternal_lifestyle_teratogens_alcohol_fetal_alcohol_syndrome_fas(rng
         "hints": {
             "tier_1": f"Recall how prenatal alcohol exposure impacts {feature}.",
             "tier_2": "FAS features: microcephaly, smooth philtrum, intellectual disability, and persistent growth restriction.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for maternal lifestyle teratogens alcohol fetal alcohol syndrome fas, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["fetal_alcohol_syndrome_fas_teratogen_misconception"],
     }
@@ -387,7 +387,7 @@ def arch_32_maternal_lifestyle_smoking_nicotine_low_birth_weight_prematurity(rng
         "hints": {
             "tier_1": f"What effect does {name} have on blood vessels or oxygen transport?",
             "tier_2": "CO displaces oxygen from hemoglobin; nicotine constricts placental blood vessels causing low birth weight.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for maternal lifestyle smoking nicotine low birth weight prematurity, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["maternal_smoking_nicotine_placental_hypoxia_misconception"],
     }
@@ -443,7 +443,7 @@ def arch_33_maternal_lifestyle_diet_folic_acid_spina_bifida_prevention(rng: rand
         "hints": {
             "tier_1": f"Why is {name} prescribed before and during early pregnancy?",
             "tier_2": "Folic acid prevents spina bifida/neural tube defects; iron prevents maternal-fetal anemia.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for maternal lifestyle diet folic acid spina bifida prevention, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["prenatal_nutrition_folic_acid_spina_bifida_misconception"],
     }
@@ -499,7 +499,7 @@ def arch_34_stages_of_labor_and_birth_cervical_dilation_delivery_afterbirth(rng:
         "hints": {
             "tier_1": f"Think about whether {st_name} is opening the cervix, pushing the baby out, or expelling the placenta.",
             "tier_2": "Stage 1: Cervical dilation to 10 cm; Stage 2: Fetal delivery; Stage 3: Expulsion of placenta/afterbirth.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for stages of labor and birth cervical dilation delivery afterbirth, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["stages_of_labor_and_parturition_sequence_misconception"],
     }
@@ -552,7 +552,7 @@ def arch_35_parturition_hormones_oxytocin_prostaglandins_positive_feedback(rng: 
         "hints": {
             "tier_1": "Recall how oxytocin and cervical stretching form a positive feedback loop.",
             "tier_2": "Cervical stretch stimulates oxytocin release, which triggers stronger contractions, further stretching the cervix.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for parturition hormones oxytocin prostaglandins positive feedback, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["parturition_hormones_oxytocin_positive_feedback_misconception"],
     }
@@ -605,7 +605,7 @@ def arch_36_lactation_and_breastfeeding_prolactin_oxytocin_let_down_colostrum(rn
         "hints": {
             "tier_1": f"Distinguish between milk PRODUCTION (prolactin) vs milk EJECTION (oxytocin).",
             "tier_2": "Prolactin produces milk; oxytocin ejects milk ('let-down'); colostrum provides first antibody immunity.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for lactation and breastfeeding prolactin oxytocin let down colostrum, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["lactation_prolactin_vs_oxytocin_colostrum_misconception"],
     }
@@ -658,7 +658,7 @@ def arch_37_contraception_barrier_methods_male_female_condoms_sti_prevention(rng
         "hints": {
             "tier_1": f"Does the {name} provide protection against both pregnancy and STIs?",
             "tier_2": "Only male and female condoms offer dual protection against pregnancy AND sexually transmitted infections (STIs/HIV).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for contraception barrier methods male female condoms sti prevention, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["contraceptive_barrier_methods_and_sti_protection_misconception"],
     }
@@ -720,7 +720,7 @@ def arch_38_contraception_hormonal_methods_pill_injection_implant_mechanism(rng:
         "hints": {
             "tier_1": f"How do synthetic hormones in {name} prevent pregnancy?",
             "tier_2": "Synthetic progesterone/estrogen inhibit FSH and LH to prevent ovulation, and thicken cervical mucus.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for contraception hormonal methods pill injection implant mechanism, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["hormonal_contraception_ovulation_inhibition_misconception"],
     }
@@ -775,7 +775,7 @@ def arch_39_contraception_intrauterine_devices_copper_vs_hormonal_iud(rng: rando
         "hints": {
             "tier_1": f"Is {name} copper-based (spermicidal ions) or hormone-releasing?",
             "tier_2": "Copper IUD is non-hormonal and toxic to sperm; hormonal IUS releases progestin to thicken mucus and thin endometrium.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for contraception intrauterine devices copper vs hormonal iud, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["intrauterine_device_copper_vs_hormonal_mechanism_misconception"],
     }
@@ -832,7 +832,7 @@ def arch_40_contraception_permanent_surgical_vasectomy_and_tubal_ligation(rng: r
         "hints": {
             "tier_1": f"Does {name} block gamete transport or remove hormone-producing glands?",
             "tier_2": "Vasectomy cuts vas deferens (semen still produced without sperm); tubal ligation cuts fallopian tubes; neither affects hormones.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for contraception permanent surgical vasectomy and tubal ligation, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["surgical_sterilization_vasectomy_tubal_ligation_misconception"],
     }
@@ -892,7 +892,7 @@ def arch_41_contraception_natural_methods_rhythm_withdrawal_efficacy_limitations
         "hints": {
             "tier_1": f"Why is {name} unreliable for preventing pregnancy and STIs?",
             "tier_2": "Pre-ejaculatory fluid can contain viable sperm; cycle variation makes ovulation timing imprecise; zero STI defense.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for contraception natural methods rhythm withdrawal efficacy limitations, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["natural_family_planning_failure_rate_limitations_misconception"],
     }
@@ -948,7 +948,7 @@ def arch_42_sexually_transmitted_infections_hiv_aids_retrovirus_cd4_lymphocytes(
         "hints": {
             "tier_1": f"Recall how HIV infects and destroys CD4+ T-helper immune cells.",
             "tier_2": "HIV destroys CD4 cells leading to opportunistic infections (TB); ART suppresses viral load to undetectable levels.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for sexually transmitted infections hiv aids retrovirus cd4 lymphocytes, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["hiv_pathogenesis_cd4_t_cells_art_misconception"],
     }
@@ -1001,7 +1001,7 @@ def arch_43_sexually_transmitted_infections_syphilis_treponema_pallidum_stages(r
         "hints": {
             "tier_1": f"Think about whether {name} is the initial chancre, body rash, or organ-destroying tertiary damage.",
             "tier_2": "Primary = painless chancre; Secondary = rash on palms/soles; Tertiary = neurological/cardiovascular damage.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for sexually transmitted infections syphilis treponema pallidum stages, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["syphilis_treponema_pallidum_stages_chancre_misconception"],
     }
@@ -1054,7 +1054,7 @@ def arch_44_sexually_transmitted_infections_gonorrhea_chlamydia_pelvic_inflammat
         "hints": {
             "tier_1": f"Consider the causative bacterium and long-term risks of: {name}.",
             "tier_2": "Untreated gonorrhea and chlamydia ascend the tract causing PID, scarring fallopian tubes, and causing infertility.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for sexually transmitted infections gonorrhea chlamydia pelvic inflammatory disease, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["gonorrhea_chlamydia_pid_infertility_misconception"],
     }
@@ -1110,7 +1110,7 @@ def arch_45_sti_prevention_treatment_condoms_antibiotics_arvs_abstinence(rng: ra
         "hints": {
             "tier_1": f"Are {name} caused by bacteria (curable with antibiotics) or viruses (managed with antivirals)?",
             "tier_2": "Bacteria = antibiotics cure (syphilis, gonorrhea); Viruses = antivirals manage, no antibiotic cure (HIV, herpes).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for sti prevention treatment condoms antibiotics arvs abstinence, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["sti_prevention_antibiotics_vs_antivirals_misconception"],
     }
@@ -1166,7 +1166,7 @@ def arch_46_infertility_male_causes_low_sperm_count_motility_varicocele(rng: ran
         "hints": {
             "tier_1": f"How does {cause_name} affect sperm count, movement, or production?",
             "tier_2": "Varicocele raises scrotal heat; asthenospermia impairs swimming; oligospermia means low sperm count.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for infertility male causes low sperm count motility varicocele, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["male_infertility_sperm_motility_varicocele_misconception"],
     }
@@ -1219,7 +1219,7 @@ def arch_47_infertility_female_causes_blocked_fallopian_tubes_anovulation_endome
         "hints": {
             "tier_1": f"Recall how {name} disrupts ovulation, egg transport, or embryo implantation.",
             "tier_2": "Blocked tubes prevent gamete meeting; anovulation means no egg released; endometriosis causes ectopic endometrial scarring.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for infertility female causes blocked fallopian tubes anovulation endometriosis, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["female_infertility_tubal_blockage_pcos_endometriosis_misconception"],
     }
@@ -1276,7 +1276,7 @@ def arch_48_assisted_reproductive_technology_ivf_in_vitro_fertilization_steps(rn
         "hints": {
             "tier_1": f"Think about where {st_name} occurs in the IVF procedure.",
             "tier_2": "Stimulate ovaries -> retrieve eggs -> fertilize in lab culture -> transfer embryo into uterus.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for assisted reproductive technology ivf in vitro fertilization steps, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["in_vitro_fertilization_ivf_procedure_steps_misconception"],
     }
@@ -1333,7 +1333,7 @@ def arch_49_twins_formation_monozygotic_identical_vs_dizygotic_fraternal(rng: ra
         "hints": {
             "tier_1": f"How many eggs and sperm form {t_name.split()[0]} twins?",
             "tier_2": "Monozygotic = 1 egg + 1 sperm that splits (identical); Dizygotic = 2 eggs + 2 sperm (fraternal).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for twins formation monozygotic identical vs dizygotic fraternal, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["twins_monozygotic_vs_dizygotic_origin_misconception"],
     }
@@ -1389,7 +1389,7 @@ def arch_50_teenage_pregnancy_socioeconomic_educational_and_health_impacts(rng: 
         "hints": {
             "tier_1": f"Consider the biological, social, and medical evidence surrounding: {topic}.",
             "tier_2": "Adolescent pregnancy increases obstetric complications (obstructed labor, pre-eclampsia), prematurity, and school interruption.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for teenage pregnancy socioeconomic educational and health impacts, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["adolescent_pregnancy_biological_and_social_impacts_misconception"],
     }

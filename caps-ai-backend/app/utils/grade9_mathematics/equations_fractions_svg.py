@@ -25,7 +25,7 @@ def draw_fraction_balance_scale_svg(
     y_beam = 90
 
     elements = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {total_h}" width="100%" height="auto" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {total_h}" width="100%" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
         entropy,
         # Base and Fulcrum
         f'<polygon points="{cx - 30},{fulcrum_y + 70} {cx + 30},{fulcrum_y + 70} {cx},{fulcrum_y}" fill="#334155" stroke="#64748b" stroke-width="2"/>',
@@ -69,7 +69,8 @@ def draw_fraction_rectangle_perimeter_svg(
     rw, rh = 300, 140
 
     elements = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        '<rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#334155" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#475569" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#475569" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#475569" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#475569" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#334155" stroke-width="1"/>',
         entropy,
         # Rectangle outline
         f'<rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>',
@@ -102,7 +103,8 @@ def draw_quadratic_rectangle_area_svg(
     rw, rh = 300, 140
 
     elements = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        '<rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#334155" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#475569" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#475569" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#475569" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#475569" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#334155" stroke-width="1"/>',
         entropy,
         # Rectangle outline
         f'<rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" rx="4" fill="#1e293b" stroke="#34d399" stroke-width="2.5"/>',

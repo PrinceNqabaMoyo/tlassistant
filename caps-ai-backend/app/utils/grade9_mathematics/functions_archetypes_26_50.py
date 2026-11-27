@@ -49,6 +49,10 @@ def arch_26_real_world_taxi_fare_fixed_plus_per_km_rate(rng: random.Random) -> D
             {"step": f"Distance charge: {km} \\times {per_km} = {km * per_km}", "marks": 1},
             {"step": f"Total fare: {base_fare} + {km * per_km} = {total_cost}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Distance charge: {km} \\times {per_km} = {km * per_km}", "marks": 1},
+            {"step": f"Total fare: {base_fare} + {km * per_km} = {total_cost}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(total_cost)}",
         "hints": [
             f"Use the linear cost model $C = {base_fare} + {per_km}d$.",
             f"Calculate the distance charge: ${per_km} \\times {km} = R{per_km * km}$.",
@@ -77,6 +81,10 @@ def arch_27_real_world_cellphone_contract_monthly_plus_per_minute(rng: random.Ra
             {"step": f"Calculate call minutes cost: {per_min} \\times {minutes} = {per_min * minutes}", "marks": 1},
             {"step": f"Add base subscription: {fixed_fee} + {per_min * minutes} = {total_bill}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate call minutes cost: {per_min} \\times {minutes} = {per_min * minutes}", "marks": 1},
+            {"step": f"Add base subscription: {fixed_fee} + {per_min * minutes} = {total_bill}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(total_bill)}",
         "hints": [
             f"Substitute $m = {minutes}$ into $B = {fixed_fee} + {per_min}m$.",
             f"Call cost: ${per_min} \\times {minutes} = R{per_min * minutes}$.",
@@ -117,9 +125,13 @@ def arch_28_real_world_water_tank_draining_linear_depletion(rng: random.Random) 
             {"step": f"Water drained: {drain_rate} \\times {hours} = {drain_rate * hours} L", "marks": 1},
             {"step": f"Remaining volume: {init_vol} - {drain_rate * hours} = {remaining} L", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Water drained: {drain_rate} \\times {hours} = {drain_rate * hours} L", "marks": 1},
+            {"step": f"Remaining volume: {init_vol} - {drain_rate * hours} = {remaining} L", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(remaining)}",
         "hints": [
             f"Water drained in {hours} hours = ${drain_rate} \\times {hours} = {drain_rate * hours}$ L.",
-            f"Subtract this from initial volume: ${init_vol} - {drain_rate * hours} = {remaining}$ L.",
+            'Recall the governing rule, relationship, or classification for real world water tank draining linear depletion and write out the setup step.',
         ],
         "misconception_tags": ["rate_of_depletion", "linear_decay_evaluation"],
     }
@@ -148,9 +160,14 @@ def arch_29_real_world_water_tank_filling_constant_rate(rng: random.Random) -> D
             {"step": f"Subtract initial: {inflow_rate}t = {needed}", "marks": 1},
             {"step": f"Solve for t: t = {needed} \\div {inflow_rate} = {hours}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set up equation: {init_vol} + {inflow_rate}t = {target_vol}", "marks": 1},
+            {"step": f"Subtract initial: {inflow_rate}t = {needed}", "marks": 1},
+            {"step": f"Solve for t: t = {needed} \\div {inflow_rate} = {hours}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(hours)}",
         "hints": [
             f"Calculate the additional volume needed: ${target_vol} - {init_vol} = {needed}$ litres.",
-            f"Divide this volume by the inflow rate: ${needed} \\div {inflow_rate} = {hours}$ hours.",
+            'Recall the governing rule, relationship, or classification for real world water tank filling constant rate and write out the setup step.',
         ],
         "misconception_tags": ["solving_linear_rate_equation", "time_to_fill_calculation"],
     }
@@ -174,6 +191,10 @@ def arch_30_real_world_temperature_conversion_celsius_to_fahrenheit(rng: random.
             {"step": f"Multiply: \\frac{{9}}{{5}} \\times {c_val} = {(9 * c_val) // 5}", "marks": 1},
             {"step": f"Add 32: {(9 * c_val) // 5} + 32 = {f_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Multiply: \\frac{{9}}{{5}} \\times {c_val} = {(9 * c_val) // 5}", "marks": 1},
+            {"step": f"Add 32: {(9 * c_val) // 5} + 32 = {f_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(f_val)}",
         "hints": [
             f"Divide ${c_val}$ by $5$: ${c_val} \\div 5 = {c_val // 5}$.",
             f"Multiply by $9$: $9 \\times {c_val // 5} = {(9 * c_val) // 5}$.",
@@ -200,9 +221,12 @@ def arch_31_real_world_speed_distance_time_function_graph_rule(rng: random.Rando
         "marking_schema": [
             {"step": f"Substitute t = {time_h}: D = {speed} \\times {time_h} = {dist}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute t = {time_h}: D = {speed} \\times {time_h} = {dist}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(dist)}",
         "hints": [
             f"Use distance = speed $\\times$ time.",
-            f"$D = {speed} \\times {time_h} = {dist}$ km.",
+            'Recall the governing rule, relationship, or classification for real world speed distance time function graph rule and write out the setup step.',
         ],
         "misconception_tags": ["speed_distance_time_direct_variation", "multiplication_rate"],
     }
@@ -227,6 +251,10 @@ def arch_32_real_world_electricity_cost_tiered_or_flat_rate(rng: random.Random) 
             {"step": f"Calculate cents: {unit_cost_cents} \\times {kwh} = {total_cents} c", "marks": 1},
             {"step": f"Convert to Rands: {total_cents} \\div 100 = R{total_rands}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate cents: {unit_cost_cents} \\times {kwh} = {total_cents} c", "marks": 1},
+            {"step": f"Convert to Rands: {total_cents} \\div 100 = R{total_rands}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(total_rands)}",
         "hints": [
             f"First find the cost in cents: ${unit_cost_cents} \\times {kwh} = {total_cents}$ cents.",
             f"Convert cents to Rands by dividing by $100$: ${total_cents} \\div 100 = \\text{{R}}{total_rands}$.",
@@ -257,9 +285,13 @@ def arch_33_function_input_output_ordered_pairs_domain_range(rng: random.Random)
             {"step": f"Identify that maximum occurs at largest domain value $x = {x_set[-1]}$", "marks": 1},
             {"step": f"Evaluate: $y = {m}({x_set[-1]}) + {c} = {max_range}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify that maximum occurs at largest domain value $x = {x_set[-1]}$", "marks": 1},
+            {"step": f"Evaluate: $y = {m}({x_set[-1]}) + {c} = {max_range}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(max_range)}",
         "hints": [
             f"For an increasing linear function, the maximum output occurs at the maximum input $x = {x_set[-1]}$.",
-            f"Substitute $x = {x_set[-1]}$: $y = {m}({x_set[-1]}) + {c} = {max_range}$.",
+            'Recall the governing rule, relationship, or classification for function input output ordered pairs domain range and write out the setup step.',
         ],
         "misconception_tags": ["domain_and_range_concepts", "maximum_value_evaluation"],
     }
@@ -284,6 +316,9 @@ def arch_34_identify_dependent_vs_independent_variable_context(rng: random.Rando
         "marking_schema": [
             {"step": f"Identify {dep} as the outcome that depends on the independent variable {indep}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify {dep} as the outcome that depends on the independent variable {indep}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{dep}",
         "hints": [
             "The dependent variable is the output quantity whose value relies on the other quantity.",
             f"Here, {dep} is determined by {indep}, so {dep} is the dependent variable.",
@@ -318,6 +353,11 @@ def arch_35_composite_flow_diagram_two_stages(rng: random.Random) -> Dict[str, A
             {"step": f"Stage 2: {x + a} \\times {b} = {(x + a) * b}", "marks": 1},
             {"step": f"Stage 3: {(x + a) * b} - {c} = {y_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Stage 1: {x} + {a} = {x + a}", "marks": 1},
+            {"step": f"Stage 2: {x + a} \\times {b} = {(x + a) * b}", "marks": 1},
+            {"step": f"Stage 3: {(x + a) * b} - {c} = {y_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_val)}",
         "hints": [
             f"First add ${a}$: ${x} + {a} = {x + a}$.",
             f"Next multiply by ${b}$: ${x + a} \\times {b} = {(x + a) * b}$.",
@@ -350,6 +390,10 @@ def arch_36_determine_constant_difference_and_zeroth_term(rng: random.Random) ->
             {"step": f"Find constant difference: $m = {y_vals[1]} - {y_vals[0]} = {m}$", "marks": 1},
             {"step": f"Work backwards to $x=0$: $c = {y_vals[0]} - {m} = {c}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Find constant difference: $m = {y_vals[1]} - {y_vals[0]} = {m}$", "marks": 1},
+            {"step": f"Work backwards to $x=0$: $c = {y_vals[0]} - {m} = {c}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c)}",
         "hints": [
             f"The constant difference is $m = {y_vals[1]} - {y_vals[0]} = {m}$.",
             f"When $x = 1$, $y = {y_vals[0]}$. To find the value at $x = 0$, subtract $m$: ${y_vals[0]} - {m} = {c}$.",
@@ -384,6 +428,11 @@ def arch_37_table_non_consecutive_inputs_find_gradient(rng: random.Random) -> Di
             {"step": f"Compute $\\Delta x = {x2} - {x1} = {x2 - x1}$", "marks": 1},
             {"step": f"Calculate gradient: $m = \\frac{{{y2 - y1}}}{{{x2 - x1}}} = {m}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Compute $\\Delta y = {y2} - {y1} = {y2 - y1}$", "marks": 1},
+            {"step": f"Compute $\\Delta x = {x2} - {x1} = {x2 - x1}$", "marks": 1},
+            {"step": f"Calculate gradient: $m = \\frac{{{y2 - y1}}}{{{x2 - x1}}} = {m}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             f"Change in $y$: ${y2} - {y1} = {y2 - y1}$.",
             f"Change in $x$: ${x2} - {x1} = {x2 - x1}$.",
@@ -411,6 +460,10 @@ def arch_38_formula_substitution_large_value_extrapolation(rng: random.Random) -
             {"step": f"Substitute $x = {x_large}$: $y = {m}({x_large}) + {c}$", "marks": 1},
             {"step": f"Multiply and add: ${m * x_large} + {c} = {y_val}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute $x = {x_large}$: $y = {m}({x_large}) + {c}$", "marks": 1},
+            {"step": f"Multiply and add: ${m * x_large} + {c} = {y_val}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_val)}",
         "hints": [
             f"Substitute $x = {x_large}$ into the equation.",
             f"${m} \\times {x_large} = {m * x_large}$.",
@@ -439,9 +492,14 @@ def arch_39_formula_substitution_solve_for_x_integer_result(rng: random.Random) 
             {"step": f"Subtract {c}: ${m}x = {y_val - c}$", "marks": 1},
             {"step": f"Divide by {m}: $x = {x_int}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set up equation: ${m}x + {c} = {y_val}$", "marks": 1},
+            {"step": f"Subtract {c}: ${m}x = {y_val - c}$", "marks": 1},
+            {"step": f"Divide by {m}: $x = {x_int}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_int)}",
         "hints": [
             f"Subtract ${c}$ from ${y_val}$: ${y_val} - {c} = {y_val - c}$.",
-            f"Divide by ${m}$: ${y_val - c} \\div {m} = {x_int}$.",
+            'Recall the governing rule, relationship, or classification for formula substitution solve for x integer result and write out the setup step.',
         ],
         "misconception_tags": ["solving_for_input_variable", "linear_equation_transposition"],
     }
@@ -470,9 +528,13 @@ def arch_40_formula_substitution_solve_for_x_fraction_result(rng: random.Random)
             {"step": f"Subtract {c}: ${m}x = {diff}$", "marks": 1},
             {"step": f"Divide by {m}: $x = \\frac{{{diff}}}{{{m}}} = {ans_dec}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Subtract {c}: ${m}x = {diff}$", "marks": 1},
+            {"step": f"Divide by {m}: $x = \\frac{{{diff}}}{{{m}}} = {ans_dec}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Subtract ${c}$ from both sides: ${m}x = {y_val} - {c} = {diff}$.",
-            f"Divide by ${m}$: $x = \\frac{{{diff}}}{{{m}}} = {ans_dec}$.",
+            'Recall the governing rule, relationship, or classification for formula substitution solve for x fraction result and write out the setup step.',
         ],
         "misconception_tags": ["fractional_input_solution", "decimal_division_in_functions"],
     }
@@ -502,6 +564,11 @@ def arch_41_compare_two_linear_plans_find_breakeven_input(rng: random.Random) ->
             {"step": f"Collect like terms: ${m2 - m1}x = {c1}$", "marks": 1},
             {"step": f"Solve: $x = {c1} \\div {m2 - m1} = {x_eq}$ sessions", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Equate costs: ${m1}x + {c1} = {m2}x$", "marks": 1},
+            {"step": f"Collect like terms: ${m2 - m1}x = {c1}$", "marks": 1},
+            {"step": f"Solve: $x = {c1} \\div {m2 - m1} = {x_eq}$ sessions", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_eq)}",
         "hints": [
             f"Set the two equations equal to each other: ${m1}x + {c1} = {m2}x$.",
             f"Subtract ${m1}x$ from both sides: ${m2 - m1}x = {c1}$.",
@@ -531,9 +598,13 @@ def arch_42_linear_function_rate_of_change_interpretation(rng: random.Random) ->
             {"step": f"Calculate burnt length: {burn_rate} \\times {t} = {burn_rate * t} cm", "marks": 1},
             {"step": f"Subtract from initial height: {h0} - {burn_rate * t} = {h_final} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate burnt length: {burn_rate} \\times {t} = {burn_rate * t} cm", "marks": 1},
+            {"step": f"Subtract from initial height: {h0} - {burn_rate * t} = {h_final} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(h_final)}",
         "hints": [
             f"Length burnt away in {t} hours = ${burn_rate} \\times {t} = {burn_rate * t}$ cm.",
-            f"Remaining height = ${h0} - {burn_rate * t} = {h_final}$ cm.",
+            'Recall the governing rule, relationship, or classification for linear function rate of change interpretation and write out the setup step.',
         ],
         "misconception_tags": ["rate_of_change_context", "linear_decrease_word_problem"],
     }
@@ -560,6 +631,11 @@ def arch_43_step_function_parking_fee_or_postage_rates(rng: random.Random) -> Di
             {"step": f"Additional cost: {hours - 1} \\times {add_hour} = {(hours - 1) * add_hour}", "marks": 1},
             {"step": f"Total: {first_hour} + {(hours - 1) * add_hour} = {cost}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Additional hours: {hours} - 1 = {hours - 1}", "marks": 1},
+            {"step": f"Additional cost: {hours - 1} \\times {add_hour} = {(hours - 1) * add_hour}", "marks": 1},
+            {"step": f"Total: {first_hour} + {(hours - 1) * add_hour} = {cost}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(cost)}",
         "hints": [
             f"The first hour costs R{first_hour}.",
             f"There are ${hours} - 1 = {hours - 1}$ additional hours, costing ${hours - 1} \\times {add_hour} = R{(hours - 1) * add_hour}$.",
@@ -593,9 +669,12 @@ def arch_44_cubic_function_table_evaluation_y_equals_x_cubed(rng: random.Random)
         "marking_schema": [
             {"step": f"Evaluate $K = ({target_x})^3 = {target_x} \\times {target_x} \\times {target_x} = {target_y}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Evaluate $K = ({target_x})^3 = {target_x} \\times {target_x} \\times {target_x} = {target_y}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"Cubing a number means multiplying it by itself three times.",
-            f"$K = {target_x} \\times {target_x} \\times {target_x} = {target_y}$.",
+            'Recall the governing rule, relationship, or classification for cubic function table evaluation y equals x cubed and write out the setup step.',
         ],
         "misconception_tags": ["cubic_power_evaluation", "confusing_cube_with_multiply_by_three"],
     }
@@ -627,6 +706,9 @@ def arch_45_rational_function_table_evaluation_simple_hyperbola(rng: random.Rand
         "marking_schema": [
             {"step": f"Substitute $x = {target_x}$: $R = \\frac{{{k}}}{{{target_x}}} = {target_y}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute $x = {target_x}$: $R = \\frac{{{k}}}{{{target_x}}} = {target_y}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"Substitute $x = {target_x}$ into the fraction: $R = \\frac{{{k}}}{{{target_x}}}$.",
             f"${k} \\div {target_x} = {target_y}$.",
@@ -652,10 +734,14 @@ def arch_46_geometric_pattern_to_function_rule_perimeter(rng: random.Random) -> 
             {"step": f"Substitute $n = {n}$: $P = 2({n}) + 2$", "marks": 1},
             {"step": f"Evaluate: $P = {2 * n} + 2 = {ans}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute $n = {n}$: $P = 2({n}) + 2$", "marks": 1},
+            {"step": f"Evaluate: $P = {2 * n} + 2 = {ans}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Substitute $n = {n}$ into $P = 2n + 2$.",
-            f"$2 \\times {n} = {2 * n}$.",
-            f"${2 * n} + 2 = {ans}$.",
+            'Recall the governing rule, relationship, or classification for geometric pattern to function rule perimeter and write out the setup step.',
+            'Execute the full calculation or structured reasoning for geometric pattern to function rule perimeter, checking units, signs, and Functions conventions.',
         ],
         "misconception_tags": ["pattern_to_function_link", "perimeter_formula_substitution"],
     }
@@ -677,9 +763,12 @@ def arch_47_geometric_pattern_to_function_rule_area_growth(rng: random.Random) -
         "marking_schema": [
             {"step": f"Substitute $n = {n}$: $A = 3({n}) + 1 = {ans}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute $n = {n}$: $A = 3({n}) + 1 = {ans}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Multiply $3$ by ${n}$: $3 \\times {n} = {3 * n}$.",
-            f"Add $1$: ${3 * n} + 1 = {ans}$.",
+            'Recall the governing rule, relationship, or classification for geometric pattern to function rule area growth and write out the setup step.',
         ],
         "misconception_tags": ["area_growth_function", "linear_term_evaluation"],
     }
@@ -706,6 +795,10 @@ def arch_48_error_analysis_misidentifying_constant_term_in_rule(rng: random.Rand
             {"step": f"Substitute $x=1, y=7$: $7 = 4(1) + c$", "marks": 1},
             {"step": f"Solve: $c = 7 - 4 = {c_correct}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute $x=1, y=7$: $7 = 4(1) + c$", "marks": 1},
+            {"step": f"Solve: $c = 7 - 4 = {c_correct}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c_correct)}",
         "hints": [
             f"Substitute $x = 1$ and $y = 7$ into $y = 4x + c$.",
             f"$7 = 4 + c \\implies c = 7 - 4 = {c_correct}$.",
@@ -735,10 +828,14 @@ def arch_49_error_analysis_inverted_operations_in_finding_input(rng: random.Rand
             {"step": f"First subtract {c}: ${y_val} - {c} = {y_val - c}$", "marks": 1},
             {"step": f"Then divide by {m}: ${y_val - c} \\div {m} = {x_correct}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"First subtract {c}: ${y_val} - {c} = {y_val - c}$", "marks": 1},
+            {"step": f"Then divide by {m}: ${y_val - c} \\div {m} = {x_correct}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_correct)}",
         "hints": [
             "In reversing $y = 3x + 6$, undo the addition first, then undo the multiplication.",
-            f"${y_val} - {c} = {y_val - c}$.",
-            f"${y_val - c} \\div {m} = {x_correct}$.",
+            'Recall the governing rule, relationship, or classification for error analysis inverted operations in finding input and write out the setup step.',
+            'Execute the full calculation or structured reasoning for error analysis inverted operations in finding input, checking units, signs, and Functions conventions.',
         ],
         "misconception_tags": ["inverse_operations_order_error", "reversing_algebraic_steps"],
     }
@@ -766,9 +863,13 @@ def arch_50_compound_multi_representation_table_formula_flow_integration(rng: ra
             {"step": f"Multiply: {m} \\times {x_val} = {m * x_val}", "marks": 1},
             {"step": f"Add {c}: {m * x_val} + {c} = {y_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Multiply: {m} \\times {x_val} = {m * x_val}", "marks": 1},
+            {"step": f"Add {c}: {m * x_val} + {c} = {y_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_val)}",
         "hints": [
             f"Step 1: ${m} \\times {x_val} = {m * x_val}$.",
-            f"Step 2: ${m * x_val} + {c} = {y_val}$.",
+            'Recall the governing rule, relationship, or classification for compound multi representation table formula flow integration and write out the setup step.',
             f"Final output $Y = {y_val}$.",
         ],
         "misconception_tags": ["multi_representation_synthesis", "flow_and_formula_integration"],

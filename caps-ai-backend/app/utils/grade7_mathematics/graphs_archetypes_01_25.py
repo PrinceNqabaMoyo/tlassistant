@@ -23,7 +23,7 @@ def _svg_graph(
     # Axis lines
     svg_parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px;">',
+        f'width="100%" style="background-color:#ffffff; max-width:{width}px;">',
         f'<defs><marker id="ar" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">'
         f'<path d="M0,0 L0,6 L6,3 z" fill="#1e293b"/></marker></defs>',
         # Grid lines (light)
@@ -803,7 +803,7 @@ def arch_15_reading_output_value_from_given_input(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": f"Find {inp} on the x-axis and look at the line above it.",
             "tier_2": "Look directly left to the y-axis.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for reading output value from given input, checking units, signs, and Graphs conventions.'
         },
         "misconception_tags": ["grid_interpolation_error"]
     }
@@ -841,8 +841,8 @@ def arch_16_reading_input_value_from_given_output(rng: random.Random) -> Dict[st
         "learning_objective_id": "math_g7_graphs_16",
         "hints": {
             "tier_1": f"Divide distance ({out}) by speed ({rate}).",
-            "tier_2": f"t = {out} / {rate}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for reading input value from given output and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for reading input value from given output, checking units, signs, and Graphs conventions.'
         },
         "misconception_tags": ["multiplied_instead_of_divided_for_time"]
     }

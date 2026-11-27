@@ -38,7 +38,7 @@ def _gen_num_rnd_standard_nearest_whole_number(r: random.Random) -> Dict[str, An
         hints={
             "tier_1": f"Look at the digit after the decimal point in {_fmt(val, 1)}.",
             "tier_2": f"If 5 or more, round up. If 4 or less, round down.",
-            "tier_3": f"Nearest whole number = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -76,7 +76,7 @@ def _gen_num_rnd_standard_decimal_places_two_dp(r: random.Random) -> Dict[str, A
         hints={
             "tier_1": f"Inspect the 3rd digit after the comma in {_fmt(val, 4)}.",
             "tier_2": f"If the 3rd digit is 5 or more, round up.",
-            "tier_3": f"Rounded to 2 decimal places = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -122,7 +122,7 @@ def _gen_num_rnd_context_round_up_passengers_transport(r: random.Random) -> Dict
         hints={
             "tier_1": f"Divide {passengers} by {taxi_capacity}: {passengers} ÷ {taxi_capacity} = {raw_div:.2f}.",
             "tier_2": f"You cannot leave remaining passengers behind, so you must round UP to the next whole taxi.",
-            "tier_3": f"Taxis needed = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r
@@ -167,8 +167,8 @@ def _gen_num_rnd_context_round_up_materials_paint(r: random.Random) -> Dict[str,
         rubric=["1 Mark: Method – litres ÷ 5 rounded UP", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide {_fmt(total_litres_needed, 1)} by 5.",
-            "tier_2": f"{total_litres_needed} ÷ 5 = {total_litres_needed / 5:.2f}. You cannot buy partial tins, so round UP.",
-            "tier_3": f"Tins needed = {ans_str}."
+            "tier_2": f"Evaluate {total_litres_needed} ÷ 5 carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r
@@ -213,8 +213,8 @@ def _gen_num_rnd_context_round_down_affordability(r: random.Random) -> Dict[str,
         rubric=["1 Mark: Method – budget ÷ price rounded DOWN", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide {_fmt_curr(budget)} by {_fmt_curr(unit_price)}.",
-            "tier_2": f"{budget} ÷ {unit_price} = {budget / unit_price:.2f}. You cannot buy a partial pie or spend more cash than you have, so round DOWN.",
-            "tier_3": f"Maximum items = {ans_str}."
+            "tier_2": f"Evaluate {budget} ÷ {unit_price} carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r
@@ -260,8 +260,8 @@ def _gen_num_rnd_context_round_down_containers_packed(r: random.Random) -> Dict[
         rubric=["1 Mark: Method – eggs ÷ 12 rounded DOWN", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide {total_eggs} by 12.",
-            "tier_2": f"{total_eggs} ÷ 12 = {total_eggs / 12:.2f}. Since only full cartons count, take the whole integer.",
-            "tier_3": f"Full cartons = {ans_str}."
+            "tier_2": f"Evaluate {total_eggs} ÷ 12 carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r
@@ -319,7 +319,7 @@ def _gen_num_rnd_south_african_cash_rounding_cents(r: random.Random) -> Dict[str
         hints={
             "tier_1": f"Look at the last digit of the cents ({last_digit}c).",
             "tier_2": f"Amounts ending in 1c/2c round down to 0c; 3c–7c round to 5c; 8c/9c round up to 10c.",
-            "tier_3": f"Rounded cash amount = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r
@@ -357,7 +357,7 @@ def _gen_num_rnd_distance_nearest_kilometre(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Inspect the tenths digit in {_fmt(dist_km, 1)} km.",
             "tier_2": f"If 5 or more, round up. Otherwise round down.",
-            "tier_3": f"Nearest km = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -407,7 +407,7 @@ def _gen_num_rnd_significant_figures_scientific(r: random.Random) -> Dict[str, A
         hints={
             "tier_1": f"Look at the first two digits of {int(raw_val)}.",
             "tier_2": f"Keep only the first digit and replace the rest with zeroes.",
-            "tier_3": f"1 significant figure = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r

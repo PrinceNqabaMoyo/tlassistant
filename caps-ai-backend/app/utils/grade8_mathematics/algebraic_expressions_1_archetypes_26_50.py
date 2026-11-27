@@ -43,6 +43,10 @@ def arch_26_perimeter_of_equilateral_triangle_in_terms_of_x(rng: random.Random) 
             f"Multiply side by 3: 3({side_expr}) [1 mark]",
             f"Expand and simplify: {p_a}x + {p_b} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply side by 3: 3({side_expr}) [1 mark]",
+            f"Expand and simplify: {p_a}x + {p_b} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"({p_a}x + {p_b}) cm"}",
         "hints": [
             "An equilateral triangle has 3 sides of equal length.",
             f"Perimeter = 3 x ({side_expr}).",
@@ -90,6 +94,10 @@ def arch_27_perimeter_of_rectangle_in_terms_of_x(rng: random.Random) -> Dict[str
             f"Formula P = 2(length + breadth): 2[({len_expr}) + ({br_expr})] [1 mark]",
             f"Combine like terms and expand: {p_x}x + {p_const} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Formula P = 2(length + breadth): 2[({len_expr}) + ({br_expr})] [1 mark]",
+            f"Combine like terms and expand: {p_x}x + {p_const} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"({p_x}x + {p_const}) m"}",
         "hints": [
             "Perimeter of a rectangle = 2(length + breadth).",
             f"Add length and breadth: ({a}x + {b}) + ({c}x + {d}) = {a + c}x + {b + d}.",
@@ -134,6 +142,10 @@ def arch_28_perimeter_of_scalene_triangle_combining_like_terms(rng: random.Rando
             f"Add all three side expressions: ({s1}) + ({s2}) + ({s3}) [1 mark]",
             f"Combine $x$ terms and constants: {tot_x}x {sign} {abs_const} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add all three side expressions: ({s1}) + ({s2}) + ({s3}) [1 mark]",
+            f"Combine $x$ terms and constants: {tot_x}x {sign} {abs_const} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot_x}x {sign} {abs_const} cm"}",
         "hints": [
             "Perimeter is the sum of all three outer sides.",
             f"Add $x$ coefficients: {a} + {c} + {e} = {tot_x}.",
@@ -167,6 +179,10 @@ def arch_29_perimeter_of_square_in_terms_of_x(rng: random.Random) -> Dict[str, A
             f"Multiply side by 4: 4({side_expr}) [1 mark]",
             f"Expand: {p_x}x - {p_const} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply side by 4: 4({side_expr}) [1 mark]",
+            f"Expand: {p_x}x - {p_const} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"({p_x}x - {p_const}) cm"}",
         "hints": [
             "All four sides of a square are equal.",
             f"Perimeter = 4 x ({side_expr}).",
@@ -195,6 +211,10 @@ def arch_30_translating_consecutive_integers_to_algebra(rng: random.Random) -> D
             "Next two integers: n + 1 and n + 2 [1 mark]",
             "Sum simplified: n + (n + 1) + (n + 2) = 3n + 3 [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Next two integers: n + 1 and n + 2 [1 mark]",
+            "Sum simplified: n + (n + 1) + (n + 2) = 3n + 3 [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1. n + 1 and n + 2. 2. 3n + 3."}",
         "hints": [
             "Consecutive integers increase by 1 each time.",
             "If the first is $n$, the next two are $n + 1$ and $n + 2$.",
@@ -223,6 +243,10 @@ def arch_31_translating_consecutive_even_integers(rng: random.Random) -> Dict[st
             "Next two even integers: 2n + 2 and 2n + 4 [1 mark]",
             "Sum simplified: 2n + (2n + 2) + (2n + 4) = 6n + 6 [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Next two even integers: 2n + 2 and 2n + 4 [1 mark]",
+            "Sum simplified: 2n + (2n + 2) + (2n + 4) = 6n + 6 [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1. 2n + 2 and 2n + 4. 2. 6n + 6."}",
         "hints": [
             "Consecutive even numbers increase by 2 (e.g. 2, 4, 6).",
             "The next two even integers are $2n + 2$ and $2n + 4$.",
@@ -252,6 +276,10 @@ def arch_32_translating_age_word_problem_to_expression(rng: random.Random) -> Di
             f"Mother's current age: {mult}x [1 mark]",
             f"Mother's age in {years} years: {mult}x + {years} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Mother's current age: {mult}x [1 mark]",
+            f"Mother's age in {years} years: {mult}x + {years} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{mult}x + {years}"}",
         "hints": [
             f"Lindiwe is $x$, so her mother is currently {mult}x.",
             f"In {years} years, everyone will be {years} years older.",
@@ -281,6 +309,10 @@ def arch_33_translating_taxi_fare_to_expression(rng: random.Random) -> Dict[str,
             f"Variable distance cost: {rate}k [1 mark]",
             f"Include base fare: {base} + {rate}k [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Variable distance cost: {rate}k [1 mark]",
+            f"Include base fare: {base} + {rate}k [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R({base} + {rate}k)"}",
         "hints": [
             f"For 1 km, the distance cost is R{rate} x 1.",
             f"For $k$ km, the distance cost is R{rate}k.",
@@ -315,6 +347,10 @@ def arch_34_simplifying_expression_with_parentheses_addition(rng: random.Random)
             f"Add $x$ coefficients: {a} + {c} = {tot_x}x [1 mark]",
             f"Add constants: {b} + {d} = {tot_const} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add $x$ coefficients: {a} + {c} = {tot_x}x [1 mark]",
+            f"Add constants: {b} + {d} = {tot_const} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot_x}x + {tot_const}"}",
         "hints": [
             "With addition between brackets, remove the parentheses directly.",
             f"Group like terms: ({a}x + {c}x) + ({b} + {d}).",
@@ -349,6 +385,10 @@ def arch_35_simplifying_expression_with_parentheses_subtraction(rng: random.Rand
             f"Distribute negative sign: -({c}x - {d}) = -{c}x + {d} [1 mark]",
             f"Combine like terms: {tot_x}x + {tot_const} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Distribute negative sign: -({c}x - {d}) = -{c}x + {d} [1 mark]",
+            f"Combine like terms: {tot_x}x + {tot_const} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot_x}x + {tot_const}"}",
         "hints": [
             "Be very careful when subtracting a bracket: distribute the minus sign to EVERY term inside.",
             f"-({c}x - {d}) becomes -{c}x + {d}.",
@@ -417,6 +457,10 @@ def arch_37_combining_cubed_and_squared_terms(rng: random.Random) -> Dict[str, A
             f"Combine $x^3$ terms: ({a1} - {a2})x^3 = {tot_cube}x^3 [1 mark]",
             f"Combine $x^2$ terms: ({b1} + {b2})x^2 = {tot_sq}x^2 [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Combine $x^3$ terms: ({a1} - {a2})x^3 = {tot_cube}x^3 [1 mark]",
+            f"Combine $x^2$ terms: ({b1} + {b2})x^2 = {tot_sq}x^2 [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot_cube}x^3 + {tot_sq}x^2"}",
         "hints": [
             f"Group like terms together: ({a1}x^3 - {a2}x^3) + ({b1}x^2 + {b2}x^2).",
             f"Combine $x^3$ terms: {tot_cube}x^3.",
@@ -452,6 +496,10 @@ def arch_38_writing_expression_for_shaded_area_difference(rng: random.Random) ->
             f"Set up subtraction: ({p1}x + {c1}) - ({p2}x + {c2}) [1 mark]",
             f"Simplify: {diff_x}x + {diff_const} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Set up subtraction: ({p1}x + {c1}) - ({p2}x + {c2}) [1 mark]",
+            f"Simplify: {diff_x}x + {diff_const} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"({diff_x}x + {diff_const}) cm"}",
         "hints": [
             f"Subtract Shape B from Shape A: ({p1}x + {c1}) - ({p2}x + {c2}).",
             f"Subtract $x$ terms: {p1}x - {p2}x = {diff_x}x.",
@@ -481,6 +529,10 @@ def arch_39_writing_expression_for_total_cost_items(rng: random.Random) -> Dict[
             f"Cost of pens: {p_pen}x [1 mark]",
             f"Cost of books: {p_book}y yielding total {p_pen}x + {p_book}y [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Cost of pens: {p_pen}x [1 mark]",
+            f"Cost of books: {p_book}y yielding total {p_pen}x + {p_book}y [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R({p_pen}x + {p_book}y)"}",
         "hints": [
             f"Cost for $x$ pens = R{p_pen} x $x$.",
             f"Cost for $y$ books = R{p_book} x $y$.",
@@ -515,10 +567,14 @@ def arch_40_simplifying_fractions_with_monomial_denominator(rng: random.Random) 
             f"Combine numerator: {c1}x + {c2}x = {c1 + c2}x [1 mark]",
             f"Divide by {factor}: ({c1 + c2}x)/{factor} = {tot_mult}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Combine numerator: {c1}x + {c2}x = {c1 + c2}x [1 mark]",
+            f"Divide by {factor}: ({c1 + c2}x)/{factor} = {tot_mult}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot_mult}x"}",
         "hints": [
             f"First add the terms in the numerator: {c1}x + {c2}x = {c1 + c2}x.",
-            f"Divide {c1 + c2} by {factor}.",
-            f"Result = {tot_mult}x.",
+            'Recall the governing rule, relationship, or classification for simplifying fractions with monomial denominator and write out the setup step.',
+            'Execute the full calculation or structured reasoning for simplifying fractions with monomial denominator, checking units, signs, and Algebraic Expressions 1 conventions.',
         ],
         "misconception_tags": ["fractional_cancellation_numerator_error"],
         "diagram_spec": None,
@@ -547,10 +603,14 @@ def arch_41_evaluating_two_variable_expression(rng: random.Random) -> Dict[str, 
             f"Substitute values: {a}({x_val}) + {b}({y_val}) = {a * x_val} + {b * y_val} [1 mark]",
             f"Simplify: {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute values: {a}({x_val}) + {b}({y_val}) = {a * x_val} + {b * y_val} [1 mark]",
+            f"Simplify: {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Replace $x$ with {x_val} and $y$ with {y_val}.",
-            f"{a} x {x_val} = {a * x_val}.",
-            f"{b} x {y_val} = {b * y_val}.",
+            'Recall the governing rule, relationship, or classification for evaluating two variable expression and write out the setup step.',
+            'Execute the full calculation or structured reasoning for evaluating two variable expression, checking units, signs, and Algebraic Expressions 1 conventions.',
             f"Add them: {a * x_val} + {b * y_val} = {ans}.",
         ],
         "misconception_tags": ["two_variable_substitution_cross_confusion"],
@@ -580,10 +640,14 @@ def arch_42_evaluating_two_variable_expression_with_negatives(rng: random.Random
             f"Substitute negative values: {a}({x_val}) - {b}({y_val}) = {a * x_val} - ({b * y_val}) [1 mark]",
             f"Simplify signs: {a * x_val} + {abs(b * y_val)} = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute negative values: {a}({x_val}) - {b}({y_val}) = {a * x_val} - ({b * y_val}) [1 mark]",
+            f"Simplify signs: {a * x_val} + {abs(b * y_val)} = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
-            f"{a} x ({x_val}) = {a * x_val}.",
-            f"-{b} x ({y_val}) = +{abs(b * y_val)}.",
-            f"Combine: {a * x_val} + {abs(b * y_val)} = {ans}.",
+            'Focus on the core quantities and terms linked to evaluating two variable expression with negatives within Algebraic Expressions 1.',
+            'Recall the governing rule, relationship, or classification for evaluating two variable expression with negatives and write out the setup step.',
+            'Execute the full calculation or structured reasoning for evaluating two variable expression with negatives, checking units, signs, and Algebraic Expressions 1 conventions.',
         ],
         "misconception_tags": ["two_variable_negative_sign_error"],
         "diagram_spec": None,
@@ -611,6 +675,10 @@ def arch_43_finding_missing_term_to_make_expressions_equivalent(rng: random.Rand
             f"Subtract expressions: ({target_a}x + {b}) - ({a}x + {b}) [1 mark]",
             f"Correct missing term: {diff}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract expressions: ({target_a}x + {b}) - ({a}x + {b}) [1 mark]",
+            f"Correct missing term: {diff}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{diff}x"}",
         "hints": [
             f"Notice that the constant {b} is already the same in both expressions.",
             f"How many more $x$'s are needed to go from {a}x to {target_a}x?",
@@ -683,6 +751,9 @@ def arch_45_descending_powers_arrangement_polynomial(rng: random.Random) -> Dict
         "marking_schema": [
             f"Order terms from highest exponent to constant: {ordered} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Order terms from highest exponent to constant: {ordered} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ordered}",
         "hints": [
             "Descending powers means starting with the highest power of $x$ down to the constant term.",
             "Powers order: $x^3$, then $x^2$, then $x^1$, then constant.",
@@ -716,6 +787,9 @@ def arch_46_ascending_powers_arrangement_polynomial(rng: random.Random) -> Dict[
         "marking_schema": [
             f"Order terms from constant up to highest power: {ordered} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Order terms from constant up to highest power: {ordered} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ordered}",
         "hints": [
             "Ascending powers means starting with the constant term and ending with the highest power of $x$.",
             "Order: constant, then $x$, then $x^2$.",
@@ -749,6 +823,10 @@ def arch_47_evaluating_expression_with_brackets(rng: random.Random) -> Dict[str,
             f"Calculate bracket first: ({b} - {x_val}) = {inside} [1 mark]",
             f"Multiply and add: {a}({inside}) + {c} = {a * inside} + {c} = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate bracket first: ({b} - {x_val}) = {inside} [1 mark]",
+            f"Multiply and add: {a}({inside}) + {c} = {a * inside} + {c} = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Substitute {x_val} for $x$: {a}({b} - {x_val}) + {c}.",
             f"Calculate inside the brackets first: {b} - {x_val} = {inside}.",
@@ -776,6 +854,10 @@ def arch_48_identifying_non_polynomial_expression(rng: random.Random) -> Dict[st
             "Explain that variables in denominators correspond to negative powers [1 mark]",
             "State that polynomials only allow non-negative integer exponents [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Explain that variables in denominators correspond to negative powers [1 mark]",
+            "State that polynomials only allow non-negative integer exponents [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"In a polynomial, all exponents of the variable must be non-negative integers (whole numbers 0, 1, 2, ...). In 3/x, the variable x is in the denominator, which is equivalent to 3x^(-1) having a negative exponent."}",
         "hints": [
             "What power of $x$ is $\\frac{1}{x}$? (It is $x^{-1}$).",
             "Can polynomials have negative exponents or variables under division?",
@@ -809,6 +891,10 @@ def arch_49_combining_constants_and_variables_in_shopping_budget(rng: random.Ran
             f"Total spent: R({cost_fixed} + {unit_cost}x) [1 mark]",
             f"Subtract from {budget}: {budget} - ({cost_fixed} + {unit_cost}x) = {change_const} - {unit_cost}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Total spent: R({cost_fixed} + {unit_cost}x) [1 mark]",
+            f"Subtract from {budget}: {budget} - ({cost_fixed} + {unit_cost}x) = {change_const} - {unit_cost}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R({change_const} - {unit_cost}x)"}",
         "hints": [
             f"Total money spent is R{cost_fixed} + R{unit_cost}x.",
             f"Change = R{budget} - (money spent).",

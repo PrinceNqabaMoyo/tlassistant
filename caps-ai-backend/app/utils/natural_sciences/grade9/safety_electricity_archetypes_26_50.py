@@ -258,8 +258,8 @@ def arch_26_three_pin_plug_wire_colour_codes_identification(rng: random.Random) 
         "3-Pin Plug Wire Colour Codes",
         prompt, col_ok, sol, 2, "mcq",
         ["confusing_live_brown_and_neutral_blue"],
-        "Remember: Brown = Live, Blue = Neutral, Green/Yellow = Earth.",
-        f"{w_name} -> {col_ok}.",
+        'Recall the governing rule, relationship, or classification for safety electricity and write out the setup step.',
+        'Recall the governing rule, relationship, or classification for safety electricity and write out the setup step.',
         col_ok,
         marking_points=[{"id": "mp_1", "desc": f"Correct colour ({col_ok}) for {w_name}", "marks": 2, "editable": True}],
         options=options,
@@ -353,8 +353,8 @@ def arch_29_fuse_mandatory_placement_on_live_wire(rng: random.Random) -> Dict[st
         prompt, correct, sol, 2, "mcq",
         ["placing_fuse_on_neutral_wire_hazard"],
         "Consider which wire carries 230 V relative to ground if a fuse opens.",
-        "Fuse on Live wire isolates 230 V from the appliance when blown.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[{"id": "mp_1", "desc": "Isolates high 230 V potential from appliance", "marks": 2, "editable": True}],
         options=options,
     )
@@ -401,9 +401,9 @@ def arch_31_three_pin_plug_cord_stripping_and_strand_twisting(rng: random.Random
     correct = "Twisting keeps all fine copper strands together so no loose stray strand bridges to an adjacent terminal causing a short circuit, while preserving full wire thickness so it does not overheat."
     options = [
         correct,
-        "Twisting turns copper into plastic insulation so electricity slows down.",
-        "Nicking half the copper strands reduces fire risk by doubling current.",
-        "Twisting changes direct current into alternating lightning pulses.",
+        "Twisting turns bare copper into insulating plastic so electrical current slows down.",
+        "Nicking half the copper strands reduces electrical fire risk by doubling circuit current.",
+        "Twisting converts steady direct current into alternating high-voltage lightning pulses.",
     ]
     rng.shuffle(options)
     sol = (
@@ -416,8 +416,8 @@ def arch_31_three_pin_plug_cord_stripping_and_strand_twisting(rng: random.Random
         prompt, correct, sol, 2, "mcq",
         ["leaving_untwisted_whiskers_in_plug"],
         "Think what happens if one loose copper whisker sticks out sideways or strands are cut thin.",
-        "Prevents stray strands short-circuiting terminals and keeps full copper thickness.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[{"id": "mp_1", "desc": "Prevent stray-strand short circuits and preserve conductor thickness", "marks": 2, "editable": True}],
         options=options,
         diagram_spec=spec,
@@ -515,8 +515,8 @@ def arch_34_double_insulation_two_pin_plug_appliances(rng: random.Random) -> Dic
         prompt, correct, sol, 2, "mcq",
         ["thinking_2_pin_appliances_lack_safety_protection"],
         "Look at the outer material of hairdryers/chargers and the meaning of two nested squares.",
-        "Double insulation (two insulating layers / plastic housing) -> no Earth wire needed.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[{"id": "mp_1", "desc": "Explain double insulation and non-conductive outer casing", "marks": 2, "editable": True}],
         options=options,
         diagram_spec=spec,
@@ -603,7 +603,7 @@ def arch_37_earth_wire_near_zero_resistance_ohms_law(rng: random.Random) -> Dict
     correct = f"I_fault = {i_surge} A; if earth resistance were high (100 Ω), current (2,3 A) would be too small to blow a 16 A breaker/fuse, leaving the metal casing dangerously live at high voltage."
     sol = (
         f"**Step 1:** $I_{{\\text{{fault}}}} = \\frac{{{v_mains}}}{{{_fmt(r_earth, 1)}}} = {i_surge}\\text{{ A}}$ [2].\n\n"
-        "**Step 2:** A huge surge like this immediately blows any 13 A–20 A fuse/breaker. If Earth resistance were $100\\ \\Omega$, fault current would only be $2{{,}}3\\text{{ A}}$ — too weak to trip protection — leaving the metal casing fatally live [2]."
+        "**Step 2:** A huge surge like this immediately blows any 13 A–20 A fuse/breaker. If Earth resistance were $100\\ \\Omega$, fault current would only be $2{,}3\\text{ A}$ — too weak to trip protection — leaving the metal casing fatally live [2]."
     )
     return _q(
         rng, "37", "37_earth_wire_near_zero_resistance_ohms_law",
@@ -644,8 +644,8 @@ def arch_38_ungrounded_faulty_metal_appliance_shock_risk(rng: random.Random) -> 
         prompt, correct, sol, 2, "mcq",
         ["thinking_broken_earth_wire_just_turns_appliance_off"],
         "Who becomes the path to the ground if the Earth wire is missing during a casing fault?",
-        "User's body completes path to ground -> dangerous/fatal electric shock.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[{"id": "mp_1", "desc": "Person becomes conducting path to ground and gets shocked", "marks": 2, "editable": True}],
         options=options,
     )
@@ -743,8 +743,8 @@ def arch_41_earth_leakage_tripping_threshold_and_response_time(rng: random.Rando
         prompt, correct, sol, 2, "mcq",
         ["thinking_earth_leakage_trips_at_16A"],
         "Remember humans suffer heart fibrillation at tens of milliamperes, not 16 amperes!",
-        "Trips at ~30 mA in < 30 ms.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[{"id": "mp_1", "desc": "Identify 30 mA threshold and ~30 ms speed", "marks": 2, "editable": True}],
         options=options,
     )
@@ -874,9 +874,9 @@ def arch_45_physiological_current_thresholds_human_body(rng: random.Random) -> D
         "Physiological Effects of Electric Shock Currents",
         prompt, ok_desc, sol, 2, "mcq",
         ["thinking_voltage_alone_determines_harm_without_current"],
-        f"Locate {curr_ma} mA on the severity scale ({band}).",
-        f"{curr_ma} mA -> {ok_desc}.",
-        ok_desc,
+        'Recall the governing rule, relationship, or classification for safety electricity and write out the setup step.',
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[{"id": "mp_1", "desc": f"Correct effect for {curr_ma} mA", "marks": 2, "editable": True}],
         options=options,
         diagram_spec=spec,
@@ -934,8 +934,8 @@ def arch_47_illegal_connections_definition_and_energy_theft(rng: random.Random) 
         prompt, correct, sol, 2, "mcq",
         ["thinking_illegal_connections_only_affect_one_wire"],
         "Think about metering, payment, utility revenue (Eskom/municipality), and grid load.",
-        "Energy theft bypassing meters causes utility revenue loss and transformer overloads.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[{"id": "mp_1", "desc": "Identify energy theft and utility revenue/grid impact", "marks": 2, "editable": True}],
         options=options,
     )

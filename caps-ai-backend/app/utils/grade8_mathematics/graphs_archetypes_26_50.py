@@ -92,6 +92,9 @@ def arch_27_determining_direction_of_line_from_gradient_sign(rng: random.Random)
         "marking_schema": [
             f"State line direction: '{ans}' (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"State line direction: '{ans}' (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "If m > 0, the line rises. If m < 0, the line falls. If m = 0, the line is horizontal.",
             f"Here the gradient is m = {m}.",
@@ -124,6 +127,9 @@ def arch_28_comparing_steepness_of_two_lines(rng: random.Random) -> Dict[str, An
         "marking_schema": [
             f"Compare |{m2}| > |{m1}| and identify Line B: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Compare |{m2}| > |{m1}| and identify Line B: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Line B"}",
         "hints": [
             "Steepness depends on the absolute value (magnitude) of the gradient $|m|$.",
             f"Line A has gradient {m1}, while Line B has gradient {m2}.",
@@ -157,6 +163,10 @@ def arch_29_finding_missing_coordinate_given_gradient(rng: random.Random) -> Dic
             f"Set up gradient formula: (y - {y1})/({x2} - {x1}) = {m} [1M]",
             f"Solve for y = {y2} [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Set up gradient formula: (y - {y1})/({x2} - {x1}) = {m} [1M]",
+            f"Solve for y = {y2} [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y2)}",
         "hints": [
             f"Substitute into the gradient formula: $\\frac{{y - {y1}}}{{{x2} - {x1}}} = {m}$.",
             f"$\\frac{{y - {y1}}}{{{x2 - x1}}} = {m} \\implies y - {y1} = {m * (x2 - x1)}$.",
@@ -198,6 +208,9 @@ def arch_30_point_lies_on_line_verification(rng: random.Random) -> Dict[str, Any
         "marking_schema": [
             f"Substitute x = {x_test} into equation and verify: {ans} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute x = {x_test} into equation and verify: {ans} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Substitute $x = {x_test}$ into the right-hand side of the equation.",
             f"${m}({x_test}) {sign} {abs_c} = {m * x_test + c}$.",
@@ -245,6 +258,9 @@ def arch_31_distance_time_graph_reading_distance_at_time(rng: random.Random) -> 
         "marking_schema": [
             f"Read vertical coordinate at t = {t1}: {d1} km (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Read vertical coordinate at t = {t1}: {d1} km (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{d1} km"}",
         "hints": [
             f"Locate {t1} on the horizontal time axis.",
             f"Trace vertically upwards to the graph at point A, then horizontally to the distance axis.",
@@ -296,6 +312,9 @@ def arch_32_distance_time_graph_reading_time_at_distance(rng: random.Random) -> 
         "marking_schema": [
             f"Read horizontal time coordinate at distance {d_target} km: {t_target} hours (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Read horizontal time coordinate at distance {d_target} km: {t_target} hours (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{t_target} hours"}",
         "hints": [
             f"Locate {d_target} km on the vertical axis.",
             "Trace across horizontally to the line graph, then down to the horizontal time axis.",
@@ -351,6 +370,9 @@ def arch_33_distance_time_graph_identifying_rest_or_stopped_period(rng: random.R
         "marking_schema": [
             f"Subtract rest interval times: {t_end_rest} - {t_start_rest} = {ans_str} hours (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract rest interval times: {t_end_rest} - {t_start_rest} = {ans_str} hours (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{ans_str} hours"}",
         "hints": [
             "A horizontal section on a distance-time graph indicates zero speed (stationary / resting).",
             f"The rest period starts at $t = {t_start_rest}$ and ends at $t = {t_end_rest}$.",
@@ -402,6 +424,9 @@ def arch_34_distance_time_graph_calculating_speed_for_segment(rng: random.Random
         "marking_schema": [
             f"Speed = distance/time = {dist}/{hours} = {speed} km/h (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Speed = distance/time = {dist}/{hours} = {speed} km/h (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{speed} km/h"}",
         "hints": [
             "Speed is given by the gradient of the distance-time graph: $\\text{Speed} = \\frac{\\Delta \\text{Distance}}{\\Delta \\text{Time}}$.",
             f"Distance covered = {dist} km; Time taken = {hours} hours.",
@@ -453,6 +478,9 @@ def arch_35_distance_time_graph_identifying_fastest_segment(rng: random.Random) 
         "marking_schema": [
             "Identify segment with steepest gradient: AB (60 km/h) (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify segment with steepest gradient: AB (60 km/h) (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"AB"}",
         "hints": [
             "On a distance-time graph, the steepest line segment corresponds to the greatest speed.",
             "Calculate slopes: OA = 30 km/h, AB = (90 - 30)/1 = 60 km/h, BC = (130 - 90)/2 = 20 km/h.",
@@ -508,6 +536,10 @@ def arch_36_distance_time_graph_return_journey_analysis(rng: random.Random) -> D
             f"Return time = {t_ret} - {t_out} = {ret_hrs} hrs [1M]",
             f"Return speed = {int(d_max)} / {ret_hrs} = {ret_speed} km/h [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Return time = {t_ret} - {t_out} = {ret_hrs} hrs [1M]",
+            f"Return speed = {int(d_max)} / {ret_hrs} = {ret_speed} km/h [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{ret_speed} km/h"}",
         "hints": [
             f"The traveler leaves Destination at $t = {t_out}$ and arrives Home at $t = {t_ret}$.",
             f"Return duration = ${ret_hrs}\\text{{ hours}}$; distance returned = ${int(d_max)}\\text{{ km}}$.",
@@ -560,6 +592,9 @@ def arch_37_distance_time_graph_average_speed_entire_journey(rng: random.Random)
         "marking_schema": [
             f"Average speed = total distance / total time = {tot_dist} / {tot_hrs} = {avg_speed} km/h (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Average speed = total distance / total time = {tot_dist} / {tot_hrs} = {avg_speed} km/h (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{avg_speed} km/h"}",
         "hints": [
             "Average speed is calculated as: $\\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}}$.",
             f"Total distance = {tot_dist} km; Total time = {tot_hrs} hours.",
@@ -610,6 +645,9 @@ def arch_38_comparing_two_travelers_on_same_distance_time_graph(rng: random.Rand
         "marking_schema": [
             "Read intersection time t = 2 hours: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Read intersection time t = 2 hours: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"2 hours"}",
         "hints": [
             "Travelers meet at the point where their graphs intersect.",
             "Locate the intersection point (2; 80).",
@@ -651,6 +689,9 @@ def arch_39_speed_time_graph_identifying_constant_speed_acceleration(rng: random
         "marking_schema": [
             f"State graphic representation for {target}: '{ans}' (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"State graphic representation for {target}: '{ans}' (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "On a speed-time graph, the gradient represents acceleration.",
             f"For {target}, {reason}.",
@@ -681,6 +722,9 @@ def arch_40_speed_time_graph_calculating_acceleration(rng: random.Random) -> Dic
         "marking_schema": [
             f"Acceleration = change in speed / time = {v_final} / {t} = {acc} m/s^2 (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Acceleration = change in speed / time = {v_final} / {t} = {acc} m/s^2 (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{acc} m/s^2"}",
         "hints": [
             "Acceleration = $\\frac{v - u}{t} = \\frac{\\Delta v}{\\Delta t}$.",
             f"$\\text{{Acceleration}} = \\frac{{{v_final} - 0}}{{{t}}} = {acc}\\text{{ m/s}}^2$.",
@@ -707,6 +751,9 @@ def arch_41_story_graph_water_level_in_uniform_cylinder(rng: random.Random) -> D
         "marking_schema": [
             "State straight line with constant rate justification: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "State straight line with constant rate justification: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Straight line, because the cross-sectional area is constant so height increases at a constant rate."}",
         "hints": [
             "When the cross-sectional area of a container is uniform, equal volumes of water increase the height by equal amounts.",
             "A constant rate of change produces a straight-line linear graph.",
@@ -733,6 +780,9 @@ def arch_42_story_graph_water_level_in_conical_or_stepped_flask(rng: random.Rand
         "marking_schema": [
             "State slower because greater width requires more water per cm of height: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "State slower because greater width requires more water per cm of height: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Slower"}",
         "hints": [
             "As the container gets wider, each centimeter of height requires more volume of water.",
             "Since water enters at a constant rate, it takes longer to gain each additional centimeter.",
@@ -766,6 +816,10 @@ def arch_43_temperature_time_graph_cooling_rate(rng: random.Random) -> Dict[str,
             f"Calculate temperature drop: {t_start} - {t_end} = {drop} °C [1M]",
             f"Divide by time: {drop} / {hrs} = {rate} °C/hour [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate temperature drop: {t_start} - {t_end} = {drop} °C [1M]",
+            f"Divide by time: {drop} / {hrs} = {rate} °C/hour [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{rate} °C/hour"}",
         "hints": [
             f"Temperature decrease = ${t_start} - {t_end} = {drop}^\\circ\\text{{C}}$.",
             f"Rate of cooling = $\\frac{{{drop}}}{{{hrs}}} = {rate}^\\circ\\text{{C per hour}}$.",
@@ -796,10 +850,13 @@ def arch_44_conversion_graph_currency_rand_to_foreign(rng: random.Random) -> Dic
         "marking_schema": [
             f"Multiply {usd} * R{rate} = R{rand_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply {usd} * R{rate} = R{rand_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R{rand_val}"}",
         "hints": [
             f"The gradient of this conversion line is {rate} Rand per US Dollar.",
             f"Multiply: ${usd} \\times \\text{{R}}{rate} = \\text{{R}}{rand_val}$.",
-            f"Value = R{rand_val}.",
+            'Execute the full calculation or structured reasoning for conversion graph currency rand to foreign, checking units, signs, and Graphs conventions.',
         ],
         "misconception_tags": ["currency_conversion_operation_inversion"],
         "diagram_spec": None,
@@ -826,10 +883,13 @@ def arch_45_conversion_graph_metric_to_imperial_units(rng: random.Random) -> Dic
         "marking_schema": [
             f"Scale conversion: ({miles}/5) * 8 = {km} km (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Scale conversion: ({miles}/5) * 8 = {km} km (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{km} km"}",
         "hints": [
             f"Find how many 5-mile units there are: ${miles} \\div 5 = {miles // 5}$.",
             f"Multiply by 8 km: ${miles // 5} \\times 8 = {km}\\text{{ km}}$.",
-            f"Answer: {km} km.",
+            'Execute the full calculation or structured reasoning for conversion graph metric to imperial units, checking units, signs, and Graphs conventions.',
         ],
         "misconception_tags": ["conversion_ratio_scaling_error"],
         "diagram_spec": None,
@@ -851,6 +911,9 @@ def arch_46_direct_proportion_graph_passes_through_origin(rng: random.Random) ->
         "marking_schema": [
             "State straight line [1 mark] and passes through the origin (0; 0) [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "State straight line [1 mark] and passes through the origin (0; 0) [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"It is a straight line and it passes through the origin (0; 0)."}",
         "hints": [
             "Direct proportion means y = kx.",
             "Because y = k(0) = 0, the graph must always pass through the origin (0; 0).",
@@ -877,6 +940,9 @@ def arch_47_inverse_proportion_graph_hyperbola_shape(rng: random.Random) -> Dict
         "marking_schema": [
             "State curved hyperbola / curve: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "State curved hyperbola / curve: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Curved hyperbola"}",
         "hints": [
             "Inverse proportion is modeled by $y = \\frac{k}{x}$.",
             "As x becomes very large, y approaches zero but never touches the axis.",
@@ -908,6 +974,9 @@ def arch_48_mobile_phone_call_cost_linear_tariff_graph(rng: random.Random) -> Di
         "marking_schema": [
             f"Calculate total = {fixed} + ({rate} * {mins}) = R{total} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate total = {fixed} + ({rate} * {mins}) = R{total} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R{total}"}",
         "hints": [
             f"Use the linear equation: $\\text{{Cost}} = \\text{{R}}{fixed} + {rate}m$.",
             f"Multiply: ${rate} \\times {mins} = \\text{{R}}{int(rate * mins)}$.",
@@ -938,6 +1007,9 @@ def arch_49_break_even_point_identification_on_cost_revenue_graph(rng: random.Ra
         "marking_schema": [
             f"Identify break-even quantity {be_units} units [1 mark] and revenue R{be_rand} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify break-even quantity {be_units} units [1 mark] and revenue R{be_rand} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"1. {be_units} units; 2. R{be_rand}"}",
         "hints": [
             "The break-even point is the intersection where Total Cost = Total Revenue.",
             f"The x-coordinate gives the number of units: {be_units}.",
@@ -971,6 +1043,9 @@ def arch_50_matching_verbal_story_to_correct_graph_shape(rng: random.Random) -> 
         "marking_schema": [
             f"Accurately describe each stage's gradient and shape: {correct_desc} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Accurately describe each stage's gradient and shape: {correct_desc} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{correct_desc}",
         "hints": [
             "Steady walking/cycling corresponds to a constant positive gradient.",
             "Stopping corresponds to a flat horizontal line (zero gradient).",

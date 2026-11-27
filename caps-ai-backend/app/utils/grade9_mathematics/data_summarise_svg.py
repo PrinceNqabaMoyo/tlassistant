@@ -52,7 +52,7 @@ def draw_tally_chart_svg(
     height = header_height + (len(rows) + 1) * row_height + 40
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">',
         f"<!-- s:{seed} -->",
         '<rect width="100%" height="100%" fill="#f8fafc" rx="8"/>',
         f'<text x="{width / 2}" y="24" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">{title}</text>',
@@ -105,7 +105,7 @@ def draw_frequency_table_svg(
     height = header_height + (len(values) + 2) * row_height + 40
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">',
         f"<!-- s:{seed} -->",
         '<rect width="100%" height="100%" fill="#f8fafc" rx="8"/>',
         f'<text x="{width / 2}" y="24" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">{title}</text>',
@@ -178,7 +178,7 @@ def draw_dot_plot_svg(
     axis_y = 175
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">',
         f"<!-- s:{seed} -->",
         '<rect width="100%" height="100%" fill="#f8fafc" rx="8"/>',
         f'<text x="{width / 2}" y="25" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">{title}</text>',
@@ -217,7 +217,7 @@ def draw_stem_and_leaf_svg(
     height = 50 + len(stems) * row_height + 55
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">',
         f"<!-- s:{seed} -->",
         '<rect width="100%" height="100%" fill="#f8fafc" rx="8"/>',
         f'<text x="{width / 2}" y="24" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">{title}</text>',

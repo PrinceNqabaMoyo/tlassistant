@@ -84,8 +84,8 @@ def arch_27_nested_powers_and_products(rng: random.Random) -> Dict[str, Any]:
         "subskill": "27_nested_powers_and_products",
         "hints": {
             "tier_1": "Multiply all nested powers together.",
-            "tier_2": f"{a} × {b} × {c} = {tot}.",
-            "tier_3": f"x^{tot}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for nested powers and products and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for nested powers and products, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["nested_power_multiplication_slip"]
     }
@@ -166,8 +166,8 @@ def arch_29_negative_base_even_power(rng: random.Random) -> Dict[str, Any]:
         "subskill": "29_negative_base_even_power",
         "hints": {
             "tier_1": "An even power of a negative number produces a positive answer.",
-            "tier_2": f"Calculate {base}^{exp}.",
-            "tier_3": f"(-{base})^{exp} = {ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for negative base even power and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for negative base even power, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["negative_base_even_power_negative_slip"]
     }
@@ -201,7 +201,7 @@ def arch_30_negative_base_odd_power(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "An odd number of negative factors leaves one negative unpaired.",
             "tier_2": f"The answer is negative: -({base}^{exp}).",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for negative base odd power, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["negative_base_odd_power_positive_error"]
     }
@@ -234,8 +234,8 @@ def arch_31_unbracketed_negative_base_even_power(rng: random.Random) -> Dict[str
         "subskill": "31_unbracketed_negative_base_even_power",
         "hints": {
             "tier_1": "The negative sign is outside the power operation.",
-            "tier_2": f"-{base}^{exp} means -({base}^{exp}).",
-            "tier_3": f"{ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for unbracketed negative base even power and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for unbracketed negative base even power, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["unbracketed_power_sign_misapplication"]
     }
@@ -307,7 +307,7 @@ def arch_33_negative_base_with_variables(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Odd powers keep the negative sign; even powers eliminate the negative sign.",
             "tier_2": "(-1)³ = -1 and (-1)⁴ = 1.",
-            "tier_3": "1. -x³; 2. x⁴."
+            "tier_3": 'Execute the full calculation or structured reasoning for negative base with variables, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["variable_negative_base_sign_slip"]
     }
@@ -343,7 +343,7 @@ def arch_34_power_of_negative_coefficient_product(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": f"Calculate (-{c})^{outer} first.",
             "tier_2": f"Multiply the x-exponent by {outer}.",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for power of negative coefficient product, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["negative_coefficient_power_distribution_error"]
     }
@@ -379,7 +379,7 @@ def arch_35_sum_and_difference_of_negative_base_powers(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Calculate each power independently before adding.",
             "tier_2": f"(-{a})³ = {t1} and (-{b})² = {t2}.",
-            "tier_3": f"{t1} + {t2} = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for sum and difference of negative base powers, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["adding_powers_before_evaluating"]
     }
@@ -416,7 +416,7 @@ def arch_36_multiplication_of_powers_with_negative_bases(rng: random.Random) -> 
         "hints": {
             "tier_1": "Keep the base (-2) and add exponents.",
             "tier_2": f"Exponent = {e1} + {e2} = {tot}.",
-            "tier_3": f"(-{base})^{tot} = {val}."
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplication of powers with negative bases, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["dropping_negative_base_bracket"]
     }
@@ -452,8 +452,8 @@ def arch_37_square_root_of_exponential_monomial(rng: random.Random) -> Dict[str,
         "subskill": "37_square_root_of_exponential_monomial",
         "hints": {
             "tier_1": "Divide the exponent by 2.",
-            "tier_2": f"{even_exp} / 2 = {k}.",
-            "tier_3": f"x^{k}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for square root of exponential monomial and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for square root of exponential monomial, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["taking_square_root_of_exponent_instead_of_halving"]
     }
@@ -490,7 +490,7 @@ def arch_38_square_root_with_numerical_coefficient(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Take the square root of the number and halve each variable exponent.",
             "tier_2": f"sqrt({c_sq}) = {c}; x-power = {kx}, y-power = {ky}.",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for square root with numerical coefficient, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["halving_coefficient_instead_of_square_root"]
     }
@@ -522,8 +522,8 @@ def arch_39_cube_root_of_exponential_monomial(rng: random.Random) -> Dict[str, A
         "subskill": "39_cube_root_of_exponential_monomial",
         "hints": {
             "tier_1": "Divide the exponent by 3.",
-            "tier_2": f"{triple_exp} / 3 = {k}.",
-            "tier_3": f"x^{k}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for cube root of exponential monomial and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for cube root of exponential monomial, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["cube_root_exponent_division_slip"]
     }
@@ -560,7 +560,7 @@ def arch_40_cube_root_with_numerical_coefficient(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": f"Cube root of {c_cube} is {c}.",
             "tier_2": f"Divide powers: {ea}/3 = {ka} and {eb}/3 = {kb}.",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for cube root with numerical coefficient, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["dividing_coefficient_by_3_instead_of_cube_root"]
     }
@@ -594,8 +594,8 @@ def arch_41_cube_root_of_negative_exponential_expression(rng: random.Random) -> 
         "subskill": "41_cube_root_of_negative_exponential_expression",
         "hints": {
             "tier_1": "The cube root of a negative number is negative.",
-            "tier_2": f"sqrt3(-{c_cube}) = -{c}.",
-            "tier_3": f"{ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for cube root of negative exponential expression and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for cube root of negative exponential expression, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["negative_cube_root_declared_non_real"]
     }
@@ -629,7 +629,7 @@ def arch_42_rewriting_bases_as_prime_factors(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "Write 8 as 2³ and 4 as 2².",
             "tier_2": "2^(3x) × 2^(2x) = 2^(3x + 2x).",
-            "tier_3": "2^(5x)."
+            "tier_3": 'Execute the full calculation or structured reasoning for rewriting bases as prime factors, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["multiplying_unlike_bases_without_prime_factorisation"]
     }
@@ -701,7 +701,7 @@ def arch_44_scientific_notation_to_ordinary_number(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": f"Multiply {a} by 10^{k} by moving the decimal point {k} places right.",
             "tier_2": f"Fill empty places with zeros.",
-            "tier_3": f"{val:,}."
+            "tier_3": 'Execute the full calculation or structured reasoning for scientific notation to ordinary number, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["decimal_shift_zero_counting_error"]
     }
@@ -737,7 +737,7 @@ def arch_45_comparing_two_numbers_in_scientific_notation(rng: random.Random) -> 
         "hints": {
             "tier_1": "Look at the exponent of 10 first. A higher exponent indicates a larger number.",
             "tier_2": f"10^{k2} is 10 times larger than 10^{k1}.",
-            "tier_3": "B is larger."
+            "tier_3": 'Execute the full calculation or structured reasoning for comparing two numbers in scientific notation, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["comparing_first_factors_ignoring_exponent"]
     }
@@ -774,7 +774,7 @@ def arch_46_multiplying_numbers_in_scientific_notation(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Multiply coefficients and add exponents of 10.",
             "tier_2": f"{a1} × {a2} = {prod_a}; exponents {k1} + {k2} = {tot_k}.",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplying numbers in scientific notation, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["scientific_multiplication_multiplying_exponents_error"]
     }
@@ -811,7 +811,7 @@ def arch_47_dividing_numbers_in_scientific_notation(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Divide coefficients and subtract exponents of 10.",
             "tier_2": f"{a1} ÷ {a2} = {quot_a}; {k1} - {k2} = {k_diff}.",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for dividing numbers in scientific notation, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["scientific_division_adding_exponents_slip"]
     }
@@ -845,7 +845,7 @@ def arch_48_solving_exponential_equation_same_base(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "When the bases on both sides of the equation are equal, set the exponents equal.",
             "tier_2": f"Base is {base} on both sides.",
-            "tier_3": f"x = {target_exp}."
+            "tier_3": 'Execute the full calculation or structured reasoning for solving exponential equation same base, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["dividing_both_sides_by_base_error"]
     }
@@ -879,8 +879,8 @@ def arch_49_solving_exponential_equation_converting_base(rng: random.Random) -> 
         "subskill": "49_solving_exponential_equation_converting_base",
         "hints": {
             "tier_1": f"Write {rhs} as a power with base {base}.",
-            "tier_2": f"{base}^{ans} = {rhs}.",
-            "tier_3": f"x = {ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for solving exponential equation converting base and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for solving exponential equation converting base, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["dividing_target_by_base_instead_of_power"]
     }
@@ -918,9 +918,9 @@ def arch_50_solving_exponential_equation_with_linear_exponent(rng: random.Random
         "term": 1,
         "subskill": "50_solving_exponential_equation_with_linear_exponent",
         "hints": {
-            "tier_1": f"Write {rhs} as {base}^{k}.",
+            "tier_1": 'Focus on the core quantities and terms linked to solving exponential equation with linear exponent within Exponents.',
             "tier_2": f"Set exponents equal: x + {c} = {k}.",
-            "tier_3": f"x = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for solving exponential equation with linear exponent, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["linear_exponent_transposition_error"]
     }

@@ -31,7 +31,7 @@ def _svg_sector_gdp_comparison(
         )
 
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">'
         f'<rect x="0" y="0" width="{w}" height="{h}" fill="#ffffff" rx="8"/>'
         f'<text x="{w // 2}" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">'
         f'Sector Share of National GDP (%): Developing vs Developed</text>'
@@ -66,7 +66,7 @@ def _svg_wage_skill_bars(sector_title: str, u_wage: int, s_wage: int, k_wage: in
             f'<text x="{176 + w_rect}" y="{y + 17}" font-size="12" font-weight="700" fill="#0f172a">{fmt_zar(val)}/mo</text>'
         )
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 210" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 210" width="100%">'
         '<rect x="0" y="0" width="600" height="210" fill="#ffffff" rx="8"/>'
         f'<text x="300" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">'
         f'{sector_title}: Average Monthly Wages by Skill Level</text>'
@@ -115,7 +115,7 @@ def _build_26_developing_vs_developed_gdp_bar_chart_svg(rng: random.Random, mode
         hints={
             "tier_1": "Developed countries derive roughly 70%+ of GDP from Tertiary services.",
             "tier_2": f"Subtract Country B's {p_adv}% from Country A's {p_dev}%.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["labels_high_primary_share_as_developed"],
         diagram_spec=diagram,
@@ -155,7 +155,7 @@ def _build_27_primary_sector_dominance_developing_economies(rng: random.Random, 
         hints={
             "tier_1": f"Multiply R{gdp_bn}bn by {prim_pct}%.",
             "tier_2": "Contrast raw commodity prices and wages against manufactured/service economies.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["thinks_having_fertile_minerals_automatically_creates_developed_wages"],
     )
@@ -195,7 +195,7 @@ def _build_28_tertiary_sector_dominance_developed_economies(rng: random.Random, 
         hints={
             "tier_1": f"Multiply R{gdp_bn}bn by {tert_pct}%.",
             "tier_2": "Focus on skilled jobs, advanced education/healthcare and high-value output.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["assumes_developed_countries_abandon_food_and_manufactured_goods"],
     )
@@ -236,7 +236,7 @@ def _build_29_sa_gdp_sector_shares_calculation_svg(rng: random.Random, mode: str
         hints={
             "tier_1": f"Multiply total GDP R{tot_gdp}bn by {sa_t}%.",
             "tier_2": "Note SA's dual reality: advanced banks/retail alongside commodity dependence and inequality.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["calls_south_africa_purely_primary_only_economy"],
         diagram_spec=diagram,
@@ -276,7 +276,7 @@ def _build_30_standard_of_living_and_sector_transition(rng: random.Random, mode:
         hints={
             "tier_1": "Divide (Tertiary wage - Primary wage) by Primary wage * 100.",
             "tier_2": "Connect higher incomes directly to housing, schooling, clinics and tax capacity.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["divides_increase_by_higher_tertiary_wage"],
     )
@@ -310,7 +310,7 @@ def _build_31_unskilled_labour_definition_examples(rng: random.Random, mode: str
         hints={
             "tier_1": "Look at training duration and formal qualifications required.",
             "tier_2": "Unskilled roles need minimal prior training and focus on physical/routine duties.",
-            "tier_3": desc.capitalize(),
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["equates_unskilled_with_lazy_rather_than_training_requirements"],
         options=[desc.capitalize()] + [d.capitalize() for d in distractors],
@@ -355,7 +355,7 @@ def _build_32_semi_skilled_labour_definition_examples(rng: random.Random, mode: 
         hints={
             "tier_1": "Think of licences, short machine courses or point-of-sale training.",
             "tier_2": f"Multiply {hrs} hours by {fmt_zar(base_hr)}.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["calls_truck_drivers_or_machine_operators_unskilled"],
     )
@@ -398,7 +398,7 @@ def _build_33_skilled_labour_definition_examples(rng: random.Random, mode: str) 
         hints={
             "tier_1": "Average the two monthly bounds first, then multiply by 12.",
             "tier_2": "Skilled workers hold accredited degrees, diplomas or formal trade qualifications.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["forgets_to_multiply_monthly_midpoint_by_12"],
     )
@@ -447,7 +447,7 @@ def _build_34_classifying_careers_by_sector_and_skill(rng: random.Random, mode: 
         hints={
             "tier_1": "First ask which sector uses the role, then judge how much training/qualification it needs.",
             "tier_2": "Picker/Cleaner = Unskilled; Operator/Teller = Semi-skilled; Geologist/Engineer/Doctor = Skilled.",
-            "tier_3": md_table,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["assumes_all_primary_jobs_are_unskilled"],
         table_payload={
@@ -494,7 +494,7 @@ def _build_35_primary_sector_skill_mix_analysis(rng: random.Random, mode: str) -
         hints={
             "tier_1": f"Divide {sk} skilled workers by {tot_staff} total employees times 100.",
             "tier_2": "Think of crop yields, irrigation efficiency and international export grading.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["assumes_farms_have_zero_skilled_roles"],
     )
@@ -540,7 +540,7 @@ def _build_36_secondary_sector_skill_mix_analysis(rng: random.Random, mode: str)
         hints={
             "tier_1": "Multiply headcount by monthly wage for each tier and sum all three.",
             "tier_2": "Factory lines need trained machine operators rather than raw manual digging/picking.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["sums_wage_rates_without_multiplying_by_headcounts"],
     )
@@ -577,7 +577,7 @@ def _build_37_tertiary_sector_skill_mix_analysis(rng: random.Random, mode: str) 
         hints={
             "tier_1": "Cover cleaning/handling, trained operational roles, and degreed specialists.",
             "tier_2": "Show how the three roles depend on each other to serve clients.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["assumes_tertiary_sector_employs_only_university_graduates"],
     )
@@ -616,7 +616,7 @@ def _build_38_wage_disparities_across_skill_levels_svg(rng: random.Random, mode:
         hints={
             "tier_1": f"Divide Skilled wage {fmt_zar(k_w)} by Unskilled wage {fmt_zar(u_w)}.",
             "tier_2": "Recall scarcity of skills and years spent training.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["subtracts_wages_instead_of_dividing_when_asked_for_multiple"],
         diagram_spec=diagram,
@@ -659,7 +659,7 @@ def _build_39_training_and_skills_upskilling_benefits(rng: random.Random, mode: 
         hints={
             "tier_1": "Find wage rise per worker, then multiply by number of upskilled workers.",
             "tier_2": "Consider productivity for the factory and spending/taxes for the economy.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["forgets_benefit_to_employer_productivity"],
     )
@@ -698,7 +698,7 @@ def _build_40_beneficiation_moving_primary_to_secondary(rng: random.Random, mode
         hints={
             "tier_1": "Multiply (processed price - raw price) by tonnes.",
             "tier_2": "Notice moving from Primary -> Secondary adds skilled factory jobs and tax base.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["thinks_beneficiation_means_stopping_mining_completely"],
     )
@@ -731,7 +731,7 @@ def _build_41_formal_vs_informal_jobs_across_sectors(rng: random.Random, mode: s
         hints={
             "tier_1": "Look at whether farming, welding and spaza shops each sit in different sectors.",
             "tier_2": "Informal work is NOT restricted only to street vending.",
-            "tier_3": core.capitalize(),
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["restricts_informal_economy_to_tertiary_retail_only"],
         options=[core.capitalize()] + [d.capitalize() for d in distractors],
@@ -771,7 +771,7 @@ def _build_42_quarternary_knowledge_and_ict_in_tertiary(rng: random.Random, mode
         hints={
             "tier_1": f"Reduce {old_hrs} hours by {cut_pct}%.",
             "tier_2": "Think of perishable agricultural exports waiting at harbours.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["calculates_hours_saved_without_giving_new_time"],
     )
@@ -808,7 +808,7 @@ def _build_43_rural_vs_urban_sector_employment_patterns(rng: random.Random, mode
         hints={
             "tier_1": "Contrast land/climate/minerals in rural districts against city population & infrastructure.",
             "tier_2": "Services and factories cluster near customers, roads and universities.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["assumes_urban_cities_produce_most_primary_crops"],
     )
@@ -850,7 +850,7 @@ def _build_44_foreign_exchange_earnings_by_sector(rng: random.Random, mode: str)
         hints={
             "tier_1": "Add all three sectors for total exports.",
             "tier_2": f"Divide R{prim_x}bn by total and multiply by 100.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["omits_tourism_services_from_tertiary_exports"],
     )
@@ -890,7 +890,7 @@ def _build_45_port_rail_bottleneck_primary_secondary_loss(rng: random.Random, mo
         hints={
             "tier_1": "Multiply trains missed * tonnes per train * Rand per tonne.",
             "tier_2": "Notice Tertiary freight connects extraction and manufacturing to buyers.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["forgets_one_of_the_three_factors_in_multiplication"],
     )
@@ -941,7 +941,7 @@ def _build_46_constructing_sector_gdp_summary_table(rng: random.Random, mode: st
         hints={
             "tier_1": "Convert % to R bn using (pct / 100) * Total GDP, and find Tertiary % by subtracting from 100%.",
             "tier_2": f"Check that Primary + Secondary + Tertiary sums to R{tot}bn and 100%.",
-            "tier_3": md_table,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["forgets_percentages_must_sum_to_100"],
         table_payload={
@@ -990,7 +990,7 @@ def _build_47_comparing_employment_share_vs_gdp_share(rng: random.Random, mode: 
         hints={
             "tier_1": "Convert R billions into Rand (multiply by 1 000 000 000) before dividing by workers.",
             "tier_2": "Compare labour-intensive farming against skill/technology-intensive finance.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["forgets_billion_zeros_in_division"],
     )
@@ -1028,7 +1028,7 @@ def _build_48_green_economy_sustainable_secondary_tertiary(rng: random.Random, m
         hints={
             "tier_1": f"Multiply {recycled_t} tonnes by {fmt_dec(co2_saved_per_t)}.",
             "tier_2": "Trace waste paper from Tertiary collector -> Secondary recycler -> saved Primary trees.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["misses_how_recycling_spares_primary_timber_extraction"],
     )
@@ -1057,7 +1057,7 @@ def _build_49_diagnosing_sector_and_skill_misconceptions(rng: random.Random, mod
         hints={
             "tier_1": "Separate the cargo/material handled from the actual economic activity performed.",
             "tier_2": "Focus on transport = Tertiary, processing/construction = Secondary, GDP shares vs total food intake.",
-            "tier_3": correction,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["repeats_cargo_activity_confusion"],
     )
@@ -1108,7 +1108,7 @@ def _build_50_comprehensive_sectors_gdp_and_value_chain_synthesis(rng: random.Ra
         hints={
             "tier_1": "Multiply litres by per-litre price step at Stage 2 and Stage 3.",
             "tier_2": "Dairy relies on unbroken refrigeration across farm, factory and supermarket.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["forgets_cold_chain_interdependence_under_power_outages"],
         duration_mins=7,

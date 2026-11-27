@@ -49,7 +49,7 @@ def generate_subskill_45(r: random.Random) -> Dict[str, Any]:
         explanation,
         "London is 2 hours behind South Africa, so subtract 2 hours from SAST.",
         f"Calculate {sast_h:02d}:{sast_m:02d} - 2 hours.",
-        f"Time in London = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -90,7 +90,7 @@ def generate_subskill_46(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Subtract 7 hours from the South African time.",
         f"Calculate {sast_h:02d}:{sast_m:02d} - 7 hours.",
-        f"New York time = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -131,7 +131,7 @@ def generate_subskill_47(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Sydney is 8 hours ahead of South Africa, so add 8 hours to SAST.",
         f"Calculate {sast_h:02d}:{sast_m:02d} + 8 hours.",
-        f"Sydney time = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -181,8 +181,8 @@ def generate_subskill_48(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Add the flight duration to the departure time, then subtract 2 hours for London time.",
-        f"Arrival SAST = {sast_arr_h:02d}:{sast_arr_m:02d}. London time = {sast_arr_h:02d}:{sast_arr_m:02d} - 2 hours.",
-        f"Arrival time = {ans_str}.",
+        f"Evaluate Arrival SAST = {sast_arr_h:02d}:{sast_arr_m:02d}. London time carefully and check the units.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -234,8 +234,8 @@ def generate_subskill_49(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "First convert Dubai arrival time to SAST (subtract 2 hours), then subtract the flight duration.",
-        f"Dubai arrival in SAST = {arr_sast_h:02d}:{arr_m:02d}. Subtract {dur_h} h {dur_m} min.",
-        f"Departure time = {ans_str}.",
+        f"Evaluate Dubai arrival in SAST carefully and check the units.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -285,7 +285,7 @@ def generate_subskill_50(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Add Leg 1 duration + layover duration + Leg 2 duration.",
         f"Sum: ({leg1_h} h {leg1_m} min) + ({layover_h} h {layover_m} min) + ({leg2_h} h {leg2_m} min).",
-        f"Total duration = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -345,8 +345,8 @@ def generate_subskill_51(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         f"Subtract the arrival time ({arr}) from the departure time ({dep}) at {stop_name}.",
-        f"14:00 - 13:15 = 45 minutes.",
-        f"Layover = {ans_str}.",
+        f"Evaluate 14:00 - 13:15 carefully and check the units.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -392,7 +392,7 @@ def generate_subskill_52(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Find the daily hours excluding lunch, then multiply by 5 days.",
-        f"Daily hours = 9 h - 1 h = 8 h. Weekly hours = 8 h × 5 = {ans_str}.",
-        f"Total hours = {ans_str}.",
+        f"Evaluate Daily hours = 9 h - 1 h = 8 h. Weekly hours = 8 h × 5 carefully and check the units.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )

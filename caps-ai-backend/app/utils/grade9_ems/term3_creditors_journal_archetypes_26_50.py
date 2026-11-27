@@ -61,8 +61,8 @@ def arch_26_caj_trade_discount_proportional_return_calc(rng: random.Random, mode
     )
     hints = {
         "tier_1": f"The supplier only charged the net price when selling; you must deduct the same {pct_str}% discount on returns.",
-        "tier_2": f"Net return = List price x (100% - {pct_str}%).",
-        "tier_3": f"{gross_return} - ({gross_return} x {pct}/100) = {net_allowance}.",
+        "tier_2": f"Evaluate Net return carefully and verify the Rand amount.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_short(
         rng, qid="g9_cj_26", subskill="26_caj_trade_discount_proportional_return_calc",
@@ -132,7 +132,7 @@ def arch_27_caj_complete_3row_table(rng: random.Random, mode: str = "practice") 
     hints = {
         "tier_1": "Debit Notes reduce Creditors Control and the relevant asset/expense columns.",
         "tier_2": "Row 1 = Trading Stock, Row 2 = Stationery, Row 3 = Sundry Accounts (Packing material).",
-        "tier_3": f"Totals: CC = {tot_cc}, TS = {tot_ts}, Stat = {tot_st}, Sundry = {tot_sun}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_27", subskill="27_caj_complete_3row_table",
@@ -271,7 +271,7 @@ def arch_30_classify_credit_purchases_asset_vs_expense_mcq(rng: random.Random, m
     hints = {
         "tier_1": "Durable long-term equipment vs consumables used up in the office.",
         "tier_2": "Equipment = Asset; Stationery = Expense.",
-        "tier_3": f"{eq_name} = Asset; Stationery = Expense.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_30", subskill="30_classify_credit_purchases_asset_vs_expense_mcq",
@@ -353,7 +353,7 @@ def arch_32_accounting_equation_credit_purchase_of_trading_stock_table(rng: rand
     hints = {
         "tier_1": "Source doc = Original Invoice. Goods bought for resale = Trading stock.",
         "tier_2": "Assets increase by +amount; Liabilities increase by +amount; Equity is unaffected.",
-        "tier_3": f"Original Invoice, Trading stock, Creditors control, +{amt}, 0, +{amt}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_32", subskill="32_accounting_equation_credit_purchase_of_trading_stock_table",
@@ -397,7 +397,7 @@ def arch_33_accounting_equation_credit_purchase_of_equipment_table(rng: random.R
     hints = {
         "tier_1": "Equipment is a long-term asset, not an expense.",
         "tier_2": "Assets increase by +amount; Liabilities increase by +amount; Equity is 0.",
-        "tier_3": f"Original Invoice, Equipment, Creditors control, +{amt}, 0, +{amt}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_33", subskill="33_accounting_equation_credit_purchase_of_equipment_table",
@@ -449,7 +449,7 @@ def arch_34_accounting_equation_credit_expense_stationery_repairs_table(rng: ran
     hints = {
         "tier_1": f"{acct} is an expense. What do expenses do to Owner's Equity?",
         "tier_2": "Expenses reduce Owner's Equity (-), while buying on credit increases Liabilities (+). Assets are 0.",
-        "tier_3": f"Original Invoice, {acct}, Creditors control, 0, -{amt}, +{amt}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_34", subskill="34_accounting_equation_credit_expense_stationery_repairs_table",
@@ -494,7 +494,7 @@ def arch_35_accounting_equation_creditors_return_caj_stock_and_expense_table(rng
     hints = {
         "tier_1": "Source doc = Debit Note. Returning stock reverses the credit purchase.",
         "tier_2": "Debit Creditors control (reduces liability); Credit Trading stock (reduces asset).",
-        "tier_3": f"Debit Note, Creditors control, Trading stock, -{amt}, 0, -{amt}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_35", subskill="35_accounting_equation_creditors_return_caj_stock_and_expense_table",
@@ -588,7 +588,7 @@ def arch_37_cash_flow_planning_importance_of_creditors_records(rng: random.Rando
     hints = {
         "tier_1": "What happens if a business doesn't plan for bills that must be paid in 30 or 60 days?",
         "tier_2": "Creditors records forecast cash outflows to ensure sufficient bank balance.",
-        "tier_3": f"Creditors records enable {biz} to budget cash outflows and maintain good credit standing with {sup}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_37", subskill="37_cash_flow_planning_importance_of_creditors_records",
@@ -674,7 +674,7 @@ def arch_39_calculate_creditors_outstanding_balance_table(rng: random.Random, mo
     hints = {
         "tier_1": "Purchases add to what you owe; returns and payments reduce what you owe.",
         "tier_2": "Closing = Opening + CJ - CAJ - CPJ.",
-        "tier_3": f"Row 1: {c_data[0][2]} + {c_data[0][3]} - {c_data[0][4]} - {c_data[0][5]} = {c_data[0][6]}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_39", subskill="39_calculate_creditors_outstanding_balance_table",
@@ -711,7 +711,7 @@ def arch_40_calculate_creditors_total_owed_across_5_suppliers_calc(rng: random.R
     hints = {
         "tier_1": "Creditors Control is the summary account that must equal the sum of all individual creditors.",
         "tier_2": "Add all 5 creditor balances together.",
-        "tier_3": f"{' + '.join(str(b) for b in balances)} = {total_owed}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_short(
         rng, qid="g9_cj_40", subskill="40_calculate_creditors_total_owed_across_5_suppliers_calc",
@@ -763,7 +763,7 @@ def arch_41_evaluate_creditor_credit_limit_breaches_table(rng: random.Random, mo
     hints = {
         "tier_1": "If Current Balance > Credit Limit, the limit is 'Breached'. Otherwise it is 'Within Limit'.",
         "tier_2": "Difference = |Credit Limit - Current Balance|.",
-        "tier_3": f"Row 1: {rows_info[0][3]}; Row 2: {rows_info[1][3]}; Row 3: {rows_info[2][3]}; Row 4: {rows_info[3][3]}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_41", subskill="41_evaluate_creditor_credit_limit_breaches_table",
@@ -806,7 +806,7 @@ def arch_42_evaluate_creditor_credit_term_days_compliance_mcq(rng: random.Random
     hints = {
         "tier_1": "What happens when a business pays its supplier late?",
         "tier_2": "Suppliers protect themselves with penalty interest and by cutting off credit.",
-        "tier_3": f"Late payment ({actual_days} vs {term_days} days) leads to penalty interest and loss of credit facilities.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_42", subskill="42_evaluate_creditor_credit_term_days_compliance_mcq",
@@ -889,7 +889,7 @@ def arch_44_available_credit_headroom_before_order_calc(rng: random.Random, mode
     hints = {
         "tier_1": "First subtract the Debit Note from what is currently owed, then subtract that from the credit limit.",
         "tier_2": "Available Credit = Credit Limit - (Current Balance - Debit Note).",
-        "tier_3": f"{limit} - ({curr_bal} - {debit_note}) = {limit} - {adj_bal} = {headroom}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_short(
         rng, qid="g9_cj_44", subskill="44_available_credit_headroom_before_order_calc",
@@ -989,7 +989,7 @@ def arch_46_spot_recording_error_in_cj_double_counting_or_omitted_discount(rng: 
     hints = {
         "tier_1": "Remember the fundamental rule about trade discount in the Creditors Journal.",
         "tier_2": "Trade discount is deducted before writing up the journal; only the net amount appears.",
-        "tier_3": f"Only {fmt_r(net_p)} should appear in Creditors Control and Trading Stock; trade discount is not an account.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_46", subskill="46_spot_recording_error_in_cj_double_counting_or_omitted_discount",
@@ -1109,7 +1109,7 @@ def arch_49_combined_cj_and_cpj_net_cash_vs_credit_spending_calc(rng: random.Ran
     hints = {
         "tier_1": "Combine cash purchases from CPJ and net credit purchases from CJ minus CAJ.",
         "tier_2": "Total stock = Cash stock + Credit stock - Returned stock.",
-        "tier_3": f"{cash_stock} + {credit_stock} - {returns} = {total_stock_acquired}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_short(
         rng, qid="g9_cj_49", subskill="49_combined_cj_and_cpj_net_cash_vs_credit_spending_calc",
@@ -1181,7 +1181,7 @@ def arch_50_capstone_cj_caj_cross_check_and_creditor_limit_audit_table(rng: rand
     hints = {
         "tier_1": "For each row: Purchases - Returns - Payments = Net Month-End Liability.",
         "tier_2": "Sum each column vertically to complete the Totals row.",
-        "tier_3": f"Totals: Purchases = {tot_pur}, Returns = {tot_ret}, Payments = {tot_pay}, Net Liability = {tot_net}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_50", subskill="50_capstone_cj_caj_cross_check_and_creditor_limit_audit_table",

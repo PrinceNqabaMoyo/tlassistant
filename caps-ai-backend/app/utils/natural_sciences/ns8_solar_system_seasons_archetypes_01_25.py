@@ -46,7 +46,7 @@ def arch_01_sun_mass_and_gravitational_dominance(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "What does a massive object exert across space?",
             "tier_2": "The Sun's gravity holds all planets in orbit.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sun mass and gravitational dominance, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["solar_mass_and_gravity_dominance"]
     }
@@ -88,8 +88,8 @@ def arch_02_sun_structure_photosphere_and_corona(rng: random.Random) -> Dict[str
         "marks": 2,
         "hints": {
             "tier_1": "Is it the visible glowing surface or the thin outer halo?",
-            "tier_2": f"Visible surface is photosphere; outer halo is corona.",
-            "tier_3": f"Choose: {correct}"
+            "tier_2": 'Recall the governing rule, relationship, or classification for sun structure photosphere and corona and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for sun structure photosphere and corona, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["solar_layers_identification_error"]
     }
@@ -131,7 +131,7 @@ def arch_03_sunspots_magnetic_activity_and_cycle(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Are sunspots hotter or cooler than the rest of the Sun?",
             "tier_2": "Magnetic fields cool the gas, making them look dark by contrast.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sunspots magnetic activity and cycle, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["sunspot_temperature_contrast_confusion"]
     }
@@ -172,7 +172,7 @@ def arch_04_safe_solar_observation_pinhole_projection(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Never look directly through lenses or sunglasses at the Sun.",
             "tier_2": "Indirect projection onto a screen is safe.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for safe solar observation pinhole projection, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["sunglasses_safe_for_sun_observation_myth"]
     }
@@ -215,7 +215,7 @@ def arch_05_solar_system_scale_and_astronomical_units(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "1 AU is the Earth-Sun distance.",
             "tier_2": "5.2 AU means 5.2 times that distance.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar system scale and astronomical units, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["astronomical_unit_definition_error"]
     }
@@ -258,7 +258,7 @@ def arch_06_terrestrial_vs_gas_giant_planets_contrast(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Terra means Earth: rocky, solid ground.",
             "tier_2": "Small, rocky, dense, solid surface.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for terrestrial vs gas giant planets contrast, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["terrestrial_vs_gas_giant_classification"]
     }
@@ -299,7 +299,7 @@ def arch_07_inner_planets_order_and_characteristics(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Remember: My Very Educated Mother (Mercury, Venus, Earth, Mars).",
             "tier_2": "Mercury is first, Mars is fourth.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for inner planets order and characteristics, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["planetary_order_inversion_error"]
     }
@@ -340,7 +340,7 @@ def arch_08_outer_planets_order_and_characteristics(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Just Served Us Nachos (Jupiter, Saturn, Uranus, Neptune).",
             "tier_2": "Jupiter is fifth; Neptune is eighth.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for outer planets order and characteristics, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["outer_planet_sequence_error"]
     }
@@ -384,7 +384,7 @@ def arch_09_mercury_surface_temperature_extremes_craters(rng: random.Random) -> 
         "hints": {
             "tier_1": "What blanket does Mercury lack to hold in warmth at night?",
             "tier_2": "Mercury has no atmosphere to hold heat.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mercury surface temperature extremes craters, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["mercury_atmosphere_assumption"]
     }
@@ -427,7 +427,7 @@ def arch_10_venus_runaway_greenhouse_effect_atmosphere(rng: random.Random) -> Di
         "hints": {
             "tier_1": "What gas traps heat efficiently? Carbon dioxide.",
             "tier_2": "Runaway greenhouse effect with 96% CO₂ atmosphere.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for venus runaway greenhouse effect atmosphere, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["closest_planet_must_be_hottest_myth"]
     }
@@ -469,7 +469,7 @@ def arch_11_venus_retrograde_rotation_direction(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Retrograde means backward/opposite to normal.",
             "tier_2": "The Sun rises in the west and sets in the east.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for venus retrograde rotation direction, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["retrograde_rotation_definition_error"]
     }
@@ -512,7 +512,7 @@ def arch_12_earth_habitable_characteristics_water_life(rng: random.Random) -> Di
         "hints": {
             "tier_1": "What allows plants and animals to thrive on Earth?",
             "tier_2": "Liquid water, oxygen atmosphere, magnetic shield, habitable zone.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earth habitable characteristics water life, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["planetary_habitability_factors"]
     }
@@ -553,7 +553,7 @@ def arch_13_mars_iron_oxide_surface_and_atmosphere(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "What gives rusted metal its reddish-orange color?",
             "tier_2": "Iron oxide (rust).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mars iron oxide surface and atmosphere, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["mars_red_color_origin_error"]
     }
@@ -596,7 +596,7 @@ def arch_14_mars_geological_features_olympus_mons(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Why does a lack of moving plates make one volcano grow massive?",
             "tier_2": "Stationary crust and lower surface gravity.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mars geological features olympus mons, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["martian_volcanism_mechanics"]
     }
@@ -640,7 +640,7 @@ def arch_15_mars_search_for_water_and_microbial_life(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Does Mars have a thick atmosphere or a very thin atmosphere?",
             "tier_2": "Extremely low atmospheric pressure causes water to boil or freeze.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mars search for water and microbial life, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["liquid_water_on_mars_stability"]
     }
@@ -682,7 +682,7 @@ def arch_16_asteroid_belt_location_between_mars_and_jupiter(rng: random.Random) 
         "hints": {
             "tier_1": "Which massive neighbouring planet disrupted planet formation?",
             "tier_2": "Jupiter's massive gravity prevented accretion.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for asteroid belt location between mars and jupiter, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["asteroid_belt_origin_destroyed_planet_myth"]
     }
@@ -721,7 +721,7 @@ def arch_17_asteroid_composition_and_origin_leftovers(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Are asteroids made of rock/metal or burning gas?",
             "tier_2": "Rocky, metallic, and carbon-rich remnants.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for asteroid composition and origin leftovers, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["asteroid_physical_composition_error"]
     }
@@ -762,7 +762,7 @@ def arch_18_meteoroid_meteor_meteorite_distinctions(rng: random.Random) -> Dict[
         "marks": 2,
         "hints": {
             "tier_1": "Space -> air -> ground (meteoroid -> meteor -> meteorite).",
-            "tier_2": f"Matches: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for meteoroid meteor meteorite distinctions and write out the setup step.',
             "tier_3": f"Answer is: {correct}"
         },
         "misconception_tags": ["meteoroid_meteor_meteorite_terminology_confusion"]
@@ -809,7 +809,7 @@ def arch_19_impact_craters_mechanics_and_energy(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Does a meteorite hit at high speed? Think kinetic energy explosion.",
             "tier_2": "Hypervelocity explosive shockwaves blast open a huge crater.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for impact craters mechanics and energy, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["crater_size_equals_meteorite_size_fallacy"]
     }
@@ -821,7 +821,7 @@ def arch_20_jupiter_size_mass_and_fast_rotation(rng: random.Random) -> Dict[str,
         "that of all other seven planets combined.\n\n"
         "Remarkably, how long does it take for this colossal gas giant to complete one rotation on its axis?"
     )
-    correct = "Approximately 9 hours and 55 minutes (the shortest day of any planet in the solar system)."
+    correct = "Approximately 9 hours and 55 minutes"
     options = [
         correct,
         "Exactly 365.25 days.",
@@ -851,7 +851,7 @@ def arch_20_jupiter_size_mass_and_fast_rotation(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Does Jupiter spin faster or slower than Earth?",
             "tier_2": "Jupiter has the fastest rotation in the solar system (~10 hours).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for jupiter size mass and fast rotation, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["large_planet_rotates_slowly_fallacy"]
     }
@@ -894,7 +894,7 @@ def arch_21_jupiter_great_red_spot_atmospheric_storm(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Is Jupiter a rocky planet or a gas giant?",
             "tier_2": "A giant swirling storm in a gaseous atmosphere.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for jupiter great red spot atmospheric storm, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["great_red_spot_solid_surface_error"]
     }
@@ -941,7 +941,7 @@ def arch_22_jupiter_galilean_moons_io_europa_ganymede_callisto(rng: random.Rando
         "hints": {
             "tier_1": "Think about gravitational stretching and squeezing.",
             "tier_2": "Tidal flexing from Jupiter's massive gravity.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for jupiter galilean moons io europa ganymede callisto, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["tidal_heating_mechanism_confusion"]
     }
@@ -970,7 +970,7 @@ def arch_23_saturn_ring_system_composition_ice_rock(rng: random.Random) -> Dict[
     r_sat = rng.choice([26, 28, 30])
     spec = {
         "kind": "inline_svg",
-        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%" height="130"><ellipse cx="150" cy="80" rx="100" ry="25" fill="none" stroke="#fef08a" stroke-width="6"/><circle cx="150" cy="80" r="{r_sat}" fill="#eab308"/><ellipse cx="150" cy="80" rx="100" ry="25" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="2"/><text x="150" y="130" text-anchor="middle" font-size="10" fill="#854d0e">Saturn & Ice Ring System</text></svg>',
+        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" width="100%" height="130"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><ellipse cx="150" cy="80" rx="100" ry="25" fill="none" stroke="#fef08a" stroke-width="6"/><circle cx="150" cy="80" r="{r_sat}" fill="#eab308"/><ellipse cx="150" cy="80" rx="100" ry="25" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="2"/><text x="150" y="130" text-anchor="middle" font-size="10" fill="#854d0e">Saturn & Ice Ring System</text></svg>',
         "diagram_role": "context"
     }
     return {
@@ -990,7 +990,7 @@ def arch_23_saturn_ring_system_composition_ice_rock(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Are the rings one solid sheet or millions of ice chunks?",
             "tier_2": "Billions of water ice particles and rocky debris.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for saturn ring system composition ice rock, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["saturn_rings_solid_plate_fallacy"]
     }
@@ -1033,7 +1033,7 @@ def arch_24_saturn_low_average_density_buoyancy(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "What happens to things less dense than water?",
             "tier_2": "They float on water.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for saturn low average density buoyancy, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["saturn_density_buoyancy_fallacy"]
     }
@@ -1074,7 +1074,7 @@ def arch_25_saturn_moon_titan_nitrogen_atmosphere_methane(rng: random.Random) ->
         "hints": {
             "tier_1": "Does Titan have lakes of water or lakes of liquid methane?",
             "tier_2": "Lakes and rivers of liquid hydrocarbons (methane/ethane).",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for saturn moon titan nitrogen atmosphere methane, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["titan_surface_liquid_composition"]
     }

@@ -60,7 +60,7 @@ def _make_mcq(
         "term": 2,
         "caps_weight_percent": 20,
         "suggested_duration_mins": max(2, marks + 1),
-        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": f"Select: {correct}"},
+        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses."},
         "marking_points": [correct],
         "marking_schema": {
             "total_marks": marks,
@@ -117,7 +117,7 @@ def _make_calc(
         "term": 2,
         "caps_weight_percent": 20,
         "suggested_duration_mins": max(3, marks + 1),
-        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": f"Final answer: {disp_ans}"},
+        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses."},
         "marking_points": [formula, disp_ans],
         "marking_schema": {
             "total_marks": marks,
@@ -173,7 +173,7 @@ def _make_typed(
         "term": 2,
         "caps_weight_percent": 20,
         "suggested_duration_mins": max(3, marks + 1),
-        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": sample_answer},
+        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses."},
         "guidelines": [f"Cover {len(marking_points)} core marking points clearly."],
         "marking_schema": {
             "total_marks": marks,
@@ -233,7 +233,7 @@ def _make_ledger(
         "term": 2,
         "caps_weight_percent": 20,
         "suggested_duration_mins": max(4, marks + 2),
-        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": md_memo},
+        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": "Classify each item in the table using Assets, Liabilities, and Owner's Equity definitions."},
         "marking_points": [f"{k}: {v}" for k, v in correct_map.items()],
         "marking_schema": {
             "total_marks": marks,
@@ -374,7 +374,7 @@ def arch_05_drawings_personal_use_identification(rng: random.Random) -> Dict[str
         ["Cash Float", "Business Revenue", "Long-Term Liability"],
         f"Any cash or goods taken by the owner for personal use are recorded as **{correct}** ({_fmt_r(amt)}), which reduces Owner's Equity.",
         "Distinguish money left in the till for change from money taken home by the owner.",
-        "When an owner withdraws business money for personal needs, it is called Drawings.",
+        "Use the accounting term for cash or goods taken out of the business by the owner for personal use.",
         ["confuses_cash_float_with_drawings"], marks=2,
     )
 
@@ -464,7 +464,7 @@ def arch_09_fixed_assets_long_term_identification(rng: random.Random) -> Dict[st
         ["Current Assets", "Current Liabilities", "Operating Expenses"],
         f"Vehicles, land, buildings, and equipment kept for long-term business use ({_fmt_r(veh)}) are **{correct}**.",
         "Are vehicles and buildings kept for years or sold every week?",
-        "Long-lasting possessions not bought for resale are Fixed Assets.",
+        "Classify long-lasting business possessions held for operational use rather than short-term resale.",
         ["confuses_fixed_with_current_assets"], marks=2,
     )
 
@@ -569,7 +569,7 @@ def arch_12_trading_stock_purpose_for_profit(rng: random.Random) -> Dict[str, An
         ["Fixed Equipment", "Owner's Drawings", "Long-Term Liability"],
         f"Items purchased with the primary purpose of selling them to customers at a profit ({_fmt_r(cost)} of {sc['item_sold']}) are called **{correct}** (a Current Asset).",
         "Look for the term describing merchandise meant for resale, not office furniture.",
-        "Shops buy trading stock to sell it at a markup.",
+        "Identify the current asset bought specifically by retailers for resale to customers at a markup.",
         ["confuses_trading_stock_with_equipment"], marks=2,
     )
 
@@ -619,7 +619,7 @@ def arch_14_liabilities_definition_external_debts(rng: random.Random) -> Dict[st
         ["Capital", "Current Asset", "Income"],
         f"Money or obligations owed by the business to external parties ({_fmt_r(debt)} owed to {sc['supplier']}) is a **{correct}**.",
         "Assets are what we own; what do we call debts we owe?",
-        "Any external debt that must be repaid is a liability.",
+        "Use the accounting element name for external debts and obligations that the business owes and must repay.",
         ["confuses_liabilities_with_expenses"], marks=2,
     )
 
@@ -758,7 +758,7 @@ def arch_19_income_increases_equity_definition(rng: random.Random) -> Dict[str, 
         ["Liabilities", "Expenses", "Drawings"],
         f"Receipts or earnings from selling goods or rendering services ({_fmt_r(rev)}) that increase Owner's Equity are called **{correct}**.",
         "Which financial element flows into the business from sales or services and grows equity?",
-        "Receipts that increase owner's equity are Income.",
+        "Identify the accounting element representing operational inflows that increase owner's equity.",
         ["confuses_income_with_capital"], marks=2,
     )
 
@@ -776,7 +776,7 @@ def arch_20_expenses_operational_costs_definition(rng: random.Random) -> Dict[st
         ["Fixed Assets", "Income", "Capital"],
         f"Costs incurred to operate the business such as wages and electricity ({_fmt_r(wage)}) are **Expenses**, which reduce Owner's Equity.",
         "Does paying monthly wages buy an asset or pay an operational running cost?",
-        "Day-to-day running costs that decrease equity are Expenses.",
+        "Identify the accounting element representing day-to-day operational costs that decrease owner's equity.",
         ["confuses_expenses_with_assets"], marks=2,
     )
 
@@ -924,9 +924,9 @@ def arch_25_trade_goods_vs_rendering_service_distinction(rng: random.Random) -> 
     return _make_mcq(
         rng, "25_trade_goods_vs_rendering_service_distinction", "Trade vs Rendering a Service", prompt, correct,
         [
-            "Trade and rendering a service mean the exact same thing in accounting.",
-            "Rendering a service means buying factory machines without charging customers.",
-            "Trade only happens when banks lend money to schools without selling any goods.",
+            "Trade and rendering a service are identical accounting concepts because both businesses record cash inflows and issue till slips.",
+            "Rendering a service means purchasing factory machinery and raw materials to manufacture physical goods without charging customers.",
+            "Trade only occurs when commercial banks advance long-term loans to schools and households without buying or selling physical stock.",
         ],
         f"**Trade** deals with tangible merchandise (trading stock), while **rendering a service** earns current income by performing work for clients.",
         "Ask which business sells physical stock and which sells skill or time.",

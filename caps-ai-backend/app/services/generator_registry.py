@@ -36,6 +36,10 @@ from app.utils.grade10_business_studies.term_3 import (
     presentation_generator,
     business_plans_generator,
 )
+from app.utils.grade10_business_studies.term_4 import (
+    self_management_generator,
+    relationships_team_performance_generator,
+)
 
 # Grade 11 Business Studies
 from app.utils.grade11_business_studies.term_1 import (
@@ -61,6 +65,9 @@ from app.utils.grade11_business_studies.term_3 import (
     presentation_of_information_generator as g11_bs_pres,
     start_business_venture_generator as g11_bs_venture,
     human_resources_function_generator as g11_bs_hr,
+)
+from app.utils.grade11_business_studies.term_4 import (
+    team_dynamics_generator as g11_bs_team_dynamics,
 )
 
 # Grade 7 EMS
@@ -307,27 +314,29 @@ from app.utils.grade10_accounting import (
     sole_trader_analysis_generator as g10_acct_analysis,
     budgeting_generator as g10_acct_budgets,
     financial_vs_managerial_generator as g10_acct_fin_vs_mgr,
-    indigenous_bookkeeping_generator_v2 as g10_acct_indig,
+    indigenous_bookkeeping_generator as g10_acct_indig,
+    salaries_wages_generator as g10_acct_sal,
+    vat_generator as g10_acct_vat,
 )
 from app.utils.grade10_accounting.term2 import (
-    vat_generator as g10_acct_vat,
-    salaries_wages_generator as g10_acct_sal,
     final_accounts_generator as g10_acct_final,
     bank_reconciliation_generator as g10_acct_recon,
 )
 
 # Grade 11 Accounting
 from app.utils.grade11_accounting import (
+    bank_reconciliation_generator as g11_acct_bank_recon,
     fixed_assets_generator as g11_acct_fixed,
     asset_disposal_generator as g11_acct_disposal,
     income_statement_generator as g11_acct_inc,
+    partnerships_generator as g11_acct_partnerships,
     partnership_balance_sheet_generator as g11_acct_bs,
     partnership_ledger_generator as g11_acct_led,
     reconciliation_generator as g11_acct_recon,
+    creditors_reconciliation_generator as g11_acct_cred_recon,
     control_accounts_generator as g11_acct_ctrl_acc,
     debtors_age_analysis_generator as g11_acct_debtors,
     accounting_equation_generator as g11_acct_eq,
-    ethics_generator as g11_acct_ethics,
     internal_control_generator as g11_acct_int_ctrl,
     budgeting_generator as g11_acct_budgets,
     cost_accounting_generator as g11_acct_cost,
@@ -338,8 +347,12 @@ from app.utils.grade11_accounting import (
 )
 from app.utils.grade11_accounting.term2 import (
     analysis_interpretation_generator as g11_acct_analysis,
-    clubs_nonprofit_generator as g11_acct_clubs,
 )
+from app.utils.grade11_accounting import clubs_nonprofit_generator as g11_acct_clubs
+try:
+    from app.utils.grade11_accounting import ethics_generator as g11_acct_ethics
+except ImportError:
+    from app.utils.grade11_accounting import ethics_legacy_generator as g11_acct_ethics
 
 # Grade 12 Accounting
 from app.utils.grade12_accounting import (
@@ -351,18 +364,19 @@ from app.utils.grade12_accounting import (
     analysis_interpretation_generator as g12_acct_analysis,
     concepts_generator as g12_acct_concepts,
     cost_accounting_generator as g12_acct_cost,
-    budgets_variance_generator as g12_acct_budgets,
+    budgets_generator as g12_acct_budgets,
     cash_budget_variance_generator as g12_acct_variance,
     companies_generator as g12_acct_companies,
     control_accounts_generator as g12_acct_ctrl_acc,
-    asset_disposal_generator as g12_acct_disposal,
+    disposal_of_tangible_assets_generator as g12_acct_disposal,
     debtors_age_analysis_generator as g12_acct_debtors,
-    vat_analysis_generator as g12_acct_vat,
+    vat_generator as g12_acct_vat,
     accounting_equation_generator as g12_acct_eq,
 )
 from app.utils.grade12_accounting.term2 import (
     reconciliation_generator as g12_acct_recon,
-    inventory_systems_generator as g12_acct_inv,
+    creditors_reconciliation_generator as g12_acct_creditors_recon,
+    inventories_generator as g12_acct_inv,
     fixed_assets_generator as g12_acct_fixed,
 )
 
@@ -440,18 +454,33 @@ from app.utils.life_sciences import (
     ls11_animal_nutrition_generator as ls11_nutrition,
     ls11_gaseous_exchange_generator as ls11_gas_exchange,
     ls11_excretion_humans_generator as ls11_excretion,
-    ls12_responding_environment_humans_generator as ls12_responding_env,
+    ls12_human_responses_environment_generator as ls12_responding_env,
+    ls12_human_evolution_generator as ls12_evolution_gen,
+    ls12_evolution_natural_selection_generator as ls12_natural_selection,
     ls12_endocrine_homeostasis_generator as ls12_endocrine,
     ls12_human_reproduction_generator as ls12_human_repro,
     ls10_plant_and_animal_cells_generator as ls10_cells,
     ls10_cell_division_mitosis_generator as ls10_mitosis_gen,
+    ls10_chemistry_of_life_generator as ls10_chem,
+    ls10_history_of_life_earth_generator as ls10_history_life_gen,
+    ls10_plant_animal_tissues_generator as ls10_tissues_gen,
+    ls10_intro_life_sciences_generator as ls10_intro_gen,
     ls12_meiosis_generator as ls12_meiosis_gen,
+    ls12_reproductive_strategies_vertebrates_generator as ls12_reprod_strat_gen,
     ls10_support_transport_plants_generator as ls10_plants,
+    ls10_support_systems_animals_generator as ls10_support_animals,
     ls11_photosynthesis_generator as ls11_photosynth,
     ls11_cellular_respiration_generator as ls11_resp,
     ls10_biospheres_to_ecosystems_generator as ls10_biospheres,
+    ls10_biodiversity_classification_generator as ls10_biodiv,
     ls11_population_ecology_generator as ls11_pop_ecology,
     ls12_plant_responses_environment_generator as ls12_plant_resp,
+    ls11_biodiversity_plants_generator as ls11_plants_gen,
+    ls11_biodiversity_animals_generator as ls11_animals_gen,
+    ls11_microorganisms_generator as ls11_microorganisms,
+    ls11_human_impact_environment_generator as ls11_human_impact,
+    ls12_dna_code_of_life_generator as ls12_dna_gen,
+    ls12_genetics_inheritance_generator as ls12_genetics_gen,
 )
 from app.utils.natural_sciences import (
     grade9 as ns9_mod,
@@ -897,7 +926,7 @@ GRADE12_MATH_GENERATORS = {
 GRADE10_BS_GENERATORS = {
     "grade10_bs_micro_environment": micro_environment_generator.generate,
     "grade10_bs_business_functions": business_functions_generator.generate_business_functions,
-    "grade10_bs_market_environment": market_environment_generator.generate_market_environment,
+    "grade10_bs_market_environment": market_environment_generator.generate,
     "grade10_bs_macro_environment": macro_environment_generator.generate_macro_environment,
     "grade10_bs_interrelationship": interrelationship_generator.generate_interrelationship,
     "grade10_bs_business_sectors": business_sectors_generator.generate_business_sectors,
@@ -912,6 +941,8 @@ GRADE10_BS_GENERATORS = {
     "grade10_bs_contracts": contracts_generator.generate_contracts,
     "grade10_bs_presentation": presentation_generator.generate_presentation,
     "grade10_bs_business_plans": business_plans_generator.generate_business_plans,
+    "grade10_bs_self_management": self_management_generator.generate_self_management,
+    "grade10_bs_relationships": relationships_team_performance_generator.generate_relationships,
     "grade10_bs_combinatorial": lambda **kw: generate_combinatorial_batch(
         subskill_id=kw.get("subskill", "bs_macro_micro"),
         term=int(kw.get("term", 1)),
@@ -942,6 +973,7 @@ GRADE11_BS_GENERATORS = {
     "grade11_bs_start_business_venture": g11_bs_venture.generate,
     "grade11_bs_human_resources_function": g11_bs_hr.generate,
     "grade11_bs_human_resources": g11_bs_hr.generate,
+    "grade11_bs_team_dynamics": g11_bs_team_dynamics.generate,
 }
 
 GRADE12_BS_GENERATORS = {
@@ -1044,17 +1076,17 @@ GRADE9_EMS_GENERATORS = {
 GRADE10_ACCOUNTING_GENERATORS = {
     "grade10_accounting_sole_trader": _adapt_multi_item_generator(g10_acct_sole.generate_questions),
     "grade10_accounting_gaap": _adapt_multi_item_generator(g10_acct_gaap.generate_grade10_gaap_questions),
-    "grade10_accounting_financial_info_concepts": _adapt_multi_item_generator(g10_acct_fin_info.generate_questions),
-    "grade10_accounting_managing_resources": _adapt_multi_item_generator(g10_acct_resources.generate_questions),
+    "grade10_accounting_financial_info_concepts": g10_acct_fin_info.generate,
+    "grade10_accounting_managing_resources": g10_acct_resources.generate,
     "grade10_accounting_ethics": _adapt_multi_item_generator(g10_acct_ethics.generate_questions),
-    "grade10_accounting_internal_control": _adapt_multi_item_generator(g10_acct_ctrl.generate_questions),
+    "grade10_accounting_internal_control": g10_acct_ctrl.generate,
     "grade10_accounting_vat": _adapt_multi_item_generator(g10_acct_vat.generate_questions),
-    "grade10_accounting_salaries_wages": _adapt_multi_item_generator(g10_acct_sal.generate_questions),
-    "grade10_accounting_final_accounts": _adapt_multi_item_generator(g10_acct_final.generate_questions),
+    "grade10_accounting_salaries_wages": g10_acct_sal.generate,
+    "grade10_accounting_final_accounts": g10_acct_final.generate,
     "grade10_accounting_sole_trader_financial_statements": _adapt_multi_item_generator(g10_acct_stmt.generate_questions),
-    "grade10_accounting_sole_trader_analysis": _adapt_multi_item_generator(g10_acct_analysis.generate_questions),
+    "grade10_accounting_sole_trader_analysis": g10_acct_analysis.generate,
     "grade10_accounting_cost_accounting": _adapt_multi_item_generator(g10_acct_cost.generate_questions),
-    "grade10_accounting_budgets": _adapt_multi_item_generator(g10_acct_budgets.generate_questions),
+    "grade10_accounting_budgets": g10_acct_budgets.generate,
     "grade10_accounting_financial_vs_managerial": _adapt_multi_item_generator(g10_acct_fin_vs_mgr.generate_questions),
     "grade10_accounting_indigenous_bookkeeping": _adapt_multi_item_generator(g10_acct_indig.generate_questions),
     "grade10_accounting_bank_reconciliation": _adapt_multi_item_generator(g10_acct_recon.generate_questions),
@@ -1065,55 +1097,55 @@ GRADE10_ACCOUNTING_GENERATORS = {
 }
 
 GRADE11_ACCOUNTING_GENERATORS = {
-    "grade11_accounting_reconciliation": _adapt_multi_item_generator(g11_acct_recon.generate_bank_reconciliation_questions),
-    "grade11_accounting_creditors_reconciliation": _adapt_multi_item_generator(g11_acct_recon.generate_creditors_reconciliation_questions),
-    "grade11_accounting_control_accounts": _adapt_multi_item_generator(g11_acct_ctrl_acc.generate_questions),
-    "grade11_accounting_debtors_age_analysis": _adapt_multi_item_generator(g11_acct_debtors.generate_questions),
-    "grade11_accounting_disposal_of_tangible_assets": _adapt_multi_item_generator(g11_acct_disposal.generate_questions),
-    "grade11_accounting_fixed_assets": _adapt_multi_item_generator(g11_acct_fixed.generate_questions),
-    "grade11_accounting_fixed_tangible_assets": _adapt_multi_item_generator(g11_acct_fixed.generate_questions),
-    "grade11_accounting_equation": _adapt_multi_item_generator(g11_acct_eq.generate_questions),
+    "grade11_accounting_reconciliation": g11_acct_bank_recon.generate,
+    "grade11_accounting_creditors_reconciliation": g11_acct_cred_recon.generate,
+    "grade11_accounting_control_accounts": g11_acct_ctrl_acc.generate,
+    "grade11_accounting_debtors_age_analysis": g11_acct_debtors.generate,
+    "grade11_accounting_disposal_of_tangible_assets": g11_acct_disposal.generate,
+    "grade11_accounting_fixed_assets": g11_acct_fixed.generate,
+    "grade11_accounting_fixed_tangible_assets": g11_acct_fixed.generate,
+    "grade11_accounting_equation": g11_acct_eq.generate,
     "grade11_accounting_vat": g11_acct_vat.generate,
-    "grade11_accounting_analysis_interpretation": _adapt_multi_item_generator(g11_acct_analysis.generate_questions),
-    "grade11_accounting_calculations_involving_percentages": _adapt_multi_item_generator(g11_acct_analysis.generate_questions),
-    "grade11_accounting_income_statement": _adapt_multi_item_generator(g11_acct_inc.generate_questions),
-    "grade11_accounting_ethics": _adapt_multi_item_generator(g11_acct_ethics.generate_questions),
-    "grade11_accounting_internal_control": _adapt_multi_item_generator(g11_acct_int_ctrl.generate_questions),
-    "grade11_accounting_partnerships": _adapt_multi_item_generator(g11_acct_bs.generate_questions),
+    "grade11_accounting_analysis_interpretation": g11_acct_analysis.generate,
+    "grade11_accounting_calculations_involving_percentages": g11_acct_analysis.generate,
+    "grade11_accounting_income_statement": g11_acct_inc.generate,
+    "grade11_accounting_ethics": g11_acct_ethics.generate,
+    "grade11_accounting_internal_control": g11_acct_int_ctrl.generate,
+    "grade11_accounting_partnerships": g11_acct_partnerships.generate,
     "grade11_accounting_partnership_ledger": _adapt_multi_item_generator(g11_acct_led.generate_questions),
     "grade11_accounting_concepts": _adapt_multi_item_generator(g11_acct_concepts.generate_questions),
     "grade11_accounting_partnerships_financial_statements": _adapt_multi_item_generator(g11_acct_part_stmt.generate_questions),
     "grade11_accounting_partnership_financial_statements": _adapt_multi_item_generator(g11_acct_part_stmt.generate_questions),
-    "grade11_accounting_budgets": _adapt_multi_item_generator(g11_acct_budgets.generate_questions),
-    "grade11_accounting_cash_budget_variance": _adapt_multi_item_generator(g11_acct_budgets.generate_questions),
-    "grade11_accounting_cost_accounting": _adapt_multi_item_generator(g11_acct_cost.generate_questions),
-    "grade11_accounting_inventory_valuation": _adapt_multi_item_generator(g11_acct_inv.generate_questions),
-    "grade11_accounting_inventory_systems": _adapt_multi_item_generator(g11_acct_inv.generate_questions),
-    "grade11_accounting_clubs_nonprofit": _adapt_multi_item_generator(g11_acct_clubs.generate_questions),
+    "grade11_accounting_budgets": g11_acct_budgets.generate,
+    "grade11_accounting_cash_budget_variance": g11_acct_budgets.generate,
+    "grade11_accounting_cost_accounting": g11_acct_cost.generate,
+    "grade11_accounting_inventory_valuation": g11_acct_inv.generate,
+    "grade11_accounting_inventory_systems": g11_acct_inv.generate,
+    "grade11_accounting_clubs_nonprofit": g11_acct_clubs.generate,
 }
 
 GRADE12_ACCOUNTING_GENERATORS = {
-    "grade12_accounting_concepts": _adapt_multi_item_generator(g12_acct_concepts.generate_questions),
-    "grade12_accounting_companies": _adapt_multi_item_generator(g12_acct_companies.generate),
+    "grade12_accounting_concepts": g12_acct_concepts.generate,
+    "grade12_accounting_companies": g12_acct_companies.generate,
     "grade12_accounting_company_ledger": _adapt_multi_item_generator(g12_acct_gl.generate_questions),
-    "grade12_accounting_financial_statements": _adapt_multi_item_generator(g12_acct_stmt.generate_questions),
-    "grade12_accounting_equation": _adapt_multi_item_generator(g12_acct_eq.generate),
+    "grade12_accounting_financial_statements": g12_acct_stmt.generate,
+    "grade12_accounting_equation": g12_acct_eq.generate,
     "grade12_accounting_analysis_interpretation": g12_acct_indicators.generate,
     "grade12_accounting_financial_indicators": g12_acct_indicators.generate,
-    "grade12_accounting_bank_reconciliation": _adapt_multi_item_generator(g12_acct_recon.generate_bank_reconciliation_questions),
-    "grade12_accounting_reconciliations": _adapt_multi_item_generator(g12_acct_recon.generate_creditors_reconciliation_questions),
+    "grade12_accounting_bank_reconciliation": g12_acct_recon.generate,
+    "grade12_accounting_reconciliations": g12_acct_creditors_recon.generate,
     "grade12_accounting_cash_flow_statement": g12_acct_cfs.generate,
     "grade12_accounting_cash_flow": g12_acct_cfs.generate,
-    "grade12_accounting_control_accounts": _adapt_multi_item_generator(g12_acct_ctrl_acc.generate_questions),
-    "grade12_accounting_debtors_age_analysis": _adapt_multi_item_generator(g12_acct_debtors.generate),
-    "grade12_accounting_budgets": _adapt_multi_item_generator(g12_acct_budgets.generate),
-    "grade12_accounting_cash_budget_variance": _adapt_multi_item_generator(g12_acct_variance.generate_questions),
-    "grade12_accounting_inventories": _adapt_multi_item_generator(g12_acct_inv.generate_questions),
+    "grade12_accounting_control_accounts": g12_acct_ctrl_acc.generate,
+    "grade12_accounting_debtors_age_analysis": g12_acct_debtors.generate,
+    "grade12_accounting_budgets": g12_acct_budgets.generate,
+    "grade12_accounting_cash_budget_variance": g12_acct_variance.generate,
+    "grade12_accounting_inventories": g12_acct_inv.generate,
     "grade12_accounting_cost_accounting": g12_acct_cost.generate,
     "grade12_accounting_production_cost": g12_acct_cost.generate,
-    "grade12_accounting_vat": _adapt_multi_item_generator(g12_acct_vat.generate),
-    "grade12_accounting_disposal_of_tangible_assets": _adapt_multi_item_generator(g12_acct_disposal.generate_questions),
-    "grade12_accounting_fixed_assets": _adapt_multi_item_generator(g12_acct_fixed.generate_questions),
+    "grade12_accounting_vat": g12_acct_vat.generate,
+    "grade12_accounting_disposal_of_tangible_assets": g12_acct_disposal.generate,
+    "grade12_accounting_fixed_assets": g12_acct_fixed.generate,
 }
 
 SCIENCES_AND_TECH_GENERATORS = {
@@ -1125,9 +1157,11 @@ SCIENCES_AND_TECH_GENERATORS = {
     "grade12_physical_sciences_momentum": phys_momentum.generate,
     "physical_sciences_momentum": phys_momentum.generate,
     "physical_sciences_collisions": phys_momentum.generate,
-    "life_sciences_genetics": life_gen.generate,
-    "life_sciences_dihybrid_cross": life_dihybrid.generate,
-    "life_sciences_pedigree": life_dihybrid.generate,
+    "life_sciences_genetics": ls12_genetics_gen.generate,
+    "grade12_life_sciences_genetics_inheritance": ls12_genetics_gen.generate,
+    "life_sciences_genetics_inheritance": ls12_genetics_gen.generate,
+    "life_sciences_dihybrid_cross": ls12_genetics_gen.generate,
+    "life_sciences_pedigree": ls12_genetics_gen.generate,
     "mathematical_literacy_finance_tax": mathlit_fin.generate,
     "mathematical_literacy_maps_scales": mathlit_maps.generate,
     "mathematical_literacy_tariffs_tax_brackets": mathlit_tariffs.generate,
@@ -1190,22 +1224,56 @@ SCIENCES_AND_TECH_GENERATORS = {
     "technical_mathematics_polynomials": tech_poly.generate,
     "grade10_life_sciences_cytology": ls10_cells.generate,
     "life_sciences_plant_animal_cells": ls10_cells.generate,
+    "grade10_life_sciences_chemistry_of_life": ls10_chem.generate,
+    "life_sciences_chemistry_of_life": ls10_chem.generate,
     "grade10_life_sciences_mitosis": ls10_mitosis_gen.generate,
     "life_sciences_cell_division_mitosis": ls10_mitosis_gen.generate,
+    "grade10_life_sciences_history_of_life_earth": ls10_history_life_gen.generate,
+    "life_sciences_history_of_life_earth": ls10_history_life_gen.generate,
+    "grade10_life_sciences_plant_animal_tissues": ls10_tissues_gen.generate,
+    "life_sciences_plant_animal_tissues": ls10_tissues_gen.generate,
+    "grade10_life_sciences_intro_life_sciences": ls10_intro_gen.generate,
+    "life_sciences_intro_life_sciences": ls10_intro_gen.generate,
     "life_sciences_meiosis": ls12_meiosis_gen.generate,
     "grade12_life_sciences_meiosis": ls12_meiosis_gen.generate,
+    "life_sciences_reproductive_strategies_vertebrates": ls12_reprod_strat_gen.generate,
+    "grade12_life_sciences_reproductive_strategies_vertebrates": ls12_reprod_strat_gen.generate,
     "life_sciences_support_transport_plants": ls10_plants.generate,
     "grade10_life_sciences_support_transport_plants": ls10_plants.generate,
+    "life_sciences_support_systems_animals": ls10_support_animals.generate,
+    "grade10_life_sciences_support_systems_animals": ls10_support_animals.generate,
     "life_sciences_photosynthesis": ls11_photosynth.generate,
     "grade11_life_sciences_photosynthesis": ls11_photosynth.generate,
     "life_sciences_cellular_respiration": ls11_resp.generate,
     "grade11_life_sciences_cellular_respiration": ls11_resp.generate,
     "life_sciences_biospheres_ecosystems": ls10_biospheres.generate,
     "grade10_life_sciences_biospheres_ecosystems": ls10_biospheres.generate,
+    "life_sciences_biodiversity_classification": ls10_biodiv.generate,
+    "grade10_life_sciences_biodiversity_classification": ls10_biodiv.generate,
+    "life_sciences_microorganisms": ls11_microorganisms.generate,
+    "grade11_life_sciences_microorganisms": ls11_microorganisms.generate,
+    "life_sciences_biodiversity_plants": ls11_plants_gen.generate,
+    "grade11_life_sciences_biodiversity_plants": ls11_plants_gen.generate,
+    "life_sciences_biodiversity_animals": ls11_animals_gen.generate,
+    "grade11_life_sciences_biodiversity_animals": ls11_animals_gen.generate,
     "life_sciences_population_ecology": ls11_pop_ecology.generate,
     "grade11_life_sciences_population_ecology": ls11_pop_ecology.generate,
     "life_sciences_plant_responses_environment": ls12_plant_resp.generate,
     "grade12_life_sciences_plant_responses_environment": ls12_plant_resp.generate,
+    "life_sciences_dna_code_of_life": ls12_dna_gen.generate,
+    "grade12_life_sciences_dna_code_of_life": ls12_dna_gen.generate,
+    "life_sciences_genetics_inheritance": ls12_genetics_gen.generate,
+    "grade12_life_sciences_genetics_inheritance": ls12_genetics_gen.generate,
+    "life_sciences_human_reproduction": ls12_human_repro.generate,
+    "grade12_life_sciences_human_reproduction": ls12_human_repro.generate,
+    "life_sciences_human_responses_environment": ls12_responding_env.generate,
+    "grade12_life_sciences_human_responses_environment": ls12_responding_env.generate,
+    "life_sciences_human_evolution": ls12_evolution_gen.generate,
+    "grade12_life_sciences_human_evolution": ls12_evolution_gen.generate,
+    "life_sciences_evolution_natural_selection": ls12_natural_selection.generate,
+    "grade12_life_sciences_evolution_natural_selection": ls12_natural_selection.generate,
+    "life_sciences_evolution": ls12_natural_selection.generate,
+    "grade12_life_sciences_evolution": ls12_natural_selection.generate,
     "grade11_physical_sciences_chemistry": phys11_chem.generate,
     "grade11_physical_sciences_atomic_combinations": phys11_chem.generate,
     "grade11_physical_sciences_intermolecular_forces": phys11_chem.generate,
@@ -1448,7 +1516,7 @@ PHYS_LS_GENERATORS = {
     "grade12_physical_sciences_electric_circuits": phys12_electrodyn.generate_electric_circuits,
     "grade12_physical_sciences_optical_phenomena": phys12_photoelectric.generate,
     "grade12_physical_sciences_photoelectric_effect": phys12_photoelectric.generate,
-    "life_sciences_meiosis_human_reproduction": ls_meiosis.generate,
+    "life_sciences_meiosis_human_reproduction": ls12_reprod_strat_gen.generate,
     "physical_sciences_electrostatics": phys_electro.generate,
     "physical_sciences_electromagnetism": phys_electro.generate,
     # Vertical strands
@@ -1461,35 +1529,77 @@ PHYS_LS_GENERATORS = {
     "life_sciences_excretion": ls11_excretion.generate,
     "life_sciences_excretion_in_humans": ls11_excretion.generate,
     "grade11_life_sciences_excretion": ls11_excretion.generate,
+    "grade11_life_sciences_excretion_in_humans": ls11_excretion.generate,
     "life_sciences_responding_environment_humans": ls12_responding_env.generate,
     "life_sciences_human_responses_environment": ls12_responding_env.generate,
     "grade12_life_sciences_human_responses_environment": ls12_responding_env.generate,
+    "life_sciences_human_evolution": ls12_evolution_gen.generate,
+    "grade12_life_sciences_human_evolution": ls12_evolution_gen.generate,
+    "life_sciences_evolution_natural_selection": ls12_natural_selection.generate,
+    "grade12_life_sciences_evolution_natural_selection": ls12_natural_selection.generate,
+    "life_sciences_evolution": ls12_natural_selection.generate,
+    "grade12_life_sciences_evolution": ls12_natural_selection.generate,
     "life_sciences_endocrine_homeostasis": ls12_endocrine.generate,
     "grade12_life_sciences_endocrine_homeostasis": ls12_endocrine.generate,
     "life_sciences_human_reproduction": ls12_human_repro.generate,
     "grade12_life_sciences_human_reproduction": ls12_human_repro.generate,
+    "life_sciences_human_responses_environment": ls12_responding_env.generate,
+    "grade12_life_sciences_human_responses_environment": ls12_responding_env.generate,
+    "life_sciences_human_evolution": ls12_evolution_gen.generate,
+    "grade12_life_sciences_human_evolution": ls12_evolution_gen.generate,
+    "life_sciences_evolution_natural_selection": ls12_natural_selection.generate,
+    "grade12_life_sciences_evolution_natural_selection": ls12_natural_selection.generate,
+    "life_sciences_evolution": ls12_natural_selection.generate,
+    "grade12_life_sciences_evolution": ls12_natural_selection.generate,
     "life_sciences_plant_animal_cells": ls10_cells.generate,
     "grade10_life_sciences_plant_animal_cells": ls10_cells.generate,
+    "grade10_life_sciences_chemistry_of_life": ls10_chem.generate,
+    "life_sciences_chemistry_of_life": ls10_chem.generate,
     "life_sciences_cell_division_mitosis": ls10_mitosis_gen.generate,
     "grade10_life_sciences_cell_division": ls10_mitosis_gen.generate,
+    "grade10_life_sciences_history_of_life_earth": ls10_history_life_gen.generate,
+    "life_sciences_history_of_life_earth": ls10_history_life_gen.generate,
+    "grade10_life_sciences_plant_animal_tissues": ls10_tissues_gen.generate,
+    "life_sciences_plant_animal_tissues": ls10_tissues_gen.generate,
+    "grade10_life_sciences_intro_life_sciences": ls10_intro_gen.generate,
+    "life_sciences_intro_life_sciences": ls10_intro_gen.generate,
     "life_sciences_meiosis": ls12_meiosis_gen.generate,
     "grade12_life_sciences_meiosis": ls12_meiosis_gen.generate,
+    "life_sciences_reproductive_strategies_vertebrates": ls12_reprod_strat_gen.generate,
+    "grade12_life_sciences_reproductive_strategies_vertebrates": ls12_reprod_strat_gen.generate,
     "life_sciences_heart": ls_heart.generate,
     "life_sciences_transport_systems_animals": ls10_transport.generate,
     "grade10_life_sciences_transport_systems": ls10_transport.generate,
-    "life_sciences_environmental_population": ls_env.generate,
+    "life_sciences_environmental_population": ls11_human_impact.generate,
+    "life_sciences_human_impact_environment": ls11_human_impact.generate,
+    "grade11_life_sciences_human_impact_environment": ls11_human_impact.generate,
+    "grade11_life_sciences_human_impact": ls11_human_impact.generate,
     "life_sciences_support_transport_plants": ls10_plants.generate,
     "grade10_life_sciences_support_transport_plants": ls10_plants.generate,
+    "life_sciences_support_systems_animals": ls10_support_animals.generate,
+    "grade10_life_sciences_support_systems_animals": ls10_support_animals.generate,
     "life_sciences_photosynthesis": ls11_photosynth.generate,
     "grade11_life_sciences_photosynthesis": ls11_photosynth.generate,
     "life_sciences_cellular_respiration": ls11_resp.generate,
     "grade11_life_sciences_cellular_respiration": ls11_resp.generate,
     "life_sciences_biospheres_ecosystems": ls10_biospheres.generate,
     "grade10_life_sciences_biospheres_ecosystems": ls10_biospheres.generate,
+    "life_sciences_biodiversity_classification": ls10_biodiv.generate,
+    "grade10_life_sciences_biodiversity_classification": ls10_biodiv.generate,
+    "life_sciences_microorganisms": ls11_microorganisms.generate,
+    "grade11_life_sciences_microorganisms": ls11_microorganisms.generate,
+    "life_sciences_biodiversity_plants": ls11_plants_gen.generate,
+    "grade11_life_sciences_biodiversity_plants": ls11_plants_gen.generate,
+    "life_sciences_biodiversity_animals": ls11_animals_gen.generate,
+    "grade11_life_sciences_biodiversity_animals": ls11_animals_gen.generate,
     "life_sciences_population_ecology": ls11_pop_ecology.generate,
     "grade11_life_sciences_population_ecology": ls11_pop_ecology.generate,
     "life_sciences_plant_responses_environment": ls12_plant_resp.generate,
     "grade12_life_sciences_plant_responses_environment": ls12_plant_resp.generate,
+    "life_sciences_dna_code_of_life": ls12_dna_gen.generate,
+    "grade12_life_sciences_dna_code_of_life": ls12_dna_gen.generate,
+    "life_sciences_genetics_inheritance": ls12_genetics_gen.generate,
+    "grade12_life_sciences_genetics_inheritance": ls12_genetics_gen.generate,
     "physical_sciences_geometrical_optics": ps_optics.generate,
     "physical_sciences_ideal_gases_thermal": ps_ideal_gases.generate,
     "physical_sciences_work_energy_power": ps_work_power.generate,
@@ -1849,12 +1959,15 @@ def _normalize_question(
                 for c_idx, cell in enumerate(row_item):
                     if isinstance(cell, dict):
                         cid = cell.get("cell_id") or cell.get("coordinate") or f"r{r_idx}_c{c_idx}"
-                        is_req = cell.get("type") in ("required", "input") or bool(cell.get("editable")) or (isinstance(raw_ans_dict, dict) and cid in raw_ans_dict)
+                        raw_cell_exp = raw_ans_dict.get(cid) if isinstance(raw_ans_dict, dict) and cid in raw_ans_dict else cell.get("expected") or cell.get("value")
+                        exp_str = str(raw_cell_exp if raw_cell_exp is not None else "").strip()
+                        # A cell is only required/editable if it has a non-blank expected value
+                        is_req = bool(exp_str) and (cell.get("type") in ("required", "input") or bool(cell.get("editable")) or (isinstance(raw_ans_dict, dict) and cid in raw_ans_dict))
                         norm_row.append({
                             **cell,
                             "cell_id": cid,
                             "value": "" if is_req and not cell.get("prefilled") else (cell.get("value") if cell.get("value") is not None else ""),
-                            "expected": (raw_ans_dict.get(cid) if isinstance(raw_ans_dict, dict) and cid in raw_ans_dict else cell.get("expected") or cell.get("value")),
+                            "expected": exp_str if is_req else cell.get("value", ""),
                             "editable": is_req,
                         })
                     else:
@@ -2003,7 +2116,8 @@ def _normalize_question(
         or str(q.get("expected_answer_type") or "").strip().lower() == "text"
         or (isinstance(q.get("parts"), list) and len(q.get("parts")) > 0)
         or (isinstance(q.get("guidelines"), list) and len(q.get("guidelines")) > 0 and not q.get("correct_value") and not q.get("final_answer"))
-        or raw_qtype in ("rubric", "essay", "short_answer", "scenario", "standard")
+        or (raw_qtype in ("rubric", "essay", "scenario"))
+        or (raw_qtype in ("short_answer", "standard") and "math" not in subj_lower)
     ):
         modality = "semantic"
     elif any(s in subj_lower for s in ("business", "life", "bio")) and not isinstance(q.get("options"), list):
@@ -2047,25 +2161,47 @@ def _normalize_question(
         or (q.get("canonical_solution", {}).get("final_latex") if isinstance(q.get("canonical_solution"), dict) else None)
     )
 
-    resolved_correct_idx = q.get("correct_index") if q.get("correct_index") is not None else q.get("correct_idx")
+    resolved_correct_idx = (
+        q.get("correct_index")
+        if q.get("correct_index") is not None
+        else q.get("correct_idx")
+        if q.get("correct_idx") is not None
+        else q.get("correct_option_index")
+        if q.get("correct_option_index") is not None
+        else q.get("answer_index")
+    )
     if isinstance(q.get("options"), list) and q["options"]:
         opts = q["options"]
-        if resolved_correct_idx is None and expected_answer is not None:
-            exp_str = str(expected_answer).strip().lower()
-            for idx, opt in enumerate(opts):
-                if str(opt).strip().lower() == exp_str:
-                    resolved_correct_idx = idx
+        norm_opts_lower = [str(o).strip().lower() for o in opts]
+        # If expected_answer matches one of the options directly, align index to that option
+        if expected_answer is not None:
+            exp_str = str(expected_answer).strip()
+            exp_low = exp_str.lower()
+            matched_opt_idx = None
+            for idx, opt_low in enumerate(norm_opts_lower):
+                if opt_low == exp_low:
+                    matched_opt_idx = idx
                     break
-            if resolved_correct_idx is None and exp_str.isdigit() and 0 <= int(exp_str) < len(opts):
-                resolved_correct_idx = int(exp_str)
+            if matched_opt_idx is not None:
+                resolved_correct_idx = matched_opt_idx
+                expected_answer = str(opts[matched_opt_idx]).strip()
+            elif resolved_correct_idx is None:
+                if exp_low.isdigit() and 0 <= int(exp_low) < len(opts):
+                    resolved_correct_idx = int(exp_low)
+                elif len(exp_low) == 1 and exp_low in ("a", "b", "c", "d") and exp_low not in norm_opts_lower:
+                    letter_idx = ord(exp_low) - ord("a")
+                    if 0 <= letter_idx < len(opts):
+                        resolved_correct_idx = letter_idx
         if resolved_correct_idx is None:
             resolved_correct_idx = 0
         try:
             resolved_correct_idx = int(resolved_correct_idx)
         except (ValueError, TypeError):
             resolved_correct_idx = 0
-        if not expected_answer and 0 <= resolved_correct_idx < len(opts):
-            expected_answer = str(opts[resolved_correct_idx])
+        if not (0 <= resolved_correct_idx < len(opts)):
+            resolved_correct_idx = 0
+        # Synchronize expected_answer & correct_answer with the authoritative winning option string
+        expected_answer = str(opts[resolved_correct_idx]).strip()
 
     if expected_answer is None or expected_answer == "":
         if q.get("worked_solution"):
@@ -2198,30 +2334,44 @@ def _normalize_question(
         if not expected_answer:
             expected_answer = "; ".join(str(p.get("desc", "")) for p in mps if p.get("desc"))
 
-    # 5. 3-Tier Pre-Baked Hints (Anti-Spoiler Guaranteed)
+    # 5. 3-Tier Pre-Baked Hints (Anti-Spoiler Guaranteed — Never fall back to explanation/worked_solution or expected_answer)
     raw_hints = q.get("hints")
-    base_hint = str(q.get("explanation") or q.get("hint_trigger") or "Apply standard curriculum procedure and identify the relevant formula or rule.")
+    base_hint = str(
+        q.get("hint_trigger")
+        or q.get("working_formula")
+        or q.get("formula_hint")
+        or f"Identify the governing principle, formula, or curriculum classification rule for {topic or subject or 'this topic'}."
+    )
+    _topic_label = topic or subject or "this topic"
+    default_t1 = f"Focus on the core principles of {_topic_label} and list the given values in the prompt."
+    default_t3 = f"Carry out the full working step for {_topic_label}, verifying signs, units, and each intermediate calculation."
     if isinstance(raw_hints, list) and len(raw_hints) >= 1:
         t1 = str(raw_hints[0])
         t2 = str(raw_hints[1]) if len(raw_hints) >= 2 else base_hint
-        t3 = str(raw_hints[2]) if len(raw_hints) >= 3 else f"Worked step verification: {expected_answer or 'Refer to memorandum.'}"
+        t3 = str(raw_hints[2]) if len(raw_hints) >= 3 else default_t3
     elif isinstance(raw_hints, dict):
-        t1 = str(raw_hints.get("tier_1") or raw_hints.get("tier1") or raw_hints.get("1") or "Identify the key given values and required unknown in the question prompt.")
+        t1 = str(raw_hints.get("tier_1") or raw_hints.get("tier1") or raw_hints.get("1") or default_t1)
         t2 = str(raw_hints.get("tier_2") or raw_hints.get("tier2") or raw_hints.get("2") or base_hint)
-        t3 = str(raw_hints.get("tier_3") or raw_hints.get("tier3") or raw_hints.get("3") or f"Worked step verification: {expected_answer or 'Refer to memorandum.'}")
+        t3 = str(raw_hints.get("tier_3") or raw_hints.get("tier3") or raw_hints.get("3") or default_t3)
     else:
-        t1 = f"Focus on the core principles of {topic or subject or 'this topic'} and identify the given values in the prompt."
+        t1 = default_t1
         t2 = base_hint
-        t3 = f"Worked step verification: {expected_answer or 'Refer to memorandum.'}"
+        t3 = default_t3
 
-    # Anti-spoiler guard: Tier 1 Nudge must never leak the exact final answer
+    # Anti-spoiler guard: Tier 1 Nudge & Tier 2 Rule must never leak the exact final answer
     exp_str_clean = str(expected_answer).strip()
     if exp_str_clean and len(exp_str_clean) >= 2 and exp_str_clean.lower() in t1.lower():
-        t1 = "Identify the given scenario parameters and core principles presented in the problem before answering."
+        t1 = f"Review the key quantities and definitions for {_topic_label} before solving."
+    if exp_str_clean and len(exp_str_clean) >= 2 and exp_str_clean.lower() in t2.lower():
+        t2 = f"Apply the governing rule or classification for {_topic_label} step by step without jumping to the final choice."
+    if re.search(r"\b(select|choose|pick)\s+(the\s+)?(option|statement|choice|answer|[A-D]\b)", t3, re.IGNORECASE) or (
+        isinstance(q.get("options"), list) and exp_str_clean and len(exp_str_clean) >= 4 and exp_str_clean.lower() in t3.lower()
+    ):
+        t3 = default_t3
     if t2 == t1:
         t2 = f"Rule & Strategy: {base_hint}"
     if t3 == t2 or t3 == t1:
-        t3 = f"Worked Step Check: Substitute the given values carefully to arrive at {exp_str_clean or 'the final solution'}."
+        t3 = default_t3
 
     hints = {
         "tier_1": t1,
@@ -2265,6 +2415,8 @@ def _normalize_question(
     if resolved_correct_idx is not None:
         normalized["correct_index"] = resolved_correct_idx
         normalized["correct_idx"] = resolved_correct_idx
+        if isinstance(q.get("options"), list) and q["options"]:
+            normalized["correct_answer"] = expected_answer
 
     if q.get("circuit_spec"):
         normalized["circuit_spec"] = q["circuit_spec"]
@@ -2297,7 +2449,9 @@ def _normalize_question(
 
     if modality == "ledger":
         if isinstance(raw_ans_dict, dict) and not normalized.get("correct_map"):
-            normalized["correct_map"] = {str(k): v for k, v in raw_ans_dict.items()}
+            normalized["correct_map"] = {str(k): str(v).strip() for k, v in raw_ans_dict.items() if str(v if v is not None else "").strip() != ""}
+        elif isinstance(normalized.get("correct_map"), dict):
+            normalized["correct_map"] = {str(k): str(v).strip() for k, v in normalized["correct_map"].items() if str(v if v is not None else "").strip() != ""}
         if normalized_rows is not None:
             normalized["rows"] = normalized_rows
             if isinstance(normalized.get("journal"), dict):
@@ -2320,13 +2474,23 @@ def _normalize_question(
     resolved_prompt = _clean_accounting_markdown_headers(resolved_prompt)
     normalized["prompt"] = resolved_prompt
     normalized["question"] = resolved_prompt
+    normalized["question_text"] = resolved_prompt
 
     # Ensure authoritative worked_solution and canonical_solution
+    def _format_step_item(step_obj: Any, idx: int) -> str:
+        if isinstance(step_obj, dict):
+            s_num = step_obj.get("step") or (idx + 1)
+            body = str(step_obj.get("justification") or step_obj.get("explanation") or step_obj.get("to_latex") or step_obj.get("text") or "").strip()
+            return f"**Step {s_num}:** {body}" if body else ""
+        return str(step_obj).strip()
+
+    orig_canonical_dict = q.get("canonical_solution") if (isinstance(q.get("canonical_solution"), dict) and isinstance(q["canonical_solution"].get("steps"), list) and q["canonical_solution"]["steps"]) else None
+
     ws_candidate = q.get("worked_solution")
     if isinstance(ws_candidate, (list, tuple)):
-        ws_candidate = "\n".join(str(s) for s in ws_candidate if s)
+        ws_candidate = "\n".join(ln for idx, s in enumerate(ws_candidate) if (ln := _format_step_item(s, idx)))
     elif isinstance(ws_candidate, dict) and isinstance(ws_candidate.get("steps"), list):
-        ws_candidate = "\n".join(str(s) for s in ws_candidate["steps"] if s)
+        ws_candidate = "\n".join(ln for idx, s in enumerate(ws_candidate["steps"]) if (ln := _format_step_item(s, idx)))
     ws_str = str(ws_candidate or "").strip()
 
     guidelines_text = "\n".join(str(g) for g in q["guidelines"] if g) if isinstance(q.get("guidelines"), list) and q["guidelines"] else ""
@@ -2347,7 +2511,7 @@ def _normalize_question(
         resolved_sol = (
             q.get("canonical_solution")
             or q.get("solution")
-            or (("\n".join(str(s) for s in q["solution_steps"])) if isinstance(q.get("solution_steps"), list) and q["solution_steps"] else "")
+            or (("\n".join(_format_step_item(s, idx) for idx, s in enumerate(q["solution_steps"]))) if isinstance(q.get("solution_steps"), list) and q["solution_steps"] else "")
             or guidelines_text
             or formula_text
             or q.get("explanation")
@@ -2355,9 +2519,13 @@ def _normalize_question(
             or ""
         )
     if isinstance(resolved_sol, dict) and isinstance(resolved_sol.get("steps"), list):
-        resolved_sol = "\n".join(str(s) for s in resolved_sol["steps"] if s)
+        resolved_sol = "\n".join(ln for idx, s in enumerate(resolved_sol["steps"]) if (ln := _format_step_item(s, idx)))
     normalized["worked_solution"] = str(resolved_sol)
-    normalized["canonical_solution"] = str(resolved_sol)
+    normalized["canonical_solution"] = (
+        {**orig_canonical_dict, "summary": str(resolved_sol)}
+        if orig_canonical_dict is not None
+        else str(resolved_sol)
+    )
 
     # Ensure authoritative sample_answer
     resolved_sample = (
@@ -2375,7 +2543,10 @@ def _normalize_question(
     contract_memo = normalize_memo(normalized)
     if contract_memo:
         normalized["worked_solution"] = contract_memo
-        normalized["canonical_solution"] = contract_memo
+        if orig_canonical_dict is not None:
+            normalized["canonical_solution"] = {**orig_canonical_dict, "summary": contract_memo}
+        else:
+            normalized["canonical_solution"] = contract_memo
 
     if topic:
         stamp_question_term_metadata(normalized, topic=topic, grade=grade, subject=subject)
@@ -2804,6 +2975,27 @@ def get_topic_archetypes(topic: str, grade: str = "10", subject: str = "Mathemat
     else:
         modalities_seen = ["math"]
         solution_types_seen = ["symbolic_steps"]
+
+    # Scope multi-topic shared Physical Sciences generators to their exact curriculum subskill ranges
+    _SHARED_MODULE_TOPIC_SCOPES = {
+        ("12", "the chemical industry"): (45, 50),
+        ("12", "chemical equilibrium"): (22, 44),
+        ("12", "electric circuits"): (26, 50),
+        ("12", "electrodynamics"): (1, 25),
+        ("11", "electromagnetism"): (26, 50),
+        ("10", "electromagnetic radiation"): (43, 50),
+        ("10", "chemical bonding"): (26, 36),
+    }
+    _scope_key = ("".join(ch for ch in str(grade) if ch.isdigit()), str(topic or "").strip().lower())
+    if _scope_key in _SHARED_MODULE_TOPIC_SCOPES and discovered_subskills:
+        _lo, _hi = _SHARED_MODULE_TOPIC_SCOPES[_scope_key]
+        _scoped = []
+        for _s in discovered_subskills:
+            _m = re.match(r"^(\d+)_", _s)
+            if _m and _lo <= int(_m.group(1)) <= _hi:
+                _scoped.append(_s)
+        if len(_scoped) >= 4:
+            discovered_subskills = _scoped
 
     # Ensure every curriculum topic exposes at least 4 discrete subskills
     if len(discovered_subskills) < 4:

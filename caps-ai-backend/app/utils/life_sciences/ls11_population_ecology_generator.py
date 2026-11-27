@@ -1,16 +1,11 @@
-"""Life Sciences Grade 11 Term 3: Population Ecology Generator.
+"""Grade 11 Life Sciences: Population Ecology Question Generator.
 
-Covers:
-- Lincoln-Petersen capture-mark-recapture estimation:
-  P = (M * S) / R
-- Validity assumptions and sampling reliability criteria.
-- Population growth models:
-  - Exponential (J-shaped curve) vs Logistic (S-shaped curve).
-  - Carrying capacity (K) and environmental resistance (density-dependent vs density-independent).
-- Predator-prey cyclic interactions and dynamic equilibrium oscillations.
-- Age-gender population structure pyramids (expanding, stable, and contracting profiles).
-
-Strictly complies with the 6-Pillar Generator Contract.
+Fully aligned with South African National Curriculum Standards:
+- Grade 11 Term 3 Topic: Population ecology (Chapter 9)
+- 50 discrete semantic subskills (01-25 in archetypes_01_25.py, 26-50 in archetypes_26_50.py)
+- Vector 2D / Graph diagram specs (inline SVG diagrams with seed variation)
+- Zero LLM calls, 100% deterministic SymPy/Python logic.
+- Complies with 6-Pillar Generator Contract.
 """
 
 from __future__ import annotations
@@ -18,254 +13,133 @@ from __future__ import annotations
 import random
 from typing import Any, Dict, List, Optional
 
+from app.utils.life_sciences.ls11_population_ecology_archetypes_01_25 import BUILDERS_01_25
+from app.utils.life_sciences.ls11_population_ecology_archetypes_26_50 import BUILDERS_26_50
 
-def _fmt_sa(val: float | int, decimals: int = 1) -> str:
-    if isinstance(val, int) or val == int(val):
-        return str(int(val))
-    s = f"{val:.{decimals}f}".rstrip("0").rstrip(".")
-    return s.replace(".", ",")
+BUILDERS: Dict[str, Any] = {**BUILDERS_01_25, **BUILDERS_26_50}
 
+SUBSKILLS: List[str] = list(BUILDERS.keys())
+ORDERED_SUBSKILLS: List[str] = list(BUILDERS.keys())
+AVAILABLE_SUBSKILLS: List[str] = list(BUILDERS.keys())
+ARCHETYPES: List[str] = list(BUILDERS.keys())
 
-def _make_id(prefix: str, seed: Optional[int], idx: int) -> str:
-    s_val = seed if seed is not None else random.randint(1000, 9999)
-    return f"{prefix}_{s_val}_{idx}"
-
-
-def _generate_mark_recapture_investigation(r: random.Random, seed: Optional[int], idx: int, mode: str) -> Dict[str, Any]:
-    """Capture-mark-recapture calculations and ecological validity conditions."""
-    species = r.choice([
-        "Geometric tortoises (*Psammobates geometricus*)",
-        "Riverine rabbits (*Bunolagus monticularis*)",
-        "African penguin chicks (*Spheniscus demersus*)",
-        "Bontebok (*Damaliscus pygargus*)",
-        "Knysna seahorses (*Hippocampus capensis*)",
-    ])
-    reserve = r.choice(["De Hoop Nature Reserve", "Karoo National Park", "Boulders Beach Marine Sanctuary", "Elandsberg Nature Reserve"])
-
-    # Clean procedural numbers for Lincoln index: P = (M * S) / R
-    m_marked = r.choice([40, 50, 60, 80, 100, 120])
-    s_second = r.choice([30, 45, 50, 60, 75, 90])
-    r_recaptured = r.choice([5, 6, 8, 10, 12, 15])
-    p_estimate = int(round((m_marked * s_second) / r_recaptured))
-    carrying_k = p_estimate + r.choice([60, 120, 180])
-
-    qid = _make_id("ls11_mark_recapture", seed, idx)
-
-    if mode == "elementary_mark_recapture_formula":
-        prompt = (
-            f"Ecologists conducted a survey in {reserve} to estimate the population size of {species}.\n"
-            f"- First sample captured, marked, and released ($M$): ${m_marked}$\n"
-            f"- Second sample captured after two weeks ($S$): ${s_second}$\n"
-            f"- Number of marked individuals found in the second sample ($R$): ${r_recaptured}$\n\n"
-            f"Use the Lincoln-Petersen index formula to calculate the estimated population size ($P$)."
-        )
-        ans_str = f"P = {_fmt_sa(p_estimate)}"
-        memo = (
-            f"1. Formula: $P = \\frac{{M \\times S}}{{R}}$ [M]\n"
-            f"2. Substitution: $P = \\frac{{{m_marked} \\times {s_second}}}{{{r_recaptured}}}$ [M]\n"
-            f"3. Estimated population: $P = {_fmt_sa(p_estimate)}$ individuals [A]"
-        )
-        hints = {
-            "tier_1": "Apply the Lincoln-Petersen formula: P = (M * S) / R.",
-            "tier_2": f"Substitute: ({m_marked} * {s_second}) / {r_recaptured}.",
-            "tier_3": f"P = {p_estimate} individuals.",
-        }
-        marks = 3
-        misconceptions = ["lincoln_index_parameter_inversion", "arithmetic_division_error"]
-    else:
-        # Full compound question: Lincoln Index + Assumptions + Carrying capacity
-        prompt = (
-            f"Conservation biologists conducted a research survey in {reserve} to evaluate the population status of **{species}**.\n"
-            f"- ${m_marked}$ individuals were safely captured, marked with durable, non-toxic tags, and released back into the habitat ($M$).\n"
-            f"- Two weeks later, a second sample of ${s_second}$ individuals was captured ($S$), of which ${r_recaptured}$ bore marks ($R$).\n\n"
-            f"1. Use the Lincoln-Petersen index to calculate the estimated total population size ($P$) of {species}.\n"
-            f"2. State TWO validity assumptions that must be satisfied for this mark-recapture estimate to be mathematically sound.\n"
-            f"3. The carrying capacity ($K$) of {reserve} for this species is ${_fmt_sa(carrying_k)}$ individuals. "
-            f"Explain how environmental resistance stabilizes the population growth rate as the population approaches $K$."
-        )
-        ans_str = (
-            f"1. P = {_fmt_sa(p_estimate)}; "
-            f"2. Assumptions: closed population (no births, deaths, immigration, emigration), marks do not wash off, marks do not affect survival/predation, random mixing; "
-            f"3. Increased density amplifies competition for food/space and disease transmission, decelerating growth rate until birth rate equals death rate (dynamic equilibrium)."
-        )
-        memo = (
-            f"1. Lincoln-Petersen calculation [3]:\n"
-            f"   $$P = \\frac{{M \\times S}}{{R}} = \\frac{{{m_marked} \\times {s_second}}}{{{r_recaptured}}} = {_fmt_sa(p_estimate)}\\text{{ individuals}}$$ [3]\n"
-            f"2. Validity assumptions (any 2) [2]:\n"
-            f"   - The population is closed (no births, deaths, immigration, or emigration during the sampling interval).\n"
-            f"   - The mark does not harm the animal, hinder locomotion, or increase conspicuousness to predators.\n"
-            f"   - Marked animals mix thoroughly and randomly throughout the entire population prior to second sampling.\n"
-            f"   - Marks remain permanent and legible throughout the survey duration.\n"
-            f"3. Environmental resistance and carrying capacity [3]: As the population approaches $K = {_fmt_sa(carrying_k)}$, "
-            f"density-dependent environmental resistance factors intensify (severe competition for food, nesting territories, increased disease) [1]. "
-            f"This causes the population growth rate to decelerate [1], reaching a stable plateau where birth rate balances mortality in dynamic equilibrium [1]."
-        )
-        hints = {
-            "tier_1": "Formula: P = (M * S) / R. Validity requires no movement in/out of the area and marks must last.",
-            "tier_2": f"Calculate: ({m_marked} * {s_second}) / {r_recaptured} = {p_estimate}. Environmental resistance slows growth near K.",
-            "tier_3": f"1. P = {p_estimate}. 2. Closed population; marks don't affect survival. 3. Competition and limited resources slow growth rate to equilibrium at K.",
-        }
-        marks = 8
-        misconceptions = ["lincoln_index_parameter_inversion", "mark_recapture_assumption_violation", "carrying_capacity_misread"]
-
-    return {
-        "id": qid,
-        "question_id": qid,
-        "term": 3,
-        "caps_weight_percent": 18,
-        "suggested_duration_mins": 9,
-        "mode": mode,
-        "question_type": "short_answer",
-        "question": prompt,
-        "question_text": prompt,
-        "correct_answer": ans_str,
-        "sample_answer": ans_str,
-        "worked_solution": memo,
-        "explanation": memo,
-        "marks": marks,
-        "hints": hints,
-        "misconception_tags": misconceptions,
-        "marking_schema": {
-            "total_marks": marks,
-            "marking_points": [
-                {"id": "mp_1", "desc": "Lincoln-Petersen formula, substitution and correct answer", "marks": 3, "editable": True},
-                {"id": "mp_2", "desc": "Capture-mark-recapture validity conditions", "marks": 2, "editable": True},
-                {"id": "mp_3", "desc": "Carrying capacity and environmental resistance mechanics", "marks": 3, "editable": True},
-            ],
-            "deductions": [],
-            "carry_forward_rule": "consequential_accuracy",
-        },
-    }
+LEGACY_ALIASES: Dict[str, str] = {
+    # Legacy 5 subskills
+    "mark_recapture_lincoln_index": "07_mark_recapture_lincoln_petersen_formula_population_calculation",
+    "validity_assumptions": "08_mark_recapture_assumption_closed_population_no_births_deaths",
+    "growth_curves_logistic_exponential": "19_logistic_s_shaped_growth_curve_lag_accelerating_decelerating_phases",
+    "predator_prey_dynamics": "26_predator_prey_population_cycles_lagged_oscillation_dynamics",
+    "carrying_capacity": "20_carrying_capacity_k_definition_and_dynamic_equilibrium_fluctuations",
+    # Additional common shortcuts
+    "mark_recapture": "07_mark_recapture_lincoln_petersen_formula_population_calculation",
+    "lincoln_index": "07_mark_recapture_lincoln_petersen_formula_population_calculation",
+    "quadrat": "05_quadrat_sampling_method_density_calculation_per_square_metre" ,
+    "quadrat_sampling": "05_quadrat_sampling_method_density_calculation_per_square_metre",
+    "exponential_growth": "13_geometric_j_shaped_growth_curve_lag_and_exponential_phases",
+    "j_shaped_growth": "13_geometric_j_shaped_growth_curve_lag_and_exponential_phases",
+    "logistic_growth": "19_logistic_s_shaped_growth_curve_lag_accelerating_decelerating_phases",
+    "s_shaped_growth": "19_logistic_s_shaped_growth_curve_lag_accelerating_decelerating_phases",
+    "predator_prey": "26_predator_prey_population_cycles_lagged_oscillation_dynamics",
+    "competition": "32_intraspecific_competition_for_mates_territory_and_resources",
+    "resource_partitioning": "35_resource_partitioning_spatial_stratification_forest_canopy_zones",
+    "symbiosis": "38_mutualism_positive_interaction_pollinators_nitrogen_fixing_rhizobia",
+    "mutualism": "38_mutualism_positive_interaction_pollinators_nitrogen_fixing_rhizobia",
+    "succession": "46_primary_succession_pioneer_lichens_mosses_bare_rock_to_climax_forest",
+    "population_pyramids": "50_age_gender_population_pyramids_rapid_growth_stable_and_declining",
+    "pyramids": "50_age_gender_population_pyramids_rapid_growth_stable_and_declining",
+}
 
 
-def _generate_growth_curves_and_predator_prey(r: random.Random, seed: Optional[int], idx: int, mode: str) -> Dict[str, Any]:
-    """Logistic vs exponential growth curves and predator-prey dynamics."""
-    context = r.choice(["growth_curves", "predator_prey_cycle"])
-    qid = _make_id("ls11_pop_dynamics", seed, idx)
+def _resolve_subskill(subskill: Optional[str], seed: int) -> str:
+    if not subskill or subskill in ("mixed", "auto", "compound", "all"):
+        return ORDERED_SUBSKILLS[seed % len(ORDERED_SUBSKILLS)]
 
-    if context == "growth_curves":
-        organism = r.choice(["yeast cells in a closed sugar broth", "aphids in a rose garden", "paramecia in pond water"])
-        prompt = (
-            f"A laboratory population of {organism} exhibited a classic sigmoid (S-shaped) logistic growth curve over a 30-day period.\n\n"
-            "1. Name the FOUR distinct sequential phases of a logistic growth curve.\n"
-            "2. Explain why the population grows very slowly during the initial lag phase.\n"
-            "3. Distinguish between **density-dependent** and **density-independent** limiting factors, giving ONE example of each."
-        )
-        ans_str = (
-            "1. Lag phase, Geometric/Exponential accelerating phase, Decelerating phase, Stationary/Equilibrium phase; "
-            "2. Low initial number of individuals adapting to the environment and finding mates; "
-            "3. Density-dependent factors depend on population density (e.g. food competition, disease); Density-independent factors affect population regardless of density (e.g. floods, wildfires)."
-        )
-        memo = (
-            "1. Logistic growth phases [4]:\n"
-            "   - Lag phase [1]\n"
-            "   - Accelerating / Exponential / Geometric phase [1]\n"
-            "   - Decelerating phase [1]\n"
-            "   - Stationary / Dynamic equilibrium phase [1]\n"
-            "2. Lag phase explanation [2]: The starting breeding population is very small [1], and organisms require time to acclimatize to the environment, synthesize required enzymes, and locate reproductive partners [1].\n"
-            "3. Limiting factors distinction [3]:\n"
-            "   - Density-dependent factors: Exert greater pressure as population density rises (e.g. competition for food/shelter, predation pressure, infectious parasite spread) [1.5].\n"
-            "   - Density-independent factors: Exert identical mortality regardless of population density (e.g. catastrophic droughts, volcanic eruptions, veld fires, flash floods) [1.5]."
-        )
-        hints = {
-            "tier_1": "Think about the S-curve: starting slow, speeding up, slowing down, flattening out.",
-            "tier_2": "Lag -> Exponential -> Deceleration -> Stationary. Density-dependent = competition/disease. Density-independent = weather disasters.",
-            "tier_3": "1. Lag, Exponential, Decelerating, Stationary. 2. Small population adapting. 3. Density-dependent: food/disease; Independent: fire/floods.",
-        }
-        marks = 9
-        misconceptions = ["confused_exponential_with_logistic", "density_dependent_independent_confusion"]
-    else:  # predator_prey_cycle
-        predator = r.choice(["Lion (*Panthera leo*)", "Cheetah (*Acinonyx jubatus*)", "Black-backed jackal"])
-        prey = r.choice(["Zebra (*Equus quagga*)", "Springbok (*Antidorcas marsupialis*)", "Cape scrub hare"])
-        prompt = (
-            f"A multi-year ecological census in an unfenced game park tracked the fluctuating population numbers of **{prey}** (prey) "
-            f"and **{predator}** (predator).\n\n"
-            f"1. Explain why prey population peaks always precede the predator population peaks in a cyclic predator-prey graph.\n"
-            f"2. Describe what happens to the predator population when the prey population crashes due to extreme drought.\n"
-            f"3. Explain why predators are ecologically essential for maintaining genetic fitness within the prey population."
-        )
-        ans_str = (
-            "1. Predators require an abundance of food before their birth rates can increase; therefore predator response lags behind prey peaks; "
-            "2. Predator population declines through starvation and reduced reproduction; "
-            "3. Predators selectively hunt the sick, weak, aged, or genetically inferior individuals, leaving healthier prey to reproduce."
-        )
-        memo = (
-            "1. Predator lag rationale [2]: Increased prey provides abundant food, which subsequently elevates predator nutritional status, "
-            "conception rates, and offspring survival [1]. Because gestation and maturation take time, the predator peak lags chronologically behind the prey peak [1].\n"
-            "2. Drought prey crash effect [2]: A crash in prey numbers drastically diminishes the predator food supply [1], "
-            "leading to widespread predator starvation, lower fecundity, elevated cub mortality, and a subsequent predator population crash [1].\n"
-            "3. Evolutionary genetic fitness role [2]: Predators naturally cull the slowest, oldest, sickest, or genetically disadvantaged individuals [1], "
-            "preventing harmful alleles from spreading and ensuring only the most fit individuals survive to pass on adaptive traits [1]."
-        )
-        hints = {
-            "tier_1": "More food allows predators to reproduce, but it takes time. What happens when prey runs out?",
-            "tier_2": "Predator numbers lag behind because of gestation time. When prey drops, predators starve. Predators cull the weakest prey.",
-            "tier_3": "1. Predator reproduction lags behind food abundance. 2. Predators starve and numbers decline. 3. Predators remove weak/diseased individuals.",
-        }
-        marks = 6
-        misconceptions = ["predator_peaks_first_misconception", "omitted_evolutionary_culling_role"]
+    if subskill in BUILDERS:
+        return subskill
 
-    return {
-        "id": qid,
-        "question_id": qid,
-        "term": 3,
-        "caps_weight_percent": 18,
-        "suggested_duration_mins": 9,
-        "mode": mode,
-        "question_type": "short_answer",
-        "question": prompt,
-        "question_text": prompt,
-        "correct_answer": ans_str,
-        "sample_answer": ans_str,
-        "worked_solution": memo,
-        "explanation": memo,
-        "marks": marks,
-        "hints": hints,
-        "misconception_tags": misconceptions,
-        "marking_schema": {
-            "total_marks": marks,
-            "marking_points": [
-                {"id": "mp_1", "desc": "Phase identification or population peak lag mechanism", "marks": 2, "editable": True},
-                {"id": "mp_2", "desc": "Ecological rationale (limiting factors or starvation crash)", "marks": 2, "editable": True},
-                {"id": "mp_3", "desc": "Evolutionary role or density dependent distinction", "marks": marks - 4, "editable": True},
-            ],
-            "deductions": [],
-            "carry_forward_rule": "consequential_accuracy",
-        },
-    }
+    if subskill in LEGACY_ALIASES:
+        return LEGACY_ALIASES[subskill]
+
+    s_clean = subskill.strip().lower()
+    for k in ORDERED_SUBSKILLS:
+        if s_clean == k.lower():
+            return k
+    for k in ORDERED_SUBSKILLS:
+        if s_clean in k.lower():
+            return k
+
+    # Numerical matching (e.g. "1" or "01")
+    if s_clean.isdigit():
+        num = int(s_clean)
+        if 1 <= num <= len(ORDERED_SUBSKILLS):
+            return ORDERED_SUBSKILLS[num - 1]
+
+    return ORDERED_SUBSKILLS[seed % len(ORDERED_SUBSKILLS)]
 
 
 def generate(
     subskill: str = "mixed",
     difficulty: str = "medium",
-    count: int = 1,
-    seed: Optional[int] = None,
     mode: str = "compound",
+    seed: Optional[int] = None,
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Central entry point complying with the 6-pillar contract."""
+    r = random.Random(seed)
+    actual_seed = seed if seed is not None else r.randint(1, 1_000_000_000)
+
+    chosen_subskill = _resolve_subskill(subskill, actual_seed)
+    builder_fn = BUILDERS[chosen_subskill]
+
+    question = builder_fn(actual_seed, mode=mode)
+    question["difficulty"] = difficulty
+    return question
+
+
+def generate_batch(
+    count: int = 10,
+    subskill: str = "mixed",
+    difficulty: str = "medium",
+    mode: str = "compound",
+    seed: Optional[int] = None,
     **kwargs: Any,
 ) -> List[Dict[str, Any]]:
-    """Master entry point for Grade 11 Population Ecology."""
-    r = random.Random(seed) if seed is not None else random.Random()
-    questions: List[Dict[str, Any]] = []
+    r = random.Random(seed)
+    base_seed = seed if seed is not None else r.randint(1, 1_000_000_000)
+    return [
+        generate(subskill=subskill, difficulty=difficulty, mode=mode, seed=base_seed + i, **kwargs)
+        for i in range(count)
+    ]
 
-    for i in range(count):
-        sub_seed = r.randint(1, 1_000_000_000)
-        sub_r = random.Random(sub_seed)
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
 
-        if subskill in ("mark_recapture", "lincoln_index") or mode == "elementary_mark_recapture_formula":
-            q = _generate_mark_recapture_investigation(sub_r, sub_seed, i, mode)
-        elif subskill in ("growth_curves", "predator_prey", "carrying_capacity"):
-            q = _generate_growth_curves_and_predator_prey(sub_r, sub_seed, i, mode)
-        else:
-            # Alternating between mark-recapture and population growth/predator-prey
-            if i % 2 == 0:
-                q = _generate_mark_recapture_investigation(sub_r, sub_seed, i, mode)
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
             else:
-                q = _generate_growth_curves_and_predator_prey(sub_r, sub_seed, i, mode)
-
-        questions.append(q)
-
-    return questions
-
-
-def generate_variant(seed: int, mode: str = "practice", **kwargs: Any) -> List[Dict[str, Any]]:
-    return generate(count=1, seed=seed, mode=mode, **kwargs)
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)

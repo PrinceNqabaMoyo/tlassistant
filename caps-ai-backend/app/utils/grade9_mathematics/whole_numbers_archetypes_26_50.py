@@ -59,8 +59,8 @@ def arch_26_average_speed_distance_time_rate_calculation(rng: random.Random) -> 
         "learning_objective_id": "math_g9_fin_speed",
         "hints": {
             "tier_1": "Formula: Average Speed = Distance / Time.",
-            "tier_2": f"Divide {distance:g} by {hours:g}.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for average speed distance time rate calculation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for average speed distance time rate calculation, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["multiplying_distance_by_time_instead_of_dividing"],
     }
@@ -155,7 +155,7 @@ def arch_28_simple_interest_calculate_interest_amount(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Use the formula I = (P * r * t) / 100.",
             "tier_2": f"P = {p}, r = {r:g}, t = {t}.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for simple interest calculate interest amount, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["forgetting_to_divide_rate_by_100"],
     }
@@ -199,7 +199,7 @@ def arch_29_simple_interest_calculate_total_repayment_amount(rng: random.Random)
         "hints": {
             "tier_1": "Total accumulated amount = Principal + Interest.",
             "tier_2": f"Calculate I = (P * r * t)/100, then add P = {p}.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for simple interest calculate total repayment amount, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["giving_only_interest_instead_of_total_amount_a"],
     }
@@ -241,7 +241,7 @@ def arch_30_simple_interest_calculate_principal_or_rate_or_time(rng: random.Rand
         "hints": {
             "tier_1": "Rearrange I = (P * r * t)/100 to make P the subject.",
             "tier_2": f"P = (100 * {interest}) / ({r:g} * {t}).",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for simple interest calculate principal or rate or time, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["inverting_formula_rearrangement"],
     }
@@ -286,7 +286,7 @@ def arch_31_compound_interest_annual_compounding_total_amount(rng: random.Random
         "hints": {
             "tier_1": "Formula: A = P(1 + i)^n.",
             "tier_2": f"Calculate (1 + {i})^{n}, then multiply by {p}.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for compound interest annual compounding total amount, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["using_simple_interest_formula_instead_of_compound_interest"],
     }
@@ -330,7 +330,7 @@ def arch_32_compound_interest_calculate_interest_earned(rng: random.Random) -> D
         "hints": {
             "tier_1": "Calculate the final amount A using A = P(1 + i)^n.",
             "tier_2": f"Subtract the starting principal ({p}) from A.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for compound interest calculate interest earned, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["forgetting_to_subtract_principal_when_asked_for_interest_earned"],
     }
@@ -495,7 +495,7 @@ def arch_35_hire_purchase_calculate_monthly_installment_amount(rng: random.Rando
         "hints": {
             "tier_1": "1. Subtract deposit to find balance. 2. Calculate simple interest on balance.",
             "tier_2": f"3. Add interest to balance. 4. Divide by {months} months.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for hire purchase calculate monthly installment amount, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["calculating_hire_purchase_interest_on_the_full_cash_price_instead_of_balance"],
     }
@@ -595,7 +595,7 @@ def arch_37_hire_purchase_difference_between_cash_price_and_hire_purchase(rng: r
         "hints": {
             "tier_1": "Calculate total HP = deposit + (36 * installment).",
             "tier_2": f"Subtract cash price (R {cash}) from total HP.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for hire purchase difference between cash price and hire purchase, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["subtracting_deposit_from_total_installments_instead_of_adding"],
     }
@@ -639,7 +639,7 @@ def arch_38_inflation_rate_calculate_future_price_of_goods(rng: random.Random) -
         "hints": {
             "tier_1": "Inflation behaves as compound interest: A = P(1 + i)^n.",
             "tier_2": f"Calculate {curr_price:.2f} * (1 + {i})^{years}.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for inflation rate calculate future price of goods, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["treating_inflation_as_simple_interest_instead_of_compounding"],
     }
@@ -687,9 +687,9 @@ def arch_39_percentage_increase_and_decrease_calculation(rng: random.Random) -> 
         "subskill": "39_percentage_increase_and_decrease_calculation",
         "learning_objective_id": "math_g9_pct_change",
         "hints": {
-            "tier_1": f"Find {pct}% of R {orig}.",
+            "tier_1": 'Focus on the core quantities and terms linked to percentage increase and decrease calculation within Whole Numbers.',
             "tier_2": "Add (for increase) or subtract (for decrease).",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for percentage increase and decrease calculation, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["subtracting_percentage_directly_as_rands"],
     }
@@ -781,9 +781,9 @@ def arch_41_calculate_selling_price_given_markup_percentage(rng: random.Random) 
         "subskill": "41_calculate_selling_price_given_markup_percentage",
         "learning_objective_id": "math_g9_markup_sp",
         "hints": {
-            "tier_1": f"Find {markup_pct}% of R {cp}.",
+            "tier_1": 'Focus on the core quantities and terms linked to calculate selling price given markup percentage within Whole Numbers.',
             "tier_2": "Add the markup to the cost price.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate selling price given markup percentage, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["leaving_only_the_markup_amount_without_adding_cost_price"],
     }
@@ -825,8 +825,8 @@ def arch_42_calculate_cost_price_from_selling_price_and_profit(rng: random.Rando
         "learning_objective_id": "math_g9_rev_cost_price",
         "hints": {
             "tier_1": f"R {sp} represents {100 + profit_pct}% of the cost price.",
-            "tier_2": f"Divide R {sp} by {1 + profit_pct/100:.2f}.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate cost price from selling price and profit and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate cost price from selling price and profit, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["subtracting_profit_percentage_from_selling_price_instead_of_dividing"],
     }
@@ -958,8 +958,8 @@ def arch_45_exchange_rate_convert_zar_to_foreign_currency(rng: random.Random) ->
         "learning_objective_id": "math_g9_fx_to_foreign",
         "hints": {
             "tier_1": f"Divide ZAR amount by the exchange rate ({rate:.2f}).",
-            "tier_2": f"R {zar_amount} / {rate:.2f}.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for exchange rate convert zar to foreign currency and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for exchange rate convert zar to foreign currency, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["multiplying_by_rate_instead_of_dividing_when_converting_zar_to_stronger_currency"],
     }
@@ -1003,8 +1003,8 @@ def arch_46_exchange_rate_convert_foreign_currency_to_zar(rng: random.Random) ->
         "learning_objective_id": "math_g9_fx_to_zar",
         "hints": {
             "tier_1": f"Multiply {f_amount} by the exchange rate ({rate:.2f}).",
-            "tier_2": f"{f_amount} * {rate:.2f}.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for exchange rate convert foreign currency to zar and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for exchange rate convert foreign currency to zar, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["dividing_by_rate_instead_of_multiplying_when_converting_to_zar"],
     }

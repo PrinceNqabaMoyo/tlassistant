@@ -52,7 +52,7 @@ def arch_01_read_bar_height_single_category(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": f"Find '{target_cat}' on the horizontal axis and trace up to the top of the bar.",
             "tier_2": "Look horizontally across to the vertical axis to read the value.",
-            "tier_3": f"{target_val} learners."
+            "tier_3": 'Execute the full calculation or structured reasoning for read bar height single category, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -143,8 +143,8 @@ def arch_03_total_frequency_across_all_bars(rng: random.Random) -> Dict[str, Any
         "subskill": "03_total_frequency_across_all_bars",
         "hints": {
             "tier_1": "Read each bar height and add them all together.",
-            "tier_2": f"Add: {sum_str}.",
-            "tier_3": f"{total} learners."
+            "tier_2": 'Recall the governing rule, relationship, or classification for total frequency across all bars and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for total frequency across all bars, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -190,8 +190,8 @@ def arch_04_difference_between_two_bars(rng: random.Random) -> Dict[str, Any]:
         "subskill": "04_difference_between_two_bars",
         "hints": {
             "tier_1": f"Find heights for {higher} and {lower}, then subtract.",
-            "tier_2": f"{max(val_a, val_b)} - {min(val_a, val_b)}.",
-            "tier_3": f"{diff}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for difference between two bars and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for difference between two bars, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -236,8 +236,8 @@ def arch_05_fraction_or_percentage_of_category(rng: random.Random) -> Dict[str, 
         "subskill": "05_fraction_or_percentage_of_category",
         "hints": {
             "tier_1": "Find total books first, then divide category count by total and multiply by 100.",
-            "tier_2": f"{target_val} out of 100.",
-            "tier_3": f"{pct}%."
+            "tier_2": 'Recall the governing rule, relationship, or classification for fraction or percentage of category and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for fraction or percentage of category, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -281,8 +281,8 @@ def arch_06_horizontal_bar_graph_interpretation(rng: random.Random) -> Dict[str,
         "subskill": "06_horizontal_bar_graph_interpretation",
         "hints": {
             "tier_1": f"Find {target_cat} on the vertical axis and read across to the bottom axis.",
-            "tier_2": f"The bar ends at {target_val}.",
-            "tier_3": f"{target_val} learners."
+            "tier_2": 'Recall the governing rule, relationship, or classification for horizontal bar graph interpretation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for horizontal bar graph interpretation, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -326,8 +326,8 @@ def arch_07_estimating_intermediate_scale_values(rng: random.Random) -> Dict[str
         "subskill": "07_estimating_intermediate_scale_values",
         "hints": {
             "tier_1": f"Find the number halfway between {target_val - 5} and {target_val + 5}.",
-            "tier_2": f"{target_val - 5} + 5 = {target_val}.",
-            "tier_3": f"{target_val} kg."
+            "tier_2": 'Recall the governing rule, relationship, or classification for estimating intermediate scale values and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for estimating intermediate scale values, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -373,7 +373,7 @@ def arch_08_categories_exceeding_threshold(rng: random.Random) -> Dict[str, Any]
         "hints": {
             "tier_1": f"Draw an imaginary horizontal line at {threshold} and count bars higher than it.",
             "tier_2": f"Qualifying grades are: {qual_str}.",
-            "tier_3": f"{k} grades."
+            "tier_3": 'Execute the full calculation or structured reasoning for categories exceeding threshold, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -425,8 +425,8 @@ def arch_09_read_double_bar_single_subgroup(rng: random.Random) -> Dict[str, Any
         "subskill": "09_read_double_bar_single_subgroup",
         "hints": {
             "tier_1": f"Check the legend for {target_group}, find {target_cat}, and read the bar height.",
-            "tier_2": f"The {target_group} bar for {target_cat} reaches {target_val}.",
-            "tier_3": f"{target_val}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for read double bar single subgroup and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for read double bar single subgroup, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -575,7 +575,7 @@ def arch_12_identify_subgroup_exceeding_another(rng: random.Random) -> Dict[str,
         "subskill": "12_identify_subgroup_exceeding_another",
         "hints": {
             "tier_1": "Find categories where the Girls bar is taller than the Boys bar.",
-            "tier_2": f"Check each sport: {qual_str}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for identify subgroup exceeding another and write out the setup step.',
             "tier_3": f"{qual_str}."
         }
     }
@@ -623,8 +623,8 @@ def arch_13_overall_subgroup_total(rng: random.Random) -> Dict[str, Any]:
         "subskill": "13_overall_subgroup_total",
         "hints": {
             "tier_1": f"Sum only the bars representing {series_name}.",
-            "tier_2": f"Add {sum_str}.",
-            "tier_3": f"{total}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for overall subgroup total and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for overall subgroup total, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -722,8 +722,8 @@ def arch_15_percentage_double_bar_graph(rng: random.Random) -> Dict[str, Any]:
         "subskill": "15_percentage_double_bar_graph",
         "hints": {
             "tier_1": f"Read the percentage bars for {target_cat} in Province A and Province B.",
-            "tier_2": f"{prov_a[target_idx]}% - {prov_b[target_idx]}%.",
-            "tier_3": f"{diff}%."
+            "tier_2": 'Recall the governing rule, relationship, or classification for percentage double bar graph and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for percentage double bar graph, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -844,7 +844,7 @@ def arch_18_read_histogram_interval_frequency(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": f"Find {target_int} on the horizontal axis and trace up to the bar height.",
             "tier_2": f"The bar has a height of {target_f}.",
-            "tier_3": f"{target_f} learners."
+            "tier_3": 'Execute the full calculation or structured reasoning for read histogram interval frequency, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -931,8 +931,8 @@ def arch_20_total_sample_size_from_histogram(rng: random.Random) -> Dict[str, An
         "subskill": "20_total_sample_size_from_histogram",
         "hints": {
             "tier_1": "Add the heights of all the bars together.",
-            "tier_2": f"{sum_str}.",
-            "tier_3": f"{total} learners."
+            "tier_2": 'Recall the governing rule, relationship, or classification for total sample size from histogram and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for total sample size from histogram, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -981,8 +981,8 @@ def arch_21_observations_above_or_below_threshold_histogram(rng: random.Random) 
         "subskill": "21_observations_above_or_below_threshold_histogram",
         "hints": {
             "tier_1": "Add the bars from 40% upwards (40-59, 60-79, and 80-100).",
-            "tier_2": f"{f2} + {f3} + 6.",
-            "tier_3": f"{pass_total} learners."
+            "tier_2": 'Recall the governing rule, relationship, or classification for observations above or below threshold histogram and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for observations above or below threshold histogram, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -1055,8 +1055,8 @@ def arch_23_percentage_of_learners_in_interval(rng: random.Random) -> Dict[str, 
         "subskill": "23_percentage_of_learners_in_interval",
         "hints": {
             "tier_1": f"Divide {target_f} by 50 and multiply by 100.",
-            "tier_2": f"({target_f} / 50) * 100.",
-            "tier_3": f"{pct}%."
+            "tier_2": 'Recall the governing rule, relationship, or classification for percentage of learners in interval and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for percentage of learners in interval, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -1099,8 +1099,8 @@ def arch_24_comparing_non_adjacent_intervals(rng: random.Random) -> Dict[str, An
         "subskill": "24_comparing_non_adjacent_intervals",
         "hints": {
             "tier_1": f"Read heights for 40-49 and 20-29: {freqs[3]} and {freqs[1]}.",
-            "tier_2": f"{freqs[3]} - {freqs[1]}.",
-            "tier_3": f"{diff}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for comparing non adjacent intervals and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for comparing non adjacent intervals, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -1140,6 +1140,6 @@ def arch_25_identifying_zero_frequency_intervals(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Look for the interval where there is no bar drawn.",
             "tier_2": "The flat space is between 5 and 9.",
-            "tier_3": "5 - 9."
+            "tier_3": 'Execute the full calculation or structured reasoning for identifying zero frequency intervals, checking units, signs, and Data Representation conventions.'
         }
     }

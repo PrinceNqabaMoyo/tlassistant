@@ -123,7 +123,7 @@ def arch_03_acid_strength_trend_toward_ph_zero_or_one(rng: random.Random) -> Dic
         ["lower_ph_means_weaker_acid_myth"],
         "Careful: smaller numbers mean MORE acidic!",
         f"{a1} < {a2}, so Acid P is stronger.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for acids bases ph, checking units, signs, and Acids Bases Ph conventions.', options=options,
     )
 
 
@@ -266,7 +266,7 @@ def arch_08_universal_indicator_full_rainbow_spectrum_ph(rng: random.Random) -> 
         rng, "08", "08_universal_indicator_full_rainbow_spectrum_ph", prompt, correct, sol, 2, "short_answer",
         ["universal_indicator_is_always_green_myth", "blue_means_cold_not_base_myth"],
         "Remember ROY-G-BIV: Red/Orange/Yellow = Acid, Green = Neutral, Blue/Violet = Base.",
-        f"{sample_lbl} -> {verdict}.",
+        'Recall the governing rule, relationship, or classification for acids bases ph and write out the setup step.',
         correct, diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     )
 
@@ -321,7 +321,7 @@ def arch_11_neutral_solution_dual_litmus_invariance(rng: random.Random) -> Dict[
     sample = rng.choice(["clear liquid X", "unknown bottle Y"])
     prompt = (
         f"A student dips ONLY **red litmus paper** into **{sample}**. The red strip stays red, so the student concludes: *\"{sample} must be an acid!\"*\n\n"
-        "Explain the logical flaw in this conclusion and state how to test **{sample}** properly with litmus [2]."
+        f"Explain the logical flaw in this conclusion and state how to test **{sample}** properly with litmus [2]."
     )
     correct = "Both acids AND neutral solutions leave red litmus paper red! One must also dip blue litmus paper: if blue stays blue it is neutral (pH 7); only if blue turns red is it acidic."
     sol = (
@@ -357,8 +357,8 @@ def arch_12_bromothymol_blue_colour_transitions(rng: random.Random) -> Dict[str,
         rng, "12", "12_bromothymol_blue_colour_transitions", prompt, correct, sol, 2, "multiple_choice",
         ["bromothymol_blue_acid_base_swap"],
         "Bromothymol blue: Yellow in acid, Green neutral, Blue in base.",
-        f"{medium} -> {col}.",
-        correct, options=options,
+        'Recall the governing rule, relationship, or classification for acids bases ph and write out the setup step.',
+        'Execute the full calculation or structured reasoning for acids bases ph, checking units, signs, and Acids Bases Ph conventions.', options=options,
     )
 
 
@@ -369,7 +369,7 @@ def arch_13_phenolphthalein_colour_transitions_titration(rng: random.Random) -> 
         ("distilled water (pH 7,0)", "Colourless (clear)"),
     ])
     prompt = (
-        "Drops of liquid **phenolphthalein** indicator are added to a flask of **{medium}**.\n\n"
+        f"Drops of liquid **phenolphthalein** indicator are added to a flask of **{medium}**.\n\n"
         f"State the colour observed in **{medium}** and recall the full acid / neutral / base pattern of phenolphthalein [2]."
     )
     correct = f"{col}; Phenolphthalein is colourless in acid and neutral solutions, turning bright pink/magenta only in bases (pH > 8,2)."
@@ -450,7 +450,7 @@ def arch_16_red_cabbage_colour_spectrum_red_violet_blue_green_yellow(rng: random
         rng, "16", "16_red_cabbage_colour_spectrum_red_violet_blue_green_yellow", prompt, correct, sol, 2, "multiple_choice",
         ["red_cabbage_green_in_acid_myth"],
         "Remember red cabbage goes PINK-RED in acid and GREEN/YELLOW in strong base!",
-        f"{subs} -> {expected}.",
+        'Recall the governing rule, relationship, or classification for acids bases ph and write out the setup step.',
         correct, options=options,
     )
 
@@ -641,7 +641,7 @@ def arch_24_ranking_household_substances_ascending_or_descending_ph(rng: random.
         rng, "24", "24_ranking_household_substances_ascending_or_descending_ph", prompt, ans_str, sol, 3, "short_answer",
         ["household_ph_ordering_error"],
         "Anchor neutral water at 7 first, sort sour items below 7 and cleaners above 7.",
-        ans_str,
+        'Recall the governing rule, relationship, or classification for acids bases ph and write out the setup step.',
         ans_str,
     )
 

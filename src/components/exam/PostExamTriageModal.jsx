@@ -18,6 +18,7 @@ export default function PostExamTriageModal({
   examTitle = 'Term Assessment Simulation',
   earnedMarks = 31,
   totalMarks = 50,
+  remediationBundle = null,
   missedQuestions = [
     {
       id: 'q2',
@@ -55,12 +56,61 @@ export default function PostExamTriageModal({
   }, {});
 
   const primaryMisconception = Object.values(misconceptionSummary)[0] || {
-    tag: 'net_vs_gross_confusion',
-    lostMarks: 14,
-    topic: 'Value Added Tax',
+    tag: 'general_procedural_error',
+    lostMarks: 6,
+    topic: 'Core Curriculum Concept',
   };
 
   const percentage = Math.round((earnedMarks / Math.max(1, totalMarks)) * 100);
+
+  // Derive dynamic remediation bundle from props or primary missed question (MV-11: Zero Hardcoded VAT)
+  const missedExpl = missedQuestions[0]?.worked_solution || missedQuestions[0]?.explanation;
+  const customSteps = (typeof missedExpl === 'string' && missedExpl.trim().length > 10)
+    ? missedExpl.split('\n').map(s => s.trim()).filter(s => s.length > 0 && !s.startsWith('#'))
+    : [];
+
+  const activeBundle = remediationBundle || {
+    topic: missedQuestions[0]?.topic || primaryMisconception.topic || 'Core Concept',
+    readable_misconception: (missedQuestions[0]?.misconceptionTag || primaryMisconception.tag || 'procedural error').replace(/_/g, ' '),
+    conflict_probe: {
+      title: `Examine This ${missedQuestions[0]?.topic || 'Curriculum'} Contradiction:`,
+      context: missedQuestions[0]?.text || 'Review the procedural discrepancy on this concept.',
+      question: 'Which governing principle resolves this contradiction?',
+      options: [
+        {
+          id: 'A',
+          text: `Governing Principle: Apply the authenticated curriculum rule and verify initial given values.`,
+          isCorrect: true,
+        },
+        {
+          id: 'B',
+          text: `Alternative: Disregard standard order of operations or sign rules.`,
+          isCorrect: false,
+        },
+      ],
+      realization_text: `Schema Conflict Resolved: In ${missedQuestions[0]?.topic || 'this topic'}, maintaining governing definitions guarantees accuracy.`,
+    },
+    worked_solution_steps: customSteps.length >= 2 ? customSteps : [
+      `Step 1: Identify given parameters and governing formula for ${missedQuestions[0]?.topic || 'this topic'}.`,
+      `Step 2: Isolate the target variable or classification rule without sign errors.`,
+      `Step 3: Execute step-by-step substitution and verify intermediate calculations.`,
+      `Step 4: Check dimensional consistency and final units.`
+    ],
+    verification_drills: [
+      {
+        id: 'v1',
+        title: `Drill 1: ${missedQuestions[0]?.topic || 'Curriculum'} Core Rule`,
+        prompt: `In ${missedQuestions[0]?.topic || 'this topic'}, state the primary operation needed to resolve this archetype.`,
+        hint: 'Identify given parameters and isolate the target variable.',
+      },
+      {
+        id: 'v2',
+        title: `Drill 2: ${missedQuestions[0]?.topic || 'Curriculum'} Application`,
+        prompt: `Apply the corrected procedure to compute the verified outcome for a parallel variant.`,
+        hint: 'Execute clean substitution.',
+      }
+    ]
+  };
 
   const handleConflictSubmit = () => {
     setConflictSubmitted(true);
@@ -185,33 +235,17 @@ export default function PostExamTriageModal({
 
             <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-5 space-y-3">
               <h3 className="text-base font-bold text-white">
-                Examine This Mathematical Contradiction:
+                {activeBundle.conflict_probe?.title || `Examine This ${activeBundle.topic} Contradiction:`}
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                An item is priced at <strong className="text-amber-300">R1,150</strong> including 15%
-                VAT.
-                <br />
-                If you compute VAT as <code className="bg-slate-900 px-1 py-0.5 rounded text-sky-300">15% × R1,150 = R172.50</code>,
-                then subtract it to find the Net Price (<code className="bg-slate-900 px-1 py-0.5 rounded text-sky-300">R1,150 - R172.50 = R977.50</code>):
-                <br />
+              <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">
+                {activeBundle.conflict_probe?.context}
                 <span className="text-rose-300 font-medium mt-2 block">
-                  What happens when you add 15% VAT back onto R977.50?
+                  {activeBundle.conflict_probe?.question}
                 </span>
               </p>
 
               <div className="space-y-2 pt-2">
-                {[
-                  {
-                    id: 'A',
-                    text: 'R977.50 + 15% = R1,124.12 (It does NOT equal R1,150! The VAT was overstated because 15% was applied to a base that already contained VAT).',
-                    isCorrect: true,
-                  },
-                  {
-                    id: 'B',
-                    text: 'It equals R1,150 exactly.',
-                    isCorrect: false,
-                  },
-                ].map((option) => (
+                {(activeBundle.conflict_probe?.options || []).map((option) => (
                   <button
                     key={option.id}
                     onClick={() => {
@@ -249,7 +283,7 @@ export default function PostExamTriageModal({
                     <span>Schema Conflict Discovered!</span>
                   </div>
                   <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                    Correct! The Gross Price represents <strong>115%</strong>, not 100%. To extract VAT from a gross amount, you must divide by 1.15 or multiply by <code className="bg-slate-900 px-1 text-emerald-300 font-mono">15/115</code>.
+                    {activeBundle.conflict_probe?.realization_text || 'Correct! The governing curriculum definition resolves the discrepancy.'}
                   </p>
                   <button
                     onClick={() => setActiveMode('remedial_step2')}
@@ -278,42 +312,19 @@ export default function PostExamTriageModal({
               </div>
 
               <h3 className="text-base font-bold text-white">
-                The Canonical 100 : 15 : 115 Proportion Triangle
+                {activeBundle.topic}: Canonical Solution Replay
               </h3>
 
-              {/* Visual Proportion Graphic */}
-              <div className="grid grid-cols-3 gap-2 max-w-sm mx-auto my-4 text-xs font-mono font-bold">
-                <div className="bg-slate-900 p-3 rounded-xl border border-slate-700">
-                  <div className="text-slate-400 text-[10px] uppercase">Net Price</div>
-                  <div className="text-sky-300 text-lg mt-1">100%</div>
-                  <div className="text-[10px] text-slate-500">Base Cost</div>
-                </div>
-                <div className="bg-slate-900 p-3 rounded-xl border border-slate-700">
-                  <div className="text-slate-400 text-[10px] uppercase">VAT (15%)</div>
-                  <div className="text-amber-300 text-lg mt-1">15%</div>
-                  <div className="text-[10px] text-slate-500">Tax Element</div>
-                </div>
-                <div className="bg-slate-900 p-3 rounded-xl border border-slate-700">
-                  <div className="text-slate-400 text-[10px] uppercase">Gross Price</div>
-                  <div className="text-emerald-300 text-lg mt-1">115%</div>
-                  <div className="text-[10px] text-slate-500">Customer Pays</div>
-                </div>
-              </div>
-
-              <div className="bg-slate-900/80 p-4 rounded-xl text-left border border-slate-800 text-xs text-slate-300 space-y-2">
-                <div className="flex items-center gap-2 text-white font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Gold Standard Calculation Rules:</span>
-                </div>
-                <div>
-                  • From Net to VAT: <code className="text-amber-300">Net × 15%</code> (or × 0.15)
-                </div>
-                <div>
-                  • From Gross to Net: <code className="text-sky-300">Gross ÷ 1.15</code> (or × 100/115)
-                </div>
-                <div>
-                  • From Gross to VAT: <code className="text-emerald-300">Gross × 15/115</code>
-                </div>
+              {/* Dynamic Step Cards */}
+              <div className="space-y-2.5 max-w-lg mx-auto text-left">
+                {(activeBundle.worked_solution_steps || []).map((stepText, sIdx) => (
+                  <div key={sIdx} className="bg-slate-900/90 border border-slate-700/80 p-3.5 rounded-xl flex items-start gap-3 text-xs text-slate-200">
+                    <span className="w-6 h-6 rounded-lg bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 font-bold flex items-center justify-center shrink-0 text-[11px] font-mono">
+                      {sIdx + 1}
+                    </span>
+                    <span className="leading-relaxed mt-0.5">{stepText}</span>
+                  </div>
+                ))}
               </div>
 
               <button
@@ -338,43 +349,49 @@ export default function PostExamTriageModal({
             <div className="space-y-4">
               {/* Question 1 */}
               <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-4 space-y-2">
-                <div className="text-xs font-semibold text-slate-400">Drill 1: Extract VAT from Gross</div>
+                <div className="text-xs font-semibold text-slate-400">
+                  {activeBundle.verification_drills?.[0]?.title || `Drill 1: ${activeBundle.topic} Core Rule`}
+                </div>
                 <p className="text-sm font-medium text-slate-200">
-                  A business purchases equipment for <strong className="text-sky-300">R4,600</strong> (VAT inclusive at 15%). Calculate the exact VAT amount.
+                  {activeBundle.verification_drills?.[0]?.prompt}
                 </p>
                 <div className="flex items-center gap-2 pt-1">
-                  <span className="text-xs text-slate-400 font-bold">R</span>
                   <input
                     type="text"
                     value={verificationAnswers.q1}
                     onChange={(e) =>
                       setVerificationAnswers({ ...verificationAnswers, q1: e.target.value })
                     }
-                    placeholder="e.g. 600"
-                    className="w-full sm:w-48 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-sky-500 font-mono"
+                    placeholder="Enter your calculation or response..."
+                    className="w-full sm:w-64 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-sky-500 font-mono"
                   />
-                  <span className="text-xs text-slate-500 font-mono">(Hint: 4600 × 15/115)</span>
+                  {activeBundle.verification_drills?.[0]?.hint && (
+                    <span className="text-xs text-slate-500 font-mono">({activeBundle.verification_drills[0].hint})</span>
+                  )}
                 </div>
               </div>
 
               {/* Question 2 */}
               <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-4 space-y-2">
-                <div className="text-xs font-semibold text-slate-400">Drill 2: Calculate Net Sales</div>
+                <div className="text-xs font-semibold text-slate-400">
+                  {activeBundle.verification_drills?.[1]?.title || `Drill 2: ${activeBundle.topic} Application`}
+                </div>
                 <p className="text-sm font-medium text-slate-200">
-                  Cash Register Tape shows total sales of <strong className="text-emerald-300">R6,900</strong> (VAT inclusive at 15%). State the Net Sales revenue.
+                  {activeBundle.verification_drills?.[1]?.prompt}
                 </p>
                 <div className="flex items-center gap-2 pt-1">
-                  <span className="text-xs text-slate-400 font-bold">R</span>
                   <input
                     type="text"
                     value={verificationAnswers.q2}
                     onChange={(e) =>
                       setVerificationAnswers({ ...verificationAnswers, q2: e.target.value })
                     }
-                    placeholder="e.g. 6000"
-                    className="w-full sm:w-48 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-sky-500 font-mono"
+                    placeholder="Enter your calculation or response..."
+                    className="w-full sm:w-64 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-sky-500 font-mono"
                   />
-                  <span className="text-xs text-slate-500 font-mono">(Hint: 6900 ÷ 1.15)</span>
+                  {activeBundle.verification_drills?.[1]?.hint && (
+                    <span className="text-xs text-slate-500 font-mono">({activeBundle.verification_drills[1].hint})</span>
+                  )}
                 </div>
               </div>
 

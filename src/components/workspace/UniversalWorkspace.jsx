@@ -24,6 +24,11 @@ import {
 } from 'lucide-react';
 import MathText from './shared/mathx/MathText';
 import DiagramRenderer from './shared/mathx/DiagramRenderer';
+import {
+    renderFormattedPrompt,
+    formatHumanSubskill
+} from './shared/PromptMarkdownRenderer';
+import WorkspaceVerdictAndMemo from './shared/WorkspaceVerdictAndMemo';
 import { getBankedDiagramComponent } from './modalities/diagram_bank';
 import MathModalityRenderer from './modalities/MathModalityRenderer';
 import LedgerModalityRenderer from './modalities/LedgerModalityRenderer';
@@ -47,479 +52,16 @@ const PostExamTriageModal = React.lazy(() => import('../exam/PostExamTriageModal
 
 /**
  * UniversalWorkspace — Single unified cognitive question workspace for all Grades 7–12.
- * 
- * Option 1 Dual-Font System & Exact Simulation Box Palette:
- * - Display titles/headings: Afacad (`fontFamily: 'Afacad, sans-serif'`)
- * - Workspace cards, progression ribbon, hints, buttons, inputs: Crisp System Sans-Serif (`font-sans`)
- * - Tabular numbers, ledger coordinates, math procedures, timers: Strict `font-mono`
- * 
- * Color Palette:
- * - 60% `bg-slate-50` backdrop with pure `bg-white` cards and `border-slate-200`
- * - 30% `#13519C` Brand Blue for active progression pills, selected states, and primary brand indicators
- * - 10% purposeful cognitive feedback:
- *   * `#FF9100` / `bg-amber-50` / `border-amber-300` / `text-amber-900` for hints and diagnostic callouts
- *   * `#10B981` / `bg-emerald-50` / `border-emerald-300` / `text-emerald-800` for verified answers, marks credit
- *   * `#E11D48` / `bg-rose-50` / `border-rose-200` / `text-rose-700` for exam timer and error flags
- * 
- * Progression Hierarchy:
- * - [ 0. Diagnostic ] [ 1. Scaffold ] [ 2. Practice ] [ 3. Exam Mode ]
- * - When isDiagnosticRequired is true, active stage MUST BE '0. Diagnostic (Required)'.
- *   Stages 1, 2, 3 are clearly gated/locked with subtle 🔒 icon.
+ *
+ * Mode-Adaptive Canvas:
+ * - Diagnostic / Scaffold / Practice: Paper-Light Digital Studio (crisp white card on slate-50).
+ * - Timed Exam Mode (Assessment): Formal Exam-Paper Register (monochrome high-contrast header,
+ *   countdown timer, zero hints/distractions).
+ *
+ * Modular Architecture (< 2,000 lines per Rule 4):
+ * - Prompt & Markdown Table Renderer: ./shared/PromptMarkdownRenderer.jsx
+ * - 3-State Verdict, Side-by-Side Comparison & Memo Card: ./shared/WorkspaceVerdictAndMemo.jsx
  */
-/**
- * Renders multi-line prompt text cleanly:
- * - Splits into paragraphs / lines
- * - Highlights numbered transactions (e.g. "1. ", "Day 4: ") with font-mono badges & indentation
- * - Highlights bullet points ("- ", "• ") with clear indentation
- * - Formats sub-headings (e.g. "Required:", "Information:") with uppercase tracking
- * - Uses KaTeX via MathText for math expressions (\(... \) or $...$)
- * - Option 1 typography (crisp sans-serif, font-mono for monetary amounts)
- */
-function formatTextWithMarkBadges(text) {
-    if (!text || typeof text !== 'string') return text;
-    // Normalize **...** around math delimiters and clean cryptic SS[M] / SS[A] codes
-    const cleanedText = text
-        .replace(/\bSS\[(M|A|CA)\]/g, '[$1]')
-        .replace(/\*\*([^*\n]*?(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\$[^\$\n]+?\$|\\\([\s\S]*?\\\))[^*\n]*?)\*\*/g, '$1');
-
-    // Protect LaTeX math formulas from being corrupted by mark badge matching (e.g. \sqrt[3]{...})
-    const MATH_REGEX = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\$[^\$\n]+?\$|\\\([\s\S]*?\\\))/g;
-    const mathTokens = cleanedText.split(MATH_REGEX);
-
-    return (
-        <span>
-            {mathTokens.map((segment, sIdx) => {
-                if (segment.match(/^(\$\$|\\\[|\$|\\\()/)) {
-                    return <MathText key={`m-${sIdx}`} text={segment} />;
-                }
-                const parts = segment.split(/(\[(?:M|A|CA|\d+\s*(?:marks?|mark)?)\])/g);
-                return parts.map((part, pIdx) => {
-                    if (part === '[M]') {
-                        return (
-                            <span key={`${sIdx}-${pIdx}`} className="inline-flex items-center px-1.5 py-0.2 mx-1 rounded bg-indigo-100 text-indigo-800 text-[11px] font-mono font-bold border border-indigo-200">
-                                [M] Method
-                            </span>
-                        );
-                    }
-                    if (part === '[A]') {
-                        return (
-                            <span key={`${sIdx}-${pIdx}`} className="inline-flex items-center px-1.5 py-0.2 mx-1 rounded bg-emerald-100 text-emerald-800 text-[11px] font-mono font-bold border border-emerald-200">
-                                [A] Accuracy
-                            </span>
-                        );
-                    }
-                    if (part === '[CA]') {
-                        return (
-                            <span key={`${sIdx}-${pIdx}`} className="inline-flex items-center px-1.5 py-0.2 mx-1 rounded bg-purple-100 text-purple-800 text-[11px] font-mono font-bold border border-purple-200">
-                                [CA] Consequential
-                            </span>
-                        );
-                    }
-                    const markNumMatch = part.match(/^\[(\d+)\s*(?:marks?|mark)?\]$/i);
-                    if (markNumMatch) {
-                        const mCount = markNumMatch[1];
-                        return (
-                            <span key={`${sIdx}-${pIdx}`} className="inline-flex items-center px-1.5 py-0.2 mx-1 rounded bg-blue-100 text-[#13519C] text-[11px] font-mono font-bold border border-blue-200">
-                                [{mCount} mark{Number(mCount) > 1 ? 's' : ''}]
-                            </span>
-                        );
-                    }
-                    return <MathText key={`${sIdx}-${pIdx}`} text={part} />;
-                });
-            })}
-        </span>
-    );
-}
-
-function renderFormattedPrompt(promptText) {
-    if (!promptText || !promptText.trim()) {
-        return (
-            <p className="text-sm sm:text-base text-slate-500 italic font-sans">
-                No question prompt loaded.
-            </p>
-        );
-    }
-
-    const cleanText = String(promptText)
-        .replace(/\\r\\n/g, '\n')
-        .replace(/\\n/g, '\n')
-        .replace(/\\{3,}\s*/g, '\n\n');
-    const lines = cleanText.split(/\r?\n/);
-    const blocks = [];
-    let currentTable = null;
-    let currentMathBlock = null;
-
-    for (let i = 0; i < lines.length; i++) {
-        const rawLine = lines[i];
-        const trimmed = rawLine.trim();
-
-        // Check if inside a multi-line display math block
-        if (currentMathBlock) {
-            currentMathBlock.push(rawLine);
-            if (trimmed.endsWith('\\]') || trimmed.endsWith('$$') || trimmed.includes('\\]') || (trimmed.startsWith('$$') && trimmed.length > 2)) {
-                blocks.push({ type: 'math', raw: currentMathBlock.join('\n') });
-                currentMathBlock = null;
-            }
-            continue;
-        }
-
-        if ((trimmed.startsWith('\\[') && !trimmed.endsWith('\\]')) || 
-            (trimmed.startsWith('$$') && trimmed.slice(2).indexOf('$$') === -1)) {
-            if (currentTable) {
-                blocks.push({ type: 'table', lines: currentTable });
-                currentTable = null;
-            }
-            currentMathBlock = [rawLine];
-            continue;
-        }
-
-        // Check if line is part of a markdown table (starts and contains pipe, or is separator line)
-        const isTableLine = trimmed.startsWith('|') && trimmed.endsWith('|') && trimmed.includes('|');
-        const isSeparator = /^\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?$/.test(trimmed);
-
-        if (isTableLine || (currentTable && isSeparator)) {
-            if (!currentTable) {
-                currentTable = [];
-            }
-            currentTable.push(trimmed);
-        } else {
-            if (currentTable) {
-                blocks.push({ type: 'table', lines: currentTable });
-                currentTable = null;
-            }
-            blocks.push({ type: 'text', raw: rawLine, trimmed });
-        }
-    }
-
-    if (currentMathBlock) {
-        blocks.push({ type: 'math', raw: currentMathBlock.join('\n') });
-    }
-
-    if (currentTable) {
-        blocks.push({ type: 'table', lines: currentTable });
-    }
-
-    return (
-        <div className="space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed font-sans">
-            {blocks.map((block, idx) => {
-                if (block.type === 'table') {
-                    const tableLines = block.lines;
-                    if (tableLines.length === 0) return null;
-
-                    // Parse header row
-                    const headerRaw = tableLines[0];
-                    const headers = headerRaw
-                        .split('|')
-                        .map((c) => c.trim())
-                        .filter((_, cIdx, arr) => cIdx > 0 && cIdx < arr.length - 1);
-
-                    // Determine row index where data starts
-                    let dataStartIndex = 1;
-                    const alignments = [];
-                    if (tableLines.length > 1 && /^\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?$/.test(tableLines[1])) {
-                        dataStartIndex = 2;
-                        const sepCols = tableLines[1]
-                            .split('|')
-                            .map((c) => c.trim())
-                            .filter((_, cIdx, arr) => cIdx > 0 && cIdx < arr.length - 1);
-
-                        sepCols.forEach((col) => {
-                            const left = col.startsWith(':');
-                            const right = col.endsWith(':');
-                            if (left && right) alignments.push('center');
-                            else if (right) alignments.push('right');
-                            else if (left) alignments.push('left');
-                            else alignments.push('center');
-                        });
-                    }
-
-                    const isTallyColumn = headers.map((h) => /\btall(?:y|ies)\b/i.test(String(h)));
-                    const rows = [];
-                    for (let r = dataStartIndex; r < tableLines.length; r++) {
-                        const rowCols = tableLines[r]
-                            .split('|')
-                            .map((c) => c.trim())
-                            .filter((_, cIdx, arr) => cIdx > 0 && cIdx < arr.length - 1);
-                        if (rowCols.length > 0) {
-                            rows.push(rowCols);
-                        }
-                    }
-
-                    return (
-                        <div key={idx} className="my-3 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
-                            <table className="min-w-full divide-y divide-slate-200 text-xs sm:text-sm font-sans">
-                                {headers.length > 0 && (
-                                    <thead className="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider text-[11px]">
-                                        <tr>
-                                            {headers.map((h, hIdx) => {
-                                                const align = alignments[hIdx] || 'center';
-                                                return (
-                                                    <th
-                                                        key={hIdx}
-                                                        className={`px-3.5 py-2.5 ${
-                                                            align === 'right'
-                                                                ? 'text-right'
-                                                                : align === 'left'
-                                                                    ? 'text-left'
-                                                                    : 'text-center'
-                                                        }`}
-                                                    >
-                                                        <MathText text={h} />
-                                                    </th>
-                                                );
-                                            })}
-                                        </tr>
-                                    </thead>
-                                )}
-                                <tbody className="divide-y divide-slate-100 bg-white">
-                                    {rows.map((row, rIdx) => (
-                                        <tr key={rIdx} className="odd:bg-white even:bg-slate-50/70 hover:bg-blue-50/40 transition-colors">
-                                            {row.map((cell, cIdx) => {
-                                                const align = alignments[cIdx] || 'center';
-                                                const trimmedCell = String(cell || '').trim();
-                                                const tallyMatch = isTallyColumn[cIdx] ? trimmedCell.match(/^(\d+)(?:\s*marks?)?$/i) : null;
-                                                const isTallyDigit = Boolean(tallyMatch);
-                                                return (
-                                                    <td
-                                                        key={cIdx}
-                                                        className={`px-3.5 py-2 text-slate-800 ${
-                                                            align === 'right'
-                                                                ? 'text-right font-mono font-medium'
-                                                                : align === 'left'
-                                                                    ? 'text-left'
-                                                                    : 'text-center font-mono'
-                                                        }`}
-                                                    >
-                                                        <MathText text={isTallyDigit ? `[TALLY:${tallyMatch[1]}]` : cell} />
-                                                    </td>
-                                                );
-                                            })}
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    );
-                }
-
-                if (block.type === 'math') {
-                    return (
-                        <div key={idx} className="my-3 overflow-x-auto text-center py-1">
-                            <MathText text={block.raw} />
-                        </div>
-                    );
-                }
-
-                // Text line handling
-                const line = block.trimmed;
-
-                // Blank line spacer
-                if (!line) {
-                    return <div key={idx} className="h-1.5" />;
-                }
-
-                // Horizontal divider (e.g. "---")
-                if (/^---+$/.test(line)) {
-                    return <hr key={idx} className="my-2 border-t border-blue-200/80" />;
-                }
-
-                // Section header (e.g. "Required:", "Information:", "Transactions:", "#### REQUIRED:", "### Part 1")
-                const isHeading =
-                    /^(?:#+\s*)?(?:\*\*)?(required|information|transactions|balances|instructions|note|statement|details|part\s+\d+[^:]*):?(?:\*\*)?$/i.test(line) ||
-                    (/^(\*\*|#+\s*)?[A-Z][A-Za-z0-9\s—\-&()]+:?(\*\*)?$/.test(line) && line.length < 65);
-
-                if (isHeading) {
-                    return (
-                        <div key={idx} className="pt-2 pb-0.5 border-b border-slate-200">
-                            <h5 className="font-bold text-slate-900 text-xs uppercase tracking-wider font-sans">
-                                {line.replace(/\*\*/g, '').replace(/^#+\s*/, '')}
-                            </h5>
-                        </div>
-                    );
-                }
-
-                // Numbered transaction or day item (e.g. "1. ", "2) ", "Day 4:", "14. ")
-                const numberedMatch = line.match(/^(\d+[.)]|\bDay\s+\d+:?)\s+(.*)$/i);
-                if (numberedMatch) {
-                    const [, numPrefix, content] = numberedMatch;
-                    return (
-                        <div key={idx} className="flex items-start gap-2.5 my-1 pl-1">
-                            <span className="shrink-0 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-mono font-bold border border-slate-200 mt-0.5 shadow-2xs">
-                                {numPrefix}
-                            </span>
-                            <div className="text-slate-800 text-sm leading-relaxed flex-1">
-                                {formatTextWithMarkBadges(content)}
-                            </div>
-                        </div>
-                    );
-                }
-
-                // Bullet item (e.g. "- Bank: R22 400.00", "• Trading stock...")
-                const bulletMatch = line.match(/^([-•*])\s+(.*)$/);
-                if (bulletMatch) {
-                    const [, , content] = bulletMatch;
-                    return (
-                        <div key={idx} className="flex items-start gap-2.5 my-1 pl-2">
-                            <span className="shrink-0 text-[#13519C] font-bold text-base leading-none mt-0.5">•</span>
-                            <div className="text-slate-800 text-sm leading-relaxed flex-1">
-                                {formatTextWithMarkBadges(content)}
-                            </div>
-                        </div>
-                    );
-                }
-
-                // Standard paragraph / line
-                return (
-                    <p key={idx} className="text-slate-800 text-sm sm:text-base leading-relaxed">
-                        {formatTextWithMarkBadges(line)}
-                    </p>
-                );
-            })}
-        </div>
-    );
-}
-
-function extractMemorandumContent(question) {
-    if (!question) return '';
-    const sections = [];
-
-    // 0. For MCQs: Always display the explicit Option Letter + Full Option Text first!
-    const mcqOpts = Array.isArray(question.options_latex) && question.options_latex.length > 0
-        ? question.options_latex
-        : (Array.isArray(question.options) && question.options.length > 0 ? question.options : null);
-
-    if (mcqOpts) {
-        let optIdx = -1;
-        const parsedIdx = parseInt(question.correct_index, 10);
-        if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < mcqOpts.length) {
-            optIdx = parsedIdx;
-        } else {
-            const targetAns = question.correct_answer ?? question.sample_answer ?? question.ideal_answer;
-            if (targetAns !== undefined && targetAns !== null) {
-                const caStr = String(targetAns).trim();
-                optIdx = mcqOpts.findIndex((o) => String(o).trim() === caStr || String(o).trim().startsWith(`${caStr}.`) || String(o).trim().startsWith(`${caStr})`));
-                if (optIdx === -1 && /^[A-D]$/i.test(caStr)) {
-                    optIdx = caStr.toUpperCase().charCodeAt(0) - 65;
-                }
-            }
-        }
-        if (optIdx >= 0 && optIdx < mcqOpts.length) {
-            const letter = String.fromCharCode(65 + optIdx);
-            const rawOptText = String(mcqOpts[optIdx]).replace(/^[A-D][.)]\s*/i, '').trim();
-            sections.push(`**Correct Answer:** **${letter}.** ${rawOptText} [A]`);
-        } else if (question.correct_answer || question.sample_answer || question.ideal_answer) {
-            const fallbackAns = question.correct_answer || question.sample_answer || question.ideal_answer;
-            sections.push(`**Correct Answer:** ${fallbackAns} [A]`);
-        }
-    }
-
-    // 1. Step-by-step mathematical / logical procedure (Canonical SymPy solution)
-    if (question.canonical_solution && typeof question.canonical_solution === 'object') {
-        const cs = question.canonical_solution;
-        const steps = [];
-        if (Array.isArray(cs.steps) && cs.steps.length > 0) {
-            steps.push('**Step-by-Step Procedure & Symbolic Transitions:**');
-            cs.steps.forEach((st, idx) => {
-                const stepLatex = st.to_latex || st.latex || st.step || '';
-                const opDesc = st.op ? ` *(${st.op})*` : '';
-                const markTag = st.mark_type ? ` [${st.mark_type}]` : (idx === cs.steps.length - 1 ? ' [A]' : ' [M]');
-                steps.push(`${idx + 1}. $${stepLatex}$${opDesc} ${markTag}`);
-            });
-        }
-        if (cs.final_latex) {
-            steps.push(`**Final Evaluated Answer:** $${cs.final_latex}$ [A]`);
-        }
-        if (steps.length > 0) sections.push(steps.join('\n\n'));
-    } else if (Array.isArray(question.steps) && question.steps.length > 0) {
-        const formattedSteps = question.steps.map((s, idx) => {
-            if (typeof s === 'string') return `${idx + 1}. ${s}`;
-            return `${idx + 1}. ${s.explanation || s.step || s.rule || JSON.stringify(s)}`;
-        }).join('\n\n');
-        sections.push(formattedSteps);
-    }
-
-    // 1b. Multi-part questions (Gen 3, Maths 3, 4, EMS 20): Format sub-parts with answer leading
-    const subPartsList = Array.isArray(question.sub_questions) ? question.sub_questions : (Array.isArray(question.parts) ? question.parts : null);
-    if (subPartsList && subPartsList.length > 0) {
-        const formattedParts = subPartsList.map((p, idx) => {
-            const partLabel = p.part || p.id || String.fromCharCode(97 + idx);
-            const ans = p.answer || p.correct_answer || p.expected_answer || p.sample_answer || '';
-            const marks = p.marks ? ` [${p.marks} mark${p.marks > 1 ? 's' : ''}]` : '';
-            const working = p.working || p.explanation || p.solution || p.steps || '';
-            let partBlock = `**(${partLabel})** ${ans ? `**Answer:** ${ans}${marks}` : ''}`;
-            if (working) {
-                partBlock += `\n\n*Working / Explanation:*\n${typeof working === 'object' ? JSON.stringify(working) : working}`;
-            }
-            return partBlock;
-        });
-        sections.push(formattedParts.join('\n\n---\n\n'));
-    }
-
-    // 2. Primary narrative/semantic solution or worked solution
-    const primarySolution = (
-        (typeof question.worked_solution === 'string' && question.worked_solution.trim() && question.worked_solution) ||
-        (typeof question.solution === 'string' && question.solution.trim() && question.solution) ||
-        (typeof question.model_answer === 'string' && question.model_answer.trim() && question.model_answer) ||
-        (typeof question.ideal_answer === 'string' && question.ideal_answer.trim() && question.ideal_answer) ||
-        (typeof question.memo === 'string' && question.memo.trim() && question.memo) ||
-        (typeof question.explanation === 'string' && question.explanation.trim() && question.explanation) ||
-        (typeof question.sample_answer === 'string' && question.sample_answer.trim() && `**Model Answer:** ${question.sample_answer}`) ||
-        (!mcqOpts && question.correct_answer ? `**Expected Answer:** ${question.correct_answer}` : '') ||
-        (!mcqOpts && question.expected_answer !== undefined && question.expected_answer !== null ? `**Expected Answer:** ${typeof question.expected_answer === 'object' ? JSON.stringify(question.expected_answer) : question.expected_answer}` : '')
-    );
-    if (primarySolution && !sections.includes(primarySolution)) {
-        sections.push(primarySolution);
-    }
-
-    // 2b. Ensure non-MCQ questions always explicitly state the Final Answer if not already shown
-    if (!mcqOpts && !question.canonical_solution?.final_latex) {
-        const explicitFinal = question.answer_latex || question.correct_answer || question.expected_answer || question.sample_answer;
-        if (explicitFinal && typeof explicitFinal !== 'object') {
-            const finalStr = String(explicitFinal).trim();
-            const joinedSoFar = sections.join('\n');
-            if (finalStr && !joinedSoFar.includes(finalStr)) {
-                sections.push(`**Final Answer:** ${finalStr} [A]`);
-            }
-        }
-    }
-
-    // 3. Official CAPS Marking Points Allocation & Schema Breakdown (Semantic / Logic Solutions)
-    const markingPoints = (
-        (Array.isArray(question.marking_schema?.marking_points) && question.marking_schema.marking_points) ||
-        (Array.isArray(question.marking_points) && question.marking_points) ||
-        null
-    );
-    if (markingPoints && markingPoints.length > 0) {
-        const schemaLines = ['**Official Marking Points Allocation:**'];
-        markingPoints.forEach((mp, idx) => {
-            if (typeof mp === 'string') {
-                schemaLines.push(`• Point ${idx + 1}: ${mp}`);
-            } else {
-                const desc = mp.desc || mp.point || mp.name || '';
-                const marks = mp.marks || 1;
-                schemaLines.push(`• Point ${idx + 1} [${marks} marks]: ${desc}`);
-            }
-        });
-        sections.push(schemaLines.join('\n'));
-    } else if (Array.isArray(question.content_rubric) && question.content_rubric.length > 0) {
-        const rubricLines = ['**Official Content Rubric Criteria:**'];
-        question.content_rubric.forEach((cr, idx) => {
-            const criterion = cr.criterion || `Criterion ${idx + 1}`;
-            const maxMarks = cr.max_marks || 2;
-            const concepts = Array.isArray(cr.key_concepts) ? ` *(Target concepts: ${cr.key_concepts.join(', ')})*` : '';
-            rubricLines.push(`• ${criterion} [${maxMarks} marks]${concepts}`);
-        });
-        sections.push(rubricLines.join('\n'));
-    }
-
-    // 4. Marking guidelines fallback
-    if (Array.isArray(question.guidelines) && question.guidelines.length > 0) {
-        sections.push('**Marking Guidelines:**\n' + question.guidelines.join('\n'));
-    }
-
-    return sections.length > 0 ? sections.join('\n\n---\n\n') : 'Complete standard marking steps.';
-}
-
 export default function UniversalWorkspace({
     grade,
     subject,
@@ -542,6 +84,7 @@ export default function UniversalWorkspace({
     initialProgressionMode,
     onProgressionModeChange,
     forceShowMemo = false,
+    studentFirstName = '',
 }) {
     const subjectTitle = typeof subject === 'string' ? subject : subject?.name || 'Subject';
     const normalizedSubId = String(subjectTitle).toLowerCase().replace(/\s+/g, '_');
@@ -559,20 +102,28 @@ export default function UniversalWorkspace({
     const currentFormative = subData.formativeMastery ?? formativeMastery;
     const currentEvaluative = subData.evaluativeScore ?? evaluativeScore;
     
-    // Diagnostic requirement check: status is 'diagnostic_required' AND 0 attempts
-    const isDiagnosticRequired = subData.status === 'diagnostic_required' && (subData.questionsAttempted || 0) === 0;
+    // Diagnostic requirement check: status is 'diagnostic_required' AND 0 attempts (unless explicit non-diagnostic initialProgressionMode is passed)
+    const isDiagnosticRequired =
+        (!initialProgressionMode || initialProgressionMode === 'diagnostic') &&
+        subData.status === 'diagnostic_required' &&
+        (subData.questionsAttempted || 0) === 0;
 
     // Initial progression mode resolution:
     // If diagnostic is required, active mode MUST be 'diagnostic', NOT 'practice'
     const getComputedProgressionMode = () => {
+        if (initialProgressionMode) return initialProgressionMode;
         if (isDiagnosticRequired) return 'diagnostic';
-        if (initialProgressionMode && initialProgressionMode !== 'diagnostic') return initialProgressionMode;
         if (currentFormative >= 80) return 'assessment';
         if (currentFormative >= 60) return 'practice';
         return 'scaffold';
     };
 
     const [progressionMode, setProgressionMode] = useState(getComputedProgressionMode);
+    useEffect(() => {
+        if (initialProgressionMode) {
+            setProgressionMode(initialProgressionMode);
+        }
+    }, [initialProgressionMode]);
     const [gateNotice, setGateNotice] = useState(null);
     const [showAdminResetModal, setShowAdminResetModal] = useState(false);
     const [showTopicModal, setShowTopicModal] = useState(false);
@@ -597,6 +148,20 @@ export default function UniversalWorkspace({
     const [isSidecarOpen, setIsSidecarOpen] = useState(false);
     const [activeSidecarAidId, setActiveSidecarAidId] = useState(null);
     const [sidecarCompanionTab, setSidecarCompanionTab] = useState('atlas');
+    const [tiersViewed, setTiersViewed] = useState([]);
+    const [simulearnOpenedPreSubmit, setSimulearnOpenedPreSubmit] = useState(false);
+    const [pendingSimuLearnRetry, setPendingSimuLearnRetry] = useState(null);
+    const [attemptNo, setAttemptNo] = useState(1);
+    const [practiceRetryMode, setPracticeRetryMode] = useState(false);
+    const [unassistedPracticeWins, setUnassistedPracticeWins] = useState(0);
+    const [lastSubmittedAnswer, setLastSubmittedAnswer] = useState(null);
+    const [sessionQuestionCount, setSessionQuestionCount] = useState(1);
+
+    const resolvedFirstName = (() => {
+        if (studentFirstName && studentFirstName.trim()) return studentFirstName.trim();
+        const raw = String(storeState?.studentName || '').trim().split(/\s+/)[0] || '';
+        return raw && raw.toLowerCase() !== 'nqobile' ? raw : '';
+    })();
 
     // Resolve canonical SimuLearn script based on subject and topic
     const getSimuLearnKey = () => {
@@ -621,6 +186,10 @@ export default function UniversalWorkspace({
     // Synchronize mode whenever subject or mastery status changes
     const prevStatusRef = React.useRef(subData.status);
     useEffect(() => {
+        if (initialProgressionMode) {
+            setProgressionMode(initialProgressionMode);
+            return;
+        }
         if (isDiagnosticRequired) {
             setProgressionMode('diagnostic');
             setShowHints(false);
@@ -655,13 +224,19 @@ export default function UniversalWorkspace({
         setShowHints(false);
         setShowGuidelines(false);
         setShowMasteryDial(false);
-        setShowFullMemo(false);
+        setShowFullMemo(Boolean(forceShowMemo));
         setRemedialRepaired(false);
         setDiagnosticDebrief(null);
+        setActiveHintTier(1);
+        setTiersViewed([]);
+        setSimulearnOpenedPreSubmit(false);
+        setAttemptNo(1);
+        setPracticeRetryMode(false);
+        setLastSubmittedAnswer(null);
         if (typeof window !== 'undefined') {
             window.__FUNDILE_ACTIVE_QUESTION__ = question || null;
         }
-    }, [question]);
+    }, [question, forceShowMemo]);
 
     // Exam countdown timer
     useEffect(() => {
@@ -679,10 +254,62 @@ export default function UniversalWorkspace({
     };
 
     const handleCheckWrapper = async (userAnswer) => {
+        setLastSubmittedAnswer(userAnswer);
+        const hintTierMax = tiersViewed.length > 0 ? Math.max(...tiersViewed) : 0;
+        const hintTelemetry = {
+            hint_tier_max: hintTierMax,
+            tiers_viewed: tiersViewed,
+            cell_hints_viewed: 0,
+            simulearn_opened_pre_submit: simulearnOpenedPreSubmit,
+            attempt_no: attemptNo,
+            is_unassisted_success: hintTierMax === 0 && !simulearnOpenedPreSubmit && attemptNo === 1,
+        };
+        if (typeof window !== 'undefined') {
+            window.__FUNDILE_LAST_HINT_TELEMETRY__ = hintTelemetry;
+        }
+        const payloadWithTelemetry =
+            userAnswer && typeof userAnswer === 'object' && !Array.isArray(userAnswer)
+                ? { ...userAnswer, hint_telemetry: hintTelemetry }
+                : userAnswer;
         let evalResult = null;
         if (onCheck) {
-            evalResult = await onCheck(userAnswer);
+            evalResult = await onCheck(payloadWithTelemetry, hintTelemetry);
+
+            // Practice Mode 1-Retry with Hint State Machine (MV-10)
+            if (progressionMode === 'practice' && attemptNo === 1 && !practiceRetryMode) {
+                const rawScore = typeof evalResult?.score === 'number'
+                    ? evalResult.score
+                    : (typeof result?.score === 'number' ? result.score : null);
+                const rawTotal = evalResult?.max_score ?? evalResult?.total ?? result?.max_score ?? result?.total ?? question?.marks ?? 10;
+                const isFail = evalResult?.is_correct === false || (rawScore !== null && rawTotal > 0 && (rawScore / rawTotal) < 0.6);
+
+                if (isFail) {
+                    setPracticeRetryMode(true);
+                    setAttemptNo(2);
+                    setIsChecked(false);
+                    setShowHints(true);
+                    setActiveHintTier(1);
+                    setTiersViewed([1, 2]); // Tiers 1 and 2 unlocked for guided retry
+                    return evalResult;
+                }
+            }
+
             setIsChecked(true);
+            setPracticeRetryMode(false);
+            if (progressionMode === 'practice' && hintTelemetry.is_unassisted_success) {
+                setUnassistedPracticeWins((prev) => prev + 1);
+            }
+            // Auto-expand worked memo & Key Takeaway immediately when learner misses marks (< 100%)
+            const finalEarned = Number(
+                typeof evalResult?.earned_marks === 'number'
+                    ? evalResult.earned_marks
+                    : (typeof evalResult?.score === 'number' ? evalResult.score : (evalResult?.is_correct ? (evalResult?.total ?? question?.marks ?? 1) : 0))
+            );
+            const finalMax = Number(evalResult?.max_marks ?? evalResult?.max_score ?? evalResult?.total ?? question?.marks ?? 1);
+            const achievedFullMarks = (finalMax > 0 && finalEarned >= finalMax) || (evalResult?.is_correct === true && finalEarned >= finalMax);
+            if (!achievedFullMarks && !forceShowMemo) {
+                setShowFullMemo(true);
+            }
         }
         // If in diagnostic mode, calibrate baseline across 3-question cluster
         if (isDiagnosticRequired) {
@@ -773,12 +400,54 @@ export default function UniversalWorkspace({
         setProgressionMode(nextMode);
     };
 
-    // Extract deterministic 3-tier hints
+    // Extract deterministic 3-tier hints (Strict Rule 3 & Hint Spec §5: never fall back to explanation/worked_solution)
     const rawHints = question?.hints;
+    const defaultHints = {
+        tier_1: 'Carefully inspect the parameters given in the question and identify what is being asked.',
+        tier_2: 'Identify the governing formula, theorem, or curriculum classification rule that applies.',
+        tier_3: 'Set up the first step using the given values and eliminate options that contradict the governing principle.'
+    };
+
+    const sanitizeHint = (hintText, tierNum, fallbackText) => {
+        if (!hintText || typeof hintText !== 'string' || hintText.trim().length < 12) {
+            return fallbackText;
+        }
+        const clean = hintText.trim();
+        const expl = String(question?.explanation || '').trim();
+        const worked = String(question?.worked_solution || '').trim();
+        const ans = String(question?.correct_answer || question?.answer || '').trim();
+
+        // Contamination check 1: identical to explanation or worked solution
+        if ((expl && clean === expl) || (worked && clean === worked)) {
+            return fallbackText;
+        }
+        // Contamination check 2: for tier 1 and tier 2, direct answer leaks
+        if (ans && ans.length >= 3 && tierNum < 3 && clean.toLowerCase().includes(ans.toLowerCase())) {
+            return fallbackText;
+        }
+        // Contamination check 3: "Select <answer>" spoiler
+        if (/^(?:select|choose|pick|the correct (?:answer|option) is)\b/i.test(clean)) {
+            return fallbackText;
+        }
+        return clean;
+    };
+
     const hints = {
-        tier_1: (typeof rawHints === 'object' && rawHints?.tier_1) || rawHints?.[0] || 'Carefully inspect the parameters given in the question and identify the required formula or accounting columns.',
-        tier_2: (typeof rawHints === 'object' && rawHints?.tier_2) || rawHints?.[1] || question?.explanation || 'Apply standard procedural steps: isolate the unknowns and check directional signs or contra accounts.',
-        tier_3: (typeof rawHints === 'object' && rawHints?.tier_3) || rawHints?.[2] || question?.worked_solution || 'Refer to the memo calculation to verify your step.'
+        tier_1: sanitizeHint(
+            (typeof rawHints === 'object' && rawHints?.tier_1) || rawHints?.[0],
+            1,
+            defaultHints.tier_1
+        ),
+        tier_2: sanitizeHint(
+            (typeof rawHints === 'object' && rawHints?.tier_2) || rawHints?.[1],
+            2,
+            defaultHints.tier_2
+        ),
+        tier_3: sanitizeHint(
+            (typeof rawHints === 'object' && rawHints?.tier_3) || rawHints?.[2],
+            3,
+            defaultHints.tier_3
+        )
     };
 
     // Determine cognitive modality from question payload or subject domain
@@ -884,48 +553,102 @@ export default function UniversalWorkspace({
     const promptText = question?.prompt || question?.question || question?.question_text || question?.instruction || question?.prompt_latex || '';
 
     const isExamReady = currentFormative >= 80;
+    const isExamMode = progressionMode === 'assessment';
+    const humanizedSubskill = formatHumanSubskill(question?.subskill);
+    const totalProgressDots = isDiagnosticRequired ? 3 : 5;
+    const activeProgressDot = isDiagnosticRequired
+        ? diagnosticIndex
+        : ((sessionQuestionCount - 1) % 5) + 1;
+
+    const handleTrySimilarVariant = () => {
+        const activeSubskill = question?.subskill || question?.archetype || question?.subskill_id || null;
+        const previousSeed = question?.seed ?? null;
+        const baseSeed = typeof previousSeed === 'number' && Number.isFinite(previousSeed) ? previousSeed : 101;
+        const nextSeed = baseSeed + 23 + (Date.now() % 89) + 1;
+        if (onNext) {
+            setIsChecked(false);
+            setIsComparing(false);
+            setShowHints(false);
+            setShowFullMemo(false);
+            setSessionQuestionCount((c) => c + 1);
+            onNext({
+                stage: progressionMode,
+                subskill: activeSubskill || undefined,
+                seed: nextSeed,
+                excludeSeed: previousSeed,
+            });
+        }
+    };
 
     return (
-        <div className={isEmbedded ? "w-full h-full relative font-sans" : "min-h-screen bg-slate-50 relative font-sans"}>
+        <div className={isEmbedded ? "w-full max-w-full overflow-x-clip h-full relative font-sans" : "min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 relative font-sans"}>
             
-            {/* ── UNIFIED 1-LINE WORKSPACE HEADER (Prominent Question & Answer Layout) ── */}
-            <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs rounded-xl border border-slate-200/90 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5 shadow-xs text-xs font-sans">
+            {/* ── UNIFIED DISTRACTION-FREE WORKSPACE HEADER ── */}
+            <div className={`sticky top-0 z-30 backdrop-blur-xs rounded-xl border px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5 shadow-xs text-xs font-sans transition-colors ${
+                isExamMode
+                    ? 'bg-slate-900 border-slate-800 text-white'
+                    : 'bg-white/95 border-slate-200/90 text-slate-900'
+            }`}>
                 
-                {/* Left: Studio Navigation & Topic Scope Selector */}
+                {/* Left: Subjects Return & Humanized Curriculum Breadcrumb */}
                 <div className="flex items-center gap-2 min-w-0">
                     {onBack && (
                         <button
                             type="button"
                             data-testid="tab-desk"
                             onClick={onBack}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[#13519C] hover:text-[#0F4280] transition font-bold text-xs cursor-pointer shrink-0"
-                            title="Return to Self-Paced Studio"
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border transition font-bold text-xs cursor-pointer shrink-0 ${
+                                isExamMode
+                                    ? 'border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-100'
+                                    : 'border-slate-200 bg-slate-50 hover:bg-blue-50 text-[#13519C] hover:border-[#13519C]/40'
+                            }`}
+                            title="Return to Subject Hub"
                         >
                             <ChevronLeft className="w-3.5 h-3.5" />
-                            <span>Studio</span>
+                            <span>Subjects</span>
                         </button>
                     )}
+
+                    <span className={`hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 ${
+                        isExamMode
+                            ? 'bg-slate-800 text-slate-200 border border-slate-700'
+                            : 'bg-blue-50 text-[#13519C] border border-blue-200/70'
+                    }`}>
+                        Grade {grade || 10} · {subjectTitle}
+                    </span>
 
                     <button
                         type="button"
                         data-testid="btn-topic-scope"
                         onClick={() => setShowTopicModal(true)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 hover:border-[#13519C] bg-white hover:bg-blue-50/60 text-slate-900 transition cursor-pointer font-bold truncate max-w-[220px] sm:max-w-xs text-xs"
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border transition cursor-pointer font-bold truncate max-w-[210px] sm:max-w-xs text-xs ${
+                            isExamMode
+                                ? 'border-slate-700 bg-slate-800 hover:bg-slate-700 text-white'
+                                : 'border-slate-200 hover:border-[#13519C] bg-white hover:bg-blue-50/60 text-slate-900'
+                        }`}
                         title="Click to Change Topic or Scope"
                     >
                         <span className="truncate">{topic || 'Problem Solving'}</span>
-                        <ChevronDown className="w-3 h-3 text-slate-500 shrink-0" />
+                        <ChevronDown className={`w-3 h-3 shrink-0 ${isExamMode ? 'text-slate-300' : 'text-slate-500'}`} />
                     </button>
 
                     {question?.subskill && (
-                        <span data-testid="badge-subskill-header" className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300 font-mono text-[10px] font-medium truncate max-w-[180px]">
-                            {question.subskill}
+                        <span
+                            data-testid="badge-subskill-header"
+                            title={question.subskill}
+                            className={`hidden xl:inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-semibold truncate max-w-[200px] ${
+                                isExamMode
+                                    ? 'bg-slate-800 text-slate-300 border-slate-700'
+                                    : 'bg-slate-100 text-slate-600 border-slate-200'
+                            }`}
+                        >
+                            {humanizedSubskill || question.subskill}
                         </span>
                     )}
 
                     {showFullMemo && (
-                        <span data-testid="badge-memo-unlocked-header" className="px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[10px] font-bold shadow-2xs flex items-center gap-1 shrink-0 animate-in fade-in">
-                            <span>📖 Memo Unlocked</span>
+                        <span data-testid="badge-memo-unlocked-header" className="px-2 py-0.5 rounded-full bg-[#13519C] text-white font-mono text-[10px] font-bold shadow-2xs flex items-center gap-1 shrink-0 animate-in fade-in">
+                            <span>📖 Memo Open</span>
                         </span>
                     )}
 
@@ -948,17 +671,23 @@ export default function UniversalWorkspace({
                 </div>
 
                 {/* Center: Progression Mode Switcher (0. Diag, 1. Scaffold, 2. Practice, 3. Exam) */}
-                <div className={`flex items-center gap-1 p-0.5 bg-slate-100 rounded-lg border border-slate-200 text-[11px] font-bold shadow-2xs ${isGenerating ? 'opacity-70 pointer-events-none' : ''}`}>
+                <div className={`flex items-center gap-1 p-0.5 rounded-lg border text-[11px] font-bold shadow-2xs max-w-full overflow-x-auto ${
+                    isExamMode
+                        ? 'bg-slate-800 border-slate-700'
+                        : 'bg-slate-100 border-slate-200'
+                } ${isGenerating ? 'opacity-70 pointer-events-none' : ''}`}>
                     <button
                         type="button"
                         disabled={isGenerating}
                         data-testid="btn-mode-diagnostic"
                         onClick={() => handleModeSwitch('diagnostic')}
-                        className={`px-2 py-0.5 rounded-md transition cursor-pointer flex items-center gap-1 ${
+                        className={`px-2 py-0.5 rounded-md transition cursor-pointer flex items-center gap-1 shrink-0 ${
                             progressionMode === 'diagnostic'
                                 ? 'bg-[#13519C] text-white shadow-2xs'
                                 : isDiagnosticRequired
                                 ? 'bg-amber-100 text-amber-900'
+                                : isExamMode
+                                ? 'text-slate-300 hover:text-white'
                                 : 'text-slate-600 hover:text-slate-900'
                         }`}
                         title="Diagnostic Mode"
@@ -967,7 +696,7 @@ export default function UniversalWorkspace({
                         {isDiagnosticRequired ? (
                             <span className="text-[8px] bg-[#FF9100] text-white px-1 rounded font-extrabold">Req</span>
                         ) : (
-                            <span className="text-emerald-600">✓</span>
+                            <span className={isExamMode ? 'text-emerald-400' : 'text-emerald-600'}>✓</span>
                         )}
                     </button>
 
@@ -975,11 +704,13 @@ export default function UniversalWorkspace({
                         type="button"
                         data-testid="btn-mode-scaffold"
                         onClick={() => handleModeSwitch('scaffold')}
-                        className={`px-2 py-0.5 rounded-md transition flex items-center gap-1 cursor-pointer ${
+                        className={`px-2 py-0.5 rounded-md transition flex items-center gap-1 cursor-pointer shrink-0 ${
                             progressionMode === 'scaffold'
                                 ? 'bg-[#13519C] text-white shadow-2xs'
                                 : isDiagnosticRequired
                                 ? 'text-slate-400 opacity-60'
+                                : isExamMode
+                                ? 'text-slate-300 hover:text-white'
                                 : 'text-slate-600 hover:text-slate-900'
                         }`}
                         title="1. Scaffold Mode: Step-by-step guidance"
@@ -992,11 +723,13 @@ export default function UniversalWorkspace({
                         type="button"
                         data-testid="btn-mode-practice"
                         onClick={() => handleModeSwitch('practice')}
-                        className={`px-2 py-0.5 rounded-md transition flex items-center gap-1 cursor-pointer ${
+                        className={`px-2 py-0.5 rounded-md transition flex items-center gap-1 cursor-pointer shrink-0 ${
                             progressionMode === 'practice'
                                 ? 'bg-[#13519C] text-white shadow-2xs'
                                 : isDiagnosticRequired
                                 ? 'text-slate-400 opacity-60'
+                                : isExamMode
+                                ? 'text-slate-300 hover:text-white'
                                 : 'text-slate-600 hover:text-slate-900'
                         }`}
                         title="2. Practice Mode: Autonomous problem solving"
@@ -1009,11 +742,13 @@ export default function UniversalWorkspace({
                         type="button"
                         data-testid="btn-mode-assessment"
                         onClick={() => handleModeSwitch('assessment')}
-                        className={`px-2 py-0.5 rounded-md transition flex items-center gap-1 cursor-pointer ${
+                        className={`px-2 py-0.5 rounded-md transition flex items-center gap-1 cursor-pointer shrink-0 ${
                             progressionMode === 'assessment'
                                 ? 'bg-rose-600 text-white shadow-2xs'
                                 : isDiagnosticRequired || currentFormative < 80
                                 ? 'text-slate-400 opacity-60'
+                                : isExamMode
+                                ? 'text-slate-300 hover:text-white'
                                 : 'text-slate-600 hover:text-slate-900'
                         }`}
                         title="3. Exam Mode: Timed formal assessment"
@@ -1024,7 +759,7 @@ export default function UniversalWorkspace({
                 </div>
 
                 {/* Right: Marks, Mastery & Hints Toggle / Timer */}
-                <div className="flex items-center gap-2.5 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 max-w-full">
                     {progressionMode === 'assessment' ? (
                         <div data-testid="exam-timer-display" className="flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-bold font-mono text-xs">
                             <Clock className="w-3 h-3 text-rose-600 animate-pulse" />
@@ -1035,7 +770,15 @@ export default function UniversalWorkspace({
                             <button
                                 type="button"
                                 data-testid="btn-toggle-hints"
-                                onClick={() => setShowHints(!showHints)}
+                                onClick={() => {
+                                    if (progressionMode === 'practice' && attemptNo === 1 && !practiceRetryMode && !isChecked && !result) {
+                                        setGateNotice("Practice Mode is unassisted on Attempt 1. Hints unlock if a guided retry is needed.");
+                                        setTimeout(() => setGateNotice(null), 4000);
+                                        return;
+                                    }
+                                    const nextOpen = !showHints;
+                                    setShowHints(nextOpen);
+                                }}
                                 className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                                     showHints
                                         ? 'bg-[#FF9100] text-white shadow-2xs'
@@ -1077,11 +820,16 @@ export default function UniversalWorkspace({
                         </span>
                     )}
 
-                    {progressionMode !== 'assessment' && (
+                    {(progressionMode === 'scaffold' || (progressionMode === 'practice' && (isChecked || Boolean(result)))) && (
                         <button
                             type="button"
                             data-testid="btn-top-simulearn"
-                            onClick={() => setShowSimuLearn(true)}
+                            onClick={() => {
+                                if (!isChecked && !result) {
+                                    setSimulearnOpenedPreSubmit(true);
+                                }
+                                setShowSimuLearn(true);
+                            }}
                             className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold transition cursor-pointer bg-purple-50 text-purple-900 border border-purple-200 hover:bg-purple-100 shadow-2xs"
                             title="Watch SimuLearn Step-by-Step Interactive Process Replay"
                         >
@@ -1118,6 +866,37 @@ export default function UniversalWorkspace({
                 </div>
             )}
 
+            {/* ── SIMULEARN FRESH-VARIANT RETRY BANNER (PED-4) ── */}
+            {pendingSimuLearnRetry && !isChecked && !result && (
+                <div data-testid="banner-simulearn-fresh-variant" className="mt-2 px-4 py-2 bg-indigo-50 border border-indigo-200 rounded-xl flex items-center justify-between text-xs text-indigo-900 shadow-2xs">
+                    <span className="font-semibold">
+                        Fresh variant loaded for <code className="font-mono text-[11px] bg-white px-1.5 py-0.5 rounded border border-indigo-200">{pendingSimuLearnRetry.subskill}</code> — solve unassisted to prove mastery.
+                    </span>
+                    <button
+                        type="button"
+                        onClick={() => setPendingSimuLearnRetry(null)}
+                        className="text-indigo-700 hover:text-indigo-900 font-bold cursor-pointer text-xs ml-2"
+                    >
+                        Dismiss
+                    </button>
+                </div>
+            )}
+
+            {/* ── PRACTICE MODE 1-RETRY GUIDED REPAIR BANNER (MV-10) ── */}
+            {practiceRetryMode && (
+                <div data-testid="banner-practice-retry" className="mt-2 px-4 py-2.5 bg-amber-50 border border-amber-300 rounded-xl flex items-center justify-between text-xs text-amber-900 shadow-2xs animate-in fade-in">
+                    <div className="flex items-center gap-2">
+                        <RotateCcw className="w-4 h-4 text-amber-600 shrink-0" />
+                        <span className="font-semibold">
+                            Not quite right on Attempt 1 — Review Hint Tier 1/2 below and try 1 Guided Retry before viewing the Memorandum.
+                        </span>
+                    </div>
+                    <span className="text-[10px] uppercase font-bold bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded font-mono">
+                        Attempt 2 of 2
+                    </span>
+                </div>
+            )}
+
             {/* ── 3-TIER PRE-BAKED HINTS DRAWER (Scaffold & Practice Mode) ── */}
             {showHints && progressionMode !== 'assessment' && progressionMode !== 'diagnostic' && (
                 <div className="mt-2 px-4 py-3 bg-amber-50/80 border border-amber-300 rounded-xl space-y-2 text-xs font-sans animate-in fade-in">
@@ -1131,21 +910,38 @@ export default function UniversalWorkspace({
                             </span>
                         </div>
                         <div className="flex gap-1 bg-white p-0.5 rounded-lg border border-amber-200 text-[10px] font-bold shadow-2xs">
-                            {[1, 2, 3].map((tier) => (
-                                <button
-                                    key={tier}
-                                    type="button"
-                                    data-testid={`btn-hint-tier-${tier}`}
-                                    onClick={() => setActiveHintTier(tier)}
-                                    className={`px-2.5 py-0.5 rounded transition cursor-pointer ${
-                                        activeHintTier === tier
-                                            ? 'bg-[#13519C] text-white font-bold'
-                                            : 'text-slate-600 hover:text-slate-900'
-                                    }`}
-                                >
-                                    Tier {tier}: {tier === 1 ? 'Nudge' : tier === 2 ? 'Rule' : 'Worked Step'}
-                                </button>
-                            ))}
+                            {[1, 2, 3].map((tier) => {
+                                const isLocked =
+                                    progressionMode === 'scaffold'
+                                        ? (tier === 2 && !tiersViewed.includes(1)) || (tier === 3 && !tiersViewed.includes(2))
+                                        : (progressionMode === 'practice' && practiceRetryMode && tier === 3);
+
+                                return (
+                                    <button
+                                        key={tier}
+                                        type="button"
+                                        data-testid={`btn-hint-tier-${tier}`}
+                                        disabled={isLocked}
+                                        onClick={() => {
+                                            if (isLocked) return;
+                                            setActiveHintTier(tier);
+                                            if (!isChecked && !result) {
+                                                setTiersViewed((prev) => (prev.includes(tier) ? prev : [...prev, tier]));
+                                            }
+                                        }}
+                                        className={`px-2.5 py-0.5 rounded transition ${
+                                            isLocked
+                                                ? 'opacity-40 cursor-not-allowed bg-slate-100 text-slate-400'
+                                                : activeHintTier === tier
+                                                ? 'bg-[#13519C] text-white font-bold cursor-pointer'
+                                                : 'text-slate-600 hover:text-slate-900 cursor-pointer'
+                                        }`}
+                                        title={isLocked ? `Complete Tier ${tier - 1} first to unlock Tier ${tier}` : `View Hint Tier ${tier}`}
+                                    >
+                                        {isLocked ? '🔒 ' : ''}Tier {tier}: {tier === 1 ? 'Nudge' : tier === 2 ? 'Rule' : 'Worked Step'}
+                                    </button>
+                                );
+                            })}
                         </div>
                     </div>
 
@@ -1165,17 +961,24 @@ export default function UniversalWorkspace({
                                 <strong className="text-amber-800 font-bold">Tier 3 (Worked Step Calculation):</strong> {hints.tier_3}
                             </div>
                         )}
-                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-200/60 mt-2 text-[11px]">
-                            <span className="text-slate-600 font-medium">Stuck on this concept? Watch step-by-step vector replay:</span>
-                            <button
-                                type="button"
-                                data-testid="btn-launch-simulearn"
-                                onClick={() => setShowSimuLearn(true)}
-                                className="text-indigo-700 hover:text-indigo-900 font-bold flex items-center gap-1 cursor-pointer bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded shadow-2xs"
-                            >
-                                ▶ Watch SimuLearn Worked Solution
-                            </button>
-                        </div>
+                        {(progressionMode === 'scaffold' || (progressionMode === 'practice' && (isChecked || Boolean(result)))) && (
+                            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-200/60 mt-2 text-[11px]">
+                                <span className="text-slate-600 font-medium">Stuck on this concept? Watch step-by-step vector replay:</span>
+                                <button
+                                    type="button"
+                                    data-testid="btn-launch-simulearn"
+                                    onClick={() => {
+                                        if (!isChecked && !result) {
+                                            setSimulearnOpenedPreSubmit(true);
+                                        }
+                                        setShowSimuLearn(true);
+                                    }}
+                                    className="text-indigo-700 hover:text-indigo-900 font-bold flex items-center gap-1 cursor-pointer bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded shadow-2xs"
+                                >
+                                    ▶ Watch SimuLearn Worked Solution
+                                </button>
+                            </div>
+                        )}
                     </div>
                 </div>
             )}
@@ -1213,19 +1016,42 @@ export default function UniversalWorkspace({
                 </div>
             )}
 
-            {/* ── MAIN QUESTION WORKSPACE (Front and Center Prominence — Paper Folio Surface) ── */}
-            <div className="mt-3 w-full space-y-4">
+            {/* ── MAIN QUESTION WORKSPACE (Mode-Adaptive Canvas: Paper-Light Studio vs Formal Exam Paper) ── */}
+            <div className="mt-3 w-full max-w-5xl mx-auto space-y-4">
                 <div 
                     data-testid="question-surface"
                     data-question-id={question?.id || ''}
                     data-modality={modality}
+                    data-canvas-register={isExamMode ? 'exam_paper' : 'paper_light_studio'}
                     data-source={question?.source || (question ? 'deterministic_generator' : 'none')}
-                    className="rounded-2xl border border-[#EAE5DC] bg-[#FAF8F3] p-4 sm:p-6 space-y-4 shadow-xs font-sans text-[#1E2022]"
+                    className={
+                        isExamMode
+                            ? 'rounded-xl border-2 border-slate-300 bg-white p-4 sm:p-6 space-y-4 shadow-sm font-sans text-slate-900'
+                            : 'rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-6 space-y-5 shadow-xs font-sans text-slate-900'
+                    }
                 >
+
+                        {/* Formal Exam-Paper Header Strip (Stage 3 Assessment Only) */}
+                        {isExamMode && (
+                            <div
+                                data-testid="exam-paper-register-header"
+                                className="pb-3 border-b-2 border-slate-900 flex flex-wrap items-center justify-between gap-2 text-xs font-mono uppercase tracking-wider text-slate-900"
+                            >
+                                <div className="font-extrabold">
+                                    FORMAL TIMED ASSESSMENT • GRADE {grade || 10} {subjectTitle}
+                                </div>
+                                <div className="flex items-center gap-3 font-bold">
+                                    <span>QUESTION {sessionQuestionCount}</span>
+                                    <span className="px-2 py-0.5 border border-slate-900 text-slate-900">
+                                        [{question?.marks || 6} MARKS]
+                                    </span>
+                                </div>
+                            </div>
+                        )}
 
                         {/* Question Prompt */}
                         {isGenerating ? (
-                            <div className="rounded-xl border border-blue-200 bg-blue-50 px-6 py-8 flex flex-col items-center justify-center text-center space-y-3">
+                            <div className="rounded-xl border border-blue-200 bg-blue-50/70 px-6 py-10 flex flex-col items-center justify-center text-center space-y-3">
                                 <Loader2 className="w-8 h-8 text-[#13519C] animate-spin" />
                                 <p className="text-sm font-semibold text-slate-900">Generating authentic question...</p>
                                 <p className="text-xs text-slate-600">Deterministic values calibrated to your mastery level.</p>
@@ -1235,12 +1061,60 @@ export default function UniversalWorkspace({
                                 {generationError}
                             </div>
                         ) : (
-                            <div data-testid="question-card" className="rounded-xl border border-[#EAE5DC] bg-[#FAF8F3] p-4 sm:p-5 shadow-2xs font-sans transition-all space-y-3 text-[#1E2022]">
-                                <div className="pb-2 border-b border-[#EAE5DC]">
-                                    <span className="text-xs font-bold text-[#1E2022] uppercase tracking-wider font-mono">
-                                        Question
-                                    </span>
-                                </div>
+                            <div
+                                data-testid="question-card"
+                                className={
+                                    isExamMode
+                                        ? 'p-1 sm:p-2 space-y-3 font-sans text-slate-900'
+                                        : 'p-1 sm:p-2 space-y-3.5 font-sans text-slate-900'
+                                }
+                            >
+                                {!isExamMode && (
+                                    <div className="pb-2.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                                        <div className="flex items-center gap-2">
+                                            <span className="w-6 h-6 rounded-full bg-[#13519C] text-white inline-flex items-center justify-center text-xs font-extrabold shadow-2xs">
+                                                ?
+                                            </span>
+                                            <span className="text-sm font-bold text-[#13519C] tracking-tight" style={{ fontFamily: 'Afacad, sans-serif' }}>
+                                                Question
+                                            </span>
+                                            {isDiagnosticRequired && (
+                                                <span className="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+                                                    Diagnostic Baseline • Hints Locked
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <div className="flex items-center gap-3">
+                                            {/* Clean Session Progress Dots */}
+                                            <div className="hidden sm:flex items-center gap-1.5" aria-label={`Question ${activeProgressDot} of ${totalProgressDots}`}>
+                                                <span className="text-[11px] font-semibold text-slate-500 mr-1">
+                                                    {isDiagnosticRequired ? `Step ${diagnosticIndex} of 3` : `Item ${sessionQuestionCount}`}
+                                                </span>
+                                                {Array.from({ length: totalProgressDots }).map((_, dotIdx) => {
+                                                    const dotNum = dotIdx + 1;
+                                                    const isCurrent = dotNum === activeProgressDot;
+                                                    const isDone = dotNum < activeProgressDot;
+                                                    return (
+                                                        <span
+                                                            key={dotIdx}
+                                                            className={`h-2 rounded-full transition-all ${
+                                                                isCurrent
+                                                                    ? 'w-4 bg-[#13519C]'
+                                                                    : isDone
+                                                                    ? 'w-2 bg-emerald-500'
+                                                                    : 'w-2 bg-slate-200'
+                                                            }`}
+                                                        />
+                                                    );
+                                                })}
+                                            </div>
+                                            <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-mono text-[11px] font-bold">
+                                                [{question?.marks || 6} Mark{(question?.marks || 6) === 1 ? '' : 's'}]
+                                            </span>
+                                        </div>
+                                    </div>
+                                )}
 
                                 {renderFormattedPrompt(promptText)}
 
@@ -1367,48 +1241,62 @@ export default function UniversalWorkspace({
                                     </div>
                                 )}
 
-                                {Array.isArray(question?.guidelines) && question.guidelines.length > 0 && (
-                                    <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-2 mt-3 font-sans shadow-2xs">
-                                        <div className="flex items-center justify-between">
-                                            <div className="flex items-center gap-2">
-                                                <span className="w-5 h-5 rounded-md bg-[#13519C]/10 text-[#13519C] flex items-center justify-center text-xs font-bold font-mono">
-                                                    📋
-                                                </span>
-                                                <span className="text-xs font-bold text-slate-800 uppercase tracking-wide font-sans">
-                                                    Exam Guidelines &amp; Criteria
-                                                </span>
-                                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-[#13519C] font-mono">
-                                                    {question.guidelines.length} {question.guidelines.length === 1 ? 'rule' : 'rules'}
-                                                </span>
+                                {(() => {
+                                    const rawGuidelines = Array.isArray(question?.guidelines) ? question.guidelines : [];
+                                    const ansNorm = String(question?.correct_answer || question?.answer || question?.expected_answer || '').trim().toLowerCase();
+                                    const safeGuidelines = (isChecked || Boolean(result))
+                                        ? rawGuidelines
+                                        : rawGuidelines.filter((g) => {
+                                              const gStr = String(g || '').trim();
+                                              if (!gStr) return false;
+                                              if (gStr.includes('=')) return false;
+                                              if (ansNorm && ansNorm.length >= 4 && gStr.toLowerCase().includes(ansNorm)) return false;
+                                              return true;
+                                          });
+                                    if (safeGuidelines.length === 0) return null;
+                                    return (
+                                        <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-2 mt-3 font-sans shadow-2xs">
+                                            <div className="flex items-center justify-between">
+                                                <div className="flex items-center gap-2">
+                                                    <span className="w-5 h-5 rounded-md bg-[#13519C]/10 text-[#13519C] flex items-center justify-center text-xs font-bold font-mono">
+                                                        📋
+                                                    </span>
+                                                    <span className="text-xs font-bold text-slate-800 uppercase tracking-wide font-sans">
+                                                        Exam Guidelines &amp; Criteria
+                                                    </span>
+                                                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-[#13519C] font-mono">
+                                                        {safeGuidelines.length} {safeGuidelines.length === 1 ? 'rule' : 'rules'}
+                                                    </span>
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    data-testid="btn-toggle-guidelines"
+                                                    onClick={() => setShowGuidelines((prev) => !prev)}
+                                                    className="text-xs font-semibold text-[#13519C] hover:underline cursor-pointer flex items-center gap-1 font-sans"
+                                                >
+                                                    {showGuidelines ? (
+                                                        <>Hide Criteria <ChevronUp className="w-3.5 h-3.5" /></>
+                                                    ) : (
+                                                        <>View Criteria <ChevronDown className="w-3.5 h-3.5" /></>
+                                                    )}
+                                                </button>
                                             </div>
-                                            <button
-                                                type="button"
-                                                data-testid="btn-toggle-guidelines"
-                                                onClick={() => setShowGuidelines((prev) => !prev)}
-                                                className="text-xs font-semibold text-[#13519C] hover:underline cursor-pointer flex items-center gap-1 font-sans"
-                                            >
-                                                {showGuidelines ? (
-                                                    <>Hide Criteria <ChevronUp className="w-3.5 h-3.5" /></>
-                                                ) : (
-                                                    <>View Criteria <ChevronDown className="w-3.5 h-3.5" /></>
-                                                )}
-                                            </button>
-                                        </div>
 
-                                        {showGuidelines && (
-                                            <div className="pt-2 border-t border-slate-200/60 grid sm:grid-cols-2 gap-2 text-xs text-slate-700">
-                                                {question.guidelines.map((guideline, gIdx) => (
-                                                    <div key={gIdx} className="flex items-start gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/60 shadow-2xs">
-                                                        <CheckSquare className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                                                        <span className="leading-snug flex-1">
-                                                            <MathText text={guideline} />
-                                                        </span>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
+                                            {showGuidelines && (
+                                                <div className="pt-2 border-t border-slate-200/60 grid sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                                                    {safeGuidelines.map((guideline, gIdx) => (
+                                                        <div key={gIdx} className="flex items-start gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/60 shadow-2xs">
+                                                            <CheckSquare className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                                                            <span className="leading-snug flex-1">
+                                                                <MathText text={guideline} />
+                                                            </span>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })()}
                             </div>
                         )}
 
@@ -1538,56 +1426,28 @@ export default function UniversalWorkspace({
                                         showDynamicScaffold={showHints}
                                         onToggleScaffold={() => setShowHints((prev) => !prev)}
                                         hideStimulusDiagram={true}
+                                        hideResultBanner={true}
                                     />
                                 )}
 
-                                {/* Verified Consequential Marks Banner */}
-                                {(isChecked || Boolean(result)) && (
-                                    <div data-testid="banner-marks-awarded" className="p-3 bg-emerald-50 border border-emerald-300 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-900 shadow-2xs animate-in fade-in">
-                                        <div className="flex items-center gap-2">
-                                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                                            <span>
-                                                {result?.score ?? question?.marks ?? 6} / {result?.total ?? question?.marks ?? 6} Marks Awarded • Schema Verified: {result?.feedback || 'Net calculation and entry extracted accurately.'}
-                                            </span>
-                                        </div>
-                                        <div className="flex items-center gap-2">
-                                            {remedialRepaired ? (
-                                                <div data-testid="badge-remedial-repaired" className="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold flex items-center gap-1 font-mono">
-                                                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                                                    <span>Concept Repaired</span>
-                                                </div>
-                                            ) : (
-                                                (progressionMode === 'assessment' && (isChecked || Boolean(result)) && ((result?.score ?? 0) < (result?.total ?? result?.max_score ?? question?.marks ?? 6))) && (
-                                                    <button
-                                                        type="button"
-                                                        data-testid="btn-open-triage-modal"
-                                                        onClick={() => setShowTriageModal(true)}
-                                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-2xs transition cursor-pointer"
-                                                        title="Launch 5-min cognitive triage and repair for missed marks"
-                                                    >
-                                                        <Sparkles className="w-3.5 h-3.5" />
-                                                        <span>5-Min Triage &amp; Repair</span>
-                                                    </button>
-                                                )
-                                            )}
-
-                                            {Boolean(question) && (
-                                                <button
-                                                    type="button"
-                                                    data-testid="btn-view-full-memo"
-                                                    onClick={() => setShowFullMemo((prev) => !prev)}
-                                                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                                                        showFullMemo
-                                                            ? 'bg-blue-600 text-white shadow-2xs'
-                                                            : 'bg-white text-[#13519C] border border-[#13519C]/40 hover:bg-blue-50'
-                                                    }`}
-                                                >
-                                                    <span>{showFullMemo ? 'Hide Solution Memo' : '📖 View Memorandum'}</span>
-                                                </button>
-                                            )}
-                                        </div>
-                                    </div>
-                                )}
+                                {/* 3-State Verdict, Side-by-Side Comparison, Part-Mark Breakdown & Smart Memo */}
+                                <WorkspaceVerdictAndMemo
+                                    question={question}
+                                    result={result}
+                                    isChecked={isChecked}
+                                    practiceRetryMode={practiceRetryMode}
+                                    progressionMode={progressionMode}
+                                    modality={modality}
+                                    lastSubmittedAnswer={lastSubmittedAnswer}
+                                    studentFirstName={resolvedFirstName}
+                                    hints={hints}
+                                    showFullMemo={showFullMemo}
+                                    onToggleMemo={() => setShowFullMemo((prev) => !prev)}
+                                    remedialRepaired={remedialRepaired}
+                                    onOpenTriageModal={() => setShowTriageModal(true)}
+                                    onOpenSimuLearn={() => setShowSimuLearn(true)}
+                                    onTrySimilarVariant={onNext ? handleTrySimilarVariant : null}
+                                />
 
                                 {/* 🎯 Diagnostic Calibration Complete Milestone Card */}
                                 {diagnosticDebrief && (
@@ -1645,7 +1505,7 @@ export default function UniversalWorkspace({
                                 )}
 
                                 {/* 🎓 Exam Mode Unlocked Milestone Card (Optional Switching in Practice Mode) */}
-                                {progressionMode === 'practice' && currentFormative >= 80 && !examUnlockedDismissed && (
+                                {progressionMode === 'practice' && (currentFormative >= 80 || unassistedPracticeWins >= 2) && !examUnlockedDismissed && (
                                     <div data-testid="banner-exam-unlocked" className="p-4 sm:p-5 rounded-xl border border-rose-300 bg-rose-50/90 text-rose-950 shadow-xs space-y-3 animate-in fade-in">
                                         <div className="flex items-start justify-between gap-3">
                                             <div className="flex items-center gap-2.5">
@@ -1698,27 +1558,6 @@ export default function UniversalWorkspace({
                                     </div>
                                 )}
 
-                                {/* Full Memorandum Panel */}
-                                {showFullMemo && (
-                                    <div data-testid="panel-full-memo" className="p-4 rounded-xl border border-blue-200 bg-blue-50/70 space-y-2 text-xs text-slate-800 font-sans shadow-2xs animate-in fade-in">
-                                        <div className="flex items-center justify-between pb-1.5 border-b border-blue-200">
-                                            <span className="font-bold text-[#13519C] uppercase tracking-wider flex items-center gap-1.5">
-                                                📖 Official Marking Memorandum &amp; Worked Solution
-                                            </span>
-                                            <button
-                                                type="button"
-                                                onClick={() => setShowFullMemo(false)}
-                                                className="text-slate-400 hover:text-slate-600 font-bold cursor-pointer"
-                                            >
-                                                ✕
-                                            </button>
-                                        </div>
-                                        <div className="leading-relaxed">
-                                            {renderFormattedPrompt(extractMemorandumContent(question))}
-                                        </div>
-                                    </div>
-                                )}
-
                                 {/* Interactive Action Footer */}
                                 <div className="border-t border-slate-100 pt-3 flex flex-wrap items-center justify-between gap-3">
                                     <div>
@@ -1747,6 +1586,7 @@ export default function UniversalWorkspace({
                                                  setIsComparing(false);
                                                  setShowHints(false);
                                                  setShowFullMemo(false);
+                                                 setSessionQuestionCount((c) => c + 1);
                                                  if (diagnosticDebrief) {
                                                      handleProceedFromDiagnostic(diagnosticDebrief.targetMode);
                                                      return;
@@ -1758,14 +1598,14 @@ export default function UniversalWorkspace({
                                                  }
                                                  onNext({ stage: nextStage, diagnosticStep: nextDiagStep });
                                             }}
-                                            className="ml-auto flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold bg-[#FF9100] text-white hover:bg-amber-600 transition shadow-xs cursor-pointer active:scale-98"
+                                            className="ml-auto flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#FF9100] text-[#0B2545] hover:bg-amber-500 transition shadow-xs cursor-pointer active:scale-98"
                                         >
                                             <span>
                                                 {diagnosticDebrief
                                                     ? (diagnosticDebrief.targetMode === 'assessment' ? 'Launch Timed Exam ⏱️' : `Proceed to ${diagnosticDebrief.targetTitle}`)
                                                     : isDiagnosticRequired && diagnosticIndex < 3
                                                     ? `Next Diagnostic Item (${diagnosticIndex + 1} of 3)`
-                                                    : 'Next Problem'}
+                                                    : 'Next Question'}
                                             </span>
                                             <ArrowRight className="w-3.5 h-3.5" />
                                         </button>
@@ -1812,7 +1652,36 @@ export default function UniversalWorkspace({
                         grade={grade}
                         topic={topic}
                         onClose={() => setShowSimuLearn(false)}
-                        onComplete={() => setShowSimuLearn(false)}
+                        onComplete={() => {
+                            setShowSimuLearn(false);
+                            const activeSubskill = question?.subskill || question?.archetype || question?.subskill_id || null;
+                            const previousSeed = question?.seed ?? null;
+                            const baseSeed = typeof previousSeed === 'number' && Number.isFinite(previousSeed) ? previousSeed : 101;
+                            const nextSeed = baseSeed + 17 + (Date.now() % 89) + 1;
+                            const retryMeta = {
+                                subskill: activeSubskill,
+                                previousSeed,
+                                seed: nextSeed,
+                                simulearnRetry: true,
+                            };
+                            setPendingSimuLearnRetry(retryMeta);
+                            if (typeof window !== 'undefined') {
+                                window.__FUNDILE_LAST_SIMULEARN_RETRY__ = retryMeta;
+                            }
+                            if (onNext && activeSubskill) {
+                                setIsChecked(false);
+                                setIsComparing(false);
+                                setShowHints(false);
+                                setShowFullMemo(false);
+                                onNext({
+                                    stage: progressionMode,
+                                    subskill: activeSubskill,
+                                    seed: nextSeed,
+                                    excludeSeed: previousSeed,
+                                    simulearnRetry: true,
+                                });
+                            }
+                        }}
                     />
                 )}
             </React.Suspense>
@@ -1831,8 +1700,9 @@ export default function UniversalWorkspace({
                                 id: question?.id || 'q-eval-1',
                                 text: promptText || 'Calculations and journal entries',
                                 lostMarks: Math.max(1, (result?.total ?? question?.marks ?? 6) - (result?.score ?? 4)),
-                                misconceptionTag: question?.misconception_tags?.[0] || question?.misconception_tag || 'net_vs_gross_confusion',
+                                misconceptionTag: question?.misconception_tags?.[0] || question?.misconception_tag || 'general_procedural_error',
                                 topic: topic || 'Core Methodology',
+                                worked_solution: question?.worked_solution || question?.explanation || '',
                             }
                         ]}
                         onRemedialComplete={(repairData) => {
@@ -1857,6 +1727,7 @@ export default function UniversalWorkspace({
                 simuLearnKey={getSimuLearnKey()}
                 initialCompanionTab={sidecarCompanionTab}
                 progressionMode={progressionMode}
+                isSubmitted={isChecked || Boolean(result)}
             />
 
         </div>

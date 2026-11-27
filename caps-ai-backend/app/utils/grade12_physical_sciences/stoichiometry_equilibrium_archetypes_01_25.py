@@ -80,8 +80,8 @@ def build_01_reaction_rate_definition_and_units(rng: random.Random) -> Dict[str,
     ]
     u = rng.choice(unit_choices)
     prompt = (
-        "1. Define the term **reaction rate** according to CAPS.\n"
-        f"2. State the standard SI unit used when measuring reaction rate as the **{u['quantity']}**."
+        "1. Define the term **reaction rate** in physical chemistry.\n"
+        f"2. State the standard chemistry unit used when measuring reaction rate as the **{u['quantity']}**."
     )
     ans = f"Rate of change in concentration / amount of reactants or products per unit time; {u['unit']}"
     sample = (
@@ -326,9 +326,9 @@ def build_06_concentration_and_pressure_rate_effect(rng: random.Random) -> Dict[
     )
     ans = f"Reaction 2 has higher concentration ({_fmt_sa(c2)} mol·dm⁻³), meaning more H+ particles per unit volume. This increases the collision frequency between reacting particles, leading to more effective collisions per unit time."
     sample = (
-        f"At higher concentration ({_fmt_sa(c2)} mol·dm⁻³), there are **more reactant particles per unit volume**. "
-        "This increases the **frequency of collisions** between hydrogen ions and zinc atoms. "
-        "Consequently, there are **more effective collisions per unit time**, resulting in a higher reaction rate."
+        f"**Step 1:** At higher concentration ({_fmt_sa(c2)} mol·dm⁻³), there are **more reactant particles per unit volume**.\n"
+        "**Step 2:** This increases the **frequency of collisions** between hydrogen ions and zinc atoms.\n"
+        "**Step 3:** Consequently, there are **more effective collisions per unit time**, resulting in a higher reaction rate."
     )
     return _pillars(
         qid=f"ps12_eq06_{rng.randint(10000, 99999)}",
@@ -695,7 +695,7 @@ def build_14_catalytic_action_mechanism(rng: random.Random) -> Dict[str, Any]:
         {"name": "acid catalyst (H+) in esterification", "type": "homogeneous", "phase": "liquid acid in liquid alcohol and carboxylic acid"},
     ])
     prompt = (
-        "1. Define a **catalyst** according to the South African CAPS curriculum.\n"
+        "1. Define a **catalyst** in chemical kinetics.\n"
         f"2. The catalyst used as {cat['name']} operates in a **{cat['type']}** phase.\n"
         f"   Explain what is meant by a **{cat['type']} catalyst**.\n"
         "3. Does the catalyst undergo any permanent chemical change by the end of the reaction?"

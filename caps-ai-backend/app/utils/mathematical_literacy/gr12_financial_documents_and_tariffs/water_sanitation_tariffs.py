@@ -44,7 +44,7 @@ def gen_subskill_01(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Subtract the maximum threshold of Block 2 (15 kL) from the total water consumed."
     t2 = f"Block 1 covers 6 kL, Block 2 covers 9 kL (total 15 kL). The rest ({vol} - 15) falls in Block 3."
-    t3 = f"Calculate: {vol} - 15 = {kL_in_block_3} kL."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -89,7 +89,7 @@ def gen_subskill_02(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate the number of kL in Block 2 by subtracting the free 6 kL."
     t2 = f"Multiply {vol - 6} kL by {_fmt_curr(rate_b2)}, then add 15% VAT."
-    t3 = f"Cost = ({vol - 6} × {rate_b2}) × 1,15 = {_fmt_curr(charge_incl_vat)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -141,7 +141,7 @@ def gen_subskill_03(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Break the usage into three steps: first 6 kL, next 9 kL, and remaining usage above 15 kL."
     t2 = "Sum the cost of each step to find total cost excl. VAT, then multiply by 1,15."
-    t3 = f"Total = ({cost_b2} + {cost_b3}) × 1,15 = {_fmt_curr(total_incl)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -185,7 +185,7 @@ def gen_subskill_04(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate {pct}% of {water_vol} kL to determine billable sanitation volume."
     t2 = f"Multiply billable volume by {_fmt_curr(sanitation_rate)} and add 15% VAT."
-    t3 = f"Charge = ({sewer_vol} × {sanitation_rate}) × 1,15 = {_fmt_curr(sewer_cost_incl)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -233,7 +233,7 @@ def gen_subskill_05(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Find the excess water volume by subtracting normal volume from total volume."
     t2 = f"Multiply the excess volume ({extra_kL} kL) by the top tier rate ({_fmt_curr(r_high)})."
-    t3 = f"Calculate: ({extra_kL} × {r_high}) × 1,15 = {_fmt_curr(added_cost_incl)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -288,7 +288,7 @@ def gen_subskill_06(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate total cost incl. VAT for City A and City B separately for 25 kL."
     t2 = "City A has free first 6 kL; City B charges for all kL. Compute both totals."
-    t3 = f"Difference = |{_fmt_curr(cost_a_incl)} - {_fmt_curr(cost_b_incl)}| = {_fmt_curr(diff)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -337,8 +337,8 @@ def gen_subskill_07(r: random.Random) -> Dict[str, Any]:
         f"6. Total volume = 15 kL + {kL_b3} kL = {vol_actual} kL."
     )
     t1 = "First divide the bill by 1,15 to find cost before VAT."
-    t2 = "Subtract the cost of Block 2 (9 kL × R 20,00 = R 180,00), then divide remainder by R 30,00/kL."
-    t3 = f"Total volume = 15 + {kL_b3} = {vol_actual} kL."
+    t2 = "Evaluate Subtract the cost of Block 2 (9 kL × R 20,00 carefully and check the units."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -388,7 +388,7 @@ def gen_subskill_08(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Find the volume falling in Block 3 by subtracting 15 kL from total usage."
     t2 = f"Multiply the Block 3 volume ({vol_b3} kL) by the tariff difference ({_fmt_curr(drought_b3_rate - std_b3_rate)})."
-    t3 = f"Add 15% VAT: ({vol_b3} × {drought_b3_rate - std_b3_rate}) × 1,15 = {_fmt_curr(cost_diff_incl)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

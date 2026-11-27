@@ -1353,8 +1353,8 @@ def arch_23_pythagorean_triple_membership_test(rng: random.Random) -> Dict[str, 
             {"desc": f"State conclusion ({ans})", "marks": 1},
         ],
         "hints": [
-            f"Calculate {a}² + {b}².",
-            f"Calculate {c}².",
+            'Focus on the core quantities and terms linked to pythagorean triple membership test within Pythagoras.',
+            'Recall the governing rule, relationship, or classification for pythagorean triple membership test and write out the setup step.',
             "Compare the two values to see if they are equal.",
         ],
     }

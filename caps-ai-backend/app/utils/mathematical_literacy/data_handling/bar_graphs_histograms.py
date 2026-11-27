@@ -60,7 +60,7 @@ def _gen_data_graph_single_vertical_bar_reading(r: random.Random) -> Dict[str, A
         s1, s2, s3, r,
         tier_1_hint=f"Find '{target_cat}' on the horizontal axis.",
         tier_2_hint=f"Read the corresponding height on the vertical axis: {target_val}.",
-        tier_3_hint=f"Deliveries = {target_val} units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=bar_diag,
     )
 
@@ -105,8 +105,8 @@ def _gen_data_graph_compound_double_bar_comparison(r: random.Random) -> Dict[str
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Compare the two bar heights: {val_24} (2024) vs {val_23} (2023).",
-        tier_2_hint=f"Subtract the earlier year from the later year: {val_24} − {val_23} = {diff}.",
-        tier_3_hint=f"{ans}.",
+        tier_2_hint=f"Evaluate Subtract the earlier year from the later year: {val_24} − {val_23} carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=diagram_spec,
     )
 
@@ -130,8 +130,8 @@ def _gen_data_graph_compound_double_bar_comparison(r: random.Random) -> Dict[str
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Compare the two bar heights: {val_24} (2024) vs {val_23} (2023).",
-        tier_2_hint=f"Subtract the earlier year from the later year: {val_24} − {val_23} = {diff}.",
-        tier_3_hint=f"{ans}.",
+        tier_2_hint=f"Evaluate Subtract the earlier year from the later year: {val_24} − {val_23} carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -174,8 +174,8 @@ def _gen_data_graph_stacked_component_bar_breakdown(r: random.Random) -> Dict[st
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide the energy segment (R {energy_charge}) by total height (R {_fmt(total_bill)}).",
-        tier_2_hint=f"({energy_charge} ÷ {_fmt(total_bill)}) × 100 = {_fmt(pct)}%.",
-        tier_3_hint=f"Percentage = {_fmt(pct)}%.",
+        tier_2_hint=f"Evaluate ({energy_charge} ÷ {_fmt(total_bill)}) × 100 carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=diagram_spec,
     )
 
@@ -201,8 +201,8 @@ def _gen_data_graph_stacked_component_bar_breakdown(r: random.Random) -> Dict[st
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide the energy segment (R {energy_charge}) by total height (R {_fmt(total_bill)}).",
-        tier_2_hint=f"({energy_charge} ÷ {_fmt(total_bill)}) × 100 = {_fmt(pct)}%.",
-        tier_3_hint=f"Percentage = {_fmt(pct)}%.",
+        tier_2_hint=f"Evaluate ({energy_charge} ÷ {_fmt(total_bill)}) × 100 carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -254,7 +254,7 @@ def _gen_data_graph_histogram_continuous_class_intervals(r: random.Random) -> Di
         custom_options=opts,
         tier_1_hint=f"Find the bar labelled '{target_bin}' to get the number of learners.",
         tier_2_hint="Histograms have touching bars because the variable (time) is continuous with no gaps between intervals.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=diagram_spec,
     )
 
@@ -288,7 +288,7 @@ def _gen_data_graph_histogram_continuous_class_intervals(r: random.Random) -> Di
         custom_options=opts,
         tier_1_hint=f"Find the bar labelled '{target_bin}' to get the number of learners.",
         tier_2_hint="Histograms have touching bars because the variable (time) is continuous with no gaps between intervals.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -327,7 +327,7 @@ def _gen_data_graph_bar_vs_histogram_fundamental_differences(r: random.Random) -
         custom_options=opts,
         tier_1_hint="Do bar graphs have gaps between the bars? Yes. Do histograms have gaps? No.",
         tier_2_hint="Bar graphs are for discrete/categorical data; histograms are for continuous numerical data.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=diagram_spec,
     )
 
@@ -343,7 +343,7 @@ def _gen_data_graph_bar_vs_histogram_fundamental_differences(r: random.Random) -
         custom_options=opts,
         tier_1_hint="Do bar graphs have gaps between the bars? Yes. Do histograms have gaps? No.",
         tier_2_hint="Bar graphs are for discrete/categorical data; histograms are for continuous numerical data.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -395,7 +395,7 @@ def _gen_data_graph_line_graph_time_series_trend(r: random.Random) -> Dict[str, 
         custom_options=opts,
         tier_1_hint=f"Find the lowest point on the graph: which month is it, and what is the temperature?",
         tier_2_hint=f"The lowest point is in {min_month} at {min_temp} °C.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=diagram_spec,
     )
 
@@ -428,7 +428,7 @@ def _gen_data_graph_line_graph_time_series_trend(r: random.Random) -> Dict[str, 
         custom_options=opts,
         tier_1_hint=f"Find the lowest point on the graph: which month is it, and what is the temperature?",
         tier_2_hint=f"The lowest point is in {min_month} at {min_temp} °C.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -474,7 +474,7 @@ def _gen_data_graph_broken_axis_misleading_scale_audit(r: random.Random) -> Dict
         custom_options=opts,
         tier_1_hint=f"Does a {diff_cents}-cent difference justify one bar looking much taller than another?",
         tier_2_hint="Not starting the axis at zero distorts visual comparison and exaggerates differences.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=diagram_spec,
     )
 
@@ -490,7 +490,7 @@ def _gen_data_graph_broken_axis_misleading_scale_audit(r: random.Random) -> Dict
         custom_options=opts,
         tier_1_hint="Does a 10-cent difference justify one bar looking twice as tall as another?",
         tier_2_hint="Not starting the axis at zero distorts visual comparison and exaggerates differences.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -530,8 +530,8 @@ def _gen_data_graph_frequency_polygon_midpoint_plotting(r: random.Random) -> Dic
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Find the middle of {interval_start} and {interval_end}: ({interval_start} + {interval_end}) ÷ 2.",
-        tier_2_hint=f"Midpoint = {_fmt(midpoint)}. Combine with frequency {f_val} as an (x; y) pair.",
-        tier_3_hint=f"{ans}.",
+        tier_2_hint=f"Evaluate Midpoint carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=diagram_spec,
     )
 
@@ -555,8 +555,8 @@ def _gen_data_graph_frequency_polygon_midpoint_plotting(r: random.Random) -> Dic
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Find the middle of {interval_start} and {interval_end}: ({interval_start} + {interval_end}) ÷ 2.",
-        tier_2_hint=f"Midpoint = {_fmt(midpoint)}. Combine with frequency {f_val} as an (x; y) pair.",
-        tier_3_hint=f"{ans}.",
+        tier_2_hint=f"Evaluate Midpoint carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -597,7 +597,7 @@ def _gen_data_graph_percentage_increase_between_bars(r: random.Random) -> Dict[s
         s1, s2, s3, r,
         tier_1_hint=f"Find the difference between June ({v2}) and May ({v1}): {v2} − {v1} = {diff}.",
         tier_2_hint=f"Divide the increase ({diff}) by the original May value ({v1}) and multiply by 100.",
-        tier_3_hint=f"Percentage Increase = {_fmt(pct_increase)}%.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         diagram_spec=diagram_spec,
     )
 
@@ -621,5 +621,5 @@ def _gen_data_graph_percentage_increase_between_bars(r: random.Random) -> Dict[s
         s1, s2, s3, r,
         tier_1_hint=f"Find the difference between June ({v2}) and May ({v1}): {v2} − {v1} = {diff}.",
         tier_2_hint=f"Divide the increase ({diff}) by the original May value ({v1}) and multiply by 100.",
-        tier_3_hint=f"Percentage Increase = {_fmt(pct_increase)}%.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )

@@ -70,7 +70,7 @@ def _svg_pyramid_cone_sphere(solid: str, p1: float, p2: float = 0, p3: float = 0
     """Generate a seed-varied inline SVG for pyramids, cones, spheres, hemispheres, and composite silos."""
     if solid == "pyramid":
         svg = (
-            f'<svg viewBox="0 0 380 215" width="100%" height="195" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 380 215" width="100%" height="195" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="380" height="215" fill="#f8fafc" rx="8"/>'
             f'<polygon points="85,165 245,165 295,125 135,125" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>'
             f'<polygon points="85,165 245,165 190,35" fill="#dbeafe" fill-opacity="0.75" stroke="#1d4ed8" stroke-width="2.2"/>'
@@ -82,7 +82,7 @@ def _svg_pyramid_cone_sphere(solid: str, p1: float, p2: float = 0, p3: float = 0
         )
     elif solid == "cone":
         svg = (
-            f'<svg viewBox="0 0 380 215" width="100%" height="195" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 380 215" width="100%" height="195" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="380" height="215" fill="#f8fafc" rx="8"/>'
             f'<polygon points="110,160 270,160 190,35" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>'
             f'<ellipse cx="190" cy="160" rx="80" ry="22" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>'
@@ -94,7 +94,7 @@ def _svg_pyramid_cone_sphere(solid: str, p1: float, p2: float = 0, p3: float = 0
         )
     elif solid == "sphere":
         svg = (
-            f'<svg viewBox="0 0 360 205" width="100%" height="190" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 360 205" width="100%" height="190" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="360" height="205" fill="#f8fafc" rx="8"/>'
             f'<circle cx="180" cy="102" r="72" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>'
             f'<ellipse cx="180" cy="102" rx="72" ry="22" fill="none" stroke="#2563eb" stroke-dasharray="4,3" stroke-width="1.8"/>'
@@ -105,7 +105,7 @@ def _svg_pyramid_cone_sphere(solid: str, p1: float, p2: float = 0, p3: float = 0
         )
     elif solid == "hemisphere":
         svg = (
-            f'<svg viewBox="0 0 360 195" width="100%" height="185" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 360 195" width="100%" height="185" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="360" height="195" fill="#f8fafc" rx="8"/>'
             f'<path d="M 100 140 A 80 80 0 0 1 260 140 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>'
             f'<ellipse cx="180" cy="140" rx="80" ry="20" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>'
@@ -116,7 +116,7 @@ def _svg_pyramid_cone_sphere(solid: str, p1: float, p2: float = 0, p3: float = 0
         )
     else:  # composite_silo
         svg = (
-            f'<svg viewBox="0 0 380 225" width="100%" height="205" xmlns="http://www.w3.org/2000/svg">'
+            f'<svg viewBox="0 0 380 225" width="100%" height="205" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect width="380" height="225" fill="#f8fafc" rx="8"/>'
             f'<rect x="120" y="90" width="130" height="95" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>'
             f'<polygon points="120,90 250,90 185,30" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>'
@@ -144,7 +144,7 @@ def build_26_volume_of_right_square_pyramid_svg(r: random.Random) -> Dict[str, A
         r, "26_volume_of_right_square_pyramid_svg", 26, prompt, ans, sol, 2,
         ["forgot_one_third_factor_in_pyramid_volume"],
         [{"step": 1, "criterion": f"1/3 * {b_v}^2 * {h_v}", "marks": 1}, {"step": 2, "criterion": f"{vol} cm^3", "marks": 1}],
-        {"tier_1": "Volume of any pyramid is 1/3 * Area of base * perpendicular height.", "tier_2": f"1/3 * {b_v**2} * {h_v}", "tier_3": ans},
+        {"tier_1": "Volume of any pyramid is 1/3 * Area of base * perpendicular height.", "tier_2": 'Recall the governing rule, relationship, or classification for volume of right square pyramid svg and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for volume of right square pyramid svg, checking units, signs, and Measurements conventions.'},
         diag,
     )
 
@@ -164,7 +164,7 @@ def build_27_slant_height_of_square_pyramid_via_pythagoras_svg(r: random.Random)
         r, "27_slant_height_of_square_pyramid_via_pythagoras_svg", 27, prompt, ans, sol, 2,
         ["used_full_base_side_instead_of_half_base_in_pythagoras"],
         [{"step": 1, "criterion": f"Use half-base = {half_b} cm", "marks": 1}, {"step": 2, "criterion": f"h_s = {h_s} cm", "marks": 1}],
-        {"tier_1": f"The right triangle inside the pyramid has legs H = {h_v} and b/2 = {half_b}.", "tier_2": f"h_s = sqrt({h_v}^2 + {half_b}^2).", "tier_3": ans},
+        {"tier_1": f"The right triangle inside the pyramid has legs H = {h_v} and b/2 = {half_b}.", "tier_2": f"h_s = sqrt({h_v}^2 + {half_b}^2).", "tier_3": 'Execute the full calculation or structured reasoning for slant height of square pyramid via pythagoras svg, checking units, signs, and Measurements conventions.'},
         diag,
     )
 
@@ -187,7 +187,7 @@ def build_28_total_surface_area_right_square_pyramid_svg(r: random.Random) -> Di
         r, "28_total_surface_area_right_square_pyramid_svg", 28, prompt, ans, sol, 3,
         ["used_perpendicular_height_instead_of_slant_height_for_tsa"],
         [{"step": 1, "criterion": f"Base = {base_area} cm^2", "marks": 1}, {"step": 2, "criterion": f"4 triangles = {four_tri} cm^2", "marks": 1}, {"step": 3, "criterion": f"TSA = {tsa} cm^2", "marks": 1}],
-        {"tier_1": "Add the square base area (b^2) and 4 identical triangular faces (4 * 0,5 * b * h_s).", "tier_2": f"{base_area} + {four_tri}", "tier_3": ans},
+        {"tier_1": "Add the square base area (b^2) and 4 identical triangular faces (4 * 0,5 * b * h_s).", "tier_2": 'Recall the governing rule, relationship, or classification for total surface area right square pyramid svg and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for total surface area right square pyramid svg, checking units, signs, and Measurements conventions.'},
         diag,
     )
 
@@ -249,7 +249,7 @@ def build_31_slant_height_of_cone_via_pythagoras_svg(r: random.Random) -> Dict[s
         r, "31_slant_height_of_cone_via_pythagoras_svg", 31, prompt, ans, sol, 2,
         ["added_r_and_H_without_pythagoras"],
         [{"step": 1, "criterion": f"l^2 = {rad}^2 + {h_v}^2", "marks": 1}, {"step": 2, "criterion": f"l = {slant} cm", "marks": 1}],
-        {"tier_1": "Use Pythagoras on the right triangle formed by r, H, and slant height l.", "tier_2": f"l = sqrt({rad}^2 + {h_v}^2).", "tier_3": ans},
+        {"tier_1": "Use Pythagoras on the right triangle formed by r, H, and slant height l.", "tier_2": f"l = sqrt({rad}^2 + {h_v}^2).", "tier_3": 'Execute the full calculation or structured reasoning for slant height of cone via pythagoras svg, checking units, signs, and Measurements conventions.'},
         diag,
     )
 
@@ -310,7 +310,7 @@ def build_34_find_height_or_radius_from_cone_volume(r: random.Random) -> Dict[st
         r, "34_find_height_or_radius_from_cone_volume", 34, prompt, ans, sol, 2,
         ["forgot_to_multiply_by_3_when_solving_cone_volume"],
         [{"step": 1, "criterion": f"1/3 * {rad**2} * H = {vol_coeff}", "marks": 1}, {"step": 2, "criterion": f"H = {h_v} cm", "marks": 1}],
-        {"tier_1": f"Set 1/3 * pi * {rad}^2 * H = {vol_coeff} * pi.", "tier_2": f"H = (3 * {vol_coeff}) / {rad**2}.", "tier_3": ans},
+        {"tier_1": f"Set 1/3 * pi * {rad}^2 * H = {vol_coeff} * pi.", "tier_2": 'Recall the governing rule, relationship, or classification for find height or radius from cone volume and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for find height or radius from cone volume, checking units, signs, and Measurements conventions.'},
     )
 
 
@@ -370,7 +370,7 @@ def build_37_find_radius_from_sphere_volume_or_surface_area(r: random.Random) ->
         r, "37_find_radius_from_sphere_volume_or_surface_area", 37, prompt, ans, sol, 2,
         ["divided_by_2_instead_of_taking_square_root"],
         [{"step": 1, "criterion": f"r^2 = {rad**2}", "marks": 1}, {"step": 2, "criterion": f"r = {rad} cm", "marks": 1}],
-        {"tier_1": f"Equate 4*pi*r^2 = {sa_coeff}*pi and divide by 4*pi.", "tier_2": f"r = sqrt({rad**2}) = {rad} cm.", "tier_3": ans},
+        {"tier_1": f"Equate 4*pi*r^2 = {sa_coeff}*pi and divide by 4*pi.", "tier_2": 'Recall the governing rule, relationship, or classification for find radius from sphere volume or surface area and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for find radius from sphere volume or surface area, checking units, signs, and Measurements conventions.'},
     )
 
 
@@ -511,7 +511,7 @@ def build_43_composite_volume_cube_with_square_pyramid_roof(r: random.Random) ->
         r, "43_composite_volume_cube_with_square_pyramid_roof", 43, prompt, ans, sol, 3,
         ["omitted_one_third_in_pyramid_top"],
         [{"step": 1, "criterion": f"V_cube = {v_cube}", "marks": 1}, {"step": 2, "criterion": f"V_pyr = {v_pyr}", "marks": 1}, {"step": 3, "criterion": f"Total = {tot_v} cm^3", "marks": 1}],
-        {"tier_1": "Add the volume of the cube (s^3) and the volume of the pyramid (1/3 * s^2 * H).", "tier_2": f"{v_cube} + {v_pyr}", "tier_3": ans},
+        {"tier_1": "Add the volume of the cube (s^3) and the volume of the pyramid (1/3 * s^2 * H).", "tier_2": 'Recall the governing rule, relationship, or classification for composite volume cube with square pyramid roof and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for composite volume cube with square pyramid roof, checking units, signs, and Measurements conventions.'},
     )
 
 

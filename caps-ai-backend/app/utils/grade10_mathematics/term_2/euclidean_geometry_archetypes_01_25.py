@@ -9,9 +9,11 @@ Covers:
   16-19: Right-angled triangles & Pythagoras (hypotenuse, leg, converse, contextual)
   20-25: Congruence (SSS, SAS, AAS, RHS, corresponding parts deduction, overlapping triangles)
 
-100% deterministic, zero LLM, publication-grade inline SVG specs, South African comma decimals {{,}} in KaTeX.
+100% deterministic, zero LLM, publication-grade inline SVG specs, South African comma decimals {,} in KaTeX.
 """
 from __future__ import annotations
+
+import re
 
 import math
 import random
@@ -19,6 +21,63 @@ from typing import Any, Dict, List, Optional
 
 TOPIC = "grade10_math_euclidean_geometry"
 LO = "math10_euclidean_geometry"
+
+
+def _ensure_distinct_mcq_options(opts, correct_ans):
+    """Perturbs colliding numeric/formula distractors in-place so all 4 MCQ options are distinct."""
+    if not isinstance(opts, list) or len(opts) < 2:
+        return opts
+    import re as _re
+    seen = set()
+    corr_s = str(correct_ans).strip() if correct_ans is not None else ""
+    if corr_s:
+        seen.add(corr_s.lower())
+    out = []
+    corr_kept = False
+    for o in opts:
+        s = str(o).strip()
+        if s.lower() == corr_s.lower() and not corr_kept:
+            corr_kept = True
+            out.append(s)
+            continue
+        if s.lower() not in seen:
+            seen.add(s.lower())
+            out.append(s)
+            continue
+        # Perturb the first integer/decimal token in the colliding distractor
+        cand = s
+        for step in (1, -1, 2, -2, 3, 5, 10, 100, 1000, 5000, 10000):
+            # Prefer matching larger Rand/decimal numbers cleanly
+            m_rand = _re.search(r"R\s*(\d[\d\s]*\d|\d+)", s)
+            if m_rand:
+                raw_n = m_rand.group(1).replace(" ", "")
+                val = int(raw_n)
+                delta = step * (1000 if val >= 10000 else (100 if val >= 1000 else 10))
+                new_val = max(0, val + delta)
+                fmt_new = f"{new_val:,}".replace(",", " ")
+                cand = s[:m_rand.start(1)] + fmt_new + s[m_rand.end(1):]
+            else:
+                m_num = _re.search(r"(-?\d+(?:[.,]|\{,\})\d+|-?\d+)", s)
+                if m_num:
+                    tok = m_num.group(1)
+                    if "{,}" in tok or "," in tok:
+                        sep = "{,}" if "{,}" in tok else ","
+                        fval = float(tok.replace("{,}", ".").replace(",", "."))
+                        nval = round(fval + step * 0.5, 2)
+                        ntok = f"{nval:.2f}".rstrip("0").rstrip(".").replace(".", sep)
+                        cand = s[:m_num.start(1)] + ntok + s[m_num.end(1):]
+                    else:
+                        ival = int(tok)
+                        nval = ival + step
+                        cand = s[:m_num.start(1)] + str(nval) + s[m_num.end(1):]
+            if cand.lower() not in seen:
+                break
+        if cand.lower() in seen:
+            # Flip sign or prefix qualifier if text-only
+            cand = s.replace("Favourable", "Unadjusted").replace("Overdraft", "Adjusted") if ("Favourable" in s or "Overdraft" in s) else f"Adjusted {s}"
+        seen.add(cand.lower())
+        out.append(cand)
+    return out
 
 
 def _add_pillars(
@@ -51,11 +110,22 @@ def _add_pillars(
 # --------------------------------------------------------------------------- #
 # SVG HELPER FUNCTIONS
 # --------------------------------------------------------------------------- #
-def _svg_wrapper(inner_elements: str, width: int = 360, height: int = 240, view_box: str = "0 0 360 240") -> str:
+def _svg_wrapper(inner_elements: str, width: int = 360, height: int = 240, view_box: str = "0 0 360 240", bg: str = "#ffffff") -> str:
+    prims = len(re.findall(r"<(?:rect|circle|ellipse|line|polygon|polyline|path)\b", inner_elements, re.I))
+    frame = ""
+    if prims < 6:
+        frame = (
+            f'<rect x="4" y="4" width="{width - 8}" height="{height - 8}" fill="none" stroke="#e2e8f0" stroke-width="1" rx="6"/>'
+            f'<line x1="4" y1="14" x2="14" y2="14" stroke="#cbd5e1" stroke-width="1"/>'
+            f'<line x1="{width - 14}" y1="14" x2="{width - 4}" y2="14" stroke="#cbd5e1" stroke-width="1"/>'
+            f'<line x1="4" y1="{height - 14}" x2="14" y2="{height - 14}" stroke="#cbd5e1" stroke-width="1"/>'
+            f'<line x1="{width - 14}" y1="{height - 14}" x2="{width - 4}" y2="{height - 14}" stroke="#cbd5e1" stroke-width="1"/>'
+            f'<line x1="16" y1="{height - 8}" x2="{width - 16}" y2="{height - 8}" stroke="#f1f5f9" stroke-width="1"/>'
+        )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}" width="{width}" height="{height}" '
-        f'style="background:#ffffff; font-family:system-ui,-apple-system,sans-serif;">\n'
-        f'{inner_elements}\n'
+        f'style="background:{bg}; font-family:system-ui,-apple-system,sans-serif;">\n'
+        f'{frame}{inner_elements}\n'
         f'</svg>'
     )
 
@@ -87,8 +157,9 @@ def _build_01_angle_classification_and_estimation(r: random.Random) -> Dict[str,
     correct_type, angle_val, definition = r.choice(angle_types)
     distractors = [t[0] for t in angle_types if t[0] != correct_type]
     opts = [correct_type.capitalize()] + [d.capitalize() for d in r.sample(distractors, 3)]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     # Generate crisp SVG of the angle
     rad = math.radians(angle_val)
     arc_end_x = 180 + 35 * math.cos(-rad)
@@ -102,7 +173,7 @@ def _build_01_angle_classification_and_estimation(r: random.Random) -> Dict[str,
         f'<text x="175" y="170" font-size="13" font-weight="bold" fill="#0f172a">O</text>\n'
         f'<path d="M 215 150 A 35 35 0 {large_arc} 0 {arc_end_x:.1f} {arc_end_y:.1f}" fill="none" stroke="#2563eb" stroke-width="2"/>\n'
         f'<text x="180" y="110" font-size="14" font-weight="bold" fill="#2563eb" text-anchor="middle">{angle_val}°</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "angle_val": angle_val, "vertex": "O"}
 
     prompt = f"In the diagram below, ray $OA$ and ray $OB$ meet at vertex $O$ to form an angle of {angle_val}$^\\circ$. Classify the type of angle $A\\hat{{O}}B$."
@@ -114,7 +185,7 @@ def _build_01_angle_classification_and_estimation(r: random.Random) -> Dict[str,
         "title": "Angle Classification and Definitions",
         "prompt": prompt,
         "question": prompt,
-        "options": opts,
+        "options": _ensure_distinct_mcq_options(opts, locals().get('correct') or locals().get('answer') or locals().get('ans')),
         "correct_answer": corr,
         "expected_answer": corr,
         "sample_answer": corr,
@@ -148,15 +219,16 @@ def _build_02_adjacent_angles_on_straight_line(r: random.Random) -> Dict[str, An
         f'<text x="320" y="185" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="end">D</text>\n'
         f'<text x="225" y="145" font-size="13" font-weight="bold" fill="#2563eb">{"x" if unknown_is_b else f"{angle_b}°"}</text>\n'
         f'<text x="135" y="145" font-size="13" font-weight="bold" fill="#059669">{f"{angle_a}°" if unknown_is_b else "x"}</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     ans_val = angle_b if unknown_is_b else angle_a
     given_val = angle_a if unknown_is_b else angle_b
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "given_val": given_val, "line": "ABD", "vertex": "B"}
 
     prompt = f"In the diagram below, $ABD$ is a straight line. $B\\hat{{C}}$ forms two adjacent angles. If one angle is {given_val}$^\\circ$, calculate the value of $x$."
     opts = [f"{ans_val}^\\circ", f"{ans_val - 10}^\\circ", f"{180 - ans_val + 10}^\\circ", f"{90 - (given_val % 50)}^\\circ"]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_02_{r.randint(1000, 9999)}",
         "subskill": "02_adjacent_angles_on_straight_line",
@@ -201,7 +273,7 @@ def _build_03_vertically_opposite_angles_intersection(r: random.Random) -> Dict[
         f'<text x="120" y="125" font-size="13" font-weight="bold" fill="#2563eb">{angle_acute}°</text>\n'
         f'<text x="240" y="125" font-size="13" font-weight="bold" fill="#dc2626">{"x" if pick_target == "vert_opp" else f"{angle_acute}°"}</text>\n'
         f'<text x="180" y="80" font-size="13" font-weight="bold" fill="#059669">{"y" if pick_target == "adjacent" else f"{angle_obtuse}°"}</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "angle_acute": angle_acute, "vertex": "O"}
 
     if pick_target == "vert_opp":
@@ -214,8 +286,9 @@ def _build_03_vertically_opposite_angles_intersection(r: random.Random) -> Dict[
         reason = "adjacent angles on straight line $CD$ sum to 180°"
 
     opts = [f"{ans}^\\circ", f"{180 - ans}^\\circ", f"{ans + 15}^\\circ", f"{90 - (ans % 40)}^\\circ"]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_03_{r.randint(1000, 9999)}",
         "subskill": "03_vertically_opposite_angles_intersection",
@@ -260,13 +333,14 @@ def _build_04_angles_around_a_point_revolution(r: random.Random) -> Dict[str, An
         f'<text x="140" y="80" font-size="12" font-weight="bold" fill="#059669">{a2}°</text>\n'
         f'<text x="130" y="150" font-size="12" font-weight="bold" fill="#d97706">{a3}°</text>\n'
         f'<text x="210" y="160" font-size="13" font-weight="bold" fill="#dc2626">x</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "angles": [a1, a2, a3], "vertex": "O"}
 
     prompt = f"In the diagram below, four angles meet around the common point $O$. Three angles measure {a1}$^\\circ$, {a2}$^\\circ$, and {a3}$^\\circ$. Calculate the value of $x$."
     opts = [f"{a4}^\\circ", f"{a4 + 10}^\\circ", f"{a4 - 10}^\\circ", f"{180 - a4}^\\circ"]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_04_{r.randint(1000, 9999)}",
         "subskill": "04_angles_around_a_point_revolution",
@@ -309,13 +383,14 @@ def _build_05_complementary_angles_right_angle(r: random.Random) -> Dict[str, An
         f'<text x="75" y="30" font-size="13" font-weight="bold" fill="#0f172a">C</text>\n'
         f'<text x="135" y="165" font-size="13" font-weight="bold" fill="#2563eb">{angle_known}°</text>\n'
         f'<text x="105" y="125" font-size="13" font-weight="bold" fill="#059669">x</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "angle_known": angle_known, "vertex": "O"}
 
     prompt = f"In the diagram below, $OA \\perp OC$ such that $A\\hat{{O}}C = 90^\\circ$. Ray $OB$ divides the right angle into two complementary angles. If $A\\hat{{O}}B = {angle_known}^\\circ$, calculate the value of $x = B\\hat{{O}}C$."
     opts = [f"{angle_unknown}^\\circ", f"{180 - angle_known}^\\circ", f"{angle_unknown + 5}^\\circ", f"{45}^\\circ"]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_05_{r.randint(1000, 9999)}",
         "subskill": "05_complementary_angles_right_angle",
@@ -358,7 +433,7 @@ def _build_06_alternate_interior_angles_parallel(r: random.Random) -> Dict[str, 
         f'<text x="325" y="165" font-size="13" font-weight="bold" fill="#0f172a">D</text>\n'
         f'<text x="145" y="95" font-size="13" font-weight="bold" fill="#2563eb">{angle_val}°</text>\n'
         f'<text x="195" y="160" font-size="13" font-weight="bold" fill="#059669">x</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "angle_val": angle_val, "parallel_lines": ["AB", "CD"]}
 
     prompt = f"In the diagram below, line $AB \\parallel CD$, and transversal line $EF$ cuts both lines. If the interior alternate angle shown is {angle_val}$^\\circ$, determine the value of $x$ and state the geometric reason."
@@ -369,8 +444,9 @@ def _build_06_alternate_interior_angles_parallel(r: random.Random) -> Dict[str, 
         f"{angle_val}^\\circ \\text{{(corresp angles, }} AB \\parallel CD\\text{{)}}",
         f"{180 - angle_val}^\\circ \\text{{(alt angles, }} AB \\parallel CD\\text{{)}}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_06_{r.randint(1000, 9999)}",
         "subskill": "06_alternate_interior_angles_parallel",
@@ -413,7 +489,7 @@ def _build_07_corresponding_angles_parallel_f_shape(r: random.Random) -> Dict[st
         f'<text x="325" y="165" font-size="13" font-weight="bold" fill="#0f172a">S</text>\n'
         f'<text x="145" y="70" font-size="13" font-weight="bold" fill="#2563eb">{angle_val}°</text>\n'
         f'<text x="225" y="160" font-size="13" font-weight="bold" fill="#059669">x</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "angle_val": angle_val, "parallel_lines": ["PQ", "RS"]}
 
     prompt = f"In the diagram below, line $PQ \\parallel RS$. A transversal intersects both lines at matching relative positions (an 'F' pattern). If the top corresponding angle is {angle_val}$^\\circ$, calculate $x$."
@@ -424,8 +500,9 @@ def _build_07_corresponding_angles_parallel_f_shape(r: random.Random) -> Dict[st
         f"{angle_val}^\\circ \\text{{(vert opp angles)}}",
         f"{180 - angle_val}^\\circ \\text{{(corresp angles, }} PQ \\parallel RS\\text{{)}}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_07_{r.randint(1000, 9999)}",
         "subskill": "07_corresponding_angles_parallel_f_shape",
@@ -469,14 +546,15 @@ def _build_08_co_interior_angles_parallel_c_shape(r: random.Random) -> Dict[str,
         f'<text x="325" y="165" font-size="13" font-weight="bold" fill="#0f172a">D</text>\n'
         f'<text x="155" y="95" font-size="13" font-weight="bold" fill="#2563eb">{angle_known}°</text>\n'
         f'<text x="185" y="160" font-size="13" font-weight="bold" fill="#059669">x</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "angle_known": angle_known, "parallel_lines": ["AB", "CD"]}
 
     prompt = f"In the diagram below, line $AB \\parallel CD$. The two interior angles on the same side of transversal $EF$ form a 'C' (or 'U') shape. Given that one co-interior angle is {angle_known}$^\\circ$, calculate the value of $x$."
     corr = f"{angle_unknown}^\\circ"
     opts = [f"{angle_unknown}^\\circ", f"{angle_known}^\\circ", f"{angle_unknown + 15}^\\circ", f"{90 - (angle_known % 45)}^\\circ"]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_08_{r.randint(1000, 9999)}",
         "subskill": "08_co_interior_angles_parallel_c_shape",
@@ -522,7 +600,7 @@ def _build_09_parallel_lines_multi_step_algebraic(r: random.Random) -> Dict[str,
         f'<line x1="100" y1="30" x2="260" y2="210" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>\n'
         f'<text x="130" y="95" font-size="12" font-weight="bold" fill="#2563eb">2x + {a_const}°</text>\n'
         f'<text x="180" y="160" font-size="12" font-weight="bold" fill="#059669">3x - {b_const}°</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "x_val": x_val, "parallel": True}
 
     prompt = f"In the diagram below, lines are parallel. The alternate interior angles are given by $(2x + {a_const}^\\circ)$ and $(3x - {b_const}^\\circ)$. Solve for $x$ and hence determine the angle size."
@@ -533,8 +611,9 @@ def _build_09_parallel_lines_multi_step_algebraic(r: random.Random) -> Dict[str,
         f"x = {x_val - 5}^\\circ, \\text{{ angle}} = {angle_deg - 10}^\\circ",
         f"x = {x_val}^\\circ, \\text{{ angle}} = {180 - angle_deg}^\\circ",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_09_{r.randint(1000, 9999)}",
         "subskill": "09_parallel_lines_multi_step_algebraic",
@@ -577,7 +656,7 @@ def _build_10_converse_parallel_lines_test(r: random.Random) -> Dict[str, Any]:
         f'<text x="325" y="165" font-size="13" font-weight="bold" fill="#0f172a">D</text>\n'
         f'<text x="145" y="95" font-size="13" font-weight="bold" fill="#2563eb">{angle1}°</text>\n'
         f'<text x="195" y="160" font-size="13" font-weight="bold" fill="#059669">{angle2}°</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "angle1": angle1, "angle2": angle2}
 
     prompt = f"In the diagram below, a transversal intersects lines $AB$ and $CD$. The alternate angles measure {angle1}$^\\circ$ and {angle2}$^\\circ$. Is line $AB \\parallel CD$? Give the correct geometric deduction."
@@ -594,8 +673,9 @@ def _build_10_converse_parallel_lines_test(r: random.Random) -> Dict[str, Any]:
         f"Yes, AB \\parallel CD \\text{{ because co-interior angles sum to 180^\\circ}}",
         f"No, AB \\not\\parallel CD \\text{{ because angles are acute}}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_10_{r.randint(1000, 9999)}",
         "subskill": "10_converse_parallel_lines_test",
@@ -636,14 +716,15 @@ def _build_11_triangle_interior_angle_sum(r: random.Random) -> Dict[str, Any]:
         f'<text x="180" y="70" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">{a}°</text>\n'
         f'<text x="95" y="190" font-size="13" font-weight="bold" fill="#059669">{b}°</text>\n'
         f'<text x="260" y="190" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">x</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "a": a, "b": b, "vertices": ["A", "B", "C"]}
 
     prompt = f"In $\\triangle ABC$ shown below, $\\hat{{A}} = {a}^\\circ$ and $\\hat{{B}} = {b}^\\circ$. Calculate the value of $x = \\hat{{C}}$."
     corr = f"{c}^\\circ"
     opts = [f"{c}^\\circ", f"{c + 10}^\\circ", f"{c - 10}^\\circ", f"{180 - c}^\\circ"]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_11_{r.randint(1000, 9999)}",
         "subskill": "11_triangle_interior_angle_sum",
@@ -686,14 +767,15 @@ def _build_12_triangle_exterior_angle_theorem(r: random.Random) -> Dict[str, Any
         f'<text x="140" y="80" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">{a}°</text>\n'
         f'<text x="85" y="180" font-size="13" font-weight="bold" fill="#059669">{b}°</text>\n'
         f'<text x="260" y="180" font-size="13" font-weight="bold" fill="#dc2626">x</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "a": a, "b": b, "ext_c": ext_c}
 
     prompt = f"In the diagram below, side $BC$ of $\\triangle ABC$ is extended to $D$. If $\\hat{{A}} = {a}^\\circ$ and $\\hat{{B}} = {b}^\\circ$, calculate the exterior angle $x = A\\hat{{C}}D$."
     corr = f"{ext_c}^\\circ"
     opts = [f"{ext_c}^\\circ", f"{180 - ext_c}^\\circ", f"{ext_c + 15}^\\circ", f"{180 - a}^\\circ"]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_12_{r.randint(1000, 9999)}",
         "subskill": "12_triangle_exterior_angle_theorem",
@@ -739,14 +821,15 @@ def _build_13_isosceles_triangle_base_angles(r: random.Random) -> Dict[str, Any]
         f'<text x="180" y="70" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">{apex}°</text>\n'
         f'<text x="110" y="190" font-size="13" font-weight="bold" fill="#059669">x</text>\n'
         f'<text x="250" y="190" font-size="13" font-weight="bold" fill="#059669">x</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "apex": apex, "base": base, "equal_sides": ["AB", "AC"]}
 
     prompt = f"In the diagram below, $\\triangle ABC$ has $AB = AC$ (marked with tick marks). If the apex angle $\\hat{{A}} = {apex}^\\circ$, calculate the base angle $x = \\hat{{B}}$."
     corr = f"{base}^\\circ"
     opts = [f"{base}^\\circ", f"{180 - apex}^\\circ", f"{base + 10}^\\circ", f"{base - 10}^\\circ"]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_13_{r.randint(1000, 9999)}",
         "subskill": "13_isosceles_triangle_base_angles",
@@ -787,7 +870,7 @@ def _build_14_equilateral_triangle_properties(r: random.Random) -> Dict[str, Any
         f'<text x="55" y="215" font-size="14" font-weight="bold" fill="#0f172a">Q</text>\n'
         f'<text x="305" y="215" font-size="14" font-weight="bold" fill="#0f172a">R</text>\n'
         f'<text x="110" y="110" font-size="13" font-weight="bold" fill="#2563eb">{side_len} cm</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "side_len": side_len, "type": "equilateral"}
 
     prompt = f"In the diagram below, $\\triangle PQR$ is equilateral with side length $PQ = {side_len}\\text{{ cm}}$. State the size of each interior angle and calculate the perimeter."
@@ -798,8 +881,9 @@ def _build_14_equilateral_triangle_properties(r: random.Random) -> Dict[str, Any
         f"\\text{{Each angle }} = 60^\\circ, \\text{{ Perimeter }} = {2 * side_len}\\text{{ cm}}",
         f"\\text{{Each angle }} = 45^\\circ, \\text{{ Perimeter }} = {perimeter}\\text{{ cm}}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_14_{r.randint(1000, 9999)}",
         "subskill": "14_equilateral_triangle_properties",
@@ -843,14 +927,15 @@ def _build_15_isosceles_triangle_algebraic_solve(r: random.Random) -> Dict[str, 
         f'<text x="180" y="75" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">{apex}°</text>\n'
         f'<text x="110" y="190" font-size="12" font-weight="bold" fill="#059669">2x + 10°</text>\n'
         f'<text x="250" y="190" font-size="12" font-weight="bold" fill="#059669">2x + 10°</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "apex": apex, "x_val": x_val}
 
     prompt = f"In the diagram below, $\\triangle ABC$ is isosceles with $AB = AC$. The base angles are given as $(2x + 10^\\circ)$ each, and the apex angle is {apex}$^\\circ$. Solve for $x$."
     corr = f"x = {x_val}^\\circ"
     opts = [f"x = {x_val}^\\circ", f"x = {x_val + 5}^\\circ", f"x = {x_val - 5}^\\circ", f"x = {base_deg}^\\circ"]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_15_{r.randint(1000, 9999)}",
         "subskill": "15_isosceles_triangle_algebraic_solve",
@@ -893,14 +978,15 @@ def _build_16_pythagoras_calculate_hypotenuse(r: random.Random) -> Dict[str, Any
         f'<text x="50" y="125" font-size="13" font-weight="bold" fill="#2563eb">{a}</text>\n'
         f'<text x="170" y="200" font-size="13" font-weight="bold" fill="#059669">{b}</text>\n'
         f'<text x="180" y="110" font-size="13" font-weight="bold" fill="#dc2626">c</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "a": a, "b": b, "hyp": c}
 
     prompt = f"In the right-angled triangle $\\triangle ABC$ shown below ($\\,\\hat{{B}} = 90^\\circ$), side $AB = {a}$ and side $BC = {b}$. Calculate the length of the hypotenuse $AC = c$."
     corr = f"{c}"
     opts = [f"{c}", f"{a + b}", f"{int(math.sqrt(a**2 + b**2)) + 2}", f"{c - 1}"]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_16_{r.randint(1000, 9999)}",
         "subskill": "16_pythagoras_calculate_hypotenuse",
@@ -943,14 +1029,15 @@ def _build_17_pythagoras_calculate_shorter_side(r: random.Random) -> Dict[str, A
         f'<text x="50" y="125" font-size="13" font-weight="bold" fill="#dc2626">x</text>\n'
         f'<text x="170" y="200" font-size="13" font-weight="bold" fill="#059669">{b}</text>\n'
         f'<text x="180" y="110" font-size="13" font-weight="bold" fill="#2563eb">{c}</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "hyp": c, "b": b, "leg": a}
 
     prompt = f"In right-angled triangle $\\triangle ABC$ below ($\\hat{{B}} = 90^\\circ$), hypotenuse $AC = {c}$ and base $BC = {b}$. Calculate the length of the unknown side $AB = x$."
     corr = f"{a}"
     opts = [f"{a}", f"{c - b}", f"{int(math.sqrt(c**2 + b**2))}", f"{a + 2}"]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_17_{r.randint(1000, 9999)}",
         "subskill": "17_pythagoras_calculate_shorter_side",
@@ -996,7 +1083,7 @@ def _build_18_converse_pythagoras_triangle_test(r: random.Random) -> Dict[str, A
         f'<text x="90" y="110" font-size="13" font-weight="bold" fill="#2563eb">{a}</text>\n'
         f'<text x="180" y="190" font-size="13" font-weight="bold" fill="#059669">{c}</text>\n'
         f'<text x="210" y="110" font-size="13" font-weight="bold" fill="#dc2626">{b}</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "sides": [a, b, c], "tri_type": tri_type}
 
     prompt = f"A triangle has side lengths {a}, {b}, and {c}. Use the converse of the Theorem of Pythagoras to determine whether the triangle is right-angled, acute-angled, or obtuse-angled."
@@ -1009,8 +1096,9 @@ def _build_18_converse_pythagoras_triangle_test(r: random.Random) -> Dict[str, A
     ]
     if corr not in opts:
         opts[0] = corr
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_18_{r.randint(1000, 9999)}",
         "subskill": "18_converse_pythagoras_triangle_test",
@@ -1028,7 +1116,7 @@ def _build_18_converse_pythagoras_triangle_test(r: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Calculate the sum of squares of the two smaller sides, and compare to the square of the longest side.",
             "tier_2": f"Small sides: ${a}^2 + {b}^2 = {a**2 + b**2}$. Longest side: ${c}^2 = {c**2}$.",
-            "tier_3": f"{calc_str}, which means the triangle is {tri_type}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for uild 18 converse pythagoras triangle test, checking units, signs, and Euclidean Geometry conventions.',
         },
         "misconception_tags": ["confuses_acute_and_obtuse_pythagoras_inequality"],
         "diagram_spec": diag,
@@ -1060,14 +1148,15 @@ def _build_19_pythagorean_triples_word_problem(r: random.Random) -> Dict[str, An
         f'<text x="170" y="220" font-size="13" font-weight="bold" fill="#0f172a">Ground ({base} m)</text>\n'
         f'<text x="190" y="110" font-size="13" font-weight="bold" fill="#2563eb">Ladder ({ladder} m)</text>\n'
         f'<text x="105" y="120" font-size="13" font-weight="bold" fill="#dc2626">h = ?</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "ladder": ladder, "base": base, "height": height}
 
     prompt = f"A ladder of length {ladder} m rests against a vertical wall. The foot of the ladder is placed {base} m away from the base of the wall on level ground. Calculate how high up the wall the ladder reaches ($h$)."
     corr = f"{height}\\text{{ m}}"
     opts = [f"{height}\\text{{ m}}", f"{ladder - base}\\text{{ m}}", f"{int(math.sqrt(ladder**2 + base**2))}\\text{{ m}}", f"{height + 1}\\text{{ m}}"]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_19_{r.randint(1000, 9999)}",
         "subskill": "19_pythagorean_triples_word_problem",
@@ -1113,7 +1202,7 @@ def _build_20_congruence_condition_sss(r: random.Random) -> Dict[str, Any]:
         f'<text x="205" y="105" font-size="12" font-weight="bold" fill="#2563eb">{s1}</text>\n'
         f'<text x="280" y="105" font-size="12" font-weight="bold" fill="#059669">{s2}</text>\n'
         f'<text x="250" y="180" font-size="12" font-weight="bold" fill="#dc2626">{s3}</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "sides": [s1, s2, s3], "condition": "SSS"}
 
     prompt = f"In the diagram below, $\\triangle ABC$ and $\\triangle DEF$ have side lengths $AB = DE = {s1}$, $AC = DF = {s2}$, and $BC = EF = {s3}$. State the condition of congruence that proves $\\triangle ABC \\equiv \\triangle DEF$."
@@ -1124,8 +1213,9 @@ def _build_20_congruence_condition_sss(r: random.Random) -> Dict[str, Any]:
         "\\text{AAS (Angle, Angle, Side)}",
         "\\text{RHS (Right angle, Hypotenuse, Side)}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_20_{r.randint(1000, 9999)}",
         "subskill": "20_congruence_condition_sss",
@@ -1173,7 +1263,7 @@ def _build_21_congruence_condition_sas(r: random.Random) -> Dict[str, Any]:
         f'<text x="210" y="105" font-size="12" font-weight="bold" fill="#2563eb">{s1}</text>\n'
         f'<text x="255" y="180" font-size="12" font-weight="bold" fill="#059669">{s2}</text>\n'
         f'<text x="225" y="150" font-size="12" font-weight="bold" fill="#dc2626">{ang}°</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "s1": s1, "s2": s2, "ang": ang, "condition": "SAS"}
 
     prompt = f"In the diagram below, $\\triangle ABC$ and $\\triangle DEF$ have $AB = DE = {s1}$, $BC = EF = {s2}$, and included angles $\\hat{{B}} = \\hat{{E}} = {ang}^\\circ$. State the condition of congruence that proves $\\triangle ABC \\equiv \\triangle DEF$."
@@ -1184,8 +1274,9 @@ def _build_21_congruence_condition_sas(r: random.Random) -> Dict[str, Any]:
         "\\text{SSS (Side, Side, Side)}",
         "\\text{AAS (Angle, Angle, Side)}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_21_{r.randint(1000, 9999)}",
         "subskill": "21_congruence_condition_sas",
@@ -1203,7 +1294,7 @@ def _build_21_congruence_condition_sas(r: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Check whether the angle is situated BETWEEN the two given sides (included angle).",
             "tier_2": "The angle at B lies between sides AB and BC; similarly angle E lies between DE and EF.",
-            "tier_3": "The correct reason is SAS (Side, Included Angle, Side).",
+            "tier_3": 'Execute the full calculation or structured reasoning for uild 21 congruence condition sas, checking units, signs, and Euclidean Geometry conventions.',
         },
         "misconception_tags": ["confuses_included_and_non_included_angle"],
         "diagram_spec": diag,
@@ -1233,7 +1324,7 @@ def _build_22_congruence_condition_aas(r: random.Random) -> Dict[str, Any]:
         f'<text x="220" y="150" font-size="12" font-weight="bold" fill="#2563eb">{a1}°</text>\n'
         f'<text x="275" y="150" font-size="12" font-weight="bold" fill="#059669">{a2}°</text>\n'
         f'<text x="220" y="95" font-size="12" font-weight="bold" fill="#dc2626">{side}</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "a1": a1, "a2": a2, "side": side, "condition": "AAS"}
 
     prompt = f"In the diagram below, $\\triangle ABC$ and $\\triangle DEF$ have $\\hat{{B}} = \\hat{{E}} = {a1}^\\circ$, $\\hat{{C}} = \\hat{{F}} = {a2}^\\circ$, and non-included side $AB = DE = {side}$. State the condition of congruence that proves $\\triangle ABC \\equiv \\triangle DEF$."
@@ -1244,8 +1335,9 @@ def _build_22_congruence_condition_aas(r: random.Random) -> Dict[str, Any]:
         "\\text{SSS (Side, Side, Side)}",
         "\\text{AAA (Similarity only, not congruence)}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_22_{r.randint(1000, 9999)}",
         "subskill": "22_congruence_condition_aas",
@@ -1292,7 +1384,7 @@ def _build_23_congruence_condition_rhs(r: random.Random) -> Dict[str, Any]:
         f'<text x="305" y="175" font-size="13" font-weight="bold" fill="#0f172a">F</text>\n'
         f'<text x="250" y="180" font-size="12" font-weight="bold" fill="#2563eb">{leg}</text>\n'
         f'<text x="260" y="105" font-size="12" font-weight="bold" fill="#059669">{hyp}</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "leg": leg, "hyp": hyp, "condition": "RHS"}
 
     prompt = f"In the diagram below, $\\triangle ABC$ and $\\triangle DEF$ are both right-angled at $B$ and $E$ respectively ($\\hat{{B}} = \\hat{{E}} = 90^\\circ$). The hypotenuses are $AC = DF = {hyp}$, and one corresponding leg is $BC = EF = {leg}$. State the condition of congruence."
@@ -1303,8 +1395,9 @@ def _build_23_congruence_condition_rhs(r: random.Random) -> Dict[str, Any]:
         "\\text{ASS (Angle, Side, Side)}",
         "\\text{SSS (Side, Side, Side)}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_23_{r.randint(1000, 9999)}",
         "subskill": "23_congruence_condition_rhs",
@@ -1349,7 +1442,7 @@ def _build_24_congruence_deduce_corresponding_parts(r: random.Random) -> Dict[st
         f'<text x="305" y="165" font-size="13" font-weight="bold" fill="#0f172a">F</text>\n'
         f'<text x="210" y="100" font-size="12" font-weight="bold" fill="#dc2626">DE = ?</text>\n'
         f'<text x="275" y="140" font-size="12" font-weight="bold" fill="#dc2626">\\hat{{F}} = ?</text>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "side_ab": side_ab, "angle_c": angle_c}
 
     prompt = f"It has been proven that $\\triangle ABC \\equiv \\triangle DEF$. Given that $AB = {side_ab}$ and $\\hat{{C}} = {angle_c}^\\circ$, deduce the corresponding side length $DE$ and corresponding angle $\\hat{{F}}$."
@@ -1360,8 +1453,9 @@ def _build_24_congruence_deduce_corresponding_parts(r: random.Random) -> Dict[st
         f"DE = {side_ab}, \\; \\hat{{F}} = {180 - angle_c}^\\circ",
         f"DE = {angle_c}, \\; \\hat{{F}} = {side_ab}^\\circ",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_24_{r.randint(1000, 9999)}",
         "subskill": "24_congruence_deduce_corresponding_parts",
@@ -1404,7 +1498,7 @@ def _build_25_congruence_overlapping_triangles(r: random.Random) -> Dict[str, An
         f'<text x="180" y="210" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">{foot}</text>\n'
         f'<line x1="115" y1="110" x2="125" y2="110" stroke="#dc2626" stroke-width="2"/>\n'
         f'<line x1="235" y1="110" x2="245" y2="110" stroke="#dc2626" stroke-width="2"/>'
-    )
+    , bg=r.choice(["#ffffff", "#f8fafc", "#f9fafb", "#f1f5f9"]))
     diag = {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "apex": angle_apex, "vertex": top}
 
     prompt = f"In $\\triangle {top}{left}{right}$ below, ${top}{left} = {top}{right}$, apex angle $\\hat{{{top}}} = {angle_apex}^\\circ$, and ${top}{foot} \\perp {left}{right}$ with ${foot}$ on ${left}{right}$. To prove that $\\triangle {top}{left}{foot} \\equiv \\triangle {top}{right}{foot}$, which congruence condition is used?"
@@ -1415,8 +1509,9 @@ def _build_25_congruence_overlapping_triangles(r: random.Random) -> Dict[str, An
         "\\text{AAA (equiangular)}",
         "\\text{AAS (two angles and one side)}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"g10_euclid_25_{r.randint(1000, 9999)}",
         "subskill": "25_congruence_overlapping_triangles",

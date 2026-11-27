@@ -118,7 +118,7 @@ def _b26(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Look closely at who signs 'I, ..., promise to pay' versus who is named to receive payment.",
             "tier_2": "Distinguish the borrower (maker/issuer) from the lender/supplier (payee).",
-            "tier_3": f"Name {maker} as issuer, {payee} as payee, and explain {maker}'s repayment duty.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["swaps_maker_and_payee_roles"],
         [
@@ -191,7 +191,7 @@ def _b28(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Calculate the interest charge first, then add it to the original principal amount.",
             "tier_2": f"Multiply {_fmt_rand(principal)} by {rate}/100" + (" and halve it for 6 months." if months == 6 else "."),
-            "tier_3": f"Add the calculated interest ({_fmt_rand(interest)}) to {_fmt_rand(principal)}.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["forgets_to_add_principal_or_ignores_6_months_fraction"],
         [
@@ -238,7 +238,7 @@ def _b29(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Count how many days remain in the issuing month first, then carry remaining days into the following months.",
             "tier_2": "Do not assume every month has 30 days; check whether each crossed month has 30 or 31 days.",
-            "tier_3": f"Subtract remaining days in the start month from {term_days}, then advance through complete months.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["assumes_all_months_have_30_days"],
         [
@@ -274,7 +274,7 @@ def _b30(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Think of the biggest danger of carrying tons of bronze, silver, or gold coins over thousands of kilometres.",
             "tier_2": "Identify how depositing money at origin and presenting a written certificate at destination helped trade.",
-            "tier_3": "Pick the option explaining coin deposit and distant redemption without physical coin haulage.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["misunderstands_early_paper_credit_origins"],
     )
@@ -308,7 +308,7 @@ def _b31(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Compare when the money actually leaves the buyer's pocket in each transaction.",
             "tier_2": "One slip says 'PAID' (past action); the other promises payment in 60 days (future obligation).",
-            "tier_3": f"Name receipt for {p1} and promissory note for {p2}, stating past proof vs future promise.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["treats_receipt_and_promissory_note_as_identical"],
         [
@@ -391,7 +391,7 @@ def _b33(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Look at the 1782 milestone on the timeline.",
             "tier_2": "Eliminate anachronisms mentioning digital QR codes, cellphones, or 20th-century institutions in 1782.",
-            "tier_3": "Choose the statement describing handwritten Lombaard Bank notes in the Cape.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["anachronistic_view_of_1782_cape_notes"],
         diagram_spec=diag,
@@ -424,7 +424,7 @@ def _b34(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Focus on what backs each currency type: physical metal vaults versus government decree and trust.",
             "tier_2": "Connect 'representative' with representing stored gold/silver, and 'fiat' with legal tender trust.",
-            "tier_3": f"Contrast gold-backed redeemable certificates against modern {_fmt_rand(note_amt)} legal tender notes.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["thinks_modern_rands_are_backed_by_gold_reserves"],
         [
@@ -461,7 +461,7 @@ def _b35(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Subtract the physical printing cost from the official Rand value printed on the banknote.",
             "tier_2": f"Compute {_fmt_rand(face_val)} minus {_fmt_rand(prod_cost)}.",
-            "tier_3": f"State the difference in Rands: {_fmt_rand(diff)}.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["confuses_face_value_with_material_value"],
         [
@@ -497,7 +497,7 @@ def _b36(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Consider how paper currency linked its value to gold reserves between 1816 and 1971.",
             "tier_2": "Distinguish pegging currency value to a gold reserve from literally paying grocery bills in raw ore.",
-            "tier_3": "Select the statement linking currency value to a fixed weight of central bank gold.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["misinterprets_gold_standard_as_barter"],
     )
@@ -563,7 +563,7 @@ def _b38(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Notice no physical cash, gold, or paper note was handed over.",
             "tier_2": "Identify the bank-to-bank digital payment acronym used on banking apps.",
-            "tier_3": "Select Electronic Funds Transfer (EFT).",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["confuses_eft_with_cash_payment"],
     )
@@ -712,7 +712,7 @@ def _b42(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Think of the four roles of money: medium of exchange, unit of account, store of value, standard of deferred payment.",
             "tier_2": "Here money sits in the middle between selling goods and buying later supplies.",
-            "tier_3": "Pick 'Medium of exchange'.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["confuses_medium_of_exchange_with_store_of_value"],
     )
@@ -748,7 +748,7 @@ def _b43(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Read the three Rand prices listed on the price board diagram.",
             "tier_2": f"Add the three prices together: {add_expr}.",
-            "tier_3": f"Sum all three prices to find {_fmt_rand(total)}.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["omits_an_item_when_totalling_basket"],
         [
@@ -832,7 +832,7 @@ def _b45(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "First subtract the deposit already paid today from the total price.",
             "tier_2": f"Divide the remaining balance by {months} months.",
-            "tier_3": f"Compute ({_fmt_rand(total_price)} - {_fmt_rand(deposit)}) / {months}.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["forgets_to_subtract_deposit_before_dividing"],
         [
@@ -882,7 +882,7 @@ def _b46(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Keep the four distinct roles in mind: trade (medium), pricing (unit), saving (store), and credit (deferred).",
             "tier_2": "Match paying now->Medium, comparing price tags->Unit, saving for later->Store, monthly repayments->Deferred.",
-            "tier_3": "Fill in Medium of exchange, Unit of account, Store of value, and Standard of deferred payment.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["confuses_four_roles_of_money"],
     )
@@ -957,7 +957,7 @@ def _b48(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Add the prices of the two items first, then subtract from the note handed to the cashier.",
             "tier_2": f"Calculate {_fmt_rand(item1)} + {_fmt_rand(item2)}, then subtract from {_fmt_rand(note_paid)}.",
-            "tier_3": f"Compute {_fmt_rand(note_paid)} - {_fmt_rand(total_spent)} = {_fmt_rand(change)}.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["subtracts_only_one_item_from_note_paid"],
         [
@@ -1051,7 +1051,7 @@ def _b50(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Compare Stage 1 (bartering goods) directly with Stage 5 (instant digital EFT).",
             "tier_2": "Focus on matching trade partners, measuring/splitting exact prices, and weight/travel risk.",
-            "tier_3": f"Explain three clear gains for settling {_fmt_rand(amt)}: universal acceptance, divisibility/unit pricing, and speed/portability.",
+            "tier_3": "Trace the evolution from self-sufficiency and barter to commodity money, coins, paper notes, and electronic banking.",
         },
         ["lists_stages_without_evaluating_efficiency_gains"],
         [

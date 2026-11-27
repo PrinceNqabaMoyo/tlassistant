@@ -87,7 +87,7 @@ def svg_two_sector_flow(
 ) -> Dict[str, Any]:
     """Render parameterized SVG schematic of a 2-sector circular flow model."""
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="100%">'
         '<defs>'
         '<marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">'
         '<path d="M0,1 L7,4 L0,7 Z" fill="#1d4ed8"/></marker>'
@@ -140,7 +140,7 @@ def svg_three_sector_flow(
     lbl_spend = "[?]" if masked_slot == "spending" else f"Consumer Spending {fmt_zar(hh_spend)}bn"
 
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 320" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 320" width="100%">'
         '<defs>'
         '<marker id="arrDark" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">'
         '<path d="M0,1 L7,4 L0,7 Z" fill="#1e293b"/></marker>'
@@ -213,7 +213,7 @@ def _build_01_circular_flow_definition_purpose(rng: random.Random, mode: str) ->
         hints={
             "tier_1": "Think of why the word 'circular' is used—flows never stop at one participant.",
             "tier_2": "One participant's spending returns as income to another.",
-            "tier_3": correct.capitalize(),
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.".capitalize(),
         },
         misconception_tags=["views_spending_as_disappearing_from_economy"],
         options=[correct.capitalize()] + [d.capitalize() for d in distractors],
@@ -256,7 +256,7 @@ def _build_02_closed_economy_meaning(rng: random.Random, mode: str) -> Dict[str,
         hints={
             "tier_1": "Ask which participant is left out of a closed economy.",
             "tier_2": "A closed economy omits foreign countries (no imports/exports).",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["thinks_closed_economy_means_shops_are_shut_down"],
     )
@@ -297,7 +297,7 @@ def _build_03_closed_economy_assumptions_vs_reality(rng: random.Random, mode: st
         hints={
             "tier_1": "Think about banks/savings and international trade.",
             "tier_2": "Closed model assumes no savings leakage and no foreign sector.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["believes_closed_model_assumptions_describe_actual_south_africa"],
     )
@@ -341,7 +341,7 @@ def _build_04_identifying_five_participants_and_markets(rng: random.Random, mode
         hints={
             "tier_1": "Recall the three participants (Households, Businesses, Government) and two markets.",
             "tier_2": "Inputs trade in the factor market; final products trade in the goods & services market.",
-            "tier_3": md_table,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["confuses_factor_market_with_goods_market"],
         table_payload={
@@ -396,7 +396,7 @@ def _build_05_households_owners_of_factors(rng: random.Random, mode: str) -> Dic
         hints={
             "tier_1": "Add all four income streams together.",
             "tier_2": "Match wages, rent, interest and profit to labour, natural resources, capital and entrepreneurship.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["thinks_businesses_own_factors_originally"],
     )
@@ -442,7 +442,7 @@ def _build_06_four_factor_remunerations_matching(rng: random.Random, mode: str) 
         hints={
             "tier_1": "Recall the four pairs: Land-Rent, Labour-Wages, Capital-Interest, Entrepreneurship-Profit.",
             "tier_2": "Use the practical example column to verify your pairing.",
-            "tier_3": md_table,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["swaps_interest_and_profit"],
         table_payload={
@@ -488,7 +488,7 @@ def _build_07_businesses_producers_and_employers(rng: random.Random, mode: str) 
         hints={
             "tier_1": "Notice that a business must obtain inputs before it can sell products.",
             "tier_2": "Businesses buy factors of production and sell finished goods/services.",
-            "tier_3": correct.capitalize(),
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.".capitalize(),
         },
         misconception_tags=["thinks_businesses_only_act_as_sellers_in_both_markets"],
         options=[correct.capitalize()] + [d.capitalize() for d in distractors],
@@ -536,7 +536,7 @@ def _build_08_factor_market_exchange_mechanics(rng: random.Random, mode: str) ->
         hints={
             "tier_1": "Remember: households own factors of production, so they supply/sell them here.",
             "tier_2": f"Divide total payout {fmt_zar(payout)} by {hh_count} households.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["calls_businesses_the_sellers_in_factor_market"],
     )
@@ -580,7 +580,7 @@ def _build_09_goods_and_services_market_exchange(rng: random.Random, mode: str) 
         hints={
             "tier_1": "Multiply quantity sold by unit price.",
             "tier_2": "Physical goods go from business to consumer; Rand payment goes from consumer to business.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["reverses_real_and_money_flow_directions"],
     )
@@ -615,7 +615,7 @@ def _build_10_real_flow_definition_examples(rng: random.Random, mode: str) -> Di
         hints={
             "tier_1": "Contrast physical goods/services and work against Rand payments.",
             "tier_2": "Real flow consists of inputs (FoP) and outputs (goods & services).",
-            "tier_3": meaning.capitalize(),
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["includes_wages_and_taxes_as_real_flows"],
         options=[meaning.capitalize()] + [d.capitalize() for d in distractors],
@@ -658,7 +658,7 @@ def _build_11_money_flow_definition_examples(rng: random.Random, mode: str) -> D
         hints={
             "tier_1": "Ask whether these flows measure physical work/goods or Rand amounts paid.",
             "tier_2": "All Rand payments—wages, rent, retail spending, taxes, grants—belong to the money flow.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["calls_tax_and_wage_payments_real_flows"],
     )
@@ -706,7 +706,7 @@ def _build_12_real_vs_money_flow_direction_matrix(rng: random.Random, mode: str)
         hints={
             "tier_1": "Follow physical goods/labour vs Rand payments.",
             "tier_2": "Wages/grants/purchases in Rand = Money flow; labour/goods/public clinics = Real flow.",
-            "tier_3": md_table,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["reverses_from_and_to_for_wages_vs_labour"],
         table_payload={
@@ -764,7 +764,7 @@ def _build_13_two_sector_closed_flow_diagram(rng: random.Random, mode: str) -> D
         hints={
             "tier_1": "Look at the top and bottom yellow boxes and the solid vs dashed arrows.",
             "tier_2": "Green carries physical resources and products; blue dashed carries Rand.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["confuses_inner_real_loop_with_money_loop"],
         diagram_spec=diagram,
@@ -806,7 +806,7 @@ def _build_14_household_income_expenditure_identity(rng: random.Random, mode: st
         hints={
             "tier_1": "Add wages, rent, interest and profit first.",
             "tier_2": "Remember that closed two-sector models assume zero savings.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["omits_profit_or_interest_from_factor_income"],
     )
@@ -849,7 +849,7 @@ def _build_15_government_role_as_participant(rng: random.Random, mode: str) -> D
         hints={
             "tier_1": "Think of money coming INTO government, money going OUT of government, and public services supplied.",
             "tier_2": "Cover taxation, factor/goods hiring, and public goods/grants.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["treats_government_strictly_as_tax_taker_giving_nothing_back"],
     )
@@ -895,7 +895,7 @@ def _build_16_government_factor_market_hiring(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Multiply staff count by average salary.",
             "tier_2": "Public servants supply labour through the factor market just like private workers.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["places_civil_service_hiring_in_goods_market"],
     )
@@ -937,7 +937,7 @@ def _build_17_government_goods_market_procurement(rng: random.Random, mode: str)
         hints={
             "tier_1": "Multiply units ordered by price per unit.",
             "tier_2": "Finished items like textbooks and desks trade in the goods & services market.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["confuses_finished_equipment_purchase_with_factor_market"],
     )
@@ -973,7 +973,7 @@ def _build_18_public_goods_and_services_flow(rng: random.Random, mode: str) -> D
         hints={
             "tier_1": "Schools, roads and policing are services rather than Rand payouts.",
             "tier_2": "Public services form a real flow from Government to Households and Businesses.",
-            "tier_3": correct,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["labels_public_hospitals_as_money_flow_because_taxes_pay_for_them"],
         options=[correct] + distractors,
@@ -1025,7 +1025,7 @@ def _build_19_direct_taxes_salaries_profits(rng: random.Random, mode: str) -> Di
         hints={
             "tier_1": "Multiply salary by PAYE % and profit by corporate %, then add.",
             "tier_2": "Direct taxes target income/profit directly rather than retail sales.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["treats_company_tax_as_indirect_tax"],
     )
@@ -1071,7 +1071,7 @@ def _build_20_indirect_taxes_vat_excise(rng: random.Random, mode: str) -> Dict[s
         hints={
             "tier_1": "Find 15% of the pre-VAT price and add it.",
             "tier_2": "Indirect taxes fall on goods/services spending and pass through retailers to government.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["subtracts_15_percent_instead_of_adding_vat"],
     )
@@ -1118,7 +1118,7 @@ def _build_21_direct_vs_indirect_tax_classification(rng: random.Random, mode: st
         hints={
             "tier_1": "Direct = income/profit; Indirect = spending on goods/fuel/excisable items.",
             "tier_2": "VAT and Fuel Levy pass through sellers onto consumer spending.",
-            "tier_3": md_table,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["classifies_vat_as_direct_tax"],
         table_payload={
@@ -1171,7 +1171,7 @@ def _build_22_government_transfers_social_grants(rng: random.Random, mode: str) 
         hints={
             "tier_1": "Multiply grant value by number of households first.",
             "tier_2": f"Multiply total grant payout by {spent_pct}%.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["forgets_social_grants_reenter_goods_market_via_spending"],
     )
@@ -1216,7 +1216,7 @@ def _build_23_government_subsidies_and_tenders(rng: random.Random, mode: str) ->
         hints={
             "tier_1": "Multiply tender value by the wage percentage.",
             "tier_2": "A tender purchases work for the state; a subsidy supports a firm's costs/prices.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["treats_subsidy_and_tender_as_identical"],
     )
@@ -1265,7 +1265,7 @@ def _build_24_three_sector_circular_flow_diagram(rng: random.Random, mode: str) 
         hints={
             "tier_1": "Add both red tax arrows entering Government, then add both black outlay arrows leaving Government.",
             "tier_2": "Subtract outlays from tax receipts to check for surplus or deficit.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["includes_consumer_spending_in_government_tax_total"],
         diagram_spec=diagram,
@@ -1304,7 +1304,7 @@ def _build_25_real_vs_money_opposite_directions(rng: random.Random, mode: str) -
         hints={
             "tier_1": "Trace one hand giving groceries/labour and the other hand receiving Rand.",
             "tier_2": "Compare the clockwise/counter-clockwise direction of green vs blue dashed arrows.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["thinks_real_and_money_flows_move_same_direction"],
         diagram_spec=diagram,

@@ -500,7 +500,7 @@ def build_50_comprehensive_counting_and_venn_synthesis(r: random.Random) -> Dict
     N_tot = or_v + os_v + oc_v + rs + rc + sc + all3 + out
     ge2 = rs + rc + sc + all3
     prob_ge2 = sp.Rational(ge2, N_tot)
-    d_spec = _venn_3_sets_svg(str(or_v), str(os_v), str(oc_v), str(rs), str(rc), str(sc), str(all3), str(out), f"NSC Exam Synthesis (N = {N_tot})")
+    d_spec = _venn_3_sets_svg(str(or_v), str(os_v), str(oc_v), str(rs), str(rc), str(sc), str(all3), str(out), f"'final exam Synthesis (N = '{N_tot})")
 
     return _make_p2(
         "50_comprehensive_counting_and_venn_synthesis",

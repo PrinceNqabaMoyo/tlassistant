@@ -26,7 +26,7 @@ def _svg_horizontal_bar_chart(title: str, bars: List[tuple], unit: str) -> Dict[
             f'<text x="{170 + bw}" y="{y + 15}" font-size="12" font-weight="700" fill="#0f172a">{val_txt}{unit}</text>'
         )
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">'
         f'<rect x="0" y="0" width="{width}" height="{height}" fill="#ffffff" rx="8"/>'
         f'<text x="{width // 2}" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">{title}</text>'
         f'{"".join(lines)}'
@@ -52,7 +52,7 @@ def _svg_stacked_country_shares(countries: List[tuple]) -> Dict[str, Any]:
             f'<text x="{x_bar + w_pub + w_priv // 2}" y="{y + 17}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">{priv_pct}%</text>'
         )
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">'
         f'<rect x="0" y="0" width="{width}" height="{height}" fill="#ffffff" rx="8"/>'
         f'<text x="{width // 2}" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">'
         f'Public vs Private Share of National Output (%)</text>'
@@ -114,7 +114,7 @@ def _build_26_pros_cons_system_matching_matrix(rng: random.Random, mode: str) ->
         hints={
             "tier_1": "Link each clue first to state command, free competition, or balanced welfare.",
             "tier_2": "Determine whether the outcome benefits society (Advantage) or harms it (Disadvantage).",
-            "tier_3": md_table,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["labels_market_inequality_as_advantage"],
         table_payload={
@@ -161,7 +161,7 @@ def _build_27_2007_2008_global_financial_crisis_lesson(rng: random.Random, mode:
         hints={
             "tier_1": "Ask who had to rescue failing private banks in 2008.",
             "tier_2": "Focus on why prudential banking regulation matters in a mixed economy.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["thinks_2008_crisis_was_caused_by_state_command_economies"],
     )
@@ -196,7 +196,7 @@ def _build_28_global_economy_definition_interdependence(rng: random.Random, mode
         hints={
             "tier_1": "Notice that production spans multiple continents.",
             "tier_2": "Look for cross-border trade, investment and interdependence.",
-            "tier_3": correct.capitalize(),
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.".capitalize(),
         },
         misconception_tags=["confuses_global_economy_with_closed_domestic_economy"],
         options=[correct.capitalize()] + [d.capitalize() for d in distractors],
@@ -239,7 +239,7 @@ def _build_29_globalisation_concept_drivers(rng: random.Random, mode: str) -> Di
         hints={
             "tier_1": "Focus on faster cross-border integration of trade, technology and capital.",
             "tier_2": "Consider ICT, shipping containers, tariffs and multinational firms.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["defines_globalisation_as_tourism_only"],
     )
@@ -279,7 +279,7 @@ def _build_30_globalisation_benefits_consumers_firms(rng: random.Random, mode: s
         hints={
             "tier_1": "Think of export scale, consumer variety, lower prices, FDI and technology.",
             "tier_2": "Distinguish consumer gains from producer export/technology gains.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["ignores_export_market_access_for_local_farmers"],
     )
@@ -314,7 +314,7 @@ def _build_31_globalisation_risks_local_industry(rng: random.Random, mode: str) 
         hints={
             "tier_1": "Look for local jobs, skills or vulnerability under global competition.",
             "tier_2": "Focus on the specific harm mentioned in the scenario.",
-            "tier_3": risk.capitalize(),
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["assumes_globalisation_has_only_positive_effects"],
         options=[risk.capitalize()] + [d.capitalize() for d in distractors],
@@ -357,7 +357,7 @@ def _build_32_brics_membership_objectives(rng: random.Random, mode: str) -> Dict
         hints={
             "tier_1": "Each letter B-R-I-C-S stands for a major emerging nation.",
             "tier_2": "Think trade diversification, foreign investment and New Development Bank infrastructure loans.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["replaces_russia_with_rwanda_or_china_with_canada"],
     )
@@ -405,7 +405,7 @@ def _build_33_brics_trade_share_analysis(rng: random.Random, mode: str) -> Dict[
         hints={
             "tier_1": "Add all four bar values first.",
             "tier_2": f"Divide China's value (R{china_v}bn) by the combined total and multiply by 100.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["divides_china_by_all_other_three_instead_of_total"],
         diagram_spec=diagram,
@@ -458,7 +458,7 @@ def _build_34_sa_top_export_partners_bar_chart(rng: random.Random, mode: str) ->
         hints={
             "tier_1": "Look for the longest individual country bar.",
             "tier_2": f"Add the percentages for China and USA ({fmt_dec(china_p)}% + {fmt_dec(usa_p)}%).",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["includes_eu_total_without_distinguishing_individual_partner"],
         diagram_spec=diagram,
@@ -504,7 +504,7 @@ def _build_35_imports_vs_exports_balance_of_trade(rng: random.Random, mode: str)
         hints={
             "tier_1": "Exports exit South Africa and bring money in; imports enter South Africa.",
             "tier_2": "Trade balance = Exports minus Imports.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["reverses_exports_minus_imports_formula"],
     )
@@ -551,7 +551,7 @@ def _build_36_sa_primary_vs_manufactured_exports(rng: random.Random, mode: str) 
         hints={
             "tier_1": "Subtract the raw price per unit from the processed price per unit first.",
             "tier_2": f"Multiply ({proc_p} - {raw_p}) by {qty} units.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["forgets_to_multiply_per_unit_gain_by_quantity"],
     )
@@ -595,7 +595,7 @@ def _build_37_technological_innovation_export_competitiveness(rng: random.Random
         hints={
             "tier_1": "Divide cost saving by the original unit cost.",
             "tier_2": "Explain both efficiency/price competitiveness and global customer reach.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["divides_saving_by_new_cost_instead_of_original_cost"],
     )
@@ -638,7 +638,7 @@ def _build_38_exchange_rate_zar_import_export_effect(rng: random.Random, mode: s
         hints={
             "tier_1": "Multiply the USD invoice by both exchange rates first.",
             "tier_2": "A weaker Rand makes foreign invoices cost more Rand, but boosts Rand receipts for export sales.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["thinks_weaker_rand_makes_imports_cheaper"],
     )
@@ -678,7 +678,7 @@ def _build_39_multinational_corporations_in_sa(rng: random.Random, mode: str) ->
         hints={
             "tier_1": "Think about jobs/FDI/tax versus profit outflow or crowding out small local firms.",
             "tier_2": "Balance employment and skills gains against external control and dividend repatriation.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["treats_mncs_as_state_owned_enterprises"],
     )
@@ -727,7 +727,7 @@ def _build_40_tariffs_and_trade_protectionism(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Add the percentage tariff onto the original pre-duty price.",
             "tier_2": "Consider both local worker protection and household checkout prices.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["subtracts_tariff_from_price_instead_of_adding"],
     )
@@ -773,7 +773,7 @@ def _build_41_mixed_economy_income_inequality_gini(rng: random.Random, mode: str
         hints={
             "tier_1": "Multiply each annual income by its own tax percentage.",
             "tier_2": "Progressive tax means both total Rand tax and percentage rate rise with income.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["applies_flat_percentage_to_both_taxpayers"],
     )
@@ -814,7 +814,7 @@ def _build_42_planned_to_mixed_transition_reforms(rng: random.Random, mode: str)
         hints={
             "tier_1": "Notice that private enterprise is being introduced alongside retained state roles.",
             "tier_2": "When incentives replace strict quotas, supply responds faster to buyers.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["claims_introducing_private_shops_eliminates_all_state_roles"],
     )
@@ -849,7 +849,7 @@ def _build_43_mixed_economy_public_private_partnership(rng: random.Random, mode:
         hints={
             "tier_1": "Look for collaboration rather than pure nationalisation or pure deregulation.",
             "tier_2": "Private partners bring capital and efficiency; the state safeguards public standards.",
-            "tier_3": mechanism.capitalize(),
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["thinks_ppp_means_permanent_loss_of_public_oversight"],
         options=[mechanism.capitalize()] + [d.capitalize() for d in distractors],
@@ -901,7 +901,7 @@ def _build_44_resource_allocation_bar_chart_comparison(rng: random.Random, mode:
         hints={
             "tier_1": "High public % points toward state command; high private % points toward free markets.",
             "tier_2": f"Multiply Country Y's R{gdp_y}bn GDP by {pub_mix}%.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["swaps_private_and_public_bars"],
         diagram_spec=diagram,
@@ -946,7 +946,7 @@ def _build_45_consumer_sovereignty_vs_state_quotas(rng: random.Random, mode: str
         hints={
             "tier_1": "Subtract the fixed quota from actual demand.",
             "tier_2": "Consumer sovereignty means buyers steer what firms produce through spending choices.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["equates_consumer_sovereignty_with_monarch_rule"],
     )
@@ -1004,7 +1004,7 @@ def _build_46_comparative_trade_balance_table(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Subtract Imports from Exports for each row.",
             "tier_2": "A positive difference is a Surplus; a negative difference is a Deficit.",
-            "tier_3": md_table,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["forgets_negative_sign_on_trade_deficit"],
         table_payload={
@@ -1052,7 +1052,7 @@ def _build_47_minimum_wage_and_labour_market_intervention(rng: random.Random, mo
         hints={
             "tier_1": "Multiply hourly wage by hours per week, then by 4 weeks.",
             "tier_2": "Consider how minimum wages counter worker exploitation in low-wage jobs.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["forgets_to_multiply_weekly_total_by_4_weeks"],
     )
@@ -1098,7 +1098,7 @@ def _build_48_subsidies_and_essential_food_affordability(rng: random.Random, mod
         hints={
             "tier_1": "Multiply the VAT-free basket price by 15%.",
             "tier_2": "Consider why food costs weigh far heavier on low-income budgets.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["confuses_vat_zero_rating_with_free_state_food_rationing"],
     )
@@ -1144,7 +1144,7 @@ def _build_49_global_supply_chain_shock_impact(rng: random.Random, mode: str) ->
         hints={
             "tier_1": "Add the percentage rise to the base component price.",
             "tier_2": "Local businesses rely on imported inputs, so overseas delays raise local prices.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["assumes_domestic_prices_are_immune_to_global_trade"],
     )
@@ -1189,7 +1189,7 @@ def _build_50_evaluating_sa_economic_policy_tradeoff(rng: random.Random, mode: s
         hints={
             "tier_1": "Evaluate both what improves efficiency/revenue and who might face higher costs or risks.",
             "tier_2": "Show how the state and private sector share responsibility.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["gives_one_sided_evaluation_without_policy_tradeoff"],
         duration_mins=6,

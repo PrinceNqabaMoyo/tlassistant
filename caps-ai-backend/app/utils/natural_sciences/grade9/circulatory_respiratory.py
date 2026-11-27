@@ -89,3 +89,32 @@ def generate(
         questions.append(_normalize_res(q))
 
     return questions
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['01_heart_anatomy_superior_vena_cava_plate_identification', '02_heart_anatomy_inferior_vena_cava_plate_identification', '03_heart_anatomy_right_atrium_plate_identification', '04_heart_anatomy_right_ventricle_plate_identification', '05_heart_anatomy_pulmonary_artery_plate_identification', '06_heart_anatomy_pulmonary_veins_plate_identification', '07_heart_anatomy_left_atrium_plate_identification', '08_heart_anatomy_left_ventricle_plate_identification', '09_heart_anatomy_aorta_plate_identification', '10_heart_anatomy_interventricular_septum_plate_identification', '23_ventilation_mechanics_inhalation_diaphragm_intercostals_thoracic_volume', '24_ventilation_mechanics_exhalation_elastic_recoil_and_pressure_gradients', '26_cellular_respiration_link_glucose_oxygen_atp_carbon_dioxide_water', '30_investigating_exhaled_air_limewater_calcium_carbonate_cloudiness', '31_bell_jar_model_balloons_rubber_sheet_analogy_limitations', '34_respiratory_disorders_chronic_bronchitis_mucus_airway_obstruction', '35_respiratory_disorders_emphysema_alveolar_wall_destruction_surface_loss', '37_respiratory_infections_pneumonia_alveolar_fluid_consolidation', '39_cardiovascular_disorders_hypertension_high_blood_pressure_risks', '40_cardiovascular_disorders_atherosclerosis_plaque_coronary_artery_disease', '41_cardiovascular_disorders_myocardial_infarction_heart_attack_ischemia', '43_healthy_lifestyle_aerobic_exercise_cardiac_output_stroke_volume', '45_first_aid_cpr_cardiopulmonary_resuscitation_chest_compressions_aed', '46_first_aid_choking_heimlich_maneuver_foreign_body_airway_obstruction', '48_blood_transfusions_rhesus_factor_rh_incompatibility_erythroblastosis_fetalis'])
+_AUTO1_DOMAIN = 'Natural Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)

@@ -401,7 +401,7 @@ def arch_09_environmental_dangers_of_disposing_batteries(rng: random.Random) -> 
         "hints": {
             "tier_1": "What leaches into soil and groundwater from corroding batteries?",
             "tier_2": "Toxic heavy metals leach into groundwater, causing severe health hazards.",
-            "tier_3": f"Heavy metals and corrosive chemicals leak into soil and groundwater, causing {harm}."
+            "tier_3": 'Execute the full calculation or structured reasoning for environmental dangers of disposing batteries, checking units, signs, and Energy Transfer Electrical conventions.'
         },
         "misconception_tags": ["batteries_are_harmless_organic_waste"]
     }
@@ -487,7 +487,7 @@ def arch_11_four_factors_affecting_wire_resistance_overview(rng: random.Random) 
         "hints": {
             "tier_1": "Think about wire dimensions, what it's made of, and how hot it is.",
             "tier_2": "Length, thickness, material, and temperature.",
-            "tier_3": "Length, thickness (cross-sectional area), material, and temperature."
+            "tier_3": 'Execute the full calculation or structured reasoning for four factors affecting wire resistance overview, checking units, signs, and Energy Transfer Electrical conventions.'
         },
         "misconception_tags": ["insulation_colour_affects_resistance"]
     }
@@ -1060,7 +1060,7 @@ def arch_24_three_pin_plug_wiring_colour_codes_south_africa(rng: random.Random) 
         "hints": {
             "tier_1": "Brown = Live, Blue = Neutral, Green/Yellow = Earth.",
             "tier_2": f"{name} is coded with {colour} insulation.",
-            "tier_3": f"Colour: {colour} | Function: {function}."
+            "tier_3": 'Execute the full calculation or structured reasoning for three pin plug wiring colour codes south africa, checking units, signs, and Energy Transfer Electrical conventions.'
         },
         "misconception_tags": ["confusing_plug_wire_colours"]
     }

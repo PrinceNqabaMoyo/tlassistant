@@ -48,7 +48,7 @@ def _b26_factor_market_definition_services(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Businesses hire workers' skills/time, not ownership of people!",
             "tier_2": "Factor Markets trade the productive SERVICES of the 4 factors of production.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["confuses_factor_services_with_consumer_goods"],
         question_family_id="factor_market_def",
@@ -80,7 +80,7 @@ def _b27_four_factors_and_remuneration_match(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Match the 4 factor payments: Rent, Salaries/Wages, Interest, Profit.",
             "tier_2": "Land->Rent | Labour->Salaries/Wages | Capital->Interest | Entrepreneurship->Profit.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["swaps_interest_rent_and_profit"],
         question_family_id="factor_remuneration_mcq",
@@ -115,7 +115,7 @@ def _b28_factor_market_remuneration_table(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Remember Households OWN and SELL factors in the Factor Market!",
             "tier_2": "Land->Rent, Labour->Salaries & Wages, Capital->Interest, Entrepreneurship->Profit.",
-            "tier_3": " | ".join(f"{f}: {r}" for f, r, _ in rows_pool),
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.".join(f"{f}: {r}" for f, r, _ in rows_pool),
         },
         misconception_tags=["confuses_factor_remuneration_labels"],
         question_family_id="factor_remun_table",
@@ -148,7 +148,7 @@ def _b29_labour_market_vacancy_channels(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think about how businesses announce open jobs and workers apply for them.",
             "tier_2": "Vacancy adverts, recruitment agencies, and interviews form Labour Market mechanisms.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["confuses_labour_market_with_financial_exchange"],
         question_family_id="labour_market_matching",
@@ -191,7 +191,7 @@ def _b30_wages_vs_salaries_distinction(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Compare hourly/weekly variable pay against fixed monthly pay.",
             "tier_2": "Wages = hourly/weekly (often unskilled/semi-skilled); Salaries = fixed monthly (often skilled).",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["treats_wages_and_salaries_as_identical"],
         question_family_id="wages_vs_salaries",
@@ -230,7 +230,7 @@ def _b31_wage_vs_overtime_calculation(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Split hours into 40 normal hours and overtime hours.",
             "tier_2": f"(40 x {fmt_r(rate)}) + ({ot_hrs} x {fmt_r(ot_rate)}).",
-            "tier_3": f"Total gross weekly wage = {ans}.",
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["applies_normal_rate_to_overtime_hours"],
         question_family_id="wage_overtime_calc",
@@ -261,7 +261,7 @@ def _b32_monthly_salary_vs_weekly_wage_compare(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "How many months are in a financial year?",
             "tier_2": f"Divide {fmt_r(annual_sal)} by 12.",
-            "tier_3": f"Monthly salary = {ans}.",
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["divides_annual_salary_by_52_or_10"],
         question_family_id="annual_to_monthly_salary",
@@ -294,7 +294,7 @@ def _b33_labour_market_unskilled_skilled_demand(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Apply supply and demand: rare skills vs many job seekers competing for the same entry job.",
             "tier_2": "Cover scarce supply vs high demand + years of training/productivity.",
-            "tier_3": sample,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["ignores_supply_and_demand_in_labour_pay"],
         question_family_id="labour_pay_gap_rubric",
@@ -328,7 +328,7 @@ def _b34_financial_markets_role_in_economy(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Which category of market specifically channels money/funding rather than groceries or crafts?",
             "tier_2": "Financial Markets include the Capital Market (long-term) and Money Market (short-term).",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["confuses_financial_markets_with_goods_markets"],
         question_family_id="financial_markets_role",
@@ -395,7 +395,7 @@ def _b36_jse_and_public_company_shares(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think about what investors buy when putting long-term money into JSE-listed companies.",
             "tier_2": "Public companies list on the JSE to raise Capital by issuing Shares.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["thinks_jse_issues_bank_overdrafts"],
         question_family_id="jse_shares",
@@ -423,8 +423,8 @@ def _b37_shareholders_dividends_and_stakeholders(rng: random.Random) -> Dict[str
         explanation=exp,
         hints={
             "tier_1": "It is NOT interest on a bank deposit — shareholders own part of the company's equity.",
-            "tier_2": "A share of company profit paid to shareholders is called Dividends.",
-            "tier_3": "Dividends.",
+            "tier_2": "Identify the term for company profit distributed to shareholders (as distinct from bank interest).",
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["confuses_dividends_with_bank_interest_or_wages"],
         question_family_id="shareholders_dividends",
@@ -465,8 +465,8 @@ def _b38_dividend_income_calculation(rng: random.Random) -> Dict[str, Any]:
         steps=steps,
         hints={
             "tier_1": "Multiply number of shares owned by the dividend declared per share.",
-            "tier_2": f"{shares} x {fmt_r(div_per_share)}.",
-            "tier_3": f"Total Dividend = {ans}.",
+            "tier_2": f"Compute {shares} x {fmt_r(div_per_share)} carefully and verify the Rand or unit value.",
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["divides_shares_by_dividend_rate"],
         question_family_id="dividend_payout_calc",
@@ -570,7 +570,7 @@ def _b41_trade_credit_30_60_days_cashflow(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think about selling inventory first vs paying on delivery, plus credit penalties.",
             "tier_2": "Cover cash-flow timing, zero initial interest, and late-payment penalties/credit freeze.",
-            "tier_3": sample,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["assumes_trade_credit_means_free_goods_forever"],
         question_family_id="trade_credit_rubric",
@@ -605,7 +605,7 @@ def _b42_bank_overdraft_definition_and_limit(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Over-draft literally means drawing MORE than the positive balance currently in Bank.",
             "tier_2": "It is a short-term current liability up to an agreed bank limit.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["thinks_bank_overdraft_is_free_bank_cash"],
         question_family_id="bank_overdraft_def",
@@ -641,7 +641,7 @@ def _b43_bank_overdraft_daily_interest_rule(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Do NOT calculate interest on the R30 000 limit — use ONLY the actual overdrawn R balance!",
             "tier_2": f"Overdrawn balance x ({rate}/100) x ({days}/365).",
-            "tier_3": f"Overdraft interest = {ans}.",
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["charges_interest_on_entire_overdraft_limit"],
         question_family_id="overdraft_interest_calc",
@@ -673,8 +673,8 @@ def _b44_compare_overdraft_vs_long_term_loan(rng: random.Random) -> Dict[str, An
         marking_points=pts,
         hints={
             "tier_1": "Match short-term temporary dips to Money Market and 5-year assets to Capital Market.",
-            "tier_2": "A = Overdraft (flexible short-term); B = Long-term Loan (matches 5-year vehicle life).",
-            "tier_3": sample,
+            "tier_2": "Evaluate A = Overdraft (flexible short-term); B carefully and verify the Rand amount.",
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["recommends_overdraft_to_buy_long_term_vehicles"],
         question_family_id="overdraft_vs_loan_rubric",
@@ -705,9 +705,9 @@ def _b45_supply_demand_shortage_price_signal(rng: random.Random) -> Dict[str, An
     ans = "Market price will RISE — reducing excess demand and encouraging sellers to supply more until quantity demanded equals quantity supplied"
     opts = [
         "Market price will RISE — reducing excess demand and encouraging sellers to supply more until quantity demanded equals quantity supplied",
-        "Market price will FALL to R0 automatically",
-        "Quantity supplied will shrink further to zero",
-        "Buyers will become sellers inside the Factor Market",
+        "Market price will FALL to R0 automatically — causing buyers to abandon the market while suppliers give away remaining baskets",
+        "Quantity supplied will shrink further to zero — because sellers refuse to offer any produce whenever buyer demand exceeds stock",
+        "Buyers will become sellers inside the Factor Market — trading household labour directly for produce instead of paying prices",
     ]
     exp = f"A shortage of {qd - qs} baskets at {fmt_r(low_p)} pushes market price upward toward equilibrium ({fmt_r(eq_p)}) until demand equals supply."
     return _make_mcq(
@@ -721,7 +721,7 @@ def _b45_supply_demand_shortage_price_signal(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "When more buyers want goods than exist on stalls (shortage), competition pushes price which way?",
             "tier_2": "Excess demand / shortage causes market price to RISE.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["thinks_shortage_lowers_market_price"],
         question_family_id="market_shortage_signal",
@@ -755,7 +755,7 @@ def _b46_supply_demand_surplus_clearance(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think of late-afternoon farmer market markdowns when stalls have extra unsold produce.",
             "tier_2": "A surplus puts downward pressure on price, increasing quantity demanded.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["claims_raising_price_clears_unsold_surplus"],
         question_family_id="market_surplus_clearance",
@@ -790,7 +790,7 @@ def _b47_circular_flow_factor_market_trace(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Look at the bottom box labelled Factor Market.",
             "tier_2": "Businesses pay Rent, Wages, Interest, and Profit to Households in the Factor Market.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["confuses_factor_income_with_retail_sales_revenue"],
         question_family_id="circular_factor_flow",
@@ -831,7 +831,7 @@ def _b48_spot_financial_market_misconceptions(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Test the student's statement against JSE/Capital vs Money Market/Overdraft rules.",
             "tier_2": "JSE = Capital Market; Overdraft interest = daily on ACTUAL overdrawn balance only.",
-            "tier_3": ans,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["accepts_jse_or_overdraft_limit_misconception"],
         question_family_id="financial_market_audit",
@@ -870,7 +870,7 @@ def _b49_case_study_sa_entrepreneur_markets(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Label each numbered link separately: Wholesale, Retail, Labour (Factor), and Money Market.",
             "tier_2": "Bulk = Wholesale; Parents = Retail; Staff = Labour Market; Overdraft = Money Market.",
-            "tier_3": sample,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["misses_how_single_firm_spans_goods_factor_and_money_markets"],
         question_family_id="four_markets_case_study",
@@ -918,7 +918,7 @@ def _b50_comprehensive_markets_capstone(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Link JSE vs Overdraft to Capital vs Money Market, then explain the firm's opposite roles in Factor vs Goods Markets.",
             "tier_2": "Capital Market->JSE/Dividends; Money Market->Overdraft/Interest; Firm buys Factor services and sells Consumer goods.",
-            "tier_3": sample,
+            "tier_3": "Group the economy into the two primary market categories: resource inputs vs finished outputs.",
         },
         misconception_tags=["disconnects_financial_markets_from_factor_and_goods_markets"],
         question_family_id="markets_capstone",

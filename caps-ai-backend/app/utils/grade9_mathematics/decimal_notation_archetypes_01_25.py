@@ -457,7 +457,7 @@ def arch_09_convert_decimal_to_percentage(rng: random.Random) -> Dict[str, Any]:
         ],
         "hints": [
             "Multiply the decimal by 100 and add the % sign.",
-            f"Shift the comma two places to the right: {pct_val}.",
+            'Recall the governing rule, relationship, or classification for convert decimal to percentage and write out the setup step.',
         ],
     }
 
@@ -503,9 +503,9 @@ def arch_10_recurring_decimal_notation_single_period(rng: random.Random) -> Dict
             {"desc": f"Correct recurring dot notation {ans}", "marks": 1},
         ],
         "hints": [
-            f"Divide {num} by {den}.",
+            'Focus on the core quantities and terms linked to recurring decimal notation single period within Decimal Notation.',
             f"Notice that {dot_digit} repeats infinitely.",
-            f"Write as {ans}.",
+            'Execute the full calculation or structured reasoning for recurring decimal notation single period, checking units, signs, and Decimal Notation conventions.',
         ],
     }
 
@@ -549,9 +549,9 @@ def arch_11_recurring_decimal_notation_multi_digit_period(rng: random.Random) ->
             {"desc": f"Correct recurring dot notation {ans}", "marks": 1},
         ],
         "hints": [
-            f"Divide {num} by {den}.",
+            'Focus on the core quantities and terms linked to recurring decimal notation multi digit period within Decimal Notation.',
             "Place dots above the repeating digits.",
-            f"Answer: {ans}.",
+            'Execute the full calculation or structured reasoning for recurring decimal notation multi digit period, checking units, signs, and Decimal Notation conventions.',
         ],
     }
 
@@ -696,7 +696,7 @@ def arch_14_compare_two_decimals_using_inequality_symbols(rng: random.Random) ->
         "hints": [
             "Add trailing zeros so both numbers have the same number of decimal places.",
             "Compare digits column by column from left to right.",
-            f"Symbol: {sym}.",
+            'Execute the full calculation or structured reasoning for compare two decimals using inequality symbols, checking units, signs, and Decimal Notation conventions.',
         ],
     }
 
@@ -887,7 +887,7 @@ def arch_18_round_off_to_nearest_whole_number(rng: random.Random) -> Dict[str, A
         "hints": [
             f"Check the tenths digit ({t}).",
             "5 or more rounds up; 4 or less stays the same.",
-            f"Answer is {ans}.",
+            'Execute the full calculation or structured reasoning for round off to nearest whole number, checking units, signs, and Decimal Notation conventions.',
         ],
     }
 
@@ -1173,7 +1173,7 @@ def arch_24_addition_of_two_decimals_with_carrying(rng: random.Random) -> Dict[s
         "hints": [
             "Align the decimal commas one directly under the other.",
             "Add column by column from right to left, carrying as needed.",
-            f"Sum is {tot_str}.",
+            'Execute the full calculation or structured reasoning for addition of two decimals with carrying, checking units, signs, and Decimal Notation conventions.',
         ],
     }
 

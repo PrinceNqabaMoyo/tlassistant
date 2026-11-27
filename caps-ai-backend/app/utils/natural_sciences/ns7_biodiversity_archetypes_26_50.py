@@ -9,6 +9,26 @@ from typing import Any, Dict, List, Optional
 
 
 # 26. Kingdom Animalia heterotrophic multicellular
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def arch_26_kingdom_animalia_heterotrophic_multicellular(rng: random.Random) -> Dict[str, Any]:
     examples = [
         ("A chacma baboon (Papio ursinus) foraging in the Cape Peninsula", "heterotrophic ingestion of pre-formed organic matter, lack of cell walls around cells, and nervous tissue for coordination"),
@@ -51,7 +71,7 @@ def arch_26_kingdom_animalia_heterotrophic_multicellular(rng: random.Random) -> 
         "hints": {
             "tier_1": "Do animals have cell walls like plants? No, they lack cell walls.",
             "tier_2": "Animals eat other organisms (heterotrophic) and are multicellular.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for kingdom animalia heterotrophic multicellular, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["animal_cellular_characteristics_confusion"],
     }
@@ -99,7 +119,7 @@ def arch_27_invertebrates_vs_vertebrates_distinction(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Recall what a backbone is (vertebral column).",
             "tier_2": "Vertebrates have backbones; invertebrates do not have backbones.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for invertebrates vs vertebrates distinction, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["backbone_presence_confusion"],
     }
@@ -142,7 +162,7 @@ def arch_28_invertebrate_phylum_porifera_sponges(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Recall: Porifera means 'pore-bearer'.",
             "tier_2": "Sponges are sessile, full of holes/pores, and have no true tissues or nerves.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for invertebrate phylum porifera sponges, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["sponge_tissue_level_misconception"],
     }
@@ -186,7 +206,7 @@ def arch_29_invertebrate_phylum_cnidaria_jellyfish_corals(rng: random.Random) ->
         "hints": {
             "tier_1": "Cnidarians are famous for stinging tentacles and radial symmetry.",
             "tier_2": "Look for nematocysts (stinging cells), coral polyps, or medusa bell.",
-            "tier_3": f"The answer is: {trait}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for invertebrate phylum cnidaria jellyfish corals, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["cnidarian_symmetry_confusion"],
     }
@@ -230,7 +250,7 @@ def arch_30_invertebrate_phylum_platyhelminthes_flatworms(rng: random.Random) ->
         "hints": {
             "tier_1": "Flatworms are flat like ribbons or leaves.",
             "tier_2": "Tapeworms have hooks/suckers; planarians have eyespots; bilharzia flukes live in blood vessels.",
-            "tier_3": f"The answer is: {details}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for invertebrate phylum platyhelminthes flatworms, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["flatworm_body_cavity_confusion"],
     }
@@ -271,7 +291,7 @@ def arch_31_invertebrate_phylum_annelida_segmented_worms(rng: random.Random) -> 
         "hints": {
             "tier_1": "Think about the rings on an earthworm's body (segmentation).",
             "tier_2": "Earthworms have a true coelom, body rings (segments), and a complete digestive tract.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for invertebrate phylum annelida segmented worms, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["annelid_segmentation_coelom_confusion"],
     }
@@ -313,7 +333,7 @@ def arch_32_invertebrate_phylum_mollusca_soft_bodied(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Is it a snail (crawling foot/radula), a bivalve (two hinged shells), or an octopus (8 arms/smart eyes)?",
             "tier_2": "Match the class features directly to the named mollusc.",
-            "tier_3": f"The answer is: {features}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for invertebrate phylum mollusca soft bodied, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["mollusc_class_body_plan_confusion"],
     }
@@ -356,7 +376,7 @@ def arch_33_invertebrate_phylum_echinodermata_spiny_skinned(rng: random.Random) 
         "hints": {
             "tier_1": "Think about a starfish: 5 arms (pentamerous), spiny skin, and tube feet.",
             "tier_2": "The water vascular system powers tube feet in echinoderms.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for invertebrate phylum echinodermata spiny skinned, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["echinoderm_symmetry_misconception"],
     }
@@ -398,7 +418,7 @@ def arch_34_invertebrate_phylum_arthropoda_general_traits(rng: random.Random) ->
         "hints": {
             "tier_1": "Look at the name: 'Arthro' = joint, 'Pod' = foot.",
             "tier_2": "All arthropods have jointed legs, segmented bodies, and a hard exoskeleton.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for invertebrate phylum arthropoda general traits, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["arthropod_defining_traits_confusion"],
     }
@@ -447,7 +467,7 @@ def arch_35_arthropod_class_insecta_diagnostic_features(rng: random.Random) -> D
         "hints": {
             "tier_1": "How many legs does an insect have? 6 legs (3 pairs).",
             "tier_2": "3 body parts (head, thorax, abdomen), 6 legs, 1 pair of antennae.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for arthropod class insecta diagnostic features, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["insect_leg_count_confusion"],
     }
@@ -496,7 +516,7 @@ def arch_36_arthropod_class_arachnida_spiders_scorpions(rng: random.Random) -> D
         "hints": {
             "tier_1": "How many legs does a spider have? 8 legs (4 pairs).",
             "tier_2": "Spiders have 2 body parts, 8 legs, and NO antennae.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for arthropod class arachnida spiders scorpions, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["spider_insect_conflation"],
     }
@@ -540,7 +560,7 @@ def arch_37_arthropod_class_crustacea_crabs_prawns(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Count antennae: Crustaceans uniquely have TWO pairs of antennae.",
             "tier_2": "Crabs and lobsters have 5 pairs of legs (10 legs), gills, and a hard carapace.",
-            "tier_3": f"The answer is: {morphology}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for arthropod class crustacea crabs prawns, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["crustacean_antennae_pair_count_error"],
     }
@@ -553,16 +573,16 @@ def arch_38_arthropod_class_myriapoda_centipedes_millipedes(rng: random.Random) 
         ("Millipedes (Class Diplopoda)", "Cylindrical rounded body; TWO pairs of walking legs per body segment (diplosegments); slow-moving herbivores/detritivores that curl into a spiral when threatened and secrete foul defensive chemicals"),
     ]
     target_grp, description = rng.choice(types)
-    other_grp, other_desc = (types[1] if target_grp == types[0] else types[0])
+    other_grp, other_desc = (types[1] if target_grp == types[0][0] else types[0])
     prompt = (
         f"Myriapods have elongated bodies with numerous segments. "
-        f"Which statement accurately contrasts '{target_grp[0]}' with '{other_grp[0]}'?"
+        f"Which statement accurately contrasts '{target_grp}' with '{other_grp}'?"
     )
-    correct = f"'{target_grp[0]}' have: {description}."
+    correct = f"'{target_grp}' have: {description}."
     distractors = [
-        f"'{target_grp[0]}' have: {other_desc}.",
-        f"'{target_grp[0]}' have 3 body parts and 6 legs, while '{other_grp[0]}' have wings and stingers.",
-        f"'{target_grp[0]}' have soft unsegmented bodies with a ventral muscular creeping foot.",
+        f"'{target_grp}' have: {other_desc}.",
+        f"'{target_grp}' have 3 body parts and 6 legs, while '{other_grp}' have wings and stingers.",
+        f"'{target_grp}' have soft unsegmented bodies with a ventral muscular creeping foot.",
     ]
     options = [correct] + distractors
     rng.shuffle(options)
@@ -570,7 +590,7 @@ def arch_38_arthropod_class_myriapoda_centipedes_millipedes(rng: random.Random) 
         f"**Step 1:** Compare centipedes and millipedes:\n"
         f"- Centipedes (Chilopoda): 1 pair of legs per segment, flat, fast carnivores with venom claws.\n"
         f"- Millipedes (Diplopoda): 2 pairs of legs per segment, round, slow herbivores that curl up.\n\n"
-        f"**Step 2:** For '{target_grp[0]}', the correct description is: **{correct}**."
+        f"**Step 2:** For '{target_grp}', the correct description is: **{correct}**."
     )
     return {
         "id": f"ns7_bd_38_{rng.randint(100000, 999999)}",
@@ -587,7 +607,7 @@ def arch_38_arthropod_class_myriapoda_centipedes_millipedes(rng: random.Random) 
         "hints": {
             "tier_1": "Centipedes have 1 pair of legs per segment (fast meat-eater); millipedes have 2 pairs per segment (slow plant-eater).",
             "tier_2": "Look at leg pairs per segment and diet (carnivore vs herbivore).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for arthropod class myriapoda centipedes millipedes, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["centipede_millipede_conflation"],
     }
@@ -640,6 +660,7 @@ def arch_39_compare_four_arthropod_classes_matrix(rng: random.Random) -> Dict[st
         f"To which arthropod class does this organism belong?"
     )
     correct = target_class
+    svg = _mask_svg_target_value(svg, correct)
     options = [target_class] + [c[0] for c in leg_cases if c[0] != target_class]
     rng.shuffle(options)
     sol = (
@@ -669,7 +690,7 @@ def arch_39_compare_four_arthropod_classes_matrix(rng: random.Random) -> Dict[st
         },
         "hints": {
             "tier_1": "Count the legs and antennae to determine the class.",
-            "tier_2": f"6 legs = Insecta; 8 legs = Arachnida; 10+ legs & 2 pairs antennae = Crustacea; many legs = Myriapoda.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for compare four arthropod classes matrix and write out the setup step.',
             "tier_3": f"The class is {target_class}.",
         },
         "misconception_tags": ["arthropod_class_identification_matrix_error"],
@@ -713,7 +734,7 @@ def arch_40_vertebrate_class_pisces_fish_characteristics(rng: random.Random) -> 
         "hints": {
             "tier_1": "Is it a lobe-finned coelacanth, a cartilaginous shark, or a bony yellowfish?",
             "tier_2": "Sharks have cartilage skeletons and open gill slits; yellowfish have bony skeletons and an operculum.",
-            "tier_3": f"The answer is: {desc}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for vertebrate class pisces fish characteristics, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["cartilaginous_vs_bony_fish_confusion"],
     }
@@ -726,7 +747,7 @@ def arch_41_vertebrate_class_amphibia_frogs_metamorphosis(rng: random.Random) ->
         ("Terrestrial adult frog stage", "possesses four limbs for leaping, breathes using lungs and moist vascularized skin (cutaneous respiration), and hunts as a carnivorous predator"),
     ]
     stage_name, details = rng.choice(stages)
-    alt_stage = stages[1] if stage_name == stages[0] else stages[0]
+    alt_stage = stages[1] if stage_name == stages[0][0] else stages[0]
     prompt = (
         f"The name 'Amphibia' means 'dual life' (living both in water and on land). "
         f"In the life cycle of the common river frog (Amietia delalandii), which statement accurately describes the '{stage_name}'?"
@@ -760,7 +781,7 @@ def arch_41_vertebrate_class_amphibia_frogs_metamorphosis(rng: random.Random) ->
         "hints": {
             "tier_1": "Tadpoles have gills and tails; adult frogs have legs, lungs, and moist skin.",
             "tier_2": "Look at whether the question asks about the swimming tadpole or leaping adult.",
-            "tier_3": f"The answer is: {details}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for vertebrate class amphibia frogs metamorphosis, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["amphibian_metamorphosis_stage_error"],
     }
@@ -802,7 +823,7 @@ def arch_42_vertebrate_class_reptilia_scaly_skin_amniotic_egg(rng: random.Random
         "hints": {
             "tier_1": "Think about what prevents a reptile from drying out in the desert sun (scaly skin and shelled eggs).",
             "tier_2": "Waterproof keratin scales and leathery amniotic eggs laid on dry land.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for vertebrate class reptilia scaly skin amniotic egg, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["reptilian_amniotic_egg_misunderstanding"],
     }
@@ -847,7 +868,7 @@ def arch_43_vertebrate_class_aves_birds_flight_adaptations(rng: random.Random) -
         "hints": {
             "tier_1": "Match the bone/feather feature directly to its aerodynamic or weight-saving role.",
             "tier_2": "Hollow bones reduce weight; keeled sternum anchors flight muscles; beak eliminates heavy teeth.",
-            "tier_3": f"The answer is: {benefit}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for vertebrate class aves birds flight adaptations, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["avian_flight_adaptation_confusion"],
     }
@@ -889,7 +910,7 @@ def arch_44_vertebrate_class_mammalia_hair_and_mammary_glands(rng: random.Random
         "hints": {
             "tier_1": "Think about what words like 'mammal' and 'fur' come from.",
             "tier_2": "Only mammals have mammary glands (milk) and true hair/fur.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for vertebrate class mammalia hair and mammary glands, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["mammalian_unique_traits_misconception"],
     }
@@ -933,7 +954,7 @@ def arch_45_ectothermic_vs_endothermic_vertebrates(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Endo = inside (heat made inside); Ecto = outside (heat from outside).",
             "tier_2": "Birds and mammals are endotherms; reptiles, fish, and frogs are ectotherms.",
-            "tier_3": f"The answer is: {description}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for ectothermic vs endothermic vertebrates, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["cold_blooded_literal_misinterpretation"],
     }
@@ -976,7 +997,7 @@ def arch_46_vertebrate_egg_adaptations_jelly_vs_leathery_vs_calcareous(rng: rand
         "hints": {
             "tier_1": "Frog eggs are jelly balls in water; reptile eggs are leathery; bird eggs are hard shells.",
             "tier_2": "Match the named animal egg to its shell type (jelly, leathery, hard calcareous).",
-            "tier_3": f"The answer is: {egg_desc}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for vertebrate egg adaptations jelly vs leathery vs calcareous, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["egg_type_evolutionary_transition"],
     }
@@ -1037,7 +1058,7 @@ def arch_47_dichotomous_key_navigation_step_by_step(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Follow the clues step-by-step: Step 1 leads to either Step 2 or Step 3.",
             "tier_2": "Wings present leads to Insect; 8 legs and no antennae leads to Arachnid.",
-            "tier_3": f"The answer is: {identity}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for dichotomous key navigation step by step, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["dichotomous_key_navigation_error"],
     }
@@ -1078,7 +1099,7 @@ def arch_48_dichotomous_key_construction_from_traits(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Notice the prefix 'di-' means two.",
             "tier_2": "A dichotomous key always provides pairs of opposite, observable physical choices.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for dichotomous key construction from traits, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["dichotomous_key_rule_violation"],
     }
@@ -1123,7 +1144,7 @@ def arch_49_dichotomous_key_arthropod_identification(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Check the leg count first: 6, 8, 10, or many?",
             "tier_2": "8 legs = Arachnid; 6 legs = Insect; 10 legs = Crustacean; many legs = Myriapod.",
-            "tier_3": f"The answer is: {classification}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for dichotomous key arthropod identification, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["arthropod_identification_error"],
     }
@@ -1169,7 +1190,7 @@ def arch_50_synthetic_biodiversity_case_study_ecosystem_stability(rng: random.Ra
         "hints": {
             "tier_1": "Think about not putting all your eggs in one basket.",
             "tier_2": "A forest with 100 species survives a disease that kills 1 species; a plantation of 1 species dies completely.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for synthetic biodiversity case study ecosystem stability, checking units, signs, and Biodiversity conventions.',
         },
         "misconception_tags": ["biodiversity_stability_relationship_error"],
     }

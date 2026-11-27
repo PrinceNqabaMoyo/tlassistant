@@ -1079,7 +1079,7 @@ def arch_49_improving_thermal_efficiency_of_home_appliance(rng: random.Random) -
         "hints": {
             "tier_1": "How do you minimize heat loss from thermal appliances?",
             "tier_2": "Insulation blankets and tight seals stop unwanted heat transfer.",
-            "tier_3": f"By {mod}, minimizing unwanted {loss}."
+            "tier_3": 'Execute the full calculation or structured reasoning for improving thermal efficiency of home appliance, checking units, signs, and Heat Transfer conventions.'
         },
         "misconception_tags": ["insulation_not_cost_effective"]
     }

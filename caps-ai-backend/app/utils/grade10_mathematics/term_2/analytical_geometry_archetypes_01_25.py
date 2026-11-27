@@ -461,7 +461,7 @@ def _build_09(rng: random.Random) -> Dict[str, Any]:
         sub, prompt, tri_type, opts, steps,
         "Calculate the lengths of all three sides ($AB$, $BC$, $AC$) using the distance formula.",
         "Equilateral: all 3 sides equal. Isosceles: exactly 2 sides equal. Scalene: all 3 sides different.",
-        f"Classification: {tri_type}.",
+        'Execute the full calculation or structured reasoning for analytical geometry, checking units, signs, and Analytical Geometry conventions.',
         ["misclassifies_triangle_type", "distance_calculation_error"],
         marks=3,
     )
@@ -585,7 +585,7 @@ def _build_13(rng: random.Random) -> Dict[str, Any]:
     ]
     return _base_contract(
         sub, prompt, ans, None, steps,
-        "Add coordinates taking their signs into account: $x_1 + x_2 = {x1} + ({x2}) = {x1 + x2}$.",
+        f"Add coordinates taking their signs into account: $x_1 + x_2 = {x1} + ({x2}) = {{x1 + x2}}$.",
         "Divide each sum by 2.",
         f"Midpoint: ${ans}$.",
         ["sign_error_adding_negatives", "swaps_midpoint_coordinates"],
@@ -794,7 +794,7 @@ def _build_20(rng: random.Random) -> Dict[str, Any]:
         sub, prompt, ans, opts, steps,
         "When the $x$-coordinates are identical, the horizontal change is $\\Delta x = 0$.",
         "Division by zero is mathematically undefined, so vertical lines have undefined gradient.",
-        f"Result: {ans}.",
+        'Execute the full calculation or structured reasoning for analytical geometry, checking units, signs, and Analytical Geometry conventions.',
         ["claims_undefined_gradient_is_zero", "claims_gradient_equals_x_coordinate"],
         marks=2,
     )
@@ -963,7 +963,7 @@ def _build_25(rng: random.Random) -> Dict[str, Any]:
         sub, prompt, ans, opts, steps,
         "Calculate the gradients of the two intersecting sides: $m_{AB}$ and $m_{BC}$.",
         "If $m_{AB} \\times m_{BC} = -1$, the sides are perpendicular, confirming a $90^\\circ$ angle.",
-        f"Conclusion: {ans}.",
+        'Execute the full calculation or structured reasoning for analytical geometry, checking units, signs, and Analytical Geometry conventions.',
         ["adds_gradients_instead_of_multiplying", "gradient_sign_error"],
         marks=3,
         diagram_spec=svg_diag,

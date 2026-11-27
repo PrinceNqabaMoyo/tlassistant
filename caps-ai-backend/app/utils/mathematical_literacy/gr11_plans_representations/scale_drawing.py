@@ -50,7 +50,7 @@ def generate_subskill_28(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Drawing Length = Real Length ÷ Scale Factor.",
         tier_2=f"Convert {_fmt(real_m)} m to {_fmt(real_m * 100)} cm, then divide by 50.",
-        tier_3=f"{_fmt(real_m * 100)} cm ÷ 50 = {_fmt(drawing_cm)} cm.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -99,8 +99,8 @@ def generate_subskill_29(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="On a 1:100 scale, each 1 metre in reality corresponds to exactly 1 centimetre on paper.",
-        tier_2=f"A real distance of {_fmt(real_m)} m is represented by {_fmt(drawing_cm)} cm.",
-        tier_3=f"The drawing length is {_fmt(drawing_cm)} cm.",
+        tier_2=f"Divide the real distance in cm by the scale factor to find the drawing length in cm.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -149,8 +149,8 @@ def generate_subskill_30(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="On a 1:200 scale, divide the real distance in cm by 200.",
-        tier_2=f"{_fmt(real_m)} m = {_fmt(real_m * 100)} cm. Divide by 200 to get the drawing length.",
-        tier_3=f"{_fmt(real_m * 100)} cm ÷ 200 = {_fmt(drawing_cm)} cm.",
+        tier_2=f"Evaluate {_fmt(real_m)} m carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -200,8 +200,8 @@ def generate_subskill_31(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Determine how many real metres each centimetre on the bar represents, then multiply by the measured length.",
-        tier_2=f"Scale factor = {_fmt(bar_seg_m)} m ÷ {_fmt(bar_seg_cm)} cm. Multiply this by {_fmt(measured_line_cm)} cm.",
-        tier_3=f"Driveway length = {_fmt(real_dist)} m.",
+        tier_2=f"Evaluate Scale factor carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -258,7 +258,7 @@ def generate_subskill_32(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Test candidate scales to find the largest scale that does not exceed the page dimensions.",
         tier_2=f"Convert {_fmt(bld_l_m)} m to mm and divide by 50, 100, etc., to see which fits within {_fmt(usable_l_mm)} mm.",
-        tier_3=f"The most appropriate scale is {best_scale}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -311,7 +311,7 @@ def generate_subskill_33(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="In a number scale 1 : n, both numbers use the exact same unit.",
         tier_2=f"1 cm on paper represents {_fmt(ratio)} cm in real life (divide by 100 to get metres).",
-        tier_3=f"Verbal scale: {verbal_desc}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -364,8 +364,8 @@ def generate_subskill_34(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Remember that area scaling uses the square of the linear scale factor: (scale factor)².",
-        tier_2=f"Multiply drawing area by ({scale_n})² = {_fmt(area_factor)}, then divide by 10 000 to convert from cm² to m².",
-        tier_3=f"Real area = {_fmt(real_area_m2)} m².",
+        tier_2=f"Evaluate Multiply drawing area by ({scale_n})² carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -407,8 +407,8 @@ def generate_subskill_35(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the paper measurement error by the scale factor.",
-        tier_2=f"{_fmt(error_mm)} mm × {_fmt(scale)} = {_fmt(real_error_mm)} mm.",
-        tier_3=f"Divide by 1 000 to get {_fmt(real_error_m)} m.",
+        tier_2=f"Evaluate {_fmt(error_mm)} mm × {_fmt(scale)} carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -455,6 +455,6 @@ def generate_subskill_36(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Consider what happens to printed image bars vs static text numbers when enlarged.",
         tier_2="A graphic bar scale grows with the drawing, so its segments maintain the exact proportional scale.",
-        tier_3=f"Correct conclusion: {correct_ans}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )

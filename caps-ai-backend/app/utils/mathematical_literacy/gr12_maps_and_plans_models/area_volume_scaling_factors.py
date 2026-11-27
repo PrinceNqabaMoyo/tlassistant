@@ -41,7 +41,7 @@ def gen_subskill_25(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Remember that area has two dimensions (length × width)."
     t2 = f"When lengths scale by a factor of {scale}, areas scale by {scale}²."
-    t3 = f"Area scale factor = ({scale})² = {area_factor}. Therefore the ratio is 1 : {_fmt(area_factor, 0)}."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Identify that area is two-dimensional: Area scale factor = (Linear scale)² [1 Mark: Method].",
@@ -96,8 +96,8 @@ def gen_subskill_26(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Multiply the plan area by the area scale factor ({scale}²)."
-    t2 = f"Convert the resulting area from cm² to m² by dividing by 10 000 (since 1 m² = 10 000 cm²)."
-    t3 = f"Area scale factor = {scale}² = {scale**2}. Real area in cm² = {_fmt(model_area_cm2, 1)} × {scale**2} = {_fmt(model_area_cm2 * (scale**2), 0)} cm². In m² = {_fmt(model_area_cm2 * (scale**2), 0)} ÷ 10 000 = {_fmt(real_area_m2, 2)} m²."
+    t2 = f"Evaluate Convert the resulting area from cm² to m² by dividing by 10 000 (since 1 m² carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate area scale factor: {scale}² = {scale**2} [1 Mark: Method].",
@@ -150,7 +150,7 @@ def gen_subskill_27(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Volume has three dimensions (length × width × height)."
     t2 = f"When linear dimensions scale by {scale}, volume scales by {scale}³."
-    t3 = f"Volume scale factor = ({scale})³ = {vol_factor}. Therefore the ratio is 1 : {_fmt(vol_factor, 0)}."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Identify that volume is three-dimensional: Volume scale factor = (Linear scale)³ [1 Mark: Method].",
@@ -210,7 +210,7 @@ def gen_subskill_28(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Multiply the model volume by the volume scale factor ({scale}³)."
     t2 = "Convert the total volume from cm³ to litres by dividing by 1 000."
-    t3 = f"Volume factor = {scale}³ = {scale**3}. Real cm³ = {_fmt(model_vol_ml, 0)} × {scale**3} = {_fmt(real_vol_cm3, 0)} cm³. Litres = {_fmt(real_vol_cm3, 0)} ÷ 1 000 = {_fmt(real_vol_litres, 0)} L."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate volume scale factor: {scale}³ = {scale**3} [1 Mark: Method].",
@@ -259,7 +259,7 @@ def gen_subskill_29(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Because mass = volume × density and both use identical concrete, mass scales proportionally with volume (k³)."
     t2 = f"Multiply the model mass in grams by {scale}³, then divide by 1 000 to convert to kilograms."
-    t3 = f"Real mass (g) = {_fmt(model_mass_g, 0)} × {scale}³ = {_fmt(real_mass_g, 0)} g. In kg = {_fmt(real_mass_g, 0)} ÷ 1 000 = {_fmt(real_mass_kg, 1)} kg."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Identify that mass scales with volume (Linear scale factor)³: {scale}³ = {scale**3} [1 Mark: Method].",
@@ -322,8 +322,8 @@ def gen_subskill_30(r: random.Random) -> Dict[str, Any]:
         f"3. Real area = {_fmt(model_area_cm2, 0)} cm² × {area_factor:,} = {_fmt(model_area_cm2 * area_factor, 0)} cm² = {_fmt(true_area_m2, 1)} m²."
     )
     t1 = f"Identify that area scales by {scale}², not {scale}."
-    t2 = f"Multiply {_fmt(model_area_cm2, 0)} cm² by {scale}² = {area_factor:,}."
-    t3 = f"Convert cm² to m²: divide by 10 000 to get {_fmt(true_area_m2, 1)} m²."
+    t2 = f"Evaluate Multiply {_fmt(model_area_cm2, 0)} cm² by {scale}² carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     return _build_question_payload(
         "gr12_models_subskill_30",
@@ -374,7 +374,7 @@ def gen_subskill_31(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Apply the formula provided: Frequency_model = Frequency_real × Scale."
     t2 = f"Substitute: 1 000 Hz × {scale}."
-    t3 = f"Model frequency = 1 000 × {scale} = {_fmt(model_freq_hz, 0)} Hz."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Identify frequency formula: Frequency_model = Frequency_real × Scale [1 Mark: Method].",
@@ -421,7 +421,7 @@ def gen_subskill_32(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Convert the real frontal area to cm² by multiplying by 10 000."
     t2 = f"Divide by the area scale factor ({scale}²)."
-    t3 = f"Real cm² = {_fmt(real_frontal_area_m2, 2)} × 10 000 = {_fmt(real_frontal_area_m2 * 10000, 0)} cm². Model area = {_fmt(real_frontal_area_m2 * 10000, 0)} ÷ {scale**2} = {_fmt(model_frontal_cm2, 1)} cm²."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Convert real area to cm²: {_fmt(real_frontal_area_m2, 2)} m² × 10 000 = {_fmt(real_frontal_area_m2 * 10000, 0)} cm² [1 Mark: Method].",

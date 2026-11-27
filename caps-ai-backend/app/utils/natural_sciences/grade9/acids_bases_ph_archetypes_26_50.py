@@ -293,7 +293,7 @@ def arch_37_strong_acid_dilution_ph_rise_toward_7(rng: random.Random) -> Dict[st
         ["diluting_acid_makes_base_myth"],
         "Can adding neutral pH 7 water turn an acid into a basic alkali?",
         "pH rises toward 7,0 but stays acidic (< 7).",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for acids bases ph, checking units, signs, and Acids Bases Ph conventions.', options=options,
     )
 
 
@@ -355,7 +355,7 @@ def arch_40_carbonated_soft_drink_vs_milk_vs_coffee_acidity_comparison(rng: rand
         rng, "40", "40_carbonated_soft_drink_vs_milk_vs_coffee_acidity_comparison", prompt, correct, sol, 2, "short_answer",
         ["beverage_ph_comparison_error"],
         "Remember lower pH = higher acidity.",
-        insight,
+        'Recall the governing rule, relationship, or classification for acids bases ph and write out the setup step.',
         correct,
     )
 

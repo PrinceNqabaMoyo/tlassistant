@@ -226,7 +226,7 @@ def arch_01_sole_trader_definition_and_single_owner(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Count how many owners run the business and keep all profits.",
             "tier_2": "'Sole' means one single owner.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["confusing_sole_trader_with_private_company"],
     )
@@ -265,7 +265,7 @@ def arch_02_sole_trader_advantages_and_disadvantages(rng: random.Random) -> Dict
         hints={
             "tier_1": "Think of profit/control on the upside, and personal liability/money limits/continuity on the downside.",
             "tier_2": "Give two distinct advantages and two distinct disadvantages.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Advantage 1: easy/cheap setup or fast decisions", "marks": 1, "editable": True},
@@ -311,7 +311,7 @@ def arch_03_sole_trader_unlimited_liability_risk_calculation(rng: random.Random)
         hints={
             "tier_1": "Subtract business asset proceeds from total business debt.",
             "tier_2": "Link the shortfall to unlimited liability and lack of separate legal entity.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Debt shortfall = {_fmt_r(shortfall)}", "marks": 1, "editable": True},
@@ -350,7 +350,7 @@ def arch_04_partnership_owner_range_and_agreement(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Recall the owner limits (2–20) and governing document for partnerships.",
             "tier_2": "Partnerships have 2–20 partners and rely on a Partnership Agreement (unlike CK1 or MOI).",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["confusing_partnership_2_to_20_with_cc_1_to_10"],
     )
@@ -393,7 +393,7 @@ def arch_05_partnership_profit_sharing_ratio_calculation(rng: random.Random) -> 
         hints={
             "tier_1": f"Add the ratio parts ({r1} + {r2}) first to find the denominator.",
             "tier_2": f"Multiply {_fmt_r(profit)} by {r1}/{r1 + r2} for {p1} and {r2}/{r1 + r2} for {p2}.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total ratio parts = {r1 + r2}", "marks": 1, "editable": True},
@@ -434,7 +434,7 @@ def arch_06_partnership_joint_liability_and_continuity_exit(rng: random.Random) 
         hints={
             "tier_1": "Does a partnership survive unchanged when a partner leaves or dies?",
             "tier_2": "Cover (a) automatic dissolution / no continuity, and (b) unlimited liability for partner debts + conflict risk.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Existing partnership dissolves upon exit/retirement (no continuity)", "marks": 2, "editable": True},
@@ -472,7 +472,7 @@ def arch_07_close_corporation_cc_members_and_ck1_statement(rng: random.Random) -
         hints={
             "tier_1": "Recall member count (1–10), CK1 form, and limited liability for CCs.",
             "tier_2": "CCs are separate legal entities with 1–10 members (no JSE shares).",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["confusing_close_corporation_with_public_company"],
     )
@@ -507,7 +507,7 @@ def arch_08_close_corporation_legal_entity_and_continuity(rng: random.Random) ->
         hints={
             "tier_1": "Compare how a CC differs from a partnership when one owner leaves or when debts exceed assets.",
             "tier_2": "Address continuity (continues) + limited liability (personal assets protected).",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "CC continues operating when membership changes (continuity of existence)", "marks": 1.5, "editable": True},
@@ -544,7 +544,7 @@ def arch_09_private_company_pty_ltd_name_and_share_restrictions(rng: random.Rand
         hints={
             "tier_1": "'Proprietary' means privately held; 'Limited' refers to liability.",
             "tier_2": "(Pty) Ltd = Private Company whose shares cannot trade publicly on a stock exchange.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["confusing_pty_ltd_with_public_jse_company"],
     )
@@ -580,7 +580,7 @@ def arch_10_private_company_moi_and_cipc_registration(rng: random.Random) -> Dic
         hints={
             "tier_1": "Which document replaces CK1 for companies? What extra paperwork/meetings must companies maintain?",
             "tier_2": "State Memorandum of Incorporation (MOI) plus formal financial reporting/audits and shareholder meetings.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Memorandum of Incorporation (MOI)", "marks": 1, "editable": True},
@@ -618,7 +618,7 @@ def arch_11_public_company_ltd_minimums_jse_and_prospectus(rng: random.Random) -
         hints={
             "tier_1": "Check the suffix ('Ltd' vs '(Pty) Ltd'), minimum shareholders/directors, and public stock exchange listing.",
             "tier_2": "Public companies end in 'Ltd', issue a Prospectus, and sell shares to the public.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["thinking_public_company_is_a_government_department"],
     )
@@ -652,7 +652,7 @@ def arch_12_prospectus_purpose_for_public_share_offer(rng: random.Random) -> Dic
         hints={
             "tier_1": "Think about what ordinary investors need to read BEFORE handing over savings to buy JSE shares.",
             "tier_2": "Define it as an official public share invitation disclosing finances, share price, directors, and plans.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Official public invitation to buy shares in a public company", "marks": 1, "editable": True},
@@ -702,7 +702,7 @@ def arch_13_dividends_and_shareholder_return_calculation(rng: random.Random) -> 
         hints={
             "tier_1": "Divide total dividend payout by total issued shares first.",
             "tier_2": f"Multiply the dividend per share by {investor}'s {held_shares} shares.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Defines dividend as share of company profits paid to shareholders", "marks": 1, "editable": True},
@@ -740,7 +740,7 @@ def arch_14_legal_entity_concept_suing_and_property_ownership(rng: random.Random
         hints={
             "tier_1": "What term means the business is treated by courts as its own legal 'person'?",
             "tier_2": "Separate legal entity (applies to CCs, Private Companies, and Public Companies).",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["confusing_legal_entity_with_physical_office_building"],
     )
@@ -776,7 +776,7 @@ def arch_15_limited_vs_unlimited_liability_case_comparison(rng: random.Random) -
         hints={
             "tier_1": "Compare Sole Trader (no legal shield) against (Pty) Ltd (separate legal shield).",
             "tier_2": "Show personal asset exposure for unlimited liability vs investment-only risk for limited liability.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Explains unlimited liability puts {owner_a}'s personal assets at risk", "marks": 2, "editable": True},
@@ -813,7 +813,7 @@ def arch_16_continuity_of_existence_across_ownership_forms(rng: random.Random) -
         hints={
             "tier_1": "Which ownership forms survive unchanged when an owner passes away or sells their stake?",
             "tier_2": "Separate legal entity confers continuity (CC, Private Co, Public Co).",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["thinking_a_company_closes_when_a_shareholder_dies"],
     )
@@ -862,7 +862,7 @@ def arch_17_naming_suffixes_identification_table(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Look closely at CC, (Pty) Ltd, Ltd, single owner, and co-owners.",
             "tier_2": "(Pty) Ltd = Private Company; Ltd = Public Company; CC = Close Corporation.",
-            "tier_3": sample,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{chosen[i][0]} -> {chosen[i][1]}", "marks": 1, "editable": True}
@@ -918,7 +918,7 @@ def arch_18_owner_count_and_leadership_structure_table(rng: random.Random) -> Di
         hints={
             "tier_1": "Counts: Sole=1, Partnership=2-20, CC=1-10, Private Co=1-50, Public Co=Minimum 7.",
             "tier_2": "Continuity is Yes only for separate legal entities (CC, Private Co, Public Co).",
-            "tier_3": sample,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{chosen[i][0]}: {chosen[i][1]} & Continuity {chosen[i][2]}", "marks": 2, "editable": True}
@@ -974,7 +974,7 @@ def arch_19_liability_and_legal_persona_comparison_table(rng: random.Random) -> 
         hints={
             "tier_1": "Separate legal entity (Yes) always pairs with Limited liability!",
             "tier_2": "Sole trader and Partnership = No / Unlimited; CC and Companies = Yes / Limited.",
-            "tier_3": sample,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{chosen[i][0]}: Entity {chosen[i][1]}, Liability {chosen[i][2]}", "marks": 2, "editable": True}
@@ -1018,7 +1018,7 @@ def arch_20_sole_trader_vs_partnership_capital_and_skills_tradeoff(rng: random.R
         hints={
             "tier_1": "What does a second owner add (capital & skills), and what does the original owner give up (100% profit/control)?",
             "tier_2": "State two partnership gains and one loss of sole control/profit share.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Larger pooled capital", "marks": 1, "editable": True},
@@ -1056,7 +1056,7 @@ def arch_21_private_co_vs_public_co_capital_raising_and_control(rng: random.Rand
         hints={
             "tier_1": "Remember: (Pty) Ltd shares are privately restricted, whereas Ltd shares sell publicly.",
             "tier_2": "Converting to Ltd grants huge capital access while diluting private founder control.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["thinking_pty_ltd_companies_can_list_shares_on_jse"],
     )
@@ -1099,7 +1099,7 @@ def arch_22_partnership_capital_contribution_and_debt_shortfall(rng: random.Rand
         hints={
             "tier_1": "Find debt minus asset proceeds first, then divide by 2.",
             "tier_2": "State why personal money must be used (unlimited liability).",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Shortfall = {_fmt_r(shortfall)}", "marks": 1.5, "editable": True},
@@ -1152,7 +1152,7 @@ def arch_23_formation_documents_matching_table(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "CK1 belongs to CCs; MOI governs companies; only a Public Company invites public investors via a Prospectus.",
             "tier_2": "Match each exact label provided in the prompt.",
-            "tier_3": sample,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{docs[i][0]} -> {docs[i][1]}", "marks": 1, "editable": True}
@@ -1167,7 +1167,7 @@ def arch_24_ownership_spectrum_svg_diagram_comparison(rng: random.Random) -> Dic
     founder = rng.choice(PERSON_NAMES)
     pub_co = rng.choice(["Vula Mining Ltd", "Mzansi Foods Ltd", "Cape Energy Ltd"])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 205" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 205" width="100%">'
         '<rect x="0" y="0" width="680" height="205" fill="#f8fafc" rx="10"/>'
         f'<text x="340" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Ownership Capital &amp; Liability Ladder ({area})</text>'
         '<rect x="20" y="45" width="280" height="110" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>'
@@ -1211,7 +1211,7 @@ def arch_24_ownership_spectrum_svg_diagram_comparison(rng: random.Random) -> Dic
         hints={
             "tier_1": "Compare the headings of the left red box vs right green box in the diagram.",
             "tier_2": "Highlight limited vs unlimited liability, separate legal entity/continuity, and public share sales.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Distinguishes limited vs unlimited liability", "marks": 1, "editable": True},
@@ -1250,7 +1250,7 @@ def arch_25_coca_cola_sa_pty_ltd_case_study_classification(rng: random.Random) -
         hints={
             "tier_1": "Do not let the huge size of a brand fool you — check the `(Pty) Ltd` suffix!",
             "tier_2": "`(Pty) Ltd` means Private Company -> separate legal entity + no public share trading.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["assuming_every_large_brand_in_sa_is_a_public_company"],
     )

@@ -1,213 +1,180 @@
-"""Grade 12 Business Studies - Term 3 - Forms of ownership: success and/or failure.
+"""Grade 12 Business Studies - Term 3 - Topic 9: Forms of ownership Success & failure in business.
+Central 50-Archetype Dispatcher and 6-Pillar Generator Module.
 
-Deterministic generator (seeded RNG + curated CAPS content banks).
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
+- 100% Deterministic Python execution (random.Random(seed))
 """
+
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
-from .._g12_common import TopicMeta, hint_sections, make_generate, with_metadata
-
-META = TopicMeta(
-    topic_id='grade12_business_studies',
-    subtopic_id='forms_of_ownership_success',
-    curriculum_reference='Term 3 > Forms of ownership: Criteria for success and/or failure',
-    id_prefix='g12_bs_ownership',
+from app.utils.grade12_business_studies.term_3.forms_of_ownership_success_archetypes_01_25 import (
+    SUBSKILLS_01_25,
+)
+from app.utils.grade12_business_studies.term_3.forms_of_ownership_success_archetypes_26_50 import (
+    SUBSKILLS_26_50,
 )
 
-LO_FORMS = 'lo_forms_of_ownership'
-LO_LIABILITY = 'lo_liability'
-LO_CRITERIA = 'lo_success_criteria'
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
+
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+
+for s_id, fn in SUBSKILLS_01_25:
+    ARCHETYPE_BUILDERS[s_id] = (lambda f: lambda seed: f(random.Random(seed)))(fn)
+
+for s_id, fn in SUBSKILLS_26_50:
+    ARCHETYPE_BUILDERS[s_id] = (lambda f: lambda seed: f(random.Random(seed)))(fn)
+
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
+VALID_SUBSKILLS: List[str] = ALL_SUBSKILLS
+AVAILABLE_SUBSKILLS: List[str] = ALL_SUBSKILLS
 
 
-def _concept_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Limited liability',
-            'prompt': 'When shareholders can only lose the amount they invested, the business has …',
-            'options': ['unlimited liability', 'limited liability', 'no liability', 'joint liability'],
-            'correct_index': 1,
-            'explanation': 'Limited liability means owners/shareholders can only lose the amount they invested; their personal assets are protected.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on losing only the investment.',
-                'Lose only what you invested = limited liability.',
-                'Unlimited liability puts personal assets at risk.',
-            ),
-            'guidelines': ['Lose only the investment = limited liability.'],
-        }, subskill='concepts', learning_objective_id=LO_LIABILITY, question_family_id='limited_liability_definition', concept_id='limited_liability', concept_group='liability', misconception_tags=['confuses_limited_with_unlimited'], diagnostic_tags=['definition']),
-        with_metadata({
-            'title': 'Unlimited liability',
-            'prompt': 'A sole trader whose personal assets can be used to pay business debts has …',
-            'options': ['limited liability', 'unlimited liability', 'shared liability', 'no liability'],
-            'correct_index': 1,
-            'explanation': 'Unlimited liability means the owner is personally responsible for all business debts, so personal assets can be used to settle them.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on personal assets being at risk.',
-                'Personal assets pay debts = unlimited liability.',
-                'Limited liability protects personal assets.',
-            ),
-            'guidelines': ['Personal assets at risk = unlimited liability.'],
-        }, subskill='concepts', learning_objective_id=LO_LIABILITY, question_family_id='unlimited_liability_definition', concept_id='unlimited_liability', concept_group='liability', misconception_tags=['confuses_unlimited_with_limited'], diagnostic_tags=['definition']),
-        with_metadata({
-            'title': 'Private company',
-            'prompt': 'A form of ownership whose name ends in (Pty) Ltd, with limited liability and a separate legal personality, is a …',
-            'options': ['sole trader', 'partnership', 'private company', 'close corporation'],
-            'correct_index': 2,
-            'explanation': 'A private company (Pty) Ltd has limited liability, a separate legal personality and continuity, and is owned by shareholders.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on (Pty) Ltd.',
-                '(Pty) Ltd with limited liability = private company.',
-                'A sole trader is owned by one person.',
-            ),
-            'guidelines': ['(Pty) Ltd = private company.'],
-        }, subskill='concepts', learning_objective_id=LO_FORMS, question_family_id='private_company_identify', concept_id='private_company', concept_group='forms', diagnostic_tags=['identification']),
-        with_metadata({
-            'title': 'Continuity',
-            'prompt': 'The ability of a business to continue to exist even if ownership changes is called …',
-            'options': ['liability', 'continuity', 'liquidity', 'capital'],
-            'correct_index': 1,
-            'explanation': 'Continuity is the ability of a business to continue to exist even if there is a change of ownership.',
-            'difficulties': ['easy', 'medium'],
-            'hint_sections': hint_sections(
-                'Focus on the business continuing despite ownership change.',
-                'Continues despite ownership change = continuity.',
-                'Liability is about responsibility for debts.',
-            ),
-            'guidelines': ['Continues despite ownership change = continuity.'],
-        }, subskill='concepts', learning_objective_id=LO_FORMS, question_family_id='continuity_definition', concept_id='continuity', concept_group='forms', diagnostic_tags=['definition']),
-        with_metadata({
-            'title': 'Criterion: capital',
-            'prompt': 'A company can raise large amounts of capital by issuing shares. This relates to which success criterion?',
-            'options': ['Capital', 'Division of profits', 'Tax implications', 'Management'],
-            'correct_index': 0,
-            'explanation': 'The ability to raise funds (e.g. by issuing shares) relates to the capital criterion for success.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on raising funds.',
-                'Raising funds/shares = capital criterion.',
-                'Division of profits is about sharing profit.',
-            ),
-            'guidelines': ['Raising funds = capital criterion.'],
-        }, subskill='concepts', learning_objective_id=LO_CRITERIA, question_family_id='capital_criterion_identify', concept_id='capital', concept_group='criteria', diagnostic_tags=['identification']),
-        with_metadata({
-            'title': 'Sole trader',
-            'prompt': 'A business owned and controlled by one person with unlimited liability is a …',
-            'options': ['private company', 'partnership', 'sole trader', 'public company'],
-            'correct_index': 2,
-            'explanation': 'A sole trader is owned and controlled by one person who has unlimited liability for the business\u2019s debts.',
-            'difficulties': ['easy', 'medium'],
-            'hint_sections': hint_sections(
-                'Focus on one owner with unlimited liability.',
-                'One owner, unlimited liability = sole trader.',
-                'A partnership has 2+ owners.',
-            ),
-            'guidelines': ['One owner, unlimited liability = sole trader.'],
-        }, subskill='concepts', learning_objective_id=LO_FORMS, question_family_id='sole_trader_identify', concept_id='sole_trader', concept_group='forms', diagnostic_tags=['identification']),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _application_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Recommend a form of ownership',
-            'prompt': 'Two friends want to start a business together, share profits and limit their personal risk. Recommend a suitable form of ownership and motivate. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'Recommend a private company (Pty) Ltd.',
-                'It offers limited liability, protecting their personal assets.',
-                'It has a separate legal personality and continuity.',
-                'It can raise more capital and they can share profits as shareholders.',
-            ],
-            'sample_answer': 'They should form a private company (Pty) Ltd because it offers limited liability that protects their personal assets, has a separate legal personality and continuity, and can raise more capital. As shareholders they can also share the profits according to their shareholding.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match limited risk + shared ownership to a form.',
-                'Limited liability + shared ownership = private company.',
-                'Motivate with liability, continuity and capital.',
-            ),
-            'answer_part_hints': ['Name the form.', 'Motivate the choice.'],
-            'guidelines': ['Recommend a form and motivate.'],
-            'teaching_note': 'Reward a suitable form with a motivation.',
-            'keywords': ['private company', 'limited liability', 'legal personality', 'continuity', 'capital'],
-        }, subskill='application', learning_objective_id=LO_FORMS, question_family_id='recommend_form_scenario', concept_id='private_company', concept_group='forms', scenario_family_id='two_friends', diagnostic_tags=['scenario_analysis'], answer_structure_tags=['recommend', 'motivate'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Criteria and success',
-            'prompt': 'Explain how the criteria of capital and management could contribute to the success of a private company. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'Capital: a company can raise large amounts by issuing shares, funding growth.',
-                'Access to capital improves its chances of survival and expansion.',
-                'Management: directors and professional managers bring expertise.',
-                'Good management leads to better decisions and performance.',
-            ],
-            'sample_answer': 'A private company can raise large amounts of capital by issuing shares, which funds growth and improves its chances of survival and expansion. It is also run by directors and professional managers whose expertise leads to better decisions and performance, both of which contribute to the success of the business.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Link each criterion to success.',
-                'Capital funds growth; management brings expertise.',
-                'Explain the effect of each.',
-            ),
-            'answer_part_hints': ['Address capital.', 'Address management.'],
-            'guidelines': ['Link both criteria to success.'],
-            'teaching_note': 'Reward both criteria linked to success.',
-            'keywords': ['capital', 'shares', 'management', 'expertise', 'success'],
-        }, subskill='application', learning_objective_id=LO_CRITERIA, question_family_id='criteria_success_scenario', concept_id='capital', concept_group='criteria', scenario_family_id='company_success', diagnostic_tags=['scenario_analysis', 'criteria'], answer_structure_tags=['explain'], minimum_mastery_score=0.6),
-    ]
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-def _discussion_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Impact of a form of ownership',
-            'prompt': 'Discuss the advantages and disadvantages of a private company as a form of ownership. (8 marks)',
-            'marks': 8,
-            'marking_points': [
-                'Advantage: limited liability protects shareholders\u2019 personal assets.',
-                'Advantage: separate legal personality and continuity.',
-                'Advantage: can raise more capital than a sole trader or partnership.',
-                'Disadvantage: more legal requirements and higher formation/admin costs.',
-                'Disadvantage: financial statements may need to be audited and shares cannot be sold to the public.',
-            ],
-            'sample_answer': 'A private company offers limited liability that protects shareholders\u2019 personal assets, a separate legal personality with continuity, and the ability to raise more capital than a sole trader or partnership. However, it faces more legal requirements and higher formation and administration costs, its financial statements may need to be audited, and it cannot sell shares to the public.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Give advantages and disadvantages.',
-                'Liability/capital/continuity (advantages) vs cost/regulation (disadvantages).',
-                'Balance both sides.',
-            ),
-            'answer_part_hints': ['Give advantages.', 'Give disadvantages.'],
-            'guidelines': ['Provide advantages and disadvantages.'],
-            'teaching_note': 'Reward a balanced discussion.',
-            'keywords': ['limited liability', 'legal personality', 'capital', 'legal requirements', 'audited'],
-        }, subskill='discussion', learning_objective_id=LO_FORMS, question_family_id='company_impact_discussion', concept_id='private_company', concept_group='forms', diagnostic_tags=['discussion', 'evaluation'], answer_structure_tags=['advantages', 'disadvantages'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Criteria for success or failure',
-            'prompt': 'Discuss how the criteria of taxation, division of profits and legislation could contribute to the success or failure of a form of ownership. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'Taxation: companies pay company tax, while sole traders are taxed in their personal capacity, affecting profitability.',
-                'Favourable tax treatment can contribute to success; a heavy tax burden can lead to failure.',
-                'Division of profits: clear, fair sharing keeps owners satisfied and committed.',
-                'Disputes over profit sharing can cause failure, especially in partnerships.',
-                'Legislation: meeting legal requirements builds credibility; non-compliance can lead to penalties or closure.',
-            ],
-            'sample_answer': 'Taxation affects success because companies pay company tax while sole traders are taxed personally; favourable tax treatment helps profitability while a heavy tax burden can cause failure. Clear and fair division of profits keeps owners satisfied and committed, whereas disputes over profit sharing can lead to failure, especially in partnerships. Meeting legislation builds credibility, while non-compliance can lead to penalties or closure.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Link each criterion to success or failure.',
-                'Tax, profit sharing and legislation each cut both ways.',
-                'Explain how each can help or harm.',
-            ),
-            'answer_part_hints': ['Address each criterion.', 'Explain success/failure.'],
-            'guidelines': ['Cover taxation, profit division and legislation.'],
-            'teaching_note': 'Reward each criterion linked to success or failure.',
-            'keywords': ['taxation', 'company tax', 'division of profits', 'legislation', 'compliance'],
-        }, subskill='discussion', learning_objective_id=LO_CRITERIA, question_family_id='criteria_discussion', concept_id='success_criteria', concept_group='criteria', diagnostic_tags=['discussion', 'evaluation'], answer_structure_tags=['explain'], minimum_mastery_score=0.6),
-    ]
+def generate(
+    seed: Optional[int] = None,
+    subskill_id: Optional[str] = None,
+    subskill: Optional[str] = None,
+    archetype: Optional[str] = None,
+    mode: Optional[str] = None,
+    count: int = 1,
+    difficulty: str = "medium",
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 12 Business Studies:
+    Forms of ownership Success & failure in business.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        subskill: Alias for subskill_id.
+        archetype: Alias for subskill_id.
+        mode: Optional mode filter.
+        count: Number of questions.
+        difficulty: Question difficulty setting.
+        **kwargs: Optional parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    target_subskill = (
+        subskill_id
+        or subskill
+        or archetype
+        or (mode if mode in ARCHETYPE_BUILDERS else None)
+    )
+
+    if target_subskill and target_subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[target_subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
 
 
-generate = make_generate(META, _concept_pool, _application_pool, _discussion_pool)
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}. Must be one of {len(ALL_SUBSKILLS)} archetypes.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a question variant for a specific subskill (test suite alias)."""
+    return generate_single_archetype(subskill_id, seed)
+
+
+def generate_batch(subskill_id: str, count: int = 5, start_seed: int = 100) -> List[Dict[str, Any]]:
+    """Generates a batch of distinct variants for a given subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}")
+    return [ARCHETYPE_BUILDERS[subskill_id](start_seed + i) for i in range(count)]
+
+
+def generate_questions(
+    seed: Optional[int] = None,
+    count: int = 1,
+    subskill: Optional[str] = None,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    """Multi-item generator adapter."""
+    if seed is None:
+        seed = random.randint(100, 999_999)
+    rng = random.Random(seed)
+    questions = []
+    for _ in range(count):
+        s = rng.randint(1, 1_000_000)
+        questions.append(generate(seed=s, subskill_id=subskill, **kwargs))
+    return questions
+
+
+# Backward compatibility aliases for legacy route registrations
+generate_forms_of_ownership = generate
+generate_forms_of_ownership_success = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['05_sole_trader_capital_success_and_failure_factors', '06_sole_trader_management_and_decision_speed', '09_partnership_joint_and_several_unlimited_liability', '10_partnership_capital_pooling_and_borrowing_capacity', '11_partnership_management_specialization_vs_conflict', '13_close_corporation_characteristics_and_historical_status', '15_private_company_pty_ltd_characteristics_and_name_suffix', '16_private_company_limited_liability_and_separate_entity', '17_private_company_capital_raising_via_private_equity', '18_private_company_board_of_directors_and_specialized_management', '19_private_company_corporate_taxation_and_dividends_tax', '20_private_company_legal_requirements_and_audit_exemption', '21_public_company_ltd_characteristics_and_jse_listing', '22_public_company_raising_large_scale_public_capital', '23_public_company_separation_of_ownership_and_control', '24_public_company_prospectus_and_legal_compliance_costs', '25_public_company_financial_disclosure_and_annual_audits', '27_state_owned_company_soc_ltd_mandate_and_governance', '28_non_profit_company_npc_mandate_and_tax_exemptions', '29_cooperatives_characteristics_and_one_member_one_vote', '30_comparative_criteria_capital_across_all_forms', '31_comparative_criteria_management_across_all_forms', '32_comparative_criteria_taxation_progressive_vs_flat_corporate', '33_comparative_criteria_division_of_profits_across_all_forms', '34_comparative_criteria_legislation_and_compliance_burden', '35_scenario_analysis_sole_trader_overcoming_capital_scarcity', '36_scenario_analysis_partnership_dissolution_risk_and_continuity', '38_scenario_analysis_converting_pty_ltd_to_jse_public_company', '39_impact_of_memorandum_of_incorporation_moi_on_companies', '41_evaluating_failure_risk_management_succession_vacuum', '42_evaluating_failure_risk_hostile_takeover_and_dilution_in_public_ltd', '43_shareholders_rights_agm_voting_and_dividend_entitlement', '44_fiduciary_duties_of_directors_under_companies_act_71_of_2008', '46_choosing_appropriate_form_of_ownership_for_rural_farming_coop', '47_choosing_appropriate_form_of_ownership_for_legal_medical_practice', '49_strategic_restructuring_and_corporate_governance_king_iv', '50_master_forms_of_ownership_success_and_failure_synthesis'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_batch = _auto1_wrap_gen(generate_batch)
+generate_questions = _auto1_wrap_gen(generate_questions)
+generate_single_archetype = _auto1_wrap_gen(generate_single_archetype)
+generate_variant = _auto1_wrap_gen(generate_variant)

@@ -57,7 +57,7 @@ def arch_26_cellular_respiration_link_glucose_oxygen_atp_carbon_dioxide_water(rn
         "hints": {
             "tier_1": "Recall: Cellular respiration breaks down glucose with oxygen to yield energy (ATP), water, and CO2.",
             "tier_2": "C6H12O6 + 6O2 -> 6CO2 + 6H2O + Energy.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cellular respiration link glucose oxygen atp carbon dioxide water, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["cellular_respiration_vs_gas_exchange_equation_misconception"],
     }
@@ -109,7 +109,7 @@ def arch_27_aerobic_vs_anaerobic_respiration_lactic_acid_oxygen_debt(rng: random
         "hints": {
             "tier_1": f"Think about whether {name} requires oxygen, produces lactic acid, or repays metabolic debt.",
             "tier_2": "Aerobic yields 36 ATP with O2; Anaerobic yields 2 ATP + lactic acid; Oxygen debt repays liver oxidation post-exercise.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for aerobic vs anaerobic respiration lactic acid oxygen debt, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["anaerobic_respiration_lactic_acid_oxygen_debt_misconception"],
     }
@@ -165,7 +165,7 @@ def arch_28_investigating_breathing_rate_physical_exercise_fair_test(rng: random
         "hints": {
             "tier_1": f"Identify what is manipulated, measured, or held constant: {var_name}.",
             "tier_2": "Independent = exercise intensity; Dependent = breathing rate; Controlled = participant, temperature, duration.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for investigating breathing rate physical exercise fair test, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["breathing_rate_exercise_fair_test_variables_misconception"],
     }
@@ -212,7 +212,7 @@ def arch_29_investigating_pulse_rate_radial_carotid_artery_beats_per_minute(rng:
         "hints": {
             "tier_1": "How many 15-second periods make up one full minute (60 seconds)?",
             "tier_2": "Multiply each 15-second count by 4, then subtract resting from post-exercise.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for investigating pulse rate radial carotid artery beats per minute, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["pulse_rate_calculation_bpm_radial_artery_misconception"],
     }
@@ -261,7 +261,7 @@ def arch_30_investigating_exhaled_air_limewater_calcium_carbonate_cloudiness(rng
         "hints": {
             "tier_1": "What happens to clear limewater when carbon dioxide is bubbled through it?",
             "tier_2": "Limewater turns milky/cloudy due to insoluble calcium carbonate precipitate (CaCO3).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for investigating exhaled air limewater calcium carbonate cloudiness, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["limewater_carbon_dioxide_calcium_carbonate_milky_misconception"],
     }
@@ -318,7 +318,7 @@ def arch_31_bell_jar_model_balloons_rubber_sheet_analogy_limitations(rng: random
         "hints": {
             "tier_1": "Can the glass walls of the bell jar move like real ribs do?",
             "tier_2": "The glass bell jar is rigid and cannot move, unlike human ribs that swing upwards and outwards.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for bell jar model balloons rubber sheet analogy limitations, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["bell_jar_lung_model_analogies_and_limitations_misconception"],
     }
@@ -370,7 +370,7 @@ def arch_32_lung_volumes_tidal_volume_vital_capacity_residual_volume(rng: random
         "hints": {
             "tier_1": f"Is {name} a normal resting breath, maximum breath, or leftover air?",
             "tier_2": "Tidal = normal quiet breath; Vital capacity = max breath in to max out; Residual = air that never leaves lungs.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for lung volumes tidal volume vital capacity residual volume, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["spirometry_lung_volumes_vital_capacity_residual_misconception"],
     }
@@ -422,7 +422,7 @@ def arch_33_respiratory_disorders_asthma_bronchospasm_inflammation_inhalers(rng:
         "hints": {
             "tier_1": f"Recall how asthma affects bronchioles and how {name} works.",
             "tier_2": "Asthma causes bronchiole constriction, swelling, and mucus; bronchodilators relax muscle, steroids reduce inflammation.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for respiratory disorders asthma bronchospasm inflammation inhalers, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["asthma_pathophysiology_bronchospasm_inhalers_misconception"],
     }
@@ -439,13 +439,13 @@ def arch_34_respiratory_disorders_chronic_bronchitis_mucus_airway_obstruction(rn
         "destruction of respiratory cilia, and persistent productive cough for at least 3 months in two consecutive years."
     )
     wrong1 = (
-        "Complete calcification of the vocal cords causing complete inability to swallow solid food."
+        "Complete calcification of the vocal cords and laryngeal cartilage causing a sudden inability to swallow solid food or liquids."
     )
     wrong2 = (
-        "Bacterial infection of the kidney causing blood to enter the bronchial tree during sleep."
+        "Acute bacterial infection of the renal tubules in the kidney causing blood cells to enter the bronchial tree during sleep."
     )
     wrong3 = (
-        "Temporary sneezing caused by walking past freshly cut grass that resolves within 10 seconds."
+        "Temporary allergic sneezing triggered by inhaling pollen from freshly cut grass that resolves completely within 10 seconds."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -471,7 +471,7 @@ def arch_34_respiratory_disorders_chronic_bronchitis_mucus_airway_obstruction(rn
         "hints": {
             "tier_1": "What happens to the bronchial lining and mucus production in chronic bronchitis?",
             "tier_2": "Bronchial inflammation, swollen goblet cells producing excessive mucus, and paralyzed cilia causing smoker's cough.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for respiratory disorders chronic bronchitis mucus airway obstruction, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["chronic_bronchitis_copd_mucus_hypersecretion_misconception"],
     }
@@ -488,13 +488,13 @@ def arch_35_respiratory_disorders_emphysema_alveolar_wall_destruction_surface_lo
         "clusters of tiny alveoli coalesce into large, stiff, irregular air pockets, drastically reducing the surface area available for gas exchange and causing severe breathlessness."
     )
     wrong1 = (
-        "Alveoli fill with liquid nitrogen from air, causing the lungs to turn into brittle ice crystals."
+        "Alveolar sacs fill with condensed liquid nitrogen from inhaled air, causing the spongy lung tissue to freeze into brittle ice crystals."
     )
     wrong2 = (
-        "The trachea expands until it fills the entire abdominal cavity, crushing the liver and kidneys."
+        "The cartilaginous trachea expands uncontrollably until it fills the entire abdominal cavity, compressing the liver, stomach, and kidneys."
     )
     wrong3 = (
-        "The lungs double their surface area by growing extra ciliated cells on the outside of the ribs."
+        "The lungs rapidly double their gas-exchange surface area by growing extra layers of ciliated epithelial cells on the outside of the ribs."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -520,7 +520,7 @@ def arch_35_respiratory_disorders_emphysema_alveolar_wall_destruction_surface_lo
         "hints": {
             "tier_1": "What happens to the alveolar walls and gas exchange surface area in emphysema?",
             "tier_2": "Alveolar walls are broken down, merging into fewer, larger spaces, drastically reducing surface area for diffusion.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for respiratory disorders emphysema alveolar wall destruction surface loss, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["emphysema_alveolar_destruction_surface_area_reduction_misconception"],
     }
@@ -572,7 +572,7 @@ def arch_36_respiratory_infections_tuberculosis_mycobacterium_granulomas_dots(rn
         "hints": {
             "tier_1": f"Recall the bacteria, lung tubercles, or 6-month DOTS treatment for: {topic}.",
             "tier_2": "TB is caused by *M. tuberculosis*, forms lung tubercles, and requires strict 6-month DOTS antibiotics.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for respiratory infections tuberculosis mycobacterium granulomas dots, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["tuberculosis_mycobacterium_dots_granuloma_misconception"],
     }
@@ -621,7 +621,7 @@ def arch_37_respiratory_infections_pneumonia_alveolar_fluid_consolidation(rng: r
         "hints": {
             "tier_1": "What fills the alveoli during pneumonia?",
             "tier_2": "Alveoli fill with inflammatory fluid and pus (consolidation), preventing oxygen from diffusing into blood.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for respiratory infections pneumonia alveolar fluid consolidation, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["pneumonia_alveolar_exudate_consolidation_misconception"],
     }
@@ -673,7 +673,7 @@ def arch_38_smoking_pathology_tar_carcinogens_nicotine_carbon_monoxide(rng: rand
         "hints": {
             "tier_1": f"Think about whether {name} causes cancer/ciliary paralysis, vascular constriction, or oxygen deprivation.",
             "tier_2": "Tar = carcinogens and paralyzed cilia; Nicotine = addiction and high BP; Carbon monoxide = binds hemoglobin.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for smoking pathology tar carcinogens nicotine carbon monoxide, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["tobacco_smoke_tar_nicotine_carbon_monoxide_pathology_misconception"],
     }
@@ -721,7 +721,7 @@ def arch_39_cardiovascular_disorders_hypertension_high_blood_pressure_risks(rng:
         "hints": {
             "tier_1": "What reading defines hypertension, and which organs are damaged?",
             "tier_2": "Hypertension is >= 140/90 mmHg; causes heart attacks, strokes, and kidney damage.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cardiovascular disorders hypertension high blood pressure risks, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["hypertension_clinical_threshold_and_target_organ_damage_misconception"],
     }
@@ -738,13 +738,13 @@ def arch_40_cardiovascular_disorders_atherosclerosis_plaque_coronary_artery_dise
         "fibrous cap and smooth muscle proliferation form an atheroma plaque, narrowing the lumen and restricting arterial blood flow."
     )
     wrong1 = (
-        "Arterial smooth muscles absorb stomach acid and turn into bone plates that fall out through the fingertips."
+        "Arterial smooth muscle fibres absorb digestive stomach acid and calcify into rigid bone plates that migrate out through the fingertips."
     )
     wrong2 = (
-        "Red blood cells dissolve their nuclei and form pure water droplets that burst the capillary walls."
+        "Circulating red blood cells dissolve their nuclei and transform into pure water droplets that rupture the systemic capillary walls."
     )
     wrong3 = (
-        "Blood vessels widen into enormous sacs that hold 50 liters of extra liquid inside the lungs."
+        "Major systemic blood vessels widen into enormous elastic sacs that store 50 litres of extra fluid inside the pleural cavities."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -771,7 +771,7 @@ def arch_40_cardiovascular_disorders_atherosclerosis_plaque_coronary_artery_dise
         "hints": {
             "tier_1": "How does cholesterol and macrophage accumulation build a plaque in arteries?",
             "tier_2": "Endothelial damage -> LDL oxidation -> foam cell accumulation -> fibrous cap narrows lumen.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cardiovascular disorders atherosclerosis plaque coronary artery disease, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["atherosclerosis_pathogenesis_foam_cells_plaque_misconception"],
     }
@@ -788,13 +788,13 @@ def arch_41_cardiovascular_disorders_myocardial_infarction_heart_attack_ischemia
         "depriving downstream cardiac muscle (myocardium) of oxygen and nutrients; the resulting ischemia causes irreversible necrosis (infarction) of heart tissue."
     )
     wrong1 = (
-        "The lungs stop producing carbon dioxide, causing the heart to explode from excessive oxygen."
+        "The alveoli stop diffusing carbon dioxide out of the blood, causing the heart chambers to rupture from excessive dissolved oxygen pressure."
     )
     wrong2 = (
-        "The digestive stomach acid leaks through the diaphragm and dissolves the tricuspid valve."
+        "Corrosive digestive stomach acid leaks upward through the muscular diaphragm and rapidly dissolves the tricuspid and bicuspid valves."
     )
     wrong3 = (
-        "The pacemaker in the right atrium runs out of battery and needs to be replaced with a solar panel."
+        "The sinoatrial pacemaker node in the right atrium runs out of electrical charge and requires surgical replacement with a solar battery."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -820,7 +820,7 @@ def arch_41_cardiovascular_disorders_myocardial_infarction_heart_attack_ischemia
         "hints": {
             "tier_1": "Which blood vessels supply the heart muscle itself?",
             "tier_2": "Blockage of a coronary artery deprives heart muscle of oxygen, causing tissue death (infarction).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cardiovascular disorders myocardial infarction heart attack ischemia, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["myocardial_infarction_coronary_thrombosis_ischemia_misconception"],
     }
@@ -875,7 +875,7 @@ def arch_42_cardiovascular_disorders_stroke_cerebrovascular_accident_ischemic_vs
         "hints": {
             "tier_1": f"Is {name.split()[0]} caused by a blood clot blockage or a ruptured bleeding vessel?",
             "tier_2": "Ischemic = blood clot blockage; Hemorrhagic = blood vessel rupture/bleed.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cardiovascular disorders stroke cerebrovascular accident ischemic vs hemorrhagic, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["stroke_cerebrovascular_accident_ischemic_vs_hemorrhagic_misconception"],
     }
@@ -924,7 +924,7 @@ def arch_43_healthy_lifestyle_aerobic_exercise_cardiac_output_stroke_volume(rng:
         "hints": {
             "tier_1": "Recall: Cardiac output = Heart rate x Stroke volume.",
             "tier_2": "Conditioned hearts pump MORE blood per beat (higher stroke volume), allowing a SLOWER resting heart rate.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for healthy lifestyle aerobic exercise cardiac output stroke volume, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["cardiac_output_stroke_volume_exercise_adaptation_misconception"],
     }
@@ -976,7 +976,7 @@ def arch_44_healthy_lifestyle_low_salt_low_saturated_fat_diet_cholesterol(rng: r
         "hints": {
             "tier_1": f"How does {name} affect blood volume, blood pressure, or cholesterol?",
             "tier_2": "Salt retains water and raises blood pressure; saturated fats raise LDL cholesterol and cause plaque.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for healthy lifestyle low salt low saturated fat diet cholesterol, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["cardiovascular_diet_salt_hypertension_ldl_cholesterol_misconception"],
     }
@@ -993,13 +993,13 @@ def arch_45_first_aid_cpr_cardiopulmonary_resuscitation_chest_compressions_aed(r
         "compressions physically squeeze the heart between sternum and spine to maintain artificial blood circulation to the brain and vital organs until an Automated External Defibrillator (AED) arrives."
     )
     wrong1 = (
-        "10 rescue breaths followed by 1 chest compression; compressions are designed to crack ribs so excess air can escape."
+        "10 rescue breaths followed by 1 gentle chest compression; compressions are specifically intended to crack the ribs so trapped air can escape from the chest."
     )
     wrong2 = (
-        "100 compressions and 50 rescue breaths; the rescuer must pour warm water down the airway to jump-start heart cells."
+        "100 rapid compressions and 50 rescue breaths; the rescuer should pour warm sterile water down the airway to electrically jump-start cardiac muscle cells."
     )
     wrong3 = (
-        "Zero compressions; the rescuer simply waits quietly for 30 minutes without touching the patient."
+        "Zero chest compressions; the rescuer simply places the patient flat and waits quietly for 30 minutes without touching the chest until paramedics arrive."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -1026,7 +1026,7 @@ def arch_45_first_aid_cpr_cardiopulmonary_resuscitation_chest_compressions_aed(r
         "hints": {
             "tier_1": "Recall the universal CPR compression-to-breath ratio: 30:2.",
             "tier_2": "30 compressions at 100-120 bpm, followed by 2 breaths, maintaining blood flow to the brain.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for first aid cpr cardiopulmonary resuscitation chest compressions aed, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["cardiopulmonary_resuscitation_cpr_ratio_and_technique_misconception"],
     }
@@ -1043,13 +1043,13 @@ def arch_46_first_aid_choking_heimlich_maneuver_foreign_body_airway_obstruction(
         "this forcefully pushes the diaphragm upwards, compressing residual air inside the lungs to create an artificial cough that pops the obstruction out."
     )
     wrong1 = (
-        "Give the victim a large glass of water to wash the food down into the bronchial tree."
+        "Give the choking victim a large glass of cold water to swallow immediately and wash the lodged food down into the bronchial tree."
     )
     wrong2 = (
-        "Have the person lie flat on their back and jump forcefully on their knees."
+        "Have the choking person lie flat on their back on the floor while pressing forcefully downward on their knees to stimulate breathing."
     )
     wrong3 = (
-        "Wait 10 minutes to see if the foreign object dissolves on its own."
+        "Wait calmly for 10 minutes without intervening to see whether digestive saliva dissolves the solid foreign object on its own."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -1074,7 +1074,7 @@ def arch_46_first_aid_choking_heimlich_maneuver_foreign_body_airway_obstruction(
         "hints": {
             "tier_1": "What first aid procedure uses quick upward thrusts below the ribcage to expel choking objects?",
             "tier_2": "Heimlich maneuver (abdominal thrusts) pushes diaphragm up to create an artificial cough.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for first aid choking heimlich maneuver foreign body airway obstruction, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["first_aid_choking_heimlich_maneuver_airway_clearing_misconception"],
     }
@@ -1130,7 +1130,7 @@ def arch_47_blood_transfusions_abo_blood_groups_antigens_antibodies_agglutinatio
         "hints": {
             "tier_1": f"What antigens are on {name} RBCs, and what antibodies are in the plasma?",
             "tier_2": "Type A has A antigen (anti-B); Type B has B antigen (anti-A); Type AB has both (neither); Type O has neither (both antibodies).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for blood transfusions abo blood groups antigens antibodies agglutination, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["abo_blood_group_antigens_antibodies_agglutination_misconception"],
     }
@@ -1147,13 +1147,13 @@ def arch_48_blood_transfusions_rhesus_factor_rh_incompatibility_erythroblastosis
         "in subsequent Rh+ pregnancies, maternal anti-Rh IgG antibodies cross the placenta and destroy fetal red blood cells; prevented by administering anti-D immunoglobulin (RhoGAM) within 72 hours of delivery."
     )
     wrong1 = (
-        "An Rh-positive mother carrying an Rh-negative fetus: the mother turns Rh-negative and rejects her own liver."
+        "An Rh-positive mother carrying an Rh-negative fetus: fetal plasma proteins cross the placenta during delivery, causing the mother's blood to become Rh-negative and reject her own liver."
     )
     wrong2 = (
-        "Both mother and baby are Rh-negative: the baby's blood turns into plasma without red cells."
+        "Both mother and baby are Rh-negative: lack of Rhesus D antigens on fetal erythrocytes causes the baby's circulating blood to convert into clear plasma without red blood cells."
     )
     wrong3 = (
-        "Both mother and baby are Rh-positive: excessive antibodies cause the placenta to become solid bone."
+        "Both mother and baby are Rh-positive: excessive maternal and fetal Rhesus antibodies react across the placental barrier and cause the placenta to ossify into solid bone."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -1181,7 +1181,7 @@ def arch_48_blood_transfusions_rhesus_factor_rh_incompatibility_erythroblastosis
         "hints": {
             "tier_1": "Which blood combination causes hemolytic disease: Rh- mother with Rh+ baby, or Rh+ mother with Rh- baby?",
             "tier_2": "Rh-negative mother carrying an Rh-positive baby; prevented with anti-D immunoglobulin (RhoGAM).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for blood transfusions rhesus factor rh incompatibility erythroblastosis fetalis, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["rhesus_incompatibility_rh_negative_mother_rh_positive_fetus_misconception"],
     }
@@ -1234,7 +1234,7 @@ def arch_49_evaluating_experimental_data_breathing_rate_exercise_recovery_curves
         "hints": {
             "tier_1": "Why does a physically fit athlete recover their normal breathing and heart rate faster?",
             "tier_2": "Fitter individuals have higher stroke volume and faster oxygen debt repayment, leading to shorter recovery times.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for evaluating experimental data breathing rate exercise recovery curves, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["exercise_recovery_time_cardiovascular_fitness_misconception"],
     }
@@ -1290,7 +1290,7 @@ def arch_50_synthetic_case_study_cardiorespiratory_failure_emergency_triage(rng:
         "hints": {
             "tier_1": f"Look at the symptom pattern: {presentation[:60]}...",
             "tier_2": "Match chest pain radiating to arm = heart attack; wheezing/cyanosis = severe asthma.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for synthetic case study cardiorespiratory failure emergency triage, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["cardiorespiratory_emergency_triage_diagnosis_misconception"],
     }

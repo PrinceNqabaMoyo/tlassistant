@@ -42,10 +42,13 @@ def arch_01_inspection_number_sentence_additive(rng: random.Random) -> Dict[str,
         "marking_schema": [
             {"step": f"Determine value of x that makes equation true: {b} - {a} = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Determine value of x that makes equation true: {b} - {a} = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Ask yourself: 'What number added to {a} gives {b}?'",
             f"Use the inverse operation: ${b} - {a}$.",
-            f"$x = {x_val}$.",
+            'Execute the full calculation or structured reasoning for inspection number sentence additive, checking units, signs, and Equations conventions.',
         ],
     }
 
@@ -66,10 +69,13 @@ def arch_02_inspection_number_sentence_multiplicative(rng: random.Random) -> Dic
         "marking_schema": [
             {"step": f"Divide {b} by {a} to find x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Divide {b} by {a} to find x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Ask yourself: '{a} multiplied by what number equals {b}?'",
             f"Calculate ${b} \\div {a}$.",
-            f"$x = {x_val}$.",
+            'Execute the full calculation or structured reasoning for inspection number sentence multiplicative, checking units, signs, and Equations conventions.',
         ],
     }
 
@@ -104,6 +110,10 @@ def arch_03_inspection_table_of_values_solution(rng: random.Random) -> Dict[str,
             {"step": f"Locate column where LHS value equals RHS value ({m1 * x_sol + c1})", "marks": 1},
             {"step": f"Read corresponding x-value: x = {x_sol}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Locate column where LHS value equals RHS value ({m1 * x_sol + c1})", "marks": 1},
+            {"step": f"Read corresponding x-value: x = {x_sol}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_sol)}",
         "hints": [
             "Look through the columns of the table and find the column where the row for LHS and RHS have identical outputs.",
             f"Notice that when $x = {x_sol}$, both expressions evaluate to ${m1 * x_sol + c1}$.",
@@ -141,6 +151,10 @@ def arch_04_balance_scale_model_two_step_equation(rng: random.Random) -> Dict[st
             {"step": f"Subtract {b} from both sides: {a}x = {c - b}", "marks": 1},
             {"step": f"Divide by {a}: x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Subtract {b} from both sides: {a}x = {c - b}", "marks": 1},
+            {"step": f"Divide by {a}: x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"To keep the scale balanced, remove ${b}$ from both pans: ${a}x = {c} - {b} = {c - b}$.",
             f"Now divide by ${a}$: $x = {c - b} \\div {a} = {x_val}$.",
@@ -168,10 +182,14 @@ def arch_05_linear_one_step_additive_inverse(rng: random.Random) -> Dict[str, An
             {"step": f"Add {a} to both sides: x = {b} + {a}", "marks": 1},
             {"step": f"State solution x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Add {a} to both sides: x = {b} + {a}", "marks": 1},
+            {"step": f"State solution x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"The additive inverse of $-{a}$ is $+{a}$. Add ${a}$ to both sides.",
-            f"$x = {b} + {a}$.",
-            f"$x = {ans}$.",
+            'Recall the governing rule, relationship, or classification for linear one step additive inverse and write out the setup step.',
+            'Execute the full calculation or structured reasoning for linear one step additive inverse, checking units, signs, and Equations conventions.',
         ],
     }
 
@@ -192,10 +210,13 @@ def arch_06_linear_one_step_multiplicative_inverse(rng: random.Random) -> Dict[s
         "marking_schema": [
             {"step": f"Multiply both sides by {a}: x = {b} * {a} = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Multiply both sides by {a}: x = {b} * {a} = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"The inverse of dividing by ${a}$ is multiplying by ${a}$.",
             f"Multiply both sides by ${a}$: $x = {b} \\times {a}$.",
-            f"$x = {ans}$.",
+            'Execute the full calculation or structured reasoning for linear one step multiplicative inverse, checking units, signs, and Equations conventions.',
         ],
     }
 
@@ -218,10 +239,14 @@ def arch_07_linear_two_step_positive_integers(rng: random.Random) -> Dict[str, A
             {"step": f"Subtract {b} from both sides: {a}x = {c - b}", "marks": 1},
             {"step": f"Divide by {a}: x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Subtract {b} from both sides: {a}x = {c - b}", "marks": 1},
+            {"step": f"Divide by {a}: x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"First isolate the variable term by subtracting ${b}$ from both sides: ${a}x = {c} - {b} = {c - b}$.",
             f"Then divide both sides by ${a}$: $x = \\frac{{{c - b}}}{{{a}}}$.",
-            f"$x = {x_val}$.",
+            'Execute the full calculation or structured reasoning for linear two step positive integers, checking units, signs, and Equations conventions.',
         ],
     }
 
@@ -244,10 +269,14 @@ def arch_08_linear_two_step_with_subtraction(rng: random.Random) -> Dict[str, An
             {"step": f"Add {b} to both sides: {a}x = {c + b}", "marks": 1},
             {"step": f"Divide by {a}: x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Add {b} to both sides: {a}x = {c + b}", "marks": 1},
+            {"step": f"Divide by {a}: x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Add ${b}$ to both sides to cancel $-{b}$: ${a}x = {c} + {b} = {c + b}$.",
             f"Divide by ${a}$: $x = {c + b} \\div {a}$.",
-            f"$x = {x_val}$.",
+            'Execute the full calculation or structured reasoning for linear two step with subtraction, checking units, signs, and Equations conventions.',
         ],
     }
 
@@ -270,10 +299,14 @@ def arch_09_linear_two_step_negative_coefficient(rng: random.Random) -> Dict[str
             {"step": f"Subtract {b} from both sides: -{a}x = {c - b}", "marks": 1},
             {"step": f"Divide by -{a}: x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Subtract {b} from both sides: -{a}x = {c - b}", "marks": 1},
+            {"step": f"Divide by -{a}: x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Subtract ${b}$ from both sides: $-{a}x = {c} - {b} = {c - b}$.",
             f"Divide by $-{a}$: negative divided by negative gives positive: $x = \\frac{{{c - b}}}{{-{a}}}$.",
-            f"$x = {x_val}$.",
+            'Execute the full calculation or structured reasoning for linear two step negative coefficient, checking units, signs, and Equations conventions.',
         ],
     }
 
@@ -296,9 +329,13 @@ def arch_10_linear_two_step_negative_solution(rng: random.Random) -> Dict[str, A
             {"step": f"Subtract {b} from both sides: {a}x = {c - b}", "marks": 1},
             {"step": f"Divide by {a}: x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Subtract {b} from both sides: {a}x = {c - b}", "marks": 1},
+            {"step": f"Divide by {a}: x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Subtract ${b}$ from both sides: ${a}x = {c} - {b} = {c - b}$.",
-            f"Divide by ${a}$: $x = \\frac{{{c - b}}}{{{a}}} = {x_val}$.",
+            'Recall the governing rule, relationship, or classification for linear two step negative solution and write out the setup step.',
             f"Result is $x = {x_val}$.",
         ],
     }
@@ -324,6 +361,11 @@ def arch_11_variables_both_sides_positive_integers(rng: random.Random) -> Dict[s
             {"step": f"Group constants on RHS: {d} - {b} = {d - b}", "marks": 1},
             {"step": f"Solve for x: x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Group variable terms on LHS: ({a} - {c})x = {a - c}x", "marks": 1},
+            {"step": f"Group constants on RHS: {d} - {b} = {d - b}", "marks": 1},
+            {"step": f"Solve for x: x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Subtract ${c}x$ from both sides: $({a} - {c})x + {b} = {d} \\implies {a - c}x + {b} = {d}$.",
             f"Subtract ${b}$ from both sides: ${a - c}x = {d - b}$.",
@@ -351,6 +393,10 @@ def arch_12_variables_both_sides_negative_solution(rng: random.Random) -> Dict[s
             {"step": f"Collect like terms: {a - c}x = {d - b}", "marks": 1},
             {"step": f"Divide to find negative solution: x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Collect like terms: {a - c}x = {d - b}", "marks": 1},
+            {"step": f"Divide to find negative solution: x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Subtract ${c}x$ from both sides: ${a - c}x + {b} = {d}$.",
             f"Subtract ${b}$ from both sides: ${a - c}x = {d - b}$.",
@@ -376,6 +422,11 @@ def arch_13_variables_both_sides_fractional_solution(rng: random.Random) -> Dict
             {"step": "Subtract 3 from both sides: 3x = 5", "marks": 1},
             {"step": "Divide by 3: x = 5/3", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Subtract x from both sides: 3x + 3 = 8", "marks": 1},
+            {"step": "Subtract 3 from both sides: 3x = 5", "marks": 1},
+            {"step": "Divide by 3: x = 5/3", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Collect variable terms on the left: $4x - x = 3x$.",
             "Collect constants on the right: $8 - 3 = 5$.",
@@ -403,6 +454,10 @@ def arch_14_brackets_single_expansion(rng: random.Random) -> Dict[str, Any]:
             {"step": f"Expand brackets: {a}x + {a * b} = {c}", "marks": 1},
             {"step": f"Subtract {a * b} and divide by {a}: x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Expand brackets: {a}x + {a * b} = {c}", "marks": 1},
+            {"step": f"Subtract {a * b} and divide by {a}: x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Expand using distributive property: ${a}x + {a * b} = {c}$.",
             f"Subtract ${a * b}$: ${a}x = {c - a * b}$.",
@@ -429,6 +484,10 @@ def arch_15_brackets_with_subtraction(rng: random.Random) -> Dict[str, Any]:
             {"step": f"Expand brackets: {a}x - {a * b} = {c}", "marks": 1},
             {"step": f"Add {a * b} and divide by {a}: x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Expand brackets: {a}x - {a * b} = {c}", "marks": 1},
+            {"step": f"Add {a * b} and divide by {a}: x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Distribute ${a}$: ${a}x - {a * b} = {c}$.",
             f"Add ${a * b}$ to both sides: ${a}x = {c + a * b}$.",
@@ -457,6 +516,11 @@ def arch_16_brackets_one_side_variable_other(rng: random.Random) -> Dict[str, An
             {"step": f"Rearrange to {a - c}x = {d - a * b}", "marks": 1},
             {"step": f"State solution x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Expand LHS: {a}x + {a * b} = {c}x + {d}", "marks": 1},
+            {"step": f"Rearrange to {a - c}x = {d - a * b}", "marks": 1},
+            {"step": f"State solution x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Expand the LHS: ${a}x + {a * b} = {c}x + {d}$.",
             f"Subtract ${c}x$ from both sides: ${a - c}x + {a * b} = {d}$.",
@@ -487,6 +551,11 @@ def arch_17_brackets_both_sides(rng: random.Random) -> Dict[str, Any]:
             {"step": f"Collect like terms: ({a} - {c})x = {c * d_val} - {a * b}", "marks": 1},
             {"step": f"State solution x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Expand both brackets: {a}x + {a * b} = {c}x + {c * d_val}", "marks": 1},
+            {"step": f"Collect like terms: ({a} - {c})x = {c * d_val} - {a * b}", "marks": 1},
+            {"step": f"State solution x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Expand left and right sides: ${a}x + {a * b} = {c}x + {c * d_val}$.",
             f"Subtract ${c}x$ from both sides: $x + {a * b} = {c * d_val}$.",
@@ -514,6 +583,10 @@ def arch_18_brackets_negative_multiplier(rng: random.Random) -> Dict[str, Any]:
             {"step": f"Distribute negative multiplier: {k} - {a}x + {a * b} = {c}", "marks": 1},
             {"step": f"Combine constants and solve for x: x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Distribute negative multiplier: {k} - {a}x + {a * b} = {c}", "marks": 1},
+            {"step": f"Combine constants and solve for x: x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Be careful with signs: $-{a} \\times (-{b}) = +{a * b}$.",
             f"LHS becomes: ${k} - {a}x + {a * b} = {k + a * b} - {a}x$.",
@@ -539,6 +612,11 @@ def arch_19_brackets_two_terms_lhs(rng: random.Random) -> Dict[str, Any]:
             {"step": f"Combine like terms: 5x + 9 = {c}", "marks": 1},
             {"step": f"Solve: 5x = {c - 9} => x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Expand brackets: 2x + 6 + 3x + 3 = {c}", "marks": 1},
+            {"step": f"Combine like terms: 5x + 9 = {c}", "marks": 1},
+            {"step": f"Solve: 5x = {c - 9} => x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             "Expand both brackets: $2x + 6 + 3x + 3$.",
             f"Combine like terms: $5x + 9 = {c}$.",
@@ -577,6 +655,11 @@ def arch_20_geometric_supplementary_angles_equation(rng: random.Random) -> Dict[
             {"step": f"Combine terms: 3x + {b + d} = 180", "marks": 1},
             {"step": f"Solve for x: x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Write geometric equation: ({ang1_str}) + ({ang2_str}) = 180° (angles on a straight line)", "marks": 1},
+            {"step": f"Combine terms: 3x + {b + d} = 180", "marks": 1},
+            {"step": f"Solve for x: x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             "Angles on a straight line add up to $180^\\circ$.",
             f"Set up the equation: $({a}x + {b}) + (x + {d}) = 180$.",
@@ -601,6 +684,10 @@ def arch_21_geometric_triangle_angles_sum_equation(rng: random.Random) -> Dict[s
             {"step": "State angle sum of triangle: x + 2x + 3x = 180°", "marks": 1},
             {"step": f"Solve: 6x = 180° => x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State angle sum of triangle: x + 2x + 3x = 180°", "marks": 1},
+            {"step": f"Solve: 6x = 180° => x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             "The interior angles of any triangle always sum to $180^\\circ$.",
             "Equation: $x + 2x + 3x = 180^\\circ$.",
@@ -626,6 +713,10 @@ def arch_22_geometric_vertically_opposite_angles(rng: random.Random) -> Dict[str
             {"step": "Set angles equal: 3x - 10 = x + 40 (vertically opposite angles)", "marks": 1},
             {"step": f"Solve 2x = 50 => x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Set angles equal: 3x - 10 = x + 40 (vertically opposite angles)", "marks": 1},
+            {"step": f"Solve 2x = 50 => x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             "Vertically opposite angles are equal.",
             "Equate the two angles: $3x - 10 = x + 40$.",
@@ -655,6 +746,11 @@ def arch_23_geometric_perimeter_rectangle_equation(rng: random.Random) -> Dict[s
             {"step": f"Simplify: 6x + 8 = {p}", "marks": 1},
             {"step": f"Solve: 6x = {p - 8} => x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set up perimeter formula: 2[(2x + 3) + (x + 1)] = {p}", "marks": 1},
+            {"step": f"Simplify: 6x + 8 = {p}", "marks": 1},
+            {"step": f"Solve: 6x = {p - 8} => x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Perimeter of rectangle $= 2(\\text{{length}} + \\text{{breadth}})$.",
             f"$2[(2x + 3) + (x + 1)] = 2(3x + 4) = 6x + 8 = {p}$.",
@@ -684,9 +780,13 @@ def arch_24_check_solution_by_substitution(rng: random.Random) -> Dict[str, Any]
             {"step": f"Substitute x = {candidate} into LHS: {a}({candidate}) + {b} = {a * candidate + b}", "marks": 1},
             {"step": f"Confirm LHS equals RHS ({c})", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute x = {candidate} into LHS: {a}({candidate}) + {b} = {a * candidate + b}", "marks": 1},
+            {"step": f"Confirm LHS equals RHS ({c})", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c)}",
         "hints": [
             f"Substitute ${candidate}$ into the LHS: ${a}({candidate}) + {b}$.",
-            f"${a * candidate} + {b} = {c}$.",
+            'Recall the governing rule, relationship, or classification for check solution by substitution and write out the setup step.',
             f"The value of the LHS is ${c}$.",
         ],
     }
@@ -710,6 +810,11 @@ def arch_25_word_problem_consecutive_integers(rng: random.Random) -> Dict[str, A
             {"step": f"Simplify: 3n + 3 = {total} => 3n = {total - 3}", "marks": 1},
             {"step": f"Solve for smallest integer: n = {first}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set up equation: n + (n + 1) + (n + 2) = {total}", "marks": 1},
+            {"step": f"Simplify: 3n + 3 = {total} => 3n = {total - 3}", "marks": 1},
+            {"step": f"Solve for smallest integer: n = {first}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(first)}",
         "hints": [
             "Let the three consecutive integers be $n$, $n + 1$, and $n + 2$.",
             f"Sum: $3n + 3 = {total}$.",

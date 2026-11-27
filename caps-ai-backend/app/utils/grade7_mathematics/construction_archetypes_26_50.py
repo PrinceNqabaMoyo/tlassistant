@@ -117,9 +117,9 @@ def arch_28_midpoint_calculation_from_bisector(rng: random.Random) -> Dict[str, 
         "term": 1,
         "subskill": "28_midpoint_calculation_from_bisector",
         "hints": {
-            "tier_1": f"Halve {ab} cm.",
-            "tier_2": f"{ab} / 2 = {am}.",
-            "tier_3": f"{am} cm."
+            "tier_1": 'Focus on the core quantities and terms linked to midpoint calculation from bisector within Construction.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for midpoint calculation from bisector and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for midpoint calculation from bisector, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -148,7 +148,7 @@ def arch_29_angle_bisector_steps(rng: random.Random) -> Dict[str, Any]:
         "subskill": "29_angle_bisector_steps",
         "hints": {
             "tier_1": f"To bisect means to divide in half. Divide {angle_val}° by 2.",
-            "tier_2": f"{angle_val} / 2 = {half_angle}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for angle bisector steps and write out the setup step.',
             "tier_3": f"1. Divides angle into two equal parts; 2. {half_angle}°."
         }
     }
@@ -292,7 +292,7 @@ def arch_35_equilateral_triangle_construction(rng: random.Random) -> Dict[str, A
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<polygon points="40,140 160,140 100,36" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>'
             f'<text x="100" y="155" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">{s} cm</text>'
             f'<text x="60" y="85" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="end">{s} cm</text>'
@@ -417,8 +417,8 @@ def arch_38_triangle_inequality_theorem(rng: random.Random) -> Dict[str, Any]:
         "subskill": "38_triangle_inequality_theorem",
         "hints": {
             "tier_1": f"Add the two shorter sides ({a} + {b}) and compare to {c}.",
-            "tier_2": f"{a} + {b} = {a+b}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for triangle inequality theorem and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for triangle inequality theorem, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -480,7 +480,7 @@ def arch_41_regular_hexagon_in_circle(rng: random.Random) -> Dict[str, Any]:
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<circle cx="100" cy="100" r="70" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>'
             f'<polygon points="170,100 135,160.6 65,160.6 30,100 65,39.4 135,39.4" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>'
             f'<circle cx="100" cy="100" r="3" fill="#ef4444"/>'
@@ -594,7 +594,7 @@ def arch_44_parallel_lines_compass_rhombus_method(rng: random.Random) -> Dict[st
         "subskill": "44_parallel_lines_compass_rhombus_method",
         "hints": {
             "tier_1": "What 4-sided geometric shape has all 4 sides equal and opposite sides parallel?",
-            "tier_2": "A rhombus.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for parallel lines compass rhombus method and write out the setup step.',
             "tier_3": "To create a rhombus with 4 equal sides; opposite sides of a rhombus are parallel."
         }
     }
@@ -624,7 +624,7 @@ def arch_45_distance_between_parallel_lines(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": "Does the perpendicular distance between parallel lines ever change?",
             "tier_2": f"It remains {d} cm everywhere.",
-            "tier_3": f"{d} cm."
+            "tier_3": 'Execute the full calculation or structured reasoning for distance between parallel lines, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -634,7 +634,7 @@ def arch_46_perpendicular_lines_right_angle_identification(rng: random.Random) -
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<line x1="20" y1="120" x2="180" y2="120" stroke="#1e293b" stroke-width="2.5"/>'
             f'<line x1="100" y1="20" x2="100" y2="140" stroke="#1e293b" stroke-width="2.5"/>'
             f'<rect x="100" y="105" width="15" height="15" fill="none" stroke="#ef4444" stroke-width="2"/>'
@@ -667,7 +667,7 @@ def arch_46_perpendicular_lines_right_angle_identification(rng: random.Random) -
         "subskill": "46_perpendicular_lines_right_angle_identification",
         "hints": {
             "tier_1": "The square corner symbol means 90°. What word describes 90° lines?",
-            "tier_2": "Perpendicular.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for perpendicular lines right angle identification and write out the setup step.',
             "tier_3": "1. 90° right angle; 2. Perpendicular."
         }
     }
@@ -713,8 +713,8 @@ def arch_47_tangent_perpendicular_to_radius(rng: random.Random) -> Dict[str, Any
         "subskill": "47_tangent_perpendicular_to_radius",
         "hints": {
             "tier_1": "Radius meets tangent at a right angle.",
-            "tier_2": "Angle is 90°.",
-            "tier_3": "90° (right angle)."
+            "tier_2": 'Recall the governing rule, relationship, or classification for tangent perpendicular to radius and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for tangent perpendicular to radius, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -747,8 +747,8 @@ def arch_48_true_false_geometric_constructions(rng: random.Random) -> Dict[str, 
         "subskill": "48_true_false_geometric_constructions",
         "hints": {
             "tier_1": "Consider the geometric definition carefully.",
-            "tier_2": f"It is {ans}.",
-            "tier_3": f"{ans} because {reason}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for true false geometric constructions and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for true false geometric constructions, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -805,7 +805,7 @@ def arch_50_compass_opening_for_intersections(rng: random.Random) -> Dict[str, A
         "subskill": "50_compass_opening_for_intersections",
         "hints": {
             "tier_1": f"Find half of {d} cm and add 1 cm.",
-            "tier_2": f"{half} + 1 = {half + 1}.",
-            "tier_3": f"{half + 1} cm."
+            "tier_2": 'Recall the governing rule, relationship, or classification for compass opening for intersections and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for compass opening for intersections, checking units, signs, and Construction conventions.'
         }
     }

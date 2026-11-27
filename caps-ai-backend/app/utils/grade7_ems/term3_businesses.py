@@ -74,7 +74,7 @@ def _build_formal_informal_classification(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Check whether the business is officially registered with SARS and has fixed formal premises.",
             "tier_2": "Formal businesses are registered and pay tax; informal businesses operate without official registration.",
-            "tier_3": f"This business is classified as a {biz_type}."
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."
         },
         "misconception_tags": ["formal_informal_tax_confusion"]
     }
@@ -123,7 +123,7 @@ def _build_service_business_classification(rng: random.Random) -> Dict[str, Any]
         "hints": {
             "tier_1": "Is the business making goods from raw materials, buying and reselling goods, or providing a skill?",
             "tier_2": "Trading = buying and selling; Manufacturing = making new goods; Service = offering skills/work.",
-            "tier_3": f"This business is classified as a {chosen_type}."
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."
         },
         "misconception_tags": ["trading_vs_service_confusion"]
     }

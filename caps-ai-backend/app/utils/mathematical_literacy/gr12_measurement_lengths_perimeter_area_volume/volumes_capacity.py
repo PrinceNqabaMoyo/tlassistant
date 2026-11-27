@@ -40,7 +40,7 @@ def gen_subskill_25(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Multiply length by width by height."
     t2 = f"Calculation: {l} × {w} × {h}."
-    t3 = f"Volume = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -76,7 +76,7 @@ def gen_subskill_26(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Multiply the volume in cubic metres by 1 000."
     t2 = f"Calculation: {vol_m3} × 1 000."
-    t3 = f"Capacity = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -116,7 +116,7 @@ def gen_subskill_27(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Square the radius ({radius}² = {radius**2:.4f}), then multiply by π (3,142) and height ({height})."
     t2 = f"Calculation: 3,142 × {radius**2:.4f} × {height}."
-    t3 = f"Volume = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -155,7 +155,7 @@ def gen_subskill_28(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate volume in m³: 3,142 × (0,8)² × 2,5."
     t2 = "Multiply the cubic metres result by 1 000 to convert to Litres."
-    t3 = f"Capacity = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -199,7 +199,7 @@ def gen_subskill_29(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Divide total capacity ({_fmt(tank_litres)} L) by the flow rate (25 L/min) to get total minutes."
     t2 = f"Divide {time_mins} minutes by 60 to find hours and remaining minutes."
-    t3 = f"Time = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -242,7 +242,7 @@ def gen_subskill_30(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate the circular cross-sectional base area: 3,142 × (1,0)² = 3,142 m²."
     t2 = f"Divide the consumed volume (2,5 m³) by the base area (3,142 m²)."
-    t3 = f"Height drop = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -289,7 +289,7 @@ def gen_subskill_31(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate the trapezium area: 0,5 × ({top_a} + {bottom_b}) × {h_trap} = {trap_area:.2f} m²."
     t2 = f"Multiply the cross-sectional area by the prism length ({length_prism} m)."
-    t3 = f"Volume = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -335,7 +335,7 @@ def gen_subskill_32(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate the volume of the perimeter trench: 32,0 × 0,4 × 0,25."
     t2 = f"Add the beam volume ({_fmt(beam_vol)} m³) to the slab volume (9,00 m³)."
-    t3 = f"Total volume = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

@@ -520,8 +520,8 @@ def arch_13_why_diffusion_does_not_occur_in_solids(rng: random.Random) -> Dict[s
 
 def arch_14_effect_of_temperature_on_diffusion_rate(rng: random.Random) -> Dict[str, Any]:
     scenarios = [
-        ("A tea bag placed in hot boiling water ($90^\\circ\\text{{C}}$) vs ice-cold water ($10^\\circ\\text{{C}}$)", "hot water turns dark brown within seconds, while cold water takes many minutes"),
-        ("A drop of food dye placed in warm water ($60^\\circ\\text{{C}}$) vs cold water ($15^\\circ\\text{{C}}$)", "dye disperses much more rapidly in the warm water beaker"),
+        ("A tea bag placed in hot boiling water ($90^\\circ\\text{C}$) vs ice-cold water ($10^\\circ\\text{C}$)", "hot water turns dark brown within seconds, while cold water takes many minutes"),
+        ("A drop of food dye placed in warm water ($60^\\circ\\text{C}$) vs cold water ($15^\\circ\\text{C}$)", "dye disperses much more rapidly in the warm water beaker"),
     ]
     setup, obs = rng.choice(scenarios)
 

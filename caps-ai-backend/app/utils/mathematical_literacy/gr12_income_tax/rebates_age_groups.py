@@ -47,7 +47,7 @@ def gen_subskill_17(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Taxpayers under 65 only receive the Primary Rebate."
     t2 = f"{name} is {age} years old, so only the primary rebate applies."
-    t3 = f"Rebate = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_17", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -84,7 +84,7 @@ def gen_subskill_18(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Taxpayers aged 65 to 74 qualify for both the Primary and Secondary rebates."
     t2 = f"Add Primary (R 11 440) and Secondary (R 6 390)."
-    t3 = f"Total rebate = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_18", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -121,7 +121,7 @@ def gen_subskill_19(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Taxpayers 75 years and older qualify for all three rebates."
     t2 = f"R 11 440 + R 6 390 + R 2 130."
-    t3 = f"Total rebate = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_19", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -157,7 +157,7 @@ def gen_subskill_20(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Identify the total rebate for a {age}-year-old taxpayer."
     t2 = f"Subtract {_fmt_curr(rebate)} from {_fmt_curr(tax_before)}."
-    t3 = f"Net tax payable = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_20", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -192,7 +192,7 @@ def gen_subskill_21(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Subtract the rebate from the annual tax, then divide by 12."
     t2 = f"({_fmt_curr(tax_before)} - {_fmt_curr(rebate)}) ÷ 12."
-    t3 = f"Monthly tax = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_21", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -229,7 +229,7 @@ def gen_subskill_22(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "The difference in tax liability between a taxpayer under 65 and one aged 65-74 is the Secondary Rebate."
     t2 = f"Banele receives an additional R 6 390 rebate."
-    t3 = f"Difference = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_22", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -259,7 +259,7 @@ def gen_subskill_23(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Mrs Khumalo qualifies for the additional Tertiary Rebate because she is 75 or older."
     t2 = f"The difference is exactly the Tertiary Rebate (R 2 130)."
-    t3 = f"Difference = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_23", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -296,7 +296,7 @@ def gen_subskill_24(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "A tax rebate is not a cash grant; it can only reduce tax owed down to R 0,00."
     t2 = "SARS does not refund unused tax rebates in cash."
-    t3 = f"Correct conclusion: {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_24", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"

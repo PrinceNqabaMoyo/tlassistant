@@ -113,7 +113,7 @@ def arch_02_metal_oxide_definition_and_fixed_ratio(rng: random.Random) -> Dict[s
         ["compound_vs_mixture_oxide_myth"],
         "Is a metal oxide a physical mixture or a chemically bonded compound?",
         f"In {formula}, the subscript numbers reflect a fixed chemical ratio.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions metals oxygen, checking units, signs, and Reactions Metals Oxygen conventions.', options=options,
     )
 
 
@@ -215,7 +215,7 @@ def arch_06_iron_filings_bunsen_flame_sparking(rng: random.Random) -> Dict[str, 
         ["surface_area_combustion_confusion"],
         "Think about how many iron atoms can touch oxygen molecules at once.",
         "Powders and thin threads expose a huge surface area to air.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions metals oxygen, checking units, signs, and Reactions Metals Oxygen conventions.', options=options,
     )
 
 
@@ -289,7 +289,7 @@ def arch_09_magnesium_combustion_eye_safety_ultraviolet(rng: random.Random) -> D
         ["magnesium_combustion_safety_omission"],
         "Think about the kind of radiation a blinding white light gives off.",
         "Intense UV/white light can harm the retina of the eye.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions metals oxygen, checking units, signs, and Reactions Metals Oxygen conventions.', options=options,
     )
 
 
@@ -411,7 +411,7 @@ def arch_13_group2_alkaline_earth_oxide_formula_mo(rng: random.Random) -> Dict[s
         ["group2_oxide_subscript_error"],
         "Group 2 metals bond 1:1 with oxygen (MO).",
         f"Use {form} and put a coefficient 2 in front of {sym} and {form}.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions metals oxygen, checking units, signs, and Reactions Metals Oxygen conventions.', options=options,
     )
 
 
@@ -504,7 +504,7 @@ def arch_17_copper_oxide_vs_magnesium_reactivity_contrast(rng: random.Random) ->
         ["copper_unreactive_myth"],
         "Think about the reactivity series of metals.",
         "Copper DOES react when strongly heated, just slowly and calmly because of low reactivity.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions metals oxygen, checking units, signs, and Reactions Metals Oxygen conventions.', options=options,
     )
 
 
@@ -703,7 +703,7 @@ def arch_24_rust_chemical_identity_flaky_iron_oxide(rng: random.Random) -> Dict[
         ["rust_protects_iron_like_aluminium_myth"],
         "Think about the texture of rust flakes: are they airtight or crumbly?",
         "Crumbly flakes fall away and expose fresh metal below.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions metals oxygen, checking units, signs, and Reactions Metals Oxygen conventions.', options=options,
     )
 
 

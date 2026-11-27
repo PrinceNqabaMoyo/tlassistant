@@ -928,8 +928,8 @@ def arch_16_reflection_triangle_x_axis(rng: random.Random, seed: int) -> Dict[st
         ],
         "hints": [
             "In an x-axis reflection, keep the x-coordinate identical and negate the y-coordinate.",
-            f"A' = ({x1}; -{y1}).",
-            f"Full answer: {ans_str}.",
+            'Recall the governing rule, relationship, or classification for reflection triangle x axis and write out the setup step.',
+            'Execute the full calculation or structured reasoning for reflection triangle x axis, checking units, signs, and Transformation Geometry conventions.',
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     }
@@ -989,8 +989,8 @@ def arch_17_reflection_triangle_y_axis(rng: random.Random, seed: int) -> Dict[st
         ],
         "hints": [
             "In a y-axis reflection, negate the x-coordinate and keep the y-coordinate identical.",
-            f"A' = (-{x1}; {y1}).",
-            f"Full answer: {ans_str}.",
+            'Recall the governing rule, relationship, or classification for reflection triangle y axis and write out the setup step.',
+            'Execute the full calculation or structured reasoning for reflection triangle y axis, checking units, signs, and Transformation Geometry conventions.',
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     }
@@ -1050,8 +1050,8 @@ def arch_18_reflection_triangle_line_y_equals_x(rng: random.Random, seed: int) -
         ],
         "hints": [
             "When reflecting across the line y = x, swap x and y for each vertex.",
-            f"A' = ({y1}; {x1}).",
-            f"Full answer: {ans_str}.",
+            'Recall the governing rule, relationship, or classification for reflection triangle line y equals x and write out the setup step.',
+            'Execute the full calculation or structured reasoning for reflection triangle line y equals x, checking units, signs, and Transformation Geometry conventions.',
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     }
@@ -1118,7 +1118,7 @@ def arch_19_reflection_identify_mirror_line(rng: random.Random, seed: int) -> Di
         ],
         "hints": [
             "Check which coordinate changed sign or if the coordinates swapped positions.",
-            f"If y changed sign, it is the x-axis. If x changed sign, it is the y-axis. If swapped, it is y = x.",
+            'Recall the governing rule, relationship, or classification for reflection identify mirror line and write out the setup step.',
             f"The answer is {line_desc}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},

@@ -53,7 +53,7 @@ def generate_17_weighted_combined_mean(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Do not simply average the two percentages because the class sizes are unequal.",
         tier_2=f"Find the total sum of marks: ({n1} × {_fmt(mean1, 1)}) + ({n2} × {_fmt(mean2, 1)}), then divide by {n1 + n2}.",
-        tier_3=f"The combined weighted mean is {_fmt(combined_mean, 2)}%.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -96,7 +96,7 @@ def generate_18_calculating_median_odd_even(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="For an even number of items, locate the two middle values and calculate their average.",
         tier_2=f"The two middle values are {mid1} and {mid2}.",
-        tier_3=f"({mid1} + {mid2}) ÷ 2 = {_fmt(median, 1)}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -177,8 +177,8 @@ def generate_20_outlier_impact_mean_vs_median(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Recalculate the mean by adding the outlier to the total and dividing by 10.",
-        tier_2=f"Old total = {sum(base_scores)}, new total = {sum(new_scores)}. New mean = {_fmt(new_mean, 1)}%.",
-        tier_3=f"The mean increases significantly by {_fmt(diff_mean, 1)}%, while the median is barely changed.",
+        tier_2=f"Evaluate Old total = {sum(base_scores)}, new total = {sum(new_scores)}. New mean carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -258,8 +258,8 @@ def generate_22_missing_value_from_target_mean(r: random.Random) -> Dict[str, An
         options=options,
         explanation=explanation,
         tier_1="Find the total marks required by multiplying the target mean by 5.",
-        tier_2=f"Total required = 5 × {target_mean} = {5 * target_mean}%. Add up the 4 known scores ({sum(scores)}%).",
-        tier_3=f"Subtract the sum of known scores from the total required: {needed}%.",
+        tier_2=f"Evaluate Total required = 5 × {target_mean} carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -340,6 +340,6 @@ def generate_24_linear_transformation_central_tendency(r: random.Random) -> Dict
         explanation=explanation,
         tier_1="When a constant number is added to every value in a dataset, both the mean and median increase by that exact amount.",
         tier_2=f"Add {adjustment}% to the old mean ({_fmt(old_mean, 1)}%) and to the old median ({_fmt(old_median, 1)}%).",
-        tier_3=f"New Mean = {_fmt(new_mean, 1)}%, New Median = {_fmt(new_median, 1)}%.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )

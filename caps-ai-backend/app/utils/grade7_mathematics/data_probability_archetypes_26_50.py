@@ -38,8 +38,8 @@ def arch_26_probability_letter_tiles_word_consonants(rng: random.Random) -> Dict
         "learning_objective_id": "math_g7_pr_26",
         "hints": {
             "tier_1": "11 total letters minus 4 vowels = 7 consonants.",
-            "tier_2": "Fraction: 7 / 11.",
-            "tier_3": "7/11."
+            "tier_2": 'Recall the governing rule, relationship, or classification for probability letter tiles word consonants and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for probability letter tiles word consonants, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["counting_y_as_vowel_in_consonants"],
         "marking_schema": {
@@ -85,7 +85,7 @@ def arch_27_probability_letter_tiles_specific_letter_multiplicity(rng: random.Ra
         "hints": {
             "tier_1": "Count how many times 'T' appears in MATHEMATICS.",
             "tier_2": "T appears 2 times out of 11 total letters.",
-            "tier_3": "2/11."
+            "tier_3": 'Execute the full calculation or structured reasoning for probability letter tiles specific letter multiplicity, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["counting_letter_only_once_ignoring_duplicates"],
         "marking_schema": {
@@ -362,7 +362,7 @@ def arch_33_fair_vs_biased_coin_experiment(rng: random.Random) -> Dict[str, Any]
         "hints": {
             "tier_1": "Is 85 heads out of 100 normal for a fair coin?",
             "tier_2": "No, a fair coin should give around 50 heads.",
-            "tier_3": "Biased coin."
+            "tier_3": 'Execute the full calculation or structured reasoning for fair vs biased coin experiment, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["failing_to_detect_statistical_bias"],
         "marking_schema": {
@@ -452,7 +452,7 @@ def arch_35_two_coins_sample_space_listing_tree(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "First coin can be H or T. Second coin can be H or T.",
             "tier_2": "Combinations: HH, HT, TH, TT.",
-            "tier_3": "4 outcomes."
+            "tier_3": 'Execute the full calculation or structured reasoning for two coins sample space listing tree, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["treating_HT_and_TH_as_identical_in_sample_space"],
         "marking_schema": {
@@ -495,7 +495,7 @@ def arch_36_two_coins_probability_both_heads(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "How many outcomes have two heads? Only 1: (H, H).",
             "tier_2": "1 out of 4 total outcomes.",
-            "tier_3": "1/4."
+            "tier_3": 'Execute the full calculation or structured reasoning for two coins probability both heads, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["assuming_1_in_3_chance_for_two_heads"],
         "marking_schema": {
@@ -581,7 +581,7 @@ def arch_38_two_coins_probability_at_least_one_tail(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "The only outcome without a tail is (H, H).",
             "tier_2": "3 out of 4 outcomes have at least one tail.",
-            "tier_3": "3/4 (75%)."
+            "tier_3": 'Execute the full calculation or structured reasoning for two coins probability at least one tail, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["confusing_at_least_with_exactly"],
         "marking_schema": {
@@ -624,8 +624,8 @@ def arch_39_coin_and_die_combined_sample_space(rng: random.Random) -> Dict[str, 
         "learning_objective_id": "math_g7_pr_39",
         "hints": {
             "tier_1": "Multiply the number of coin sides (2) by die faces (6).",
-            "tier_2": "2 × 6 = 12.",
-            "tier_3": "12 outcomes."
+            "tier_2": 'Recall the governing rule, relationship, or classification for coin and die combined sample space and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for coin and die combined sample space, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["adding_instead_of_multiplying_sample_spaces"],
         "marking_schema": {
@@ -668,7 +668,7 @@ def arch_40_coin_and_die_probability_head_and_even(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Head + 2, Head + 4, Head + 6.",
             "tier_2": "3 favourable outcomes out of 12.",
-            "tier_3": "3/12 = 1/4."
+            "tier_3": 'Execute the full calculation or structured reasoning for coin and die probability head and even, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["wrong_favourable_count_in_compound_event"],
         "marking_schema": {
@@ -720,8 +720,8 @@ def arch_41_two_way_table_transport_survey_probability(rng: random.Random) -> Di
         "learning_objective_id": "math_g7_pr_41",
         "hints": {
             "tier_1": "Look at the 'Total' row under 'Bus'.",
-            "tier_2": "55 out of 100.",
-            "tier_3": "55/100 = 11/20."
+            "tier_2": 'Recall the governing rule, relationship, or classification for two way table transport survey probability and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for two way table transport survey probability, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["reading_single_cell_instead_of_marginal_total"],
         "marking_schema": {
@@ -770,7 +770,7 @@ def arch_42_two_way_table_sports_gender_probability(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Find the intersection cell for Boys and Soccer: 30.",
             "tier_2": "Divide 30 by total 100.",
-            "tier_3": "3/10 or 30%."
+            "tier_3": 'Execute the full calculation or structured reasoning for two way table sports gender probability, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["dividing_by_row_total_instead_of_grand_total"],
         "marking_schema": {
@@ -814,8 +814,8 @@ def arch_43_predicting_frequencies_from_probability(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g7_pr_43",
         "hints": {
             "tier_1": f"Multiply total rolls ({rolls}) by probability (1/2).",
-            "tier_2": f"{rolls} ÷ 2 = {expected_evens}.",
-            "tier_3": f"{expected_evens} times."
+            "tier_2": 'Recall the governing rule, relationship, or classification for predicting frequencies from probability and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for predicting frequencies from probability, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["multiplying_by_wrong_probability_fraction"],
         "marking_schema": {
@@ -865,7 +865,7 @@ def arch_44_predicting_raffle_tickets_winner_probability(rng: random.Random) -> 
         "hints": {
             "tier_1": f"Zanele has {bought} chances out of 200.",
             "tier_2": f"Fraction: {bought} / 200. Simplify.",
-            "tier_3": f"{s_num}/{s_den}."
+            "tier_3": 'Execute the full calculation or structured reasoning for predicting raffle tickets winner probability, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["raffle_probability_fraction_error"],
         "marking_schema": {
@@ -1096,7 +1096,7 @@ def arch_49_common_misconception_forgetting_to_simplify_fraction(rng: random.Ran
         "hints": {
             "tier_1": "Divide both numbers by 4.",
             "tier_2": "4 ÷ 4 = 1, 12 ÷ 4 = 3.",
-            "tier_3": "1/3."
+            "tier_3": 'Execute the full calculation or structured reasoning for common misconception forgetting to simplify fraction, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["forgetting_to_simplify_probability_fraction"],
         "marking_schema": {

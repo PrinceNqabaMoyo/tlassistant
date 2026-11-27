@@ -299,7 +299,7 @@ def arch_01_parallel_house_wiring_independent_appliances(rng: random.Random) -> 
         ["thinking_house_wiring_is_series"],
         "Think about whether lights in different rooms depend on one single wire loop.",
         "Houses use parallel branches so each branch operates independently.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[
             {"id": "mp_1", "desc": "Identify parallel house wiring", "marks": 1, "editable": True},
             {"id": "mp_2", "desc": "Explain independent current paths in other branches", "marks": 1, "editable": True},
@@ -444,7 +444,7 @@ def arch_05_short_circuit_definition_and_unintended_low_resistance_path(rng: ran
         ["thinking_short_circuit_means_short_wire_length"],
         "'Short' refers to bypassing the load via a low-resistance path, not physical cord length.",
         "Unintended low-resistance pathway causing massive current surge.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[
             {"id": "mp_1", "desc": "Identify unintended low-resistance bypass pathway causing excessive current", "marks": 2, "editable": True},
         ],
@@ -525,7 +525,7 @@ def arch_08_house_wiring_plan_design_independent_switches_and_mains(rng: random.
     prompt = (
         f"Refer to the four-room house lighting layout ({', '.join(rooms)}) protected by a **{fuse_a} A** main fuse.\n\n"
         "1. Explain why each room switch (**S1–S4**) must be wired **in series with its own bulb** inside **parallel branches** [2].\n"
-        "2. Explain where the **main switch** and **{fuse_a} A fuse** must be positioned in the circuit so they protect and isolate the entire house [2]."
+        f"2. Explain where the **main switch** and **{fuse_a} A fuse** must be positioned in the circuit so they protect and isolate the entire house [2]."
     )
     correct = f"Each room bulb is on a parallel branch with its switch in series on that branch so rooms switch independently; the main switch and {fuse_a} A fuse sit in the main supply line before branches split."
     sol = (
@@ -578,7 +578,7 @@ def arch_09_main_switch_isolation_before_circuit_maintenance(rng: random.Random)
         ["working_on_live_circuits_myth"],
         "How do you guarantee no voltage reaches any room wire before touching copper?",
         "Turn OFF the Main Switch on the distribution board.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[
             {"id": "mp_1", "desc": "Switch off Main Switch to isolate 230 V live supply", "marks": 2, "editable": True},
         ],
@@ -642,7 +642,7 @@ def arch_11_fuse_definition_thin_low_melting_point_wire(rng: random.Random) -> D
         ["confusing_fuse_and_switch_reset"],
         "Remember what happens physically to the thin wire inside a fuse when excess current flows.",
         "Thin low-melting-point wire melts and breaks the circuit when current exceeds safe rating.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[
             {"id": "mp_1", "desc": "Identify melting mechanism breaking circuit on overcurrent", "marks": 2, "editable": True},
         ],
@@ -698,7 +698,7 @@ def arch_13_steel_wool_fuse_variable_resistor_current_control(rng: random.Random
     spec = _svg_steel_wool_fuse_rig(rng, n_cells, r_low, i_low_r, "Glowing")
     prompt = (
         f"Refer to the steel-wool fuse investigation powered at **{_fmt(v_tot, 1)} V**. A learner slides the variable resistor from **{_fmt(r_high, 1)} Ω** down to **{_fmt(r_low, 1)} Ω**.\n\n"
-        "1. Calculate how the current changes using $I = \\frac{{V}}{{R}}$ [2].\n"
+        "1. Calculate how the current changes using $I = \\frac{V}{R}$ [2].\n"
         "2. Describe what is observed on the **ammeter**, **torch bulb**, and **steel wool strands** [2]."
     )
     correct = f"Current increases from {_fmt(i_high_r, 2)} A to {_fmt(i_low_r, 1)} A; ammeter reading rises, bulb glows brighter, and steel wool heats red-hot and melts."
@@ -774,7 +774,7 @@ def arch_15_fuse_safety_precautions_heat_resistant_mat_and_screen(rng: random.Ra
         ["ignoring_spark_and_heat_mat_precautions"],
         "How do we protect both the desk surface and learners' eyes from sparks?",
         "Heat-resistant tile/wood block underneath + safety screen.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[
             {"id": "mp_1", "desc": "Heat-resistant surface and protective safety screen", "marks": 2, "editable": True},
         ],
@@ -879,7 +879,7 @@ def arch_18_oversized_fuse_or_nail_bypass_fire_hazard(rng: random.Random) -> Dic
         ["replacing_fuse_with_thick_wire_myth"],
         "Think what happens to the house flex wires if the fuse fails to melt during a fault.",
         "Excess current keeps flowing unstopped, overheating cables and starting fires.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[
             {"id": "mp_1", "desc": "Fault current not cut -> cable overheating & fire hazard", "marks": 2, "editable": True},
         ],
@@ -973,7 +973,7 @@ def arch_21_fuse_vs_circuit_breaker_reusability_and_convenience(rng: random.Rand
         ["thinking_fuses_can_be_reset_without_replacement"],
         "Think about what happens after a fault: which device is thrown away vs flipped back on?",
         "Fuses melt and need replacement; circuit breakers can be reset.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[
             {"id": "mp_1", "desc": "Contrast single-use melting fuse vs resettable breaker", "marks": 2, "editable": True},
         ],
@@ -1037,7 +1037,7 @@ def arch_23_electromagnet_principle_in_circuit_breaker(rng: random.Random) -> Di
         ["thinking_electromagnet_strength_is_independent_of_current"],
         "Recall the relationship between current magnitude and electromagnet strength.",
         f"Higher current = stronger magnet -> pulls catch at {trip_a} A.",
-        correct,
+        'Execute the full calculation or structured reasoning for safety electricity, checking units, signs, and Safety Electricity conventions.',
         marking_points=[
             {"id": "mp_1", "desc": "Proportional magnetic strength with current triggering trip", "marks": 2, "editable": True},
         ],

@@ -11,6 +11,7 @@ export default function MathModalityRenderer({
     showDynamicScaffold,
     onToggleScaffold,
     hideStimulusDiagram = false,
+    hideResultBanner = false,
 }) {
     if (!question) return null;
 
@@ -76,6 +77,7 @@ export default function MathModalityRenderer({
                 result={result}
                 busy={isChecking}
                 hideStimulusDiagram={hideStimulusDiagram}
+                hideResultBanner={hideResultBanner}
             />
         </div>
     );

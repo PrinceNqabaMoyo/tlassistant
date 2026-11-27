@@ -48,6 +48,11 @@ export default function UniversalWorkspaceHarness() {
       return true;
     };
 
+    window.__SET_WORKSPACE_RESULT__ = (resObj) => {
+      setResult(resObj);
+      return true;
+    };
+
     window.__TRIGGER_WORKSPACE_HINTS__ = () => {
       const hintBtn = document.querySelector('[data-testid="btn-toggle-hints"]');
       if (hintBtn) {
@@ -83,21 +88,72 @@ export default function UniversalWorkspaceHarness() {
               isGenerating={false}
               isChecking={false}
               result={result}
+              initialProgressionMode={mode}
               forceShowMemo={forceShowMemo}
-              onCheck={async (userAns) => ({
-                score: question.marks || question.total_marks || 6,
-                total: question.marks || question.total_marks || 6,
-                feedback: 'Full marks awarded.',
-                is_correct: true,
-              })}
-              onNext={() => {}}
+              onCheck={async (userAns, hintTelemetry) => {
+                const submittedVal = (userAns && typeof userAns === 'object' && !Array.isArray(userAns))
+                  ? (userAns.answer ?? userAns.value ?? userAns.user_answer ?? userAns.math_input ?? '')
+                  : userAns;
+                const expectedVal = String(question?.correct_answer ?? question?.answer ?? '').trim();
+                const isCorrect = expectedVal ? String(submittedVal).trim() === expectedVal : true;
+                const total = question.marks || question.total_marks || 6;
+                const score = isCorrect ? total : 0;
+                const res = {
+                  score,
+                  total,
+                  feedback: isCorrect ? 'Full marks awarded.' : 'Incorrect attempt. Try again or review hints.',
+                  is_correct: isCorrect,
+                  hint_telemetry: hintTelemetry,
+                };
+                setResult(res);
+                return res;
+              }}
+              onNext={async (nextOpts = {}) => {
+                if (typeof window !== 'undefined' && typeof window.__ON_NEXT_WORKSPACE_QUESTION__ === 'function') {
+                  const nextQ = await window.__ON_NEXT_WORKSPACE_QUESTION__(nextOpts);
+                  if (nextQ) {
+                    setResult(null);
+                    setForceShowMemo(false);
+                    setQuestion(nextQ);
+                    window.__FUNDILE_ACTIVE_QUESTION__ = nextQ;
+                  }
+                  return;
+                }
+                if (nextOpts.subskill) {
+                  try {
+                    const params = new URLSearchParams({
+                      subject,
+                      grade,
+                      topic,
+                      subskill: nextOpts.subskill,
+                      seed: String(nextOpts.seed || Date.now()),
+                    });
+                    if (nextOpts.excludeSeed !== undefined && nextOpts.excludeSeed !== null) {
+                      params.set('exclude_seed', String(nextOpts.excludeSeed));
+                    }
+                    const res = await fetch(`http://127.0.0.1:5001/api/generate?${params.toString()}`);
+                    if (res.ok) {
+                      const data = await res.json();
+                      const nextQ = Array.isArray(data?.questions) ? data.questions[0] : data;
+                      if (nextQ) {
+                        setResult(null);
+                        setForceShowMemo(false);
+                        setQuestion(nextQ);
+                        window.__FUNDILE_ACTIVE_QUESTION__ = nextQ;
+                      }
+                    }
+                  } catch (err) {
+                    console.warn('Harness onNext backend fetch failed:', err?.message || err);
+                  }
+                }
+              }}
               onSelectTopic={() => {}}
               onStartMicroDrill={() => {}}
             />
             {/* Fixed Audit Bar to guarantee pixel & byte-hash uniqueness on every scroll level */}
             <div 
               data-testid="harness-sticky-audit-bar" 
-              className="fixed bottom-0 left-0 right-0 z-50 px-4 py-1.5 bg-slate-900/95 text-slate-200 border-t border-slate-700 font-mono text-[11px] flex items-center justify-between shadow-lg backdrop-blur-xs"
+              className="fixed bottom-0 left-0 right-0 z-50 px-4 py-1.5 bg-slate-900/95 text-slate-200 border-t border-slate-700 font-mono text-[11px] flex items-center justify-between gap-2 overflow-hidden shadow-lg backdrop-blur-xs"
             >
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>

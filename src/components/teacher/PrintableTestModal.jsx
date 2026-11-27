@@ -81,14 +81,21 @@ export default function PrintableTestModal({
     }).join('');
 
     const memoHtml = questions.map((q, idx) => {
-      const scheme = q.marking_scheme || [{ point: 'Correct final calculated value with method', marks: q.marks || 5 }];
-      const schemeRows = scheme.map(mp => `
+      const scheme = q.marking_scheme || q.marking_schema?.marking_points || [{ point: 'Correct final calculated value with method', marks: q.marks || 5, mark_type: 'M/A' }];
+      const schemeRows = scheme.map((mp, pIdx) => `
         <tr>
           <td style="border: 1px solid #cbd5e0; padding: 6px 8px;">${mp.point || mp.desc}</td>
-          <td style="border: 1px solid #cbd5e0; padding: 6px 8px; color: #2b6cb0; font-weight: bold;">✓ (${mp.marks || 1}M/A)</td>
+          <td style="border: 1px solid #cbd5e0; padding: 6px 8px; color: #2b6cb0; font-weight: bold;">✓ [${mp.mark_type || (pIdx === 0 ? 'M' : 'A')}]</td>
           <td style="border: 1px solid #cbd5e0; padding: 6px 8px; text-align: right; font-weight: bold;">${mp.marks || 1}</td>
         </tr>
       `).join('');
+
+      const expectedLine = (q.expected_answer || q.correct_answer)
+        ? `<div style="margin-bottom: 6px; color: #1e3a8a; font-size: 9pt;"><strong>Final Expected Answer:</strong> ${q.expected_answer || q.correct_answer}</div>`
+        : '';
+      const misconceptionLine = (Array.isArray(q.misconception_tags) && q.misconception_tags.length > 0)
+        ? `<div style="margin-top: 6px; font-size: 8.5pt; color: #92400e;"><strong>Diagnostic Misconception Watchlist:</strong> ${q.misconception_tags.join(', ')}</div>`
+        : '';
 
       const correctKeyText = (q.options && q.options.length > 0)
         ? `<div style="margin-bottom: 6px; color: #276749; font-weight: bold; font-size: 9pt;">
@@ -99,11 +106,12 @@ export default function PrintableTestModal({
       return `
         <div style="margin-bottom: 20px; padding: 12px; border: 1px solid #cbd5e0; border-radius: 6px; background: #f7fafc; page-break-inside: avoid;">
           <div style="display: flex; justify-content: space-between; font-weight: bold; color: #2b6cb0; margin-bottom: 8px;">
-            <span>QUESTION ${idx + 1} MEMORANDUM</span>
+            <span>QUESTION ${idx + 1} MEMORANDUM ${q.suggested_duration_mins ? `(~${q.suggested_duration_mins} min)` : ''}</span>
             <span>[${q.marks || 5} marks]</span>
           </div>
           ${correctKeyText}
-          <div style="margin-bottom: 8px;"><strong>Worked Solution:</strong> ${q.solution || 'Follow canonical procedure.'}</div>
+          ${expectedLine}
+          <div style="margin-bottom: 8px; white-space: pre-line;"><strong>Worked Solution:</strong> ${q.worked_solution || q.solution || 'Follow canonical procedure.'}</div>
           <table style="width: 100%; border-collapse: collapse; font-size: 9.5pt; background: #fff;">
             <thead>
               <tr style="background: #edf2f7;">
@@ -116,6 +124,7 @@ export default function PrintableTestModal({
               ${schemeRows}
             </tbody>
           </table>
+          ${misconceptionLine}
         </div>
       `;
     }).join('');
@@ -374,7 +383,7 @@ export default function PrintableTestModal({
                 ))}
               </div>
             ) : (
-              <div className="space-y-6">
+              <div data-testid="printable-memo-section" className="space-y-6">
                 <div className="bg-blue-700 text-white font-bold p-2.5 rounded text-center text-sm uppercase tracking-wide">
                   Teacher Marking Memorandum — Confidential
                 </div>
@@ -382,11 +391,16 @@ export default function PrintableTestModal({
                 {questions.map((q, idx) => (
                   <div key={idx} className="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-3">
                     <div className="flex justify-between font-bold text-blue-800 border-b border-slate-200 pb-1">
-                      <span>QUESTION {idx + 1} MEMORANDUM</span>
+                      <span>QUESTION {idx + 1} MEMORANDUM {q.suggested_duration_mins ? `(~${q.suggested_duration_mins} min)` : ''}</span>
                       <span>[{q.marks || 5} marks]</span>
                     </div>
-                    <div className="text-slate-700">
-                      <strong>Worked Solution:</strong> {q.solution || 'Full canonical algebraic solution.'}
+                    {(q.expected_answer || q.correct_answer) && (
+                      <div className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded px-2.5 py-1.5">
+                        <strong>Expected Answer:</strong> {q.expected_answer || q.correct_answer}
+                      </div>
+                    )}
+                    <div className="text-slate-700 whitespace-pre-line">
+                      <strong>Worked Solution:</strong> {q.worked_solution || q.solution || 'Full canonical algebraic solution.'}
                     </div>
                     <table className="w-full border-collapse text-[11px]">
                       <thead>
@@ -397,15 +411,25 @@ export default function PrintableTestModal({
                         </tr>
                       </thead>
                       <tbody>
-                        {(q.marking_scheme || [{ point: 'Correct method and final substitution', marks: q.marks || 5 }]).map((mp, pIdx) => (
+                        {(q.marking_scheme || q.marking_schema?.marking_points || [{ point: 'Correct method and final substitution', marks: q.marks || 5 }]).map((mp, pIdx) => (
                           <tr key={pIdx} className="bg-white">
                             <td className="border border-slate-300 p-1.5 text-slate-700">{mp.point || mp.desc}</td>
-                            <td className="border border-slate-300 p-1.5 text-blue-700 font-bold">✓ ({mp.marks || 1}M/A)</td>
+                            <td className="border border-slate-300 p-1.5 text-blue-700 font-bold">✓ [{mp.mark_type || (pIdx === 0 ? 'M' : 'A')}]</td>
                             <td className="border border-slate-300 p-1.5 text-right font-bold text-slate-800">{mp.marks || 1}</td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
+                    {Array.isArray(q.misconception_tags) && q.misconception_tags.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[10px]">
+                        <span className="font-bold text-amber-800">Misconception Watchlist:</span>
+                        {q.misconception_tags.map((tag, tIdx) => (
+                          <span key={tIdx} className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-mono">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

@@ -51,7 +51,7 @@ def generate_33_five_number_summary(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="List the 5 key values in order: Minimum, Q1, Median (Q2), Q3, Maximum.",
         tier_2=f"Min is {min_v}%, Q1 is {q1}%, Median is {med}%, Q3 is {q3}%, Max is {max_v}%.",
-        tier_3=f"The five-number summary is Min: {min_v}%; Q1: {q1}%; Median: {med}%; Q3: {q3}%; Max: {max_v}%.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -223,7 +223,7 @@ def generate_37_symmetrical_distribution(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the distance of both whiskers and both box sections.",
-        tier_2="Notice that Median - Q1 = 15% and Q3 - Median = 15%, while both whiskers are 20%.",
+        tier_2="Evaluate Notice that Median - Q1 = 15% and Q3 - Median carefully and check the units.",
         tier_3="Since both sides are balanced, the distribution is symmetrical.",
         r=r,
     )
@@ -266,8 +266,8 @@ def generate_38_outlier_detection_1_5_iqr(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the upper fence using the formula: Upper Fence = Q3 + (1,5 × IQR).",
-        tier_2=f"1,5 × {iqr} = {_fmt(1.5 * iqr, 1)}. Add this to Q3 ({q3}%): {_fmt(fence_upper, 1)}%.",
-        tier_3=f"Since {test_val}% exceeds {_fmt(fence_upper, 1)}%, it is an outlier.",
+        tier_2=f"Evaluate 1,5 × {iqr} carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 

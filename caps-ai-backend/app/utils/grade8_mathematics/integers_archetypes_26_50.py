@@ -43,7 +43,7 @@ def arch_26_subtraction_of_negative_from_negative(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Change -(-b) into +b.",
             "tier_2": f"Expression becomes -{a} + {b}.",
-            "tier_3": f"-{a} + {b} = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for subtraction of negative from negative, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["negative_minus_negative_sign_error"]
     }
@@ -268,7 +268,7 @@ def arch_32_product_of_four_signed_integers(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": "Count the negative signs. An even number (4) gives a positive answer.",
             "tier_2": f"Calculate ({a} × {b}) × ({c} × {d}).",
-            "tier_3": f"{p1} × {p2} = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for product of four signed integers, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["even_count_negative_sign_error"]
     }
@@ -304,7 +304,7 @@ def arch_33_division_negative_by_positive(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Negative divided by positive equals negative.",
             "tier_2": f"Calculate {a} / {b} and add a negative sign.",
-            "tier_3": f"-{a} ÷ {b} = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for division negative by positive, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["division_negative_sign_error"]
     }
@@ -452,7 +452,7 @@ def arch_37_square_of_negative_integer_in_parentheses(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "(-a)² means (-a) multiplied by (-a).",
             "tier_2": "A negative times a negative equals a positive.",
-            "tier_3": f"(-{a})² = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for square of negative integer in parentheses, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["bracketed_negative_square_negative_error"]
     }
@@ -521,7 +521,7 @@ def arch_39_cube_of_negative_integer(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "(-a)³ = (-a) × (-a) × (-a).",
             "tier_2": "An odd power of a negative number stays negative.",
-            "tier_3": f"(-{a})³ = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for cube of negative integer, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["negative_cube_positive_error"]
     }
@@ -553,8 +553,8 @@ def arch_40_fourth_power_of_negative_integer(rng: random.Random) -> Dict[str, An
         "subskill": "40_fourth_power_of_negative_integer",
         "hints": {
             "tier_1": "Even powers of negative numbers are always positive.",
-            "tier_2": f"Calculate {a}⁴.",
-            "tier_3": f"(-{a})⁴ = {ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for fourth power of negative integer and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for fourth power of negative integer, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["even_power_negative_sign_error"]
     }
@@ -589,7 +589,7 @@ def arch_41_cube_root_of_negative_integer(rng: random.Random) -> Dict[str, Any]:
         "subskill": "41_cube_root_of_negative_integer",
         "hints": {
             "tier_1": "What number multiplied by itself three times gives this negative value?",
-            "tier_2": f"Find root: (-{root})³ = {val}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for cube root of negative integer and write out the setup step.',
             "tier_3": f"Cube root of {val} is {ans}."
         },
         "misconception_tags": ["cube_root_negative_non_real_misbelief"]
@@ -699,7 +699,7 @@ def arch_44_difference_of_powers_with_negative_bases(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Evaluate each power separately before subtracting.",
             "tier_2": f"(-{a})³ = {term1} and (-{b})² = {term2}.",
-            "tier_3": f"{term1} - {term2} = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for difference of powers with negative bases, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["power_difference_double_sign_error"]
     }
@@ -831,7 +831,7 @@ def arch_47_distributive_property_over_negative_addition(rng: random.Random) -> 
         "hints": {
             "tier_1": "Multiply the outside factor by each term inside the brackets.",
             "tier_2": f"({a}) × ({b}) = {term1} and ({a}) × ({c}) = {term2}.",
-            "tier_3": f"{term1} + {term2} = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for distributive property over negative addition, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["distributive_sign_multiplication_error"]
     }
@@ -875,7 +875,7 @@ def arch_48_solving_one_step_equation_with_negative_integers(rng: random.Random)
         "hints": {
             "tier_1": "Use the inverse operation to isolate x.",
             "tier_2": "Remember to apply the sign rules when dividing or subtracting.",
-            "tier_3": f"x = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for solving one step equation with negative integers, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["equation_inverse_operation_sign_error"]
     }
@@ -911,8 +911,8 @@ def arch_49_solving_two_step_equation_with_negative_integers(rng: random.Random)
         "subskill": "49_solving_two_step_equation_with_negative_integers",
         "hints": {
             "tier_1": "Subtract the constant term first, then divide by the coefficient of x.",
-            "tier_2": f"{a}x = {rhs_sub}.",
-            "tier_3": f"x = {rhs_sub} ÷ ({a}) = {ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for solving two step equation with negative integers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for solving two step equation with negative integers, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["two_step_equation_transposition_error"]
     }
@@ -949,8 +949,8 @@ def arch_50_two_step_equation_with_brackets_and_negatives(rng: random.Random) ->
         "subskill": "50_two_step_equation_with_brackets_and_negatives",
         "hints": {
             "tier_1": "Either divide both sides by the outside factor, or expand the brackets first.",
-            "tier_2": f"x - {b} = {div_step}.",
-            "tier_3": f"x = {ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for two step equation with brackets and negatives and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for two step equation with brackets and negatives, checking units, signs, and Integers conventions.'
         },
         "misconception_tags": ["bracket_equation_sign_distribution_error"]
     }

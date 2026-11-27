@@ -155,3 +155,33 @@ def generate(
         questions.append(q)
 
     return questions
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['08_comparing_thermal_conductivity_of_different_metals', '09_wax_melting_pin_drop_conduction_experiment', '12_conduction_in_liquids_and_gases_poor_conductors', '15_potassium_permanganate_convection_experiment', '16_smoke_box_chimney_air_convection_demonstration', '17_sea_breeze_daytime_convection_cycle', '18_land_breeze_nighttime_convection_cycle', '20_placement_of_air_conditioners_near_ceiling', '22_hot_water_circulation_in_domestic_pipes', '24_heat_transfer_through_vacuum_from_the_sun', '25_comparing_medium_requirements_conduction_convection_radiation', '28_solar_collector_plates_black_surface_selection', '29_silver_emergency_space_blanket_reflection', '30_thermos_vacuum_flask_conduction_prevention', '31_thermos_vacuum_flask_convection_prevention', '32_thermos_vacuum_flask_radiation_prevention', '33_identifying_heat_transfer_in_boiling_kettle', '34_identifying_heat_transfer_around_a_campfire', '35_identifying_heat_transfer_in_domestic_oven', '36_heat_transfer_in_refrigerator_cooling_coils', '37_car_radiator_cooling_system_heat_loss', '38_greenhouse_effect_trapping_thermal_radiation', '44_traditional_african_thatch_roof_thermal_properties', '45_misconception_cold_is_transferred_not_heat', '46_misconception_temperature_and_heat_are_identical', '47_misconception_sweaters_and_blankets_generate_heat', '48_misconception_radiation_only_occurs_from_nuclear_sources', '50_heat_energy_transfer_comprehensive_diagnostic'])
+_AUTO1_DOMAIN = 'Natural Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

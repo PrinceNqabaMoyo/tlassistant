@@ -415,7 +415,7 @@ def arch_34_perceiving_coloured_objects_under_monochromatic_red_illumination(rng
         "hints": {
             "tier_1": f"Can {target[0]} reflect red light, or does it absorb red light?",
             "tier_2": f"If it reflects red, it looks red. If it absorbs red, it looks black.",
-            "tier_3": f"It will appear {target[1]} because {target[2]}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for perceiving coloured objects under monochromatic red illumination, checking units, signs, and Visible Light conventions.',
         },
         "misconception_tags": ["objects_maintain_white_light_colour_under_monochromatic_light"],
     }
@@ -466,7 +466,7 @@ def arch_35_perceiving_coloured_objects_under_monochromatic_blue_illumination(rn
         "hints": {
             "tier_1": f"Does {target[0]} reflect blue light or absorb blue light?",
             "tier_2": f"If it absorbs blue, no light reflects into the eye (looks black).",
-            "tier_3": f"It appears {target[1]} because {target[2]}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for perceiving coloured objects under monochromatic blue illumination, checking units, signs, and Visible Light conventions.',
         },
         "misconception_tags": ["color_constancy_misconception"],
     }
@@ -515,7 +515,7 @@ def arch_36_perceiving_coloured_objects_under_monochromatic_green_illumination(r
         "hints": {
             "tier_1": f"Can {target[0]} reflect green light, or does it absorb green light?",
             "tier_2": f"If it absorbs green and reflects nothing, it appears black.",
-            "tier_3": f"It appears {target[1]} because {target[2]}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for perceiving coloured objects under monochromatic green illumination, checking units, signs, and Visible Light conventions.',
         },
         "misconception_tags": ["monochromatic_lighting_confusion"],
     }
@@ -564,7 +564,7 @@ def arch_37_function_of_transparent_coloured_optical_filters(rng: random.Random)
         "hints": {
             "tier_1": f"What colour does a {filter_color[0]} let through, and what does it absorb?",
             "tier_2": f"It transmits {filter_color[1]} and absorbs all other colours.",
-            "tier_3": f"Transmits {filter_color[1]} while absorbing {filter_color[2]}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for function of transparent coloured optical filters, checking units, signs, and Visible Light conventions.',
         },
         "misconception_tags": ["filter_adds_color_dye_to_light_misconception"],
     }
@@ -657,7 +657,7 @@ def arch_39_secondary_colours_of_light_cyan_magenta_yellow_formation(rng: random
         "hints": {
             "tier_1": f"What colour does {combo[0]} make in additive light mixing?",
             "tier_2": "R+G=Yellow, R+B=Magenta, G+B=Cyan.",
-            "tier_3": f"{combo[1]}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for secondary colours of light cyan magenta yellow formation, checking units, signs, and Visible Light conventions.',
         },
         "misconception_tags": ["additive_subtractive_mixing_confusion"],
     }
@@ -709,7 +709,7 @@ def arch_40_structure_of_human_eye_cornea_pupil_iris_lens_retina(rng: random.Ran
         "hints": {
             "tier_1": f"What is the optical role of the {part[0]}?",
             "tier_2": f"The {part[0]} is the {part[1][:40]}...",
-            "tier_3": f"The {part[0]} is the {part[1]}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for structure of human eye cornea pupil iris lens retina, checking units, signs, and Visible Light conventions.',
         },
         "misconception_tags": ["eye_organ_function_confusion"],
     }
@@ -1018,9 +1018,9 @@ def arch_48_misconception_colours_exist_as_matter_inside_objects_in_the_dark(rng
     correct_opt = "Colour is not a standalone physical substance; it is a perceptual sensation that requires light wavelengths to be reflected into an eye. In total darkness, zero light wavelengths exist to be reflected, so the object has no visible colour."
     options = [
         correct_opt,
-        "In total darkness, all atoms turn into transparent liquid hydrogen.",
-        "The apple turns permanently green whenever a safe door is locked.",
-        "Redness only exists when sound waves vibrate the fruit's skin.",
+        "In total darkness, all solid atoms in the fruit convert into transparent liquid hydrogen.",
+        "The red apple turns permanently bright green whenever a heavy metal safe door is locked.",
+        "Redness only becomes visible when acoustic sound waves vibrate the outer skin cells of the fruit.",
     ]
     rng.shuffle(options)
     sol = (

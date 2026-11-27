@@ -44,6 +44,9 @@ def arch_01_identify_variable_in_given_expression(rng: random.Random) -> Dict[st
         "marking_schema": [
             {"step": f"Identify the letter representing the variable: {var}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify the letter representing the variable: {var}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{var}",
         "hints": [
             "A variable is a letter symbol that represents an unknown or changing quantity.",
             f"Look for the alphabet letter present alongside numbers in $${expr}$$.",
@@ -73,6 +76,9 @@ def arch_02_identify_constant_term_in_polynomial(rng: random.Random) -> Dict[str
         "marking_schema": [
             {"step": f"Identify the standalone numerical term including sign: {c}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify the standalone numerical term including sign: {c}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c)}",
         "hints": [
             "A constant term is a number whose value never changes and has no variable attached.",
             f"Look at the term at the end that does not contain ${var}$. Remember to include its sign.",
@@ -102,6 +108,9 @@ def arch_03_identify_coefficient_of_linear_term(rng: random.Random) -> Dict[str,
         "marking_schema": [
             {"step": f"Identify the numerical factor multiplying {var}, including its sign: {b}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify the numerical factor multiplying {var}, including its sign: {b}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(b)}",
         "hints": [
             f"The coefficient of a term is the numerical multiplier in front of the variable.",
             f"Find the term containing ${var}$ (not ${var}^2$) and note the number and sign preceding it.",
@@ -132,6 +141,9 @@ def arch_04_identify_coefficient_of_squared_term(rng: random.Random) -> Dict[str
         "marking_schema": [
             {"step": f"Identify the numerical coefficient of {var}^2: {a}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify the numerical coefficient of {var}^2: {a}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(a)}",
         "hints": [
             f"Look at the term with power 2: ${var}^2$.",
             f"If there is just a minus sign in front of ${var}^2$, the coefficient is $-1$. If no number is shown, it is $1$.",
@@ -166,6 +178,9 @@ def arch_05_determine_degree_of_univariate_polynomial(rng: random.Random) -> Dic
         "marking_schema": [
             {"step": f"Identify highest exponent of the variable x: {degree}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify highest exponent of the variable x: {degree}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(degree)}",
         "hints": [
             "The degree of a polynomial in a single variable is the highest exponent (power) of that variable.",
             f"Scan the powers of $x$ in each term: the exponents are {list(range(degree, 0, -1))}.",
@@ -209,6 +224,9 @@ def arch_06_classify_expression_as_monomial_binomial_trinomial(rng: random.Rando
         "marking_schema": [
             {"step": f"Count terms separated by addition/subtraction and classify as {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Count terms separated by addition/subtraction and classify as {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Monomial has 1 term; binomial has 2 terms; trinomial has 3 terms.",
             f"Count the terms in $${expr}$$ separated by plus or minus signs.",
@@ -244,6 +262,9 @@ def arch_07_count_number_of_terms_separated_by_plus_minus(rng: random.Random) ->
         "marking_schema": [
             {"step": f"Count distinct terms separated by + or - operators: {num_terms}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Count distinct terms separated by + or - operators: {num_terms}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(num_terms)}",
         "hints": [
             "Terms are mathematical entities separated by addition (+) or subtraction (-) signs.",
             "Multiplication and division do not separate terms, but + and - outside of brackets do.",
@@ -272,6 +293,10 @@ def arch_08_evaluate_linear_expression_positive_integer_substitution(rng: random
             {"step": f"Substitute x = {x_val}: {m}({x_val}) {sc}", "marks": 1},
             {"step": f"Compute result: {m * x_val} {sc} = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute x = {x_val}: {m}({x_val}) {sc}", "marks": 1},
+            {"step": f"Compute result: {m * x_val} {sc} = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Replace $x$ with ${x_val}$ in the expression.",
             f"Calculate the multiplication first: ${m} \\times {x_val} = {m * x_val}$.",
@@ -300,6 +325,10 @@ def arch_09_evaluate_linear_expression_negative_integer_substitution(rng: random
             {"step": f"Substitute x = {x_val} into expression: {m}({x_val}) {sc}", "marks": 1},
             {"step": f"Calculate {m * x_val} {sc} = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute x = {x_val} into expression: {m}({x_val}) {sc}", "marks": 1},
+            {"step": f"Calculate {m * x_val} {sc} = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Always use brackets when substituting a negative number: ${m}({x_val}) {sc}$.",
             f"Multiply: positive $\\times$ negative is negative: ${m} \\times ({x_val}) = {m * x_val}$.",
@@ -331,6 +360,11 @@ def arch_10_evaluate_quadratic_expression_negative_substitution(rng: random.Rand
             {"step": f"Evaluate power ({x_val})^2 = {x_val**2}", "marks": 1},
             {"step": f"Calculate final total: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute x = {x_val}: {a}({x_val})^2 {sb}({x_val}) {sc}", "marks": 1},
+            {"step": f"Evaluate power ({x_val})^2 = {x_val**2}", "marks": 1},
+            {"step": f"Calculate final total: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Remember that squaring a negative gives a positive: $({x_val})^2 = {x_val**2}$.",
             f"Substitute: ${a}({x_val**2}) {sb}({x_val}) {sc} = {a * (x_val**2)} + ({b * x_val}) {sc}$.",
@@ -362,6 +396,10 @@ def arch_11_evaluate_expression_with_fractional_substitution(rng: random.Random)
             {"step": f"Substitute x = {x_val} into the numerator: {a}({x_val}) {sb} = {target}", "marks": 1},
             {"step": f"Divide numerator by {c}: {target} / {c} = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute x = {x_val} into the numerator: {a}({x_val}) {sb} = {target}", "marks": 1},
+            {"step": f"Divide numerator by {c}: {target} / {c} = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"First substitute $x = {x_val}$ into the numerator: ${a}({x_val}) {sb}$.",
             f"Compute the numerator: ${a * x_val} {sb} = {target}$.",
@@ -394,9 +432,13 @@ def arch_12_verbal_description_to_algebraic_expression_basic(rng: random.Random)
             {"step": f"Represent multiplication by {m} as {m}x", "marks": 1},
             {"step": f"Apply constant operation to obtain {correct_expr}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Represent multiplication by {m} as {m}x", "marks": 1},
+            {"step": f"Apply constant operation to obtain {correct_expr}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{correct_expr}",
         "hints": [
             f"Multiplying a variable $x$ by {m} is written as ${m}x$.",
-            f"Adding or subtracting {c} is placed after the term: {correct_expr}.",
+            'Recall the governing rule, relationship, or classification for verbal description to algebraic expression basic and write out the setup step.',
             f"The final expression is ${correct_expr}$.",
         ],
     }
@@ -427,6 +469,10 @@ def arch_13_verbal_description_to_algebraic_expression_nested_brackets(rng: rand
             {"step": f"Identify that {op.lower()}ing {c} must occur first inside brackets: (x {'+' if op == 'Add' else '-'} {c})", "marks": 1},
             {"step": f"Multiply entire bracket by {m}: {correct_expr}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify that {op.lower()}ing {c} must occur first inside brackets: (x {'+' if op == 'Add' else '-'} {c})", "marks": 1},
+            {"step": f"Multiply entire bracket by {m}: {correct_expr}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{correct_expr}",
         "hints": [
             f"Because the operation states 'and then multiply the result', brackets are mandatory around the first operation.",
             f"The first operation on $x$ is $(x {'+' if op == 'Add' else '-'} {c})$.",
@@ -459,6 +505,11 @@ def arch_14_distinguish_bracketed_product_from_unbracketed_addition(rng: random.
             {"step": f"Evaluate Expression B: {m}({x_val}) + {c} = {val_unbracket}", "marks": 1},
             {"step": f"Compute difference: {val_bracket} - {val_unbracket} = {diff}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Evaluate Expression A: {m}({x_val} + {c}) = {val_bracket}", "marks": 1},
+            {"step": f"Evaluate Expression B: {m}({x_val}) + {c} = {val_unbracket}", "marks": 1},
+            {"step": f"Compute difference: {val_bracket} - {val_unbracket} = {diff}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(diff)}",
         "hints": [
             f"For A: Add inside brackets first: ${x_val} + {c} = {x_val + c}$, then multiply by ${m}$ to get ${val_bracket}$.",
             f"For B: Multiply first: ${m} \\times {x_val} = {m * x_val}$, then add ${c}$ to get ${val_unbracket}$.",
@@ -493,6 +544,10 @@ def arch_15_flow_diagram_to_algebraic_expression_derivation(rng: random.Random) 
             {"step": f"First operation adds {c} inside brackets: (x + {c})", "marks": 1},
             {"step": f"Second operation multiplies by {m}: {ans_expr}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"First operation adds {c} inside brackets: (x + {c})", "marks": 1},
+            {"step": f"Second operation multiplies by {m}: {ans_expr}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_expr}",
         "hints": [
             f"Follow the arrows from left to right: first we add {c} to $x$.",
             f"Since the whole sum is multiplied by {m}, put brackets around $x + {c}$.",
@@ -519,6 +574,9 @@ def arch_16_algebraic_expression_to_flow_diagram_derivation(rng: random.Random) 
         "marking_schema": [
             {"step": f"Recognize order of operations requires multiplication before subtraction: multiply by {m}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Recognize order of operations requires multiplication before subtraction: multiply by {m}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"multiply by {m}"}",
         "hints": [
             "According to the order of operations (BODMAS), multiplication precedes subtraction when there are no brackets.",
             f"In ${expr}$, $x$ is multiplied by ${m}$ before ${c}$ is subtracted.",
@@ -559,6 +617,11 @@ def arch_17_substitute_into_geometric_perimeter_formula(rng: random.Random) -> D
             {"step": f"Calculate breadth when x = {x_val}: {x_val} + {d} = {wid_val}", "marks": 1},
             {"step": f"Calculate perimeter P = 2(length + breadth) = 2({len_val} + {wid_val}) = {perimeter}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate length when x = {x_val}: {a}({x_val}) + {b} = {len_val}", "marks": 1},
+            {"step": f"Calculate breadth when x = {x_val}: {x_val} + {d} = {wid_val}", "marks": 1},
+            {"step": f"Calculate perimeter P = 2(length + breadth) = 2({len_val} + {wid_val}) = {perimeter}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(perimeter)}",
         "hints": [
             f"First substitute $x = {x_val}$ into length and breadth separately.",
             f"Length $= {len_val}\\text{{ cm}}$ and breadth $= {wid_val}\\text{{ cm}}$.",
@@ -596,6 +659,11 @@ def arch_18_substitute_into_geometric_area_formula(rng: random.Random) -> Dict[s
             {"step": f"Evaluate width: {b}({x_val}) = {b * x_val}", "marks": 1},
             {"step": f"Multiply length and width: {a * x_val} * {b * x_val} = {area}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Evaluate length: {a}({x_val}) = {a * x_val}", "marks": 1},
+            {"step": f"Evaluate width: {b}({x_val}) = {b * x_val}", "marks": 1},
+            {"step": f"Multiply length and width: {a * x_val} * {b * x_val} = {area}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             f"Area of a rectangle is $\\text{{length}} \\times \\text{{width}}$.",
             f"Substitute $x = {x_val}$: length $= {a * x_val}\\text{{ m}}$, width $= {b * x_val}\\text{{ m}}$.",
@@ -630,6 +698,11 @@ def arch_19_identify_and_group_like_terms_single_variable(rng: random.Random) ->
             {"step": f"Combine linear terms: ({b} + {d})x = {total_x}x", "marks": 1},
             {"step": f"State final simplified expression: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Combine squared terms: ({a} + {c})x^2 = {total_x2}x^2", "marks": 1},
+            {"step": f"Combine linear terms: ({b} + {d})x = {total_x}x", "marks": 1},
+            {"step": f"State final simplified expression: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Like terms are terms that contain exactly the same variable raised to the same power.",
             f"Group the $x^2$ terms: ${a}x^2 + {c}x^2 = {total_x2}x^2$.",
@@ -659,6 +732,10 @@ def arch_20_identify_and_group_like_terms_two_variables(rng: random.Random) -> D
             {"step": f"Group x-terms: {a}x + {c}x = {tot_x}x", "marks": 1},
             {"step": f"Group y-terms: {b}y - {d}y = {tot_y}y", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Group x-terms: {a}x + {c}x = {tot_x}x", "marks": 1},
+            {"step": f"Group y-terms: {b}y - {d}y = {tot_y}y", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Combine terms with $x$: ${a}x + {c}x = {tot_x}x$.",
             f"Combine terms with $y$: ${b}y - {d}y = {tot_y}y$.",
@@ -699,6 +776,11 @@ def arch_21_add_polynomials_combining_like_terms(rng: random.Random) -> Dict[str
             {"step": f"Combine x terms: ({b} + {e})x = {tot_b}x", "marks": 1},
             {"step": f"Combine constant terms: {c} + {f} = {tot_c}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Combine x^2 terms: ({a} + {d})x^2 = {tot_a}x^2", "marks": 1},
+            {"step": f"Combine x terms: ({b} + {e})x = {tot_b}x", "marks": 1},
+            {"step": f"Combine constant terms: {c} + {f} = {tot_c}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Remove brackets and group matching degree terms together.",
             f"Add coefficients: $x^2$: {tot_a}, $x$: {tot_b}, constant: {tot_c}.",
@@ -738,6 +820,10 @@ def arch_22_subtract_polynomials_distributing_negative_sign(rng: random.Random) 
             {"step": "Distribute negative sign to every term inside the second bracket", "marks": 1},
             {"step": f"Combine like terms to obtain {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Distribute negative sign to every term inside the second bracket", "marks": 1},
+            {"step": f"Combine like terms to obtain {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Crucial step: Distribute the minus sign through the second bracket, flipping every sign inside.",
             f"Second bracket becomes: $-{d}x^2 {'+' if e < 0 else '-'} {abs(e)}x {'+' if f < 0 else '-'} {abs(f)}$.",
@@ -771,6 +857,9 @@ def arch_23_simplify_polynomial_with_descending_powers_standard_form(rng: random
         "marking_schema": [
             {"step": f"Order terms starting from highest power (x^3) to constant: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Order terms starting from highest power (x^3) to constant: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Standard form arranges terms in descending order of exponents: $x^3$, then $x^2$, then $x$, then the constant.",
             "Make sure each term keeps its original sign as you rearrange them.",
@@ -799,6 +888,10 @@ def arch_24_distributive_law_monomial_times_binomial_positive(rng: random.Random
             {"step": f"Multiply {a} by {b}x = {tot_b}x", "marks": 1},
             {"step": f"Multiply {a} by {c} = {tot_c}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Multiply {a} by {b}x = {tot_b}x", "marks": 1},
+            {"step": f"Multiply {a} by {c} = {tot_c}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Distribute the number outside the brackets to both terms inside: $a(b + c) = a \\times b + a \\times c$.",
             f"Multiply: ${a} \\times {b}x = {tot_b}x$ and ${a} \\times {c} = {tot_c}$.",
@@ -827,6 +920,10 @@ def arch_25_distributive_law_monomial_times_binomial_negative_monomial(rng: rand
             {"step": f"Multiply -{a} by {b}x = {tot_b}x", "marks": 1},
             {"step": f"Multiply -{a} by -{c} = +{tot_c}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Multiply -{a} by {b}x = {tot_b}x", "marks": 1},
+            {"step": f"Multiply -{a} by -{c} = +{tot_c}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Watch out for signs: negative times positive is negative; negative times negative is positive.",
             f"Multiply: $-{a} \\times ({b}x) = {tot_b}x$.",

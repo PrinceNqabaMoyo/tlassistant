@@ -59,7 +59,7 @@ def arch_27_wood_and_aluminium_alternative_materials_coastal_homes(rng: random.R
         ["all_metals_rust_myth"],
         "Does every material suffer from red flaky iron rust?",
         f"Remember only iron/steel forms flaky rust; {mat_name} {reason}.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions metals oxygen, checking units, signs, and Reactions Metals Oxygen conventions.', options=options,
     )
 
 
@@ -169,7 +169,7 @@ def arch_32_sacrificial_protection_scratched_galvanised_iron(rng: random.Random)
         ["galvanizing_sacrificial_protection_error", "sacrificial_metal_reactivity_inversion"],
         "Compare the reactivity of zinc versus iron.",
         "More reactive Zn oxidises ('sacrifices' itself) so Fe does not rust.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions metals oxygen, checking units, signs, and Reactions Metals Oxygen conventions.', options=options,
     )
 
 
@@ -252,7 +252,7 @@ def arch_36_identifying_rust_prevention_method_by_application(rng: random.Random
         rng, "36", "36_identifying_rust_prevention_method_by_application", prompt, correct, sol, 2, "short_answer",
         ["rust_method_application_mismatch"],
         "Consider movement, weathering cost, durability, or hygienic requirement.",
-        f"Match '{scenario}' -> {answer}.",
+        'Recall the governing rule, relationship, or classification for reactions metals oxygen and write out the setup step.',
         correct,
     )
 
@@ -330,7 +330,7 @@ def arch_39_noble_unreactive_metals_gold_platinum_jewelry(rng: random.Random) ->
         ["noble_metals_oxidise_myth"],
         "Consider where gold and platinum sit on the metal reactivity series.",
         "Noble metals are unreactive toward oxygen and water.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions metals oxygen, checking units, signs, and Reactions Metals Oxygen conventions.', options=options,
     )
 
 

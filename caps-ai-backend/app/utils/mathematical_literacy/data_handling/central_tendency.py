@@ -55,7 +55,7 @@ def _gen_data_mean_raw_ungrouped_dataset(r: random.Random) -> Dict[str, Any]:
         s1, s2, s3, r,
         tier_1_hint=f"Add up all {n} numbers: sum = {total_sum}.",
         tier_2_hint=f"Divide the sum by the number of values: {total_sum} ÷ {n}.",
-        tier_3_hint=f"Mean = {_fmt(mean_val)}.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -93,8 +93,8 @@ def _gen_data_mean_frequency_table_weighted(r: random.Random) -> Dict[str, Any]:
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide the total of the f × x column ({sum_fx}) by the total frequency ({sum_f}).",
-        tier_2_hint=f"{sum_fx} ÷ {sum_f} = {_fmt(mean_val)}.",
-        tier_3_hint=f"Mean = {_fmt(mean_val)} children.",
+        tier_2_hint=f"Evaluate {sum_fx} ÷ {sum_f} carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -128,8 +128,8 @@ def _gen_data_median_odd_number_of_values(r: random.Random) -> Dict[str, Any]:
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"First sort the {n} numbers in ascending order from smallest to largest.",
-        tier_2_hint=f"The median is at position ({n} + 1) ÷ 2 = {pos}.",
-        tier_3_hint=f"The {pos}th value in the sorted list is {median_val}.",
+        tier_2_hint=f"Evaluate The median is at position ({n} + 1) ÷ 2 carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -167,7 +167,7 @@ def _gen_data_median_even_number_of_values(r: random.Random) -> Dict[str, Any]:
         s1, s2, s3, r,
         tier_1_hint=f"Sort the numbers from smallest to largest.",
         tier_2_hint=f"Find the two middle numbers at positions {p1} and {p2}: {mid1} and {mid2}.",
-        tier_3_hint=f"Median = ({mid1} + {mid2}) ÷ 2 = {_fmt(median_val)}.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -227,7 +227,7 @@ def _gen_data_mode_unimodal_raw_dataset(r: random.Random) -> Dict[str, Any]:
         s1, s2, s3, r,
         tier_1_hint="Find the number that appears most often in the list.",
         tier_2_hint=f"Count how many times each number appears. {mode_val} appears 3 times.",
-        tier_3_hint=f"Mode = {mode_val}.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -263,7 +263,7 @@ def _gen_data_mode_bimodal_and_no_mode(r: random.Random) -> Dict[str, Any]:
         s1, s2, s3, r,
         tier_1_hint="Count how many times each number appears in the list.",
         tier_2_hint="Check if two numbers tie for highest frequency, or if every number appears only once.",
-        tier_3_hint=f"{ans}.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -305,7 +305,7 @@ def _gen_data_modal_category_qualitative(r: random.Random) -> Dict[str, Any]:
         custom_options=opts,
         tier_1_hint="Can you add colours like 'White + Blue' to find an average? No.",
         tier_2_hint=f"Which colour has the largest number of cars? {modal_color} with {max_c}.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -338,6 +338,6 @@ def _gen_data_mean_reconstructing_missing_test_score(r: random.Random) -> Dict[s
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Find the total points needed for 4 tests: 4 × {target_mean}% = {required_total}%.",
-        tier_2_hint=f"Add the first 3 test scores: {t1} + {t2} + {t3} = {current_sum}%.",
-        tier_3_hint=f"{required_total}% − {current_sum}% = {needed_score}%.",
+        tier_2_hint=f"Evaluate Add the first 3 test scores: {t1} + {t2} + {t3} carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )

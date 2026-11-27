@@ -168,7 +168,7 @@ def _build_question_payload(
     if not tier_2_hint:
         tier_2_hint = f"Apply the appropriate mathematical or spatial formula: e.g. scale factor, integer packing quotient, or dimension conversion."
     if not tier_3_hint:
-        tier_3_hint = f"Perform the exact calculation: evaluate the step to yield {correct_ans}."
+        tier_3_hint = "Evaluate the spatial dimensions, scale ratio, or packing count step by step and verify units."
 
     payload = {
         "question_id": f"mathlit_asm_{subskill}_{uuid.uuid4().hex[:8]}",

@@ -222,7 +222,7 @@ def arch_03_exchange_reaction_ion_swap_concept(rng: random.Random) -> Dict[str, 
         ["neutralisation_is_physical_dilution_myth"],
         "Notice how parts of the two reactants trade places to create two new compounds.",
         "Acid's hydrogen + base's oxygen/hydroxide -> water; Base's metal + acid's non-metal part -> salt.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions acids bases, checking units, signs, and Reactions Acids Bases conventions.', options=options,
     )
 
 
@@ -435,7 +435,7 @@ def arch_10_strength_potency_vs_volume_in_neutralisation(rng: random.Random) -> 
         ["volume_alone_determines_neutralisation_myth"],
         "Think about why concentrated HCl needed fewer drops than weak lemon juice.",
         "Both concentration (strength) and volume added control whether H+ matches OH-.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions acids bases, checking units, signs, and Reactions Acids Bases conventions.', options=options,
     )
 
 

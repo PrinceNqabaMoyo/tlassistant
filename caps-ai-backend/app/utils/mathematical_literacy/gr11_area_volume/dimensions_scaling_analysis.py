@@ -53,8 +53,8 @@ def generate_subskill_45(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate initial perimeter and area, then calculate the new values with length doubled.",
-        tier_2=f"Old: P = {old_p} m, A = {old_a} m². New: P = {new_p} m, A = {new_a} m².",
-        tier_3=f"Conclusion: {correct_ans}.",
+        tier_2=f"Evaluate Old: P = {old_p} m, A = {old_a} m². New: P = {new_p} m, A carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -98,8 +98,8 @@ def generate_subskill_46(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="When all 2D dimensions are scaled by factor k, area increases by k² = 2² = 4.",
-        tier_2=f"Old area = {old_area}. New area = {2*l} × {2*w} = {new_area}. Factor = {new_area} ÷ {old_area}.",
-        tier_3=f"Factor is 4 (quadrupled): {correct_ans}.",
+        tier_2=f"Evaluate Old area = {old_area}. New area = {2*l} × {2*w} = {new_area}. Factor carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -143,8 +143,8 @@ def generate_subskill_47(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="When all three dimensions of a 3D solid double, the volume increases by 2³ = 8 times.",
-        tier_2=f"Old = 3 × 2 × 2 = {old_vol} m³. New = 6 × 4 × 4 = {new_vol} m³. Ratio = {new_vol} ÷ {old_vol}.",
-        tier_3=f"Factor is 8: {correct_ans}.",
+        tier_2=f"Evaluate Old = 3 × 2 × 2 = {old_vol} m³. New = 6 × 4 × 4 = {new_vol} m³. Ratio carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -187,8 +187,8 @@ def generate_subskill_48(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Radius is squared in the formula V = πr²h. Scaling radius by 2 gives 2² = 4 times the volume.",
-        tier_2="Tank A volume factor = 4. Tank B volume factor = 2.",
-        tier_3=f"Correct answer: {correct_ans}.",
+        tier_2="Evaluate Tank A volume factor = 4. Tank B volume factor carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -232,8 +232,8 @@ def generate_subskill_49(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide surface area by volume for each tank. Lower ratio = better heat retention.",
-        tier_2="Tank 1 = 6 ÷ 1 = 6. Tank 2 = 24 ÷ 8 = 3.",
-        tier_3=f"Result: {correct_ans}.",
+        tier_2="Evaluate Tank 1 = 6 ÷ 1 = 6. Tank 2 = 24 ÷ 8 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -286,8 +286,8 @@ def generate_subskill_50(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide price by litres to find rate per litre for each bottle.",
-        tier_2=f"A = {p_500ml} ÷ 0,5 = R {rate_a:.2f}. B = {p_2l} ÷ 2 = R {rate_b:.2f}. C = {p_5l} ÷ 5 = R {rate_c:.2f}.",
-        tier_3=f"Conclusion: {correct_ans}.",
+        tier_2=f"Evaluate A = {p_500ml} ÷ 0,5 = R {rate_a:.2f}. B = {p_2l} ÷ 2 = R {rate_b:.2f}. C = {p_5l} ÷ 5 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -342,8 +342,8 @@ def generate_subskill_51(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate trench volume (l × w × d), multiply by 1,20 for soil bulking, then divide by truck capacity and round up.",
-        tier_2=f"In-situ = {in_situ_vol} m³. Loose = {in_situ_vol} × 1,20 = {loose_vol} m³. Truck loads = {loose_vol} ÷ {truck_capacity_m3}.",
-        tier_3=f"Result: {correct_ans}.",
+        tier_2=f"Evaluate In-situ = {in_situ_vol} m³. Loose = {in_situ_vol} × 1,20 = {loose_vol} m³. Truck loads carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -412,7 +412,7 @@ def generate_subskill_52(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add up the four itemized budget categories: tiles + skirting + paint + labour.",
-        tier_2=f"Materials = R {cost_tiles + cost_skirting + cost_paint:.2f}. Labour = R {cost_labour:.2f}.",
-        tier_3=f"Grand Total Budget = {correct_ans}.",
+        tier_2=f"Evaluate Materials = R {cost_tiles + cost_skirting + cost_paint:.2f}. Labour carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

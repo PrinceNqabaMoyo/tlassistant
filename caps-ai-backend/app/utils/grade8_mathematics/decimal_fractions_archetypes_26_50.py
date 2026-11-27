@@ -42,10 +42,13 @@ def arch_26_addition_of_decimals_same_decimal_places(rng: random.Random) -> Dict
         "marking_schema": [
             f"Align decimal commas and add: {ans_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Align decimal commas and add: {ans_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Align the decimal commas vertically before adding.",
             f"Add the hundredths, tenths, and whole numbers: {a_str} + {b_str}.",
-            f"Sum = {ans_str}.",
+            'Execute the full calculation or structured reasoning for addition of decimals same decimal places, checking units, signs, and Decimal Fractions conventions.',
         ],
         "misconception_tags": ["decimal_addition_column_misalignment"],
         "diagram_spec": None,
@@ -78,6 +81,9 @@ def arch_27_addition_of_decimals_different_decimal_places(rng: random.Random) ->
         "marking_schema": [
             f"Add with place value alignment: {ans_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add with place value alignment: {ans_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Add trailing zeros so all terms have three decimal places (thousandths).",
             f"Align columns: {a_str}00 + {b_str}0 + {c_str}.",
@@ -112,6 +118,9 @@ def arch_28_subtraction_of_decimals_same_decimal_places(rng: random.Random) -> D
         "marking_schema": [
             f"Subtract aligned decimals: {diff_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract aligned decimals: {diff_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{diff_str}",
         "hints": [
             "Keep decimal commas aligned in vertical columns.",
             f"Subtract hundredths, tenths, units, and tens: {a_str} - {b_str}.",
@@ -145,6 +154,9 @@ def arch_29_subtraction_of_decimals_borrowing_across_zero(rng: random.Random) ->
         "marking_schema": [
             f"Write whole number as {whole},000 and subtract: {diff_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Write whole number as {whole},000 and subtract: {diff_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{diff_str}",
         "hints": [
             f"Write {whole} as a decimal with three zeros: {whole},000.",
             f"Borrow across the zero digits: ${whole},000 - {sub_str}$.",
@@ -178,6 +190,10 @@ def arch_30_combined_addition_and_subtraction_with_parentheses(rng: random.Rando
             f"Calculate bracket first: {_fmt_sa(bracket_sum, 2)} [1M]",
             f"Subtract: {_fmt_sa(ans, 2)} [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate bracket first: {_fmt_sa(bracket_sum, 2)} [1M]",
+            f"Subtract: {_fmt_sa(ans, 2)} [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{_fmt_sa(ans, 2)}",
         "hints": [
             f"First perform the addition inside brackets: {_fmt_sa(p1, 2)} + {_fmt_sa(p2, 2)} = {_fmt_sa(bracket_sum, 2)}.",
             f"Now subtract from {_fmt_sa(start, 2)}: {_fmt_sa(start, 2)} - {_fmt_sa(bracket_sum, 2)}.",
@@ -212,6 +228,9 @@ def arch_31_multiplication_of_decimal_by_power_of_ten(rng: random.Random) -> Dic
         "marking_schema": [
             f"Shift comma {shifts} place(s) right: {ans_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Shift comma {shifts} place(s) right: {ans_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Multiplying by {pow_ten} shifts the decimal comma {shifts} place(s) to the right.",
             f"Move the comma {shifts} position(s) right in {val_str}.",
@@ -246,6 +265,9 @@ def arch_32_division_of_decimal_by_power_of_ten(rng: random.Random) -> Dict[str,
         "marking_schema": [
             f"Shift comma {shifts} place(s) left: {ans_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Shift comma {shifts} place(s) left: {ans_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Dividing by {pow_ten} shifts the decimal comma {shifts} place(s) to the left.",
             f"Move the comma {shifts} place(s) left in {val_str}.",
@@ -276,6 +298,9 @@ def arch_33_multiplication_of_decimal_by_single_digit_whole_number(rng: random.R
         "marking_schema": [
             f"Multiply and place 2 decimal places: {_fmt_sa(ans, 2)} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply and place 2 decimal places: {_fmt_sa(ans, 2)} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{_fmt_sa(ans, 2)}",
         "hints": [
             f"Ignore the decimal comma and multiply: {int(val * 100)} * {multiplier} = {int(ans * 100)}.",
             "Count two decimal places from the right.",
@@ -307,6 +332,10 @@ def arch_34_multiplication_of_decimal_by_two_digit_whole_number(rng: random.Rand
             f"Long multiplication: {int(val * 100)} * {factor} = {int(ans * 100)} [1M]",
             f"Insert decimal comma: {_fmt_sa(ans, 2)} [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Long multiplication: {int(val * 100)} * {factor} = {int(ans * 100)} [1M]",
+            f"Insert decimal comma: {_fmt_sa(ans, 2)} [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{_fmt_sa(ans, 2)}",
         "hints": [
             f"Multiply whole numbers first: {int(val * 100)} * {factor}.",
             "Place the decimal comma so there are 2 decimal places in the answer.",
@@ -341,6 +370,9 @@ def arch_35_multiplication_of_two_decimal_fractions(rng: random.Random) -> Dict[
         "marking_schema": [
             f"Count decimal places and multiply: {ans_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Count decimal places and multiply: {ans_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Count total decimal places: {a_str} has {len(a_str.split(',')[1])} and {b_str} has {len(b_str.split(',')[1])}.",
             f"Multiply non-decimal values and position {len(a_str.split(',')[1]) + len(b_str.split(',')[1])} decimal places.",
@@ -372,6 +404,9 @@ def arch_36_squaring_a_decimal_fraction(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Square decimal: ({base_str})^2 = {ans_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Square decimal: ({base_str})^2 = {ans_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Squaring means multiplying the number by itself: ${base_str} \\times {base_str}$.",
             "The number of decimal places doubles in the square.",
@@ -403,10 +438,13 @@ def arch_37_cubing_a_decimal_fraction(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Cube decimal: ({base_str})^3 = {ans_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Cube decimal: ({base_str})^3 = {ans_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"$({base_str})^3 = {base_str} \\times {base_str} \\times {base_str}$.",
             "The answer must have 3 times the number of decimal places as the base.",
-            f"Value = {ans_str}.",
+            'Execute the full calculation or structured reasoning for cubing a decimal fraction, checking units, signs, and Decimal Fractions conventions.',
         ],
         "misconception_tags": ["decimal_power_places_confusion"],
         "diagram_spec": None,
@@ -445,10 +483,13 @@ def arch_38_square_root_of_decimal_fraction(rng: random.Random) -> Dict[str, Any
         "marking_schema": [
             f"Calculate square root: {root_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate square root: {root_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{root_str}",
         "hints": [
             f"Convert to a common fraction: $\\sqrt{{{val_str}}} = \\sqrt{{\\frac{{{int(val * 100)}}}{{100}}}}$.",
-            f"$\\frac{{\\sqrt{{{int(val * 100)}}}}}{{\\sqrt{{100}}}} = \\frac{{{int(root * 10)}}}{{10}} = {root_str}$.",
-            f"Result = {root_str}.",
+            'Recall the governing rule, relationship, or classification for square root of decimal fraction and write out the setup step.',
+            'Execute the full calculation or structured reasoning for square root of decimal fraction, checking units, signs, and Decimal Fractions conventions.',
         ],
         "misconception_tags": ["square_root_decimal_places_halving_error"],
         "diagram_spec": None,
@@ -482,10 +523,13 @@ def arch_39_cube_root_of_decimal_fraction(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Calculate cube root: {root_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate cube root: {root_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{root_str}",
         "hints": [
             f"Write as fraction: $\\sqrt[3]{{{val_str}}} = \\sqrt[3]{{\\frac{{{num}}}{{1000}}}}$.",
-            f"$\\frac{{\\sqrt[3]{{{num}}}}}{{\\sqrt[3]{{1000}}}} = \\frac{{{int(c_root * 10)}}}{{10}} = {root_str}$.",
-            f"Result = {root_str}.",
+            'Recall the governing rule, relationship, or classification for cube root of decimal fraction and write out the setup step.',
+            'Execute the full calculation or structured reasoning for cube root of decimal fraction, checking units, signs, and Decimal Fractions conventions.',
         ],
         "misconception_tags": ["cube_root_decimal_places_third_rule_error"],
         "diagram_spec": None,
@@ -513,9 +557,12 @@ def arch_40_division_of_decimal_by_single_digit_whole_number(rng: random.Random)
         "marking_schema": [
             f"Short division: {_fmt_sa(dividend, 2)} / {divisor} = {_fmt_sa(ans, 2)} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Short division: {_fmt_sa(dividend, 2)} / {divisor} = {_fmt_sa(ans, 2)} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{_fmt_sa(ans, 2)}",
         "hints": [
             f"Divide as with whole numbers, keeping the decimal comma directly above: ${int(dividend * 100)} \\div {divisor} = {ans_int}$.",
-            f"Put the comma two places from the right: {_fmt_sa(ans, 2)}.",
+            'Recall the governing rule, relationship, or classification for division of decimal by single digit whole number and write out the setup step.',
             f"Quotient = {_fmt_sa(ans, 2)}.",
         ],
         "misconception_tags": ["decimal_short_division_comma_slip"],
@@ -554,6 +601,10 @@ def arch_41_division_of_decimal_by_decimal_divisor(rng: random.Random) -> Dict[s
             f"Multiply dividend and divisor by power of 10 to make divisor a whole number [1M]",
             f"Perform division: {ans_str} [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply dividend and divisor by power of 10 to make divisor a whole number [1M]",
+            f"Perform division: {ans_str} [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Multiply both numbers by 10, 100, or 1000 so the divisor becomes a whole number.",
             f"$\\frac{{{a_str}}}{{{b_str}}} = \\frac{{{a_str} \\times 100}}{{{b_str} \\times 100}}$.",
@@ -587,6 +638,10 @@ def arch_42_order_of_operations_bodmas_with_decimals(rng: random.Random) -> Dict
             f"Perform multiplication first: {_fmt_sa(b, 1)} * {_fmt_sa(c, 1)} = {_fmt_sa(prod, 2)} [1M]",
             f"Perform addition: {_fmt_sa(ans, 2)} [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Perform multiplication first: {_fmt_sa(b, 1)} * {_fmt_sa(c, 1)} = {_fmt_sa(prod, 2)} [1M]",
+            f"Perform addition: {_fmt_sa(ans, 2)} [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{_fmt_sa(ans, 2)}",
         "hints": [
             "According to BODMAS, multiplication must be done before addition.",
             f"Multiply: ${_fmt_sa(b, 1)} \\times {_fmt_sa(c, 1)} = {_fmt_sa(prod, 2)}$.",
@@ -620,6 +675,10 @@ def arch_43_real_world_money_shopping_budget_and_change(rng: random.Random) -> D
             f"Calculate total cost: R{_fmt_sa(cost1, 2)} + R{_fmt_sa(cost2, 2)} = R{_fmt_sa(total_cost, 2)} [1M]",
             f"Calculate change: R{int(tendered)} - R{_fmt_sa(total_cost, 2)} = R{_fmt_sa(change, 2)} [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate total cost: R{_fmt_sa(cost1, 2)} + R{_fmt_sa(cost2, 2)} = R{_fmt_sa(total_cost, 2)} [1M]",
+            f"Calculate change: R{int(tendered)} - R{_fmt_sa(total_cost, 2)} = R{_fmt_sa(change, 2)} [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R{_fmt_sa(change, 2)}"}",
         "hints": [
             f"Find the total cost: $\\text{{R}}{_fmt_sa(cost1, 2)} + \\text{{R}}{_fmt_sa(cost2, 2)} = \\text{{R}}{_fmt_sa(total_cost, 2)}$.",
             f"Subtract from R{int(tendered)}: $\\text{{R}}{int(tendered)} - \\text{{R}}{_fmt_sa(total_cost, 2)}$.",
@@ -655,6 +714,9 @@ def arch_44_real_world_unit_pricing_best_buy_comparison(rng: random.Random) -> D
         "marking_schema": [
             f"Divide cost by mass: R{_fmt_sa(cost_a, 2)} / {_fmt_sa(mass_a, 1)} = R{_fmt_sa(unit_a, 2)}/kg (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide cost by mass: R{_fmt_sa(cost_a, 2)} / {_fmt_sa(mass_a, 1)} = R{_fmt_sa(unit_a, 2)}/kg (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R{_fmt_sa(unit_a, 2)}/kg"}",
         "hints": [
             f"Divide the total cost of Brand A by its mass: $\\text{{R}}{_fmt_sa(cost_a, 2)} \\div {_fmt_sa(mass_a, 1)}$.",
             f"Brand A rate: R{_fmt_sa(unit_a, 2)} per kg.",
@@ -683,6 +745,9 @@ def arch_45_real_world_metric_length_conversion_decimals(rng: random.Random) -> 
         "marking_schema": [
             f"Divide by 1000: {mm} / 1000 = {_fmt_sa(m_val, 3)} m (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide by 1000: {mm} / 1000 = {_fmt_sa(m_val, 3)} m (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{_fmt_sa(m_val, 3)} m"}",
         "hints": [
             "There are 1 000 millimeters in 1 meter.",
             f"Divide by 1 000: ${mm} \\div 1\\,000$.",
@@ -711,6 +776,9 @@ def arch_46_real_world_metric_mass_conversion_decimals(rng: random.Random) -> Di
         "marking_schema": [
             f"Divide by 1000: {grams} / 1000 = {_fmt_sa(kg_val, 3)} kg (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide by 1000: {grams} / 1000 = {_fmt_sa(kg_val, 3)} kg (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{_fmt_sa(kg_val, 3)} kg"}",
         "hints": [
             "1 kg = 1 000 g.",
             f"Divide grams by 1 000: ${grams} \\div 1\\,000$.",
@@ -739,6 +807,9 @@ def arch_47_real_world_metric_capacity_conversion_decimals(rng: random.Random) -
         "marking_schema": [
             f"Divide by 1000: {ml} / 1000 = {_fmt_sa(litres, 3)} L (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide by 1000: {ml} / 1000 = {_fmt_sa(litres, 3)} L (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{_fmt_sa(litres, 3)} L"}",
         "hints": [
             "1 litre = 1 000 millilitres.",
             f"Divide by 1 000: ${ml} \\div 1\\,000$.",
@@ -770,6 +841,9 @@ def arch_48_geometry_perimeter_of_polygon_with_decimal_dimensions(rng: random.Ra
         "marking_schema": [
             f"Add all 3 side lengths: {_fmt_sa(s1, 1)} + {_fmt_sa(s2, 1)} + {_fmt_sa(s3, 1)} = {_fmt_sa(perim, 1)} cm (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add all 3 side lengths: {_fmt_sa(s1, 1)} + {_fmt_sa(s2, 1)} + {_fmt_sa(s3, 1)} = {_fmt_sa(perim, 1)} cm (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{_fmt_sa(perim, 1)} cm"}",
         "hints": [
             "The perimeter of a polygon is the total distance around its outer boundary.",
             f"Add side lengths: ${_fmt_sa(s1, 1)} + {_fmt_sa(s2, 1)} + {_fmt_sa(s3, 1)}$.",
@@ -800,6 +874,9 @@ def arch_49_geometry_area_of_rectangle_with_decimal_dimensions(rng: random.Rando
         "marking_schema": [
             f"Multiply length * width: {_fmt_sa(length, 1)} * {_fmt_sa(width, 1)} = {_fmt_sa(area, 2)} m^2 (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply length * width: {_fmt_sa(length, 1)} * {_fmt_sa(width, 1)} = {_fmt_sa(area, 2)} m^2 (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{_fmt_sa(area, 2)} m^2"}",
         "hints": [
             "Area of a rectangle = length * width.",
             f"Multiply ${_fmt_sa(length, 1)} \\times {_fmt_sa(width, 1)}$.",
@@ -831,6 +908,10 @@ def arch_50_real_world_fuel_consumption_rate_calculation(rng: random.Random) -> 
             f"Calculate hundreds of km: {dist_km} / 100 = {dist_km // 100} [1M]",
             f"Multiply by rate: ({dist_km}/100) * {_fmt_sa(fuel_rate, 1)} = {_fmt_sa(total_fuel, 2)} litres [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate hundreds of km: {dist_km} / 100 = {dist_km // 100} [1M]",
+            f"Multiply by rate: ({dist_km}/100) * {_fmt_sa(fuel_rate, 1)} = {_fmt_sa(total_fuel, 2)} litres [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{_fmt_sa(total_fuel, 2)} litres"}",
         "hints": [
             f"Find how many 100 km intervals there are: ${dist_km} \\div 100 = {_fmt_sa(dist_km / 100.0, 1)}$.",
             f"Multiply by the consumption rate per 100 km: ${_fmt_sa(dist_km / 100.0, 1)} \\times {_fmt_sa(fuel_rate, 1)}$.",

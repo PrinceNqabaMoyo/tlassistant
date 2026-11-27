@@ -49,7 +49,7 @@ def arch_26_financial_plan_five_core_statements_overview(rng: random.Random) -> 
         hints={
             "tier_1": "Think about what shows capital needed, monthly cash survival, profit, break-even, and net worth.",
             "tier_2": "Capital budget, cash flow projection, income statement, break-even analysis, balance sheet.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["omitting_cash_flow_and_break_even_from_financial_projections"],
     )
@@ -91,7 +91,7 @@ def arch_27_startup_capital_vs_operating_working_capital_calc(rng: random.Random
         hints={
             "tier_1": "Multiply monthly operating costs by 3 months first, then add equipment and opening stock.",
             "tier_2": f"{_fmt_r(equip)} + {_fmt_r(init_stock)} + ({months_reserve} x {_fmt_r(monthly_opex)}).",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Working capital reserve {_fmt_r(working_cap)}", "marks": 2, "editable": True},
@@ -148,7 +148,7 @@ def arch_28_fixed_vs_variable_costs_classification_table(rng: random.Random) -> 
         hints={
             "tier_1": "Fixed Costs stay constant even when 0 units are made; Variable Costs rise and fall directly with units made.",
             "tier_2": "Write exact labels: Fixed Cost or Variable Cost.",
-            "tier_3": sample,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Classifies as {chosen[i][1]}", "marks": 1, "editable": True}
@@ -185,7 +185,7 @@ def arch_29_semi_variable_and_stepped_fixed_costs_concept(rng: random.Random) ->
         hints={
             "tier_1": "Look at the word combining both Fixed + Variable.",
             "tier_2": "Semi-variable (mixed) cost = fixed component + usage component.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["forcing_utility_tariffs_into_pure_fixed_or_pure_variable"],
     )
@@ -222,7 +222,7 @@ def arch_30_total_cost_tc_linear_equation_calculation(rng: random.Random) -> Dic
         hints={
             "tier_1": "Multiply Variable Cost per unit by quantity produced, then add Fixed Costs.",
             "tier_2": f"({qty} x {_fmt_r(vc_unit)}) + {_fmt_r(fc)}.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total Variable Cost {_fmt_r(total_vc)}", "marks": 1, "editable": True},
@@ -268,8 +268,8 @@ def arch_31_contribution_margin_per_unit_and_ratio(rng: random.Random) -> Dict[s
         marks=4,
         hints={
             "tier_1": "Contribution = Selling Price - Variable Cost; divide by Selling Price x 100 for ratio.",
-            "tier_2": f"{sp} - {vc} = {cm}; ({cm}/{sp}) x 100 = {cm_ratio}%.",
-            "tier_3": expected,
+            "tier_2": f"Evaluate Evaluate {sp} - {vc} carefully and verify the Rand amount.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Contribution Margin {_fmt_r(cm)}", "marks": 1, "editable": True},
@@ -316,8 +316,8 @@ def arch_32_breakeven_point_units_formula_calculation(rng: random.Random) -> Dic
         marks=4,
         hints={
             "tier_1": "BEP = Fixed Costs / (Selling Price - Variable Cost).",
-            "tier_2": f"Divide {_fmt_r(fc)} by ({_fmt_r(sp)} - {_fmt_r(vc)}) = {_fmt_r(cm)}.",
-            "tier_3": expected,
+            "tier_2": f"Evaluate Divide {_fmt_r(fc)} by ({_fmt_r(sp)} - {_fmt_r(vc)}) carefully and verify the Rand amount.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Correct BEP formula", "marks": 1, "editable": True},
@@ -357,8 +357,8 @@ def arch_33_breakeven_point_rand_turnover_value_calculation(rng: random.Random) 
         marks=4,
         hints={
             "tier_1": "Find Break-Even units first, then multiply by Selling Price per unit.",
-            "tier_2": f"BEP units = {fc} / {cm} = {bep_units}; Rand BEP = {bep_units} x {_fmt_r(sp)}.",
-            "tier_3": expected,
+            "tier_2": f"Evaluate Evaluate BEP units = {fc} / {cm} carefully and verify the Rand amount.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"BEP units = {bep_units}", "marks": 2, "editable": True},
@@ -385,7 +385,7 @@ def arch_34_breakeven_graph_interpretation_tr_tc_fc_svg(rng: random.Random) -> D
     tc_end_y = int(round(220 - 175 * (max_tc / max_tr)))
     profit_at_max = max_tr - max_tc
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 275" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 275" width="100%">'
         '<rect x="0" y="0" width="640" height="275" fill="#f8fafc" rx="10"/>'
         f'<text x="320" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Break-Even Chart: {_esc(sc["business"])} (SP {_fmt_r(sp)}, VC {_fmt_r(vc)}, FC {_fmt_r(fc)})</text>'
         '<polygon points="100,220 330,132 100,' + str(fc_y) + '" fill="#fee2e2" opacity="0.65"/>'
@@ -439,8 +439,8 @@ def arch_34_breakeven_graph_interpretation_tr_tc_fc_svg(rng: random.Random) -> D
         marks=5,
         hints={
             "tier_1": "Read the blue intersection dot for BEP, then compute TR - TC at full capacity.",
-            "tier_2": f"BEP = ({bep_u} units, {_fmt_r(bep_r)}); Profit = ({max_u} x {sp}) - ({fc} + {max_u} x {vc}).",
-            "tier_3": expected,
+            "tier_2": f"Evaluate Evaluate BEP carefully and verify the Rand amount.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Reads BEP {bep_u} units & {_fmt_r(bep_r)}", "marks": 2, "editable": True},
@@ -485,7 +485,7 @@ def arch_35_margin_of_safety_units_and_rand_calculation(rng: random.Random) -> D
         hints={
             "tier_1": "Margin of Safety = Budgeted Sales - Break-Even Sales.",
             "tier_2": f"({budget_u} - {bep_u}) units x {_fmt_r(sp)}.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Margin of Safety = {mos_u} units", "marks": 2, "editable": True},
@@ -530,7 +530,7 @@ def arch_36_target_profit_required_sales_volume_calculation(rng: random.Random) 
         hints={
             "tier_1": "Add Fixed Costs + Target Profit together first, then divide by Contribution Margin per unit.",
             "tier_2": f"({fc} + {target_profit}) / ({sp} - {vc}).",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Contribution margin {_fmt_r(cm)}", "marks": 1, "editable": True},
@@ -575,8 +575,8 @@ def arch_37_effect_of_price_or_cost_change_on_bep_sensitivity(rng: random.Random
         marks=5,
         hints={
             "tier_1": "Calculate BEP before and after Variable Cost increases; rising VC shrinks contribution margin.",
-            "tier_2": f"Old BEP = {fc} / {old_cm}; New BEP = {fc} / {new_cm}.",
-            "tier_3": expected,
+            "tier_2": f"Evaluate Evaluate Old BEP carefully and verify the Rand amount.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Old BEP = {old_bep} units", "marks": 2, "editable": True},
@@ -616,7 +616,7 @@ def arch_38_cost_price_selling_price_and_markup_percentage_calc(rng: random.Rand
         hints={
             "tier_1": "Divide (Selling Price - Cost Price) by Cost Price, then multiply by 100.",
             "tier_2": f"(({sp} - {cp}) / {cp}) x 100.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Uses Cost Price in denominator", "marks": 1, "editable": True},
@@ -655,7 +655,7 @@ def arch_39_calculating_selling_price_from_cost_and_markup_pct(rng: random.Rando
         hints={
             "tier_1": "Multiply Cost Price by (100 + mark-up%) / 100.",
             "tier_2": f"{_fmt_r(cp)} + ({markup}% of {_fmt_r(cp)}).",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Mark-up Rand {_fmt_r(markup_rand)}", "marks": 1, "editable": True},
@@ -691,8 +691,8 @@ def arch_40_calculating_cost_price_backward_from_selling_price(rng: random.Rando
         marks=3,
         hints={
             "tier_1": "Never multiply Selling Price by (1 - markup%). Divide by 1 + (markup%/100).",
-            "tier_2": f"CP = {_fmt_r(sp)} x 100 / {100 + markup}.",
-            "tier_3": expected,
+            "tier_2": "Combine the given amounts carefully and verify the final Rand value.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Divides by {100 + markup}% (multiplies by 100/{100 + markup})", "marks": 1, "editable": True},
@@ -728,7 +728,7 @@ def arch_41_gross_profit_margin_vs_markup_percentage_distinction(rng: random.Ran
         hints={
             "tier_1": "Check the denominator of each percentage formula.",
             "tier_2": "Mark-up denominator = Cost Price; Gross Profit Margin denominator = Sales / Selling Price.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["treating_markup_percentage_and_gross_margin_percentage_as_equal"],
     )
@@ -765,8 +765,8 @@ def arch_42_projected_income_statement_revenue_expenses_profit(rng: random.Rando
         marks=4,
         hints={
             "tier_1": "Sales - Cost of Sales = Gross Profit; Gross Profit - Operating Expenses = Net Profit.",
-            "tier_2": f"GP = {_fmt_r(sales)} - {_fmt_r(cos)}; NP = GP - {_fmt_r(opex)}.",
-            "tier_3": expected,
+            "tier_2": f"Evaluate Evaluate GP carefully and verify the Rand amount.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Gross Profit {_fmt_r(gp)}", "marks": 2, "editable": True},
@@ -804,7 +804,7 @@ def arch_43_net_profit_percentage_on_revenue_calculation(rng: random.Random) -> 
         hints={
             "tier_1": "Net Profit % = (Net Profit / Revenue) x 100.",
             "tier_2": f"({net_profit} / {revenue}) x 100.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Formula Net Profit / Revenue x 100", "marks": 1, "editable": True},
@@ -840,7 +840,7 @@ def arch_44_three_year_cash_flow_projection_purpose_vs_profit(rng: random.Random
         hints={
             "tier_1": "Profit happens on invoice date; cash only arrives when debtors actually pay.",
             "tier_2": "Credit sales create timing gaps between booked profit and bank cash needed to pay bills.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["equating_accounting_profit_immediately_with_bank_cash"],
     )
@@ -874,8 +874,8 @@ def arch_45_balance_sheet_accounting_equation_assets_liabilities_equity(rng: ran
         marks=3,
         hints={
             "tier_1": "Rearrange Assets = Liabilities + Equity to solve for Equity.",
-            "tier_2": f"Equity = {_fmt_r(assets)} - {_fmt_r(liabilities)}.",
-            "tier_3": expected,
+            "tier_2": f"Evaluate Equity carefully and verify the Rand amount.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Uses Equity = Assets - Liabilities", "marks": 1, "editable": True},
@@ -935,8 +935,8 @@ def arch_46_break_even_loss_vs_profit_decision_scenarios_table(rng: random.Rando
         marks=6,
         hints={
             "tier_1": "Net Profit = (Units x Contribution Margin) - Fixed Costs.",
-            "tier_2": f"CM = R{cm}/unit, FC = R{fc}. Compute ({below}x{cm})-{fc}, ({bep}x{cm})-{fc}, ({above}x{cm})-{fc}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate CM carefully and verify the Rand amount.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"At {scenarios[i][0]} units: R{scenarios[i][2]}", "marks": 2, "editable": True}
@@ -977,7 +977,7 @@ def arch_47_breakeven_unit_economics_and_pricing_strategy_case(rng: random.Rando
         hints={
             "tier_1": "Compare required BEP sales against maximum monthly shop capacity.",
             "tier_2": "BEP > max capacity = guaranteed loss; fix via lower FC, lower VC, or higher SP.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Identifies BEP ({bep_units}) > capacity ({max_cap}) causes loss", "marks": 2, "editable": True},
@@ -1013,7 +1013,7 @@ def arch_48_risk_assessment_and_contingency_plan_in_business_plan(rng: random.Ra
         hints={
             "tier_1": "Do investors trust founders who claim 'zero risks exist' or founders with backup steps?",
             "tier_2": "Shows realism and preparedness with actionable backup safeguards.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["hiding_known_risks_from_a_funding_proposal"],
     )
@@ -1046,7 +1046,7 @@ def arch_49_business_plan_review_updating_and_viability_check(rng: random.Random
         hints={
             "tier_1": "Think about General Management 'Control': compare actual results vs projections and adapt.",
             "tier_2": "Detect budget/sales variances early and pivot strategy when market costs or buyer habits change.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Measures actual performance against budgeted targets", "marks": 2, "editable": True},
@@ -1094,8 +1094,8 @@ def arch_50_holistic_sa_business_plan_and_financial_viability_synthesis(rng: ran
         marks=6,
         hints={
             "tier_1": "Compute BEP first, link SWOT/7Ps marketing to sales above BEP, and name a concrete SA legal rule.",
-            "tier_2": f"BEP = {bep} units / {_fmt_r(bep_r)} + SWOT/Place+Promotion + BCEA/LRA/Trading Licence.",
-            "tier_3": expected,
+            "tier_2": "Combine the given amounts carefully and verify the final Rand value.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Contribution {_fmt_r(cm)}", "marks": 1, "editable": True},

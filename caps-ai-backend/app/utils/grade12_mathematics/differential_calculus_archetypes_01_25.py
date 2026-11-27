@@ -137,8 +137,7 @@ def arch_01_limit_of_function_direct_substitution(rng: random.Random) -> Dict[st
         "Limit of Polynomial by Direct Substitution", prompt, ans, sol,
         {"tier_1": f"Substitute x = {a} directly into the polynomial expression.",
          "tier_2": f"Calculate {c1}({a})^2 + ({c2})({a}) + ({c0}).",
-         "tier_3": f"The limit evaluates to {ans_val}."},
-        ["arithmetic_error_in_polynomial_substitution"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["arithmetic_error_in_polynomial_substitution"]
     )
 
 
@@ -169,8 +168,7 @@ def arch_02_limit_indeterminate_factorisation(rng: random.Random) -> Dict[str, A
         "Evaluating Indeterminate Limit by Factorisation", prompt, ans, sol,
         {"tier_1": f"Factorise the quadratic numerator to cancel the (x - {a}) factor in the denominator.",
          "tier_2": f"The numerator factorises to (x - {a})(x + {b}). Cancel (x - {a}) and evaluate at x = {a}.",
-         "tier_3": f"Result is {ans_val}."},
-        ["divided_by_zero_without_cancelling_common_factor"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["divided_by_zero_without_cancelling_common_factor"]
     )
 
 
@@ -203,8 +201,7 @@ def arch_03_limit_rationalise_numerator(rng: random.Random) -> Dict[str, Any]:
         "Limit Involving Square Roots and Rationalisation", prompt, correct, distractors, sol,
         {"tier_1": "Multiply both numerator and denominator by the conjugate sqrt(x + c) + root_c.",
          "tier_2": "The numerator becomes x, which cancels with the x in the denominator.",
-         "tier_3": correct},
-        ["incorrect_conjugate_multiplication"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["incorrect_conjugate_multiplication"]
     )
 
 
@@ -237,8 +234,7 @@ def arch_04_average_gradient_secant_line(rng: random.Random) -> Dict[str, Any]:
         "Average Gradient of Quadratic Curve Between Two Points", prompt, ans, sol,
         {"tier_1": "Calculate f(x1) and f(x2), then use formula m = [f(x2) - f(x1)] / (x2 - x1).",
          "tier_2": f"f({x1}) = {y1} and f({x2}) = {y2}. Subtract and divide by {x2 - x1}.",
-         "tier_3": f"Average gradient is {ans_val}."},
-        ["confused_average_gradient_with_instantaneous_derivative"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["confused_average_gradient_with_instantaneous_derivative"]
     )
 
 
@@ -269,8 +265,7 @@ def arch_05_average_gradient_interval_notation(rng: random.Random) -> Dict[str, 
         "Average Rate of Change Over a Closed Interval", prompt, ans, sol,
         {"tier_1": f"The interval [{x1}; {x2}] means from x = {x1} to x = {x2}.",
          "tier_2": f"Find [g({x2}) - g({x1})] / ({x2} - {x1}).",
-         "tier_3": f"Result is {ans_val}."},
-        ["subtracted_endpoints_in_wrong_order"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["subtracted_endpoints_in_wrong_order"]
     )
 
 
@@ -301,8 +296,7 @@ def arch_06_first_principles_linear_function(rng: random.Random) -> Dict[str, An
         "Differentiation of Linear Function from First Principles", prompt, correct, distractors, sol,
         {"tier_1": "Apply f'(x) = lim_{h -> 0} [f(x+h) - f(x)] / h.",
          "tier_2": f"Expand {m}(x+h) + {c} - ({m}x + {c}). The terms without h cancel out, leaving {m}h / h.",
-         "tier_3": correct},
-        ["retained_h_after_evaluating_limit"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["retained_h_after_evaluating_limit"]
     )
 
 
@@ -333,8 +327,7 @@ def arch_07_first_principles_monic_quadratic(rng: random.Random) -> Dict[str, An
         "Differentiation of Monic Quadratic from First Principles", prompt, correct, distractors, sol,
         {"tier_1": "Expand (x + h)^2 as x^2 + 2xh + h^2.",
          "tier_2": "Subtract f(x), factor h out of 2xh + h^2, and divide through by h.",
-         "tier_3": correct},
-        ["forgot_cross_term_in_binomial_expansion"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["forgot_cross_term_in_binomial_expansion"]
     )
 
 
@@ -370,8 +363,7 @@ def arch_08_first_principles_general_quadratic(rng: random.Random) -> Dict[str, 
         "Differentiation of General Quadratic from First Principles", prompt, correct, distractors, sol,
         {"tier_1": "Write down the definition formula: lim_{h -> 0} [f(x+h) - f(x)] / h.",
          "tier_2": f"Substitute (x+h) for every x, expand carefully, subtract f(x), factorise h, and let h = 0.",
-         "tier_3": correct},
-        ["dropped_limit_symbol_prematurely", "incorrect_distribution_over_binomial"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["dropped_limit_symbol_prematurely", "incorrect_distribution_over_binomial"]
     )
 
 
@@ -401,8 +393,7 @@ def arch_09_first_principles_negative_leading_coeff(rng: random.Random) -> Dict[
         "First Principles with Negative Leading Coefficient", prompt, correct, distractors, sol,
         {"tier_1": "Carefully distribute the negative sign: -(x+h)^2 = -x^2 - 2xh - h^2.",
          "tier_2": "Factor out h from numerator and cancel with denominator.",
-         "tier_3": correct},
-        ["sign_error_distributing_negative_leading_coefficient"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["sign_error_distributing_negative_leading_coefficient"]
     )
 
 
@@ -432,8 +423,7 @@ def arch_10_first_principles_hyperbolic_fraction(rng: random.Random) -> Dict[str
         "Differentiation of Hyperbolic Function from First Principles", prompt, correct, distractors, sol,
         {"tier_1": "Find a common denominator x(x+h) for the two fractions in the numerator.",
          "tier_2": "The numerator becomes kx - k(x+h) = -kh. Then cancel h with the denominator.",
-         "tier_3": correct},
-        ["failed_to_find_common_denominator"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["failed_to_find_common_denominator"]
     )
 
 
@@ -463,8 +453,7 @@ def arch_11_first_principles_cubic_monic(rng: random.Random) -> Dict[str, Any]:
         "Differentiation of Monic Cubic from First Principles", prompt, correct, distractors, sol,
         {"tier_1": "Recall binomial expansion: (x+h)^3 = x^3 + 3x^2h + 3xh^2 + h^3.",
          "tier_2": "Subtract x^3, factor out h, and let h approach 0.",
-         "tier_3": correct},
-        ["incorrect_binomial_expansion_of_cubic"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["incorrect_binomial_expansion_of_cubic"]
     )
 
 
@@ -491,8 +480,7 @@ def arch_12_first_principles_evaluate_at_specific_point(rng: random.Random) -> D
         "Derivative Evaluated at a Specific Point Using First Principles", prompt, ans, sol,
         {"tier_1": f"First find f'(x) = {2*a}x + ({b}), then substitute x = {x0}.",
          "tier_2": f"Calculate {2*a}({x0}) + ({b}).",
-         "tier_3": f"f'({x0}) = {slope}."},
-        ["substituted_x_value_before_taking_derivative"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["substituted_x_value_before_taking_derivative"]
     )
 
 
@@ -529,8 +517,7 @@ def arch_13_power_rule_polynomial_terms(rng: random.Random) -> Dict[str, Any]:
         "Power Rule Differentiation of Cubic Polynomial", prompt, correct, distractors, sol,
         {"tier_1": "Multiply each coefficient by the power of x and decrease the power by 1.",
          "tier_2": "The derivative of a constant term is 0.",
-         "tier_3": correct},
-        ["forgot_to_differentiate_constant_to_zero"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["forgot_to_differentiate_constant_to_zero"]
     )
 
 
@@ -562,8 +549,7 @@ def arch_14_derivative_notation_d_dx_and_dy_dx(rng: random.Random) -> Dict[str, 
         "Differentiation Using Operator Notation D_x", prompt, correct, distractors, sol,
         {"tier_1": "D_x means differentiate the expression inside brackets with respect to x.",
          "tier_2": f"Differentiate {coeff}x^{n} using power rule: {coeff} * {n} * x^{n-1}.",
-         "tier_3": correct},
-        ["confused_operator_notation_with_multiplication"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["confused_operator_notation_with_multiplication"]
     )
 
 
@@ -595,8 +581,7 @@ def arch_15_differentiation_negative_exponents(rng: random.Random) -> Dict[str, 
         "Differentiation with Negative Exponents", prompt, correct, distractors, sol,
         {"tier_1": "Rewrite 1/x^p as x^(-p) before differentiating.",
          "tier_2": f"Multiply by -{p} and subtract 1 from the power to get -{p+1}.",
-         "tier_3": correct},
-        ["subtracted_one_incorrectly_from_negative_exponent"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["subtracted_one_incorrectly_from_negative_exponent"]
     )
 
 
@@ -627,8 +612,7 @@ def arch_16_differentiation_fractional_surd_exponents(rng: random.Random) -> Dic
         "Differentiation of Radical Terms with Fractional Exponents", prompt, correct, distractors, sol,
         {"tier_1": "Convert sqrt(x) into x^(1/2).",
          "tier_2": f"Power rule: (1/2) * x^(1/2 - 1) = (1/2)x^(-1/2) = 1/(2*sqrt(x)).",
-         "tier_3": correct},
-        ["incorrect_fractional_subtraction_for_exponent"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["incorrect_fractional_subtraction_for_exponent"]
     )
 
 
@@ -661,8 +645,7 @@ def arch_17_algebraic_expansion_before_differentiation(rng: random.Random) -> Di
         "Algebraic Binomial Expansion Prior to Differentiation", prompt, correct, distractors, sol,
         {"tier_1": "Expand (ax + b)^2 into quadratic standard form before applying the power rule.",
          "tier_2": f"Expansion gives {a2}x^2 + ({two_ab})x + {b**2}. Differentiate term-by-term.",
-         "tier_3": correct},
-        ["differentiated_inside_brackets_without_expanding"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["differentiated_inside_brackets_without_expanding"]
     )
 
 
@@ -694,8 +677,7 @@ def arch_18_algebraic_splitting_denominator_before_diff(rng: random.Random) -> D
         "Splitting Monomial Denominator Before Differentiating", prompt, correct, distractors, sol,
         {"tier_1": "Divide each term in the numerator by x before differentiating.",
          "tier_2": f"y simplifies to {c3}x^2 + ({c2})x + ({c1}). Differentiate using power rule.",
-         "tier_3": correct},
-        ["attempted_quotient_rule_with_arithmetic_errors"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["attempted_quotient_rule_with_arithmetic_errors"]
     )
 
 
@@ -726,8 +708,7 @@ def arch_19_algebraic_factorisation_cancelling_before_diff(rng: random.Random) -
         "Difference of Cubes Factorisation Prior to Differentiation", prompt, correct, distractors, sol,
         {"tier_1": "Factorise the difference of cubes: x^3 - a^3 = (x - a)(x^2 + ax + a^2).",
          "tier_2": "Cancel the denominator and differentiate x^2 + ax + a^2.",
-         "tier_3": correct},
-        ["differentiated_numerator_and_denominator_separately"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["differentiated_numerator_and_denominator_separately"]
     )
 
 
@@ -754,8 +735,7 @@ def arch_20_derivative_at_given_x_numerical_value(rng: random.Random) -> Dict[st
         "Calculating Curve Gradient at a Given x-Value", prompt, ans, sol,
         {"tier_1": f"Find f'(x) = {2*a}x + ({b}).",
          "tier_2": f"Substitute x = {x0} into f'(x).",
-         "tier_3": f"Gradient is {slope}."},
-        ["confused_gradient_with_y_coordinate"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["confused_gradient_with_y_coordinate"]
     )
 
 
@@ -784,8 +764,7 @@ def arch_21_solve_x_for_given_derivative_value(rng: random.Random) -> Dict[str, 
         "Solving for x Corresponding to a Given Gradient", prompt, ans, sol,
         {"tier_1": "Find f'(x) and set f'(x) equal to the given gradient.",
          "tier_2": f"{2*a}x + ({b}) = {m_target}. Solve this linear equation for x.",
-         "tier_3": f"x = {x_target}."},
-        ["equated_f_instead_of_f_prime_to_gradient"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["equated_f_instead_of_f_prime_to_gradient"]
     )
 
 
@@ -811,8 +790,7 @@ def arch_22_gradient_of_tangent_to_curve(rng: random.Random) -> Dict[str, Any]:
         "Gradient of Tangent to Cubic Curve at Given Point", prompt, ans, sol,
         {"tier_1": "The gradient of the tangent is given by the derivative dy/dx evaluated at x = x0.",
          "tier_2": f"Find dy/dx = {3*c3}x^2 + ({c1}) and substitute x = {x0}.",
-         "tier_3": f"m = {m_tangent}."},
-        ["evaluated_original_function_instead_of_derivative"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["evaluated_original_function_instead_of_derivative"]
     )
 
 
@@ -853,8 +831,7 @@ def arch_23_equation_of_tangent_line_to_parabola(rng: random.Random) -> Dict[str
         "Equation of Tangent Line to Parabola in Slope-Intercept Form", prompt, correct, distractors, sol,
         {"tier_1": "1. Find y0 by substituting x0 into f(x). 2. Find m = f'(x0). 3. Use y - y0 = m(x - x0).",
          "tier_2": f"Point is ({x0}, {y0}) and slope is {m}. Solve y = {m}x + c.",
-         "tier_3": correct},
-        ["sign_error_in_point_slope_formula"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["sign_error_in_point_slope_formula"]
     )
 
 
@@ -891,8 +868,7 @@ def arch_24_equation_of_tangent_line_to_cubic(rng: random.Random) -> Dict[str, A
         "Equation of Tangent Line to Cubic Function", prompt, correct, distractors, sol,
         {"tier_1": "Find y0 by substituting x0 into the cubic equation.",
          "tier_2": f"Find m = 3({x0})^2 - {k} and use y - y0 = m(x - x0).",
-         "tier_3": correct},
-        ["forgot_to_evaluate_point_on_cubic"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["forgot_to_evaluate_point_on_cubic"]
     )
 
 
@@ -935,8 +911,7 @@ def arch_25_tangent_parallel_to_given_linear_equation(rng: random.Random) -> Dic
         "Point of Tangency Parallel to Given Linear Equation", prompt, correct, distractors, sol,
         {"tier_1": f"Parallel means equal gradients: set f'(x) = {m_line}.",
          "tier_2": f"Solve 2x + ({b}) = {m_line} to find x = {x_contact}, then substitute into f(x) for y.",
-         "tier_3": correct},
-        ["substituted_x_into_straight_line_instead_of_curve"]
+         "tier_3": "Apply limits or differentiation rules (power rule, product/quotient simplification) and evaluate at the given x-value."},        ["substituted_x_into_straight_line_instead_of_curve"]
     )
 
 

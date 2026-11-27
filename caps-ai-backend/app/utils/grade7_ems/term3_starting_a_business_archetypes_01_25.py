@@ -11,6 +11,26 @@ from .term3_entrepreneurs_day_archetypes_01_25 import _mcq_q, _calc_q, _rubric_q
 from .term3_the_entrepreneur_archetypes_01_25 import _given, _req, _ledger
 
 
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def arch_01_sequential_steps_to_start_business(rng: random.Random) -> Dict[str, Any]:
     sc = get_ems_scenario(rng)
     person, area = sc["entrepreneur"], sc["area"]
@@ -35,7 +55,7 @@ def arch_01_sequential_steps_to_start_business(rng: random.Random) -> Dict[str, 
         "Steps to Start a Business", prompt, correct, distractors, sol,
         {"tier_1": "Which steps happen BEFORE spending startup cash vs AT launch?",
          "tier_2": "Idea & research come first, followed by SWOT/goals/budget, then advertising & launch.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["reverses_research_and_launch_order"], curriculum_ref="Term 3 > Starting a business > Startup Steps"
     )
 
@@ -68,7 +88,7 @@ def arch_02_matching_idea_to_personal_aptitude(rng: random.Random) -> Dict[str, 
         "Matching Venture Idea to Entrepreneurial Fit", prompt, correct, distractors, sol,
         {"tier_1": "Check which enterprise aligns naturally with the entrepreneur's hobbies and strengths.",
          "tier_2": "Alignment between skills and daily business work builds perseverance.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["ignores_owner_skill_and_passion_fit"]
     )
 
@@ -103,7 +123,7 @@ def arch_03_distinguishing_consumer_needs_vs_wants(rng: random.Random) -> Dict[s
         "Consumer Needs vs Wants Analysis", prompt, correct, distractors, sol,
         {"tier_1": "Ask: can a person physically survive without these items?",
          "tier_2": "Survival items = needs; desirable optional goods = wants.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["confuses_needs_and_wants"]
     )
 
@@ -131,7 +151,7 @@ def arch_04_market_research_target_market_definition(rng: random.Random) -> Dict
         "Target Market Identification", prompt, correct, distractors, sol,
         {"tier_1": "Which term describes the exact customer audience a business 'targets'?",
          "tier_2": f"Asking 50 {group} surveys your target...",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["confuses_target_market_with_mass_media"]
     )
 
@@ -159,7 +179,7 @@ def arch_05_importance_of_analysing_business_idea(rng: random.Random) -> Dict[st
         "Why Analyse a Business Idea First", prompt, correct, distractors, sol,
         {"tier_1": "Think about catching weaknesses and risks BEFORE losing R" + f"{cap:,}.",
          "tier_2": "A SWOT check previews performance and potential hazards ahead of time.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["rushes_launch_without_feasibility_check"]
     )
 
@@ -187,7 +207,7 @@ def arch_06_swot_acronym_and_purpose(rng: random.Random) -> Dict[str, Any]:
         "SWOT Acronym & Strategic Value", prompt, correct, distractors, sol,
         {"tier_1": "Recall the four quadrants: S, W, O, and T (not SMART!).",
          "tier_2": "Internal Strengths/Weaknesses + External Opportunities/Threats.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["confuses_swot_with_smart"]
     )
 
@@ -223,7 +243,7 @@ def arch_07_swot_internal_vs_external_classification(rng: random.Random) -> Dict
         "SWOT Internal vs External Boundaries", prompt, correct, distractors, sol,
         {"tier_1": "Ask: does this come from INSIDE the business or from OUTSIDE in the wider world?",
          "tier_2": "Internal = S/W; External = O/T.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["confuses_internal_weakness_with_external_threat"]
     )
 
@@ -257,10 +277,11 @@ def arch_08_swot_quadrant_matrix_svg(rng: random.Random) -> Dict[str, Any]:
         f'<text x="425" y="178" font-size="11" text-anchor="middle" fill="#991b1b">{t_txt}</text>'
     )
     prompt = (
-        f"Study the 2x2 SWOT diagram constructed for {person}'s startup.\n\n"
+        f"Study the 2x2 SWOT diagram constructed for {person}'s startup ({s_txt}; {w_txt}; {o_txt}; {t_txt}).\n\n"
         f"Identify which entry falls in the **{q_name}** ({q_nature}) quadrant."
     )
     correct = q_fact
+    svg_body = _mask_svg_target_value(svg_body, correct)
     distractors = [x for x in (s_txt, w_txt, o_txt, t_txt) if x != q_fact]
     sol = f"Reading the {q_name} ({q_nature}) cell in the SWOT matrix yields: **{q_fact}**."
     return _mcq_q(
@@ -358,7 +379,7 @@ def arch_11_importance_of_setting_business_goals(rng: random.Random) -> Dict[str
         "Importance of Setting Business Goals", prompt, correct, distractors, sol,
         {"tier_1": "Consider direction, motivation, and measuring progress.",
          "tier_2": "A goal with deadlines lets owners track success rather than guessing.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["undervalues_structured_goal_setting"]
     )
 
@@ -405,7 +426,7 @@ def arch_12_smart_goals_acronym_diagram_svg(rng: random.Random) -> Dict[str, Any
         "SMART Goals Framework", prompt, correct, distractors, sol,
         {"tier_1": "Read the five labels inside boxes S, M, A, R, T.",
          "tier_2": "Check exact wording for each initial letter.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["misstates_smart_acronym"],
         diagram_spec=_svg_spec(svg_body, 580, 158),
     )
@@ -435,7 +456,7 @@ def arch_13_smart_specific_and_measurable_rewrites(rng: random.Random) -> Dict[s
         "Making Goals Specific and Measurable", prompt, correct, distractors, sol,
         {"tier_1": "Look for exact product details and countable numbers (cups and Rand).",
          "tier_2": f"Which option specifies exact units ({cups}) and Rand profit (R{profit})?",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["accepts_unmeasurable_wish_as_smart_goal"]
     )
 
@@ -464,7 +485,7 @@ def arch_14_smart_achievable_and_realistic_audit(rng: random.Random) -> Dict[str
         "Auditing Achievable and Realistic Criteria", prompt, correct, distractors, sol,
         {"tier_1": f"Compare {unrealistic_n:,} cakes against 1 oven and R200 cash.",
          "tier_2": "A goal with numbers and dates can still fail Realistic & Achievable checks!",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["confuses_measurable_with_realistic"]
     )
 
@@ -493,7 +514,7 @@ def arch_15_smart_time_bound_deadline_impact(rng: random.Random) -> Dict[str, An
         "Why Deadlines Matter (Time-bound)", prompt, correct, distractors, sol,
         {"tier_1": "What difference does adding '" + deadline + "' create?",
          "tier_2": "Deadlines turn vague wishes into scheduled action.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["neglects_timeframe_in_goal_setting"]
     )
 
@@ -554,7 +575,7 @@ def arch_17_advertising_definition_and_role(rng: random.Random) -> Dict[str, Any
         "Definition and Role of Advertising", prompt, correct, distractors, sol,
         {"tier_1": "Think about letting customers know both WHAT you offer and WHERE to buy it.",
          "tier_2": "Advertising communicates offering details + access/location.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["confuses_advertising_with_accounting"]
     )
 
@@ -583,7 +604,7 @@ def arch_18_how_advertising_persuades_consumers(rng: random.Random) -> Dict[str,
         "Persuasive Effect of Advertising", prompt, correct, distractors, sol,
         {"tier_1": "Notice the presence of competing salons offering alternatives.",
          "tier_2": "Persuasive ads differentiate your offer over competitors.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["assumes_adverts_compel_buyers_by_force"]
     )
 
@@ -610,7 +631,7 @@ def arch_19_advertising_media_types_comparison(rng: random.Random) -> Dict[str, 
         "Classification of Advertising Media", prompt, correct, distractors, sol,
         {"tier_1": "Are these physical printed channels or electronic/broadcast media?",
          "tier_2": "Distinguish print/outdoor from radio/TV/digital channels.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["confuses_media_channels_with_inputs"]
     )
 
@@ -639,7 +660,7 @@ def arch_20_mass_media_vs_smme_affordability(rng: random.Random) -> Dict[str, An
         "Mass Media vs Small-Business Budgets", prompt, correct, distractors, sol,
         {"tier_1": "Look at both definition (large-audience media) and cost fit (R" + f"{tv_cost:,} vs R{budget}).",
          "tier_2": "Mass media reaches millions at huge expense.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["recommends_tv_ads_for_micro_startups"]
     )
 
@@ -695,7 +716,7 @@ def arch_22_selecting_media_by_target_demographic(rng: random.Random) -> Dict[st
         "Matching Media to Target Market", prompt, correct, distractors, sol,
         {"tier_1": "Where does this specific age/customer group actually look for information?",
          "tier_2": f"Pick the media channel most used by {market}.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["mismatches_media_channel_with_age_group"]
     )
 
@@ -755,7 +776,7 @@ def arch_24_print_vs_radio_advert_essentials(rng: random.Random) -> Dict[str, An
         "Radio vs Print Advert Design", prompt, correct, distractors, sol,
         {"tier_1": "Compare fleeting audio listening with reading a printed page anytime.",
          "tier_2": "People driving cannot pause live radio to copy a number like " + phone + ".",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["treats_radio_script_like_visual_flyer"]
     )
 
@@ -796,7 +817,7 @@ def arch_25_marketing_four_ps_integration_svg(rng: random.Random) -> Dict[str, A
         "Integrating the Four Ps of Marketing", prompt, correct, distractors, sol,
         {"tier_1": "Look at the bottom-left quadrant labelled PLACE.",
          "tier_2": "Product, Price, Place, and Promotion work together as one coherent offering.",
-         "tier_3": correct},
+         "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples."},
         ["isolates_four_ps_elements"],
         diagram_spec=_svg_spec(svg_body, 580, 212),
     )

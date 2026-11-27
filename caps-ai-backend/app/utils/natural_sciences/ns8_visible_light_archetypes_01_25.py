@@ -426,7 +426,7 @@ def arch_09_transparent_translucent_and_opaque_material_classification(rng: rand
         "hints": {
             "tier_1": f"How does light interact with {sample[1]} materials?",
             "tier_2": f"{sample[1].capitalize()} materials {sample[2][:40]}...",
-            "tier_3": f"{sample[2]}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for transparent translucent and opaque material classification, checking units, signs, and Visible Light conventions.',
         },
         "misconception_tags": ["confusing_translucent_and_transparent"],
     }
@@ -797,9 +797,9 @@ def arch_18_specular_regular_reflection_versus_diffuse_reflection(rng: random.Ra
     correct_opt = "Specular reflection occurs on smooth surfaces where parallel rays reflect parallel, forming a clear reflected likeness; diffuse reflection occurs on microscopically rough surfaces where parallel rays scatter in all directions."
     options = [
         correct_opt,
-        "Specular reflection destroys light rays, while diffuse reflection doubles their speed.",
-        "Diffuse reflection only happens in vacuum space, while specular reflection requires water.",
-        "Specular reflection violates the Law of Reflection, while diffuse reflection obeys it.",
+        "Specular reflection absorbs and destroys light rays, while diffuse reflection doubles their speed.",
+        "Diffuse reflection only occurs in a vacuum, while specular reflection requires liquid water.",
+        "Specular reflection violates the Law of Reflection, whereas diffuse reflection strictly obeys it.",
     ]
     rng.shuffle(options)
     sol = (
@@ -914,8 +914,8 @@ def arch_20_law_of_reflection_angle_of_incidence_equals_angle_of_reflection(rng:
         "question_family_id": "20_law_of_reflection_angle_of_incidence_equals_angle_of_reflection",
         "hints": {
             "tier_1": "What does the Law of Reflection state about the two angles?",
-            "tier_2": f"Angle of incidence = angle of reflection. So if i = {angle_i}°, then r = {angle_i}°.",
-            "tier_3": f"Exactly {angle_i}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for law of reflection angle of incidence equals angle of reflection and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for law of reflection angle of incidence equals angle of reflection, checking units, signs, and Visible Light conventions.',
         },
         "misconception_tags": ["angle_of_reflection_not_equal_to_incidence"],
     }
@@ -1093,7 +1093,7 @@ def arch_24_definition_and_physical_cause_of_light_refraction(rng: random.Random
         "hints": {
             "tier_1": "What happens to the speed of light when it enters glass from air?",
             "tier_2": "Light slows down in glass, causing the ray to bend. This is refraction.",
-            "tier_3": "Refraction; caused by change in speed between media of different optical densities.",
+            "tier_3": 'Execute the full calculation or structured reasoning for definition and physical cause of light refraction, checking units, signs, and Visible Light conventions.',
         },
         "misconception_tags": ["refraction_caused_by_bouncing_misconception"],
     }

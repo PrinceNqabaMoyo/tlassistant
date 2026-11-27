@@ -60,8 +60,8 @@ def generate_17_contingency_marginal_totals(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add across the rows and down the columns.",
-        tier_2=f"A = {c11} + {c12} = {row1_tot}; B = {c11} + {c21} = {col1_tot}.",
-        tier_3=f"Grand total C = {grand_tot}.",
+        tier_2=f"Evaluate A = {c11} + {c12} = {row1_tot}; B = {c11} + {c21} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -104,7 +104,7 @@ def generate_18_contingency_joint_probability(r: random.Random) -> Dict[str, Any
         explanation=explanation,
         tier_1="Divide the number in the specific intersection cell by the grand total.",
         tier_2=f"45 males passed out of 120 total learners.",
-        tier_3=f"45/120 simplifies to {frac_str} ({_fmt_pct(pct, 1)}).",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -145,7 +145,7 @@ def generate_19_contingency_conditional_probability(r: random.Random) -> Dict[st
         explanation=explanation,
         tier_1="Notice the condition: 'GIVEN THAT the candidate is male'. Look only at the Male row.",
         tier_2="Divide the passing males (45) by total males (60).",
-        tier_3=f"45/60 = {frac_str} ({_fmt_pct(pct, 1)}).",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -223,7 +223,7 @@ def generate_21_missing_cell_deduction(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Subtract the known cell from the row total.",
         tier_2=f"Calculate {tot_row} - {known_other}.",
-        tier_3=f"X = {missing} participants.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -250,7 +250,7 @@ def generate_22_driver_demographics_accident_risk(r: random.Random) -> Dict[str,
     p_young = (young_accidents / young_total) * 100.0  # 21.0%
     p_older = (older_accidents / older_total) * 100.0  # 6.0%
 
-    correct_ans = f"Young drivers (<25 yrs): {_fmt_pct(p_young, 1)}; Older drivers (≥25 yrs): {_fmt_pct(p_older, 1)}; Young drivers are 3,5 times more likely to claim"
+    correct_ans = f"Young drivers (<25 yrs): {_fmt_pct(p_young, 1)}; Older drivers (≥25 yrs): {_fmt_pct(p_older, 1)}"
     custom_options = [
         correct_ans,
         f"Young drivers: {_fmt_pct(p_older, 1)}; Older drivers: {_fmt_pct(p_young, 1)}",
@@ -277,7 +277,7 @@ def generate_22_driver_demographics_accident_risk(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Calculate the percentage claim rate for each age group by dividing claims by total drivers.",
-        tier_2=f"Young: {young_accidents}/{young_total} = {_fmt_pct(p_young, 1)}. Older: {older_accidents}/{older_total} = {_fmt_pct(p_older, 1)}.",
+        tier_2=f"Evaluate Evaluate Young: {young_accidents}/{young_total} carefully and check the units.",
         tier_3="Young drivers have a significantly higher risk, which drives higher premiums.",
         r=r,
         diagram_spec=d_spec_22,
@@ -323,8 +323,8 @@ def generate_23_school_pass_rates_contingency(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Find the grand total pass rate first, then look strictly at Grade 12 learners.",
-        tier_2=f"Overall: {total_pass}/{grand_total} = {_fmt_pct(p_overall, 1)}. Grade 12: {gr12_pass}/{gr12_total} = {_fmt_pct(p_gr12, 1)}.",
-        tier_3=f"Overall: {_fmt_pct(p_overall, 1)}, Grade 12: {_fmt_pct(p_gr12, 1)}.",
+        tier_2=f"Evaluate Evaluate Overall: {total_pass}/{grand_total} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -366,7 +366,7 @@ def generate_24_employment_by_education_qualification(r: random.Random) -> Dict[
         options=options,
         explanation=explanation,
         tier_1="Calculate the employment percentage for tertiary graduates and for matriculants separately.",
-        tier_2=f"Graduates: {employed_deg}/{total_deg} = {_fmt_pct(p_deg_employed, 1)}. Matric: {employed_matric}/{total_matric} = {_fmt_pct(p_matric_employed, 1)}.",
-        tier_3=f"Graduates: {_fmt_pct(p_deg_employed, 1)}; Matric: {_fmt_pct(p_matric_employed, 1)}.",
+        tier_2=f"Evaluate Evaluate Graduates: {employed_deg}/{total_deg} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )

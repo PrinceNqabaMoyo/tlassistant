@@ -397,7 +397,7 @@ def arch_01_cash_sales_vs_credit_sales_distinction(rng: random.Random, mode: str
         hints={
             "tier_1": "Ask whether money changes hands immediately or is postponed to a later date.",
             "tier_2": "Delayed payment means it is a credit sale -> Debtors Journal (DJ), not Cash Receipts Journal (CRJ).",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["confusing_credit_sales_with_cash_sales"],
     )
@@ -435,7 +435,7 @@ def arch_02_debtor_definition_current_asset_role(rng: random.Random, mode: str =
         hints={
             "tier_1": "Does the business expect to RECEIVE cash from this customer, or PAY cash to them?",
             "tier_2": "Receiving money from credit customers makes Debtors an Asset (specifically Current Assets).",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["confusing_debtor_with_creditor"],
     )
@@ -472,7 +472,7 @@ def arch_03_national_credit_act_purpose_reckless_lending(rng: random.Random, mod
         hints={
             "tier_1": "Think about what stops stores from giving huge credit limits to people who cannot afford repayments.",
             "tier_2": "The NCA prevents over-spending/reckless lending and protects both borrower and lender.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["misunderstanding_national_credit_act_role"],
     )
@@ -522,7 +522,7 @@ def arch_04_credit_limit_vs_credit_term_definitions(rng: random.Random, mode: st
         hints={
             "tier_1": "Notice whether the question asks about a Rand ceiling or a time period.",
             "tier_2": "Limit = maximum Rand value; Term = repayment timeframe (days).",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["swapping_credit_limit_and_credit_term"],
     )
@@ -559,7 +559,7 @@ def arch_05_creditworthy_vs_credit_reference_concepts(rng: random.Random, mode: 
         hints={
             "tier_1": "Asking another store about an applicant's payment habits acts as a reference check.",
             "tier_2": "Credit reference checks trustworthiness; creditworthiness means a good record and affordability.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["confusing_credit_reference_with_credit_note"],
     )
@@ -573,7 +573,7 @@ def arch_06_credit_bureau_and_salary_advice_evaluation(rng: random.Random, mode:
     prompt = (
         f"**{debtor}** applies for an instalment account at **{biz}** and submits a recent **salary advice (payslip)** "
         "plus consent for an ID-linked **Credit Bureau** enquiry.\n\n"
-        "Why does **{biz}** require BOTH the salary advice and a Credit Bureau check?"
+        f"Why does **{biz}** require BOTH the salary advice and a Credit Bureau check?"
     )
     correct = "The salary advice proves employment and monthly affordability, while the Credit Bureau reveals all existing debt and repayment history linked to the applicant's ID."
     distractors = [
@@ -596,7 +596,7 @@ def arch_06_credit_bureau_and_salary_advice_evaluation(rng: random.Random, mode:
         hints={
             "tier_1": "Think of what a payslip shows versus what an ID-based Credit Bureau report shows.",
             "tier_2": "Payslip -> income & employment; Credit Bureau -> existing debts and credit track record.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["ignoring_affordability_or_bureau_checks"],
     )
@@ -644,7 +644,7 @@ def arch_07_credit_application_affordability_disposable_income_calc(rng: random.
         hints={
             "tier_1": "First add up all current monthly expenses and existing debt repayments.",
             "tier_2": f"Subtract total expenses ({fmt_r(rent + groceries + existing_debt)}) and the new instalment ({fmt_r(instalment)}) from Net Salary ({fmt_r(net_salary)}).",
-            "tier_3": f"Remaining disposable income = {leftover}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Sums existing expenses = {fmt_r(rent + groceries + existing_debt)}", "marks": 1, "editable": True},
@@ -686,7 +686,7 @@ def arch_08_reasons_businesses_grant_credit_advantages(rng: random.Random, mode:
         hints={
             "tier_1": "Why do retailers allow shoppers to buy now and pay at month-end?",
             "tier_2": "Higher sales turnover and wider clientele are key benefits of credit.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["assuming_credit_eliminates_bookkeeping"],
     )
@@ -723,7 +723,7 @@ def arch_09_risks_and_disadvantages_of_credit_sales(rng: random.Random, mode: st
         hints={
             "tier_1": "Consider what goes wrong when money stays with customers instead of entering the bank.",
             "tier_2": "Non-payment (bad debts) and slow cash inflow are the primary credit risks.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["ignoring_bad_debts_and_cashflow_risk"],
     )
@@ -759,7 +759,7 @@ def arch_10_debtors_accounting_cycle_sequence(rng: random.Random, mode: str = "p
         hints={
             "tier_1": "Accounting always begins with a source document, then enters a subsidiary journal before reaching ledgers.",
             "tier_2": "Source doc (Duplicate Invoice) -> DJ -> Debtors Ledger / General Ledger -> CRJ upon payment.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["reversing_journal_and_ledger_order"],
     )
@@ -812,7 +812,7 @@ def arch_11_duplicate_invoice_source_document_card_svg(rng: random.Random, mode:
         hints={
             "tier_1": "Locate the Invoice Total line on the duplicate credit invoice card.",
             "tier_2": f"Multiply {qty} units by {fmt_r(unit_p)} per unit.",
-            "tier_3": f"DJ Sales amount = {total}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Reads total {fmt_r(total)} from Invoice {inv_no}", "marks": 2, "editable": True},
@@ -830,7 +830,7 @@ def arch_12_duplicate_vs_original_invoice_rule(rng: random.Random, mode: str = "
 
     prompt = (
         f"**{biz}** sells trading stock on credit to **{debtor}** and prepares Invoice **{inv_no}** in duplicate.\n\n"
-        "Which copy serves as the **source document** for **{biz}**'s Debtors Journal (DJ), and why?"
+        f"Which copy serves as the **source document** for **{biz}**'s Debtors Journal (DJ), and why?"
     )
     correct = f"The Duplicate Invoice ({inv_no}), because the customer ({debtor}) legally receives the Original Invoice as proof of purchase."
     distractors = [
@@ -853,7 +853,7 @@ def arch_12_duplicate_vs_original_invoice_rule(rng: random.Random, mode: str = "
         hints={
             "tier_1": "Which copy leaves the shop with the customer, and which copy remains with the bookkeeper?",
             "tier_2": "Customer keeps the Original; the business records from the Duplicate Invoice.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["confusing_original_and_duplicate_invoices"],
     )
@@ -908,8 +908,8 @@ def arch_13_calculate_missing_invoice_line_and_total_table(rng: random.Random, m
         marks=4,
         hints={
             "tier_1": "Multiply Qty × Unit Price for each merchandise line, then sum for the invoice total.",
-            "tier_2": f"Line 1 = {q1}×{p1}; Line 2 = {q2}×{p2}.",
-            "tier_3": f"Line 1 = {sub1}, Line 2 = {sub2}, Grand Total = {grand}.",
+            "tier_2": f"Evaluate Evaluate Line 1 carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Line 1 total = {sub1}", "marks": 1, "editable": True},
@@ -958,7 +958,7 @@ def arch_14_debtors_journal_purpose_and_exclusions(rng: random.Random, mode: str
         hints={
             "tier_1": "The Debtors Journal tracks ONE very specific type of transaction.",
             "tier_2": "Only credit sales of merchandise enter the DJ; cash sales & debtor payments go to CRJ.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["entering_debtor_payments_in_debtors_journal"],
     )
@@ -1009,7 +1009,7 @@ def arch_15_journal_classification_dj_daj_crj_cpj_matrix(rng: random.Random, mod
         hints={
             "tier_1": "Use keywords: credit sale = DJ, return/credit note = DAJ, receipt/cash sale = CRJ, payment = CPJ.",
             "tier_2": "Distinguish money flowing IN (CRJ) vs OUT (CPJ) vs goods sold on credit (DJ) vs returned (DAJ).",
-            "tier_3": "; ".join(f"{c} -> {j}" for c, j in picked),
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.".join(f"{c} -> {j}" for c, j in picked),
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Row {i+1} = {j}", "marks": 1, "editable": True}
@@ -1053,8 +1053,8 @@ def arch_16_cost_price_from_selling_price_markup_formula(rng: random.Random, mod
         marks=3,
         hints={
             "tier_1": "Never subtract the mark-up % directly from Selling Price; Selling Price already equals 100% + mark-up%.",
-            "tier_2": f"Use CP = SP × 100 / (100 + {markup}) = {sp} × 100 / {100 + markup}.",
-            "tier_3": f"Cost of Sales = {cp}.",
+            "tier_2": f"Evaluate Evaluate Use CP carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correct multiplier 100/{100 + markup}", "marks": 1, "editable": True},
@@ -1095,8 +1095,8 @@ def arch_17_selling_price_from_cost_price_markup_calc(rng: random.Random, mode: 
         marks=3,
         hints={
             "tier_1": "Add the mark-up profit percentage onto 100% of Cost Price.",
-            "tier_2": f"Selling Price = {cp} × {100 + markup} / 100.",
-            "tier_3": f"Selling Price = {sp}.",
+            "tier_2": f"Evaluate Selling Price carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Profit = {fmt_r(profit)}", "marks": 1, "editable": True},
@@ -1165,8 +1165,8 @@ def arch_18_dj_missing_sales_and_cos_cells_table(rng: random.Random, mode: str =
         marks=5,
         hints={
             "tier_1": f"From Sales to Cost of Sales: multiply by 100/{100+markup}. From Cost of Sales to Sales: multiply by {100+markup}/100.",
-            "tier_2": f"Row 1 CoS={cps[0]}; Row 2 Sales={sps[1]}; Row 3 CoS={cps[2]}.",
-            "tier_3": f"Total Sales = {sum(sps)}; Total Cost of Sales = {sum(cps)}.",
+            "tier_2": f"Evaluate Evaluate Row 1 CoS={cps[0]}; Row 2 Sales carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Row 1 CoS = {cps[0]}", "marks": 1, "editable": True},
@@ -1238,8 +1238,8 @@ def arch_19_dj_complete_full_4row_table(rng: random.Random, mode: str = "practic
         marks=12,
         hints={
             "tier_1": "Record Doc No, Day, Debtor, Fol, Selling Price (Sales), and Cost Price (Cost of Sales).",
-            "tier_2": f"Compute Cost of Sales = Sales × 100 / {100 + markup} for every transaction.",
-            "tier_3": f"Total Sales = {fmt_r(tot_s)}; Total Cost of Sales = {fmt_r(tot_c)}.",
+            "tier_2": f"Evaluate Compute Cost of Sales carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Accurate Doc No, Day, Debtor, Fol across 4 rows", "marks": 4, "editable": True},
@@ -1310,7 +1310,7 @@ def arch_20_dj_filter_cash_and_cpj_transactions_table(rng: random.Random, mode: 
         hints={
             "tier_1": "Cash sales and debtor receipts go to CRJ; EFT payments go to CPJ; ONLY credit sales go to DJ.",
             "tier_2": f"Only Days 6 (Inv {inv0}) and 25 (Inv {inv0+1}) belong in the Debtors Journal.",
-            "tier_3": f"Inv {inv0}: Sales {sp1}, CoS {cp1}; Inv {inv0+1}: Sales {sp2}, CoS {cp2}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Excludes CRJ/CPJ distractors cleanly", "marks": 2, "editable": True},
@@ -1356,7 +1356,7 @@ def arch_21_dj_column_totals_and_cos_control_check_calc(rng: random.Random, mode
         hints={
             "tier_1": "When mark-up % is constant, Total Cost of Sales must reconcile with Total Sales.",
             "tier_2": f"Compute {sales_tot} × 100 / {100 + markup}.",
-            "tier_3": f"True Cost of Sales total = {cos_tot}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Computes {sales_tot} × 100/{100 + markup} = {cos_tot}", "marks": 3, "editable": True},
@@ -1399,7 +1399,7 @@ def arch_22_dj_gross_profit_from_journal_totals_calc(rng: random.Random, mode: s
         hints={
             "tier_1": "Gross profit is the difference between revenue (Sales) and stock cost (Cost of Sales).",
             "tier_2": f"Subtract {fmt_r(cos_tot)} from {fmt_r(sales_tot)}.",
-            "tier_3": f"Gross profit = {gp} (representing a {markup}% mark-up).",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Subtracts Cost of Sales from Sales = {gp}", "marks": 3, "editable": True},
@@ -1463,7 +1463,7 @@ def arch_23_dj_folio_numbering_and_credit_sale_sorting_table(rng: random.Random,
         hints={
             "tier_1": "Journals must always be entered in strict chronological (date / invoice number) sequence.",
             "tier_2": f"Order by Day: {days[0]}, then {days[1]}, then {days[2]}.",
-            "tier_3": f"Inv {inv0} (Day {days[0]}), Inv {inv0+1} (Day {days[1]}), Inv {inv0+2} (Day {days[2]}).",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Entries ordered strictly by Day / Doc No", "marks": 2, "editable": True},
@@ -1486,7 +1486,7 @@ def arch_24_debtors_allowance_definition_and_reasons(rng: random.Random, mode: s
 
     prompt = (
         f"**{debtor}** bought goods on account from **{biz}** and **{scenario}**.\n\n"
-        "Why does **{biz}** grant a **Debtors Allowance**, and which journal records it?"
+        f"Why does **{biz}** grant a **Debtors Allowance**, and which journal records it?"
     )
     correct = "To reduce the debtor's account for damaged, incorrect, or overcharged goods while preserving customer goodwill; recorded in the Debtors Allowance Journal (DAJ)."
     distractors = [
@@ -1509,7 +1509,7 @@ def arch_24_debtors_allowance_definition_and_reasons(rng: random.Random, mode: s
         hints={
             "tier_1": "What does a seller offer a credit customer who returns faulty items or was overcharged?",
             "tier_2": "A Debtors Allowance reduces what the debtor owes and is recorded in the DAJ.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["confusing_debtors_allowance_with_creditors_allowance"],
     )
@@ -1560,8 +1560,8 @@ def arch_25_duplicate_credit_note_source_document_card_svg(rng: random.Random, m
         marks=2,
         hints={
             "tier_1": "The credit note states the selling value returned; convert to cost price using mark-up %.",
-            "tier_2": f"Cost of Sales = {ret_amt} × 100 / {100 + markup}.",
-            "tier_3": f"DAJ Cost of Sales = {ret_cp}.",
+            "tier_2": f"Evaluate Cost of Sales carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Calculates Cost of Sales returned = {ret_cp}", "marks": 2, "editable": True},

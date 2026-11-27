@@ -51,7 +51,7 @@ def gen_subskill_41(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Consider whether this cost occurs only once, recurs monthly, or changes with each cake baked."
     t2 = "Fixed costs stay constant each month; variable costs rise with production."
-    t3 = f"Classification: {correct_ans}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     return _build_question_payload(
         "gr12_tariffs_subskill_41",
@@ -90,7 +90,7 @@ def gen_subskill_42(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Divide the batch ingredients cost ({_fmt_curr(ingredients_cost)}) by {batch_yield}."
     t2 = f"Add the {_fmt_curr(packaging_per_unit)} packaging fee to the ingredient unit cost."
-    t3 = f"Unit cost = ({ingredients_cost} ÷ {batch_yield}) + {packaging_per_unit} = {_fmt_curr(total_unit_cost)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -129,7 +129,7 @@ def gen_subskill_43(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate {markup_pct}% of the unit cost ({_fmt_curr(unit_cost)})."
     t2 = f"Add the markup amount to {_fmt_curr(unit_cost)}."
-    t3 = f"Selling price = {_fmt_curr(unit_cost)} × {1 + markup_pct/100} = {_fmt_curr(selling_price)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -172,7 +172,7 @@ def gen_subskill_44(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Subtract variable cost ({_fmt_curr(variable_cost)}) from selling price ({_fmt_curr(selling_price)}) to find contribution margin."
     t2 = f"Divide total fixed costs ({_fmt_curr(fixed_costs)}) by the contribution margin ({_fmt_curr(contribution_margin)})."
-    t3 = f"Break-even quantity = {fixed_costs} ÷ {contribution_margin} = {breakeven_units} units."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -226,7 +226,7 @@ def gen_subskill_45(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate Total Revenue: {units_sold} × R 65,00."
     t2 = f"Calculate Total Cost: R 5 500 + ({units_sold} × R 25,00)."
-    t3 = f"Net Profit = Revenue - Total Cost = {_fmt_curr(profit)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -269,8 +269,8 @@ def gen_subskill_46(r: random.Random) -> Dict[str, Any]:
         f"3. Required sales volume = {_fmt_curr(fixed_costs + target_profit)} ÷ {_fmt_curr(contrib)} = {required_units} units."
     )
     t1 = f"Add the target profit ({_fmt_curr(target_profit)}) to the fixed costs ({_fmt_curr(fixed_costs)})."
-    t2 = f"Subtract variable cost from selling price: {selling_price} - {variable_cost} = {_fmt_curr(contrib)}."
-    t3 = f"Required units = ({fixed_costs} + {target_profit}) ÷ {contrib} = {required_units} units."
+    t2 = f"Evaluate Subtract variable cost from selling price: {selling_price} - {variable_cost} carefully and check the units."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

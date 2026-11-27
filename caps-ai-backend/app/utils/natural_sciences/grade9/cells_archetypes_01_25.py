@@ -104,7 +104,7 @@ def _make_cell_plate_question(
         "hints": {
             "tier_1": f"Observe where Pin {target_pin} points in the {cell_type}.",
             "tier_2": f"This structure is characterized by: {target['description'][:60]}...",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for make cell plate question, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": [f"organelle_identification_{target_key}_misconception"],
     }
@@ -212,7 +212,7 @@ def arch_13_cell_theory_postulates_and_microscopic_nature_of_life(rng: random.Ra
         "hints": {
             "tier_1": "Do cells generate spontaneously from dust, or do they come from pre-existing cells?",
             "tier_2": "The Cell Theory states that all living organisms consist of cells, the basic units of life.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cell theory postulates and microscopic nature of life, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["cell_theory_postulates_misconception"],
     }
@@ -258,7 +258,7 @@ def arch_14_robert_hooke_and_discovery_of_cork_cells_in_1665(rng: random.Random)
         "hints": {
             "tier_1": "What did cork cells look like to Robert Hooke in 1665?",
             "tier_2": "The dead cell wall compartments resembled small rooms (monastery cells).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for robert hooke and discovery of cork cells in 1665, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["robert_hooke_cork_cell_discovery_misconception"],
     }
@@ -310,7 +310,7 @@ def arch_15_prokaryotic_vs_eukaryotic_cellular_organization_nucleus(rng: random.
         "hints": {
             "tier_1": f"Does {org_name} have a true membrane-bound nucleus?",
             "tier_2": "Prokaryotes lack a nuclear membrane; eukaryotes have a distinct nucleus.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for prokaryotic vs eukaryotic cellular organization nucleus, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["prokaryote_vs_eukaryote_nucleus_misconception"],
     }
@@ -358,7 +358,7 @@ def arch_16_mrs_gren_seven_vital_life_processes_cellular_basis(rng: random.Rando
         "hints": {
             "tier_1": f"Think about what {target_p} means for a single biological cell.",
             "tier_2": f"Match {target_p} to its specific cellular metabolic mechanism.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for mrs gren seven vital life processes cellular basis, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["mrs_gren_cellular_manifestation_misconception"],
     }
@@ -404,7 +404,7 @@ def arch_17_light_microscope_components_optical_pathway_and_stage(rng: random.Ra
         "hints": {
             "tier_1": f"Where is the {target_part} located on a light microscope?",
             "tier_2": f"Match the component to its role in holding, illuminating, focusing, or magnifying the specimen.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for light microscope components optical pathway and stage, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["microscope_component_function_misconception"],
     }
@@ -450,7 +450,7 @@ def arch_18_total_magnification_calculation_eyepiece_and_objective(rng: random.R
         "hints": {
             "tier_1": "Do you add the two magnifications together, or multiply them?",
             "tier_2": "Total magnification is the product of eyepiece magnification and objective magnification.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for total magnification calculation eyepiece and objective, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["total_magnification_addition_error_misconception"],
     }
@@ -472,9 +472,9 @@ def arch_19_microscope_focusing_technique_coarse_vs_fine_adjustment(rng: random.
     )
     options = [
         correct,
-        "The coarse knob turns the glass slide into liquid mercury, causing an explosion in the classroom.",
-        "The coarse adjustment knob burns out the electrical wall socket of the school laboratory.",
-        "The coarse knob makes all cells disappear into a black hole inside the eyepiece.",
+        "The coarse knob converts the glass microscope slide into liquid mercury, causing a chemical reaction.",
+        "The coarse adjustment knob overloads and burns out the electrical wall socket of the school science laboratory.",
+        "The coarse knob magnifies the specimen so rapidly that cells vanish from the optical field of view.",
     ]
     rng.shuffle(options)
     sol = (
@@ -499,7 +499,7 @@ def arch_19_microscope_focusing_technique_coarse_vs_fine_adjustment(rng: random.
         "hints": {
             "tier_1": "What happens if the objective lens collides with the glass slide?",
             "tier_2": "The coarse knob moves the stage too fast and can crush the slide under high power.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for microscope focusing technique coarse vs fine adjustment, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["coarse_focus_high_power_damage_misconception"],
     }
@@ -546,7 +546,7 @@ def arch_20_wet_mount_slide_preparation_onion_epidermal_cells(rng: random.Random
         "hints": {
             "tier_1": f"Why do air bubbles or thick peels ruin a microscope view?",
             "tier_2": f"Review proper technique: {remedy}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for wet mount slide preparation onion epidermal cells, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["wet_mount_coverslip_technique_misconception"],
     }
@@ -602,7 +602,7 @@ def arch_21_biological_staining_iodine_solution_vs_methylene_blue(rng: random.Ra
         "hints": {
             "tier_1": f"What specific organelle does {target_stain.split()[0]} stain clearly?",
             "tier_2": "Stains provide contrast; iodine stains starch/walls, while methylene blue stains nuclei dark blue.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for biological staining iodine solution vs methylene blue, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["biological_stains_iodine_methylene_blue_misconception"],
     }
@@ -651,7 +651,7 @@ def arch_22_biological_magnification_formula_actual_size_calculation(rng: random
         "hints": {
             "tier_1": "Rearrange M = I / A to solve for A: A = I / M.",
             "tier_2": f"Remember to convert {image_mm:.1f} mm into micrometres by multiplying by 1 000 before dividing by {magnification}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for biological magnification formula actual size calculation, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["magnification_unit_conversion_micrometre_misconception"],
     }
@@ -699,7 +699,7 @@ def arch_23_plant_vs_animal_cells_major_structural_differences(rng: random.Rando
         "hints": {
             "tier_1": f"Is {struct_name} unique to plant cells, or is it also in animal cells?",
             "tier_2": "Plant cells have cell walls, chloroplasts, and a large permanent vacuole; animal cells do not.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for plant vs animal cells major structural differences, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["plant_vs_animal_cell_structures_misconception"],
     }
@@ -747,7 +747,7 @@ def arch_24_cellulose_cell_wall_mechanical_support_and_turgor(rng: random.Random
         "hints": {
             "tier_1": "Why don't plant cells burst when soaked in pure water?",
             "tier_2": "The cellulose cell wall resists internal hydrostatic pressure, creating turgor pressure.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cellulose cell wall mechanical support and turgor, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["cell_wall_turgor_osmotic_lysis_misconception"],
     }
@@ -798,7 +798,7 @@ def arch_25_plasma_membrane_selectively_permeable_barrier_function(rng: random.R
         "hints": {
             "tier_1": "What does 'selective' mean when applied to a cell membrane?",
             "tier_2": "The membrane controls which molecules can enter or leave based on size, charge, and permeability.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for plasma membrane selectively permeable barrier function, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["selective_permeability_definition_misconception"],
     }

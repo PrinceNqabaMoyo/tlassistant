@@ -471,14 +471,14 @@ def _build_29(rng: random.Random) -> Dict[str, Any]:
     prompt = (
         f"A hot-air balloon is ascending vertically upwards at a constant velocity of ${_fmt_sa(vb)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$. "
         f"When the balloon is at a height of ${_fmt_sa(h0)}\\text{{ m}}$ above the ground, a small sandbag is released from the basket. "
-        "Ignore air resistance and take $g = 9{{,}}8\\text{{ m}}\\cdot\\text{{s}}^{{-2}}$ downwards.\n\n"
+        "Ignore air resistance and take $g = 9{,}8\\text{ m}\\cdot\\text{s}^{-2}$ downwards.\n\n"
         "1. State the initial velocity (magnitude and direction) of the sandbag at the exact instant of release.\n"
         "2. Calculate the total time taken by the sandbag to reach the ground.\n"
         "3. Calculate the magnitude of the velocity with which the sandbag strikes the ground."
     )
     ans = f"$v_i = {_fmt_sa(vb)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$ upwards, $t = {_fmt_sa(t_flight)}\\text{{ s}}$, $v_{{\\text{{strike}}}} = {_fmt_sa(v_strike)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     steps = [
-        {"rule": "State initial velocity inherited from the moving balloon", "op": "v_i = v_{{\\text{{balloon}}}}", "to": f"{_fmt_sa(vb)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}\\text{{ upwards}}"},
+        {"rule": "State initial velocity inherited from the moving balloon", "op": "v_i = v_{\\text{balloon}}", "to": f"{_fmt_sa(vb)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}\\text{{ upwards}}"},
         {"rule": "Calculate total flight time to ground using quadratic displacement equation", "op": f"\\Delta y = v_i \\Delta t + \\frac{{1}}{{2}}a\\Delta t^2 \\implies -{_fmt_sa(h0)} = ({_fmt_sa(vb)})\\Delta t - 4{{,}}9\\Delta t^2", "to": f"\\Delta t = {_fmt_sa(t_flight)}\\text{{ s}}"},
         {"rule": "Calculate final ground strike speed using third equation of motion", "op": f"v_f^2 = v_i^2 + 2a\\Delta y = ({_fmt_sa(vb)})^2 + 2(-9{{,}}8)(-{_fmt_sa(h0)})", "to": f"{_fmt_sa(v_strike)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
     ]
@@ -515,7 +515,7 @@ def _build_30(rng: random.Random) -> Dict[str, Any]:
     )
     ans = f"$v_i = +{_fmt_sa(vb)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$, $t = {_fmt_sa(t_flight)}\\text{{ s}}$, $v_f = +{_fmt_sa(v_strike)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$ downwards"
     steps = [
-        {"rule": "Identify initial downward velocity inherited from carrier", "op": "v_i = +v_{{\\text{{balloon}}}}", "to": f"+{_fmt_sa(vb)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}\\text{{ downwards}}"},
+        {"rule": "Identify initial downward velocity inherited from carrier", "op": "v_i = +v_{\\text{balloon}}", "to": f"+{_fmt_sa(vb)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}\\text{{ downwards}}"},
         {"rule": "Calculate time to ground taking downwards positive", "op": f"{_fmt_sa(h0)} = ({_fmt_sa(vb)})\\Delta t + 4{{,}}9\\Delta t^2", "to": f"\\Delta t = {_fmt_sa(t_flight)}\\text{{ s}}"},
         {"rule": "Calculate final impact velocity", "op": f"v_f = v_i + g\\Delta t = {_fmt_sa(vb)} + (9{{,}}8)({_fmt_sa(t_flight)})", "to": f"{_fmt_sa(v_strike)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
     ]
@@ -687,17 +687,17 @@ def _build_35(rng: random.Random) -> Dict[str, Any]:
 
     svg_str = _svg_vt_graph(v0, t_apex, t_total, vf)
     prompt = (
-        "Refer to the accompanying velocity-time ($v\\text{{-}}t$) graph for a projectile launched vertically upwards from the ground.\n\n"
+        "Refer to the accompanying velocity-time ($v\\text{-}t$) graph for a projectile launched vertically upwards from the ground.\n\n"
         f"The object leaves the ground at $t = 0\\text{{ s}}$ with velocity $v_i = +{_fmt_sa(v0)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$, "
         f"reaches its apex at $t = {_fmt_sa(t_apex)}\\text{{ s}}$, and returns to the ground at $t = {_fmt_sa(t_total)}\\text{{ s}}$.\n\n"
         "1. State what physical quantity is represented by the gradient of this graph.\n"
         "2. Using the coordinates on the graph, calculate the acceleration of the projectile.\n"
-        "3. Using the area under the graph from $t = 0\\text{{ s}}$ to $t = t_{{\\text{{apex}}}}$, calculate the maximum height reached above the ground."
+        "3. Using the area under the graph from $t = 0\\text{ s}$ to $t = t_{\\text{apex}}$, calculate the maximum height reached above the ground."
     )
     ans = f"Gradient = acceleration, $a = -9{{,}}8\\text{{ m}}\\cdot\\text{{s}}^{{-2}}$, $H_{{\\max}} = {_fmt_sa(h_max)}\\text{{ m}}$"
     steps = [
-        {"rule": "Identify physical meaning of gradient of velocity-time graph", "op": "\\text{{gradient}} = \\frac{{\\Delta v}}{{\\Delta t}}", "to": "\\text{{Acceleration}}"},
-        {"rule": "Calculate numerical gradient using apex coordinates", "op": f"a = \\frac{{0 - ({_fmt_sa(v0)})}}{{{_fmt_sa(t_apex)} - 0}}", "to": "-9{{,}}\\text{{8 m}}\\cdot\\text{{s}}^{{-2}}\\text{{ (downwards)}}"},
+        {"rule": "Identify physical meaning of gradient of velocity-time graph", "op": "\\text{gradient} = \\frac{\\Delta v}{\\Delta t}", "to": "\\text{Acceleration}"},
+        {"rule": "Calculate numerical gradient using apex coordinates", "op": f"a = \\frac{{0 - ({_fmt_sa(v0)})}}{{{_fmt_sa(t_apex)} - 0}}", "to": "-9{,}\\text{8 m}\\cdot\\text{s}^{-2}\\text{ (downwards)}"},
         {"rule": "Calculate maximum vertical displacement using area of triangle", "op": f"\\text{{Area}} = \\frac{{1}}{{2}} \\times \\text{{base}} \\times \\text{{height}} = \\frac{{1}}{{2}}({_fmt_sa(t_apex)})({_fmt_sa(v0)})", "to": f"{_fmt_sa(h_max)}\\text{{ m}}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Velocity-Time Graph for Projectile"}
@@ -728,7 +728,7 @@ def _build_36(rng: random.Random) -> Dict[str, Any]:
 
     svg_str = _svg_vt_graph(v0, t_apex, t_total, vf)
     prompt = (
-        "Refer to the accompanying velocity-time ($v\\text{{-}}t$) graph illustrating the motion of a ball projected vertically upwards from the edge of a platform.\n\n"
+        "Refer to the accompanying velocity-time ($v\\text{-}t$) graph illustrating the motion of a ball projected vertically upwards from the edge of a platform.\n\n"
         f"The projectile is launched upwards with initial velocity $v_i = +{_fmt_sa(v0)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$, reaches its apex at $t = {_fmt_sa(t_apex)}\\text{{ s}}$, "
         f"and hits the ground at $t = {_fmt_sa(t_total)}\\text{{ s}}$ with velocity $v_f = {_fmt_sa(vf)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$.\n\n"
         "1. Calculate the maximum height reached above the platform using the positive area under the graph.\n"
@@ -768,7 +768,7 @@ def _build_37(rng: random.Random) -> Dict[str, Any]:
 
     svg_str = _svg_vt_bouncing(v_imp, v_reb, t1, dt_c, t2)
     prompt = (
-        "Refer to the accompanying velocity-time ($v\\text{{-}}t$) graph for a ball dropped from rest that bounces once off the floor.\n\n"
+        "Refer to the accompanying velocity-time ($v\\text{-}t$) graph for a ball dropped from rest that bounces once off the floor.\n\n"
         f"The ball strikes the floor at $t = {_fmt_sa(t1)}\\text{{ s}}$ with velocity $-{_fmt_sa(v_imp)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$, "
         f"undergoes a rapid collision lasting ${_fmt_sa(dt_c)}\\text{{ s}}$, rebounds upwards with initial speed $+{_fmt_sa(v_reb)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$, "
         f"and reaches its rebound apex at $t = {_fmt_sa(t_end)}\\text{{ s}}$.\n\n"
@@ -777,7 +777,7 @@ def _build_37(rng: random.Random) -> Dict[str, Any]:
     )
     ans = f"Gradient $= -9{{,}}8\\text{{ m}}\\cdot\\text{{s}}^{{-2}}$ (free-fall acceleration $g$), $h_{{\\text{{rebound}}}} = {_fmt_sa(h_reb)}\\text{{ m}}$"
     steps = [
-        {"rule": "Explain identical slopes during both airborne phases", "op": "\\text{{Airborne motion under gravity only}}", "to": "a = -9{{,}}\\text{{8 m}}\\cdot\\text{{s}}^{{-2}}\\text{{ throughout}}"},
+        {"rule": "Explain identical slopes during both airborne phases", "op": "\\text{Airborne motion under gravity only}", "to": "a = -9{,}\\text{8 m}\\cdot\\text{s}^{-2}\\text{ throughout}"},
         {"rule": "Calculate maximum rebound height from area under rebound portion of graph", "op": f"\\Delta y = \\frac{{1}}{{2}} \\times \\text{{base}} \\times \\text{{height}} = \\frac{{1}}{{2}}({_fmt_sa(t2)})({_fmt_sa(v_reb)})", "to": f"{_fmt_sa(h_reb)}\\text{{ m}}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Bouncing Ball Velocity-Time Graph"}
@@ -808,7 +808,7 @@ def _build_38(rng: random.Random) -> Dict[str, Any]:
 
     svg_str = _svg_vt_bouncing(v0, v1, t_drop, dt, t_reb1)
     prompt = (
-        "Refer to the accompanying velocity-time ($v\\text{{-}}t$) graph illustrating the consecutive bounces of a ball dropped from rest.\n\n"
+        "Refer to the accompanying velocity-time ($v\\text{-}t$) graph illustrating the consecutive bounces of a ball dropped from rest.\n\n"
         f"The first impact occurs with speed $v_1 = {_fmt_sa(v0)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$, and the rebound speed is $v_1' = {_fmt_sa(v1)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$.\n\n"
         "1. Calculate the coefficient of restitution $e = \\frac{v'}{v}$ for the first bounce.\n"
         "2. If this collision efficiency factor remains constant, determine the expected rebound speed $v_2'$ after the second bounce."
@@ -843,14 +843,14 @@ def _build_39(rng: random.Random) -> Dict[str, Any]:
 
     svg_str = _svg_yt_parabola(h_max, t_apex, t_total, 0.0)
     prompt = (
-        "Refer to the accompanying position-time ($y\\text{{-}}t$) graph illustrating the vertical motion of a ball projected upwards from ground level.\n\n"
+        "Refer to the accompanying position-time ($y\\text{-}t$) graph illustrating the vertical motion of a ball projected upwards from ground level.\n\n"
         f"The vertex of the symmetrical parabola occurs at $(t, y) = ({_fmt_sa(t_apex)}\\text{{ s}}, {_fmt_sa(h_max)}\\text{{ m}})$.\n\n"
-        "1. What is the value of the gradient of the graph at the vertex ($t = {_fmt_sa(t_apex)}\\text{{ s}}$), and what physical quantity does it represent?\n"
+        "1. What is the value of the gradient of the graph at the vertex ($t = {_fmt_sa(t_apex)}\\text{ s}$), and what physical quantity does it represent?\n"
         "2. Using the coordinates of the apex, calculate the initial projection speed $v_i$ of the ball."
     )
     ans = f"Gradient at vertex $= 0\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$ (velocity is zero at apex), $v_i = {_fmt_sa(v0)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     steps = [
-        {"rule": "Interpret gradient at turning point of position-time graph", "op": "\\frac{dy}{dt} = 0", "to": "v = 0\\text{{ m}}\\cdot\\text{{s}}^{{-1}}\\text{{ at apex}}"},
+        {"rule": "Interpret gradient at turning point of position-time graph", "op": "\\frac{dy}{dt} = 0", "to": "v = 0\\text{ m}\\cdot\\text{s}^{-1}\\text{ at apex}"},
         {"rule": "Calculate initial projection velocity using apex height", "op": f"v_f^2 = v_i^2 - 2gH_{{\\max}} \\implies v_i = \\sqrt{{2(9{{,}}8)({_fmt_sa(h_max)})}}", "to": f"{_fmt_sa(v0)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Position-Time Graph for Vertical Projection"}
@@ -880,7 +880,7 @@ def _build_40(rng: random.Random) -> Dict[str, Any]:
 
     svg_str = _svg_yt_parabola(h_max, t_apex, t_total, h_cliff)
     prompt = (
-        "Refer to the accompanying position-time ($y\\text{{-}}t$) graph for a projectile fired upwards from a launch pad above ground level.\n\n"
+        "Refer to the accompanying position-time ($y\\text{-}t$) graph for a projectile fired upwards from a launch pad above ground level.\n\n"
         f"The curve shows the projectile at $y = {_fmt_sa(h_cliff)}\\text{{ m}}$ at $t = 0\\text{{ s}}$, reaching a maximum height of "
         f"$y = {_fmt_sa(h_max)}\\text{{ m}}$ at $t = {_fmt_sa(t_apex)}\\text{{ s}}$, and striking the ground level ($y = 0\\text{{ m}}$) at $t = {_fmt_sa(t_total)}\\text{{ s}}$.\n\n"
         "1. Identify the height of the launch pad above the ground.\n"
@@ -888,7 +888,7 @@ def _build_40(rng: random.Random) -> Dict[str, Any]:
     )
     ans = f"Launch pad height $= {_fmt_sa(h_cliff)}\\text{{ m}}$, $v_{{\\text{{strike}}}} = {_fmt_sa(vf)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     steps = [
-        {"rule": "Read launch pad height from y-intercept at t = 0", "op": "y(0) = H_{{\\text{{launch}}}}", "to": f"{_fmt_sa(h_cliff)}\\text{{ m}}"},
+        {"rule": "Read launch pad height from y-intercept at t = 0", "op": "y(0) = H_{\\text{launch}}", "to": f"{_fmt_sa(h_cliff)}\\text{{ m}}"},
         {"rule": "Calculate ground strike speed from total descent from apex", "op": f"v_f = \\sqrt{{2gH_{{\\max}}}} = \\sqrt{{2(9{{,}}8)({_fmt_sa(h_max)})}}", "to": f"{_fmt_sa(vf)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Position-Time Graph for Cliff Launch"}
@@ -920,14 +920,14 @@ def _build_41(rng: random.Random) -> Dict[str, Any]:
     prompt = (
         f"A ball is released from rest from an initial height of $h_0 = {_fmt_sa(h0)}\\text{{ m}}$. "
         f"On its first bounce, it reaches a peak height of $h_1 = {_fmt_sa(h1)}\\text{{ m}}$.\n\n"
-        "In a position-time ($y\\text{{-}}t$) graph of this motion with the ground as $y = 0\\text{{ m}}$:\n"
+        "In a position-time ($y\\text{-}t$) graph of this motion with the ground as $y = 0\\text{ m}$:\n"
         "1. Describe the shape of the curve while the ball is airborne.\n"
         f"2. Calculate the time $t_1$ at which the ball first strikes the ground.\n"
         f"3. Calculate the time $t_2$ at which the ball reaches its first rebound apex (neglect contact time)."
     )
     ans = f"Inverted parabolic arcs, $t_1 = {_fmt_sa(t1)}\\text{{ s}}$, $t_2 = {_fmt_sa(t_apex1)}\\text{{ s}}$"
     steps = [
-        {"rule": "State shape of position-time curve under uniform acceleration", "op": "y(t) = y_0 + v_0 t - 4{{,}}9 t^2", "to": "\\text{{Concave-down parabolic segments}}"},
+        {"rule": "State shape of position-time curve under uniform acceleration", "op": "y(t) = y_0 + v_0 t - 4{,}9 t^2", "to": "\\text{Concave-down parabolic segments}"},
         {"rule": "Calculate first impact time from free fall", "op": f"t_1 = \\sqrt{{\\frac{{2h_0}}{{g}}}} = \\sqrt{{\\frac{{2({_fmt_sa(h0)})}}{{9{{,}}8}}}}", "to": f"{_fmt_sa(t1)}\\text{{ s}}"},
         {"rule": "Calculate time to reach rebound peak", "op": f"t_2 = t_1 + \\sqrt{{\\frac{{2h_1}}{{g}}}} = {_fmt_sa(t1)} + {_fmt_sa(t_reb)}", "to": f"{_fmt_sa(t_apex1)}\\text{{ s}}"},
     ]
@@ -951,18 +951,18 @@ def _build_42(rng: random.Random) -> Dict[str, Any]:
     svg_str = _svg_at_graph(-9.8, t_flight, has_spike=False)
 
     prompt = (
-        "Refer to the accompanying acceleration-time ($a\\text{{-}}t$) graph for a ball projected vertically upwards from the ground.\n\n"
+        "Refer to the accompanying acceleration-time ($a\\text{-}t$) graph for a ball projected vertically upwards from the ground.\n\n"
         f"The flight lasts for ${_fmt_sa(t_flight)}\\text{{ s}}$ until the ball returns to the ground. "
         "Taking upwards as the positive direction:\n\n"
-        "1. Explain why the line on the graph is horizontal and lies at $-9{{,}}8\\text{{ m}}\\cdot\\text{{s}}^{{-2}}$ throughout the entire flight.\n"
-        "2. What physical quantity is represented by the area between the horizontal line and the time axis from $t = 0\\text{{ s}}$ to $t = {_fmt_sa(t_flight)}\\text{{ s}}$?\n"
+        "1. Explain why the line on the graph is horizontal and lies at $-9{,}8\\text{ m}\\cdot\\text{s}^{-2}$ throughout the entire flight.\n"
+        "2. What physical quantity is represented by the area between the horizontal line and the time axis from $t = 0\\text{ s}$ to $t = {_fmt_sa(t_flight)}\\text{ s}$?\n"
         f"3. Calculate the numerical value of this area."
     )
     d_v = round(-9.8 * t_flight, 2)
     ans = f"Constant downward gravitational acceleration $g$, Area represents change in velocity $\\Delta v = {_fmt_sa(d_v)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     steps = [
-        {"rule": "Explain constant acceleration in free fall", "op": "F_{{\\text{{net}}}} = F_g = mg \\implies a = -g", "to": "-9{{,}}\\text{{8 m}}\\cdot\\text{{s}}^{{-2}}\\text{{ constant}}"},
-        {"rule": "Identify meaning of area under acceleration-time graph", "op": "\\int a\\, dt = \\Delta v", "to": "\\text{{Change in velocity }} \\Delta v"},
+        {"rule": "Explain constant acceleration in free fall", "op": "F_{\\text{net}} = F_g = mg \\implies a = -g", "to": "-9{,}\\text{8 m}\\cdot\\text{s}^{-2}\\text{ constant}"},
+        {"rule": "Identify meaning of area under acceleration-time graph", "op": "\\int a\\, dt = \\Delta v", "to": "\\text{Change in velocity } \\Delta v"},
         {"rule": "Calculate numerical area", "op": f"\\text{{Area}} = (-9{{,}}8) \\times {_fmt_sa(t_flight)}", "to": f"{_fmt_sa(d_v)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Acceleration-Time Graph in Free Fall"}
@@ -988,16 +988,16 @@ def _build_43(rng: random.Random) -> Dict[str, Any]:
     svg_str = _svg_at_graph(-9.8, t_flight, has_spike=True, f_spike=f_spike)
 
     prompt = (
-        "Refer to the accompanying acceleration-time ($a\\text{{-}}t$) graph for a bouncing rubber ball.\n\n"
-        "The graph remains at $-9{{,}}8\\text{{ m}}\\cdot\\text{{s}}^{{-2}}$ while the ball is airborne, but exhibits an intense, "
+        "Refer to the accompanying acceleration-time ($a\\text{-}t$) graph for a bouncing rubber ball.\n\n"
+        "The graph remains at $-9{,}8\\text{ m}\\cdot\\text{s}^{-2}$ while the ball is airborne, but exhibits an intense, "
         "brief positive peak during its collision with the floor.\n\n"
-        "1. Taking upwards as positive, explain why the acceleration during collision with the floor is positive and much larger in magnitude than $9{{,}}8\\text{{ m}}\\cdot\\text{{s}}^{{-2}}$.\n"
+        "1. Taking upwards as positive, explain why the acceleration during collision with the floor is positive and much larger in magnitude than $9{,}8\\text{ m}\\cdot\\text{s}^{-2}$.\n"
         "2. State what upward force causes this large positive acceleration during contact with the floor."
     )
     ans = "Upward normal force from floor $F_N > mg$ causes rapid upward change in velocity ($\\Delta v > 0$); Normal force $F_N$"
     steps = [
-        {"rule": "Explain positive acceleration spike during contact", "op": "a = \\frac{v_f - v_i}{\\Delta t} = \\frac{(+v_{{\\text{{reb}}}}) - (-v_{{\\text{{imp}}}})}{\\Delta t} > 0", "to": "\\text{{Large positive upward acceleration}}"},
-        {"rule": "Identify causative contact force", "op": "F_{{\\text{{net}}}} = F_N - mg = ma", "to": "\\text{{Upward normal force }} F_N"},
+        {"rule": "Explain positive acceleration spike during contact", "op": "a = \\frac{v_f - v_i}{\\Delta t} = \\frac{(+v_{\\text{reb}}) - (-v_{\\text{imp}})}{\\Delta t} > 0", "to": "\\text{Large positive upward acceleration}"},
+        {"rule": "Identify causative contact force", "op": "F_{\\text{net}} = F_N - mg = ma", "to": "\\text{Upward normal force } F_N"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Acceleration-Time Graph with Impact Spike"}
     return _base_contract(
@@ -1024,16 +1024,16 @@ def _build_44(rng: random.Random) -> Dict[str, Any]:
     svg_str = _svg_yt_parabola(h_max, t_apex, t_total, 0.0)
 
     prompt = (
-        "Refer to the accompanying position-time ($y\\text{{-}}t$) graph for a stone projected vertically upwards from ground level ($y = 0\\text{{ m}}$).\n\n"
+        "Refer to the accompanying position-time ($y\\text{-}t$) graph for a stone projected vertically upwards from ground level ($y = 0\\text{ m}$).\n\n"
         f"The parabolic curve has its vertex at $(t, y) = ({_fmt_sa(t_apex)}\\text{{ s}}, {_fmt_sa(h_max)}\\text{{ m}})$ "
         f"and returns to $y = 0\\text{{ m}}$ at $t = {_fmt_sa(t_total)}\\text{{ s}}$.\n\n"
-        "If this motion is converted into a corresponding velocity-time ($v\\text{{-}}t$) graph (taking upwards as positive):\n"
-        "1. State the shape and sign of the gradient of the $v\\text{{-}}t$ line.\n"
-        "2. State the value of the vertical velocity at $t = 0\\text{{ s}}$ and at $t = {_fmt_sa(t_apex)}\\text{{ s}}$."
+        "If this motion is converted into a corresponding velocity-time ($v\\text{-}t$) graph (taking upwards as positive):\n"
+        "1. State the shape and sign of the gradient of the $v\\text{-}t$ line.\n"
+        "2. State the value of the vertical velocity at $t = 0\\text{ s}$ and at $t = {_fmt_sa(t_apex)}\\text{ s}$."
     )
     ans = f"Straight line with constant negative gradient ($-9{{,}}8\\text{{ m}}\\cdot\\text{{s}}^{{-2}}$); $v(0) = +{_fmt_sa(v0)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$, $v({_fmt_sa(t_apex)}) = 0\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     steps = [
-        {"rule": "Determine shape and slope of converted v-t graph", "op": "v(t) = \\frac{dy}{dt} = v_0 - 9{{,}}8 t", "to": "\\text{{Straight line with slope }} -9{{,}}8"},
+        {"rule": "Determine shape and slope of converted v-t graph", "op": "v(t) = \\frac{dy}{dt} = v_0 - 9{,}8 t", "to": "\\text{Straight line with slope } -9{,}8"},
         {"rule": "Identify velocity at start and apex", "op": f"v_0 = \\sqrt{{2(9{{,}}8)({_fmt_sa(h_max)})}},\\; v_{{\\text{{apex}}}} = 0", "to": f"+{_fmt_sa(v0)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}\\text{{ and }} 0\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Position-Time Graph for Conversion"}
@@ -1061,9 +1061,9 @@ def _build_45(rng: random.Random) -> Dict[str, Any]:
     prompt = (
         f"A velocity-time ($v\\text{{-}}t$) graph for a projectile launched vertically upwards from the ground is a straight line "
         f"starting at $(0\\text{{ s}}, +{_fmt_sa(v0)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}})$ and crossing the time axis at $t = {_fmt_sa(t_apex)}\\text{{ s}}$.\n\n"
-        "If this motion is converted into a position-time ($y\\text{{-}}t$) graph:\n"
+        "If this motion is converted into a position-time ($y\\text{-}t$) graph:\n"
         "1. State the coordinates $(t, y)$ of the turning point (apex vertex) of the resulting curve.\n"
-        "2. Explain how this vertical coordinate was calculated from the original $v\\text{{-}}t$ graph."
+        "2. Explain how this vertical coordinate was calculated from the original $v\\text{-}t$ graph."
     )
     ans = f"Vertex coordinates $= ({_fmt_sa(t_apex)}\\text{{ s}}, {_fmt_sa(h_max)}\\text{{ m}})$; Calculated from triangular area under $v\\text{{-}}t$ graph"
     steps = [
@@ -1105,13 +1105,13 @@ def _build_46(rng: random.Random) -> Dict[str, Any]:
 
     prompt = (
         "Refer to the accompanying ticker-tape diagram obtained from an experiment investigating free fall under gravity.\n\n"
-        "A ticker timer operating at a frequency of $50\\text{{ Hz}}$ produced dots on a tape attached to a falling mass. "
+        "A ticker timer operating at a frequency of $50\\text{ Hz}$ produced dots on a tape attached to a falling mass. "
         f"The recorded cumulative positions from the start are:\n"
         f"- $D_0 = 0\\text{{ cm}}$, $D_1 = {_fmt_sa(dots_cm[1])}\\text{{ cm}}$, $D_2 = {_fmt_sa(dots_cm[2])}\\text{{ cm}}$, "
         f"$D_3 = {_fmt_sa(dots_cm[3])}\\text{{ cm}}$, $D_4 = {_fmt_sa(dots_cm[4])}\\text{{ cm}}$, $D_5 = {_fmt_sa(dots_cm[5])}\\text{{ cm}}$.\n\n"
         "1. Calculate the time interval $\\Delta t$ between two consecutive dots.\n"
         "2. Calculate the average velocity during interval $D_2 \\to D_3$ and interval $D_3 \\to D_4$.\n"
-        "3. Using these velocities, calculate the experimental acceleration due to gravity $g_{{\\text{{exp}}}}$."
+        "3. Using these velocities, calculate the experimental acceleration due to gravity $g_{\\text{exp}}$."
     )
     ans = f"$\\Delta t = 0{{,}}02\\text{{ s}}$, $g_{{\\text{{exp}}}} = {_fmt_sa(g_exp)}\\text{{ m}}\\cdot\\text{{s}}^{{-2}}$"
     steps = [
@@ -1156,7 +1156,7 @@ def _build_47(rng: random.Random) -> Dict[str, Any]:
         f"The timer records the flag blocking duration at Photogate 1 as $\\Delta t_1 = {_fmt_sa(dt1, 4)}\\text{{ s}}$, "
         f"and at Photogate 2 as $\\Delta t_2 = {_fmt_sa(dt2, 4)}\\text{{ s}}$.\n\n"
         "1. Calculate the instantaneous speed of the cylinder as it passes Photogate 1 and Photogate 2.\n"
-        "2. Using an appropriate equation of motion, calculate the experimental acceleration $g_{{\\text{{exp}}}}$."
+        "2. Using an appropriate equation of motion, calculate the experimental acceleration $g_{\\text{exp}}$."
     )
     ans = f"$v_1 = {_fmt_sa(v1)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$, $v_2 = {_fmt_sa(v2)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$, $g_{{\\text{{exp}}}} = {_fmt_sa(g_exp)}\\text{{ m}}\\cdot\\text{{s}}^{{-2}}$"
     steps = [
@@ -1195,7 +1195,7 @@ def _build_48(rng: random.Random) -> Dict[str, Any]:
     ans = f"Percentage error $= {_fmt_sa(pct_err)}\\%$; Systematic: uncalibrated timer/air resistance; Random: parallax reading error/human reaction time"
     steps = [
         {"rule": "Calculate experimental percentage error", "op": f"\\%_{{\\text{{error}}}} = \\frac{{|g_{{\\text{{exp}}}} - g_{{\\text{{accepted}}}}|}}{{g_{{\\text{{accepted}}}}}} \\times 100\\% = \\frac{{|{_fmt_sa(g_exp)} - 9{{,}}8|}}{{9{{,}}8}} \\times 100\\%", "to": f"{_fmt_sa(pct_err)}\\%"},
-        {"rule": "Identify experimental error categories", "op": "\\text{{Systematic vs Random}}", "to": "\\text{{Systematic: air resistance / calibration; Random: parallax}}"},
+        {"rule": "Identify experimental error categories", "op": "\\text{Systematic vs Random}", "to": "\\text{Systematic: air resistance / calibration; Random: parallax}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -1218,7 +1218,7 @@ def _build_49(rng: random.Random) -> Dict[str, Any]:
         "A learner designs an investigation to test the following hypothesis:\n"
         f"*\"The acceleration of a freely falling sphere increases as its mass increases when dropped from a fixed height of {_fmt_sa(h_drop)}\\text{{ m}}.\"*\n\n"
         "The learner drops three solid spheres of identical diameter and polished surface finish, but made of different materials "
-        "(wood: $0{{,}}1\\text{{ kg}}$, aluminium: $0{{,}}3\\text{{ kg}}$, lead: $1{{,}}2\\text{{ kg}}$), using an electromagnetic release mechanism.\n\n"
+        "(wood: $0{,}1\\text{ kg}$, aluminium: $0{,}3\\text{ kg}$, lead: $1{,}2\\text{ kg}$), using an electromagnetic release mechanism.\n\n"
         "1. Identify the independent variable in this investigation.\n"
         "2. Identify the dependent variable.\n"
         "3. Name two controlled variables that must be kept constant to ensure a fair test.\n"
@@ -1226,10 +1226,10 @@ def _build_49(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "Independent: Mass of sphere; Dependent: Acceleration / time of fall; Controlled: Drop height, sphere diameter/shape; Hypothesis is REJECTED"
     steps = [
-        {"rule": "Identify independent variable (the factor deliberately altered)", "op": "\\text{{Manipulated factor}}", "to": "\\text{{Mass of the sphere}}"},
-        {"rule": "Identify dependent variable (the observed response)", "op": "\\text{{Measured outcome}}", "to": "\\text{{Acceleration due to gravity / time of fall}}"},
-        {"rule": "Identify controlled variables ensuring valid comparison", "op": "\\text{{Fixed conditions}}", "to": "\\text{{Height of release, sphere diameter/aerodynamic shape}}"},
-        {"rule": "Formulate conclusion based on gravitational free fall theory", "op": "a = \\frac{F_g}{m} = \\frac{mg}{m} = g", "to": "\\text{{Rejected: gravitational acceleration is independent of mass}}"},
+        {"rule": "Identify independent variable (the factor deliberately altered)", "op": "\\text{Manipulated factor}", "to": "\\text{Mass of the sphere}"},
+        {"rule": "Identify dependent variable (the observed response)", "op": "\\text{Measured outcome}", "to": "\\text{Acceleration due to gravity / time of fall}"},
+        {"rule": "Identify controlled variables ensuring valid comparison", "op": "\\text{Fixed conditions}", "to": "\\text{Height of release, sphere diameter/aerodynamic shape}"},
+        {"rule": "Formulate conclusion based on gravitational free fall theory", "op": "a = \\frac{F_g}{m} = \\frac{mg}{m} = g", "to": "\\text{Rejected: gravitational acceleration is independent of mass}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -1281,7 +1281,7 @@ def _build_50(rng: random.Random) -> Dict[str, Any]:
         f"$H_{{\\text{{reb}}}} = {_fmt_sa(h_reb)}\\text{{ m}}$, $t_{{\\text{{total}}}} = {_fmt_sa(t_total_apex)}\\text{{ s}}$"
     )
     steps = [
-        {"rule": "Identify upward velocity inherited from balloon", "op": "v_i = +v_{{\\text{{balloon}}}}", "to": f"+{_fmt_sa(vb)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
+        {"rule": "Identify upward velocity inherited from balloon", "op": "v_i = +v_{\\text{balloon}}", "to": f"+{_fmt_sa(vb)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
         {"rule": "Calculate flight time to ground", "op": f"-{_fmt_sa(h0)} = ({_fmt_sa(vb)})t - 4{{,}}9 t^2", "to": f"t_1 = {_fmt_sa(t_flight1)}\\text{{ s}}"},
         {"rule": "Calculate impact velocity", "op": f"v_f^2 = ({_fmt_sa(vb)})^2 + 2(-9{{,}}8)(-{_fmt_sa(h0)})", "to": f"{_fmt_sa(v_strike)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
         {"rule": "Calculate rebound velocity and maximum rebound height", "op": f"v_{{\\text{{reb}}}} = {_fmt_sa(e_ret)} \\times {_fmt_sa(v_strike)} = {_fmt_sa(v_reb)} \\implies H_{{\\text{{reb}}}} = \\frac{{{_fmt_sa(v_reb)}^2}}{{19{{,}}6}}", "to": f"{_fmt_sa(h_reb)}\\text{{ m}}"},

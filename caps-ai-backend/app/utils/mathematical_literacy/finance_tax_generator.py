@@ -94,7 +94,7 @@ def _build_taxable_income_drill(r: random.Random) -> Dict[str, Any]:
     hints = {
         "tier_1": "Multiply monthly amounts by 12 to find the annual values.",
         "tier_2": "Taxable Income = Annual Gross Income - Tax-Exempt Pension Contributions.",
-        "tier_3": f"Taxable Income = R{annual_gross:,} - R{int(annual_pension):,} = R{int(taxable_income):,}.".replace(",", " "),
+        "tier_3": "Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.".replace(",", " "),
     }
 
     return {
@@ -313,7 +313,7 @@ def _build_compound_tax(r: random.Random) -> Dict[str, Any]:
     hints = {
         "tier_1": "Multiply monthly salary by 12, locate the tax bracket, then subtract the age rebates and annual medical tax credits.",
         "tier_2": "Annual Tax Payable = Tax Before Rebates - Applicable Rebates - Annual Medical Scheme Fees Tax Credits. Monthly PAYE = Annual Tax / 12.",
-        "tier_3": f"Monthly PAYE = R{monthly_paye:,.2f}, Net Salary = R{net_monthly_salary:,.2f}.".replace(",", " "),
+        "tier_3": "Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.".replace(",", " "),
     }
 
     return {

@@ -55,7 +55,7 @@ def _svg_flow_box(
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px;">'
+        f'width="100%" style="background-color:#ffffff; max-width:{width}px;">'
         f'{"".join(elements)}'
         f'</svg>'
     )
@@ -83,7 +83,7 @@ def arch_01_single_operation_forward_addition(rng: random.Random) -> Dict[str, A
         "marks": 1,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_01",
-        "hints": {"tier_1": f"Add {c} to the input value {x}.", "tier_2": f"{x} + {c}", "tier_3": ans},
+        "hints": {"tier_1": f"Add {c} to the input value {x}.", "tier_2": 'Recall the governing rule, relationship, or classification for single operation forward addition and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for single operation forward addition, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["addition_error"]
     }
 
@@ -111,7 +111,7 @@ def arch_02_single_operation_forward_subtraction(rng: random.Random) -> Dict[str
         "marks": 1,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_02",
-        "hints": {"tier_1": f"Subtract {c} from {x}.", "tier_2": f"{x} - {c}", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to single operation forward subtraction within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for single operation forward subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for single operation forward subtraction, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["subtraction_order_reversal"]
     }
 
@@ -138,7 +138,7 @@ def arch_03_single_operation_forward_multiplication(rng: random.Random) -> Dict[
         "marks": 1,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_03",
-        "hints": {"tier_1": f"Multiply {x} by {m}.", "tier_2": f"{x} * {m}", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to single operation forward multiplication within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for single operation forward multiplication and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for single operation forward multiplication, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["times_table_multiplication_error"]
     }
 
@@ -166,7 +166,7 @@ def arch_04_single_operation_forward_division(rng: random.Random) -> Dict[str, A
         "marks": 1,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_04",
-        "hints": {"tier_1": f"Divide {x} by {d}.", "tier_2": f"{x} / {d}", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to single operation forward division within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for single operation forward division and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for single operation forward division, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["division_fact_error"]
     }
 
@@ -198,7 +198,7 @@ def arch_05_single_operation_reverse_subtraction_to_addition(rng: random.Random)
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_05",
-        "hints": {"tier_1": f"Use the inverse operation: add {c} to {out_val}.", "tier_2": f"{out_val} + {c}", "tier_3": ans},
+        "hints": {"tier_1": f"Use the inverse operation: add {c} to {out_val}.", "tier_2": 'Recall the governing rule, relationship, or classification for single operation reverse subtraction to addition and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for single operation reverse subtraction to addition, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["subtracting_instead_of_adding_in_reverse"]
     }
 
@@ -229,7 +229,7 @@ def arch_06_single_operation_reverse_addition_to_subtraction(rng: random.Random)
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_06",
-        "hints": {"tier_1": f"Subtract {c} from {out_val}.", "tier_2": f"{out_val} - {c}", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to single operation reverse addition to subtraction within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for single operation reverse addition to subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for single operation reverse addition to subtraction, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["adding_instead_of_subtracting_in_reverse"]
     }
 
@@ -260,7 +260,7 @@ def arch_07_single_operation_reverse_division_to_multiplication(rng: random.Rand
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_07",
-        "hints": {"tier_1": f"Multiply {out_val} by {d}.", "tier_2": f"{out_val} * {d}", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to single operation reverse division to multiplication within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for single operation reverse division to multiplication and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for single operation reverse division to multiplication, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["dividing_output_again"]
     }
 
@@ -291,7 +291,7 @@ def arch_08_single_operation_reverse_multiplication_to_division(rng: random.Rand
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_08",
-        "hints": {"tier_1": f"Divide {out_val} by {m}.", "tier_2": f"{out_val} / {m}", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to single operation reverse multiplication to division within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for single operation reverse multiplication to division and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for single operation reverse multiplication to division, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["multiplying_in_reverse"]
     }
 
@@ -323,7 +323,7 @@ def arch_09_two_step_rule_multiply_then_add(rng: random.Random) -> Dict[str, Any
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_09",
-        "hints": {"tier_1": f"First calculate {x} * {m}.", "tier_2": f"Then add {c} to {step1}.", "tier_3": ans},
+        "hints": {"tier_1": f"First calculate {x} * {m}.", "tier_2": 'Recall the governing rule, relationship, or classification for two step rule multiply then add and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step rule multiply then add, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["adding_before_multiplying"]
     }
 
@@ -355,7 +355,7 @@ def arch_10_two_step_rule_multiply_then_subtract(rng: random.Random) -> Dict[str
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_10",
-        "hints": {"tier_1": f"Multiply {x} by {m} first.", "tier_2": f"Subtract {c} from {step1}.", "tier_3": ans},
+        "hints": {"tier_1": f"Multiply {x} by {m} first.", "tier_2": 'Recall the governing rule, relationship, or classification for two step rule multiply then subtract and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step rule multiply then subtract, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["order_of_operations_reversal"]
     }
 
@@ -387,7 +387,7 @@ def arch_11_two_step_rule_divide_then_add(rng: random.Random) -> Dict[str, Any]:
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_11",
-        "hints": {"tier_1": f"First divide {x} by {d}.", "tier_2": f"Then add {c} to {quot}.", "tier_3": ans},
+        "hints": {"tier_1": f"First divide {x} by {d}.", "tier_2": 'Recall the governing rule, relationship, or classification for two step rule divide then add and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step rule divide then add, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["division_order_error"]
     }
 
@@ -420,7 +420,7 @@ def arch_12_two_step_rule_divide_then_subtract(rng: random.Random) -> Dict[str, 
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_12",
-        "hints": {"tier_1": f"Divide {x} by {d}.", "tier_2": f"Subtract {c} from {quot}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step rule divide then subtract within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for two step rule divide then subtract and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step rule divide then subtract, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["subtraction_arithmetic_slip"]
     }
 
@@ -456,7 +456,7 @@ def arch_13_two_step_rule_add_then_multiply_brackets(rng: random.Random) -> Dict
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_13",
-        "hints": {"tier_1": f"Add {c} to {x} first.", "tier_2": f"Multiply {step1} by {m}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step rule add then multiply brackets within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for two step rule add then multiply brackets and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step rule add then multiply brackets, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["ignoring_operator_sequence_in_flow_diagram"]
     }
 
@@ -488,7 +488,7 @@ def arch_14_two_step_rule_subtract_then_multiply_brackets(rng: random.Random) ->
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_14",
-        "hints": {"tier_1": f"Subtract {c} from {x}.", "tier_2": f"Multiply {step1} by {m}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step rule subtract then multiply brackets within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for two step rule subtract then multiply brackets and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step rule subtract then multiply brackets, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["multiplying_before_subtracting"]
     }
 
@@ -526,8 +526,8 @@ def arch_15_two_step_reverse_multiply_add_to_input(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g7_fn1_15",
         "hints": {
             "tier_1": f"Reverse order of operations: subtract {c} from {out_val} first.",
-            "tier_2": f"Then divide {out_val - c} by {m}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for two step reverse multiply add to input and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for two step reverse multiply add to input, checking units, signs, and Functions 1 conventions.'
         },
         "misconception_tags": ["dividing_before_subtracting_in_reverse"]
     }
@@ -562,7 +562,7 @@ def arch_16_two_step_reverse_multiply_subtract_to_input(rng: random.Random) -> D
         "marks": 3,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_16",
-        "hints": {"tier_1": f"Add {c} to {out_val}.", "tier_2": f"Divide by {m}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step reverse multiply subtract to input within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for two step reverse multiply subtract to input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step reverse multiply subtract to input, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["subtracting_instead_of_adding_in_two_step_reverse"]
     }
 
@@ -595,7 +595,7 @@ def arch_17_two_step_reverse_divide_add_to_input(rng: random.Random) -> Dict[str
         "marks": 3,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_17",
-        "hints": {"tier_1": f"Subtract {c} from {out_val}.", "tier_2": f"Multiply by {d}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step reverse divide add to input within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for two step reverse divide add to input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step reverse divide add to input, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["dividing_instead_of_multiplying"]
     }
 
@@ -632,7 +632,7 @@ def arch_18_two_step_reverse_brackets_rule_to_input(rng: random.Random) -> Dict[
         "marks": 3,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_18",
-        "hints": {"tier_1": f"Divide {out_val} by {m} first.", "tier_2": f"Subtract {c} from {step1}.", "tier_3": ans},
+        "hints": {"tier_1": f"Divide {out_val} by {m} first.", "tier_2": 'Recall the governing rule, relationship, or classification for two step reverse brackets rule to input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step reverse brackets rule to input, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["reversing_operations_in_wrong_order"]
     }
 
@@ -666,7 +666,7 @@ def arch_19_identify_operator_in_single_step_diagram(rng: random.Random) -> Dict
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_19",
-        "hints": {"tier_1": f"How do you get from {x} to {out_val} using multiplication?", "tier_2": f"{out_val} / {x} = {m}", "tier_3": ans},
+        "hints": {"tier_1": f"How do you get from {x} to {out_val} using multiplication?", "tier_2": 'Recall the governing rule, relationship, or classification for identify operator in single step diagram and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify operator in single step diagram, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["confusing_addition_with_multiplication_in_rule"]
     }
 
@@ -705,7 +705,7 @@ def arch_20_identify_second_operator_given_first(rng: random.Random) -> Dict[str
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_20",
-        "hints": {"tier_1": f"First step is {x} * {m} = {step1}.", "tier_2": f"What must be added to {step1} to get {out_val}?", "tier_3": ans},
+        "hints": {"tier_1": f"First step is {x} * {m} = {step1}.", "tier_2": f"What must be added to {step1} to get {out_val}?", "tier_3": 'Execute the full calculation or structured reasoning for identify second operator given first, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["arithmetic_subtraction_error"]
     }
 
@@ -741,7 +741,7 @@ def arch_21_equivalent_flow_diagrams_order_of_operations(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_fn1_21",
-        "hints": {"tier_1": "Calculate A: (6 * 2) + 6.", "tier_2": "Calculate B: (6 + 3) * 2.", "tier_3": ans},
+        "hints": {"tier_1": "Calculate A: (6 * 2) + 6.", "tier_2": "Calculate B: (6 + 3) * 2.", "tier_3": 'Execute the full calculation or structured reasoning for equivalent flow diagrams order of operations, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["distributive_law_misconception"]
     }
 
@@ -807,7 +807,7 @@ def arch_23_integer_flow_diagram_negative_input(rng: random.Random) -> Dict[str,
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_23",
-        "hints": {"tier_1": "A negative times a positive is negative.", "tier_2": f"{step1} + {c} = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": "A negative times a positive is negative.", "tier_2": 'Recall the governing rule, relationship, or classification for integer flow diagram negative input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for integer flow diagram negative input, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["negative_integer_multiplication_sign_error"]
     }
 
@@ -839,7 +839,7 @@ def arch_24_integer_flow_diagram_negative_multiplier(rng: random.Random) -> Dict
         "marks": 2,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_24",
-        "hints": {"tier_1": f"{x} * ({m}) = {step1}.", "tier_2": f"{step1} + {c}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to integer flow diagram negative multiplier within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for integer flow diagram negative multiplier and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for integer flow diagram negative multiplier, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["sign_rule_addition_negative_integers"]
     }
 
@@ -875,6 +875,6 @@ def arch_25_integer_flow_diagram_negative_output_to_input(rng: random.Random) ->
         "marks": 3,
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "learning_objective_id": "math_g7_fn1_25",
-        "hints": {"tier_1": f"{out_val} - {c} = {inp_val * m}.", "tier_2": f"{inp_val * m} / {m}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to integer flow diagram negative output to input within Functions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for integer flow diagram negative output to input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for integer flow diagram negative output to input, checking units, signs, and Functions 1 conventions.'},
         "misconception_tags": ["subtracting_from_negative_number_sign_confusion"]
     }

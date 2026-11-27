@@ -48,7 +48,7 @@ def arch_01_levels_of_ecological_organisation_hierarchy(rng: random.Random) -> D
         "hints": {
             "tier_1": "Start with one organism, then a group of the same species, then all species together.",
             "tier_2": "Organism -> Population -> Community -> Ecosystem -> Biosphere.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for levels of ecological organisation hierarchy, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["ecological_hierarchy_order_misconception"],
     }
@@ -100,7 +100,7 @@ def arch_02_population_definition_and_characteristics(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Do members of a population belong to the same species or many different species?",
             "tier_2": "A population is organisms of the same species in an area at a specific time.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for population definition and characteristics, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["population_definition_misconception"],
     }
@@ -147,7 +147,7 @@ def arch_03_community_definition_and_species_assemblage(rng: random.Random) -> D
         "hints": {
             "tier_1": "What do you call all the different populations living together in one area?",
             "tier_2": "A community consists of multiple interacting populations.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for community definition and species assemblage, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["community_vs_population_confusion"],
     }
@@ -197,7 +197,7 @@ def arch_04_ecosystem_definition_biotic_and_abiotic_synthesis(rng: random.Random
         "hints": {
             "tier_1": "Does an ecosystem include living things only, or living things plus their physical surroundings?",
             "tier_2": "It includes biotic (living) and abiotic (non-living) components interacting together.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for ecosystem definition biotic and abiotic synthesis, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["ecosystem_biotic_abiotic_misconception"],
     }
@@ -242,7 +242,7 @@ def arch_05_biosphere_scope_and_global_life_zone(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "What does the prefix 'bio-' mean? Life.",
             "tier_2": "The biosphere is the zone of planet Earth where all living things exist.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for biosphere scope and global life zone, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["biosphere_scope_misconception"],
     }
@@ -290,7 +290,7 @@ def arch_06_abiotic_factors_edaphic_soil_properties(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "What does 'edaphic' refer to in science? Soil.",
             "tier_2": "Edaphic factors include soil texture, pH, and water-holding capacity.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for abiotic factors edaphic soil properties, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["edaphic_factors_definition_misconception"],
     }
@@ -341,7 +341,7 @@ def arch_07_abiotic_factors_physiographic_aspect_and_slope(rng: random.Random) -
         "hints": {
             "tier_1": "In South Africa, which direction does the sun shine from: north or south?",
             "tier_2": "The sun shines from the north, so north-facing slopes are sunnier, hotter, and drier.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for abiotic factors physiographic aspect and slope, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["physiographic_aspect_southern_hemisphere_misconception"],
     }
@@ -392,7 +392,7 @@ def arch_08_abiotic_factors_light_intensity_and_photoperiod(rng: random.Random) 
         "hints": {
             "tier_1": "What tells plants that winter is coming before it even starts freezing?",
             "tier_2": "Shortening daylight hours (photoperiod) signal the change of seasons.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for abiotic factors light intensity and photoperiod, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["photoperiodism_cue_misconception"],
     }
@@ -416,9 +416,9 @@ def arch_09_abiotic_factors_temperature_and_water_availability(rng: random.Rando
     )
     options = [
         correct,
-        "Temperature and water decide what colour paint the clouds will use in the morning.",
-        "They determine the speed at which tectonic plates rotate around the Moon.",
-        "Water and temperature are living organisms that eat herbivorous mammals.",
+        "Temperature and water decide what colour pigments the atmospheric clouds will reflect in the morning.",
+        "They determine the angular speed at which Earth's tectonic plates rotate around the Moon.",
+        "Water and temperature are living biological organisms that consume herbivorous mammals.",
     ]
     rng.shuffle(options)
     sol = (
@@ -443,7 +443,7 @@ def arch_09_abiotic_factors_temperature_and_water_availability(rng: random.Rando
         "hints": {
             "tier_1": "What two factors determine whether an area is a desert or a tropical rainforest?",
             "tier_2": "Rainfall (water) and temperature determine primary plant growth.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for abiotic factors temperature and water availability, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["temperature_water_biome_determinant_misconception"],
     }
@@ -494,7 +494,7 @@ def arch_10_producers_autotrophs_converting_solar_energy(rng: random.Random) -> 
         "hints": {
             "tier_1": "Can plants make their own food, or do they eat other organisms?",
             "tier_2": "Producers manufacture their own food from sunlight, water, and CO2.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for producers autotrophs converting solar energy, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["producer_autotroph_definition_misconception"],
     }
@@ -542,7 +542,7 @@ def arch_11_consumers_herbivores_primary_consumers(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "What is an animal that eats only plants called, and what consumer level is it?",
             "tier_2": "Plant-eaters are herbivores, which are primary consumers.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for consumers herbivores primary consumers, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["primary_consumer_herbivore_misconception"],
     }
@@ -588,8 +588,8 @@ def arch_12_consumers_carnivores_secondary_and_tertiary(rng: random.Random) -> D
         "marks": 2,
         "hints": {
             "tier_1": "Count the steps from the plant: Plant (1) -> Herbivore (2) -> Carnivore (3).",
-            "tier_2": f"It acts as a {trophic_role}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for consumers carnivores secondary and tertiary and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for consumers carnivores secondary and tertiary, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["secondary_tertiary_consumer_confusion"],
     }
@@ -634,8 +634,8 @@ def arch_13_consumers_omnivores_and_scavengers(rng: random.Random) -> Dict[str, 
         "marks": 2,
         "hints": {
             "tier_1": "Does this animal eat both plants and meat, or does it clean up dead carcasses?",
-            "tier_2": f"The correct term for this feeding habit is {classification}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for consumers omnivores and scavengers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for consumers omnivores and scavengers, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["omnivore_scavenger_distinction_misconception"],
     }
@@ -684,7 +684,7 @@ def arch_14_decomposers_bacteria_and_fungi_nutrient_recycling(rng: random.Random
         "hints": {
             "tier_1": "What would happen to dead leaves and animal corpses if fungi and bacteria did not exist?",
             "tier_2": "Decomposers recycle dead matter into soil nutrients for new plant growth.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for decomposers bacteria and fungi nutrient recycling, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["decomposer_nutrient_cycle_misconception"],
     }
@@ -761,7 +761,7 @@ def arch_15_food_chain_construction_and_arrow_direction_energy_flow(rng: random.
         "hints": {
             "tier_1": "Where does the food energy go: into the predator or into the plant?",
             "tier_2": "Arrows point in the direction of energy flow: from eaten to eater.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for food chain construction and arrow direction energy flow, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["food_chain_arrow_direction_misconception"],
     }
@@ -811,7 +811,7 @@ def arch_16_food_web_analysis_interpreting_interconnected_chains(rng: random.Ran
         "hints": {
             "tier_1": "Do lions only ever eat one single species of antelope in their entire lives?",
             "tier_2": "Organisms eat diverse foods, forming an interconnected web rather than a single line.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for food web analysis interpreting interconnected chains, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["food_chain_vs_web_realism_misconception"],
     }
@@ -856,8 +856,8 @@ def arch_17_trophic_levels_identifying_positions_in_food_webs(rng: random.Random
         "marks": 2,
         "hints": {
             "tier_1": f"Think about which organisms sit at {target_num}: plants at 1, herbivores at 2, etc.",
-            "tier_2": f"{target_num} is occupied by {target_desc}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for trophic levels identifying positions in food webs and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for trophic levels identifying positions in food webs, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["trophic_level_numbering_misconception"],
     }
@@ -931,7 +931,7 @@ def arch_18_pyramid_of_energy_and_the_ten_percent_energy_rule(rng: random.Random
         "hints": {
             "tier_1": f"Calculate 10% of {producer_energy} kJ.",
             "tier_2": f"10% of {producer_energy} is {herbivore_energy} kJ.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for pyramid of energy and the ten percent energy rule, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["ten_percent_energy_rule_misconception"],
     }
@@ -978,7 +978,7 @@ def arch_19_pyramid_of_numbers_inverted_vs_upright(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Can a single large tree feed thousands of tiny caterpillars? Yes.",
             "tier_2": f"This creates {pyramid_shape}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for pyramid of numbers inverted vs upright, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["pyramid_of_numbers_inversion_misconception"],
     }
@@ -1024,7 +1024,7 @@ def arch_20_pyramid_of_biomass_dry_mass_distribution(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Does water contain calories or nutritional energy? No.",
             "tier_2": "Dry mass measures true organic matter without the variable weight of water.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for pyramid of biomass dry mass distribution, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["dry_biomass_measurement_misconception"],
     }
@@ -1071,7 +1071,7 @@ def arch_21_symbiosis_mutualism_in_south_african_ecosystems(rng: random.Random) 
         "hints": {
             "tier_1": "Do both species benefit, or does one get harmed?",
             "tier_2": "When both species benefit (+/+), it is called mutualism.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for symbiosis mutualism in south african ecosystems, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["mutualism_symbiosis_misconception"],
     }
@@ -1117,8 +1117,8 @@ def arch_22_symbiosis_commensalism_examples_and_mechanisms(rng: random.Random) -
         "marks": 2,
         "hints": {
             "tier_1": "One organism benefits while the other is unaffected (+/0). What is this called?",
-            "tier_2": "This relationship is called commensalism.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for symbiosis commensalism examples and mechanisms and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for symbiosis commensalism examples and mechanisms, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["commensalism_definition_misconception"],
     }
@@ -1167,7 +1167,7 @@ def arch_23_symbiosis_parasitism_ectoparasites_vs_endoparasites(rng: random.Rand
         "hints": {
             "tier_1": "Does it live on the outside (ecto-) or on the inside (endo-) of the host?",
             "tier_2": f"It is classified as an {classification.split()[0].lower()}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for symbiosis parasitism ectoparasites vs endoparasites, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["ectoparasite_endoparasite_distinction_misconception"],
     }
@@ -1235,7 +1235,7 @@ def arch_24_predator_prey_interactions_and_population_cycles(rng: random.Random)
         "hints": {
             "tier_1": "Can predators instantly multiply the moment more food arrives, or does reproduction take time?",
             "tier_2": "Breeding and maturation cause a time lag behind the prey peak.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for predator prey interactions and population cycles, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["predator_prey_lag_misconception"],
     }
@@ -1283,7 +1283,7 @@ def arch_25_competition_intraspecific_vs_interspecific_for_resources(rng: random
         "hints": {
             "tier_1": "Are the competing organisms of the same species (intra-) or different species (inter-)?",
             "tier_2": f"This is {competition_type.lower()}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for competition intraspecific vs interspecific for resources, checking units, signs, and Ecology Interactions conventions.',
         },
         "misconception_tags": ["intra_vs_inter_specific_competition_misconception"],
     }

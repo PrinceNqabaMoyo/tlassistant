@@ -53,7 +53,7 @@ def _gen_subskill_37(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Total Cost is made up of a fixed portion that is paid regardless of production plus a variable cost per item produced.",
         tier_2=f"The fixed stall rental is {_fmt_curr(fixed_cost)}, and every unit adds {_fmt_curr(var_cost)}.",
-        tier_3=f"Write C = Fixed + (Variable × n), which gives C = {_fmt(fixed_cost)} + {_fmt(var_cost)} × n.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -94,7 +94,7 @@ def _gen_subskill_38(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Income is directly proportional to the number of items sold.",
         tier_2="Multiply the unit price by the number of units n.",
-        tier_3=f"The formula is I = {_fmt(selling_price)} × n.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -165,7 +165,7 @@ def _gen_subskill_39(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="The break-even point is where the Total Cost line intersects the Total Income line.",
         tier_2=f"Look at the x-axis for the number of units and the y-axis for the amount in Rands where the red and green lines cross.",
-        tier_3=f"The intersection point is ({_fmt(n_be)}; {_fmt_curr(rev_be)}), so the break-even is {_fmt(n_be)} units at {_fmt_curr(rev_be)}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -207,8 +207,8 @@ def _gen_subskill_40(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Break-even quantity = Fixed Costs ÷ (Selling Price - Variable Cost per unit).",
-        tier_2=f"Each item earns a margin of {_fmt_curr(selling_price)} - {_fmt_curr(var_cost)} = {_fmt_curr(margin)} towards fixed costs.",
-        tier_3=f"Divide {_fmt_curr(fixed_cost)} by {_fmt_curr(margin)} to get {_fmt(n_be)} units.",
+        tier_2=f"Evaluate Each item earns a margin of {_fmt_curr(selling_price)} - {_fmt_curr(var_cost)} carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -267,7 +267,7 @@ def _gen_subskill_41(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Sales below the break-even volume generate a loss; sales above generate a profit.",
         tier_2=f"Compare {_fmt(test_units)} units sold with the break-even volume of {_fmt(n_be)} units.",
-        tier_3=f"Since {_fmt(test_units)} is {scenario} {_fmt(n_be)}, the business is: {zone_desc}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -341,7 +341,7 @@ def _gen_subskill_42(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Profit / Loss = Total Income - Total Cost.",
         tier_2=f"Calculate Income ({_fmt(n_sold)} × {_fmt_curr(price)}) and Cost ({_fmt_curr(fixed_cost)} + {_fmt(n_sold)} × {_fmt_curr(var_cost)}).",
-        tier_3=f"Income is {_fmt_curr(income)} and Cost is {_fmt_curr(cost)}, giving a {correct_ans.lower()}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -393,8 +393,8 @@ def _gen_subskill_43(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Required units = (Fixed Costs + Target Profit) ÷ Unit Contribution Margin.",
-        tier_2=f"Margin per unit is {_fmt_curr(selling_price)} - {_fmt_curr(var_cost)} = {_fmt_curr(margin)}. Total amount to cover is {_fmt_curr(fixed_cost)} + {_fmt_curr(target_profit)} = {_fmt_curr(total_required)}.",
-        tier_3=f"Divide {_fmt_curr(total_required)} by {_fmt_curr(margin)} to get {_fmt(n_target)} units.",
+        tier_2=f"Evaluate Evaluate Margin per unit is {_fmt_curr(selling_price)} - {_fmt_curr(var_cost)} carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -467,7 +467,7 @@ def _gen_subskill_44(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the break-even quantity at both prices and find the difference.",
-        tier_2=f"Old BE = {_fmt_curr(fixed_cost)} ÷ {_fmt_curr(old_margin)} = {_fmt(old_be)}. New BE = {_fmt_curr(fixed_cost)} ÷ {_fmt_curr(new_margin)} = {_fmt(new_be)}.",
-        tier_3=f"The difference is {_fmt(old_be)} - {_fmt(new_be)} = {_fmt(diff)} units decrease.",
+        tier_2=f"Evaluate Evaluate Old BE = {_fmt_curr(fixed_cost)} ÷ {_fmt_curr(old_margin)} = {_fmt(old_be)}. New BE carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )

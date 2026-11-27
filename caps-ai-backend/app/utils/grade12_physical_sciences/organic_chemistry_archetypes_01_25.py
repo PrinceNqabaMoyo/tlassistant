@@ -45,7 +45,7 @@ def builder_01(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
 
     prompt = (
         f"Organic chemistry is the chemistry of carbon-containing molecules.\n\n"
-        f"1. Define the term 'organic molecule' according to CAPS curriculum standards.\n"
+        f"1. Define the term 'organic molecule' under standard South African principles standards.\n"
         f"2. Define the term 'catenation' and explain why carbon can form millions of diverse compounds.\n"
         f"3. Explain why {test_compound} is classified as an inorganic compound even though it contains carbon, "
         f"whereas {organic_example} is classified as an organic molecule."
@@ -223,7 +223,7 @@ def builder_03(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Substitute n={n} into {chosen['gen']} to get {mol_form}.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#312e81">{chosen["name"]}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="12" fill="#1e1b4b">General Formula: {chosen["gen"]}</text>'
@@ -290,7 +290,7 @@ def builder_04(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Name = {chosen['name']}. Saturated because only single C-C bonds.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="40" y="25" width="360" height="110" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">{chosen["name"].upper()}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="13" fill="#334155">{chosen["condensed"]}</text>'
@@ -356,7 +356,7 @@ def builder_05(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Name = {chosen['name']}. Molecular formula = {chosen['mol']}.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#78350f">Condensed: {chosen["condensed"]}</text>'
         f'<text x="220" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">{chosen["name"]}</text>'
@@ -429,7 +429,7 @@ def builder_06(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Molecular formula = {chosen['mol']}. Total bonds = {total_bonds}.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">{chosen["name"]}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="13" fill="#166534">Formula: {chosen["mol"]}</text>'
@@ -497,7 +497,7 @@ def builder_07(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Name = {chosen['name']}. Functional group = C=C.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#0369a1">{chosen["name"].upper()}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">{chosen["condensed"]}</text>'
@@ -563,7 +563,7 @@ def builder_08(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Name = {chosen['name']}. Molecular formula = {chosen['mol']}.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#155e75">{chosen["condensed"]}</text>'
         f'<text x="220" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#0e7490">{chosen["name"]}</text>'
@@ -629,7 +629,7 @@ def builder_09(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Name = {chosen['name']}. Functional group = C≡C. Bond angle = 180°.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#fdf4ff" stroke="#c026d3" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#86198f">{chosen["name"].upper()}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">{chosen["condensed"]}</text>'
@@ -695,7 +695,7 @@ def builder_10(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Series = Haloalkanes. Name = {chosen['name']}.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#134e4a">{chosen["condensed"]}</text>'
         f'<text x="220" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">{chosen["name"]}</text>'
@@ -763,7 +763,7 @@ def builder_11(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"{chosen['name']} is {chosen['class']} because C-X carbon has {chosen['bonded_c']} carbon neighbour(s).",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">{chosen["name"]}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="13" fill="#334155">{chosen["formula"]}</text>'
@@ -828,7 +828,7 @@ def builder_12(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Name = {chosen['name']}. Functional group = Hydroxyl group (-OH).",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">{chosen["name"]}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">{chosen["condensed"]}</text>'
@@ -895,7 +895,7 @@ def builder_13(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"{chosen['name']} is {chosen['class']} because the C-OH carbon is bonded to {chosen['bonded_c']} carbon(s).",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">{chosen["name"]}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="13" fill="#166534">{chosen["formula"]}</text>'
@@ -957,7 +957,7 @@ def builder_14(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Name = {chosen['name']}. Multiple -OH groups enable extensive hydrogen bonding.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#312e81">{chosen["name"].upper()}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">Common name: {chosen["common"]}</text>'
@@ -1022,7 +1022,7 @@ def builder_15(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Series = Aldehydes. Name = {chosen['name']}. Formula = CnH2nO.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#9d174d">{chosen["name"].upper()}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">{chosen["condensed"]}</text>'
@@ -1090,7 +1090,7 @@ def builder_16(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Series = Ketones. Name = {chosen['name']}. Minimum carbons = 3.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412">{chosen["name"].upper()}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">{chosen["condensed"]}</text>'
@@ -1156,7 +1156,7 @@ def builder_17(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Series = Carboxylic acids. Name = {chosen['name']}. Functional group = -COOH.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">{chosen["name"].upper()}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">{chosen["condensed"]}</text>'
@@ -1223,7 +1223,7 @@ def builder_18(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
         "tier_3": f"Name = {chosen['name']}. Catalyst = conc. H2SO4.",
     }
     svg = (
-        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;">'
+        f'<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; font-family:sans-serif;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="30" y="25" width="380" height="130" rx="8" fill="#fdf4ff" stroke="#a855f7" stroke-width="2"/>'
         f'<text x="220" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#6b21a8">{chosen["name"].upper()}</text>'
         f'<text x="220" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">{chosen["condensed"]}</text>'
@@ -1261,7 +1261,7 @@ def builder_19(rng: random.Random, seed: Optional[int] = None, idx: int = 0) -> 
 
     prompt = (
         f"Organic molecules frequently exhibit structural isomerism.\n\n"
-        f"1. Define the term 'structural isomer' according to CAPS curriculum standards.\n"
+        f"1. Define the term 'structural isomer' under standard South African principles standards.\n"
         f"2. Name and briefly define the three distinct types of structural isomerism studied in Grade 12.\n"
         f"3. State whether two compounds with the same molecular formula but different IUPAC names are necessarily structural isomers."
     )

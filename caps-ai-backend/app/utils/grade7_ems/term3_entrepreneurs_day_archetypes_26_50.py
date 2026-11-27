@@ -93,7 +93,7 @@ def arch_26_variable_vs_fixed_stall_costs(rng: random.Random) -> Dict[str, Any]:
         "Fixed vs Variable Stall Costs", prompt, correct, distractors, sol,
         {"tier_1": "Check which cost changes when output doubles and which stays constant.",
          "tier_2": "Table rental does not depend on sales volume; ingredients do.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["inverts_fixed_and_variable_costs"]
     )
 
@@ -134,7 +134,7 @@ def arch_27_per_unit_ingredient_costing_table(rng: random.Random) -> Dict[str, A
         headers, rows, cmap, chints, f"Unit Cost = {f_u}; Batch Total = {f_b}", sol,
         {"tier_1": "Add all unit costs down column 2 first.",
          "tier_2": f"Multiply your unit cost total by {qty}.",
-         "tier_3": f"Unit cost: {cmap['r4_c1']}; Batch cost: {cmap['r4_c2']}."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["omits_packaging_cost_in_unit_sum"], marks=4,
     )
 
@@ -164,7 +164,7 @@ def arch_28_total_cost_variable_plus_setup(rng: random.Random) -> Dict[str, Any]
         "Total Production and Set-up Cost", prompt, ans, sol,
         {"tier_1": "Add variable costs for all units plus all fixed set-up/poster expenses.",
          "tier_2": f"({qty} * R{vc}) + R{decor} + R{poster}.",
-         "tier_3": f"R{tc}"},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["omits_poster_and_decor_costs"]
     )
 
@@ -191,7 +191,7 @@ def arch_29_selling_price_target_profit(rng: random.Random) -> Dict[str, Any]:
         "Setting Selling Price for Target Profit", prompt, ans, sol,
         {"tier_1": "Total sales income must cover both total costs and target profit.",
          "tier_2": f"Divide (R{tot_cost} + R{target_profit}) by {qty} bags.",
-         "tier_3": f"R{sp} per bag."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["divides_profit_only_ignoring_cost"]
     )
 
@@ -218,7 +218,7 @@ def arch_30_markup_per_unit_calculation(rng: random.Random) -> Dict[str, Any]:
         "Unit Cost and Rand Mark-up", prompt, ans, sol,
         {"tier_1": "Find the unit cost first by dividing total cost by quantity.",
          "tier_2": f"Subtract cost per bag (R{tot_cost}/{qty}) from selling price R{sell_p}.",
-         "tier_3": ans},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["subtracts_selling_price_from_total_cost"], marks=4,
     )
 
@@ -244,7 +244,7 @@ def arch_31_cash_float_reconciliation(rng: random.Random) -> Dict[str, Any]:
         "Reconciling Cash Tin with Opening Float", prompt, ans, sol,
         {"tier_1": "Remember that your starting change float was already your money, not sales.",
          "tier_2": f"Subtract R{opening_float} float from the R{closing_box} closing tin.",
-         "tier_3": f"R{sales_rev}"},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["counts_opening_float_as_revenue"]
     )
 
@@ -279,7 +279,7 @@ def arch_32_multi_item_sales_revenue_table(rng: random.Random) -> Dict[str, Any]
         headers, rows, cmap, chints, f"Total Sales Income = R{tot}", sol,
         {"tier_1": "Multiply Quantity by Selling Price on each product row.",
          "tier_2": f"Line revenues: {q1}*{p1}, {q2}*{p2}, {q3}*{p3}; then sum down.",
-         "tier_3": f"Rows: {r1}, {r2}, {r3}; Total: {tot}."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["mismultiplies_price_and_quantity"], marks=4,
     )
 
@@ -310,7 +310,7 @@ def arch_33_multi_product_expense_ledger(rng: random.Random) -> Dict[str, Any]:
         headers, rows, cmap, chints, f"Total Expenditure = R{tot}", sol,
         {"tier_1": "Add each row's two items first, then sum the subtotal column.",
          "tier_2": f"Subtotals: {dough}+{sugar}, {tea}+{lemons}, {decor}+{poster}.",
-         "tier_3": f"Subtotals: {sub1}, {sub2}, {sub3}; Total: {tot}."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["omits_setup_expense_from_total"], marks=4,
     )
 
@@ -338,7 +338,7 @@ def arch_34_net_profit_vs_net_loss_calc(rng: random.Random) -> Dict[str, Any]:
         "Net Profit vs Net Loss Outcome", prompt, ans, sol,
         {"tier_1": "Check whether Income > Expenditure (profit) or Expenditure > Income (loss).",
          "tier_2": f"Find the difference between R{inc} and R{exp}.",
-         "tier_3": ans},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_profit_with_loss_polarity"]
     )
 
@@ -381,8 +381,8 @@ def arch_35_breakeven_unit_volume_svg(rng: random.Random) -> Dict[str, Any]:
         rng, f"g7_ed_35_{rng.randint(100000, 999999)}", "35_breakeven_unit_volume_svg",
         "Reading and Calculating Break-Even Point", prompt, ans, sol,
         {"tier_1": "Locate where the Income and Total Cost lines intersect on the graph.",
-         "tier_2": f"Each item adds R{sp}-R{vc}=R{margin} toward the R{fc} fixed cost.",
-         "tier_3": ans},
+         "tier_2": f"Evaluate Each item adds R{sp}-R{vc} carefully and verify the Rand amount.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_variable_cost_in_breakeven"],
         diagram_spec=_svg_spec(svg_body, 580, 225),
     )
@@ -415,8 +415,8 @@ def arch_36_unsold_perishable_stock_profit(rng: random.Random) -> Dict[str, Any]
         rng, f"g7_ed_36_{rng.randint(100000, 999999)}", "36_unsold_perishable_stock_profit",
         "Unsold Perishable Stock Impact", prompt, ans, sol,
         {"tier_1": "You still paid for making all units even though some went unsold!",
-         "tier_2": f"Income = ({made}-{unsold}) * R{sell_p} = R{tot_rev}; Cost = R{tot_cost}.",
-         "tier_3": f"R{profit}"},
+         "tier_2": f"Evaluate Evaluate Evaluate Income carefully and verify the Rand amount.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["excludes_cost_of_unsold_stock"]
     )
 
@@ -445,7 +445,7 @@ def arch_37_clearance_discount_revenue(rng: random.Random) -> Dict[str, Any]:
         "End-of-Day Clearance Discount Revenue", prompt, ans, sol,
         {"tier_1": "Calculate full-price revenue and discounted revenue separately, then add.",
          "tier_2": f"{full_qty}*R{full_p} + {disc_qty}*R{disc_p}.",
-         "tier_3": f"R{rev}"},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["applies_discount_to_entire_batch"]
     )
 
@@ -513,8 +513,8 @@ def arch_39_side_by_side_income_expenditure_statement(rng: random.Random) -> Dic
         f"Complete the side-by-side Income and Expenditure Statement for {person}'s Entrepreneur's Day stall (enter numbers only).",
         headers, rows, cmap, chints, f"Total Income = R{tot_inc}; Total Expenditure = R{tot_exp}; Net Profit = R{net_prof}", sol,
         {"tier_1": "Compute each sales income line first, then total both sides.",
-         "tier_2": f"Income = R{inc1} + R{inc2}. Expenses = R{mat1} + R{mat2} + R{setup}.",
-         "tier_3": f"Total Income {tot_inc}; Total Exp {tot_exp}; Net Profit {net_prof}."},
+         "tier_2": f"Evaluate Evaluate Income carefully and verify the Rand amount.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["places_profit_before_totaling_columns"], marks=10,
     )
 
@@ -555,7 +555,7 @@ def arch_40_themed_snack_stand_income_expenditure(rng: random.Random) -> Dict[st
         headers, rows, cmap, chints, f"Total Income = R{tot_inc}; Total Expenditure = R{tot_exp}; Net Profit = R{profit}", sol,
         {"tier_1": "Calculate each product line's sales revenue before summing totals.",
          "tier_2": f"Expenses include biscuits (R{mat_b}), tea (R{mat_t}), snakes (R{mat_s}), and set-up (R{setup}).",
-         "tier_3": f"Total Inc: {tot_inc}; Total Exp: {tot_exp}; Net Profit: {profit}."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["omits_setup_or_decoration_cost"], marks=12,
     )
 
@@ -585,7 +585,7 @@ def arch_41_budget_vs_actual_variance_statement(rng: random.Random) -> Dict[str,
         headers, rows, cmap, chints, f"Income Diff = R{inc_var}; Exp Diff = R{exp_var}; Actual Profit = R{a_prof}", sol,
         {"tier_1": "Subtract Budgeted from Actual in rows 1 and 2.",
          "tier_2": "Row 3 asks for Actual Net Profit = Actual Sales - Actual Expenditure.",
-         "tier_3": f"Income Diff: {inc_var}; Exp Diff: {exp_var}; Actual Profit: {a_prof}."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_budgeted_with_actual_columns"], marks=6,
     )
 
@@ -620,7 +620,7 @@ def arch_42_monthly_recurring_stall_profit(rng: random.Random) -> Dict[str, Any]
         headers, rows, cmap, chints, f"Monthly Profit = R{m_prof}", sol,
         {"tier_1": f"Remember to multiply every weekly figure by {days} events.",
          "tier_2": "Include both variable ingredients AND fixed stall rent before calculating profit.",
-         "tier_3": f"Inc: {m_inc}; Ing: {m_ing}; Rent: {m_rent}; Net Profit: {m_prof}."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["forgets_multiplying_stall_rent_by_4"], marks=8,
     )
 
@@ -646,8 +646,8 @@ def arch_43_equal_profit_sharing_partners(rng: random.Random) -> Dict[str, Any]:
         rng, f"g7_ed_43_{rng.randint(100000, 999999)}", "43_equal_profit_sharing_partners",
         "Sharing Net Profit Equally Among Partners", prompt, ans, sol,
         {"tier_1": "First find Net Profit, not Total Income!",
-         "tier_2": f"Net Profit = R{tot_inc} - R{tot_exp}; then divide equally by {n_members}.",
-         "tier_3": f"R{share} each."},
+         "tier_2": f"Evaluate Net Profit carefully and verify the Rand amount.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["splits_gross_revenue_before_deducting_expenses"]
     )
 
@@ -676,8 +676,8 @@ def arch_44_profit_reinvestment_and_charity(rng: random.Random) -> Dict[str, Any
         rng, f"g7_ed_44_{rng.randint(100000, 999999)}", "44_profit_reinvestment_and_charity",
         "Allocating Entrepreneur's Day Profit", prompt, ans, sol,
         {"tier_1": f"Find {charity_pct}% and {reinvest_pct}% of R{net_prof} first.",
-         "tier_2": f"Remaining percentage = {100 - charity_pct - reinvest_pct}%.",
-         "tier_3": f"R{personal_amt}"},
+         "tier_2": f"Evaluate Remaining percentage carefully and verify the Rand amount.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["miscalculates_remaining_percentage"]
     )
 
@@ -725,7 +725,7 @@ def arch_45_interpreting_stall_comparison_bar_chart_svg(rng: random.Random) -> D
         "Analysing Stall Profit Bar Chart", prompt, ans, sol,
         {"tier_1": "Highest Income does not always mean highest Profit! Check Expenditure too.",
          "tier_2": f"Subtract red bar (Expenditure) from green bar (Income) for {n1}, {n2}, and {n3}.",
-         "tier_3": ans},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["picks_highest_revenue_instead_of_profit"],
         diagram_spec=_svg_spec(svg_body, 580, 225),
     )
@@ -786,7 +786,7 @@ def arch_47_rural_vs_urban_school_context_adaptation(rng: random.Random) -> Dict
         "Rural and Urban Market Adaptation", prompt, correct, distractors, sol,
         {"tier_1": "Consider how household budgets and local supply chains differ across SA.",
          "tier_2": "Successful micro-ventures tailor portion prices and inputs to local community realities.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_local_socioeconomic_context"]
     )
 
@@ -813,8 +813,8 @@ def arch_48_cash_handling_change_error_check(rng: random.Random) -> Dict[str, An
         rng, f"g7_ed_48_{rng.randint(100000, 999999)}", "48_cash_handling_change_error_check",
         "Cash Control and Change Shortage", prompt, ans, sol,
         {"tier_1": "Compare recorded sales value with actual counted cash.",
-         "tier_2": f"Shortage = ({sold_qty} * R{unit_p}) - R{actual_cash}.",
-         "tier_3": ans},
+         "tier_2": f"Evaluate Shortage carefully and verify the Rand amount.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_cash_control_shortage"], marks=3,
     )
 
@@ -843,7 +843,7 @@ def arch_49_post_event_feedback_iteration(rng: random.Random) -> Dict[str, Any]:
         "Using Sales Results to Improve", prompt, correct, distractors, sol,
         {"tier_1": "Look at which product had excess leftover supply vs excess demand.",
          "tier_2": "Shift resources away from slow leftovers toward fast-selling items.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["repeats_unprofitable_stock_mix"]
     )
 
@@ -897,8 +897,8 @@ def arch_50_comprehensive_entrepreneurs_day_synthesis(rng: random.Random) -> Dic
         f"Partners {n1} and {n2} wrap up Entrepreneur's Day. Complete their Income and Expenditure Statement and calculate each partner's equal share (enter whole Rand figures).",
         headers, rows, cmap, chints, f"Total Income = R{tot_rev}; Net Profit = R{net_prof}; Each Partner = R{each_share}", sol,
         {"tier_1": "Work row by row: sales lines -> total income -> total expenses -> profit -> partner split.",
-         "tier_2": f"Set-up = R{poster_cost}+{stall_fee}. Divide Net Profit by 2 at the bottom.",
-         "tier_3": f"Inc {tot_rev}, Exp {tot_exp}, Profit {net_prof}, Share {each_share}."},
+         "tier_2": f"Evaluate Set-up carefully and verify the Rand amount.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["omits_partner_division_or_setup_fee"], marks=12,
     )
 

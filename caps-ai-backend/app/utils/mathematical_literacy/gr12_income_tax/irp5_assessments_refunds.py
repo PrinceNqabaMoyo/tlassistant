@@ -45,7 +45,7 @@ def gen_subskill_47(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Identify Gross Remuneration (Code 3601) and Pension Contributions (Code 4001)."
     t2 = "Subtract allowable pension contributions from gross remuneration."
-    t3 = f"Calculate: {_fmt_curr(gross_salary)} - {_fmt_curr(pension)} = {_fmt_curr(taxable_remun)}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -100,7 +100,7 @@ def gen_subskill_48(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Compare total tax paid via PAYE against final assessed liability."
     t2 = "If PAYE paid > liability, SARS owes a refund; if PAYE paid < liability, taxpayer owes SARS."
-    t3 = f"Calculate difference: |{_fmt_curr(total_paye_paid)} - {_fmt_curr(annual_tax_due)}| = {_fmt_curr(diff_abs)}. Result: {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     custom_opts = [
         f"Refund of {_fmt_curr(diff_abs)} from SARS",
@@ -153,7 +153,7 @@ def gen_subskill_49(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Subtract the donation from original taxable income to find revised taxable income."
     t2 = "Calculate new tax from SARS brackets and subtract the primary rebate."
-    t3 = f"Refund = {_fmt_curr(paye_paid)} - {_fmt_curr(revised_tax_liability)} = {_fmt_curr(refund_due)}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -198,7 +198,7 @@ def gen_subskill_50(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Add freelance income to salary to find total annual taxable income."
     t2 = "Calculate total tax liability on combined income and subtract the primary rebate."
-    t3 = f"Subtract PAYE already paid from total liability: {_fmt_curr(revised_tax_liability)} - {_fmt_curr(paye_paid)} = {_fmt_curr(extra_tax_due)}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -259,7 +259,7 @@ def gen_subskill_51(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate annual tax on salary alone and on salary + bonus."
     t2 = "Find tax on the bonus by subtracting tax without bonus from tax with bonus."
-    t3 = f"Calculate net bonus: {_fmt_curr(bonus)} - {_fmt_curr(bonus_tax)} = {_fmt_curr(net_bonus)}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -319,7 +319,7 @@ def gen_subskill_52(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Sum earnings from both employers to find consolidated taxable income."
     t2 = "Calculate true tax on consolidated income and subtract exactly one primary rebate."
-    t3 = f"Subtract total PAYE paid ({_fmt_curr(total_paye_withheld)}) from true tax ({_fmt_curr(true_liability)}) = {_fmt_curr(tax_shortfall)}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

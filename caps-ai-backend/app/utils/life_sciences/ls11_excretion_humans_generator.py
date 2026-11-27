@@ -1,224 +1,253 @@
-"""Life Sciences Grade 11 Term 3: Excretion in Humans Topic Generator.
+"""Grade 11 Life Sciences: Excretion in Humans Topic Generator.
 
-Fully grounded in:
-- curriculum_docs_auto/LifeSciences_Gr11/Term 3/02. Excretion in humans.md
-- curriculum_docs/LifeSciences_Gr11/Term 3/Excretion_in_humans.md
+Central router coordinating 50 distinct semantic subskills across:
+- Excretory organs and metabolic waste products (lungs, skin, liver deamination, kidneys)
+- Macroscopic urinary system anatomy (kidneys, ureters, bladder, urethra, sphincters)
+- Coronal kidney section and blood vessels (cortex, medulla, renal pelvis, renal artery/vein)
+- Nephron microscopic ultrastructure with Campbell Curated Plate 'human_nephron'
+- Renal corpuscle & Malpighian body (Bowman's capsule, podocyte pedicels, glomerulus)
+- Ultrafiltration dynamics, Starling forces, and Net Filtration Pressure calculations
+- Glomerular filtration barrier sieve mechanics (endothelium, basement membrane, slits)
+- Tubular reabsorption (100% glucose recovery in PCT, microvilli, Na+/K+ ATPase, obligatory vs facultative)
+- Countercurrent multiplier mechanism in Loop of Henle and medullary hypertonicity
+- Tubular secretion (H+, K+, creatinine, drugs) and blood pH homeostasis (7.35-7.45)
+- Endocrine osmoregulation (hypothalamic osmoreceptors, posterior pituitary ADH, aquaporins)
+- Negative feedback loops (dehydration vs overhydration, concentrated vs dilute urine)
+- Aldosterone mineralocorticoid, sodium retention, and blood pressure regulation
+- Pathologies & clinical interventions (kidney stones, bilharzia, renal failure, haemodialysis countercurrent circuit, peritoneal dialysis, kidney transplantation & HLA typing)
+- Practical scientific investigations (urinalysis chemical tests for glucose, protein, and salts)
 
-Subskills:
-1. nephron_microstructure_anatomy: Microscopic renal nephron and Malpighian body (diagram questions).
-2. excretory_organs_and_kidney_anatomy: Excretory organs and gross coronal kidney anatomy.
-3. ultrafiltration_mechanisms: Glomerular hydrostatic pressure, podocytes, glomerular filtrate.
-4. tubular_reabsorption_secretion: PCT active reabsorption, Loop of Henle, DCT tubular secretion.
-5. osmoregulation_and_adh_homeostasis: Hypothalamic osmoreceptors, posterior pituitary ADH, negative feedback.
+Complies with 6-Pillar Generator Contract, Zero-Shim Rule, and Diagram Doctrine.
 """
 
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
-from app.utils.life_sciences.organ_diagram_builders import build_nephron_question
+from app.utils.life_sciences.ls11_excretion_humans_archetypes_01_25 import (
+    build_01_excretion_biological_definition_and_metabolic_waste_distinction,
+    build_02_human_excretory_organs_and_excretory_products_matrix,
+    build_03_liver_deamination_of_amino_acids_and_urea_formation,
+    build_04_skin_sweat_glands_excretion_and_thermoregulation,
+    build_05_lungs_carbon_dioxide_and_water_vapour_excretion,
+    build_06_distinction_between_excretion_secretion_and_egestion,
+    build_07_urinary_system_macroscopic_organs_anatomical_layout,
+    build_08_kidney_longitudinal_section_cortex_medulla_and_pelvis,
+    build_09_renal_artery_and_renal_vein_blood_composition_comparison,
+    build_10_ureters_peristaltic_urine_propulsion_to_urinary_bladder,
+    build_11_urinary_bladder_transitional_epithelium_and_detrusor_muscle,
+    build_12_urethra_anatomy_and_internal_external_sphincter_reflexes,
+    build_13_nephron_as_structural_and_functional_unit_of_kidney,
+    build_14_renal_corpuscle_malpighian_body_anatomical_composition,
+    build_15_bowmans_capsule_double_walled_cup_and_capsular_space,
+    build_16_glomerulus_capillary_knot_and_fenestrated_endothelium,
+    build_17_afferent_versus_efferent_arteriole_diameter_disparity,
+    build_18_podocytes_pedicels_and_ultrafiltration_slits,
+    build_19_proximal_convoluted_tubule_microvilli_and_mitochondria,
+    build_20_loop_of_henle_hairpin_countercurrent_descending_limb,
+    build_21_loop_of_henle_ascending_limb_active_salt_pumping,
+    build_22_distal_convoluted_tubule_cortex_location_and_structure,
+    build_23_collecting_duct_medullary_pathway_to_renal_papilla,
+    build_24_cortical_versus_juxtamedullary_nephrons_medullary_depth,
+    build_25_ultrafiltration_high_hydrostatic_pressure_generation,
+)
+from app.utils.life_sciences.ls11_excretion_humans_archetypes_26_50 import (
+    build_26_opposing_pressures_capsular_hydrostatic_and_colloid_osmotic,
+    build_27_net_filtration_pressure_calculation_and_starling_forces,
+    build_28_glomerular_filtration_barrier_three_layer_sieve_mechanics,
+    build_29_glomerular_filtrate_composition_vs_blood_plasma_retention,
+    build_30_clinical_proteinuria_and_haematuria_filtration_slit_damage,
+    build_31_tubular_reabsorption_pct_complete_active_glucose_recovery,
+    build_32_sodium_potassium_atpase_and_secondary_active_transport,
+    build_33_obligatory_versus_facultative_water_reabsorption_pathways,
+    build_34_countercurrent_multiplier_mechanism_medullary_hypertonicity,
+    build_35_tubular_secretion_potassium_hydrogen_and_creatinine_clearance,
+    build_36_blood_ph_homeostatic_regulation_h_plus_and_bicarbonate,
+    build_37_osmoregulation_hypothalamic_osmoreceptors_and_thirst_centre,
+    build_38_adh_release_from_posterior_pituitary_and_target_aquaporins,
+    build_39_adh_negative_feedback_loop_dehydration_concentrated_urine,
+    build_40_adh_negative_feedback_loop_overhydration_dilute_urine,
+    build_41_aldosterone_mineralocorticoid_sodium_retention_and_raas,
+    build_42_quantitative_urine_volume_and_specific_gravity_analysis,
+    build_43_kidney_stones_calcium_oxalate_urolithiasis_and_lithotripsy,
+    build_44_bilharzia_schistosoma_haematobium_life_cycle_and_haematuria,
+    build_45_acute_and_chronic_renal_failure_causes_and_uraemia,
+    build_46_haemodialysis_artificial_kidney_dialyser_circuit_and_countercurrent,
+    build_47_dialysis_fluid_composition_isotonicity_and_diffusion_gradients,
+    build_48_peritoneal_dialysis_peritoneum_as_natural_semipermeable_membrane,
+    build_49_kidney_transplantation_hla_tissue_typing_and_immunosuppression,
+    build_50_scientific_investigation_urinalysis_glucose_protein_and_salt_tests,
+)
+
+BUILDERS: Dict[str, Callable[[int, str], Dict[str, Any]]] = {
+    "01_excretion_biological_definition_and_metabolic_waste_distinction": build_01_excretion_biological_definition_and_metabolic_waste_distinction,
+    "02_human_excretory_organs_and_excretory_products_matrix": build_02_human_excretory_organs_and_excretory_products_matrix,
+    "03_liver_deamination_of_amino_acids_and_urea_formation": build_03_liver_deamination_of_amino_acids_and_urea_formation,
+    "04_skin_sweat_glands_excretion_and_thermoregulation": build_04_skin_sweat_glands_excretion_and_thermoregulation,
+    "05_lungs_carbon_dioxide_and_water_vapour_excretion": build_05_lungs_carbon_dioxide_and_water_vapour_excretion,
+    "06_distinction_between_excretion_secretion_and_egestion": build_06_distinction_between_excretion_secretion_and_egestion,
+    "07_urinary_system_macroscopic_organs_anatomical_layout": build_07_urinary_system_macroscopic_organs_anatomical_layout,
+    "08_kidney_longitudinal_section_cortex_medulla_and_pelvis": build_08_kidney_longitudinal_section_cortex_medulla_and_pelvis,
+    "09_renal_artery_and_renal_vein_blood_composition_comparison": build_09_renal_artery_and_renal_vein_blood_composition_comparison,
+    "10_ureters_peristaltic_urine_propulsion_to_urinary_bladder": build_10_ureters_peristaltic_urine_propulsion_to_urinary_bladder,
+    "11_urinary_bladder_transitional_epithelium_and_detrusor_muscle": build_11_urinary_bladder_transitional_epithelium_and_detrusor_muscle,
+    "12_urethra_anatomy_and_internal_external_sphincter_reflexes": build_12_urethra_anatomy_and_internal_external_sphincter_reflexes,
+    "13_nephron_as_structural_and_functional_unit_of_kidney": build_13_nephron_as_structural_and_functional_unit_of_kidney,
+    "14_renal_corpuscle_malpighian_body_anatomical_composition": build_14_renal_corpuscle_malpighian_body_anatomical_composition,
+    "15_bowmans_capsule_double_walled_cup_and_capsular_space": build_15_bowmans_capsule_double_walled_cup_and_capsular_space,
+    "16_glomerulus_capillary_knot_and_fenestrated_endothelium": build_16_glomerulus_capillary_knot_and_fenestrated_endothelium,
+    "17_afferent_versus_efferent_arteriole_diameter_disparity": build_17_afferent_versus_efferent_arteriole_diameter_disparity,
+    "18_podocytes_pedicels_and_ultrafiltration_slits": build_18_podocytes_pedicels_and_ultrafiltration_slits,
+    "19_proximal_convoluted_tubule_microvilli_and_mitochondria": build_19_proximal_convoluted_tubule_microvilli_and_mitochondria,
+    "20_loop_of_henle_hairpin_countercurrent_descending_limb": build_20_loop_of_henle_hairpin_countercurrent_descending_limb,
+    "21_loop_of_henle_ascending_limb_active_salt_pumping": build_21_loop_of_henle_ascending_limb_active_salt_pumping,
+    "22_distal_convoluted_tubule_cortex_location_and_structure": build_22_distal_convoluted_tubule_cortex_location_and_structure,
+    "23_collecting_duct_medullary_pathway_to_renal_papilla": build_23_collecting_duct_medullary_pathway_to_renal_papilla,
+    "24_cortical_versus_juxtamedullary_nephrons_medullary_depth": build_24_cortical_versus_juxtamedullary_nephrons_medullary_depth,
+    "25_ultrafiltration_high_hydrostatic_pressure_generation": build_25_ultrafiltration_high_hydrostatic_pressure_generation,
+    "26_opposing_pressures_capsular_hydrostatic_and_colloid_osmotic": build_26_opposing_pressures_capsular_hydrostatic_and_colloid_osmotic,
+    "27_net_filtration_pressure_calculation_and_starling_forces": build_27_net_filtration_pressure_calculation_and_starling_forces,
+    "28_glomerular_filtration_barrier_three_layer_sieve_mechanics": build_28_glomerular_filtration_barrier_three_layer_sieve_mechanics,
+    "29_glomerular_filtrate_composition_vs_blood_plasma_retention": build_29_glomerular_filtrate_composition_vs_blood_plasma_retention,
+    "30_clinical_proteinuria_and_haematuria_filtration_slit_damage": build_30_clinical_proteinuria_and_haematuria_filtration_slit_damage,
+    "31_tubular_reabsorption_pct_complete_active_glucose_recovery": build_31_tubular_reabsorption_pct_complete_active_glucose_recovery,
+    "32_sodium_potassium_atpase_and_secondary_active_transport": build_32_sodium_potassium_atpase_and_secondary_active_transport,
+    "33_obligatory_versus_facultative_water_reabsorption_pathways": build_33_obligatory_versus_facultative_water_reabsorption_pathways,
+    "34_countercurrent_multiplier_mechanism_medullary_hypertonicity": build_34_countercurrent_multiplier_mechanism_medullary_hypertonicity,
+    "35_tubular_secretion_potassium_hydrogen_and_creatinine_clearance": build_35_tubular_secretion_potassium_hydrogen_and_creatinine_clearance,
+    "36_blood_ph_homeostatic_regulation_h_plus_and_bicarbonate": build_36_blood_ph_homeostatic_regulation_h_plus_and_bicarbonate,
+    "37_osmoregulation_hypothalamic_osmoreceptors_and_thirst_centre": build_37_osmoregulation_hypothalamic_osmoreceptors_and_thirst_centre,
+    "38_adh_release_from_posterior_pituitary_and_target_aquaporins": build_38_adh_release_from_posterior_pituitary_and_target_aquaporins,
+    "39_adh_negative_feedback_loop_dehydration_concentrated_urine": build_39_adh_negative_feedback_loop_dehydration_concentrated_urine,
+    "40_adh_negative_feedback_loop_overhydration_dilute_urine": build_40_adh_negative_feedback_loop_overhydration_dilute_urine,
+    "41_aldosterone_mineralocorticoid_sodium_retention_and_raas": build_41_aldosterone_mineralocorticoid_sodium_retention_and_raas,
+    "42_quantitative_urine_volume_and_specific_gravity_analysis": build_42_quantitative_urine_volume_and_specific_gravity_analysis,
+    "43_kidney_stones_calcium_oxalate_urolithiasis_and_lithotripsy": build_43_kidney_stones_calcium_oxalate_urolithiasis_and_lithotripsy,
+    "44_bilharzia_schistosoma_haematobium_life_cycle_and_haematuria": build_44_bilharzia_schistosoma_haematobium_life_cycle_and_haematuria,
+    "45_acute_and_chronic_renal_failure_causes_and_uraemia": build_45_acute_and_chronic_renal_failure_causes_and_uraemia,
+    "46_haemodialysis_artificial_kidney_dialyser_circuit_and_countercurrent": build_46_haemodialysis_artificial_kidney_dialyser_circuit_and_countercurrent,
+    "47_dialysis_fluid_composition_isotonicity_and_diffusion_gradients": build_47_dialysis_fluid_composition_isotonicity_and_diffusion_gradients,
+    "48_peritoneal_dialysis_peritoneum_as_natural_semipermeable_membrane": build_48_peritoneal_dialysis_peritoneum_as_natural_semipermeable_membrane,
+    "49_kidney_transplantation_hla_tissue_typing_and_immunosuppression": build_49_kidney_transplantation_hla_tissue_typing_and_immunosuppression,
+    "50_scientific_investigation_urinalysis_glucose_protein_and_salt_tests": build_50_scientific_investigation_urinalysis_glucose_protein_and_salt_tests,
+}
+
+SUBSKILLS: List[str] = list(BUILDERS.keys())
+
+LEGACY_ALIASES: Dict[str, str] = {
+    "nephron_microstructure_anatomy": "13_nephron_as_structural_and_functional_unit_of_kidney",
+    "excretory_organs_and_kidney_anatomy": "08_kidney_longitudinal_section_cortex_medulla_and_pelvis",
+    "ultrafiltration_mechanisms": "25_ultrafiltration_high_hydrostatic_pressure_generation",
+    "tubular_reabsorption_secretion": "31_tubular_reabsorption_pct_complete_active_glucose_recovery",
+    "osmoregulation_and_adh_homeostasis": "39_adh_negative_feedback_loop_dehydration_concentrated_urine",
+    "human_nephron": "13_nephron_as_structural_and_functional_unit_of_kidney",
+    "nephron": "13_nephron_as_structural_and_functional_unit_of_kidney",
+    "kidney": "08_kidney_longitudinal_section_cortex_medulla_and_pelvis",
+    "osmoregulation": "37_osmoregulation_hypothalamic_osmoreceptors_and_thirst_centre",
+    "dialysis": "46_haemodialysis_artificial_kidney_dialyser_circuit_and_countercurrent",
+}
 
 
-SUBSKILLS = [
-    "nephron_microstructure_anatomy",
-    "excretory_organs_and_kidney_anatomy",
-    "ultrafiltration_mechanisms",
-    "tubular_reabsorption_secretion",
-    "osmoregulation_and_adh_homeostasis",
-]
+def get_subskills() -> List[str]:
+    """Return all 50 registered subskill IDs."""
+    return list(SUBSKILLS)
 
 
 def generate(
     subskill: str = "mixed",
     difficulty: str = "medium",
-    mode: str = "compound",
+    count: int = 1,
     seed: Optional[int] = None,
+    mode: str = "compound",
     **kwargs: Any,
-) -> Dict[str, Any]:
-    r = random.Random(seed)
-    actual_seed = seed if seed is not None else r.randint(1, 1_000_000_000)
+) -> List[Dict[str, Any]]:
+    """Master generation entry point for Grade 11 Excretion in Humans."""
+    base_seed = seed if seed is not None else random.randint(1, 1_000_000_000)
+    questions: List[Dict[str, Any]] = []
 
-    if subskill in ("mixed", "auto", "", None):
-        chosen_subskill = SUBSKILLS[actual_seed % len(SUBSKILLS)]
-    else:
-        chosen_subskill = subskill
+    # Resolve legacy aliases
+    target_subskill = LEGACY_ALIASES.get(subskill, subskill)
 
-    if chosen_subskill in ("nephron_microstructure_anatomy", "human_nephron", "diagram", "nephron", "anatomy"):
-        return build_nephron_question(actual_seed, grade=11, mode=mode, subskill=chosen_subskill)
+    for i in range(count):
+        item_seed = base_seed + i * 37
 
-    subskills_pool = [
-        "excretory_organs_and_kidney_anatomy",
-        "ultrafiltration_mechanisms",
-        "tubular_reabsorption_secretion",
-        "osmoregulation_and_adh_homeostasis",
-    ]
-    if chosen_subskill not in subskills_pool:
-        chosen_subskill = subskills_pool[actual_seed % len(subskills_pool)]
+        if target_subskill in BUILDERS:
+            builder = BUILDERS[target_subskill]
+        elif target_subskill == "mixed" or target_subskill not in BUILDERS:
+            # Deterministic round-robin selection across 50 subskills
+            chosen_key = SUBSKILLS[(base_seed + i) % len(SUBSKILLS)]
+            builder = BUILDERS[chosen_key]
+        else:
+            builder = BUILDERS[SUBSKILLS[0]]
 
-    if chosen_subskill == "excretory_organs_and_kidney_anatomy":
-        scenarios = [
-            (
-                "Why is the physiological process of **egestion (defecation)** distinctly separated from **excretion** in biological science?",
-                "Egestion is the expulsion of undigested, unabsorbed food residue from the gut, whereas excretion is the removal of metabolic waste products produced inside cellular reactions",
-                [
-                    "Egestion removes nitrogenous urea, whereas excretion only eliminates excess carbon dioxide",
-                    "Egestion occurs exclusively in the kidneys, whereas excretion occurs exclusively in the lungs",
-                    "Egestion requires active ATP transport across podocytes, whereas excretion is purely passive",
-                ],
-                "Excretion strictly refers to removing wastes of cellular metabolism (urea, uric acid, CO2, bile pigments); egestion removes non-metabolic dietary fiber and intestinal waste.",
-            ),
-            (
-                "In a macroscopic longitudinal cross-section of the human kidney, where are the renal **Malpighian bodies (Bowman's capsules and glomeruli)** situated?",
-                "Exclusively in the outer Renal Cortex",
-                [
-                    "Deep within the central Renal Pelvis",
-                    "Exclusively inside the conical Renal Pyramids of the Medulla",
-                    "Inside the muscular walls of the Ureter",
-                ],
-                "The outer renal cortex houses all Malpighian bodies, proximal convoluted tubules, and distal convoluted tubules, giving it a granular appearance.",
-            ),
-        ]
-        q = r.choice(scenarios)
-        return _format_mcq(
-            actual_seed,
-            "ls11_excretion_organs_anatomy",
-            q[0],
-            q[1],
-            q[2],
-            q[3],
-            "excretion_vs_egestion_confusion",
-        )
+        q = builder(item_seed, mode)
+        questions.append(q)
 
-    elif chosen_subskill == "ultrafiltration_mechanisms":
-        scenarios = [
-            (
-                "What structural hemodynamic factor generates the high **hydrostatic blood pressure** inside the glomerulus necessary for non-selective ultrafiltration?",
-                "The afferent arteriole entering the glomerulus has a significantly wider diameter than the efferent arteriole leaving it",
-                [
-                    "The efferent arteriole is connected directly to the high-pressure abdominal aorta",
-                    "Rhythmic peristalsis of the Bowman's capsule pumps blood through the capillaries",
-                    "The renal vein possesses one-way venous pocket valves that double blood velocity",
-                ],
-                "Because blood enters through a wider afferent arteriole and exits through a narrower efferent arteriole, resistance increases, creating elevated glomerular hydrostatic pressure.",
-            ),
-            (
-                "Which component of normal blood plasma is **prevented** from passing into the Bowman's capsule during glomerular ultrafiltration under healthy conditions?",
-                "Large plasma proteins (e.g. albumin, fibrinogen) and blood cells (erythrocytes, leukocytes)",
-                [
-                    "Urea and uric acid",
-                    "Glucose and amino acids",
-                    "Sodium, potassium, and chloride ions",
-                ],
-                "The basement membrane and podocyte filtration slits act as physical molecular sieves, blocking cells and large plasma proteins; their presence in urine indicates renal glomerulus damage.",
-            ),
-        ]
-        q = r.choice(scenarios)
-        return _format_mcq(
-            actual_seed,
-            "ls11_excretion_ultrafiltration",
-            q[0],
-            q[1],
-            q[2],
-            q[3],
-            "glomerular_filtration_diameter_inversion",
-        )
-
-    elif chosen_subskill == "tubular_reabsorption_secretion":
-        scenarios = [
-            (
-                "Under healthy physiological conditions, what percentage of **glucose and amino acids** present in the glomerular filtrate is reabsorbed in the Proximal Convoluted Tubule (PCT)?",
-                "100% (completely reabsorbed via active carrier transport against concentration gradients)",
-                [
-                    "~50% (the remainder is excreted to sweeten urine)",
-                    "0% (glucose cannot cross tubular epithelial membranes)",
-                    "Only absorbed if insulin binds to the collecting duct aquaporins",
-                ],
-                "Healthy kidneys reabsorb 100% of filtered glucose and amino acids in the PCT; glucose appearing in urine (glycosuria) is a classic indicator of diabetes mellitus.",
-            ),
-            (
-                "What is the primary physiological function of the hairpin-shaped **Loop of Henle** extending down into the renal medulla?",
-                "Establishes a high osmotic solute gradient in the interstitial fluid of the medulla, enabling water conservation",
-                [
-                    "Synthesizes erythropoietin to stimulate red blood cell production in bone marrow",
-                    "Excretes solid cholesterol stones directly into the bladder",
-                    "Filters uncoagulated fibrinogen out of the renal pelvis",
-                ],
-                "The countercurrent multiplier system of the Loop of Henle creates a hypertonic medullary gradient that draws water out of the collecting duct by osmosis.",
-            ),
-        ]
-        q = r.choice(scenarios)
-        return _format_mcq(
-            actual_seed,
-            "ls11_excretion_reabsorption",
-            q[0],
-            q[1],
-            q[2],
-            q[3],
-            "pct_complete_glucose_reabsorption_misconception",
-        )
-
-    else:  # osmoregulation_and_adh_homeostasis
-        scenarios = [
-            (
-                "When a person is dehydrated on a hot day, blood plasma becomes hypertonic (low water potential). What hormonal homeostatic corrective response occurs?",
-                "Hypothalamus osmoreceptors stimulate the posterior pituitary gland to secrete more ADH (antidiuretic hormone), making collecting duct walls more permeable to water, producing concentrated urine",
-                [
-                    "Anterior pituitary secretes glucagon, which pumps water into the bladder",
-                    "Adrenal cortex stops secreting aldosterone, causing massive water loss in urine",
-                    "Thyroid gland secretes thyroxine, diluting blood plasma with cellular fluid",
-                ],
-                "ADH increases aquaporin water channels in distal tubules and collecting ducts, maximizing water reabsorption back into blood capillaries and conserving body fluid.",
-            ),
-            (
-                "If a person consumes large volumes of pure water on a cold day, what is the resulting negative feedback adjustment?",
-                "Pituitary gland secretes less ADH; collecting ducts become less permeable to water; less water is reabsorbed, resulting in large volumes of dilute urine",
-                [
-                    "Pituitary secretes excess ADH; collecting ducts absorb all water, stopping urination completely",
-                    "Liver secretes excess bile to neutralize dilute blood",
-                    "Kidney podocytes close completely, halting glomerular filtration",
-                ],
-                "In overhydration, low ADH secretion reduces collecting duct permeability, allowing excess water to pass into urine, maintaining normal blood osmolality.",
-            ),
-        ]
-        q = r.choice(scenarios)
-        return _format_mcq(
-            actual_seed,
-            "ls11_excretion_adh_osmoregulation",
-            q[0],
-            q[1],
-            q[2],
-            q[3],
-            "adh_secretion_hydration_inversion",
-        )
+    return questions
 
 
-def _format_mcq(
-    seed: int,
-    lo_id: str,
-    prompt: str,
-    correct: str,
-    distractors: List[str],
-    explanation: str,
-    misconception: str,
-) -> Dict[str, Any]:
-    options = [correct] + distractors
-    random.Random(seed).shuffle(options)
-    return {
-        "id": f"{lo_id}_{seed}",
-        "term": 3,
-        "caps_weight_percent": 16,
-        "suggested_duration_mins": 3,
-        "learning_objective_id": lo_id,
-        "misconception_tags": [misconception],
-        "question_type": "mcq",
-        "prompt": prompt,
-        "options": options,
-        "correct_answer": correct,
-        "hints": [
-            "Review the functional processes of excretion and osmoregulation in the human kidney.",
-            f"Key physiological rule: {explanation[:80]}...",
-            f"The correct biological answer is: {correct}.",
-        ],
-        "worked_solution": f"Correct Answer: {correct}. Explanation: {explanation}",
-    }
+def generate_variant(seed: int, mode: str = "practice", **kwargs: Any) -> List[Dict[str, Any]]:
+    return generate(count=1, seed=seed, mode=mode, **kwargs)
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['01_excretion_biological_definition_and_metabolic_waste_distinction', '02_human_excretory_organs_and_excretory_products_matrix', '03_liver_deamination_of_amino_acids_and_urea_formation', '04_skin_sweat_glands_excretion_and_thermoregulation', '05_lungs_carbon_dioxide_and_water_vapour_excretion', '06_distinction_between_excretion_secretion_and_egestion', '07_urinary_system_macroscopic_organs_anatomical_layout', '08_kidney_longitudinal_section_cortex_medulla_and_pelvis', '09_renal_artery_and_renal_vein_blood_composition_comparison', '10_ureters_peristaltic_urine_propulsion_to_urinary_bladder', '11_urinary_bladder_transitional_epithelium_and_detrusor_muscle', '12_urethra_anatomy_and_internal_external_sphincter_reflexes', '18_podocytes_pedicels_and_ultrafiltration_slits', '26_opposing_pressures_capsular_hydrostatic_and_colloid_osmotic', '28_glomerular_filtration_barrier_three_layer_sieve_mechanics', '29_glomerular_filtrate_composition_vs_blood_plasma_retention', '30_clinical_proteinuria_and_haematuria_filtration_slit_damage', '31_tubular_reabsorption_pct_complete_active_glucose_recovery', '32_sodium_potassium_atpase_and_secondary_active_transport', '33_obligatory_versus_facultative_water_reabsorption_pathways', '34_countercurrent_multiplier_mechanism_medullary_hypertonicity', '35_tubular_secretion_potassium_hydrogen_and_creatinine_clearance', '36_blood_ph_homeostatic_regulation_h_plus_and_bicarbonate', '37_osmoregulation_hypothalamic_osmoreceptors_and_thirst_centre', '38_adh_release_from_posterior_pituitary_and_target_aquaporins', '39_adh_negative_feedback_loop_dehydration_concentrated_urine', '40_adh_negative_feedback_loop_overhydration_dilute_urine', '41_aldosterone_mineralocorticoid_sodium_retention_and_raas', '43_kidney_stones_calcium_oxalate_urolithiasis_and_lithotripsy', '44_bilharzia_schistosoma_haematobium_life_cycle_and_haematuria', '45_acute_and_chronic_renal_failure_causes_and_uraemia', '46_haemodialysis_artificial_kidney_dialyser_circuit_and_countercurrent', '47_dialysis_fluid_composition_isotonicity_and_diffusion_gradients', '48_peritoneal_dialysis_peritoneum_as_natural_semipermeable_membrane', '49_kidney_transplantation_hla_tissue_typing_and_immunosuppression', '50_scientific_investigation_urinalysis_glucose_protein_and_salt_tests'])
+_AUTO1_DOMAIN = 'Life Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

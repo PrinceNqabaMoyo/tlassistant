@@ -50,7 +50,7 @@ def arch_26_four_entrepreneurial_actions_cycle_svg(rng: random.Random) -> Dict[s
         "Four Entrepreneurial Actions Cycle", prompt, correct, distractors, sol,
         {"tier_1": "Read the four numbered boxes from left to right.",
          "tier_2": "Buying inputs -> Producing -> Selling -> Making profit.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["reverses_production_and_buying"],
         diagram_spec=_svg_spec(svg_body, 580, 150),
     )
@@ -79,7 +79,7 @@ def arch_27_buying_low_cost_vs_quality(rng: random.Random) -> Dict[str, Any]:
         "Buying Rule: Cost vs Quality", prompt, correct, distractors, sol,
         {"tier_1": "Think of both profitability AND customer satisfaction.",
          "tier_2": "Inputs must be affordable yet still deliver acceptable quality.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["sacrifices_quality_completely_for_cheapness"]
     )
 
@@ -114,7 +114,7 @@ def arch_28_raw_materials_unit_cost_comparison(rng: random.Random) -> Dict[str, 
         "Comparing Bulk Raw Material Unit Costs", prompt, ans, sol,
         {"tier_1": "Compare price PER sheet, not total pack price!",
          "tier_2": f"Divide R{p1} by {u1} and R{p2} by {u2}.",
-         "tier_3": ans},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["compares_pack_totals_ignoring_quantities"]
     )
 
@@ -145,7 +145,7 @@ def arch_29_producing_action_value_addition(rng: random.Random) -> Dict[str, Any
         "Production and Value Addition", prompt, ans, sol,
         {"tier_1": "Compare finished goods total revenue against total raw input costs.",
          "tier_2": f"({loaves} * R{price_loaf}) - (R{flour_c} + R{yeast_oil}).",
-         "tier_3": f"R{val_added}"},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["adds_raw_cost_to_output_value"]
     )
 
@@ -177,7 +177,7 @@ def arch_30_outsourcing_definition_and_examples(rng: random.Random) -> Dict[str,
         "Outsourcing in Entrepreneurship", prompt, correct, distractors, sol,
         {"tier_1": "Think of paying an 'outside' specialist to handle a support task.",
          "tier_2": "Giving work out to another person/business is called out...",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_outsourcing_with_insourcing"]
     )
 
@@ -208,7 +208,7 @@ def arch_31_outsourcing_cost_comparison_table(rng: random.Random) -> Dict[str, A
         headers, rows, cmap, chints, f"In-House = R{tot_in}; Outsourced = R{tot_out}; Savings = R{saving}", sol,
         {"tier_1": "Calculate both delivery option totals first.",
          "tier_2": f"Row 1: {in_fuel}+{in_driver}; Row 2: {deliveries}*{per_del}; subtract to find savings.",
-         "tier_3": f"In-house {tot_in}, Outsourced {tot_out}, Saving {saving}."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_labour_cost_of_inhouse_option"], marks=6,
     )
 
@@ -238,7 +238,7 @@ def arch_32_selling_action_visibility_and_demand(rng: random.Random) -> Dict[str
         "Why Products Fail to Sell", prompt, correct, distractors, sol,
         {"tier_1": "Ask: can shoppers buy goods they do not even know exist?",
          "tier_2": "Combine pre-launch demand research with visible customer communication.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["assumes_good_product_sells_without_marketing"]
     )
 
@@ -265,8 +265,8 @@ def arch_33_making_profit_covering_overheads(rng: random.Random) -> Dict[str, An
         rng, f"g7_ent_33_{rng.randint(100000, 999999)}", "33_making_profit_covering_overheads",
         "Profit After Materials and Overheads", prompt, ans, sol,
         {"tier_1": "Remember to deduct BOTH raw materials AND electricity/rent!",
-         "tier_2": f"Total costs = R{materials:,} + R{rent_elec:,}.",
-         "tier_3": ans},
+         "tier_2": f"Evaluate Total costs carefully and verify the Rand amount.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["subtracts_materials_only_forgetting_overheads"]
     )
 
@@ -294,7 +294,7 @@ def arch_34_reinvesting_profits_growth_rule(rng: random.Random) -> Dict[str, Any
         "Reinvesting Profits for Growth", prompt, correct, distractors, sol,
         {"tier_1": "How can R" + f"{prof:,}" + " profit help the business expand next month?",
          "tier_2": "Reinvesting profits into stock/assets fuels expansion.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["treats_profit_solely_as_personal_spending"]
     )
 
@@ -330,7 +330,7 @@ def arch_35_profit_retention_and_drawings_table(rng: random.Random) -> Dict[str,
         headers, rows, cmap, chints, f"Total Growth Capital Reinvested = R{tot_reinv}", sol,
         {"tier_1": f"Multiply each month's Net Profit by {reinv_pct}% to get Reinvested.",
          "tier_2": "Subtract Reinvested from Net Profit to find Owner Drawings.",
-         "tier_3": f"M1({r1},{d1}), M2({r2},{d2}), Total Reinvested {tot_reinv}."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_drawings_with_reinvestment"], marks=10,
     )
 
@@ -415,7 +415,7 @@ def arch_38_poverty_line_household_threshold(rng: random.Random) -> Dict[str, An
         "Poverty Line Benchmark Definition", prompt, correct, distractors, sol,
         {"tier_1": "Think about minimum survival income for food and shelter.",
          "tier_2": "Families below this threshold cannot afford basic necessities.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_poverty_line_with_tax_or_geography"]
     )
 
@@ -447,8 +447,8 @@ def arch_39_entrepreneurial_cash_cycle_ledger(rng: random.Random) -> Dict[str, A
         f"Track all four entrepreneurial actions for {person}'s batch of {qty} {item} by filling in the three blank Rand figures.",
         headers, rows, cmap, chints, f"Total Cost = R{tot_buy_prod}; Sales = R{rev}; Profit = R{profit}", sol,
         {"tier_1": "Add Buying + Packaging first, then compute Selling Income.",
-         "tier_2": f"Sales = {qty} * R{sell_price}. Subtract Total Cost for Profit.",
-         "tier_3": f"Cost {tot_buy_prod}, Sales {rev}, Profit {profit}."},
+         "tier_2": "Combine the given amounts carefully and verify the final Rand value.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_selling_revenue_with_profit"], marks=6,
     )
 
@@ -479,7 +479,7 @@ def arch_40_daily_hotdog_entrepreneur_cost_profit(rng: random.Random) -> Dict[st
         headers, rows, cmap, chints, f"Income = R{tot_inc}; Unit Cost = R{unit_cost:.2f}; Expenses = R{tot_exp}; Profit = R{profit}", sol,
         {"tier_1": "Convert 50 cents to R0,50 carefully when summing the 5 ingredients.",
          "tier_2": f"Unit cost * {qty} gives Total Expenses; subtract from {qty} * R{sp}.",
-         "tier_3": f"Inc {tot_inc}, Unit {cmap['r1_c2']}, Exp {tot_exp}, Profit {profit}."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["adds_cents_as_whole_rands"], marks=8,
     )
 
@@ -510,8 +510,8 @@ def arch_41_monthly_four_market_days_profit(rng: random.Random) -> Dict[str, Any
         f"Suppose there are {days} school market days per month, and each time it costs R{stall_rent} to rent a stall on top of R{daily_ing} ingredients. Complete the monthly totals.",
         headers, rows, cmap, chints, f"Monthly Income = R{m_inc}; Monthly Expenses = R{m_exp}; Monthly Profit = R{m_prof}", sol,
         {"tier_1": "Multiply daily sales by 4 and include all 4 days of stall rent.",
-         "tier_2": f"Expenses = R{days*daily_ing} + R{days*stall_rent}.",
-         "tier_3": f"Inc {m_inc}, Exp {m_exp}, Profit {m_prof}."},
+         "tier_2": f"Evaluate Expenses carefully and verify the Rand amount.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["omits_stall_rental_across_four_days"], marks=6,
     )
 
@@ -574,7 +574,7 @@ def arch_43_rural_service_gap_entrepreneurship(rng: random.Random) -> Dict[str, 
         "Rural Community Entrepreneurship", prompt, correct, distractors, sol,
         {"tier_1": "Look at what cost and travel headache the solar kiosk removes for villagers.",
          "tier_2": f"Eliminating {km} km trips gives buyers real value right at home.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_rural_infrastructure_opportunities"]
     )
 
@@ -602,7 +602,7 @@ def arch_44_urban_township_enterprise_dynamics(rng: random.Random) -> Dict[str, 
         "Urban Township Micro-Enterprise Management", prompt, correct, distractors, sol,
         {"tier_1": "Look at the twin urban realities: month-end demand spikes + rising operating costs.",
          "tier_2": "Combine demand forecasting with strict expense monitoring.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["neglects_operating_cost_escalation"]
     )
 
@@ -647,7 +647,7 @@ def arch_45_risk_vs_reward_ventures_chart_svg(rng: random.Random) -> Dict[str, A
         "Evaluating Capital Risk vs Return Chart", prompt, correct, distractors, sol,
         {"tier_1": "Filter out options needing more than R600 capital first!",
          "tier_2": f"Compare Idea B (R{p_b}) vs Idea C (R{p_c}).",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_capital_budget_constraint"],
         diagram_spec=_svg_spec(svg_body, 580, 190),
     )
@@ -676,7 +676,7 @@ def arch_46_startup_capital_sources_match(rng: random.Random) -> Dict[str, Any]:
         "Appropriate Micro-Startup Funding", prompt, correct, distractors, sol,
         {"tier_1": "Consider realistic options for R" + f"{seed_amt}" + " without corporate collateral.",
          "tier_2": "Personal savings + family micro-loans fit micro-startups.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_micro_funding_with_stock_exchange"]
     )
 
@@ -700,8 +700,8 @@ def arch_47_quality_compromise_lost_sales_calc(rng: random.Random) -> Dict[str, 
         rng, f"g7_ent_47_{rng.randint(100000, 999999)}", "47_quality_compromise_lost_sales_calc",
         "Cost of Sacrificing Input Quality", prompt, ans, sol,
         {"tier_1": "Multiply lost buyers by the profit earned per burger.",
-         "tier_2": f"{lost_cust} * R{profit_unit}.",
-         "tier_3": f"R{lost_profit}"},
+         "tier_2": f"Compute {lost_cust} * R{profit_unit} carefully and verify the Rand or unit value.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_repeat_customer_loss"]
     )
 
@@ -725,8 +725,8 @@ def arch_48_smme_household_support_multiplier(rng: random.Random) -> Dict[str, A
         rng, f"g7_ent_48_{rng.randint(100000, 999999)}", "48_smme_household_support_multiplier",
         "Entrepreneurial Job Multiplier Effect", prompt, ans, sol,
         {"tier_1": "Remember to include the entrepreneur (owner) as 1 earner alongside the hired staff!",
-         "tier_2": f"({staff} + 1) * {dependants}.",
-         "tier_3": ans},
+         "tier_2": f"Add 1 owner to {staff} staff, then multiply by {dependants} dependants per earner.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["omits_owner_in_earner_count"]
     )
 
@@ -799,8 +799,8 @@ def arch_50_comprehensive_entrepreneurship_ledger(rng: random.Random) -> Dict[st
         f"Complete the full entrepreneurial operations summary for {person}'s SMME in {area}, calculating costs, sales, profit, and 50% growth reinvestment.",
         headers, rows, cmap, chints, f"Total Cost = R{tot_cost}; Sales = R{sales_tot}; Profit = R{net_prof}; Reinvest = R{reinv}", sol,
         {"tier_1": "Work downwards: raw materials -> total cost -> total sales -> profit -> 50% reinvestment.",
-         "tier_2": f"Sales = {units}*R{sp_u}; deduct R{tot_cost} before taking 50%.",
-         "tier_3": f"Raw {raw_tot}, Cost {tot_cost}, Sales {sales_tot}, Profit {net_prof}, Reinv {reinv}."},
+         "tier_2": "Combine the given amounts carefully and verify the final Rand value.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["takes_half_of_sales_instead_of_profit"], marks=10,
     )
 

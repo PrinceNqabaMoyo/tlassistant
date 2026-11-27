@@ -543,7 +543,7 @@ def arch_33_reverse_fraction_find_the_whole_from_a_part(rng: random.Random) -> D
         "hints": [
             f"If {a} parts equal {part_val}, divide by {a} to find the value of 1 part.",
             f"Multiply that single part by {b} to find the whole quantity.",
-            f"Total is {total_val}.",
+            'Execute the full calculation or structured reasoning for reverse fraction find the whole from a part, checking units, signs, and Fractions conventions.',
         ],
     }
 
@@ -746,9 +746,9 @@ def arch_37_percentage_of_a_quantity_using_fractions(rng: random.Random) -> Dict
             {"desc": f"Multiply by R{total_val} to get R{ans_val}", "marks": 1},
         ],
         "hints": [
-            f"Simplify {pct}% as {fn}/{fd}.",
+            'Focus on the core quantities and terms linked to percentage of a quantity using fractions within Fractions.',
             f"Divide R{total_val} by {fd} and multiply by {fn}.",
-            f"Result is R{ans_val}.",
+            'Execute the full calculation or structured reasoning for percentage of a quantity using fractions, checking units, signs, and Fractions conventions.',
         ],
     }
 

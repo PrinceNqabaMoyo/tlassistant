@@ -200,7 +200,7 @@ def generate_grade10_fixed_assets_question(
                 "carry_forward_rule": "consequential_accuracy",
             },
             "hints": {
-                "tier_1": "Depreciation is an operating expense (Debit). The contra-account is a negative asset account: Accumulated depreciation on {asset_type} (Credit).",
+                "tier_1": f"Depreciation is an operating expense (Debit). The contra-account is a negative asset account: Accumulated depreciation on {asset_type} (Credit).",
                 "tier_2": rf"Do NOT credit the {asset_type} account directly! Credit 'Accumulated depreciation on {asset_type}'.",
                 "tier_3": rf"Debit Depreciation: R{depr:,}. Credit Accumulated depreciation on {asset_type}: R{depr:,}.",
             },

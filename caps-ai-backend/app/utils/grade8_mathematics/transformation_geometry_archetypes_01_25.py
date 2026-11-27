@@ -192,7 +192,7 @@ def arch_04_reflection_across_x_axis_single_point(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Reflection across the x-axis keeps the x-coordinate the same and inverts the sign of y.",
             "tier_2": f"({px}; {py}) becomes ({px}; -({py})).",
-            "tier_3": f"P'({rx}; {ry}).",
+            "tier_3": 'Execute the full calculation or structured reasoning for reflection across x axis single point, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["negating_x_instead_of_y_for_x_axis_reflection"],
         "diagram_spec": {
@@ -240,7 +240,7 @@ def arch_05_reflection_across_y_axis_single_point(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Reflection across the y-axis keeps y unchanged and negates x.",
             "tier_2": f"({px}; {py}) becomes (-{px}; {py}).",
-            "tier_3": f"Q'({rx}; {ry}).",
+            "tier_3": 'Execute the full calculation or structured reasoning for reflection across y axis single point, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["negating_y_instead_of_x_for_y_axis_reflection"],
         "diagram_spec": {
@@ -288,7 +288,7 @@ def arch_06_reflection_across_line_y_equals_x(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "In the line y = x, swap the x and y coordinates.",
             "tier_2": f"({px}; {py}) swaps to ({py}; {px}).",
-            "tier_3": f"R'({rx}; {ry}).",
+            "tier_3": 'Execute the full calculation or structured reasoning for reflection across line y equals x, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["negating_coordinates_instead_of_swapping_in_y_equals_x"],
         "diagram_spec": {
@@ -541,8 +541,8 @@ def arch_11_translation_horizontal_units_rule(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g8_trans_horiz",
         "hints": {
             "tier_1": f"Horizontal movement affects the x-coordinate: right is +, left is -.",
-            "tier_2": f"x' = {px} {op}, y' = {py}.",
-            "tier_3": f"A'({tx}; {ty}).",
+            "tier_2": 'Recall the governing rule, relationship, or classification for translation horizontal units rule and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for translation horizontal units rule, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["modifying_y_coordinate_for_horizontal_translation"],
         "diagram_spec": {
@@ -595,8 +595,8 @@ def arch_12_translation_vertical_units_rule(rng: random.Random) -> Dict[str, Any
         "learning_objective_id": "math_g8_trans_vert",
         "hints": {
             "tier_1": f"Vertical movement affects the y-coordinate: up is +, down is -.",
-            "tier_2": f"x' = {px}, y' = {py} {op}.",
-            "tier_3": f"B'({tx}; {ty}).",
+            "tier_2": 'Recall the governing rule, relationship, or classification for translation vertical units rule and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for translation vertical units rule, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["modifying_x_coordinate_for_vertical_translation"],
         "diagram_spec": {
@@ -647,7 +647,7 @@ def arch_13_translation_combined_vector_rule(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": f"+{dx} on x means {dx} units right; -{dy} on y means {dy} units down.",
             "tier_2": f"Add {dx} to {px}; subtract {dy} from {py}.",
-            "tier_3": f"C'({tx}; {ty}).",
+            "tier_3": 'Execute the full calculation or structured reasoning for translation combined vector rule, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["swapping_horizontal_and_vertical_shifts"],
         "diagram_spec": {
@@ -698,8 +698,8 @@ def arch_14_translation_apply_rule_to_triangle_vertices(rng: random.Random) -> D
         "learning_objective_id": "math_g8_trans_tri_rule",
         "hints": {
             "tier_1": f"Add {dx} to each x-value; add {dy} to each y-value.",
-            "tier_2": f"A' is ({-4 + dx}; {1 + dy}).",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for translation apply rule to triangle vertices and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for translation apply rule to triangle vertices, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["translating_only_one_vertex_instead_of_all_three"],
         "diagram_spec": {
@@ -804,7 +804,7 @@ def arch_16_translation_inverse_find_original_from_image(rng: random.Random) -> 
         "hints": {
             "tier_1": "Reverse the operations: if rule adds 3, subtract 3 from K'.",
             "tier_2": f"x = {img_x} - ({dx}); y = {img_y} - ({dy}).",
-            "tier_3": f"K({orig_x}; {orig_y}).",
+            "tier_3": 'Execute the full calculation or structured reasoning for translation inverse find original from image, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["applying_forward_rule_to_image_instead_of_inverse"],
     }
@@ -895,7 +895,7 @@ def arch_18_translation_word_problem_movement_on_grid(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "East increases x; North increases y.",
             "tier_2": f"x' = {x0} + {east}; y' = {y0} + {north}.",
-            "tier_3": f"({x_final}; {y_final}).",
+            "tier_3": 'Execute the full calculation or structured reasoning for translation word problem movement on grid, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["confusing_cardinal_directions_with_coordinate_axes"],
     }
@@ -1029,7 +1029,7 @@ def arch_21_rotation_90_degrees_clockwise_origin(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "90° clockwise rotation: swap x and y, and negate the new y-coordinate: (y; -x).",
             "tier_2": f"New x is {py}; new y is -({px}).",
-            "tier_3": f"P'({rx}; {ry}).",
+            "tier_3": 'Execute the full calculation or structured reasoning for rotation 90 degrees clockwise origin, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["negating_x_instead_of_y_for_clockwise_rotation"],
         "diagram_spec": {
@@ -1077,7 +1077,7 @@ def arch_22_rotation_90_degrees_counter_clockwise_origin(rng: random.Random) -> 
         "hints": {
             "tier_1": "90° counter-clockwise rotation: swap x and y, and negate the new x-coordinate: (-y; x).",
             "tier_2": f"New x is -({py}); new y is {px}.",
-            "tier_3": f"Q'({rx}; {ry}).",
+            "tier_3": 'Execute the full calculation or structured reasoning for rotation 90 degrees counter clockwise origin, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["confusing_clockwise_and_counter_clockwise_rotation_rules"],
         "diagram_spec": {
@@ -1124,8 +1124,8 @@ def arch_23_rotation_180_degrees_origin_half_turn(rng: random.Random) -> Dict[st
         "learning_objective_id": "math_g8_trans_rot180",
         "hints": {
             "tier_1": "A 180° rotation inverts the sign of both coordinates: (-x; -y).",
-            "tier_2": f"Negate {px} and {py}.",
-            "tier_3": f"R'({rx}; {ry}).",
+            "tier_2": 'Recall the governing rule, relationship, or classification for rotation 180 degrees origin half turn and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for rotation 180 degrees origin half turn, checking units, signs, and Transformation Geometry conventions.',
         },
         "misconception_tags": ["swapping_coordinates_during_180_degree_rotation"],
         "diagram_spec": {
@@ -1224,7 +1224,7 @@ def arch_25_rotation_triangle_vertices_180_degrees(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g8_trans_rot_tri_180",
         "hints": {
             "tier_1": "A 180° rotation negates both x and y coordinates.",
-            "tier_2": f"A'({-orig[0][0]}; {-orig[0][1]}), B'({-orig[1][0]}; {-orig[1][1]}), C'({-orig[2][0]}; {-orig[2][1]}).",
+            "tier_2": 'Recall the governing rule, relationship, or classification for rotation triangle vertices 180 degrees and write out the setup step.',
             "tier_3": ans,
         },
         "misconception_tags": ["forgetting_to_negate_one_of_the_coordinates"],

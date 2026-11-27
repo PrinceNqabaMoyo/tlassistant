@@ -51,7 +51,7 @@ def _gen_fin_tar_water_free_basic_water_allowance(r: random.Random) -> Dict[str,
     hints = {
         "tier_1": f"The first 6 kL is free! Subtract 6 from {total_kl} kL.",
         "tier_2": f"Multiply the remaining {billable_kl} kL by {_fmt_curr(excess_rate)}.",
-        "tier_3": f"({total_kl} - 6) × {excess_rate:.2f} = {cost:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_water_free_basic_water_allowance", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -100,7 +100,7 @@ def _gen_fin_tar_water_two_tier_stepped_billing(r: random.Random) -> Dict[str, A
     hints = {
         "tier_1": f"The first 10 kL is charged at {_fmt_curr(rate1)}; the remaining {t2_kl} kL is charged at {_fmt_curr(rate2)}.",
         "tier_2": f"Calculate: (10 × {rate1}) + ({t2_kl} × {rate2}).",
-        "tier_3": f"{cost_t1:.2f} + {cost_t2:.2f} = {total_cost:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_water_two_tier_stepped_billing", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -153,7 +153,7 @@ def _gen_fin_tar_water_three_tier_stepped_billing(r: random.Random) -> Dict[str,
     hints = {
         "tier_1": f"The first 6 kL is free. The next 14 kL costs {_fmt_curr(rate2)}/kL. The remaining {t3_kl} kL costs {_fmt_curr(rate3)}/kL.",
         "tier_2": f"Calculate: (14 × {rate2}) + ({t3_kl} × {rate3}).",
-        "tier_3": f"{cost_t2:.2f} + {cost_t3:.2f} = {total_cost:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_water_three_tier_stepped_billing", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -195,7 +195,7 @@ def _gen_fin_tar_water_drought_level_restriction_tariffs(r: random.Random) -> Di
     hints = {
         "tier_1": f"Work out the cost under normal tariff: {kl_used} × {_fmt_curr(normal_flat_rate)}.",
         "tier_2": f"Work out the cost under drought tariff: {kl_used} × {_fmt_curr(drought_flat_rate)}.",
-        "tier_3": f"{drought_cost:.2f} - {normal_cost:.2f} = {diff:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_water_drought_level_restriction_tariffs", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -232,7 +232,7 @@ def _gen_fin_tar_water_convert_litres_to_kilolitres_billing(r: random.Random) ->
     hints = {
         "tier_1": f"Divide {_fmt(litres)} by 1 000 to get kilolitres ({_fmt(kl)} kL).",
         "tier_2": f"Multiply {_fmt(kl)} kL by {_fmt_curr(rate_per_kl)}.",
-        "tier_3": f"{kl} × {rate_per_kl:.2f} = {cost:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_water_convert_litres_to_kilolitres_billing", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -283,7 +283,7 @@ def _gen_fin_tar_water_step_rate_table_reading_threshold(r: random.Random) -> Di
     hints = {
         "tier_1": f"Look at the four brackets to see where {_fmt(kl_used)} kL lies.",
         "tier_2": "Find the range whose lower and upper bounds enclose this volume.",
-        "tier_3": f"{_fmt(kl_used)} kL falls into {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q(
         "fin_tar_water_step_rate_table_reading_threshold",
@@ -325,7 +325,7 @@ def _gen_fin_tar_water_daily_consumption_per_person(r: random.Random) -> Dict[st
     hints = {
         "tier_1": f"Convert {total_kl} kL to litres: {total_kl} × 1 000 = {_fmt(total_litres)} litres.",
         "tier_2": f"Divide by the number of people ({people}) and then divide by {days} days.",
-        "tier_3": f"{total_litres} ÷ ({people} × {days}) = {daily_per_person}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_water_daily_consumption_per_person", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -365,7 +365,7 @@ def _gen_fin_tar_water_dripping_tap_leak_wastage_cost(r: random.Random) -> Dict[
     hints = {
         "tier_1": f"Multiply {litres_per_day} litres by {days} days to find total litres lost.",
         "tier_2": f"Divide by 1 000 to convert to kL ({_fmt(kl_wasted)} kL), then multiply by {_fmt_curr(top_tier_rate_per_kl)}.",
-        "tier_3": f"{kl_wasted} × {top_tier_rate_per_kl:.2f} = {wasted_cost:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_water_dripping_tap_leak_wastage_cost", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -403,6 +403,6 @@ def _gen_fin_tar_water_jojo_tank_rainwater_savings(r: random.Random) -> Dict[str
     hints = {
         "tier_1": f"Multiply the kilolitres of rainwater harvested ({annual_harvest_kl} kL) by the municipal tariff ({_fmt_curr(muni_rate)}).",
         "tier_2": f"Calculate: {annual_harvest_kl} × {muni_rate}.",
-        "tier_3": f"{annual_harvest_kl} × {muni_rate:.2f} = {annual_savings:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_water_jojo_tank_rainwater_savings", prompt, ans_str, sol, rubric, hints, 2, r=r)

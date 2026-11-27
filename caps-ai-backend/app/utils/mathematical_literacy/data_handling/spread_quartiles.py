@@ -51,7 +51,7 @@ def _gen_data_range_calculation_max_minus_min(r: random.Random) -> Dict[str, Any
         s1, s2, s3, r,
         tier_1_hint=f"Find the largest mark ({max_m}) and the smallest mark ({min_m}).",
         tier_2_hint=f"Subtract the minimum from the maximum: {max_m} − {min_m}.",
-        tier_3_hint=f"Range = {rng_val}.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -80,8 +80,8 @@ def _gen_data_range_temperature_negative_integers(r: random.Random) -> Dict[str,
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Subtracting a negative number is the same as adding: {max_temp} − ({min_temp}) = {max_temp} + {abs(min_temp)}.",
-        tier_2_hint=f"{max_temp} + {abs(min_temp)} = {temp_range}.",
-        tier_3_hint=f"Range = {temp_range} °C.",
+        tier_2_hint=f"Evaluate {max_temp} + {abs(min_temp)} carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -113,7 +113,7 @@ def _gen_data_quartiles_lower_q1_calculation(r: random.Random) -> Dict[str, Any]
         s1, s2, s3, r,
         tier_1_hint=f"Look at the 3 numbers below the median {q2}: {nums[0]}, {nums[1]}, {nums[2]}.",
         tier_2_hint=f"The middle of these 3 numbers is {q1}.",
-        tier_3_hint=f"Q1 = {q1}.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -144,7 +144,7 @@ def _gen_data_quartiles_upper_q3_calculation(r: random.Random) -> Dict[str, Any]
         s1, s2, s3, r,
         tier_1_hint=f"Look at the 3 numbers above the median {q2}: {nums[4]}, {nums[5]}, {nums[6]}.",
         tier_2_hint=f"The middle number of this upper half is {q3}.",
-        tier_3_hint=f"Q3 = {q3}.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -173,8 +173,8 @@ def _gen_data_interquartile_range_iqr_calculation(r: random.Random) -> Dict[str,
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Subtract Q1 from Q3: R {q3}00 − R {q1}00.",
-        tier_2_hint=f"IQR = R {q3}00 − R {q1}00 = R {iqr}00.",
-        tier_3_hint=f"IQR = R {iqr}00.",
+        tier_2_hint=f"Subtract Q1 (R {q1}00) from Q3 (R {q3}00) to find the interquartile range.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -202,7 +202,7 @@ def _gen_data_semi_interquartile_range_calculation(r: random.Random) -> Dict[str
         s1, s2, s3, r,
         tier_1_hint=f"Find the IQR first: {q3} − {q1} = {iqr}%.",
         tier_2_hint=f"Divide the IQR by 2: {iqr} ÷ 2.",
-        tier_3_hint=f"Semi-IQR = {_fmt(semi_iqr)}%.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -236,7 +236,7 @@ def _gen_data_outliers_impact_on_mean_vs_median(r: random.Random) -> Dict[str, A
         custom_options=opts,
         tier_1_hint="Does any typical bakery worker earn R 24 583? No.",
         tier_2_hint="The director's massive salary distorts the mean, making the median a much fairer measure of typical earnings.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -266,7 +266,7 @@ def _gen_data_identifying_extreme_outliers(r: random.Random) -> Dict[str, Any]:
         s1, s2, s3, r,
         tier_1_hint="Find the single number that is drastically different from all the rest.",
         tier_2_hint=f"All numbers are between 18 and 26 except {outlier}.",
-        tier_3_hint=f"Outlier = {outlier} °C.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -301,5 +301,5 @@ def _gen_data_comparing_spread_between_two_groups(r: random.Random) -> Dict[str,
         custom_options=opts,
         tier_1_hint="A smaller range means test scores are closer together, which means greater consistency.",
         tier_2_hint=f"Class 10A has a range of only {r_A}%, compared to {r_B}% for Class 10B.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )

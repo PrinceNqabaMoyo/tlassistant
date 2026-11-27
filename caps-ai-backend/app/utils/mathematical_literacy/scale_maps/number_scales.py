@@ -59,7 +59,7 @@ def _gen_map_scale_unit_conversion_constants(r: random.Random) -> Dict[str, Any]
         s1, s2, s3, r,
         tier_1_hint="1 km = 100 000 cm.",
         tier_2_hint=f"Multiply {_fmt(km_val)} by 100 000.",
-        tier_3_hint=f"{_fmt(km_val)} × 100 000 = {_fmt(cm_val)} cm.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -104,8 +104,8 @@ def _gen_map_scale_real_distance_from_cm_km(r: random.Random) -> Dict[str, Any]:
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"1 cm on the map equals {_fmt(scale_val)} cm in reality.",
-        tier_2_hint=f"Real cm = {_fmt(map_cm)} × {_fmt(scale_val)} = {_fmt(real_cm)} cm. Divide by 100 000.",
-        tier_3_hint=f"{_fmt(real_cm)} ÷ 100 000 = {_fmt(real_km)} km.",
+        tier_2_hint=f"Evaluate Real cm = {_fmt(map_cm)} × {_fmt(scale_val)} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -142,8 +142,8 @@ def _gen_map_scale_real_distance_from_cm_km(r: random.Random) -> Dict[str, Any]:
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"1 cm on the map equals {_fmt(scale_val)} cm in reality.",
-        tier_2_hint=f"Real cm = {_fmt(map_cm)} × {_fmt(scale_val)} = {_fmt(real_cm)} cm. Divide by 100 000.",
-        tier_3_hint=f"{_fmt(real_cm)} ÷ 100 000 = {_fmt(real_km)} km.",
+        tier_2_hint=f"Evaluate Real cm = {_fmt(map_cm)} × {_fmt(scale_val)} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -185,8 +185,8 @@ def _gen_map_scale_real_distance_from_cm_metres(r: random.Random) -> Dict[str, A
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Scale 1 : {scale_val} means 1 cm on paper equals {scale_val} cm in real life.",
-        tier_2_hint=f"Real cm = {_fmt(map_cm)} × {scale_val} = {_fmt(real_cm)} cm. Convert to metres by dividing by 100.",
-        tier_3_hint=f"{_fmt(real_cm)} ÷ 100 = {_fmt(real_m)} m.",
+        tier_2_hint=f"Evaluate Real cm = {_fmt(map_cm)} × {scale_val} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -226,7 +226,7 @@ def _gen_map_scale_inverse_drawing_length_from_km(r: random.Random) -> Dict[str,
         s1, s2, s3, r,
         tier_1_hint=f"Convert {real_km} km to cm first: {real_km} × 100 000 = {_fmt(real_cm)} cm.",
         tier_2_hint=f"Divide the real centimetres by the scale factor {_fmt(scale_val)}.",
-        tier_3_hint=f"{_fmt(real_cm)} ÷ {_fmt(scale_val)} = {_fmt(map_cm)} cm.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -267,7 +267,7 @@ def _gen_map_scale_inverse_drawing_length_from_metres(r: random.Random) -> Dict[
         s1, s2, s3, r,
         tier_1_hint=f"Convert {real_m} m to cm: {real_m} × 100 = {real_cm} cm.",
         tier_2_hint=f"Divide {real_cm} cm by {scale_val}.",
-        tier_3_hint=f"{real_cm} ÷ {scale_val} = {_fmt(drawing_cm)} cm.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -307,7 +307,7 @@ def _gen_map_scale_ratio_determination_from_measurements(r: random.Random) -> Di
         s1, s2, s3, r,
         tier_1_hint=f"Convert {real_km} km to cm: {real_km} × 100 000 = {_fmt(real_cm)} cm.",
         tier_2_hint=f"Divide the real cm by the map cm: {_fmt(real_cm)} ÷ {_fmt(map_cm)}.",
-        tier_3_hint=f"The scale is 1 : {_fmt(scale_val)}.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -353,7 +353,7 @@ def _gen_map_scale_large_scale_vs_small_scale_comparison(r: random.Random) -> Di
         custom_options=opts,
         tier_1_hint=f"Remember that scale is a fraction: 1/{_fmt(s_small)} is much bigger than 1/{_fmt(s_large)}.",
         tier_2_hint="A large-scale map shows a smaller area with high detail, like a street guide.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -379,7 +379,7 @@ def _gen_map_scale_large_scale_vs_small_scale_comparison(r: random.Random) -> Di
         custom_options=opts,
         tier_1_hint="Remember that scale is a fraction: 1/10 000 is much bigger than 1/5 000 000.",
         tier_2_hint="A large-scale map shows a smaller area with high detail, like a street guide.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -417,7 +417,7 @@ def _gen_map_scale_topographic_standard_fifty_thousand(r: random.Random) -> Dict
         s1, s2, s3, r,
         tier_1_hint="On a 1 : 50 000 map, 1 cm = 0,5 km.",
         tier_2_hint=f"Multiply {_fmt(dist_cm)} by 0,5 km.",
-        tier_3_hint=f"{_fmt(dist_cm)} × 0,5 = {_fmt(real_km)} km.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -452,7 +452,7 @@ def _gen_map_scale_topographic_standard_fifty_thousand(r: random.Random) -> Dict
         s1, s2, s3, r,
         tier_1_hint="On a 1 : 50 000 map, every 1 cm equals 0,5 km.",
         tier_2_hint=f"Multiply {_fmt(cm_measured)} by 0,5.",
-        tier_3_hint=f"{_fmt(cm_measured)} × 0,5 = {_fmt(km_distance)} km.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -501,7 +501,7 @@ def _gen_map_scale_straight_line_vs_winding_road_distance(r: random.Random) -> D
         s1, s2, s3, r,
         custom_options=opts,
         tier_1_hint="Why cannot cars drive in a direct straight line through mountains and valleys?",
-        tier_2_hint=f"Subtract straight distance ({straight_km} km) from road distance ({road_km} km): {road_km} − {straight_km} = {diff} km.",
-        tier_3_hint=f"{ans}",
+        tier_2_hint=f"Evaluate Subtract straight distance ({straight_km} km) from road distance ({road_km} km): {road_km} − {straight_km} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )

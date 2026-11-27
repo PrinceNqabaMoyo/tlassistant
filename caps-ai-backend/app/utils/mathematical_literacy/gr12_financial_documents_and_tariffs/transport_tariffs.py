@@ -46,7 +46,7 @@ def gen_subskill_25(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate the total cost of {total_trips} trips for taxi and bus."
     t2 = f"Taxi: {total_trips} × {_fmt_curr(taxi_single)}; Bus: {total_trips} × {_fmt_curr(bus_single)}."
-    t3 = f"Savings = {_fmt_curr(cost_taxi)} - {_fmt_curr(cost_bus)} = {_fmt_curr(diff)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -87,7 +87,7 @@ def gen_subskill_26(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Find the total cost of 10 single tickets: 10 × R 22,00 = R 220,00."
     t2 = "Calculate the difference between 10 single tickets and the clipcard price."
-    t3 = f"Percentage = (44 ÷ 220) × 100% = {correct_ans}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -128,7 +128,7 @@ def gen_subskill_27(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Divide the pass price ({_fmt_curr(monthly_pass)}) by the single ticket price ({_fmt_curr(single_ticket)})."
     t2 = "Round up to the nearest whole number to ensure the pass is cheaper."
-    t3 = f"Calculate: ceil({monthly_pass} / {single_ticket}) = {min_trips} trips."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -178,7 +178,7 @@ def gen_subskill_28(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate standard fare: {base_fare} + ({km} × {per_km}) + ({mins} × {per_min})."
     t2 = f"Multiply the subtotal ({_fmt_curr(subtotal)}) by the surge multiplier ({surge})."
-    t3 = f"Total = {_fmt_curr(subtotal)} × {surge} = {_fmt_curr(total_fare)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -229,7 +229,7 @@ def gen_subskill_29(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate fuel required: ({dist_km} / 100) × 7,5 litres, then multiply by R 23,50."
     t2 = f"Add maintenance ({dist_km} × R 0,85) and toll fees ({_fmt_curr(toll_fees)})."
-    t3 = f"Total = {_fmt_curr(fuel_cost)} + {_fmt_curr(maint_cost)} + {_fmt_curr(toll_fees)} = {_fmt_curr(total_trip_cost)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -276,7 +276,7 @@ def gen_subskill_30(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Compute volumetric mass: ({l} × {w} × {h}) ÷ 5 000."
     t2 = f"Identify the higher value between volumetric mass ({_fmt(vol_mass_kg)} kg) and actual mass ({_fmt(actual_mass_kg)} kg)."
-    t3 = f"Multiply chargeable mass ({_fmt(chargeable_mass)} kg) by R 28,00 = {_fmt_curr(total_courier_fee)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -325,7 +325,7 @@ def gen_subskill_31(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Sum the individual toll fees for one direction."
     t2 = "Multiply the one-way sum by 2 for the complete return trip."
-    t3 = f"Total = {_fmt_curr(total_one_way)} × 2 = {_fmt_curr(total_return)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -372,7 +372,7 @@ def gen_subskill_32(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate Option A: R 6 500 + ({deliveries} × R 12)."
     t2 = f"Calculate Option B: {deliveries} × R 42."
-    t3 = f"Find savings: |{_fmt_curr(cost_a)} - {_fmt_curr(cost_b)}| = {_fmt_curr(diff)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

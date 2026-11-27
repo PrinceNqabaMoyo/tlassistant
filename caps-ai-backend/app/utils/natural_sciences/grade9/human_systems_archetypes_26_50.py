@@ -56,7 +56,7 @@ def arch_26_antagonistic_muscle_pairs_biceps_and_triceps_arm_movement(rng: rando
         "hints": {
             "tier_1": f"To bend or straighten the arm, which muscle pulls and which one relaxes?",
             "tier_2": "Flexion: biceps contracts, triceps relaxes; Extension: triceps contracts, biceps relaxes.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for antagonistic muscle pairs biceps and triceps arm movement, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["antagonistic_muscle_pairs_coordination_misconception"],
     }
@@ -109,7 +109,7 @@ def arch_27_nervous_system_central_vs_peripheral_organization(rng: random.Random
         "hints": {
             "tier_1": f"Does {target_div} include the brain/spinal cord or the branching nerves?",
             "tier_2": "CNS consists of the brain and spinal cord; PNS consists of nerves extending throughout the body.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for nervous system central vs peripheral organization, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["cns_vs_pns_anatomical_distinction_misconception"],
     }
@@ -153,7 +153,7 @@ def arch_28_neuron_structure_sensory_relay_interneuron_and_motor_neurons(rng: ra
         "hints": {
             "tier_1": f"Where does a {target_n.split()[0].lower()} neuron carry signals: toward the CNS, inside the CNS, or to an effector?",
             "tier_2": "Sensory brings input to CNS; interneuron links inside CNS; motor carries output to muscle.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for neuron structure sensory relay interneuron and motor neurons, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["sensory_relay_motor_neuron_pathways_misconception"],
     }
@@ -175,13 +175,13 @@ def arch_29_reflex_arc_neural_pathway_stimulus_to_effector_response(rng: random.
         f"Motor neuron -> Effector (muscle) -> Response ({response})"
     )
     wrong_1 = (
-        f"Stimulus -> Motor neuron -> Interneuron -> Sensory neuron -> Receptor -> Response"
+        f"Stimulus -> Motor neuron -> Interneuron -> Sensory neuron -> Receptor ({receptor}) -> Response"
     )
     wrong_2 = (
-        f"Stimulus -> Brain cerebral cortex -> Stomach -> Lungs -> Effector -> Response"
+        f"Stimulus -> Brain cerebral cortex -> Stomach smooth muscle -> Lungs -> Effector (muscle) -> Response"
     )
     wrong_3 = (
-        f"Stimulus -> Effector -> Sensory neuron -> Motor neuron -> Receptor -> Response"
+        f"Stimulus -> Effector (muscle) -> Sensory neuron -> Interneuron -> Motor neuron -> Receptor ({receptor}) -> Response"
     )
     options = [correct, wrong_1, wrong_2, wrong_3]
     rng.shuffle(options)
@@ -207,7 +207,7 @@ def arch_29_reflex_arc_neural_pathway_stimulus_to_effector_response(rng: random.
         "hints": {
             "tier_1": "What comes first: the receptor detecting the stimulus, or the motor neuron triggering the muscle?",
             "tier_2": "Stimulus -> Receptor -> Sensory neuron -> Spinal cord interneuron -> Motor neuron -> Effector -> Response.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for reflex arc neural pathway stimulus to effector response, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["reflex_arc_sequence_misconception"],
     }
@@ -259,7 +259,7 @@ def arch_30_autonomic_reflexes_pupillary_light_reflex_and_knee_jerk(rng: random.
         "hints": {
             "tier_1": f"How does the body protect the eye or maintain posture in {target_r.split()[0]}?",
             "tier_2": "The pupillary reflex constricts the iris in bright light; the patellar reflex maintains upright standing balance.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for autonomic reflexes pupillary light reflex and knee jerk, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["autonomic_somatic_reflex_mechanisms_misconception"],
     }
@@ -276,13 +276,13 @@ def arch_31_excretory_system_organs_kidneys_ureters_bladder_urethra(rng: random.
         "Urinary Bladder (distensible storage reservoir) -> Urethra (terminal duct to external opening)"
     )
     wrong_1 = (
-        "Kidneys -> Urethra -> Urinary Bladder -> Ureters"
+        "Kidneys (renal cortex) -> Urethra (terminal duct) -> Urinary Bladder (storage) -> Ureters (muscular ducts)"
     )
     wrong_2 = (
-        "Urinary Bladder -> Kidneys -> Ureters -> Urethra"
+        "Urinary Bladder (storage reservoir) -> Kidneys (renal pyramids) -> Ureters -> Urethra (terminal duct)"
     )
     wrong_3 = (
-        "Kidneys -> Gallbladder -> Stomach -> Ureters"
+        "Kidneys (renal pyramids) -> Gallbladder (bile sac) -> Stomach -> Ureters (narrow muscular ducts)"
     )
     options = [correct, wrong_1, wrong_2, wrong_3]
     rng.shuffle(options)
@@ -309,7 +309,7 @@ def arch_31_excretory_system_organs_kidneys_ureters_bladder_urethra(rng: random.
         "hints": {
             "tier_1": "Which tube connects kidney to bladder, and which tube exits the body?",
             "tier_2": "Ureter connects kidney to bladder; urethra carries urine from bladder to outside.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for excretory system organs kidneys ureters bladder urethra, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["ureter_vs_urethra_anatomical_confusion_misconception"],
     }
@@ -361,7 +361,7 @@ def arch_32_kidney_nephron_ultrafiltration_reabsorption_and_urine_formation(rng:
         "hints": {
             "tier_1": f"Where does {target_s.lower()} occur and what molecules move?",
             "tier_2": "Ultrafiltration occurs in Bowman's capsule; reabsorption reclaims glucose/water along tubules.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for kidney nephron ultrafiltration reabsorption and urine formation, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["ultrafiltration_vs_reabsorption_mechanisms_misconception"],
     }
@@ -415,7 +415,7 @@ def arch_33_osmoregulation_and_water_balance_role_of_adh(rng: random.Random) -> 
         "hints": {
             "tier_1": "Does dehydration cause MORE or LESS ADH to be released?",
             "tier_2": "Dehydration triggers more ADH, causing kidneys to conserve water and produce concentrated urine.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for osmoregulation and water balance role of adh, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["adh_osmoregulation_feedback_misconception"],
     }
@@ -434,9 +434,9 @@ def arch_34_dialysis_machine_artificial_filtration_principle(rng: random.Random)
     )
     options = [
         correct,
-        "The machine boils all of the patient's blood to 120 °C to vaporise all urea into nitrogen gas.",
-        "The machine uses permanent magnets that pull white blood cells out through the patient's skin.",
-        "The machine replaces all human blood with cold sea water every three days.",
+        "The machine heats all of the patient's circulating blood to 120 °C to vaporise all dissolved urea into nitrogen gas.",
+        "The machine uses strong electromagnets that pull white blood cells out through the patient's skin.",
+        "The machine replaces all circulating human blood with chilled sterile sea water every three days.",
     ]
     rng.shuffle(options)
     sol = (
@@ -462,7 +462,7 @@ def arch_34_dialysis_machine_artificial_filtration_principle(rng: random.Random)
         "hints": {
             "tier_1": "How do urea and waste molecules leave blood in a dialysis machine?",
             "tier_2": "Wastes diffuse through semi-permeable tubing into dialysate down their concentration gradient.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for dialysis machine artificial filtration principle, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["dialysis_semipermeable_diffusion_misconception"],
     }
@@ -480,9 +480,9 @@ def arch_35_endocrine_system_chemical_messengers_and_bloodstream_transport(rng: 
     )
     options = [
         correct,
-        "Endocrine glands are long plastic tubes that pump solid enzymes through the ear canal.",
-        "Endocrine glands spray hot steam across the skin to conduct electrical nerve impulses.",
-        "Hormones only travel through empty air when a person speaks loudly.",
+        "Endocrine glands are long hollow ducts that pump solid digestive enzymes directly into the ear canal.",
+        "Endocrine glands spray warm water vapor across the skin to conduct rapid electrical nerve impulses.",
+        "Hormones travel only through exhaled air when a person breathes or speaks loudly near another organ.",
     ]
     rng.shuffle(options)
     sol = (
@@ -506,7 +506,7 @@ def arch_35_endocrine_system_chemical_messengers_and_bloodstream_transport(rng: 
         "hints": {
             "tier_1": "Do endocrine glands have ducts, or do they secrete directly into the bloodstream?",
             "tier_2": "Endocrine glands are ductless, secreting hormones into blood that bind to target receptors.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for endocrine system chemical messengers and bloodstream transport, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["endocrine_ductless_bloodstream_transport_misconception"],
     }
@@ -560,7 +560,7 @@ def arch_36_glucose_homeostasis_insulin_vs_glucagon_feedback_loop(rng: random.Ra
         "hints": {
             "tier_1": "Which hormone lowers blood glucose, and which hormone raises it?",
             "tier_2": "Insulin lowers glucose by storing it as glycogen; glucagon raises glucose by breaking down glycogen.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for glucose homeostasis insulin vs glucagon feedback loop, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["insulin_vs_glucagon_action_misconception"],
     }
@@ -610,7 +610,7 @@ def arch_37_fight_or_flight_response_adrenaline_physiological_effects(rng: rando
         "hints": {
             "tier_1": "What happens to heart rate, breathing, and blood flow during an emergency?",
             "tier_2": "Adrenaline increases heart rate, dilates airways, and diverts blood from gut to muscles.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for fight or flight response adrenaline physiological effects, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["adrenaline_fight_or_flight_physiological_shifts_misconception"],
     }
@@ -664,7 +664,7 @@ def arch_38_integumentary_system_skin_thermoregulation_sweating_and_vasodilation
         "hints": {
             "tier_1": f"Do blood vessels in the skin widen (vasodilate) or narrow (vasoconstrict) when {state_desc.split()[0].lower()}?",
             "tier_2": "Heat triggers vasodilation and sweating; cold triggers vasoconstriction, piloerection, and shivering.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for integumentary system skin thermoregulation sweating and vasodilation, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["vasodilation_vasoconstriction_thermoregulation_misconception"],
     }
@@ -683,9 +683,9 @@ def arch_39_immune_lymphatic_system_lymph_nodes_and_pathogen_defense(rng: random
     )
     options = [
         correct,
-        "The lymph nodes store heavy gold coins that the body creates when it detects bacteria.",
-        "The lymph nodes fill with pure gasoline to burn the throat infection in fire.",
-        "The swelling is caused by bone marrow breaking off and falling into the neck.",
+        "The lymph nodes store dense mineral deposits that the skeletal system creates whenever it detects invading bacteria.",
+        "The lymph nodes fill rapidly with acidic gastric juice to burn away the throat infection.",
+        "The swelling is caused by solid bone marrow breaking off from the sternum and falling into the neck.",
     ]
     rng.shuffle(options)
     sol = (
@@ -710,7 +710,7 @@ def arch_39_immune_lymphatic_system_lymph_nodes_and_pathogen_defense(rng: random
         "hints": {
             "tier_1": "What type of white blood cells multiply inside lymph nodes when fighting an infection?",
             "tier_2": "Lymphocytes multiply and macrophages engulf pathogens in lymph nodes, causing them to swell.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for immune lymphatic system lymph nodes and pathogen defense, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["lymph_node_swelling_immune_function_misconception"],
     }
@@ -757,7 +757,7 @@ def arch_40_interdependence_of_circulatory_respiratory_and_digestive_systems(rng
         "hints": {
             "tier_1": "Which system provides glucose, which provides oxygen, and which transports them?",
             "tier_2": "Digestive supplies glucose, respiratory supplies O2, and circulatory transports both to cells.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for interdependence of circulatory respiratory and digestive systems, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["body_systems_interdependence_respiration_misconception"],
     }
@@ -812,7 +812,7 @@ def arch_41_skeletal_health_disorders_rickets_osteoporosis_and_calcium(rng: rand
         "hints": {
             "tier_1": f"Is {dis_name.split()[0]} soft bowed bones in children or brittle porous bones in elderly?",
             "tier_2": "Rickets affects children (soft bones); osteoporosis affects adults (brittle porous bones).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for skeletal health disorders rickets osteoporosis and calcium, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["rickets_vs_osteoporosis_pathology_misconception"],
     }
@@ -867,7 +867,7 @@ def arch_42_circulatory_disorders_hypertension_atherosclerosis_heart_attack(rng:
         "hints": {
             "tier_1": f"Is {cond_name} fatty plaque buildup in arteries or chronic high blood pressure?",
             "tier_2": "Atherosclerosis is plaque narrowing; hypertension is chronically high pressure.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for circulatory disorders hypertension atherosclerosis heart attack, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["atherosclerosis_vs_hypertension_pathology_misconception"],
     }
@@ -922,7 +922,7 @@ def arch_43_respiratory_disorders_asthma_bronchitis_and_smoking_impact(rng: rand
         "hints": {
             "tier_1": f"What causes airway narrowing in {target_d}?",
             "tier_2": "Asthma causes bronchiole muscle spasms; bronchitis causes chronic airway inflammation and mucus.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for respiratory disorders asthma bronchitis and smoking impact, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["asthma_vs_bronchitis_mechanisms_misconception"],
     }
@@ -973,7 +973,7 @@ def arch_44_digestive_disorders_ulcers_anorexia_bulimia_and_obesity(rng: random.
         "hints": {
             "tier_1": f"Is {target_d} related to stomach acid sores, self-starvation, or excess adipose accumulation?",
             "tier_2": f"Match {target_d} to its specific pathological profile.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for digestive disorders ulcers anorexia bulimia and obesity, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["digestive_metabolic_disorders_misconception"],
     }
@@ -1028,7 +1028,7 @@ def arch_45_excretory_disorders_kidney_stones_and_renal_failure(rng: random.Rand
         "hints": {
             "tier_1": f"Is {target_c} mineral crystallization or total loss of filtration function?",
             "tier_2": "Kidney stones are mineral deposits; renal failure requires dialysis or kidney transplant.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for excretory disorders kidney stones and renal failure, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["kidney_stones_vs_renal_failure_misconception"],
     }
@@ -1081,7 +1081,7 @@ def arch_46_nervous_disorders_stroke_and_alcohol_drug_neuropathy(rng: random.Ran
         "hints": {
             "tier_1": f"What causes brain cell death in {target_c.split()[0]}?",
             "tier_2": "Stroke is interrupted brain blood flow; neuropathy is nerve damage from toxins or diabetes.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for nervous disorders stroke and alcohol drug neuropathy, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["stroke_vs_neuropathy_mechanisms_misconception"],
     }
@@ -1125,7 +1125,7 @@ def arch_47_healthy_lifestyle_balanced_diet_hydration_exercise_rest(rng: random.
         "hints": {
             "tier_1": f"What does {target_p.split()[0].lower()} do for body organs?",
             "tier_2": "Exercise strengthens the heart/lungs; hydration aids kidneys; sleep repairs tissues and brain.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for healthy lifestyle balanced diet hydration exercise rest, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["lifestyle_physiology_organ_benefits_misconception"],
     }
@@ -1178,7 +1178,7 @@ def arch_48_substance_abuse_impact_on_liver_cirrhosis_and_brain_damage(rng: rand
         "hints": {
             "tier_1": "How does alcohol damage the liver or brain over time?",
             "tier_2": "Alcohol causes liver cirrhosis (scarring) and neural degeneration in the brain.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for substance abuse impact on liver cirrhosis and brain damage, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["substance_abuse_organ_pathology_misconception"],
     }
@@ -1230,7 +1230,7 @@ def arch_49_evaluating_fair_test_investigation_human_reaction_time_ruler_drop(rn
         "hints": {
             "tier_1": "Which factor did the learners change, and which factor did they measure in cm?",
             "tier_2": "The independent variable is the condition tested; the dependent variable is the catch distance.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for evaluating fair test investigation human reaction time ruler drop, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["reaction_time_investigation_variables_misconception"],
     }
@@ -1287,7 +1287,7 @@ def arch_50_synthetic_case_study_multi_organ_system_failure_and_emergency_triage
         "hints": {
             "tier_1": f"Look at the organs affected in: {presentation[:60]}...",
             "tier_2": "Match the clinical symptom constellation to the correct diagnosis and emergency intervention.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for synthetic case study multi organ system failure and emergency triage, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["multi_organ_system_triage_diagnosis_misconception"],
     }

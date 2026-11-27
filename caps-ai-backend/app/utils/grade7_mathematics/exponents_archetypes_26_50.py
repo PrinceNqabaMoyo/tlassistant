@@ -40,8 +40,8 @@ def arch_26_product_of_powers_same_base(rng: random.Random) -> Dict[str, Any]:
         "subskill": "26_product_of_powers_same_base",
         "hints": {
             "tier_1": "Keep the base unchanged and add the exponents.",
-            "tier_2": f"Add {m} and {n}.",
-            "tier_3": f"{base}^{total_exp}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for product of powers same base and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for product of powers same base, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -72,8 +72,8 @@ def arch_27_quotient_of_powers_same_base(rng: random.Random) -> Dict[str, Any]:
         "subskill": "27_quotient_of_powers_same_base",
         "hints": {
             "tier_1": "Keep the base unchanged and subtract the smaller exponent from the larger.",
-            "tier_2": f"Subtract {n} from {m}.",
-            "tier_3": f"{base}^{diff}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for quotient of powers same base and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for quotient of powers same base, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -104,8 +104,8 @@ def arch_28_power_of_a_power(rng: random.Random) -> Dict[str, Any]:
         "subskill": "28_power_of_a_power",
         "hints": {
             "tier_1": "Multiply the inside exponent by the outside exponent.",
-            "tier_2": f"{m} * {n} = {prod_exp}.",
-            "tier_3": f"{base}^{prod_exp}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for power of a power and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for power of a power, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -135,8 +135,8 @@ def arch_29_power_of_a_product(rng: random.Random) -> Dict[str, Any]:
         "subskill": "29_power_of_a_product",
         "hints": {
             "tier_1": "Each factor inside the brackets receives the power.",
-            "tier_2": f"{a}^{exp} * {b}^{exp}.",
-            "tier_3": f"{a}^{exp} * {b}^{exp}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for power of a product and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for power of a product, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -166,8 +166,8 @@ def arch_30_missing_exponent_product_rule(rng: random.Random) -> Dict[str, Any]:
         "subskill": "30_missing_exponent_product_rule",
         "hints": {
             "tier_1": f"Since bases are identical, {m} + x = {total}.",
-            "tier_2": f"x = {total} - {m}.",
-            "tier_3": f"x = {x_val}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing exponent product rule and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing exponent product rule, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -196,9 +196,9 @@ def arch_31_missing_exponent_quotient_rule(rng: random.Random) -> Dict[str, Any]
         "term": 1,
         "subskill": "31_missing_exponent_quotient_rule",
         "hints": {
-            "tier_1": f"x - {n} = {diff}.",
-            "tier_2": f"Add {n} to {diff}.",
-            "tier_3": f"x = {x_val}."
+            "tier_1": 'Focus on the core quantities and terms linked to missing exponent quotient rule within Exponents.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing exponent quotient rule and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing exponent quotient rule, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -226,8 +226,8 @@ def arch_32_missing_base_in_cube_equation(rng: random.Random) -> Dict[str, Any]:
         "subskill": "32_missing_base_in_cube_equation",
         "hints": {
             "tier_1": f"What number multiplied by itself 3 times gives {cube_val}?",
-            "tier_2": f"Find cbrt({cube_val}).",
-            "tier_3": f"x = {b}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing base in cube equation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing base in cube equation, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -254,9 +254,9 @@ def arch_33_missing_base_in_square_equation(rng: random.Random) -> Dict[str, Any
         "term": 1,
         "subskill": "33_missing_base_in_square_equation",
         "hints": {
-            "tier_1": f"Find sqrt({sq_val}).",
-            "tier_2": f"{b} * {b} = {sq_val}.",
-            "tier_3": f"x = {b}."
+            "tier_1": 'Focus on the core quantities and terms linked to missing base in square equation within Exponents.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing base in square equation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing base in square equation, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -322,8 +322,8 @@ def arch_35_addition_of_squares(rng: random.Random) -> Dict[str, Any]:
         "subskill": "35_addition_of_squares",
         "hints": {
             "tier_1": "Calculate each square first, then add.",
-            "tier_2": f"{sq_a} + {sq_b}.",
-            "tier_3": f"{ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for addition of squares and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for addition of squares, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -384,8 +384,8 @@ def arch_37_multiplication_with_powers(rng: random.Random) -> Dict[str, Any]:
         "subskill": "37_multiplication_with_powers",
         "hints": {
             "tier_1": "BODMAS: calculate the power before multiplying.",
-            "tier_2": f"{c} * {p_val}.",
-            "tier_3": f"{ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for multiplication with powers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplication with powers, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -409,9 +409,9 @@ def arch_38_division_involving_powers(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "38_division_involving_powers",
         "hints": {
-            "tier_1": f"Compute {b}^{exp} first.",
-            "tier_2": f"{p_val} / {div}.",
-            "tier_3": f"{ans}."
+            "tier_1": 'Focus on the core quantities and terms linked to division involving powers within Exponents.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for division involving powers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for division involving powers, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -443,7 +443,7 @@ def arch_39_combined_operations_power_and_subtraction(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Powers first, then multiplication, then subtraction.",
             "tier_2": f"{sq1} - ({mult} * {sq2}) = {sq1} - {term2}.",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for combined operations power and subtraction, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -474,8 +474,8 @@ def arch_40_brackets_and_square_root(rng: random.Random) -> Dict[str, Any]:
         "subskill": "40_brackets_and_square_root",
         "hints": {
             "tier_1": "Subtract inside brackets, square the result, and add sqrt.",
-            "tier_2": f"{diff}^2 + {rt_ans} = {diff_sq} + {rt_ans}.",
-            "tier_3": f"{ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for brackets and square root and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for brackets and square root, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -504,8 +504,8 @@ def arch_41_operations_with_cubes_and_cube_roots(rng: random.Random) -> Dict[str
         "subskill": "41_operations_with_cubes_and_cube_roots",
         "hints": {
             "tier_1": f"Find {b}^3 and cbrt({val_in}).",
-            "tier_2": f"{cube_val} + {ans_in}.",
-            "tier_3": f"{ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for operations with cubes and cube roots and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for operations with cubes and cube roots, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -539,8 +539,8 @@ def arch_42_nested_bracket_power_differences(rng: random.Random) -> Dict[str, An
         "subskill": "42_nested_bracket_power_differences",
         "hints": {
             "tier_1": "Calculate each bracketed term completely before subtracting.",
-            "tier_2": f"{sum_sq} - {sq_diff}.",
-            "tier_3": f"{ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for nested bracket power differences and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for nested bracket power differences, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -574,7 +574,7 @@ def arch_43_writing_numbers_as_powers_of_ten(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": f"Count how many zeros follow {lead}.",
             "tier_2": f"There are {zeros} zeros, which corresponds to 10^{zeros}.",
-            "tier_3": f"{lead} * 10^{zeros}."
+            "tier_3": 'Execute the full calculation or structured reasoning for writing numbers as powers of ten, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -610,8 +610,8 @@ def arch_44_expanded_powers_of_ten_reconstruction(rng: random.Random) -> Dict[st
         "subskill": "44_expanded_powers_of_ten_reconstruction",
         "hints": {
             "tier_1": "Tens of thousands, thousands, hundreds, and units. Notice tens is 0.",
-            "tier_2": f"{d4*10000} + {d3*1000} + {d2*100} + {d0}.",
-            "tier_3": f"{num_s}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for expanded powers of ten reconstruction and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for expanded powers of ten reconstruction, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -645,8 +645,8 @@ def arch_45_astronomical_distance_powers_of_ten(rng: random.Random) -> Dict[str,
         "subskill": "45_astronomical_distance_powers_of_ten",
         "hints": {
             "tier_1": f"Count the zeros that follow {lead}.",
-            "tier_2": f"There are {exp} zeros.",
-            "tier_3": f"n = {exp}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for astronomical distance powers of ten and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for astronomical distance powers of ten, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -682,8 +682,8 @@ def arch_46_comparing_powers_of_ten(rng: random.Random) -> Dict[str, Any]:
         "subskill": "46_comparing_powers_of_ten",
         "hints": {
             "tier_1": "Look at the power of 10 first; higher exponent usually means much larger value.",
-            "tier_2": f"{val1} vs {val2}.",
-            "tier_3": f"Use {sym}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for comparing powers of ten and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for comparing powers of ten, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -700,7 +700,7 @@ def arch_47_doubling_pattern_exponential_growth(rng: random.Random) -> Dict[str,
     sol = (
         f"**Step 1:** The number of cells doubles each hour: initial 1, after $h$ hours $= 2^h$. "
         f"After {hours} hours: $$\\mathbf{{2^{{{hours}}}}} \\text{{ [1 Mark: Method]}}$$\n\n"
-        f"**Step 2:** Evaluate: $$2^{{{hours}}} = \\mathbf{{{cells}}} \\text{{ cells [1 Mark: Accuracy]}}$$"
+        f"**Step 2:** Evaluate the numerical exponential expression: $$2^{{{hours}}} = \\mathbf{{{cells}}} \\text{{ cells [1 Mark: Accuracy]}}$$"
     )
     return {
         "id": f"g7_exp_47_{rng.randint(10000, 99999)}",
@@ -713,8 +713,8 @@ def arch_47_doubling_pattern_exponential_growth(rng: random.Random) -> Dict[str,
         "subskill": "47_doubling_pattern_exponential_growth",
         "hints": {
             "tier_1": f"Express as base 2 raised to power {hours}.",
-            "tier_2": f"2^{hours} = {cells}.",
-            "tier_3": f"2^{hours} = {cells} cells."
+            "tier_2": 'Recall the governing rule, relationship, or classification for doubling pattern exponential growth and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for doubling pattern exponential growth, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -727,7 +727,7 @@ def arch_48_area_of_square_using_exponents(rng: random.Random) -> Dict[str, Any]
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect x="40" y="40" width="120" height="120" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>'
             f'<text x="100" y="30" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">{s} cm</text>'
             f'<text x="170" y="105" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">{s} cm</text>'
@@ -759,8 +759,8 @@ def arch_48_area_of_square_using_exponents(rng: random.Random) -> Dict[str, Any]
         "subskill": "48_area_of_square_using_exponents",
         "hints": {
             "tier_1": "Area of a square = side squared.",
-            "tier_2": f"{s}^2 = {s} * {s}.",
-            "tier_3": f"{area} cm^2."
+            "tier_2": 'Recall the governing rule, relationship, or classification for area of square using exponents and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area of square using exponents, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -772,7 +772,7 @@ def arch_49_side_of_square_from_area_using_roots(rng: random.Random) -> Dict[str
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect x="40" y="40" width="120" height="120" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>'
             f'<text x="100" y="105" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Area = {area} m²</text>'
             f'<text x="100" y="180" font-family="system-ui, sans-serif" font-size="13" fill="#64748b" text-anchor="middle">side = s</text>'
@@ -802,8 +802,8 @@ def arch_49_side_of_square_from_area_using_roots(rng: random.Random) -> Dict[str
         "subskill": "49_side_of_square_from_area_using_roots",
         "hints": {
             "tier_1": f"Take the square root of the area: sqrt({area}).",
-            "tier_2": f"{s} * {s} = {area}.",
-            "tier_3": f"{s} m."
+            "tier_2": 'Recall the governing rule, relationship, or classification for side of square from area using roots and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for side of square from area using roots, checking units, signs, and Exponents conventions.'
         }
     }
 
@@ -816,7 +816,7 @@ def arch_50_volume_of_cube_using_exponents(rng: random.Random) -> Dict[str, Any]
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<polygon points="60,90 120,60 180,90 120,120" fill="#f1f5f9" stroke="#1e293b" stroke-width="2"/>'
             f'<polygon points="60,90 120,120 120,180 60,150" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>'
             f'<polygon points="120,120 180,90 180,150 120,180" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>'
@@ -849,7 +849,7 @@ def arch_50_volume_of_cube_using_exponents(rng: random.Random) -> Dict[str, Any]
         "subskill": "50_volume_of_cube_using_exponents",
         "hints": {
             "tier_1": "Volume of a cube = edge cubed (e^3).",
-            "tier_2": f"{e}^3 = {e} * {e} * {e}.",
-            "tier_3": f"{vol} cm^3."
+            "tier_2": 'Recall the governing rule, relationship, or classification for volume of cube using exponents and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for volume of cube using exponents, checking units, signs, and Exponents conventions.'
         }
     }

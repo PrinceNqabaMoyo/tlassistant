@@ -44,7 +44,7 @@ def _gen_budg_exp_fixed_var_occ_classification(r: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Determine whether the cost is fixed by contract, varies with usage, or occurs only from time to time.",
             "tier_2": f"Does {item} stay identical every month, vary with consumption, or occur seasonally?",
-            "tier_3": f"Correct classification: {correct_cat}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         options=opts,
         r=r
@@ -87,7 +87,7 @@ def _gen_budg_exp_high_vs_low_priority(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Ask: Is this item strictly necessary for basic survival and health, or is it a lifestyle choice?",
             "tier_2": f"{item} is evaluated based on whether living without it would compromise basic safety, shelter, or health.",
-            "tier_3": f"Classification: {priority_type}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         options=opts,
         r=r
@@ -131,8 +131,8 @@ def _gen_budg_exp_percentage_allocation_split(r: random.Random) -> Dict[str, Any
         rubric=["1 Mark: Method – (category / total) × 100", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide the {_fmt_curr(cat_amount)} spent on {cat_name} by the total expenditure {_fmt_curr(total_exp)}.",
-            "tier_2": f"({cat_amount} ÷ {total_exp}) × 100 = {pct}%.",
-            "tier_3": f"Percentage allocation = {ans_str}."
+            "tier_2": f"Evaluate ({cat_amount} ÷ {total_exp}) × 100 carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -183,7 +183,7 @@ def _gen_budg_exp_variable_expenses_subtotal(r: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Variable expenses fluctuate based on consumption: groceries, prepaid electricity, and petrol.",
             "tier_2": f"Sum: {_fmt_curr(groceries)} + {_fmt_curr(electricity)} + {_fmt_curr(fuel_petrol)}.",
-            "tier_3": f"Total variable expenses = {_fmt_curr(var_total)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -223,7 +223,7 @@ def _gen_budg_exp_fixed_expenses_ratio(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Total expenditure = {_fmt_curr(fixed_exp)} + {_fmt_curr(variable_exp)} = {_fmt_curr(total_exp)}.",
             "tier_2": f"Divide fixed expenses ({_fmt_curr(fixed_exp)}) by total expenditure ({_fmt_curr(total_exp)}) and multiply by 100.",
-            "tier_3": f"Fixed expense ratio = {ans_str}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -266,7 +266,7 @@ def _gen_budg_exp_cost_cutting_deficit_reduction(r: random.Random) -> Dict[str, 
         hints={
             "tier_1": f"Current deficit = {_fmt_curr(current_exp)} - {_fmt_curr(income)} = {_fmt_curr(deficit)}.",
             "tier_2": f"To break even and save {_fmt_curr(target_savings)}, add {_fmt_curr(deficit)} + {_fmt_curr(target_savings)}.",
-            "tier_3": f"Total reduction required = {_fmt_curr(required_cut)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -304,8 +304,8 @@ def _gen_budg_exp_food_grocery_weekly_to_monthly(r: random.Random) -> Dict[str, 
         rubric=["1 Mark: Method – weekly × 52 ÷ 12", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": "Do not just multiply by 4 weeks! Multiply weekly spending by 52 weeks to get annual spending, then divide by 12 months.",
-            "tier_2": f"Annual spending = {_fmt_curr(weekly_grocery)} × 52 = {_fmt_curr(weekly_grocery * 52)}. Divide by 12.",
-            "tier_3": f"Monthly budget = {_fmt_curr(monthly_grocery)}."
+            "tier_2": f"Evaluate Evaluate Annual spending carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -349,8 +349,8 @@ def _gen_budg_exp_public_transport_commuter_cost(r: random.Random) -> Dict[str, 
         rubric=["1 Mark: Method – (single fare × 2 × days) + train card", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Calculate the return taxi fare per day ({_fmt_curr(single_taxi_fare)} × 2), multiply by {work_days_per_month} working days, then add the train card.",
-            "tier_2": f"Taxi total = {_fmt_curr(daily_commute_cost)} × {work_days_per_month} = {_fmt_curr(monthly_taxi_cost)}. Add {_fmt_curr(monthly_train_pass)}.",
-            "tier_3": f"Total monthly transport = {_fmt_curr(total_transport_cost)}."
+            "tier_2": f"Evaluate Evaluate Taxi total carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -385,8 +385,8 @@ def _gen_budg_exp_utility_prepaid_electricity_budget(r: random.Random) -> Dict[s
         rubric=["1 Mark: Method – tariff rate × consumption units", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Multiply the tariff rate ({_fmt_curr(tariff_per_kwh)}) by the total number of kWh units ({monthly_units_kwh}).",
-            "tier_2": f"{tariff_per_kwh} × {monthly_units_kwh} = {electricity_cost}.",
-            "tier_3": f"Budgeted electricity cost = {_fmt_curr(electricity_cost)}."
+            "tier_2": f"Evaluate {tariff_per_kwh} × {monthly_units_kwh} carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )

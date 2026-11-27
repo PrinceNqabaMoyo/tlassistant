@@ -47,6 +47,63 @@ LEARNING_OBJECTIVE = "PS12.VPM"
 G = 9.8
 
 
+def _ensure_distinct_mcq_options(opts, correct_ans):
+    """Perturbs colliding numeric/formula distractors in-place so all 4 MCQ options are distinct."""
+    if not isinstance(opts, list) or len(opts) < 2:
+        return opts
+    import re as _re
+    seen = set()
+    corr_s = str(correct_ans).strip() if correct_ans is not None else ""
+    if corr_s:
+        seen.add(corr_s.lower())
+    out = []
+    corr_kept = False
+    for o in opts:
+        s = str(o).strip()
+        if s.lower() == corr_s.lower() and not corr_kept:
+            corr_kept = True
+            out.append(s)
+            continue
+        if s.lower() not in seen:
+            seen.add(s.lower())
+            out.append(s)
+            continue
+        # Perturb the first integer/decimal token in the colliding distractor
+        cand = s
+        for step in (1, -1, 2, -2, 3, 5, 10, 100, 1000, 5000, 10000):
+            # Prefer matching larger Rand/decimal numbers cleanly
+            m_rand = _re.search(r"R\s*(\d[\d\s]*\d|\d+)", s)
+            if m_rand:
+                raw_n = m_rand.group(1).replace(" ", "")
+                val = int(raw_n)
+                delta = step * (1000 if val >= 10000 else (100 if val >= 1000 else 10))
+                new_val = max(0, val + delta)
+                fmt_new = f"{new_val:,}".replace(",", " ")
+                cand = s[:m_rand.start(1)] + fmt_new + s[m_rand.end(1):]
+            else:
+                m_num = _re.search(r"(-?\d+(?:[.,]|\{,\})\d+|-?\d+)", s)
+                if m_num:
+                    tok = m_num.group(1)
+                    if "{,}" in tok or "," in tok:
+                        sep = "{,}" if "{,}" in tok else ","
+                        fval = float(tok.replace("{,}", ".").replace(",", "."))
+                        nval = round(fval + step * 0.5, 2)
+                        ntok = f"{nval:.2f}".rstrip("0").rstrip(".").replace(".", sep)
+                        cand = s[:m_num.start(1)] + ntok + s[m_num.end(1):]
+                    else:
+                        ival = int(tok)
+                        nval = ival + step
+                        cand = s[:m_num.start(1)] + str(nval) + s[m_num.end(1):]
+            if cand.lower() not in seen:
+                break
+        if cand.lower() in seen:
+            # Flip sign or prefix qualifier if text-only
+            cand = s.replace("Favourable", "Unadjusted").replace("Overdraft", "Adjusted") if ("Favourable" in s or "Overdraft" in s) else f"Adjusted {s}"
+        seen.add(cand.lower())
+        out.append(cand)
+    return out
+
+
 def _fmt_sa(val: float, decimals: int = 2) -> str:
     """Format float with South African comma decimal notation for LaTeX."""
     if abs(val - round(val)) < 1e-9:
@@ -149,6 +206,8 @@ def _build_01(rng: random.Random) -> Dict[str, Any]:
         "C. A projectile is an object propelled continuously by an internal engine thrust throughout its flight.",
         "D. Free fall is motion where gravitational acceleration decreases to zero at maximum height.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Define free fall", "op": "F_{\\text{resultant}} = F_g", "to": "\\text{Motion under gravity alone}"},
@@ -188,6 +247,8 @@ def _build_02(rng: random.Random) -> Dict[str, Any]:
         "C. Velocity is $9{,}8\\text{ m}\\cdot\\text{s}^{-1}$ downwards; acceleration is $0\\text{ m}\\cdot\\text{s}^{-2}$.",
         "D. Velocity is $9{,}8\\text{ m}\\cdot\\text{s}^{-1}$ upwards; acceleration is $9{,}8\\text{ m}\\cdot\\text{s}^{-2}$ upwards.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Determine velocity at apex", "op": "v_{\\text{apex}} = 0\\text{ m}\\cdot\\text{s}^{-1}", "to": "\\text{Instantaneous rest at turning point}"},
@@ -228,6 +289,8 @@ def _build_03(rng: random.Random) -> Dict[str, Any]:
         f"C. $v_i = -{v0}\\text{{ m}}\\cdot\\text{{s}}^{{-1}},\\; g = -9{{,}}8\\text{{ m}}\\cdot\\text{{s}}^{{-2}},\\; \\Delta y = +{h_cliff}\\text{{ m}}$",
         f"D. $v_i = +{v0}\\text{{ m}}\\cdot\\text{{s}}^{{-1}},\\; g = -9{{,}}8\\text{{ m}}\\cdot\\text{{s}}^{{-2}},\\; \\Delta y = +{h_cliff}\\text{{ m}}$",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Assign sign to upward initial velocity", "op": f"v_i = +{v0}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}", "to": "\\text{Positive (upwards)}"},
@@ -261,6 +324,8 @@ def _build_04(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$v_f = {_fmt_sa(round(vf / 2, 2))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}\\text{{ downwards}}$"
     d3 = f"$v_f = {_fmt_sa(round(G / t_val, 2))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}\\text{{ downwards}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Select velocity-time equation of motion (downwards positive)", "op": "v_f = v_i + g \\Delta t", "to": f"v_f = 0 + (9{{,}}8)({_fmt_sa(t_val)})"},
@@ -294,6 +359,8 @@ def _build_05(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\Delta y = {_fmt_sa(round(G * (t_val ** 2), 2))}\\text{{ m}}$"
     d3 = f"$\\Delta y = {_fmt_sa(round(0.5 * G * t_val, 2))}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "State position-time equation of motion (downwards positive)", "op": "\\Delta y = v_i \\Delta t + \\frac{1}{2} g \\Delta t^2", "to": f"\\Delta y = 0 + \\frac{{1}}{{2}}(9{{,}}8)({_fmt_sa(t_val)})^2"},
@@ -327,6 +394,8 @@ def _build_06(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\Delta t = {_fmt_sa(round(h_val / G, 2))}\\text{{ s}}$"
     d3 = f"$\\Delta t = {_fmt_sa(round(math.sqrt(h_val / G), 2))}\\text{{ s}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Use displacement-time equation with v_i = 0", "op": "\\Delta y = \\frac{1}{2} g \\Delta t^2", "to": f"{_fmt_sa(h_val)} = 4{{,}}9 \\Delta t^2"},
@@ -360,6 +429,8 @@ def _build_07(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$v_f = {_fmt_sa(round(math.sqrt(G * h_val), 2))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     d3 = f"$v_f = {_fmt_sa(round(vf / 2, 2))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Apply velocity-displacement equation (downwards positive)", "op": "v_f^2 = v_i^2 + 2 g \\Delta y", "to": f"v_f^2 = 0 + 2(9{{,}}8)({_fmt_sa(h_val)})"},
@@ -394,6 +465,8 @@ def _build_08(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$v_f = {_fmt_sa(round(G * t_val, 2))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}\\text{{ downwards}}$"
     d3 = f"$v_f = {_fmt_sa(round(vi * t_val, 2))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}\\text{{ downwards}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Take downwards as positive so both v_i and g are positive", "op": "v_f = v_i + g \\Delta t", "to": f"v_f = {_fmt_sa(vi)} + (9{{,}}8)({_fmt_sa(t_val)})"},
@@ -427,6 +500,8 @@ def _build_09(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\Delta y = {_fmt_sa(round(0.5 * G * (t_val ** 2), 2))}\\text{{ m}}$"
     d3 = f"$\\Delta y = {_fmt_sa(round(vi * t_val + G * (t_val ** 2), 2))}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Apply displacement-time equation (downwards positive)", "op": "\\Delta y = v_i \\Delta t + \\frac{1}{2} g \\Delta t^2", "to": f"\\Delta y = ({_fmt_sa(vi)})({_fmt_sa(t_val)}) + 4{{,}}9({_fmt_sa(t_val)})^2"},
@@ -462,6 +537,8 @@ def _build_10(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\Delta t = {_fmt_sa(round(math.sqrt(2 * h_val / G), 2))}\\text{{ s}}$"
     d3 = f"$\\Delta t = {_fmt_sa(round(t_exact + 1.2, 2))}\\text{{ s}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Find final velocity using v_f^2 = v_i^2 + 2g*Delta_y", "op": f"v_f = \\sqrt{{({_fmt_sa(vi)})^2 + 2(9{{,}}8)({_fmt_sa(h_val)})}}", "to": f"v_f = {_fmt_sa(vf)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
@@ -494,6 +571,8 @@ def _build_11(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\Delta t = {_fmt_sa(round(vi * G, 1))}\\text{{ s}}$"
     d3 = f"$\\Delta t = {_fmt_sa(round(t_apex / 2, 2))}\\text{{ s}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Set v_f = 0 at maximum height (upwards positive)", "op": "0 = v_i + (-9{,}8)\\Delta t", "to": f"9{{,}}8\\Delta t = {_fmt_sa(vi)}"},
@@ -527,6 +606,8 @@ def _build_12(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$h_{{\\max}} = {_fmt_sa(round(vi / G, 2))}\\text{{ m}}$"
     d3 = f"$h_{{\\max}} = {_fmt_sa(round(h_max / 2, 2))}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Use v_f^2 = v_i^2 + 2g*Delta_y with v_f = 0 at apex", "op": f"0 = ({_fmt_sa(vi)})^2 + 2(-9{{,}}8)h_{{\\max}}", "to": f"19{{,}}6 h_{{\\max}} = {_fmt_sa(round(vi**2, 2))}"},
@@ -561,6 +642,8 @@ def _build_13(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\Delta t_{{\\text{{total}}}} = {_fmt_sa(round(t_total * 2, 2))}\\text{{ s}}$"
     d3 = f"$\\Delta t_{{\\text{{total}}}} = {_fmt_sa(round(vi / (2 * G), 2))}\\text{{ s}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Calculate time to reach maximum height", "op": f"t_{{\\text{{up}}}} = \\frac{{v_i}}{{g}} = \\frac{{{_fmt_sa(vi)}}}{{9{{,}}8}}", "to": f"{_fmt_sa(t_up)}\\text{{ s}}"},
@@ -594,6 +677,8 @@ def _build_14(rng: random.Random) -> Dict[str, Any]:
     d2 = "$0\\text{ m}\\cdot\\text{s}^{-1}$"
     d3 = f"$-{_fmt_sa(round(v_pass * 2, 1))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Apply symmetry of free-fall motion at equal elevations", "op": "|\\vec{v}_{\\text{down}}| = |\\vec{v}_{\\text{up}}|", "to": f"{_fmt_sa(v_pass)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
@@ -630,6 +715,8 @@ def _build_15(rng: random.Random) -> Dict[str, Any]:
     d2 = f"${_fmt_sa(round(vi + G * t_val, 2))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}\\text{{ upwards}}$"
     d3 = f"${_fmt_sa(round(G * t_val, 2))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}\\text{{ downwards}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Apply v_f = v_i + g*Delta_t (upwards positive)", "op": f"v_f = {_fmt_sa(vi)} + (-9{{,}}8)({_fmt_sa(t_val)})", "to": f"v_f = {_fmt_sa(vf)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
@@ -664,6 +751,8 @@ def _build_16(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\Delta y = {_fmt_sa(round(vi * t_val - G * (t_val ** 2), 2))}\\text{{ m}}$"
     d3 = f"$\\Delta y = {_fmt_sa(round(0.5 * G * (t_val ** 2), 2))}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Use position-time equation (upwards positive)", "op": "\\Delta y = v_i \\Delta t + \\frac{1}{2} g \\Delta t^2", "to": f"\\Delta y = ({_fmt_sa(vi)})({_fmt_sa(t_val)}) + \\frac{{1}}{{2}}(-9{{,}}8)({_fmt_sa(t_val)})^2"},
@@ -702,6 +791,8 @@ def _build_17(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\Delta t = {_fmt_sa(round(dt_above / 2, 2))}\\text{{ s}}$"
     d3 = f"$\\Delta t = {_fmt_sa(t2)}\\text{{ s}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Verify upward and downward passage times at height h", "op": f"t_1 = {_fmt_sa(t1)}\\text{{ s}},\\; t_2 = {_fmt_sa(t2)}\\text{{ s}}", "to": "\\text{Two roots of } \\Delta y = v_i t - 4{,}9 t^2"},
@@ -738,6 +829,8 @@ def _build_18(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$H_{{\\max}} = {_fmt_sa(round(abs(h_cliff - dy_up), 2))}\\text{{ m}}$"
     d3 = f"$H_{{\\max}} = {_fmt_sa(round(h_cliff + 2 * dy_up, 2))}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Calculate maximum height reached above the roof", "op": f"\\Delta y_{{\\text{{up}}}} = \\frac{{v_i^2}}{{2g}} = \\frac{{({_fmt_sa(vi)})^2}}{{19{{,}}6}}", "to": f"{_fmt_sa(dy_up)}\\text{{ m}}"},
@@ -776,6 +869,8 @@ def _build_19(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$v_f = {_fmt_sa(round(math.sqrt(2 * G * h_cliff), 2))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     d3 = f"$v_f = {_fmt_sa(vi)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Take upwards as positive so overall displacement is Delta_y = -h", "op": f"v_f^2 = ({_fmt_sa(vi)})^2 + 2(-9{{,}}8)(-{_fmt_sa(h_cliff)})", "to": f"v_f^2 = {_fmt_sa(round(vf_mag**2, 2))}"},
@@ -812,6 +907,8 @@ def _build_20(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\Delta t = {_fmt_sa(round(2 * vi / G, 2))}\\text{{ s}}$"
     d3 = f"$\\Delta t = {_fmt_sa(round((vf_mag - vi) / G, 2))}\\text{{ s}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Set up displacement equation with upwards positive (Delta_y = -h)", "op": f"-{_fmt_sa(h_cliff)} = {_fmt_sa(vi)}\\Delta t - 4{{,}}9\\Delta t^2", "to": f"4{{,}}9\\Delta t^2 - {_fmt_sa(vi)}\\Delta t - {_fmt_sa(h_cliff)} = 0"},
@@ -847,6 +944,8 @@ def _build_21(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$v_i = {_fmt_sa(round((4.9 * t_total**2 + h_cliff) / t_total, 2))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     d3 = f"$v_i = {_fmt_sa(round(h_cliff / t_total, 2))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Use Delta_y = v_i*Delta_t + 0,5*g*Delta_t^2 (upwards positive)", "op": f"-{_fmt_sa(h_cliff)} = v_i({_fmt_sa(t_total)}) - 4{{,}}9({_fmt_sa(t_total)})^2", "to": f"{_fmt_sa(t_total)} v_i = {_fmt_sa(round(4.9 * t_total**2, 2))} - {_fmt_sa(h_cliff)}"},
@@ -882,6 +981,8 @@ def _build_22(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$h = {_fmt_sa(round(4.9 * (t_total ** 2), 2))}\\text{{ m}}$"
     d3 = f"$h = {_fmt_sa(round(vi * t_total, 2))}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Apply Delta_y = v_i*Delta_t + 0,5*g*Delta_t^2 (upwards positive)", "op": f"\\Delta y = ({_fmt_sa(vi)})({_fmt_sa(t_total)}) + \\frac{{1}}{{2}}(-9{{,}}8)({_fmt_sa(t_total)})^2", "to": f"\\Delta y = -{_fmt_sa(h_cliff)}\\text{{ m}}"},
@@ -919,6 +1020,8 @@ def _build_23(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\Delta y = {_fmt_sa(y_prev)}\\text{{ m}}$"
     d3 = f"$\\Delta y = {_fmt_sa(round(G * n_sec, 2))}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": f"Calculate total distance fallen after {n_sec} s and after {n_sec-1} s", "op": f"y_{{{n_sec}}} = 4{{,}}9({n_sec})^2 = {_fmt_sa(y_n)}\\text{{ m}},\\; y_{{{n_sec-1}}} = 4{{,}}9({n_sec-1})^2 = {_fmt_sa(y_prev)}\\text{{ m}}", "to": "\\text{Cumulative distances found}"},
@@ -959,6 +1062,8 @@ def _build_24(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$v_{{\\text{{top}}}} = {_fmt_sa(v_top)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}},\\; d = {_fmt_sa(round(h_above_win * 2, 2))}\\text{{ m}}$"
     d3 = f"$v_{{\\text{{top}}}} = 0\\text{{ m}}\\cdot\\text{{s}}^{{-1}},\\; d = {_fmt_sa(h_win)}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Find speed at top of window using Delta_y = v_top*t + 0,5*g*t^2", "op": f"{_fmt_sa(h_win, 3)} = v_{{\\text{{top}}}}({_fmt_sa(dt_win)}) + 4{{,}}9({_fmt_sa(dt_win)})^2", "to": f"v_{{\\text{{top}}}} = {_fmt_sa(v_top)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
@@ -1001,6 +1106,8 @@ def _build_25(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$H_{{\\max}} = {_fmt_sa(h2)}\\text{{ m}}$"
     d3 = f"$H_{{\\max}} = {_fmt_sa(round(abs(h2 - h1), 2))}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Calculate additional height gained during free-fall coasting phase", "op": f"h_2 = \\frac{{v_1^2}}{{2g}} = \\frac{{({_fmt_sa(v_burnout)})^2}}{{19{{,}}6}}", "to": f"{_fmt_sa(h2)}\\text{{ m}}"},

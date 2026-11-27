@@ -13,6 +13,26 @@ from typing import Any, Dict, List, Optional
 from .svg_diagrams import draw_decimal_number_line_svg
 
 
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def _fmt_sa(val: float, places: int = 2) -> str:
     s = f"{val:.{places}f}".rstrip("0").rstrip(".") if places > 2 else f"{val:.{places}f}"
     if s == "-0":
@@ -53,6 +73,9 @@ def arch_01_place_value_identification_tenths_hundredths_thousandths(rng: random
         "marking_schema": [
             f"Identify the digit in the {target_pos} column: {digit} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify the digit in the {target_pos} column: {digit} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{digit}",
         "hints": [
             "In a decimal fraction, the first digit after the decimal comma is tenths, the second is hundredths, and the third is thousandths.",
             f"Locate the column corresponding to {target_pos}.",
@@ -94,6 +117,9 @@ def arch_02_ordering_positive_decimals_ascending(rng: random.Random) -> Dict[str
         "marking_schema": [
             f"Write with equal decimal places: {disp_sorted} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Write with equal decimal places: {disp_sorted} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{disp_sorted}",
         "hints": [
             "Write all numbers with the same number of decimal places (thousandths) by adding trailing zeros.",
             "Compare the numbers column by column from left to right: units, then tenths, hundredths, thousandths.",
@@ -134,6 +160,9 @@ def arch_03_ordering_positive_decimals_descending(rng: random.Random) -> Dict[st
         "marking_schema": [
             f"Order descending correctly: {disp_sorted} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Order descending correctly: {disp_sorted} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{disp_sorted}",
         "hints": [
             "Descending order means from largest to smallest.",
             "Equate decimal lengths: 0,7 = 0,700; 0,07 = 0,070; 0,77 = 0,770; 0,077.",
@@ -172,6 +201,9 @@ def arch_04_ordering_signed_decimals_ascending(rng: random.Random) -> Dict[str, 
         "marking_schema": [
             f"Order signed decimals ascending: {disp_sorted} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Order signed decimals ascending: {disp_sorted} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{disp_sorted}",
         "hints": [
             "Negative numbers with larger absolute values are further to the left on a number line, so they are smaller.",
             "Group negatives first in order of value, followed by positive decimals.",
@@ -216,6 +248,9 @@ def arch_05_comparing_two_decimals_inequality(rng: random.Random) -> Dict[str, A
         "marking_schema": [
             f"Insert correct relation symbol: '{ans}' (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Insert correct relation symbol: '{ans}' (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Compare place values column by column.",
             f"Writing both with equal decimal places: {a_str} vs {b_str}.",
@@ -250,6 +285,9 @@ def arch_06_finding_decimal_between_two_given_decimals(rng: random.Random) -> Di
         "marking_schema": [
             f"Add and divide by 2: ({d1_str} + {d2_str}) / 2 = {mid_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add and divide by 2: ({d1_str} + {d2_str}) / 2 = {mid_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{mid_str}",
         "hints": [
             f"Add trailing zeros: {d1_str} = {d1_str}0 and {d2_str} = {d2_str}0.",
             f"Now look for the number halfway between {d1_str}0 and {d2_str}0.",
@@ -281,6 +319,9 @@ def arch_07_rounding_to_nearest_whole_number(rng: random.Random) -> Dict[str, An
         "marking_schema": [
             f"Round to nearest whole number: {ans} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Round to nearest whole number: {ans} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Look at the digit immediately after the comma (the tenths place).",
             f"The tenths digit is {tenth}. If it is 5 or greater, round up; otherwise keep the whole number.",
@@ -313,6 +354,9 @@ def arch_08_rounding_to_one_decimal_place(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Round to 1 d.p.: {_fmt_sa(rounded, 1)} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Round to 1 d.p.: {_fmt_sa(rounded, 1)} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{_fmt_sa(rounded, 1)}",
         "hints": [
             "Identify the tenths digit. Look at the digit to its immediate right (the hundredths digit).",
             f"The hundredths digit is {d2}.",
@@ -345,6 +389,9 @@ def arch_09_rounding_to_two_decimal_places(rng: random.Random) -> Dict[str, Any]
         "marking_schema": [
             f"Round to 2 d.p.: {_fmt_sa(rounded, 2)} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Round to 2 d.p.: {_fmt_sa(rounded, 2)} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{_fmt_sa(rounded, 2)}",
         "hints": [
             "Look at the third digit after the decimal comma (the thousandths digit).",
             f"The thousandths digit is {d3}.",
@@ -378,6 +425,9 @@ def arch_10_rounding_to_three_decimal_places(rng: random.Random) -> Dict[str, An
         "marking_schema": [
             f"Round to 3 d.p.: {_fmt_sa(rounded, 3)} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Round to 3 d.p.: {_fmt_sa(rounded, 3)} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{_fmt_sa(rounded, 3)}",
         "hints": [
             "To round to three decimal places, inspect the fourth digit after the decimal comma.",
             f"The fourth digit is {d4}.",
@@ -405,6 +455,7 @@ def arch_11_reading_value_from_calibrated_number_line(rng: random.Random) -> Dic
     )
 
     ans_str = _fmt_sa(target_val, 1)
+    svg = _mask_svg_target_value(svg, ans_str)
 
     return {
         "title": "Reading Decimal on a Number Line",
@@ -421,6 +472,9 @@ def arch_11_reading_value_from_calibrated_number_line(rng: random.Random) -> Dic
         "marking_schema": [
             f"Read value from scale: {ans_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Read value from scale: {ans_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Notice that the interval between {start_int} and {start_int + 1} is divided into 10 equal parts.",
             "Each tick represents 0,1 (one tenth).",
@@ -470,6 +524,9 @@ def arch_12_identifying_letter_for_decimal_on_number_line(rng: random.Random) ->
         "marking_schema": [
             f"Identify letter corresponding to {_fmt_sa(chosen_pos, 1)}: {chosen_letter} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify letter corresponding to {_fmt_sa(chosen_pos, 1)}: {chosen_letter} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{chosen_letter}",
         "hints": [
             f"The scale runs from {base} to {base + 1} with steps of 0,1.",
             f"Count {int((chosen_pos - base) * 10)} tenths from {base}.",
@@ -510,6 +567,9 @@ def arch_13_converting_tenth_hundredth_thousandth_fraction_to_decimal(rng: rando
         "marking_schema": [
             f"Convert to decimal: {val_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Convert to decimal: {val_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{val_str}",
         "hints": [
             f"A denominator of {den} indicates {len(str(den)) - 1} decimal places.",
             f"Divide {num} by {den}.",
@@ -550,6 +610,10 @@ def arch_14_converting_simple_fraction_to_decimal_via_powers_of_ten(rng: random.
             f"Convert denominator to power of 10: ({num}*{mult})/({den}*{mult}) = {num * mult}/{pow10} [1M]",
             f"Write as decimal: {ans} [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Convert denominator to power of 10: ({num}*{mult})/({den}*{mult}) = {num * mult}/{pow10} [1M]",
+            f"Write as decimal: {ans} [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Multiply both the numerator and denominator by {mult} to make the denominator {pow10}.",
             f"$\\frac{{{num} \\times {mult}}}{{{den} \\times {mult}}} = \\frac{{{num * mult}}}{{{pow10}}}$.",
@@ -585,6 +649,9 @@ def arch_15_converting_improper_fraction_to_decimal(rng: random.Random) -> Dict[
         "marking_schema": [
             f"Convert improper fraction: {ans} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Convert improper fraction: {ans} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Divide the numerator {num} by the denominator {den}.",
             f"{num} / {den} = {num // den} remainder {num % den}.",
@@ -622,6 +689,9 @@ def arch_16_converting_mixed_number_to_decimal(rng: random.Random) -> Dict[str, 
         "marking_schema": [
             f"Write whole number and decimal part: {ans} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Write whole number and decimal part: {ans} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"The whole number part is {whole}.",
             f"Convert the fractional part: $\\frac{{{num}}}{{{den}}} = 0,{frac_dec}$.",
@@ -662,6 +732,10 @@ def arch_17_converting_terminating_decimal_to_simplified_fraction(rng: random.Ra
             f"Express with power of 10 denominator [1M]",
             f"Simplify to lowest terms: {num}/{den} [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Express with power of 10 denominator [1M]",
+            f"Simplify to lowest terms: {num}/{den} [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{num}/{den}"}",
         "hints": [
             f"Write the decimal as a fraction with denominator 10, 100, or 1000.",
             "Divide both numerator and denominator by their highest common factor.",
@@ -700,6 +774,9 @@ def arch_18_converting_mixed_decimal_to_simplified_mixed_number(rng: random.Rand
         "marking_schema": [
             f"Keep whole number {whole} and simplify fractional part to {num}/{den}: {ans} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Keep whole number {whole} and simplify fractional part to {num}/{den}: {ans} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"The whole number remains {whole}.",
             f"Convert $0,{dec_part}$ to a simplified common fraction: $\\frac{{{num}}}{{{den}}}$.",
@@ -730,10 +807,13 @@ def arch_19_converting_decimal_to_percentage(rng: random.Random) -> Dict[str, An
         "marking_schema": [
             f"Multiply by 100%: {val_str} * 100% = {pct_str}% (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply by 100%: {val_str} * 100% = {pct_str}% (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{pct_str}%"}",
         "hints": [
             "To convert a decimal to a percentage, multiply by 100% (shift the decimal comma two places to the right).",
             f"${val_str} \\times 100\\% = {pct_str}\\%$.",
-            f"Answer: {pct_str}%.",
+            'Execute the full calculation or structured reasoning for converting decimal to percentage, checking units, signs, and Decimal Fractions conventions.',
         ],
         "misconception_tags": ["percentage_decimal_shift_reversal"],
         "diagram_spec": None,
@@ -760,6 +840,9 @@ def arch_20_converting_percentage_to_decimal(rng: random.Random) -> Dict[str, An
         "marking_schema": [
             f"Divide by 100: {pct_str}% = {dec_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide by 100: {pct_str}% = {dec_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{dec_str}",
         "hints": [
             "Percent means 'per hundred'. Divide the percentage by 100.",
             "Shift the decimal comma two places to the left.",
@@ -796,10 +879,14 @@ def arch_21_converting_common_fraction_to_percentage_via_decimal(rng: random.Ran
             f"Convert to decimal {dec_repr} or multiply by 100% [1M]",
             f"Percentage: {pct_repr} [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Convert to decimal {dec_repr} or multiply by 100% [1M]",
+            f"Percentage: {pct_repr} [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{pct_repr}",
         "hints": [
             f"First convert $\\frac{{{num}}}{{{den}}}$ to a decimal fraction: {dec_repr}.",
-            f"Then multiply by 100%: ${dec_repr} \\times 100\\% = {pct_repr}$.",
-            f"Answer: {pct_repr}.",
+            'Recall the governing rule, relationship, or classification for converting common fraction to percentage via decimal and write out the setup step.',
+            'Execute the full calculation or structured reasoning for converting common fraction to percentage via decimal, checking units, signs, and Decimal Fractions conventions.',
         ],
         "misconception_tags": ["fraction_percentage_intermediate_slip"],
         "diagram_spec": None,
@@ -831,6 +918,9 @@ def arch_22_identifying_terminating_vs_recurring_decimal(rng: random.Random) -> 
         "marking_schema": [
             f"State {classification} with prime factor justification: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"State {classification} with prime factor justification: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{classification}",
         "hints": [
             "A simplified common fraction terminates in decimal form if and only if its denominator's prime factors are only 2 and/or 5.",
             f"Analyze the prime factors of denominator {den}.",
@@ -865,6 +955,9 @@ def arch_23_recognizing_basic_recurring_decimal_notation(rng: random.Random) -> 
         "marking_schema": [
             f"Express using recurring dot/bar notation: ${dot_not}$ (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Express using recurring dot/bar notation: ${dot_not}$ (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"${dot_not}$"}",
         "hints": [
             f"Dividing {num} by {den} gives {approx}.",
             "A recurring dot above the digit shows that the digit repeats indefinitely.",
@@ -912,9 +1005,12 @@ def arch_24_completing_fraction_decimal_percentage_equivalence_table(rng: random
         "marking_schema": [
             f"Determine equivalent {missing}: {ans} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Determine equivalent {missing}: {ans} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Use the relationship between fractions, decimals, and percentages.",
-            f"For these values, fraction = {frac}, decimal = {dec}, percentage = {pct}.",
+            'Recall the governing rule, relationship, or classification for completing fraction decimal percentage equivalence table and write out the setup step.',
             f"The missing {missing} is {ans}.",
         ],
         "misconception_tags": ["equivalence_conversion_table_slip"],
@@ -949,6 +1045,9 @@ def arch_25_comparing_fraction_and_decimal_using_inequality(rng: random.Random) 
         "marking_schema": [
             f"Convert to common form and compare: '{ans}' (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Convert to common form and compare: '{ans}' (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Convert $\\frac{{{num}}}{{{den}}}$ to a decimal fraction.",
             f"$\\frac{{{num}}}{{{den}}} = {_fmt_sa(num / den, 3)}$.",

@@ -3,7 +3,7 @@ Focus: Lenses, Optical Instruments, Wavefronts, Huygens' Principle & Single-Slit
 
 Complies strictly with the 6-Pillar Generator Contract:
 - Seed-deterministic via random.Random(seed)
-- South African comma decimal convention ({{,}})
+- South African comma decimal convention ({,})
 - Zero curriculum trademarks (CAPS/IEB/DBE/NSC)
 - Valid DiagramRenderer inline_svg specifications with dynamic seed variation
 - Teacher-editable marking schema with [M] and [A] marks
@@ -1457,7 +1457,7 @@ def builder_46_single_slit_intensity_distribution_profile_analysis(rng: random.R
         "1. Minima positions [1]: Intensity falls to zero at $\\sin \\theta = \\frac{m \\lambda}{a}$ for $m = \\pm 1, \\pm 2, \\dots$ [A].\n"
         f"2. Relative intensity [2]: The first secondary maximum has an intensity of approximately **{_fmt_sa(i_1)}\\%** ($I_1 \\approx \\frac{{4}}{{9\\pi^2}} I_0 \\approx 4{{,}}5\\%$) "
         f"of the central peak intensity [A].\n"
-        "3. Dramatic drop-off explanation [2]: For the secondary maxima ($m=1{{,}}5, 2{{,}}5$), the slit is divided into an odd number of zones (3, 5, 7...). "
+        "3. Dramatic drop-off explanation [2]: For the secondary maxima ($m=1{,}5, 2{,}5$), the slit is divided into an odd number of zones (3, 5, 7...). "
         "Two-thirds of the slit wavelets cancel each other out in pairs through destructive interference, leaving only an uncancelled $1/3$ (or $1/5$) "
         "of the aperture amplitude to contribute, resulting in $(1/3)^2$ or $(1/5)^2$ fraction of the intensity [A]."
     )

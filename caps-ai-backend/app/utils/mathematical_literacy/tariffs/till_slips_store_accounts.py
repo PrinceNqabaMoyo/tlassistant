@@ -54,7 +54,7 @@ def _gen_fin_doc_slip_cash_tendered_and_change_calculation(r: random.Random) -> 
     hints = {
         "tier_1": f"Subtract the total purchase amount ({_fmt_curr(total_due)}) from the cash handed over ({_fmt_curr(tendered)}).",
         "tier_2": f"Calculate: {tendered:.2f} - {total_due:.2f}.",
-        "tier_3": f"{tendered:.2f} - {total_due:.2f} = {change:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_slip_cash_tendered_and_change_calculation", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -101,7 +101,7 @@ def _gen_fin_doc_slip_itemised_total_subtotal_audit(r: random.Random) -> Dict[st
     hints = {
         "tier_1": "Add up the prices of all 5 items listed in the table.",
         "tier_2": f"Calculate: {' + '.join([f'{p[1]:.2f}' for p in item_prices])}.",
-        "tier_3": f"Sum = {total_due:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_slip_itemised_total_subtotal_audit", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -142,7 +142,7 @@ def _gen_fin_doc_slip_vat_inclusive_vs_exempt_breakdown(r: random.Random) -> Dic
     hints = {
         "tier_1": f"Add the zero-rated goods ({_fmt_curr(zero_rated_total)}), the taxable goods base ({_fmt_curr(taxable_excl)}), and the VAT ({_fmt_curr(vat_amt)}).",
         "tier_2": f"Calculate: {zero_rated_total:.2f} + {taxable_excl:.2f} + {vat_amt:.2f}.",
-        "tier_3": f"Sum = {total_payable:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_slip_vat_inclusive_vs_exempt_breakdown", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -179,7 +179,7 @@ def _gen_fin_doc_slip_discount_voucher_or_loyalty_points(r: random.Random) -> Di
     hints = {
         "tier_1": f"Subtract the discount voucher ({_fmt_curr(voucher_val)}) from the subtotal ({_fmt_curr(subtotal)}).",
         "tier_2": f"Calculate: {subtotal:.2f} - {voucher_val:.2f}.",
-        "tier_3": f"{subtotal:.2f} - {voucher_val:.2f} = {final_due:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_slip_discount_voucher_or_loyalty_points", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -218,7 +218,7 @@ def _gen_fin_doc_store_account_statement_credit_limit(r: random.Random) -> Dict[
     hints = {
         "tier_1": f"Subtract what {name} currently owes ({_fmt_curr(current_balance)}) from the approved limit ({_fmt_curr(credit_limit)}).",
         "tier_2": f"Calculate: {credit_limit:.2f} - {current_balance:.2f}.",
-        "tier_3": f"{credit_limit:.2f} - {current_balance:.2f} = {available_credit:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_store_account_statement_credit_limit", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -254,7 +254,7 @@ def _gen_fin_doc_store_account_minimum_monthly_installment(r: random.Random) -> 
     hints = {
         "tier_1": f"Calculate 5% of {_fmt_curr(balance)}.",
         "tier_2": f"Multiply {balance:.2f} by 0,05.",
-        "tier_3": f"{balance:.2f} × 0,05 = {installment:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_store_account_minimum_monthly_installment", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -294,6 +294,6 @@ def _gen_fin_doc_store_account_interest_and_service_fees(r: random.Random) -> Di
     hints = {
         "tier_1": f"First find 1,75% of {_fmt_curr(balance)}: {balance} × 0,0175 = {_fmt_curr(interest_charge)}.",
         "tier_2": f"Add the monthly fee of {_fmt_curr(monthly_club_fee)} to that interest.",
-        "tier_3": f"{interest_charge:.2f} + {monthly_club_fee:.2f} = {total_charges:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_store_account_interest_and_service_fees", prompt, ans_str, sol, rubric, hints, 2, r=r)

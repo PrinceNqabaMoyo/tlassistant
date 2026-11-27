@@ -21,7 +21,7 @@ def draw_balance_scale_svg(
     y_beam = 90
 
     elements = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {total_h}" width="100%" height="auto" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {total_h}" width="100%" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
         entropy,
         # Base and Fulcrum
         f'<polygon points="{cx - 30},{fulcrum_y + 70} {cx + 30},{fulcrum_y + 70} {cx},{fulcrum_y}" fill="#334155" stroke="#64748b" stroke-width="2"/>',
@@ -64,7 +64,7 @@ def draw_geometric_equation_straight_line_angles_svg(
     ray_len = 130
 
     elements = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {total_h}" width="100%" height="auto" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {total_h}" width="100%" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
         entropy,
         # Straight baseline
         f'<line x1="50" y1="{by}" x2="450" y2="{by}" stroke="#94a3b8" stroke-width="2.5"/>',

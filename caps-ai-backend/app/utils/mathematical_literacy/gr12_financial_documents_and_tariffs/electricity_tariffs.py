@@ -40,7 +40,7 @@ def gen_subskill_09(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Subtract the Block 1 limit (350 kWh) from the total kWh consumed."
     t2 = f"Block 1 accounts for 350 kWh. The remaining units ({total_kwh} - 350) fall in Block 2."
-    t3 = f"Calculate: {total_kwh} - 350 = {kwh_in_block_2} kWh."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -90,7 +90,7 @@ def gen_subskill_10(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate the cost of the first 350 kWh at Block 1 rate."
     t2 = f"Calculate the remaining {kwh_b2} kWh at Block 2 rate and add both amounts."
-    t3 = f"Total = ({cost_b1} + {cost_b2}) × 1,15 = {_fmt_curr(total_incl)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -135,7 +135,7 @@ def gen_subskill_11(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Multiply {kwh} kWh by {_fmt_curr(unit_rate)} to find the energy charge."
     t2 = f"Add the fixed basic fee ({_fmt_curr(basic_fee)}) to the energy charge."
-    t3 = f"Total = ({basic_fee} + {energy_charge}) × 1,15 = {_fmt_curr(total_incl)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -190,7 +190,7 @@ def gen_subskill_12(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate total cost incl. VAT for both Option A and Option B for 300 kWh."
     t2 = "Option A has zero fixed fee; Option B adds R 195,00 fixed fee before VAT."
-    t3 = f"Savings = |{_fmt_curr(cost_conv_incl)} - {_fmt_curr(cost_prepaid_incl)}| = {_fmt_curr(diff)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -242,7 +242,7 @@ def gen_subskill_13(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate the energy cost for each time bracket (Peak, Standard, Off-Peak)."
     t2 = "Sum all three cost brackets to find total cost before VAT."
-    t3 = f"Total = ({cost_p} + {cost_s} + {cost_op}) × 1,15 = {_fmt_curr(total_incl)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -283,7 +283,7 @@ def gen_subskill_14(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Divide the total purchase amount by the tariff rate per kWh."
     t2 = f"Both amounts already include VAT, so no VAT conversion is necessary: {amount_paid} ÷ {tariff_incl_vat}."
-    t3 = f"Calculate: {amount_paid} ÷ {tariff_incl_vat} = {correct_ans}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -330,7 +330,7 @@ def gen_subskill_15(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate total energy in kWh: Power (kW) × Hours per day × 30 days."
     t2 = f"Convert tariff from cents to Rands by dividing by 100: {tariff_c_per_kwh}c = R {tariff_c_per_kwh / 100:.2f}."
-    t3 = f"Calculate: {total_kwh} kWh × R {tariff_c_per_kwh / 100:.2f} = {_fmt_curr(cost_rands)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -371,7 +371,7 @@ def gen_subskill_16(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate {hike_pct}% of the current bill ({_fmt_curr(old_bill)})."
     t2 = f"Add the increase amount to {_fmt_curr(old_bill)}."
-    t3 = f"New bill = {_fmt_curr(old_bill)} × (1 + {hike_pct / 100}) = {_fmt_curr(new_bill)}."
+    t3 = "Cross-check tariff brackets, fixed vs variable charges, and VAT inclusion before concluding."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

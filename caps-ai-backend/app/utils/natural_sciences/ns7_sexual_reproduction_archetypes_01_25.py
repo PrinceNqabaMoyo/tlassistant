@@ -47,7 +47,7 @@ def arch_01_flower_outer_structures_calyx_corolla(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Recall the outermost parts of a flower before it opens.",
             "tier_2": "Green sepals protect the bud; colourful petals attract pollinators.",
-            "tier_3": f"The answer is: {function}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for flower outer structures calyx corolla, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["floral_whorl_confusion"],
     }
@@ -92,7 +92,7 @@ def arch_02_flower_male_structures_stamen_anther_filament(rng: random.Random) ->
         "hints": {
             "tier_1": "The stamen is the male organ; the anther holds the pollen.",
             "tier_2": "Look at whether the question asks for the pollen sac (anther), stalk (filament), or whole unit (stamen).",
-            "tier_3": f"The answer is: {description}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for flower male structures stamen anther filament, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["stamen_component_confusion"],
     }
@@ -137,7 +137,7 @@ def arch_03_flower_female_structures_pistil_stigma_style_ovary(rng: random.Rando
         "hints": {
             "tier_1": "Stigma is sticky on top, style is the neck, ovary holds ovules at the bottom.",
             "tier_2": "Match the named female part directly to its role in catching pollen or housing egg cells.",
-            "tier_3": f"The answer is: {role}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for flower female structures pistil stigma style ovary, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["pistil_structure_function_confusion"],
     }
@@ -184,7 +184,7 @@ def arch_04_distinguish_male_vs_female_floral_organs(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Remember: Stamen is male (ends in 'men'); Pistil/carpel is female.",
             "tier_2": "Anther + filament = stamen; stigma + style + ovary = pistil.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for distinguish male vs female floral organs, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["male_female_floral_organ_inversion"],
     }
@@ -197,10 +197,10 @@ def arch_05_pollination_definition_self_vs_cross(rng: random.Random) -> Dict[str
         ("Self-pollination", "the transfer of pollen from the anther to the stigma of the very same flower, or to another flower on the same individual plant"),
     ]
     target_type, defn = rng.choice(types)
-    other_type, other_defn = (types[1] if target_type == types[0] else types[0])
+    other_type, other_defn = (types[1] if target_type == types[0][0] else types[0])
     prompt = (
         f"Pollination is a vital process in angiosperm sexual reproduction. "
-        f"Which statement defines '{target_type[0]}' and its genetic consequence?"
+        f"Which statement defines '{target_type}' and its genetic consequence?"
     )
     correct = defn
     options = [
@@ -215,7 +215,7 @@ def arch_05_pollination_definition_self_vs_cross(rng: random.Random) -> Dict[str
         f"- Pollination = transfer of pollen from anther to stigma.\n"
         f"- Self-pollination = within the same plant (low genetic diversity).\n"
         f"- Cross-pollination = between different plants of the same species (high genetic diversity).\n\n"
-        f"**Step 2:** For '{target_type[0]}', the definition is: **{defn}**."
+        f"**Step 2:** For '{target_type}', the definition is: **{defn}**."
     )
     return {
         "id": f"ns7_sr_05_{rng.randint(100000, 999999)}",
@@ -232,7 +232,7 @@ def arch_05_pollination_definition_self_vs_cross(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Does pollen travel to another plant (cross) or stay on the same plant (self)?",
             "tier_2": "Cross-pollination mixes genes from two different plants of the same species.",
-            "tier_3": f"The answer is: {defn}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for pollination definition self vs cross, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["pollination_vs_fertilisation_conflation"],
     }
@@ -275,7 +275,7 @@ def arch_06_insect_pollination_adaptations_floral_traits(rng: random.Random) -> 
         "hints": {
             "tier_1": "Think about what senses the insect uses: bees see yellow/blue, night moths smell in the dark, flies seek rotting meat.",
             "tier_2": "Match the pollinator's sensory preference to the flower's color and smell.",
-            "tier_3": f"The answer is: {floral_traits}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for insect pollination adaptations floral traits, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["pollination_syndrome_mismatch"],
     }
@@ -321,7 +321,7 @@ def arch_07_bird_pollination_adaptations_sunbirds(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Birds see red very well, but they cannot smell.",
             "tier_2": "Bird flowers are bright red/orange, odorless, and full of watery nectar.",
-            "tier_3": f"The answer is: {adaptations}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for bird pollination adaptations sunbirds, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["bird_pollination_odor_misconception"],
     }
@@ -366,7 +366,7 @@ def arch_08_wind_pollination_adaptations_grasses(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Wind does not care about bright colors, sweet smells, or nectar.",
             "tier_2": "Wind flowers have feathery stigmas and dangling anthers to catch breezes.",
-            "tier_3": f"The answer is: {traits}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for wind pollination adaptations grasses, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["wind_pollination_floral_trait_error"],
     }
@@ -408,7 +408,7 @@ def arch_09_water_pollination_adaptations_aquatic_plants(rng: random.Random) -> 
         "hints": {
             "tier_1": "Think about how pollen moves in water: floating on currents.",
             "tier_2": "Pollen floats on water currents to reach the female flowers at the surface.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for water pollination adaptations aquatic plants, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["water_pollination_mechanism_error"],
     }
@@ -451,7 +451,7 @@ def arch_10_pollinator_mutualism_and_agricultural_food_security(rng: random.Rand
         "hints": {
             "tier_1": "No bees = no pollination = no fertilisation = no fruit.",
             "tier_2": "Fruit trees rely on insect pollination to produce commercial fruit yields.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for pollinator mutualism and agricultural food security, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["pollinator_crop_dependence_underestimation"],
     }
@@ -492,7 +492,7 @@ def arch_11_pollen_tube_germination_down_style(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "How does the male cell reach the ovule inside the ovary deep below the stigma?",
             "tier_2": "A pollen tube grows down through the style carrying the sperm nucleus.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for pollen tube germination down style, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["pollen_tube_function_misunderstanding"],
     }
@@ -533,7 +533,7 @@ def arch_12_plant_fertilisation_male_gamete_ovule_fusion(rng: random.Random) -> 
         "hints": {
             "tier_1": "Fertilisation is the fusion of sex cell nuclei (gametes).",
             "tier_2": "Do not confuse fertilisation with pollination (moving pollen) or agricultural fertilizer.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for plant fertilisation male gamete ovule fusion, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["fertilisation_vs_pollination_vs_soil_fertilizer"],
     }
@@ -581,7 +581,7 @@ def arch_13_post_fertilisation_fate_ovary_to_fruit_ovule_to_seed(rng: random.Ran
         "hints": {
             "tier_1": "Ovary becomes Fruit; Ovule becomes Seed.",
             "tier_2": "Remember: Ovary -> Fruit, Ovule -> Seed.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for post fertilisation fate ovary to fruit ovule to seed, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["ovary_ovule_fruit_seed_reversal"],
     }
@@ -626,7 +626,7 @@ def arch_14_seed_structure_testa_cotyledon_embryo(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Radicle becomes the root; plumule becomes the shoot; cotyledon stores food; testa is the coat.",
             "tier_2": "Match the named seed component to its developmental role.",
-            "tier_3": f"The answer is: {role}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for seed structure testa cotyledon embryo, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["radicle_plumule_inversion"],
     }
@@ -667,7 +667,7 @@ def arch_15_seed_dispersal_importance_preventing_competition(rng: random.Random)
         "hints": {
             "tier_1": "Think about what happens if 500 seedlings try to grow under one big mother tree.",
             "tier_2": "Shade and lack of water would kill them; dispersing avoids competition.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for seed dispersal importance preventing competition, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["seed_dispersal_purpose_misunderstanding"],
     }
@@ -710,7 +710,7 @@ def arch_16_seed_dispersal_wind_mechanisms_wings_parachutes(rng: random.Random) 
         "hints": {
             "tier_1": "Is it a feathery parachute (dandelion) or a papery wing (jacaranda)?",
             "tier_2": "Match the named plant to its parachute or winged fruit structure.",
-            "tier_3": f"The answer is: {mechanism}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for seed dispersal wind mechanisms wings parachutes, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["wind_dispersal_morphology_confusion"],
     }
@@ -757,7 +757,7 @@ def arch_17_seed_dispersal_animal_mechanisms_fleshy_fruits(rng: random.Random) -
         "hints": {
             "tier_1": "Animals eat the fruit and poop out the seeds unharmed.",
             "tier_2": "The seed coat protects the embryo from stomach acid.",
-            "tier_3": f"The answer is: {adaptation}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for seed dispersal animal mechanisms fleshy fruits, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["endozoochory_mechanism_confusion"],
     }
@@ -799,7 +799,7 @@ def arch_18_seed_dispersal_animal_mechanisms_hooks_and_burs(rng: random.Random) 
         "hints": {
             "tier_1": "Think about blackjacks sticking to your socks after walking through the veld.",
             "tier_2": "Barbed hooks and spines cling to fur and clothing.",
-            "tier_3": f"The answer is: {mechanism}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for seed dispersal animal mechanisms hooks and burs, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["epizoochory_hook_adaptation_error"],
     }
@@ -840,7 +840,7 @@ def arch_19_seed_dispersal_water_mechanisms_buoyant_husks(rng: random.Random) ->
         "hints": {
             "tier_1": "Why does a coconut float? Thick fibrous husk full of air.",
             "tier_2": "Air pockets provide buoyancy, and the waterproof shell keeps saltwater out.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for seed dispersal water mechanisms buoyant husks, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["water_dispersal_buoyancy_adaptation"],
     }
@@ -860,9 +860,9 @@ def arch_20_seed_dispersal_explosive_mechanical_dehiscence(rng: random.Random) -
     correct = mechanism
     options = [
         mechanism,
-        "Strong mountain winds sucking seeds upward into the stratosphere.",
-        "Migrating birds swallowing the pod and carrying it to Antarctica.",
-        "Underground earthworms pushing the pod into river currents.",
+        "Strong seasonal mountain winds sucking intact seed pods upward into the upper stratosphere.",
+        "Migrating coastal birds swallowing the whole woody pod and carrying it across oceans to Antarctica.",
+        "Underground burrowing earthworms pushing the ripened seed pod into fast-flowing river currents.",
     ]
     rng.shuffle(options)
     sol = (
@@ -886,7 +886,7 @@ def arch_20_seed_dispersal_explosive_mechanical_dehiscence(rng: random.Random) -
         "hints": {
             "tier_1": "Think about a dry pea pod popping open in the hot sun.",
             "tier_2": "Uneven drying creates tension that snaps the pod open like a spring.",
-            "tier_3": f"The answer is: {mechanism}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for seed dispersal explosive mechanical dehiscence, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["explosive_dehiscence_mechanism_error"],
     }
@@ -900,9 +900,9 @@ def arch_21_seed_germination_requirements_water_oxygen_warmth(rng: random.Random
     correct = "Water (to activate enzymes and soften testa), Oxygen (for aerobic cellular respiration), and Favourable Warmth (for optimal enzyme catalytic activity)."
     options = [
         correct,
-        "Direct sunlight, nitrogen gas, and ice crystals.",
-        "Fertile organic soil, darkness, and carbon dioxide.",
-        "Chemical weedkiller, sub-zero cold, and boiling water.",
+        "Direct bright sunlight, pure atmospheric nitrogen gas, and frozen surface ice crystals.",
+        "Fertile organic potting soil, complete darkness, and elevated carbon dioxide gas.",
+        "Chemical agricultural weedkiller, sub-zero freezing temperatures, and boiling water.",
     ]
     rng.shuffle(options)
     sol = (
@@ -928,7 +928,7 @@ def arch_21_seed_germination_requirements_water_oxygen_warmth(rng: random.Random
         "hints": {
             "tier_1": "Remember: WOW (Water, Oxygen, Warmth).",
             "tier_2": "Do seeds need light to germinate underground? No, only water, air (oxygen), and warmth.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for seed germination requirements water oxygen warmth, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["light_required_for_germination_misconception"],
     }
@@ -972,7 +972,7 @@ def arch_22_investigation_growing_bean_seedlings(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Radicle goes down (roots); Plumule goes up (shoots).",
             "tier_2": "Radicle emerges first to establish water uptake.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for investigation growing bean seedlings, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["radicle_plumule_emergence_order"],
     }
@@ -985,10 +985,10 @@ def arch_23_sexual_vs_asexual_reproduction_in_plants(rng: random.Random) -> Dict
         ("Asexual reproduction via strawberry runners / potato tubers", "involves a single parent using mitotic vegetative propagation, producing genetically identical clones without flowers or seeds"),
     ]
     target, description = rng.choice(methods)
-    other = methods[1] if target == methods[0] else methods[0]
+    other = methods[1] if target == methods[0][0] else methods[0]
     prompt = (
         f"Plants can reproduce both sexually and asexually. "
-        f"Which statement scientifically characterizes '{target[0]}'?"
+        f"Which statement scientifically characterizes '{target}'?"
     )
     correct = description
     options = [
@@ -1002,7 +1002,7 @@ def arch_23_sexual_vs_asexual_reproduction_in_plants(rng: random.Random) -> Dict
         f"**Step 1:** Compare plant reproductive modes:\n"
         f"- Sexual (seeds): gamete fusion, high genetic variation.\n"
         f"- Asexual (vegetative: runners, bulbs, tubers, cuttings): single parent, identical clones.\n\n"
-        f"**Step 2:** For '{target[0]}', the characteristic is: **{description}**."
+        f"**Step 2:** For '{target}', the characteristic is: **{description}**."
     )
     return {
         "id": f"ns7_sr_23_{rng.randint(100000, 999999)}",
@@ -1019,7 +1019,7 @@ def arch_23_sexual_vs_asexual_reproduction_in_plants(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Seeds = sexual reproduction with genetic variation; runners/tubers = asexual cloning.",
             "tier_2": "Match the method to whether it uses gametes or vegetative parts.",
-            "tier_3": f"The answer is: {description}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for sexual vs asexual reproduction in plants, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["asexual_vegetative_cloning_confusion"],
     }
@@ -1063,7 +1063,7 @@ def arch_24_angiosperm_life_cycle_chronological_sequence(rng: random.Random) -> 
         "hints": {
             "tier_1": "Pollination must happen BEFORE fertilisation, and dispersal happens BEFORE germination.",
             "tier_2": "Flower -> Pollen transfer -> Gamete fusion -> Seeds inside fruit -> Dispersal -> Growth.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for angiosperm life cycle chronological sequence, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["plant_life_cycle_sequence_error"],
     }
@@ -1138,7 +1138,7 @@ def arch_25_flower_dissection_morphology_diagram(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": f"Look at where the target circle is positioned: top of pistil is stigma, side stalk is anther, bottom swollen base is ovary.",
             "tier_2": f"The target part is {target_part}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for flower dissection morphology diagram, checking units, signs, and Sexual Reproduction conventions.',
         },
         "misconception_tags": ["flower_diagram_part_misidentification"],
     }

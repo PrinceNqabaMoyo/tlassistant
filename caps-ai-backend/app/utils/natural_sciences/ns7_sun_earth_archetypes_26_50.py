@@ -49,7 +49,7 @@ def arch_26_polar_day_and_night_midnight_sun(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "Think about how Earth's tilt affects regions near the poles.",
             "tier_2": "The 23.5 degree tilt keeps the polar circle in continuous light or darkness.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for polar day and night midnight sun, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["midnight_sun_rotation_halt_fallacy"]
     }
@@ -99,7 +99,7 @@ def arch_27_opposite_seasons_northern_vs_southern_hemisphere(rng: random.Random)
         "hints": {
             "tier_1": "When one end of a pencil tilts forward, what happens to the other end?",
             "tier_2": "Tilting toward the Sun means the opposite side tilts away.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for opposite seasons northern vs southern hemisphere, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["hemispheric_season_inversion_error"]
     }
@@ -141,7 +141,7 @@ def arch_28_seasonal_lag_thermal_inertia_oceans(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Think about boiling a large pot of water: does it heat up instantly?",
             "tier_2": "Oceans take time to warm up (thermal inertia).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for seasonal lag thermal inertia oceans, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["seasonal_lag_concept_confusion"]
     }
@@ -182,7 +182,7 @@ def arch_29_solar_energy_sustaining_photosynthesis(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "What process uses chlorophyll and sunlight to make plant food?",
             "tier_2": "Photosynthesis produces glucose and oxygen.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar energy sustaining photosynthesis, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["photosynthesis_energy_conversion_error"]
     }
@@ -223,7 +223,7 @@ def arch_30_solar_energy_driving_the_water_cycle(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "What heats the water in puddles, dams, and oceans so it evaporates?",
             "tier_2": "The Sun's heat energy drives evaporation.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar energy driving the water cycle, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["water_cycle_driving_force_confusion"]
     }
@@ -263,7 +263,7 @@ def arch_31_solar_heating_driving_global_winds(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "Warm air rises; cool air rushes in.",
             "tier_2": "Unequal heating causes pressure differences, driving wind.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar heating driving global winds, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["wind_origin_misconception"]
     }
@@ -309,7 +309,7 @@ def arch_32_solar_energy_ocean_currents_convection(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Warm water rises and moves; cold water sinks.",
             "tier_2": "Solar heating at the equator drives ocean convection.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar energy ocean currents convection, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["ocean_current_density_convection_error"]
     }
@@ -349,7 +349,7 @@ def arch_33_solar_radiation_spectrum_visible_uv_infrared(rng: random.Random) -> 
         "hints": {
             "tier_1": "Think about what light we see, what we feel as heat, and what burns skin.",
             "tier_2": "Visible light, infrared (heat), and ultraviolet (UV).",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar radiation spectrum visible uv infrared, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["electromagnetic_spectrum_components_error"]
     }
@@ -390,7 +390,7 @@ def arch_34_earths_atmosphere_insulation_greenhouse_effect(rng: random.Random) -
         "hints": {
             "tier_1": "What acts like a blanket to keep Earth warm at night?",
             "tier_2": "Greenhouse gases trap outgoing infrared heat.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earths atmosphere insulation greenhouse effect, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["greenhouse_effect_pure_evil_fallacy"]
     }
@@ -431,7 +431,7 @@ def arch_35_ozone_layer_uv_protection(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Which type of solar ray causes sunburn and skin damage?",
             "tier_2": "Ozone filters harmful ultraviolet (UV) radiation.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ozone layer uv protection, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["ozone_depletion_vs_global_warming_confusion"]
     }
@@ -472,7 +472,7 @@ def arch_36_earths_magnetic_field_solar_wind_deflection(rng: random.Random) -> D
         "hints": {
             "tier_1": "What invisible field deflects charged particles like electrons?",
             "tier_2": "Earth's magnetic field (magnetosphere).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earths magnetic field solar wind deflection, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["magnetic_field_shielding_error"]
     }
@@ -514,7 +514,7 @@ def arch_37_aurora_australis_southern_lights_phenomenon(rng: random.Random) -> D
         "hints": {
             "tier_1": "What happens when solar particles collide with atmospheric gas near the magnetic poles?",
             "tier_2": "Collisions excite atmospheric atoms to emit glowing auroral light.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for aurora australis southern lights phenomenon, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["aurora_light_origin_fallacy"]
     }
@@ -555,7 +555,7 @@ def arch_38_solar_flares_and_space_weather_impact(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Think about electrical grids, satellites, and radio signals.",
             "tier_2": "Solar flares disrupt modern communication and power systems.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar flares and space weather impact, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["space_weather_impact_error"]
     }
@@ -596,7 +596,7 @@ def arch_39_sundials_and_gnomon_timekeeping(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": "What moves across the face of a sundial during the day?",
             "tier_2": "The shadow cast by the gnomon moves as Earth rotates.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sundials and gnomon timekeeping, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["sundial_operation_misconception"]
     }
@@ -643,7 +643,7 @@ def arch_40_seasonal_agricultural_cycles_south_africa(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "How do crops rely on sunlight, temperature, and rain across seasons?",
             "tier_2": "Seasonal day length and temperatures govern planting and harvest.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for seasonal agricultural cycles south africa, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["agricultural_seasonality_confusion"]
     }
@@ -684,7 +684,7 @@ def arch_41_solar_power_photovoltaic_renewable_energy(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "What goes in (light) and what comes out (electricity)?",
             "tier_2": "Light energy to electrical energy.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar power photovoltaic renewable energy, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["solar_pv_energy_conversion_error"]
     }
@@ -725,7 +725,7 @@ def arch_42_solar_thermal_water_heating_principles(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Which absorbs more heat in the Sun: a black T-shirt or a white T-shirt?",
             "tier_2": "Black surfaces absorb heat best.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar thermal water heating principles, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["black_body_heat_absorption_misconception"]
     }
@@ -766,7 +766,7 @@ def arch_43_passive_solar_building_design_insulation(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Which direction do you look at noon to see the Sun in South Africa?",
             "tier_2": "Look north; hence north-facing windows capture maximum sunlight.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for passive solar building design insulation, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["passive_solar_orientation_error"]
     }
@@ -808,7 +808,7 @@ def arch_44_albedo_effect_surface_reflectivity_ice_land(rng: random.Random) -> D
         "hints": {
             "tier_1": "What is surface reflectivity called?",
             "tier_2": "Albedo describes how much light a surface reflects.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for albedo effect surface reflectivity ice land, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["albedo_feedback_misconception"]
     }
@@ -850,7 +850,7 @@ def arch_45_diffuse_vs_direct_solar_radiation_cloud_cover(rng: random.Random) ->
         "hints": {
             "tier_1": "Is scattered light direct or diffuse?",
             "tier_2": "Diffuse radiation is scattered light.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for diffuse vs direct solar radiation cloud cover, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["diffuse_radiation_concept_error"]
     }
@@ -892,7 +892,7 @@ def arch_46_equatorial_vs_polar_climate_solar_distribution(rng: random.Random) -
         "hints": {
             "tier_1": "How does Earth's curved spherical shape affect incoming light?",
             "tier_2": "Curvature makes equatorial rays direct and polar rays shallow.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for equatorial vs polar climate solar distribution, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["equator_polar_climate_cause_fallacy"]
     }
@@ -934,7 +934,7 @@ def arch_47_zenith_angle_and_atmospheric_path_length(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Does light pass through more air when it enters at an angle?",
             "tier_2": "Thicker air path scatters and absorbs more energy.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for zenith angle and atmospheric path length, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["atmospheric_path_length_error"]
     }
@@ -981,7 +981,7 @@ def arch_48_seasonal_animal_behaviour_hibernation_migration(rng: random.Random) 
         "hints": {
             "tier_1": "How do animals sense winter is coming?",
             "tier_2": "Shortening daylight hours and cooler temperatures.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for seasonal animal behaviour hibernation migration, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["animal_seasonal_cues_confusion"]
     }
@@ -1023,7 +1023,7 @@ def arch_49_seasonal_plant_adaptations_deciduous_dormancy(rng: random.Random) ->
         "hints": {
             "tier_1": "Why do trees drop leaves when it gets cold and dry?",
             "tier_2": "To conserve water and survive winter dormancy.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for seasonal plant adaptations deciduous dormancy, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["deciduous_leaf_loss_misconception"]
     }
@@ -1068,7 +1068,7 @@ def arch_50_sun_earth_comprehensive_diagnostic_autopsy(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Carefully identify the conceptual error in the student's assertion.",
             "tier_2": "Contrast rotation vs revolution and tilt vs distance.",
-            "tier_3": f"Correct option is: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sun earth comprehensive diagnostic autopsy, checking units, signs, and Sun Earth conventions.'
         },
         "misconception_tags": ["comprehensive_solar_earth_diagnostic_error"]
     }

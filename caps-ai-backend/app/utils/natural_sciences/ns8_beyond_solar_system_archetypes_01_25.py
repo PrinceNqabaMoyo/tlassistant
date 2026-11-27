@@ -52,7 +52,7 @@ def arch_01_galaxy_definition_gravitationally_bound_system(rng: random.Random) -
         "hints": {
             "tier_1": "What fundamental cosmic force pulls massive objects toward one another?",
             "tier_2": "Gravity binds stars and gas clouds into galaxies.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for galaxy definition gravitationally bound system, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["galaxy_definition_gravitational_binding"]
     }
@@ -94,7 +94,7 @@ def arch_02_milky_way_band_appearance_internal_perspective(rng: random.Random) -
         "hints": {
             "tier_1": "Where is our Solar System situated relative to the galaxy's disk?",
             "tier_2": "We are inside the disk, viewing it edge-on.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for milky way band appearance internal perspective, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["milky_way_sky_band_edge_on_perspective"]
     }
@@ -139,7 +139,7 @@ def arch_03_milky_way_historical_naming_greek_roman(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": f"What does '{term}' literally mean?",
             "tier_2": f"It translates to '{meaning}'.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for milky way historical naming greek roman, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["milky_way_etymology_historical_naming"]
     }
@@ -186,7 +186,7 @@ def arch_04_milky_way_morphology_disk_bulge_and_halo(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Recall the three main regions of a spiral galaxy.",
             "tier_2": "Central bulge, flat disk with spiral arms, and outer halo.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for milky way morphology disk bulge and halo, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["milky_way_morphology_bulge_disk_halo"]
     }
@@ -230,7 +230,7 @@ def arch_05_milky_way_dimensions_diameter_and_aspect_ratio(rng: random.Random) -
         "hints": {
             "tier_1": "Divide 100 000 by 1 000.",
             "tier_2": "100 000 / 1 000 = 100.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for milky way dimensions diameter and aspect ratio, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["milky_way_dimensions_aspect_ratio"]
     }
@@ -272,7 +272,7 @@ def arch_06_milky_way_star_count_estimation(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": "What does 10⁹ represent?",
             "tier_2": "10⁹ is a billion.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for milky way star count estimation, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["milky_way_star_count_orders_of_magnitude"]
     }
@@ -314,7 +314,7 @@ def arch_07_milky_way_spiral_arms_composition_young_blue_stars(rng: random.Rando
         "hints": {
             "tier_1": "What kind of stars are blue (hot/young or cool/old)?",
             "tier_2": "Hot, massive, young stars.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for milky way spiral arms composition young blue stars, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["spiral_arms_blue_star_formation"]
     }
@@ -355,7 +355,7 @@ def arch_08_milky_way_central_bulge_older_red_orange_stars(rng: random.Random) -
         "hints": {
             "tier_1": "What stars produce orange/red light?",
             "tier_2": "Older, cooler stars (red giants and K/M dwarfs).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for milky way central bulge older red orange stars, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["central_bulge_older_stars_color"]
     }
@@ -397,7 +397,7 @@ def arch_09_milky_way_dust_lanes_interstellar_extinction(rng: random.Random) -> 
         "hints": {
             "tier_1": "Are these real empty gaps in space or clouds of dust?",
             "tier_2": "Dense clouds of interstellar dust absorbing background starlight.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for milky way dust lanes interstellar extinction, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["interstellar_dust_lanes_extinction"]
     }
@@ -439,7 +439,7 @@ def arch_10_sun_location_in_orion_local_spur(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "What is the name of our local spiral arm?",
             "tier_2": "The Orion Arm, located roughly halfway out from the core.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sun location in orion local spur, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["sun_location_orion_arm_halfway"]
     }
@@ -481,7 +481,7 @@ def arch_11_sun_galactic_orbital_velocity_250_km_s(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Do humans feel constant speed or do we only feel acceleration?",
             "tier_2": "We only feel acceleration; constant velocity in a shared frame is imperceptible.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sun galactic orbital velocity 250 km s, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["galactic_orbital_speed_uniform_motion"]
     }
@@ -523,7 +523,7 @@ def arch_12_sun_cosmic_year_orbital_period_225_million_years(rng: random.Random)
         "hints": {
             "tier_1": "What period of Earth history was 225 million years ago?",
             "tier_2": "The age of the dinosaurs (Triassic).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sun cosmic year orbital period 225 million years, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["cosmic_year_geological_timescale"]
     }
@@ -565,7 +565,7 @@ def arch_13_sagittarius_a_star_supermassive_black_hole_center(rng: random.Random
         "hints": {
             "tier_1": "What object with 4 million solar masses resides at the center of the galaxy?",
             "tier_2": "A supermassive black hole.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sagittarius a star supermassive black hole center, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["sagittarius_a_star_black_hole"]
     }
@@ -607,7 +607,7 @@ def arch_14_speed_of_light_constant_300000_km_s(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Can anything travel faster than the speed of light in a vacuum?",
             "tier_2": "No, it is the cosmic speed limit (300 000 km/s).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for speed of light constant 300000 km s, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["speed_of_light_fundamental_constant"]
     }
@@ -651,7 +651,7 @@ def arch_15_light_second_and_moon_distance_travel_time(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Divide ~384 400 km by 300 000 km/s.",
             "tier_2": "The result is approximately 1,3 seconds.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for light second and moon distance travel time, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["light_second_moon_communication_delay"]
     }
@@ -695,7 +695,7 @@ def arch_16_light_minute_and_sun_earth_distance_8_minutes(rng: random.Random) ->
         "hints": {
             "tier_1": "Divide 500 seconds by 60.",
             "tier_2": "It takes approximately 8,3 minutes (8 minutes 20 seconds).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for light minute and sun earth distance 8 minutes, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["light_travel_time_sun_to_earth"]
     }
@@ -742,7 +742,7 @@ def arch_17_light_hour_and_solar_system_outer_boundary(rng: random.Random) -> Di
         "hints": {
             "tier_1": f"Think about communication delay with {planet}.",
             "tier_2": f"It takes {hours}.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for light hour and solar system outer boundary, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["outer_planet_light_travel_latency"]
     }
@@ -784,7 +784,7 @@ def arch_18_light_year_definition_and_kilometer_distance(rng: random.Random) -> 
         "hints": {
             "tier_1": "Is a light year a measure of time or distance?",
             "tier_2": "It is the distance light travels in one year (~9,5 trillion km).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for light year definition and kilometer distance, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["light_year_distance_vs_time_misconception"]
     }
@@ -831,7 +831,7 @@ def arch_19_lookback_time_astronomical_time_machine_concept(rng: random.Random) 
         "hints": {
             "tier_1": f"How long did the light take to reach us from {star_name}?",
             "tier_2": f"It took {dist_ly} years, so we see it as it was {dist_ly} years ago.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lookback time astronomical time machine concept, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["lookback_time_finite_speed_of_light"]
     }
@@ -873,7 +873,7 @@ def arch_20_proxima_centauri_closest_star_distance_4_point_2_ly(rng: random.Rand
         "hints": {
             "tier_1": "Is Proxima Centauri a red dwarf or a giant star?",
             "tier_2": "It is a faint red dwarf invisible to the naked eye.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for proxima centauri closest star distance 4 point 2 ly, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["proxima_centauri_red_dwarf_invisibility"]
     }
@@ -916,7 +916,7 @@ def arch_21_alpha_centauri_triple_star_system_members(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "How many stars make up the Alpha Centauri system?",
             "tier_2": "Three stars: binary pair A and B plus the red dwarf Proxima Centauri.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for alpha centauri triple star system members, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["alpha_centauri_triple_system_structure"]
     }
@@ -960,7 +960,7 @@ def arch_22_southern_cross_and_pointers_celestial_navigation(rng: random.Random)
         "hints": {
             "tier_1": "What are the names of the two pointer stars?",
             "tier_2": "Alpha Centauri and Beta Centauri.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for southern cross and pointers celestial navigation, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["southern_cross_pointers_navigation"]
     }
@@ -1005,7 +1005,7 @@ def arch_23_interstellar_travel_times_chemical_rocket_vs_light(rng: random.Rando
         "hints": {
             "tier_1": "Could a conventional spacecraft reach Proxima Centauri in a human lifetime?",
             "tier_2": "No, it takes over 70 000 years.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for interstellar travel times chemical rocket vs light, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["interstellar_distances_scale_challenge"]
     }
@@ -1047,7 +1047,7 @@ def arch_24_stellar_parallax_nearby_star_distance_measurement(rng: random.Random
         "hints": {
             "tier_1": "What geometric technique measures distance via angle and baseline?",
             "tier_2": "Triangulation / stellar parallax.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for stellar parallax nearby star distance measurement, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["stellar_parallax_triangulation_distance"]
     }
@@ -1093,7 +1093,7 @@ def arch_25_apparent_brightness_vs_intrinsic_stellar_luminosity(rng: random.Rand
         "hints": {
             "tier_1": "What is the difference between total light emitted and light received?",
             "tier_2": "Apparent brightness depends heavily on distance (inverse-square law).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for apparent brightness vs intrinsic stellar luminosity, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["apparent_brightness_vs_intrinsic_luminosity"]
     }

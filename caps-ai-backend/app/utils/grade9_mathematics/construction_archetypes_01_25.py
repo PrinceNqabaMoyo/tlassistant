@@ -77,6 +77,10 @@ def arch_01_angle_classification_and_measurement(rng: random.Random) -> Dict[str
             {"step": f"Identify angle interval: {deg}° ({reason})", "marks": 1},
             {"step": f"Classify as {name}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify angle interval: {deg}° ({reason})", "marks": 1},
+            {"step": f"Classify as {name}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{name}",
         "hints": [
             "Acute: $0^\\circ < \\theta < 90^\\circ$. Right: $90^\\circ$. Obtuse: $90^\\circ < \\theta < 180^\\circ$.",
             "Straight: $180^\\circ$. Reflex: $180^\\circ < \\theta < 360^\\circ$.",
@@ -115,6 +119,10 @@ def arch_02_angle_bisector_concept_and_definition(rng: random.Random) -> Dict[st
             {"step": "State that an angle bisector divides an angle into two equal halves", "marks": 1},
             {"step": f"Calculate: {full_angle}° / 2 = {half_angle}°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that an angle bisector divides an angle into two equal halves", "marks": 1},
+            {"step": f"Calculate: {full_angle}° / 2 = {half_angle}°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(half_angle)}",
         "hints": [
             "An angle bisector divides an angle into two equal halves.",
             f"Divide ${full_angle}^\\circ$ by $2$.",
@@ -189,6 +197,10 @@ def arch_04_identify_angle_bisector_compass_arcs(rng: random.Random) -> Dict[str
             {"step": "State that the construction creates congruent triangles by establishing points equidistant from the vertex and arms", "marks": 1},
             {"step": "Conclude that any point on the bisector is equidistant from the arms", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that the construction creates congruent triangles by establishing points equidistant from the vertex and arms", "marks": 1},
+            {"step": "Conclude that any point on the bisector is equidistant from the arms", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"equidistant"}",
         "hints": [
             "The compass arcs create congruent triangles (SSS) on either side of the bisector.",
             "Every point along an angle bisector is the exact same distance from both arms of the angle.",
@@ -222,6 +234,10 @@ def arch_05_bisect_obtuse_or_reflex_angle(rng: random.Random) -> Dict[str, Any]:
             {"step": f"Apply bisection: divide reflex angle by 2", "marks": 1},
             {"step": f"Calculate: {reflex_deg}° / 2 = {half_reflex}°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Apply bisection: divide reflex angle by 2", "marks": 1},
+            {"step": f"Calculate: {reflex_deg}° / 2 = {half_reflex}°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(half_reflex)}",
         "hints": [
             "Bisection divides any angle into two equal parts, regardless of whether it is acute, obtuse, or reflex.",
             f"Divide ${reflex_deg}^\\circ$ by $2$.",
@@ -255,6 +271,11 @@ def arch_06_adjacent_supplementary_angle_bisectors_perpendicular(rng: random.Ran
             {"step": f"Calculate second half: {supp}° / 2 = {supp / 2}°", "marks": 1},
             {"step": f"Add the two halves: {theta / 2}° + {supp / 2}° = 90° (perpendicular)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate first half: {theta}° / 2 = {theta / 2}°", "marks": 1},
+            {"step": f"Calculate second half: {supp}° / 2 = {supp / 2}°", "marks": 1},
+            {"step": f"Add the two halves: {theta / 2}° + {supp / 2}° = 90° (perpendicular)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"90"}",
         "hints": [
             f"The bisector of ${theta}^\\circ$ gives ${theta / 2}^\\circ$.",
             f"The bisector of ${supp}^\\circ$ gives ${supp / 2}^\\circ$.",
@@ -289,6 +310,10 @@ def arch_07_angle_trisection_vs_bisection_concepts(rng: random.Random) -> Dict[s
             {"step": f"Identify that {n} successive bisections divide the angle into 2^{n} = {parts} equal parts", "marks": 1},
             {"step": f"Calculate: {base_angle}° / {parts} = {each_part}°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify that {n} successive bisections divide the angle into 2^{n} = {parts} equal parts", "marks": 1},
+            {"step": f"Calculate: {base_angle}° / {parts} = {each_part}°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(each_part)}",
         "hints": [
             f"Each bisection doubles the number of equal divisions: $2^{n} = {parts}$ equal parts.",
             f"Divide the original angle ${base_angle}^\\circ$ by ${parts}$.",
@@ -401,6 +426,10 @@ def arch_10_perpendicular_bisector_compass_radius_condition(rng: random.Random) 
             {"step": f"State condition: compass radius must be strictly greater than half the segment length (r > AB / 2 = {half_len} cm)", "marks": 1},
             {"step": f"Identify smallest integer strictly greater than {half_len} cm: {min_int_r} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"State condition: compass radius must be strictly greater than half the segment length (r > AB / 2 = {half_len} cm)", "marks": 1},
+            {"step": f"Identify smallest integer strictly greater than {half_len} cm: {min_int_r} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(min_int_r)}",
         "hints": [
             f"If the compass radius is less than or equal to half the length ($\\le {half_len}\\text{{ cm}}$), the arcs will never cross.",
             f"The radius must be strictly greater than half the length ($r > {half_len}\\text{{ cm}}$).",
@@ -431,6 +460,10 @@ def arch_11_perpendicular_line_through_point_on_line(rng: random.Random) -> Dict
             {"step": "Recognize standard construction of a perpendicular at a point on a line", "marks": 1},
             {"step": "State resulting angle is 90°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Recognize standard construction of a perpendicular at a point on a line", "marks": 1},
+            {"step": "State resulting angle is 90°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"90"}",
         "hints": [
             "This construction erects a perpendicular line to $L$ at point $P$.",
             "Perpendicular lines intersect at a right angle.",
@@ -460,6 +493,10 @@ def arch_12_perpendicular_line_from_external_point_to_line(rng: random.Random) -
             {"step": "Identify that the compass needle is placed at P to draw an arc intersecting line L in two distinct points", "marks": 1},
             {"step": "These two points become the centres for the next intersecting arcs", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify that the compass needle is placed at P to draw an arc intersecting line L in two distinct points", "marks": 1},
+            {"step": "These two points become the centres for the next intersecting arcs", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"swing an arc from P cutting line L at two points"}",
         "hints": [
             "First place the compass point at the external point $P$.",
             "Adjust the radius so it is wide enough to cross line $L$ in two places.",
@@ -496,6 +533,11 @@ def arch_13_shortest_distance_from_point_to_line(rng: random.Random) -> Dict[str
             {"step": f"Apply Pythagoras: h^2 = {hyp}^2 - {base}^2 = {hyp**2} - {base**2} = {h**2}", "marks": 1},
             {"step": f"Calculate h = √({h**2}) = {h} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Recognize that the shortest distance is the perpendicular height h", "marks": 1},
+            {"step": f"Apply Pythagoras: h^2 = {hyp}^2 - {base}^2 = {hyp**2} - {base**2} = {h**2}", "marks": 1},
+            {"step": f"Calculate h = √({h**2}) = {h} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(h)}",
         "hints": [
             "The shortest distance from a point to a line is the perpendicular segment.",
             f"Use Pythagoras: $h = \\sqrt{{{hyp}^2 - {base}^2}}$.",
@@ -528,6 +570,10 @@ def arch_14_equidistant_locus_of_two_parallel_lines(rng: random.Random) -> Dict[
             {"step": "Identify that the locus of points equidistant from two parallel lines is a parallel line midway between them", "marks": 1},
             {"step": f"Calculate distance: {total_dist} / 2 = {mid_dist} metres", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify that the locus of points equidistant from two parallel lines is a parallel line midway between them", "marks": 1},
+            {"step": f"Calculate distance: {total_dist} / 2 = {mid_dist} metres", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(mid_dist)}",
         "hints": [
             "Points equidistant from two parallel lines form a parallel line running straight down the middle.",
             f"Divide the total separation ${total_dist}\\text{{ m}}$ by $2$.",
@@ -560,9 +606,13 @@ def arch_15_construct_60_degree_angle_equilateral_triangle(rng: random.Random) -
             {"step": "Recognize that equal radius arcs construct an equilateral triangle with 3 equal sides of length R", "marks": 1},
             {"step": "All angles in an equilateral triangle measure 180° / 3 = 60°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Recognize that equal radius arcs construct an equilateral triangle with 3 equal sides of length R", "marks": 1},
+            {"step": "All angles in an equilateral triangle measure 180° / 3 = 60°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"60"}",
         "hints": [
             "Because all three radii are identical ($VX = XC = CV = R$), $\\triangle VXC$ is an equilateral triangle.",
-            "Every interior angle of an equilateral triangle is $60^\\circ$.",
+            'Recall the governing rule, relationship, or classification for construct 60 degree angle equilateral triangle and write out the setup step.',
             "The angle is **60°**.",
         ],
         "misconception_tags": ["60_degree_construction_theory", "equilateral_triangle_arc_concept"],
@@ -589,6 +639,9 @@ def arch_16_construct_30_degree_angle_by_bisecting_60(rng: random.Random) -> Dic
         "marking_schema": [
             {"step": "State that bisecting 60° yields 60° / 2 = 30°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that bisecting 60° yields 60° / 2 = 30°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"30"}",
         "hints": [
             "Bisecting an angle divides it into two equal halves.",
             "$60^\\circ \\div 2 = 30^\\circ$.",
@@ -620,9 +673,12 @@ def arch_17_construct_90_degree_angle_perpendicular(rng: random.Random) -> Dict[
         "marking_schema": [
             {"step": "Bisecting 180° yields 180° / 2 = 90°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Bisecting 180° yields 180° / 2 = 90°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"90"}",
         "hints": [
             "A straight line measures $180^\\circ$.",
-            "Bisecting $180^\\circ$ gives $90^\\circ$.",
+            'Recall the governing rule, relationship, or classification for construct 90 degree angle perpendicular and write out the setup step.',
             "Answer: **90°**.",
         ],
         "misconception_tags": ["90_degree_construction_concept", "right_angle_bisection"],
@@ -648,9 +704,12 @@ def arch_18_construct_45_degree_angle_by_bisecting_90(rng: random.Random) -> Dic
         "marking_schema": [
             {"step": "Bisecting 90° yields 90° / 2 = 45°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Bisecting 90° yields 90° / 2 = 45°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"45"}",
         "hints": [
             "Half of $90^\\circ$ is $45^\\circ$.",
-            "Answer: **45°**.",
+            'Recall the governing rule, relationship, or classification for construct 45 degree angle by bisecting 90 and write out the setup step.',
         ],
         "misconception_tags": ["45_degree_construction_step", "bisection_of_right_angle"],
     }
@@ -677,6 +736,9 @@ def arch_19_construct_15_degree_angle_by_bisecting_30(rng: random.Random) -> Dic
         "marking_schema": [
             {"step": "Bisecting 30° yields 30° / 2 = 15°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Bisecting 30° yields 30° / 2 = 15°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"15"}",
         "hints": [
             "Half of $30^\\circ$ is $15^\\circ$.",
             "Answer: **15°**.",
@@ -706,7 +768,7 @@ def arch_20_construct_75_degree_angle_combination(rng: random.Random) -> Dict[st
         ],
         "hints": [
             "Subtract $60^\\circ$ from $75^\\circ$.",
-            "$75^\\circ - 60^\\circ = 15^\\circ$.",
+            'Recall the governing rule, relationship, or classification for construct 75 degree angle combination and write out the setup step.',
             "Answer: **15**.",
         ],
         "misconception_tags": ["angle_combination_subtraction_error", "75_degree_construction_concept"],
@@ -732,6 +794,9 @@ def arch_21_construct_105_degree_angle_combination(rng: random.Random) -> Dict[s
         "marking_schema": [
             {"step": "Sum special angles: 90° + 15° = 105°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Sum special angles: 90° + 15° = 105°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"105"}",
         "hints": [
             "Add $90^\\circ$ and $15^\\circ$.",
             "$90^\\circ + 15^\\circ = 105^\\circ$.",
@@ -767,9 +832,12 @@ def arch_22_construct_120_and_135_degree_angles(rng: random.Random) -> Dict[str,
         "marking_schema": [
             {"step": f"Calculate angle from construction description: {desc} = {ans}°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate angle from construction description: {desc} = {ans}°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"For 120°: $60^\\circ + 60^\\circ = 120^\\circ$.",
-            f"For 135°: $90^\\circ + 45^\\circ = 135^\\circ$.",
+            'Recall the governing rule, relationship, or classification for construct 120 and 135 degree angles and write out the setup step.',
             f"Answer: **{ans}**.",
         ],
         "misconception_tags": ["special_angle_additive_construction", "120_135_degree_construction_error"],
@@ -815,6 +883,11 @@ def arch_23_triangle_inequality_theorem_validity(rng: random.Random) -> Dict[str
             {"step": f"Test shorter sides: {sides[0]} + {sides[1]} = {sides[0] + sides[1]} vs {sides[2]} ({reason})", "marks": 1},
             {"step": f"State conclusion: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State Triangle Inequality Theorem: the sum of the lengths of any two sides must be strictly greater than the third side", "marks": 1},
+            {"step": f"Test shorter sides: {sides[0]} + {sides[1]} = {sides[0] + sides[1]} vs {sides[2]} ({reason})", "marks": 1},
+            {"step": f"State conclusion: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "According to the Triangle Inequality Theorem, $a + b > c$ for any three sides.",
             f"Add the two shorter sides: ${sides[0]} + {sides[1]} = {sides[0] + sides[1]}$.",
@@ -852,9 +925,13 @@ def arch_24_triangle_inequality_range_of_third_side(rng: random.Random) -> Dict[
             {"step": f"State inequality for upper bound: third side c < {a} + {b} = {a + b} cm", "marks": 1},
             {"step": f"Identify largest integer strictly less than {a + b}: {max_c} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"State inequality for upper bound: third side c < {a} + {b} = {a + b} cm", "marks": 1},
+            {"step": f"Identify largest integer strictly less than {a + b}: {max_c} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(max_c)}",
         "hints": [
             f"The third side must be strictly less than the sum of the other two sides: $c < {a} + {b} = {a + b}$.",
-            f"The largest whole number strictly less than ${a + b}$ is ${max_c}$.",
+            'Recall the governing rule, relationship, or classification for triangle inequality range of third side and write out the setup step.',
             f"Maximum integer length $= {max_c}\\text{{ cm}}$.",
         ],
         "misconception_tags": ["triangle_inequality_upper_bound_inclusive_error", "strict_inequality_boundary_error"],
@@ -891,9 +968,13 @@ def arch_25_construct_triangle_sss_three_sides(rng: random.Random) -> Dict[str, 
             {"step": f"State perimeter formula: Perimeter = a + b + c", "marks": 1},
             {"step": f"Calculate: {a} + {b} + {c} = {perimeter} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"State perimeter formula: Perimeter = a + b + c", "marks": 1},
+            {"step": f"Calculate: {a} + {b} + {c} = {perimeter} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(perimeter)}",
         "hints": [
             "The perimeter is the sum of the lengths of all three sides.",
-            f"Add: ${a} + {b} + {c} = {perimeter}\\text{{ cm}}$.",
+            'Recall the governing rule, relationship, or classification for construct triangle sss three sides and write out the setup step.',
             f"Perimeter $= {perimeter}\\text{{ cm}}$.",
         ],
         "misconception_tags": ["triangle_perimeter_sum_error", "sss_construction_properties"],

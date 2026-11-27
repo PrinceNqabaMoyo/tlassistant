@@ -1,5 +1,5 @@
 """Grade 10 Mathematics — Term 3: Statistics Archetypes 26 to 50.
-100% aligned with South African CAPS Curriculum (Grade 10 Mathematics: Statistics).
+100% aligned with South African South African National Curriculum Standards (Grade 10 Mathematics: Statistics).
 Covers:
 - Box-and-whisker diagrams (reading 5-number summary, percentages, IQR, range)
 - Skewness analysis (symmetrical, positively skewed, negatively skewed)
@@ -81,7 +81,7 @@ def _make_box_plot_svg(
 
     ticks_str = "\n    ".join(ticks_svg)
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 135" width="100%" height="auto" style="background:#FFFFFF; font-family:sans-serif;">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 135" width="100%" style="background:#FFFFFF; font-family:sans-serif;">
     <text x="260" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A202C">{title}</text>
     <!-- Number line axis -->
     <line x1="50" y1="95" x2="470" y2="95" stroke="#2D3748" stroke-width="2"/>
@@ -139,7 +139,7 @@ def _make_parallel_box_plot_svg(
     # Plot B (y centered at 115)
     xb_min, xb_q1, xb_med, xb_q3, xb_max = tx(stats_b["min"]), tx(stats_b["q1"]), tx(stats_b["med"]), tx(stats_b["q3"]), tx(stats_b["max"])
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 205" width="100%" height="auto" style="background:#FFFFFF; font-family:sans-serif;">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 205" width="100%" style="background:#FFFFFF; font-family:sans-serif;">
     <text x="260" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A202C">Comparison of Distributions</text>
     <!-- Axis -->
     <line x1="80" y1="165" x2="475" y2="165" stroke="#2D3748" stroke-width="2"/>
@@ -205,7 +205,7 @@ def _make_histogram_svg(bins: List[Tuple[int, int]], freqs: List[int], title: st
     tx_str = "\n    ".join(ticks_x)
     ty_str = "\n    ".join(ticks_y)
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 215" width="100%" height="auto" style="background:#FFFFFF; font-family:sans-serif;">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 215" width="100%" style="background:#FFFFFF; font-family:sans-serif;">
     <text x="260" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A202C">{title}</text>
     <!-- Axes -->
     <line x1="65" y1="170" x2="480" y2="170" stroke="#2D3748" stroke-width="2"/>
@@ -264,7 +264,7 @@ def _make_frequency_polygon_svg(midpoints: List[float], freqs: List[int], title:
     tx_str = "\n    ".join(ticks_x)
     ty_str = "\n    ".join(ticks_y)
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 215" width="100%" height="auto" style="background:#FFFFFF; font-family:sans-serif;">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 215" width="100%" style="background:#FFFFFF; font-family:sans-serif;">
     <text x="260" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A202C">{title}</text>
     <!-- Axes -->
     <line x1="65" y1="170" x2="480" y2="170" stroke="#2D3748" stroke-width="2"/>

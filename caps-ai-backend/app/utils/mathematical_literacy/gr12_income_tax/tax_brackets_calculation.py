@@ -68,8 +68,8 @@ def gen_subskill_09(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans}."
     )
     t1 = "Locate the given income between the minimum and maximum boundaries of each tax bracket."
-    t2 = f"{_fmt_curr(taxable)} falls inside {bracket_desc}."
-    t3 = f"The correct bracket is: {correct_ans}."
+    t2 = f"Compare the taxable income against the lower and upper bounds of each SARS tax bracket."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_09", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -96,8 +96,8 @@ def gen_subskill_10(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: Tax before rebates = {correct_ans}"
     )
     t1 = "Multiply the taxable income by 18% (or 0,18)."
-    t2 = f"{_fmt_curr(taxable)} × 0,18."
-    t3 = f"Tax before rebates = {correct_ans}."
+    t2 = f"Compute {_fmt_curr(taxable)} × 0,18 carefully and verify the final units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_10", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -130,8 +130,8 @@ def gen_subskill_11(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Add base tax [1 Mark]: R 28 800 + {_fmt_curr(rate * excess)} = {correct_ans}"
     )
     t1 = "Subtract R 160 000 from the taxable income, multiply by 25%, and add R 28 800."
-    t2 = f"Excess = {_fmt_curr(excess)}; 25% = {_fmt_curr(rate * excess)}; Base = R 28 800."
-    t3 = f"Total = {correct_ans}."
+    t2 = f"Evaluate Excess = {_fmt_curr(excess)}; 25% = {_fmt_curr(rate * excess)}; Base carefully and check the units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_11", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -164,8 +164,8 @@ def gen_subskill_12(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Add base tax [1 Mark]: R 51 300 + {_fmt_curr(rate * excess)} = {correct_ans}"
     )
     t1 = "Subtract R 250 000, multiply the difference by 30%, and add R 51 300."
-    t2 = f"Excess = {_fmt_curr(excess)}; 30% = {_fmt_curr(rate * excess)}."
-    t3 = f"Total tax before rebate = {correct_ans}."
+    t2 = f"Evaluate Excess = {_fmt_curr(excess)}; 30% carefully and check the units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_12", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -198,8 +198,8 @@ def gen_subskill_13(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Total [1 Mark]: R 80 100 + {_fmt_curr(rate * excess)} = {correct_ans}"
     )
     t1 = "Subtract R 346 000, multiply by 35% (0,35), and add R 80 100."
-    t2 = f"Excess = {_fmt_curr(excess)}; 35% of excess = {_fmt_curr(rate * excess)}."
-    t3 = f"Total = {correct_ans}."
+    t2 = f"Evaluate Excess = {_fmt_curr(excess)}; 35% of excess carefully and check the units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_13", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -232,8 +232,8 @@ def gen_subskill_14(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Total [1 Mark]: R 128 400 + {_fmt_curr(rate * excess)} = {correct_ans}"
     )
     t1 = "Subtract R 484 000, multiply by 0,38, and add R 128 400."
-    t2 = f"Excess = {_fmt_curr(excess)}; 38% = {_fmt_curr(rate * excess)}."
-    t3 = f"Total = {correct_ans}."
+    t2 = f"Evaluate Excess = {_fmt_curr(excess)}; 38% carefully and check the units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_14", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
@@ -266,8 +266,8 @@ def gen_subskill_15(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Total [1 Mark]: R 178 940 + {_fmt_curr(rate * excess)} = {correct_ans}"
     )
     t1 = "Subtract R 617 000, multiply by 40% (0,40), and add R 178 940."
-    t2 = f"Excess = {_fmt_curr(excess)}; 40% = {_fmt_curr(rate * excess)}."
-    t3 = f"Total = {correct_ans}."
+    t2 = f"Evaluate Excess = {_fmt_curr(excess)}; 40% carefully and check the units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_15", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
@@ -302,7 +302,7 @@ def gen_subskill_16(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "In a progressive tax system, earlier slices of income are taxed at lower rates."
     t2 = "The fixed base is the sum of maximum taxes payable on all lower brackets."
-    t3 = f"Correct explanation: {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_16", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"

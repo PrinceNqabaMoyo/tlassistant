@@ -998,7 +998,7 @@ def arch_49_ac_circuit_ohms_law_voltage_current(r: random.Random) -> Dict[str, A
         },
         "hints": {
             "1_nudge": "In polar form, multiply the magnitudes ($|V| = |I| \\times |Z|$) and add the phase angles ($\\theta_V = \\theta_I + \\phi$).",
-            "2_concept": "$V = ({i_mag} \\times {z_mag})\\operatorname{cis}({theta_i}^\\circ + {phi_z}^\\circ)$.",
+            "2_concept": f"$V = ({i_mag} \\times {z_mag})\\operatorname{{cis}}({theta_i}^\\circ + {phi_z}^\\circ)$.",
             "3_breakdown": f"$V = {v_mag}\\operatorname{{cis}}({theta_v}^\\circ)\\text{{ V}}$.",
         },
         "misconception_tags": ["multiplied_angles_instead_of_adding", "divided_voltage_by_impedance_for_v"],

@@ -67,6 +67,10 @@ def _build_options(
             o_clean = opt.strip()
             if o_clean and o_clean != cleaned:
                 distractors.add(o_clean)
+        if len(distractors) >= 3:
+            final_opts = [cleaned] + list(distractors)[:3]
+            r.shuffle(final_opts)
+            return final_opts, final_opts.index(cleaned)
 
     # 1. Currency pattern (Rands)
     curr_match = re.search(r"(-?)\s*R\s*([\d\s]+(?:[.,]\d+)?)", cleaned)

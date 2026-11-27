@@ -336,7 +336,7 @@ def arch_01_debtors_ledger_vs_general_ledger_purpose(rng: random.Random, mode: s
         hints={
             "tier_1": "Think of individual customer detail versus one combined summary control account.",
             "tier_2": "Debtors Ledger = individual accounts (daily); Debtors Control = General Ledger summary (monthly).",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["confusing_debtors_ledger_and_debtors_control"],
     )
@@ -372,7 +372,7 @@ def arch_02_debtors_ledger_3col_column_rules_dr_cr_balance(rng: random.Random, m
         hints={
             "tier_1": "Remember the accounting classification of Debtors (Assets vs Liabilities).",
             "tier_2": "Assets carry Debit (+) to increase and Credit (-) to decrease.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["reversing_debit_and_credit_in_debtors_ledger"],
     )
@@ -416,7 +416,7 @@ def arch_03_debtors_ledger_source_mapping_dj_daj_crj_table(rng: random.Random, m
         hints={
             "tier_1": "Credit sales increase debt (Debit +); returns & payments reduce debt (Credit -).",
             "tier_2": "Pair DJ->Invoice->Debit(+), DAJ->Credit Note->Credit(-), CRJ->Receipt->Credit(-).",
-            "tier_3": "; ".join(f"{a}: {b} | {c} | {d}" for a, b, c, d in rows_spec),
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.".join(f"{a}: {b} | {c} | {d}" for a, b, c, d in rows_spec),
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{r[0]} mapped cleanly", "marks": 2, "editable": True}
@@ -460,7 +460,7 @@ def arch_04_account_rendered_balance_bd_meaning(rng: random.Random, mode: str = 
         hints={
             "tier_1": "Notice it sits only in the Balance column on Day 1.",
             "tier_2": "`b/d` means brought down from the previous month's closing statement.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["treating_opening_balance_as_new_credit_sale"],
     )
@@ -518,7 +518,7 @@ def arch_05_debtors_ledger_single_credit_sale_row_table(rng: random.Random, mode
         hints={
             "tier_1": "Invoices from the DJ go into Debit (+) and ADD to the running balance.",
             "tier_2": f"Details: Invoice {inv}; Fol: DJ; Debit: {sale}; Balance: {open_bal} + {sale}.",
-            "tier_3": f"New running balance = {new_bal}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Day {day}, Invoice {inv}, Fol DJ", "marks": 1, "editable": True},
@@ -581,7 +581,7 @@ def arch_06_debtors_ledger_single_credit_note_row_table(rng: random.Random, mode
         hints={
             "tier_1": "Credit Notes reduce what a debtor owes, so they enter Credit (-).",
             "tier_2": f"Details: Credit Note {cn}; Fol: DAJ; Credit: {ret}; Subtract from {bal1}.",
-            "tier_3": f"New Balance = {bal1} - {ret} = {bal2}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Credit Note {cn}, Fol DAJ", "marks": 1, "editable": True},
@@ -642,7 +642,7 @@ def arch_07_debtors_ledger_single_receipt_row_table(rng: random.Random, mode: st
         hints={
             "tier_1": "When a debtor pays cash/EFT, their debt goes down -> Credit (-) column.",
             "tier_2": f"Details: Receipt {rec}; Fol: CRJ; Credit: {paid}.",
-            "tier_3": f"Closing Balance = {bal1} - {paid} = {bal2}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Receipt {rec}, Fol CRJ, Cr {paid}", "marks": 2, "editable": True},
@@ -719,7 +719,7 @@ def arch_08_debtors_ledger_full_account_d1_table(rng: random.Random, mode: str =
         hints={
             "tier_1": "Debits (+) increase debtor debt; Credits (-) reduce debtor debt.",
             "tier_2": f"DJ Inv {inv_no} -> Dr {sale}; DAJ CN {cn_no} -> Cr {ret}; CRJ Rec {rec_no} -> Cr {rec}.",
-            "tier_3": f"Running balances: {open_bal} -> {b2} -> {b3} -> {b4}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Day 10 Invoice {inv_no} (DJ) Dr {sale}, Bal {b2}", "marks": 5, "editable": True},
@@ -786,7 +786,7 @@ def arch_09_debtors_ledger_settlement_first_of_month_pattern(rng: random.Random,
         hints={
             "tier_1": "When a debtor settles the previous month's account on the 1st, Credit the entire b/d balance to bring Balance to 0.",
             "tier_2": f"Row 2 credits {open_bal} -> Bal 0; Row 3 debits {inv1} -> Bal {b_final}.",
-            "tier_3": f"Balances: {open_bal} -> 0 -> {b_final}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Day 1 Receipt {rec_no} CRJ Cr {open_bal}, Bal 0", "marks": 3, "editable": True},
@@ -854,8 +854,8 @@ def arch_10_debtors_ledger_settlement_in_full_up_to_date_table(rng: random.Rando
         marks=8,
         hints={
             "tier_1": "First update the running balance after BOTH invoices, then pay that entire up-to-date total on Day 24.",
-            "tier_2": f"Day 15 Balance = {open_bal} + {s1} + {s2} = {b3}.",
-            "tier_3": f"Receipt {rec_no} credits {b3}, leaving Balance 0.",
+            "tier_2": f"Evaluate Evaluate Day 15 Balance carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Day 6 & Day 15 DJ debits bringing balance to {b3}", "marks": 4, "editable": True},
@@ -922,8 +922,8 @@ def arch_11_debtors_ledger_part_settlement_with_allowance_table(rng: random.Rand
         marks=6,
         hints={
             "tier_1": "Track the folio carefully: CRJ & DAJ enter Credit (-); DJ enters Debit (+).",
-            "tier_2": f"Day 4: {b0}-{paid1}={b1}; Day 12: +{inv1}={b2}; Day 19: -{ret1}={b3}.",
-            "tier_3": f"Closing Balance = {b3}.",
+            "tier_2": f"Evaluate Evaluate Day 4: {b0}-{paid1}={b1}; Day 12: +{inv1} carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Day 4 Cr {paid1} -> Bal {b1}", "marks": 2, "editable": True},
@@ -989,8 +989,8 @@ def arch_12_debtors_ledger_reverse_to_dj_table(rng: random.Random, mode: str = "
         marks=9,
         hints={
             "tier_1": "Extract ONLY Invoice (DJ) rows from all debtor accounts, sort by date, and compute Cost of Sales.",
-            "tier_2": f"Ignore Day 08 Receipt 655 (CRJ). Order Days 3, 11, 20; CoS = SP × 100/{100 + markup}.",
-            "tier_3": f"Inv {inv0}: {sp1}/{cp1}; Inv {inv0+1}: {sp2}/{cp2}; Inv {inv0+2}: {sp3}/{cp3}.",
+            "tier_2": f"Evaluate Ignore Day 08 Receipt 655 (CRJ). Order Days 3, 11, 20; CoS carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Excludes CRJ receipt & sorts Days 3, 11, 20", "marks": 3, "editable": True},
@@ -1032,7 +1032,7 @@ def arch_13_debtors_ledger_find_missing_transaction_amount_calc(rng: random.Rand
         hints={
             "tier_1": "When a receipt lowers the balance, Credit (-) equals Previous Balance minus New Balance.",
             "tier_2": f"Calculate {b0} - {b_after}.",
-            "tier_3": f"Missing receipt amount = {paid}.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Missing Credit = {paid}", "marks": 2, "editable": True},
@@ -1075,8 +1075,8 @@ def arch_14_debtors_ledger_folio_and_date_ordering_error_fix(rng: random.Random,
         ),
         hints={
             "tier_1": "Cash paid by a debtor lowers their debt, not increases it.",
-            "tier_2": f"Credit {fmt_r(amt)} instead of Debiting it: {b0} - {amt} = {right_bal}.",
-            "tier_3": correct,
+            "tier_2": f"Evaluate Credit {fmt_r(amt)} instead of Debiting it: {b0} - {amt} carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["putting_receipts_on_debit_side_of_debtors_ledger"],
     )
@@ -1136,8 +1136,8 @@ def arch_15_debtors_list_compile_from_3_accounts_table(rng: random.Random, mode:
         marks=4,
         hints={
             "tier_1": "List each debtor's closing balance and sum them to match Debtors Control (B6).",
-            "tier_2": f"Total = {b1} + {b2} + {b3}.",
-            "tier_3": f"Debtors Control Total = {tot}.",
+            "tier_2": "Combine the given amounts carefully and verify the final Rand value.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Individual debtor balances entered", "marks": 3, "editable": True},
@@ -1185,8 +1185,8 @@ def arch_16_debtors_list_missing_debtor_opening_balance_calc(rng: random.Random,
         marks=3,
         hints={
             "tier_1": "The Debtors Control total equals the sum of ALL individual Debtors Ledger balances.",
-            "tier_2": f"Sum D2 + D3 + D4 = {b2 + b3 + b4}, then subtract from {tot}.",
-            "tier_3": f"{debtors[0][0]} (D1) = {b1}.",
+            "tier_2": f"Evaluate Sum D2 + D3 + D4 carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Sums known debtors = {b2 + b3 + b4}", "marks": 1, "editable": True},
@@ -1226,7 +1226,7 @@ def arch_17_reconcile_debtors_list_to_debtors_control_rule(rng: random.Random, m
         hints={
             "tier_1": "Both records summarise the exact same credit-sales, returns, and receipts data.",
             "tier_2": "Daily individual postings (DL) must add up to monthly column-total postings (Debtors Control).",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["not_understanding_control_account_reconciliation"],
     )
@@ -1266,7 +1266,7 @@ def arch_18_diagnose_debtors_list_vs_control_discrepancy_calc(rng: random.Random
         hints={
             "tier_1": f"Find the exact difference: {fmt_r(ctrl_tot)} - {fmt_r(list_tot)} = {fmt_r(omitted_inv)}.",
             "tier_2": "If the Debtors List is LOWER by that amount, an invoice debit to a customer's DL was missed (or a receipt doubled).",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["misdiagnosing_control_vs_list_variance"],
     )
@@ -1309,7 +1309,7 @@ def arch_19_general_ledger_classification_debtors_accounts(rng: random.Random, m
         hints={
             "tier_1": "B accounts belong in Balance Sheet (Assets/OE/Liabilities); N accounts belong in Nominal (Income/Expenses).",
             "tier_2": "Expenses & Assets increase on Debit; Income increases on Credit (Debtors Allowance is contra-income -> Debit).",
-            "tier_3": "; ".join(f"{a} -> {b} | {c} | {d}" for a, b, c, d in picked),
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.".join(f"{a} -> {b} | {c} | {d}" for a, b, c, d in picked),
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{c[0]} classified completely", "marks": 2, "editable": True}
@@ -1350,7 +1350,7 @@ def arch_20_posting_dj_selling_price_double_entry_rule(rng: random.Random, mode:
         hints={
             "tier_1": "No cash enters Bank during a credit sale; Debtors owe the business instead.",
             "tier_2": "Debtor asset goes up (Dr Debtors Control); Income goes up (Cr Sales).",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["debiting_bank_instead_of_debtors_control_for_dj"],
     )
@@ -1386,7 +1386,7 @@ def arch_21_posting_dj_cost_price_double_entry_rule(rng: random.Random, mode: st
         hints={
             "tier_1": "Which asset drops when goods are handed to credit customers, and which expense records that cost?",
             "tier_2": "Cost of Sales (Expense) = Debit; Trading Stock (Asset) = Credit.",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["reversing_cost_of_sales_and_trading_stock"],
     )
@@ -1422,7 +1422,7 @@ def arch_22_posting_crj_debtors_receipts_double_entry_rule(rng: random.Random, m
         hints={
             "tier_1": "Cash paid by debtors reduces what they owe and increases Bank.",
             "tier_2": "Debit Bank (inside Total Receipts); Credit Debtors Control (Details: Bank).",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["debiting_debtors_control_on_cash_collection"],
     )
@@ -1461,7 +1461,7 @@ def arch_23_posting_daj_selling_and_cost_price_double_entry_rule(rng: random.Ran
         hints={
             "tier_1": "DAJ reverses the exact double entries made when the goods were sold in the DJ.",
             "tier_2": "Debtors Allowance (Dr) vs Debtors Control (Cr); Trading Stock (Dr) vs Cost of Sales (Cr).",
-            "tier_3": correct,
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         misconception_tags=["posting_daj_with_same_sides_as_dj"],
     )
@@ -1529,8 +1529,8 @@ def arch_24_complete_debtors_control_t_account_table(rng: random.Random, mode: s
         marks=10,
         hints={
             "tier_1": "Balance b/d and Sales (DJ) enter Debit; Bank (CRJ) and Debtors allowance (DAJ) enter Credit.",
-            "tier_2": f"Dr total = {open_bal} + {dj_sales} = {tot_dr}; subtract {crj_bank} + {daj_ret} for c/d.",
-            "tier_3": f"Balance c/d and next-month b/d = {cd_bal}.",
+            "tier_2": f"Evaluate Evaluate Dr total carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Dr Sales (DJ) {dj_sales}", "marks": 2, "editable": True},
@@ -1608,8 +1608,8 @@ def arch_25_reconstruct_debtors_control_from_3_debtors_ledgers_table(rng: random
         marks=10,
         hints={
             "tier_1": "Sum all opening balances for b/d, all DJ invoices for Sales, and all CRJ receipts for Bank.",
-            "tier_2": f"Opening={tot_open}; Sales={tot_sales}; Bank={tot_bank}.",
-            "tier_3": f"Total={tot_dr}; Closing Balance={closing}.",
+            "tier_2": f"Evaluate Evaluate Opening={tot_open}; Sales carefully and verify the Rand amount.",
+            "tier_3": "Post credit sales and receipts to the Debtors Journal (DJ), Debtors Allowances Journal (DAJ), and Debtors Ledger.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Totals b/d ({tot_open}), Sales ({tot_sales}), Bank ({tot_bank})", "marks": 6, "editable": True},

@@ -960,7 +960,7 @@ def _b38_power_lifting_mass_at_constant_speed(r: random.Random) -> Dict[str, Any
     }
 
     hints = {
-        "tier_1": "At constant velocity, $F_{\\text{cable}} = mg = ({mass_kg})(9{{,}}8)\\text{{ N}}$.",
+        "tier_1": "At constant velocity, $F_{\\text{cable}} = mg = ({mass_kg})(9{,}8)\\text{ N}$.",
         "tier_2": "Calculate $v = h / \\Delta t$. Power is either $W/\\Delta t$ or $F v$. Both yield the same result.",
         "tier_3": f"$v = {_fmt_sa(v_const, 2)}\\text{{ m/s}}$ and $P = {_fmt_sa(power_w, 2)}\\text{{ W}} = {_fmt_sa(power_kw, 2)}\\text{{ kW}}$.",
     }

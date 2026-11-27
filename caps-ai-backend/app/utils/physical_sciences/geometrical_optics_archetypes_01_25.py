@@ -3,7 +3,7 @@ Focus: Reflection, Refraction, Snell's Law, Critical Angles, Total Internal Refl
 
 Complies strictly with the 6-Pillar Generator Contract:
 - Seed-deterministic via random.Random(seed)
-- South African comma decimal convention ({{,}})
+- South African comma decimal convention ({,})
 - Zero curriculum trademarks (CAPS/IEB/DBE/NSC)
 - Valid DiagramRenderer inline_svg specifications with dynamic seed variation
 - Teacher-editable marking schema with [M] and [A] marks
@@ -558,7 +558,7 @@ def builder_08_snells_law_solve_refractive_index_of_unknown_medium(rng: random.R
         "hints": {
             "tier_1": "$n_2 = (n_1 \\sin \\theta_1) / \\sin \\theta_2$.",
             "tier_2": f"Substitute: $\\sin({theta1}^\\circ) / \\sin({_fmt_sa(theta2)}^\\circ)$.",
-            "tier_3": f"$n_2 = {_fmt_sa(calc_n)}$.",
+            "tier_3": "Evaluate n1 * sin(theta_1) / sin(theta_2) and express the dimensionless refractive index n2.",
         },
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "misconception_tags": ["ratio_dimensionless_misconception", "snell_index_calculation_error"],

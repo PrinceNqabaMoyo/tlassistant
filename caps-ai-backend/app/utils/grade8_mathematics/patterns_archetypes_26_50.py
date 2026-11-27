@@ -53,6 +53,11 @@ def arch_26_verify_whether_number_belongs_to_linear_sequence(rng: random.Random)
             f"Evaluate position n: {reason} (1 mark)",
             f"State conclusion: {ans} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Set up T_n = {d}n + {c} = {test_val} (1 mark)",
+            f"Evaluate position n: {reason} (1 mark)",
+            f"State conclusion: {ans} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Write the general formula: $T_n = {d}n + {c}$.",
             f"Set ${d}n + {c} = {test_val}$ and solve for $n$.",
@@ -88,6 +93,10 @@ def arch_27_matchstick_squares_in_row_diagram_formula(rng: random.Random) -> Dic
             "Derive general rule M = 3n + 1 (2 marks)",
             f"Substitute n = {n_target}: M = 3({n_target}) + 1 = {ans_matches} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Derive general rule M = 3n + 1 (2 marks)",
+            f"Substitute n = {n_target}: M = 3({n_target}) + 1 = {ans_matches} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_matches)}",
         "hints": [
             "Notice that adding each new square adds 3 additional matches.",
             "The rule is $M = 3n + 1$.",
@@ -123,6 +132,10 @@ def arch_28_matchstick_triangles_in_row_diagram_formula(rng: random.Random) -> D
             "Derive formula M = 2n + 1 (1 mark)",
             f"Calculate M = 2({n_target}) + 1 = {ans_matches} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Derive formula M = 2n + 1 (1 mark)",
+            f"Calculate M = 2({n_target}) + 1 = {ans_matches} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_matches)}",
         "hints": [
             "First triangle takes 3 matches; every additional triangle shares 1 side and takes only 2 matches.",
             "Formula: $M = 2n + 1$.",
@@ -159,6 +172,11 @@ def arch_29_matchstick_hexagons_in_row_diagram_formula(rng: random.Random) -> Di
             "Derive formula M = 5n + 1 (1 mark)",
             f"Calculate M for n = {n_target}: 5({n_target}) + 1 = {ans_matches} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify constant difference d = 5 (1 mark)",
+            "Derive formula M = 5n + 1 (1 mark)",
+            f"Calculate M for n = {n_target}: 5({n_target}) + 1 = {ans_matches} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_matches)}",
         "hints": [
             "The difference between stages is $11 - 6 = 5$.",
             "General term $M = 5n + 1$.",
@@ -195,6 +213,10 @@ def arch_30_matchstick_fences_or_posts_diagram_formula(rng: random.Random) -> Di
             "Derive linear rule P = 4n + 1 (2 marks)",
             f"Calculate poles for n = {n_sections}: 4({n_sections}) + 1 = {ans_rails} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Derive linear rule P = 4n + 1 (2 marks)",
+            f"Calculate poles for n = {n_sections}: 4({n_sections}) + 1 = {ans_rails} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_rails)}",
         "hints": [
             "Observe the difference between consecutive sections: $9 - 5 = 4$.",
             "Rule: $P = 4n + 1$.",
@@ -230,9 +252,13 @@ def arch_31_dot_pattern_triangular_arrangement_diagram(rng: random.Random) -> Di
             "Recognize triangular numbers progression (+2, +3, +4, +5...) (1 mark)",
             f"Calculate Stage {stage_target} dots = {ans_dots} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Recognize triangular numbers progression (+2, +3, +4, +5...) (1 mark)",
+            f"Calculate Stage {stage_target} dots = {ans_dots} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_dots)}",
         "hints": [
-            "Stage 1 = 1",
-            "Stage 2 = 1 + 2 = 3",
+            'Focus on the core quantities and terms linked to dot pattern triangular arrangement diagram within Patterns.',
+            'Recall the governing rule, relationship, or classification for dot pattern triangular arrangement diagram and write out the setup step.',
             "Stage 3 = 1 + 2 + 3 = 6",
             f"Stage {stage_target} is the sum of integers from 1 up to {stage_target}: $\\frac{{{stage_target} \\times ({stage_target} + 1)}}{{2}} = {ans_dots}$.",
         ],
@@ -266,6 +292,10 @@ def arch_32_dot_pattern_square_grid_diagram(rng: random.Random) -> Dict[str, Any
             "Identify general rule D_n = n^2 (1 mark)",
             f"Evaluate for n = {stage_target}: {stage_target}^2 = {ans_dots} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify general rule D_n = n^2 (1 mark)",
+            f"Evaluate for n = {stage_target}: {stage_target}^2 = {ans_dots} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_dots)}",
         "hints": [
             "Each stage forms a square array of $n \\times n$ dots.",
             "The formula is $D = n^2$.",
@@ -302,6 +332,11 @@ def arch_33_dot_pattern_l_shape_diagram(rng: random.Random) -> Dict[str, Any]:
             f"Deduce general rule D = 2n - 1 (1 mark)",
             f"Evaluate Stage {stage_target}: 2({stage_target}) - 1 = {ans_dots} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify odd number sequence with common difference d = 2 (1 mark)",
+            f"Deduce general rule D = 2n - 1 (1 mark)",
+            f"Evaluate Stage {stage_target}: 2({stage_target}) - 1 = {ans_dots} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_dots)}",
         "hints": [
             "The pattern forms consecutive odd numbers: 1, 3, 5, 7...",
             "Formula: $T_n = 2n - 1$.",
@@ -337,6 +372,10 @@ def arch_34_dot_pattern_cross_plus_diagram(rng: random.Random) -> Dict[str, Any]
             "Derive general formula D = 4n + 1 (1 mark)",
             f"Compute dots for n = {stage_target}: 4({stage_target}) + 1 = {ans_dots} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Derive general formula D = 4n + 1 (1 mark)",
+            f"Compute dots for n = {stage_target}: 4({stage_target}) + 1 = {ans_dots} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_dots)}",
         "hints": [
             "Notice that each branch grows by 1 dot per stage in 4 directions.",
             "Formula: $D = 4n + 1$.",
@@ -373,6 +412,11 @@ def arch_35_tile_pattern_border_around_square_diagram(rng: random.Random) -> Dic
             "Derive rule B = 4n + 4 (1 mark)",
             f"Substitute n = {n_size}: 4({n_size}) + 4 = {ans_border} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify common difference d = 4 (1 mark)",
+            "Derive rule B = 4n + 4 (1 mark)",
+            f"Substitute n = {n_size}: 4({n_size}) + 4 = {ans_border} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_border)}",
         "hints": [
             "Subtract consecutive tile counts: $12 - 8 = 4$.",
             "Rule: $B = 4n + 4$ (4 sides of length $n$ plus 4 corner tiles).",
@@ -408,6 +452,10 @@ def arch_36_tile_pattern_two_color_ratio_progression(rng: random.Random) -> Dict
             f"Recognize blue tiles rule T_n = {blue_rate}n (1 mark)",
             f"Calculate for n = {n_stage}: {blue_rate}({n_stage}) = {ans_blue} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Recognize blue tiles rule T_n = {blue_rate}n (1 mark)",
+            f"Calculate for n = {n_stage}: {blue_rate}({n_stage}) = {ans_blue} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_blue)}",
         "hints": [
             f"The blue tiles increase by {blue_rate} in each design.",
             f"The rule for blue tiles is $B = {blue_rate}n$.",
@@ -443,6 +491,10 @@ def arch_37_perimeter_of_joined_unit_squares_in_row_diagram(rng: random.Random) 
             "Derive perimeter formula P = 2n + 2 (2 marks)",
             f"Compute P for n = {n_squares}: 2({n_squares}) + 2 = {ans_p} cm (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Derive perimeter formula P = 2n + 2 (2 marks)",
+            f"Compute P for n = {n_squares}: 2({n_squares}) + 2 = {ans_p} cm (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_p)}",
         "hints": [
             "Each new square adds 2 units to the outer perimeter (top and bottom), while the 2 ends stay 1 unit each.",
             "Formula: $P = 2n + 2$.",
@@ -479,6 +531,11 @@ def arch_38_perimeter_of_joined_equilateral_triangles_diagram(rng: random.Random
             "Derive general term P = n + 2 (1 mark)",
             f"Evaluate for n = {n_triangles}: {n_triangles} + 2 = {ans_p} cm (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify progression with constant difference d = 1 (1 mark)",
+            "Derive general term P = n + 2 (1 mark)",
+            f"Evaluate for n = {n_triangles}: {n_triangles} + 2 = {ans_p} cm (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_p)}",
         "hints": [
             "Each additional triangle adds 1 unit of exposed perimeter.",
             "Formula: $P = n + 2$.",
@@ -514,6 +571,10 @@ def arch_39_matchstick_count_for_specific_large_figure_number(rng: random.Random
             f"Substitute n = {stage} into M = {d}n + {c} (1 mark)",
             f"Compute M = {d}({stage}) + {c} = {ans_matches} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute n = {stage} into M = {d}n + {c} (1 mark)",
+            f"Compute M = {d}({stage}) + {c} = {ans_matches} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_matches)}",
         "hints": [
             f"Replace $n$ with {stage} in the formula.",
             f"$M = {d} \\times {stage} + {c}$.",
@@ -547,6 +608,10 @@ def arch_40_figure_number_from_total_matchsticks_budget(rng: random.Random) -> D
             f"Set up equation {d}n + {c} = {total_m} (1 mark)",
             f"Solve for n: {d}n = {total_m - c} => n = {n_stage} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Set up equation {d}n + {c} = {total_m} (1 mark)",
+            f"Solve for n: {d}n = {total_m - c} => n = {n_stage} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(n_stage)}",
         "hints": [
             f"Set the formula equal to {total_m}: ${d}n + {c} = {total_m}$.",
             f"Subtract {c}: ${d}n = {total_m - c}$.",
@@ -580,6 +645,10 @@ def arch_41_parking_fee_or_taxi_fare_linear_pattern_context(rng: random.Random) 
             f"Set up linear cost formula C = {hourly}h + {fixed} (1 mark)",
             f"Substitute h = {hours}: C = {hourly}({hours}) + {fixed} = {total_cost} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Set up linear cost formula C = {hourly}h + {fixed} (1 mark)",
+            f"Substitute h = {hours}: C = {hourly}({hours}) + {fixed} = {total_cost} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R{total_cost}"}",
         "hints": [
             f"The cost increases by R{hourly} per hour from a base fee of R{fixed}.",
             f"Multiply {hourly} by {hours} hours: R{hourly * hours}.",
@@ -613,6 +682,10 @@ def arch_42_cellphone_call_cost_fixed_plus_per_minute_pattern(rng: random.Random
             f"Compute call charges: {mins} * {rate_str} = R{int(rate_pm * mins)} (1 mark)",
             f"Add subscription: R{base_sub} + R{int(rate_pm * mins)} = R{int(total)} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Compute call charges: {mins} * {rate_str} = R{int(rate_pm * mins)} (1 mark)",
+            f"Add subscription: R{base_sub} + R{int(rate_pm * mins)} = R{int(total)} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R{int(total) if total.is_integer() else total}"}",
         "hints": [
             f"Call cost = ${mins} \\times \\text{{R}}{rate_str} = \\text{{R}}{int(rate_pm * mins)}$.",
             f"Add base fee: $\\text{{R}}{base_sub} + \\text{{R}}{int(rate_pm * mins)} = \\text{{R}}{int(total)}$.",
@@ -644,6 +717,10 @@ def arch_43_water_tank_draining_or_filling_rate_pattern(rng: random.Random) -> D
             f"Calculate volume drained: {drain_rate} * {hours} = {drain_rate * hours} L (1 mark)",
             f"Calculate remaining volume: {initial} - {drain_rate * hours} = {remaining} L (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate volume drained: {drain_rate} * {hours} = {drain_rate * hours} L (1 mark)",
+            f"Calculate remaining volume: {initial} - {drain_rate * hours} = {remaining} L (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(remaining)}",
         "hints": [
             f"Formula: $V = {initial} - {drain_rate}t$.",
             f"Water drained in {hours} hours = ${drain_rate} \\times {hours} = {drain_rate * hours}\\text{{ L}}$.",
@@ -676,6 +753,10 @@ def arch_44_savings_account_constant_weekly_deposit_pattern(rng: random.Random) 
             f"Calculate total weekly deposits: {weekly} * {weeks} = R{weekly * weeks} (1 mark)",
             f"Add opening balance: R{initial} + R{weekly * weeks} = R{total_savings} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate total weekly deposits: {weekly} * {weeks} = R{weekly * weeks} (1 mark)",
+            f"Add opening balance: R{initial} + R{weekly * weeks} = R{total_savings} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R{total_savings}"}",
         "hints": [
             f"Weekly savings = ${weekly} \\times {weeks} = \\text{{R}}{weekly * weeks}$.",
             f"Total = $\\text{{R}}{initial} + \\text{{R}}{weekly * weeks} = \\text{{R}}{total_savings}$.",
@@ -718,6 +799,10 @@ def arch_45_comparing_two_growth_patterns_break_even_stage(rng: random.Random) -
             f"Set up equation {rate_a}n + {base_a} = {rate_b}n + {base_b} (1 mark)",
             f"Solve for n: {diff_rate}n = {base_b - base_a} => n = {n_break} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Set up equation {rate_a}n + {base_a} = {rate_b}n + {base_b} (1 mark)",
+            f"Solve for n: {diff_rate}n = {base_b - base_a} => n = {n_break} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(n_break)}",
         "hints": [
             f"Set the two costs equal: ${rate_a}n + {base_a} = {rate_b}n + {base_b}$.",
             f"Subtract ${rate_b}n$ from both sides: ${diff_rate}n + {base_a} = {base_b}$.",
@@ -751,6 +836,10 @@ def arch_46_geometric_sequence_general_term_powers_of_two(rng: random.Random) ->
             "Identify repeated multiplication by 2 (1 mark)",
             "State general term T_n = 2^n (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify repeated multiplication by 2 (1 mark)",
+            "State general term T_n = 2^n (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_formula}",
         "hints": [
             "Notice $T_1 = 2^1 = 2$, $T_2 = 2^2 = 4$, $T_3 = 2^3 = 8$.",
             "The base is 2 and the exponent is the position $n$.",
@@ -784,6 +873,10 @@ def arch_47_geometric_sequence_general_term_powers_of_three(rng: random.Random) 
             "Identify repeated tripling by 3 (1 mark)",
             "State general formula T_n = 3^n (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify repeated tripling by 3 (1 mark)",
+            "State general formula T_n = 3^n (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_formula}",
         "hints": [
             "Observe: $T_1 = 3^1, T_2 = 3^2, T_3 = 3^3, T_4 = 3^4$.",
             "Each term is 3 raised to the power $n$.",
@@ -890,6 +983,10 @@ def arch_50_pattern_representation_translation_table_rule_graph(rng: random.Rand
             f"Substitute x = {x_val} into y = {m}x + {c} (1 mark)",
             f"Compute y = {m}({x_val}) + {c} = {ans_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute x = {x_val} into y = {m}x + {c} (1 mark)",
+            f"Compute y = {m}({x_val}) + {c} = {ans_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_val)}",
         "hints": [
             f"Use the algebraic rule $y = {m}x + {c}$.",
             f"Substitute $x = {x_val}$: $y = {m}({x_val}) + {c}$.",

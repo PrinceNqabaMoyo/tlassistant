@@ -78,9 +78,9 @@ def make_mcq(
         "marks": int(marks),
         "hint_trigger": hint_text,
         "hints": {
-            "tier_1": hint or "Read the question carefully and review all multiple-choice options.",
-            "tier_2": explanation or "Apply the governing CAPS business principle to identify the single correct choice.",
-            "tier_3": f"Core rationale: {explanation}" if explanation else "Eliminate the distractors to select the correct answer.",
+            "tier_1": hint if (hint and len(hint.strip()) >= 15) else "Read the question carefully and identify the key business concept.",
+            "tier_2": "Apply the governing South African business principle or management function to rule out invalid choices.",
+            "tier_3": "Eliminate distractors that confuse unrelated business environments, sectors, or functions.",
         },
         "guidelines": list(guidelines or []),
         "visual_aid_key": visual_aid_key,
@@ -131,7 +131,7 @@ def make_typed(
         "hints": {
             "tier_1": hint or "Focus on the key business concept or definition requested.",
             "tier_2": "Ensure your explanation addresses each required marking point.",
-            "tier_3": f"Sample response direction: {sample_answer}" if sample_answer else "State the concept clearly with relevant business context.",
+            "tier_3": "Structure your written response around the key business principles and practical examples requested.",
         },
         "guidelines": list(guidelines or []),
         "visual_aid_key": visual_aid_key,
@@ -217,7 +217,7 @@ def make_wordbank(
         "hints": {
             "tier_1": hint or "Read the entire sentence and identify the missing business term.",
             "tier_2": "Eliminate terms from the word bank that don't match the grammatical context.",
-            "tier_3": f"Correct concept: {explanation}" if explanation else "Place the exact terminology from the bank.",
+            "tier_3": "Match the sentence context to the exact terminology from the word bank.",
         },
         "guidelines": list(guidelines or []),
         "visual_aid_key": visual_aid_key,
@@ -261,7 +261,7 @@ def make_matching(
         "hints": {
             "tier_1": hint or "Match the most obvious business concept first.",
             "tier_2": "Look for defining keywords connecting Column A to Column B.",
-            "tier_3": f"Matching rationale: {explanation}" if explanation else "Align each descriptor with its exact term.",
+            "tier_3": "Eliminate mismatches by pairing each Column A principle with its exact functional description in Column B.",
         },
         "guidelines": list(guidelines or []),
         "visual_aid_key": visual_aid_key,
@@ -303,8 +303,8 @@ def make_crossword(
         "hint_trigger": hint_text,
         "hints": {
             "tier_1": hint or "Check the letter count of the blank grid slots.",
-            "tier_2": "Read the clue carefully for CAPS business vocabulary terms.",
-            "tier_3": f"Clue answer: {explanation}" if explanation else "Fill the intersecting letters to verify.",
+            "tier_2": "Read the clue carefully for standard business vocabulary terms.",
+            "tier_3": "Cross-check intersecting letters across clues to confirm each business term.",
         },
         "guidelines": list(guidelines or []),
         "visual_aid_key": visual_aid_key,
@@ -366,7 +366,7 @@ def make_essay(
         "hints": {
             "tier_1": hint or "Structure your essay with an Introduction, Body paragraphs, and a Conclusion.",
             "tier_2": "Use clear subheadings for each rubric criterion to maximize marks.",
-            "tier_3": f"Key arguments: {sample_answer[:120]}..." if sample_answer else "Develop full explanatory sentences with practical business examples.",
+            "tier_3": "Develop full explanatory sentences for each subheading supported by practical South African business examples.",
         },
         "guidelines": list(guidelines or [f"Word range: {min_words}–{max_words} words.", "Structure: Introduction, Body, Conclusion."]),
         "visual_aid_key": visual_aid_key,

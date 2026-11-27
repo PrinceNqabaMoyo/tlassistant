@@ -87,6 +87,10 @@ def arch_26_five_number_summary_min_q1_med_q3_max(rng: random.Random) -> Dict[st
             {"step": f"Order the 9 marks from smallest to largest: {', '.join(str(x) for x in data)}", "marks": 1},
             {"step": f"Identify median as the 5th value: {med}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Order the 9 marks from smallest to largest: {', '.join(str(x) for x in data)}", "marks": 1},
+            {"step": f"Identify median as the 5th value: {med}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(med)}",
         "hints": [
             "Sort all 9 values in ascending order.",
             f"The 5th value is the median: **{med}**.",
@@ -125,10 +129,13 @@ def arch_27_stem_and_leaf_diagram_reading_values(rng: random.Random) -> Dict[str
         "marking_schema": [
             {"step": f"Combine stem ({target_stem}) and leaf ({target_leaf}) using the key: {target_stem}*10 + {target_leaf} = {target_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Combine stem ({target_stem}) and leaf ({target_leaf}) using the key: {target_stem}*10 + {target_leaf} = {target_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_val)}",
         "hints": [
             "According to the key, a stem of $3$ and leaf of $2$ represents $32$.",
             f"Combine stem ${target_stem}$ and leaf ${target_leaf}$.",
-            f"Value $= {target_val}$.",
+            'Execute the full calculation or structured reasoning for stem and leaf diagram reading values, checking units, signs, and Data Summarise conventions.',
         ],
         "misconception_tags": ["stem_and_leaf_key_misinterpretation"],
     }
@@ -162,10 +169,14 @@ def arch_28_stem_and_leaf_diagram_median_and_mode(rng: random.Random) -> Dict[st
             {"step": "Identify repeated leaf '3' appearing three times on stem '2'", "marks": 1},
             {"step": f"Combine stem and leaf to state mode: {mode_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify repeated leaf '3' appearing three times on stem '2'", "marks": 1},
+            {"step": f"Combine stem and leaf to state mode: {mode_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(mode_val)}",
         "hints": [
             "Look for the leaf that repeats most frequently along a single stem row.",
             "Leaf $3$ appears three times in the row for stem $2$.",
-            f"Mode $= {mode_val}$.",
+            'Execute the full calculation or structured reasoning for stem and leaf diagram median and mode, checking units, signs, and Data Summarise conventions.',
         ],
         "misconception_tags": ["stem_and_leaf_mode_stated_leaf_only"],
     }
@@ -195,6 +206,9 @@ def arch_29_dot_plot_reading_frequency_and_spread(rng: random.Random) -> Dict[st
         "marking_schema": [
             {"step": f"Count number of dots stacked vertically above {target_val}: {freq} dots", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Count number of dots stacked vertically above {target_val}: {freq} dots", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(freq)}",
         "hints": [
             f"Locate the number {target_val} on the horizontal axis.",
             f"Count the number of blue dots stacked directly above it.",
@@ -227,6 +241,9 @@ def arch_30_grouped_frequency_table_identifying_class_intervals(rng: random.Rand
         "marking_schema": [
             {"step": f"Calculate class width: upper limit - lower limit = {high} - {low} = {width_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate class width: upper limit - lower limit = {high} - {low} = {width_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(width_val)}",
         "hints": [
             "Class width is the difference between the upper limit and the lower limit.",
             f"Subtract: ${high} - {low} = {width_val}$.",
@@ -259,6 +276,10 @@ def arch_31_class_midpoints_calculation_for_grouped_intervals(rng: random.Random
             {"step": "State midpoint formula: m = (lower limit + upper limit) / 2", "marks": 1},
             {"step": f"Calculate: ({low} + {high}) / 2 = {low + high} / 2 = {mid}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State midpoint formula: m = (lower limit + upper limit) / 2", "marks": 1},
+            {"step": f"Calculate: ({low} + {high}) / 2 = {low + high} / 2 = {mid}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(mid)}",
         "hints": [
             "The midpoint is the exact average of the lower and upper limits.",
             f"Add the limits and divide by $2$: $\\frac{{{low} + {high}}}{{2}} = \\frac{{{low + high}}}{{2}}$.",
@@ -298,6 +319,10 @@ def arch_32_modal_class_interval_identification(rng: random.Random) -> Dict[str,
             {"step": f"Identify highest frequency: {freqs[max_idx]}", "marks": 1},
             {"step": f"State corresponding modal interval: {modal_interval}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify highest frequency: {freqs[max_idx]}", "marks": 1},
+            {"step": f"State corresponding modal interval: {modal_interval}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{clean_ans}",
         "hints": [
             "The modal class is the class interval containing the greatest frequency.",
             f"The largest frequency is {freqs[max_idx]}.",
@@ -337,6 +362,11 @@ def arch_33_median_class_interval_identification(rng: random.Random) -> Dict[str
             {"step": "Accumulate frequencies: 6, 18, 34 (20th learner lies in the 3rd interval)", "marks": 1},
             {"step": f"State interval: {median_interval}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Find median rank: 40 / 2 = 20th learner", "marks": 1},
+            {"step": "Accumulate frequencies: 6, 18, 34 (20th learner lies in the 3rd interval)", "marks": 1},
+            {"step": f"State interval: {median_interval}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{clean_ans}",
         "hints": [
             "For $40$ learners, the median lies at position $\\approx 20$.",
             "Cumulative frequency: after 1st group = 6; after 2nd group = 18; after 3rd group = 34.",
@@ -377,6 +407,11 @@ def arch_34_estimated_mean_of_grouped_data_sum_fm_over_sum_f(rng: random.Random)
             {"step": f"Calculate sum(f) = {tot_f}", "marks": 1},
             {"step": f"Calculate estimated mean: {tot_fm} / {tot_f} = {est_mean}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate sum(f * m) = ({f1}*5) + ({f2}*15) + ({f3}*25) = {tot_fm}", "marks": 1},
+            {"step": f"Calculate sum(f) = {tot_f}", "marks": 1},
+            {"step": f"Calculate estimated mean: {tot_fm} / {tot_f} = {est_mean}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(est_mean)}",
         "hints": [
             "Multiply each class frequency $f$ by its midpoint $m$, add all products together, and divide by the total frequency $\\sum f$.",
             f"$\\sum (f \\cdot m) = {tot_fm}$, $\\sum f = {tot_f}$.",
@@ -411,6 +446,10 @@ def arch_35_relative_frequency_calculation_as_fraction_or_percentage(rng: random
             {"step": f"State relative frequency formula: frequency / total = {count} / {tot}", "marks": 1},
             {"step": f"Convert to percentage: ({count} / {tot}) * 100 = {pct}%", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"State relative frequency formula: frequency / total = {count} / {tot}", "marks": 1},
+            {"step": f"Convert to percentage: ({count} / {tot}) * 100 = {pct}%", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(pct)}",
         "hints": [
             "Relative frequency as a percentage is $\\frac{\\text{frequency}}{\\text{total}} \\times 100\\%$.",
             f"Divide ${count}$ by ${tot}$ and multiply by $100$.",
@@ -446,9 +485,12 @@ def arch_36_cumulative_frequency_calculation_running_totals(rng: random.Random) 
         "marking_schema": [
             {"step": f"Add successive frequencies: {f1} + {f2} + {f3} = {cum3}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Add successive frequencies: {f1} + {f2} + {f3} = {cum3}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(cum3)}",
         "hints": [
             "Cumulative frequency is the running total of frequencies up to that category.",
-            f"Add: ${f1} + {f2} + {f3} = {cum3}$.",
+            'Recall the governing rule, relationship, or classification for cumulative frequency calculation running totals and write out the setup step.',
             f"Cumulative frequency $= {cum3}$.",
         ],
         "misconception_tags": ["cumulative_frequency_addition_error"],
@@ -478,9 +520,12 @@ def arch_37_percentage_of_data_above_or_below_given_benchmark(rng: random.Random
         "marking_schema": [
             {"step": f"Calculate percentage: ({pass_count} / {tot}) * 100 = {pass_pct}%", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate percentage: ({pass_count} / {tot}) * 100 = {pass_pct}%", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(pass_pct)}",
         "hints": [
             "Divide the passing count by the total number of learners and multiply by 100.",
-            f"$\\frac{{{pass_count}}}{{{tot}}} \\times 100 = {pass_pct}\\%$.",
+            'Recall the governing rule, relationship, or classification for percentage of data above or below given benchmark and write out the setup step.',
             f"Answer: **{pass_pct}%**.",
         ],
         "misconception_tags": ["percentage_calculation_error"],
@@ -530,6 +575,10 @@ def arch_38_discrete_vs_continuous_numerical_data_classification(rng: random.Ran
             {"step": f"Classify data type: {kind}", "marks": 1},
             {"step": f"Justify: {reason}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Classify data type: {kind}", "marks": 1},
+            {"step": f"Justify: {reason}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{kind}",
         "hints": [
             "Discrete data is counted in distinct separate values (usually whole numbers).",
             "Continuous data is measured on a continuous scale and can take any intermediate decimal value.",
@@ -566,6 +615,10 @@ def arch_39_numerical_vs_categorical_data_classification(rng: random.Random) -> 
             {"step": f"Classify as {kind}", "marks": 1},
             {"step": f"Justify: {reason}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Classify as {kind}", "marks": 1},
+            {"step": f"Justify: {reason}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{kind}",
         "hints": [
             "Categorical data represents categories or qualities described by words.",
             "Numerical data represents quantities measured or counted as numbers.",
@@ -636,9 +689,12 @@ def arch_41_effect_of_multiplying_all_values_by_constant_on_mean_and_range(rng: 
         "marking_schema": [
             {"step": f"Recall scaling property: multiplying all values by c multiplies the range by c: {c} * {orig_range} = {new_range}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Recall scaling property: multiplying all values by c multiplies the range by c: {c} * {orig_range} = {new_range}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(new_range)}",
         "hints": [
             "Multiplying all values stretches the spread of the data by the same factor.",
-            f"Multiply the original range by ${c}$: ${orig_range} \\times {c} = {new_range}$.",
+            'Recall the governing rule, relationship, or classification for effect of multiplying all values by constant on mean and range and write out the setup step.',
             f"New range $= {new_range}$.",
         ],
         "misconception_tags": ["multiplied_data_range_scaling_error"],
@@ -667,6 +723,10 @@ def arch_42_comparing_two_datasets_using_mean_and_range(rng: random.Random) -> D
             {"step": "State that a smaller range indicates less spread/variation, meaning greater consistency", "marks": 1},
             {"step": "Identify Sipho as the more consistent performer (range 8% < 34%)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that a smaller range indicates less spread/variation, meaning greater consistency", "marks": 1},
+            {"step": "Identify Sipho as the more consistent performer (range 8% < 34%)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Sipho"}",
         "hints": [
             "A smaller range means test scores are clustered closely together, indicating higher consistency.",
             "Sipho's range (8%) is much smaller than Thabo's (34%).",
@@ -698,6 +758,10 @@ def arch_43_comparing_two_datasets_using_median_and_iqr(rng: random.Random) -> D
             {"step": "Recognize that a smaller IQR indicates less variation in the middle 50% of data", "marks": 1},
             {"step": "Conclude that Clinic A has more consistent waiting times", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Recognize that a smaller IQR indicates less variation in the middle 50% of data", "marks": 1},
+            {"step": "Conclude that Clinic A has more consistent waiting times", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Clinic A"}",
         "hints": [
             "The IQR measures the spread of the middle 50% of the data.",
             "A smaller IQR means less variation and greater predictability.",
@@ -731,9 +795,12 @@ def arch_44_contextual_sa_temperatures_mean_and_range(rng: random.Random) -> Dic
         "marking_schema": [
             {"step": f"Calculate range: Maximum - Minimum = {max_temp} - {min_temp} = {r_temp}°C", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate range: Maximum - Minimum = {max_temp} - {min_temp} = {r_temp}°C", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(r_temp)}",
         "hints": [
             "Range $= \\text{Maximum} - \\text{Minimum}$.",
-            f"Subtract: ${max_temp} - {min_temp} = {r_temp}$.",
+            'Recall the governing rule, relationship, or classification for contextual sa temperatures mean and range and write out the setup step.',
             f"Range $= {r_temp}^\\circ\\text{{C}}$.",
         ],
         "misconception_tags": ["temperature_range_subtraction_error"],
@@ -772,9 +839,13 @@ def arch_45_contextual_sa_mathematics_exam_scores_analysis(rng: random.Random) -
             {"step": f"Sum four term marks: {t1} + {t2} + {t3} + {t4} = {total}", "marks": 1},
             {"step": f"Divide by 4: {total} / 4 = {mean_mark}%", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Sum four term marks: {t1} + {t2} + {t3} + {t4} = {total}", "marks": 1},
+            {"step": f"Divide by 4: {total} / 4 = {mean_mark}%", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(mean_mark)}",
         "hints": [
             "Add all 4 marks together and divide by 4.",
-            f"Sum $= {total}$. Divide by $4$: ${total} \\div 4 = {mean_mark}$.",
+            'Recall the governing rule, relationship, or classification for contextual sa mathematics exam scores analysis and write out the setup step.',
             f"Average $= {mean_mark}\\%$.",
         ],
         "misconception_tags": ["term_average_calculation_error"],
@@ -807,6 +878,10 @@ def arch_46_contextual_sa_monthly_household_expenditure_median(rng: random.Rando
             {"step": f"Order expenditures from lowest to highest: {', '.join(f'R{v}' for v in vals)}", "marks": 1},
             {"step": f"Identify middle (3rd) value: R{med}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Order expenditures from lowest to highest: {', '.join(f'R{v}' for v in vals)}", "marks": 1},
+            {"step": f"Identify middle (3rd) value: R{med}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(med)}",
         "hints": [
             "Sort the 5 expenditure amounts from smallest to largest.",
             f"The middle (3rd) amount is the median: **R{med}**.",
@@ -835,6 +910,9 @@ def arch_47_error_analysis_calculating_median_without_ordering_data(rng: random.
         "marking_schema": [
             {"step": "State rule: the median is the middle value of an ordered dataset (from smallest to largest)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State rule: the median is the middle value of an ordered dataset (from smallest to largest)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"the numbers must be arranged in ascending order first"}",
         "hints": [
             "The physical middle of an unordered list is meaningless.",
             "You must sort the numbers from smallest to largest before locating the median.",
@@ -864,6 +942,9 @@ def arch_48_error_analysis_confusing_frequency_with_data_value_in_mode(rng: rand
         "marking_schema": [
             {"step": "Explain that 8 is the frequency (how many learners), while the mode is the score itself (15)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Explain that 8 is the frequency (how many learners), while the mode is the score itself (15)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"the learner gave the frequency instead of the actual score (15)"}",
         "hints": [
             "The mode is the actual data value, not the count of times it occurs.",
             "The count is 8, but the mode is 15.",
@@ -893,6 +974,9 @@ def arch_49_error_analysis_dividing_by_wrong_n_in_mean_frequency_table(rng: rand
         "marking_schema": [
             {"step": "Explain that the mean requires dividing by the sample size n = sum(f), not the number of rows/categories", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Explain that the mean requires dividing by the sample size n = sum(f), not the number of rows/categories", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"the learner divided by the number of categories instead of the total frequency"}",
         "hints": [
             "The total number of observations is the sum of frequencies ($\\sum f = 30$).",
             "Dividing by 5 divides by the number of categories, which is invalid.",

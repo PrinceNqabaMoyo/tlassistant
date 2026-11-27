@@ -44,7 +44,7 @@ def gen_subskill_09(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Convert the actual metres to centimetres by multiplying by 100."
     t2 = f"Divide each dimension in centimetres by the scale factor of {scale}."
-    t3 = f"Length = ({_fmt(real_l_m, 1)} × 100) ÷ {scale} = {_fmt(model_l_cm, 1)} cm. Width = ({_fmt(real_w_m, 1)} × 100) ÷ {scale} = {_fmt(model_w_cm, 1)} cm."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Real dimensions in cm: Length = {_fmt(real_l_m * 100, 0)} cm, Width = {_fmt(real_w_m * 100, 0)} cm [1 Mark: Method].",
@@ -90,7 +90,7 @@ def gen_subskill_10(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Convert the real offset distance from metres to centimetres."
     t2 = f"Divide the centimetres by the scale factor of {scale}."
-    t3 = f"Offset in cm = ({_fmt(wall_offset_m, 1)} × 100) ÷ {scale} = {_fmt(model_offset_cm, 1)} cm."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Convert real offset distance to cm: {_fmt(wall_offset_m, 1)} m × 100 = {_fmt(wall_offset_m * 100, 0)} cm [1 Mark: Method].",
@@ -154,7 +154,7 @@ def gen_subskill_11(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Both the real door width and height are already given in millimetres."
     t2 = f"Divide both real dimensions by the scale factor {scale}."
-    t3 = f"Model door width = 813 ÷ {scale} = {_fmt(model_w_mm, 1)} mm. Model door height = 2 032 ÷ {scale} = {_fmt(model_h_mm, 1)} mm."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Identify standard door dimensions: Width = 813 mm, Height = 2 032 mm [1 Mark: Method].",
@@ -205,8 +205,8 @@ def gen_subskill_12(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Calculate the half-span: {_fmt(building_width_m, 1)} m ÷ 2 = {_fmt(half_span_m, 2)} m."
-    t2 = f"Apply Pythagoras: Rafter = √(({_fmt(half_span_m, 2)})² + ({_fmt(roof_rise_m, 1)})²)."
-    t3 = f"Real rafter = {_fmt(rafter_real_m, 3)} m = {_fmt(rafter_real_m * 100, 1)} cm. Model rafter = {_fmt(rafter_real_m * 100, 1)} ÷ {scale} = {_fmt(rafter_model_cm, 1)} cm."
+    t2 = f"Evaluate Apply Pythagoras: Rafter carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate half-span = {_fmt(building_width_m, 1)} m ÷ 2 = {_fmt(half_span_m, 2)} m [1 Mark: Method].",
@@ -263,7 +263,7 @@ def gen_subskill_13(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Consider whether the building is situated on level ground."
     t2 = f"On a level slab, opposite exterior walls that support a symmetrical roof share the same wall height ({_fmt(wall_height_m, 2)} m)."
-    t3 = f"Calculate the scaled height: ({_fmt(wall_height_m, 2)} × 100) ÷ {scale} = {_fmt(scaled_h_cm, 2)} cm."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Identify that the building sits on a level foundation slab, so opposing exterior walls have identical vertical heights [1 Mark: Method].",
@@ -321,8 +321,8 @@ def gen_subskill_14(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Calculate the actual width represented by {_fmt(model_measured_mm, 1)} mm by multiplying by {scale}."
-    t2 = f"Actual width = {_fmt(model_measured_mm, 1)} mm × {scale} = {real_measured_mm:.0f} mm."
-    t3 = f"Compare {real_measured_mm:.0f} mm to the required 800 mm minimum."
+    t2 = f"Evaluate Actual width = {_fmt(model_measured_mm, 1)} mm × {scale} carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Minimum required real width = 800 mm (or 800 ÷ {scale} = 16,0 mm on model) [1 Mark: Method].",
@@ -380,7 +380,7 @@ def gen_subskill_15(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Multiply the measured model height ({_fmt(measured_cm, 1)} cm) by {scale} to find the actual height in cm."
     t2 = "Divide the actual height in cm by 100 to get metres."
-    t3 = f"Actual height = ({_fmt(measured_cm, 1)} × {scale}) ÷ 100 = {_fmt(real_h_m, 2)} m. Compare to 2,4 m."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate actual ceiling height: {_fmt(measured_cm, 1)} cm × {scale} = {_fmt(measured_cm * scale, 0)} cm = {_fmt(real_h_m, 2)} m [1 Mark: Method].",
@@ -428,8 +428,8 @@ def gen_subskill_16(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Multiply the model hallway measurement ({_fmt(model_corridor_mm, 1)} mm) by the scale factor {scale}."
-    t2 = f"Actual width = {_fmt(model_corridor_mm, 1)} mm × {scale} = {corridor_real_mm:.0f} mm."
-    t3 = f"Compare {corridor_real_mm:.0f} mm to 900 mm."
+    t2 = f"Evaluate Actual width = {_fmt(model_corridor_mm, 1)} mm × {scale} carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate actual hallway width: {_fmt(model_corridor_mm, 1)} mm × {scale} = {corridor_real_mm:.0f} mm [1 Mark: Method].",

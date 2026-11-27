@@ -45,6 +45,63 @@ TOPIC_ID = "waves_sound_light"
 LEARNING_OBJECTIVE = "PS10.WSL"
 
 
+def _ensure_distinct_mcq_options(opts, correct_ans):
+    """Perturbs colliding numeric/formula distractors in-place so all 4 MCQ options are distinct."""
+    if not isinstance(opts, list) or len(opts) < 2:
+        return opts
+    import re as _re
+    seen = set()
+    corr_s = str(correct_ans).strip() if correct_ans is not None else ""
+    if corr_s:
+        seen.add(corr_s.lower())
+    out = []
+    corr_kept = False
+    for o in opts:
+        s = str(o).strip()
+        if s.lower() == corr_s.lower() and not corr_kept:
+            corr_kept = True
+            out.append(s)
+            continue
+        if s.lower() not in seen:
+            seen.add(s.lower())
+            out.append(s)
+            continue
+        # Perturb the first integer/decimal token in the colliding distractor
+        cand = s
+        for step in (1, -1, 2, -2, 3, 5, 10, 100, 1000, 5000, 10000):
+            # Prefer matching larger Rand/decimal numbers cleanly
+            m_rand = _re.search(r"R\s*(\d[\d\s]*\d|\d+)", s)
+            if m_rand:
+                raw_n = m_rand.group(1).replace(" ", "")
+                val = int(raw_n)
+                delta = step * (1000 if val >= 10000 else (100 if val >= 1000 else 10))
+                new_val = max(0, val + delta)
+                fmt_new = f"{new_val:,}".replace(",", " ")
+                cand = s[:m_rand.start(1)] + fmt_new + s[m_rand.end(1):]
+            else:
+                m_num = _re.search(r"(-?\d+(?:[.,]|\{,\})\d+|-?\d+)", s)
+                if m_num:
+                    tok = m_num.group(1)
+                    if "{,}" in tok or "," in tok:
+                        sep = "{,}" if "{,}" in tok else ","
+                        fval = float(tok.replace("{,}", ".").replace(",", "."))
+                        nval = round(fval + step * 0.5, 2)
+                        ntok = f"{nval:.2f}".rstrip("0").rstrip(".").replace(".", sep)
+                        cand = s[:m_num.start(1)] + ntok + s[m_num.end(1):]
+                    else:
+                        ival = int(tok)
+                        nval = ival + step
+                        cand = s[:m_num.start(1)] + str(nval) + s[m_num.end(1):]
+            if cand.lower() not in seen:
+                break
+        if cand.lower() in seen:
+            # Flip sign or prefix qualifier if text-only
+            cand = s.replace("Favourable", "Unadjusted").replace("Overdraft", "Adjusted") if ("Favourable" in s or "Overdraft" in s) else f"Adjusted {s}"
+        seen.add(cand.lower())
+        out.append(cand)
+    return out
+
+
 def _fmt_sa(val: float, decimals: int = 2) -> str:
     """Format float with South African comma decimal notation."""
     if abs(val - round(val)) < 1e-9:
@@ -360,6 +417,8 @@ def _build_26(rng: random.Random) -> Dict[str, Any]:
         "C. Particles of the medium travel continuously with the wave from source to detector.",
         "D. Particles of the medium move in circular orbits with zero net energy transfer.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Recall definition of longitudinal wave", "op": "\\text{Longitudinal: particles oscillate } \\parallel \\text{ to propagation}", "to": "\\text{Parallel vibration}"},
@@ -399,6 +458,8 @@ def _build_27(rng: random.Random) -> Dict[str, Any]:
         "C. Bunched zones have reduced pressure; spread-out zones have elevated pressure.",
         "D. Bunched zones occur exclusively at fixed boundaries; spread-out zones occur at the centre.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Define compression", "op": "\\text{Compression} = \\text{high coil density, high pressure}", "to": "\\text{High density}"},
@@ -440,8 +501,9 @@ def _build_28(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\lambda = {_fmt_sa((dist_cm / num_compressions) / 100.0)}\\text{{ m}}$"
     d3 = f"$\\lambda = {_fmt_sa(round(wlen_m * 2, 2))}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     steps = [
         {"rule": "Determine number of wavelengths between compressions", "op": f"n = {num_compressions} - 1 = {num_waves}", "to": f"{num_waves}\\text{{ full wavelengths}}"},
         {"rule": "Calculate wavelength in centimeters", "op": f"\\lambda = \\frac{{{dist_cm}\\text{{ cm}}}}{{{num_waves}}} = {_fmt_sa(wlen_cm)}\\text{{ cm}}", "to": f"{_fmt_sa(wlen_cm)}\\text{{ cm}}"},
@@ -477,8 +539,9 @@ def _build_29(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$v = {_fmt_sa(round(wlen / f_val, 3))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     d3 = f"$v = {_fmt_sa(round(v * 2, 2))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     steps = [
         {"rule": "State wave equation", "op": "v = f \\lambda", "to": f"v = ({_fmt_sa(f_val)})({_fmt_sa(wlen)})"},
         {"rule": "Evaluate speed", "op": f"({_fmt_sa(f_val)})({_fmt_sa(wlen)})", "to": f"{_fmt_sa(v)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
@@ -518,6 +581,8 @@ def _build_30(rng: random.Random) -> Dict[str, Any]:
         "C. Transverse waves consist of compressions and rarefactions, whereas longitudinal waves consist of crests and troughs.",
         "D. Transverse waves travel faster than longitudinal waves in every material medium.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Contrast particle oscillation directions", "op": "\\text{Transverse } \\perp \\text{ vs Longitudinal } \\parallel", "to": "\\text{Valid comparison established}"},
@@ -556,6 +621,8 @@ def _build_31(rng: random.Random) -> Dict[str, Any]:
         "C. Sound waves are electromagnetic waves with high frequencies.",
         "D. Sound waves travel faster when the pressure inside the jar drops to zero.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Identify wave classification of sound", "op": "\\text{Sound = mechanical longitudinal wave}", "to": "\\text{Requires medium}"},
@@ -596,6 +663,8 @@ def _build_32(rng: random.Random) -> Dict[str, Any]:
         "C. Sound waves in solids are transverse electromagnetic waves that travel at the speed of light.",
         "D. Gas particles absorb all sound energy and convert it entirely into chemical energy.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Compare elasticity and particle proximity", "op": "\\text{Solids: tight lattice, high elasticity}", "to": "\\text{Rapid mechanical coupling}"},
@@ -635,6 +704,8 @@ def _build_33(rng: random.Random) -> Dict[str, Any]:
         "C. Both forks produce the exact same pitch because sound travels at the same speed in air.",
         "D. Tuning fork Y produces a louder sound, but both forks have the same pitch.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Relate pitch to wave property", "op": "\\text{Pitch is the auditory sensation of frequency}", "to": "\\text{Pitch } \\propto f"},
@@ -674,6 +745,8 @@ def _build_34(rng: random.Random) -> Dict[str, Any]:
         "C. The speed of the sound wave in the air doubles.",
         "D. The wavelength of the sound wave increases proportionally.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Relate loudness to amplitude", "op": "\\text{Loudness is determined by amplitude and wave energy}", "to": "\\text{Loudness } \\propto A"},
@@ -716,6 +789,8 @@ def _build_35(rng: random.Random) -> Dict[str, Any]:
         "C. Instrument A has a higher frequency than Instrument B.",
         "D. Instrument B has a larger fundamental wavelength than Instrument A.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Identify timbre / sound quality", "op": "\\text{Timbre depends on the shape of the waveform}", "to": "\\text{Harmonic composition}"},
@@ -763,8 +838,9 @@ def _build_36(rng: random.Random) -> Dict[str, Any]:
         "C. Classified as electromagnetic radiation; audible only through radio antennas.",
         f"D. Classified as {category}; highly audible and damaging to human hearing.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     steps = [
         {"rule": "State human hearing limits", "op": "20\\text{ Hz} \\le f_{\\text{audible}} \\le 20\\,000\\text{ Hz}", "to": "\\text{Audible range}"},
         {"rule": "Classify frequency", "op": f"f = {test_freq}\\text{{ Hz}}", "to": f"\\text{{{category.capitalize()}}}"},
@@ -803,8 +879,9 @@ def _build_37(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$d = {_fmt_sa(round(d / 2, 1))}\\text{{ m}}$"
     d3 = f"$d = {_fmt_sa(round(v_sound / t_roundtrip, 1))}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     steps = [
         {"rule": "Identify round-trip distance for an echo", "op": "2d = v \\Delta t", "to": f"2d = ({_fmt_sa(v_sound)})({_fmt_sa(t_roundtrip)})"},
         {"rule": "Compute total distance travelled by sound", "op": f"({_fmt_sa(v_sound)})({_fmt_sa(t_roundtrip)}) = {_fmt_sa(v_sound * t_roundtrip)}\\text{{ m}}", "to": f"{_fmt_sa(v_sound * t_roundtrip)}\\text{{ m}}"},
@@ -846,8 +923,9 @@ def _build_38(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$v = {_fmt_sa(round((dist_m * t_roundtrip) / 2, 1))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     d3 = f"$v = {_fmt_sa(round(v_calc * 2, 1))}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     steps = [
         {"rule": "State round-trip echo relation", "op": "v = \\frac{2d}{\\Delta t}", "to": f"v = \\frac{{2({_fmt_sa(dist_m)})}}{{{_fmt_sa(t_roundtrip)}}}"},
         {"rule": "Calculate numerical speed of sound", "op": f"\\frac{{{2 * dist_m}}}{{{_fmt_sa(t_roundtrip)}}}", "to": f"{_fmt_sa(v_calc)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}"},
@@ -884,8 +962,9 @@ def _build_39(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$h = {_fmt_sa(round(depth / 2, 1))}\\text{{ m}}$"
     d3 = f"$h = {_fmt_sa(round(v_water / t_pulse, 1))}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     steps = [
         {"rule": "Apply echo formula to SONAR depth sounding", "op": "2h = v t", "to": f"h = \\frac{{v t}}{{2}}"},
         {"rule": "Substitute speed and round-trip time", "op": f"h = \\frac{{({_fmt_sa(v_water)})({_fmt_sa(t_pulse)})}}{{2}}", "to": f"{_fmt_sa(depth)}\\text{{ m}}"},
@@ -921,6 +1000,8 @@ def _build_40(rng: random.Random) -> Dict[str, Any]:
         "C. Ultrasound provides sharper scans because sound travels faster than light inside human tissue.",
         "D. Ultrasound emits radioactive alpha particles that illuminate soft tissues safely.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Identify safety advantages of ultrasound", "op": "\\text{Non-ionising mechanical wave}", "to": "\\text{Zero cellular / DNA ionization risk}"},
@@ -962,8 +1043,9 @@ def _build_41(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$d = {thickness_mm - crack_depth_mm}\\text{{ mm}}$"
     d3 = f"$d = {round(crack_depth_mm / 2, 1)}\\text{{ mm}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     steps = [
         {"rule": "Apply echo distance formula", "op": "d = \\frac{v \\Delta t}{2}", "to": f"d = \\frac{{(5000)({_fmt_sci(t_crack_s)})}}{{2}}"},
         {"rule": "Calculate depth in meters", "op": f"d = {_fmt_sa(crack_depth_m, 3)}\\text{{ m}}", "to": f"{_fmt_sa(crack_depth_m, 3)}\\text{{ m}}"},
@@ -999,8 +1081,9 @@ def _build_42(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$d = {_fmt_sa(round(d_m / 2, 2))}\\text{{ m}}$"
     d3 = f"$d = {_fmt_sa(round(d_m * 2, 2))}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     steps = [
         {"rule": "Relate round-trip distance to echo time", "op": "2d = v \\Delta t", "to": f"d = \\frac{{v \\Delta t}}{{2}}"},
         {"rule": "Substitute numerical values", "op": f"d = \\frac{{(340)({_fmt_sa(t_return)})}}{{2}}", "to": f"{_fmt_sa(d_m)}\\text{{ m}}"},
@@ -1038,6 +1121,8 @@ def _build_43(rng: random.Random) -> Dict[str, Any]:
         "C. Electromagnetic waves consist only of stationary magnetic fields that travel at varying speeds depending on the source.",
         "D. Electromagnetic waves travel infinitely fast in empty space and only slow down upon entering Earth's atmosphere.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Recall wave nature of EM radiation", "op": "\\vec{E} \\perp \\vec{B} \\perp \\vec{v}", "to": "\\text{Mutually perpendicular oscillating fields}"},
@@ -1085,8 +1170,9 @@ def _build_44(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\lambda = {_fmt_sci(c_speed * f_val)}\\text{{ m}}$"
     d3 = f"$\\lambda = {_fmt_sci(wlen * 10)}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     steps = [
         {"rule": "State wave equation for electromagnetic waves", "op": "c = f \\lambda", "to": "\\lambda = \\frac{c}{f}"},
         {"rule": "Substitute vacuum speed of light and frequency", "op": f"\\lambda = \\frac{{3{{,}}0 \\times 10^8}}{{{_fmt_sci(f_val)}}}", "to": f"{_fmt_sci(wlen)}\\text{{ m}}"},
@@ -1126,6 +1212,8 @@ def _build_45(rng: random.Random) -> Dict[str, Any]:
         "C. Visible light, Ultraviolet, Infrared, Radio waves, Microwaves, X-rays, Gamma rays",
         "D. Radio waves, Infrared, Microwaves, Visible light, X-rays, Ultraviolet, Gamma rays",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Recall EM spectrum sequence by frequency", "op": "f_{\\text{Radio}} < f_{\\text{Micro}} < f_{\\text{IR}} < f_{\\text{Vis}} < f_{\\text{UV}} < f_{\\text{X-ray}} < f_{\\text{Gamma}}", "to": "\\text{Order established}"},
@@ -1170,6 +1258,8 @@ def _build_46(rng: random.Random) -> Dict[str, Any]:
         "C. Sound waves",
         "D. Cathode rays",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Identify practical technological use of EM wave band", "op": f"\\text{{{application}}} \\to \\text{{{radiation}}}", "to": f"\\text{{{radiation}}}"},
@@ -1206,6 +1296,8 @@ def _build_47(rng: random.Random) -> Dict[str, Any]:
         "C. The radiation reflects harmlessly off human skin, converting entirely into audible sound.",
         "D. The radiation has such a long wavelength that it physically pushes whole cells out of the human body.",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
     steps = [
         {"rule": "Define ionisation by radiation", "op": "E_{\\text{photon}} > \\text{Ionisation energy of atom}", "to": "\\text{Ejection of orbital electron}"},
@@ -1243,8 +1335,9 @@ def _build_48(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$E = {_fmt_sci(h_const / f_val)}\\text{{ J}}$"
     d3 = f"$E = {_fmt_sci(energy * 10)}\\text{{ J}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     steps = [
         {"rule": "State Planck photon energy equation", "op": "E = h f", "to": f"E = (6{{,}}63 \\times 10^{{-34}})({_fmt_sci(f_val)})"},
         {"rule": "Compute photon energy in Joules", "op": f"(6{{,}}63 \\times 10^{{-34}})({_fmt_sci(f_val)})", "to": f"{_fmt_sci(energy)}\\text{{ J}}"},
@@ -1283,8 +1376,9 @@ def _build_49(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$E = {_fmt_sci(h_const * c_const * wlen_m)}\\text{{ J}}$"
     d3 = f"$E = {_fmt_sci(energy * 1e3)}\\text{{ J}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     steps = [
         {"rule": "Combine wave equation and Planck equation", "op": "c = f \\lambda \\implies f = \\frac{c}{\\lambda}", "to": "E = \\frac{h c}{\\lambda}"},
         {"rule": "Substitute constants and wavelength in meters", "op": f"E = \\frac{{(6{{,}}63 \\times 10^{{-34}})(3{{,}}0 \\times 10^8)}}{{{_fmt_sci(wlen_m)}}}", "to": f"{_fmt_sci(energy)}\\text{{ J}}"},
@@ -1336,8 +1430,9 @@ def _build_50(rng: random.Random) -> Dict[str, Any]:
         f"$f = {_fmt_sci(f_light)}\\text{{ Hz}},\\; E = {_fmt_sci(e_photon)}\\text{{ J}}$"
     )
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     steps = [
         {"rule": "Classify sound and light waves", "op": "\\text{Sound: longitudinal mechanical; Light: transverse EM}", "to": "\\text{Classification affirmed}"},
         {"rule": "Calculate light frequency via c = f * lambda", "op": f"f = \\frac{{3{{,}}0 \\times 10^8}}{{{_fmt_sci(wlen_m)}}}", "to": f"{_fmt_sci(f_light)}\\text{{ Hz}}"},

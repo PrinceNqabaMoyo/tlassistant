@@ -44,9 +44,9 @@ def _gen_prob_single_fair_coin_toss(r: random.Random) -> Dict[str, Any]:
         correct_ans=correct_ans,
         options=options,
         explanation=explanation,
-        tier_1="There are 2 sides on a coin, and 1 side is {outcome}.",
-        tier_2="Probability = 1 ÷ 2 = 1/2 = 50%.",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_1=f"There are 2 sides on a coin, and 1 side is {outcome}.",
+        tier_2="Evaluate Probability = 1 ÷ 2 = 1/2 carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -85,9 +85,9 @@ def _gen_prob_single_six_sided_die_number(r: random.Random) -> Dict[str, Any]:
         correct_ans=correct_ans,
         options=options,
         explanation=explanation,
-        tier_1="There is only one {num} on a six-sided die.",
+        tier_1=f"There is only one {num} on a six-sided die.",
         tier_2="Divide 1 by total outcomes 6.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -128,7 +128,7 @@ def _gen_prob_single_six_sided_die_even_odd(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1=f"Count how many {event_type} numbers exist on a die.",
         tier_2=f"The {event_type} numbers are {fav_set} (3 numbers out of 6).",
-        tier_3=f"Probability = 3/6 = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -168,7 +168,7 @@ def _gen_prob_single_six_sided_die_prime_numbers(r: random.Random) -> Dict[str, 
         explanation=explanation,
         tier_1="List the prime numbers on a die: 2, 3, and 5.",
         tier_2="There are 3 primes out of 6 numbers.",
-        tier_3=f"Probability = 3/6 = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -214,7 +214,7 @@ def _gen_prob_single_six_sided_die_greater_less(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1=f"Count how many numbers match the condition: {fav}.",
         tier_2=f"There are {count} numbers out of 6.",
-        tier_3=f"Probability = {count}/6 = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -260,7 +260,7 @@ def _gen_prob_single_eight_sided_die(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="An 8-sided die has 8 total outcomes.",
         tier_2=f"Count favourable outcomes in {fav_set}: {count} out of 8.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -311,7 +311,7 @@ def _gen_prob_single_standard_deck_suit(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="There are 4 equal suits in a 52-card deck.",
         tier_2="Each suit has 13 cards out of 52: 13/52.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -361,7 +361,7 @@ def _gen_prob_single_standard_deck_face_card(r: random.Random) -> Dict[str, Any]
         explanation=explanation,
         tier_1="There are 3 picture cards per suit × 4 suits = 12 picture cards.",
         tier_2="Divide 12 by 52 and simplify.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -410,7 +410,7 @@ def _gen_prob_single_standard_deck_ace(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="There are 4 of each card rank in a standard deck.",
-        tier_2="Divide 4 by 52: 4/52 = 1/13.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_2="Evaluate Divide 4 by 52: 4/52 carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )

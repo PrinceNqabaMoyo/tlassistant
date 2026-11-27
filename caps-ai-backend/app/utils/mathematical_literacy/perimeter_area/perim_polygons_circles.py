@@ -52,7 +52,7 @@ def _gen_perim_square_formula_and_perimeter(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Recall that a square has 4 equal sides.",
         tier_2=f"Multiply the side length {side} m by 4.",
-        tier_3=f"4 × {side} = {perimeter} m.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -97,7 +97,7 @@ def _gen_perim_rectangle_formula_and_perimeter(r: random.Random) -> Dict[str, An
         explanation=explanation,
         tier_1="Add the length and width together first.",
         tier_2=f"Double the sum: 2 × ({length} + {width}).",
-        tier_3=f"2 × {length + width} = {perimeter} m.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -141,7 +141,7 @@ def _gen_perim_triangle_three_sides(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Perimeter is the distance all the way around the outside of the shape.",
         tier_2=f"Add the three sides together: {a} + {b} + {c}.",
-        tier_3=f"{a} + {b} + {c} = {perimeter} m.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -200,7 +200,7 @@ def _gen_perim_equilateral_and_isosceles_triangle(r: random.Random) -> Dict[str,
         explanation=explanation,
         tier_1="Identify how many equal sides the triangle has.",
         tier_2="Sum all 3 exterior sides.",
-        tier_3=f"The correct perimeter is {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -251,8 +251,8 @@ def _gen_perim_right_angled_triangle_pythagoras(r: random.Random) -> Dict[str, A
         options=options,
         explanation=explanation,
         tier_1="First find the hypotenuse using Pythagoras: c² = a² + b².",
-        tier_2=f"c = √({a}² + {b}²) = {c} m.",
-        tier_3=f"Perimeter = {a} + {b} + {c} = {perimeter} m.",
+        tier_2=f"Evaluate c = √({a}² + {b}²) carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -296,7 +296,7 @@ def _gen_perim_circle_circumference_from_radius(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="Use the formula C = 2 × π × r.",
         tier_2=f"Multiply 2 × 3,142 × {radius}.",
-        tier_3=f"2 × 3,142 × {radius} = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -339,7 +339,7 @@ def _gen_perim_circle_circumference_from_diameter(r: random.Random) -> Dict[str,
         explanation=explanation,
         tier_1="When diameter is given, Circumference = π × d.",
         tier_2=f"Multiply 3,142 by {diameter}.",
-        tier_3=f"3,142 × {diameter} = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -386,8 +386,8 @@ def _gen_perim_semicircle_total_perimeter(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Remember to include both the curved arc AND the straight baseline.",
-        tier_2=f"Curved arc = 3,142 × {radius} = {_fmt(curved)} m. Straight base = 2 × {radius} = {diameter} m.",
-        tier_3=f"Total perimeter = {_fmt(curved)} + {diameter} = {correct_ans}.",
+        tier_2=f"Evaluate Curved arc = 3,142 × {radius} = {_fmt(curved)} m. Straight base = 2 × {radius} carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -434,7 +434,7 @@ def _gen_perim_quarter_circle_perimeter(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add the curved arc and the two straight sides (radii).",
-        tier_2=f"Arc = 0,5 × 3,142 × {radius} = {_fmt(arc)} m. Add 2 × {radius} = {two_radii} m.",
-        tier_3=f"Perimeter = {_fmt(arc)} + {two_radii} = {correct_ans}.",
+        tier_2=f"Evaluate Arc = 0,5 × 3,142 × {radius} = {_fmt(arc)} m. Add 2 × {radius} carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )

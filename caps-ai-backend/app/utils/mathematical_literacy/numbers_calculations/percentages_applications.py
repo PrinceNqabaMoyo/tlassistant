@@ -46,7 +46,7 @@ def generate_subskill_44(r: random.Random) -> Dict[str, Any]:
     hints = {
         "hint_1": f"Write {pct}% as a fraction or decimal: {pct}/100 or {pct/100}.",
         "hint_2": f"Multiply the base amount {_fmt_curr(base)} by {pct}/100.",
-        "hint_3": f"Calculate: {base} × {pct/100} = {ans_val:.2f}, giving {ans_str}."
+        "hint_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
     }
     return _make_q("num_pct_calculate_percentage_of_amount", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -82,7 +82,7 @@ def generate_subskill_45(r: random.Random) -> Dict[str, Any]:
     hints = {
         "hint_1": "Divide the marks obtained by the total possible marks.",
         "hint_2": f"Multiply ({part} / {total}) by 100.",
-        "hint_3": f"({part} / {total}) × 100 = {true_pct}%, so the answer is {ans_str}."
+        "hint_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
     }
     return _make_q("num_pct_express_one_amount_as_percentage_of_another", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -115,8 +115,8 @@ def generate_subskill_46(r: random.Random) -> Dict[str, Any]:
     ]
     hints = {
         "hint_1": f"First find {pct}% of {_fmt_curr(orig)}.",
-        "hint_2": f"Alternatively, multiply {_fmt_curr(orig)} by (1 + {pct}/100) = {1 + pct/100:.2f}.",
-        "hint_3": f"{orig} × {1 + pct/100} = {new_val:.2f}, which is {ans_str}."
+        "hint_2": f"Evaluate Alternatively, multiply {_fmt_curr(orig)} by (1 + {pct}/100) carefully and check the units.",
+        "hint_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
     }
     return _make_q("num_pct_percentage_increase_calculation", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -149,8 +149,8 @@ def generate_subskill_47(r: random.Random) -> Dict[str, Any]:
     ]
     hints = {
         "hint_1": f"Calculate {pct}% of {_fmt_curr(orig)} to find the discount amount.",
-        "hint_2": f"Subtract that discount from {_fmt_curr(orig)}, or multiply by (100 - {pct})% = {100 - pct}%.",
-        "hint_3": f"{orig} × {(100 - pct)/100} = {new_price:.2f}, giving {ans_str}."
+        "hint_2": f"Evaluate Subtract that discount from {_fmt_curr(orig)}, or multiply by (100 - {pct})% carefully and check the units.",
+        "hint_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
     }
     return _make_q("num_pct_percentage_decrease_discount", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -194,7 +194,7 @@ def generate_subskill_48(r: random.Random) -> Dict[str, Any]:
     hints = {
         "hint_1": f"Find the difference between the new price {_fmt_curr(new_val)} and old price {_fmt_curr(old_val)}.",
         "hint_2": f"Divide the difference by the ORIGINAL price ({_fmt_curr(old_val)}), not the new price.",
-        "hint_3": f"({diff} / {old_val}) × 100 = {true_pct}%, so the answer is {ans_str}."
+        "hint_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
     }
     return _make_q("num_pct_percentage_change_increase_or_decrease", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -225,7 +225,7 @@ def generate_subskill_49(r: random.Random) -> Dict[str, Any]:
     hints = {
         "hint_1": "The inclusive price is 115% of the exclusive price (100% original + 15% VAT).",
         "hint_2": "To find the original price before VAT, divide the inclusive price by 1,15.",
-        "hint_3": f"{vat_inclusive:.2f} ÷ 1,15 = {pre_vat:.2f}, which is {ans_str}."
+        "hint_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
     }
     return _make_q("num_pct_reverse_percentage_pre_vat_cost", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -259,7 +259,7 @@ def generate_subskill_50(r: random.Random) -> Dict[str, Any]:
     hints = {
         "hint_1": f"If the discount was {pct_discount}%, the customer paid {100 - pct_discount}% of the original price.",
         "hint_2": f"Divide {_fmt_curr(discounted_price)} by {rem_pct / 100}.",
-        "hint_3": f"{discounted_price:.2f} ÷ {rem_pct/100} = {orig_price:.2f}, which is {ans_str}."
+        "hint_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
     }
     return _make_q("num_pct_reverse_percentage_pre_discount_price", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -292,7 +292,7 @@ def generate_subskill_51(r: random.Random) -> Dict[str, Any]:
     hints = {
         "hint_1": "Divide the number of learners who passed by the total number of learners in the class.",
         "hint_2": f"Multiply ({passed} / {total_learners}) by 100.",
-        "hint_3": f"({passed} / {total_learners}) × 100 = {true_pct}%, which is {ans_str}."
+        "hint_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
     }
     return _make_q("num_pct_pass_rate_test_score_percentage", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -327,6 +327,6 @@ def generate_subskill_52(r: random.Random) -> Dict[str, Any]:
     hints = {
         "hint_1": f"Write {deposit_pct}% as a decimal ({deposit_pct/100}).",
         "hint_2": f"Multiply the cash price {_fmt_curr(cash_price)} by {deposit_pct/100}.",
-        "hint_3": f"{cash_price} × {deposit_pct/100} = {deposit_amt:.2f}, giving {ans_str}."
+        "hint_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
     }
     return _make_q("num_pct_deposit_and_hire_purchase_percentage", prompt, ans_str, sol, rubric, hints, 2, r=r)

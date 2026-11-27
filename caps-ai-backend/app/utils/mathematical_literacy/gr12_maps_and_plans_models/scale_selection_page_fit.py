@@ -46,7 +46,7 @@ def gen_subskill_01(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Recall that in ratio scales 1 : x, a smaller denominator x means the representation is closer to actual size."
     t2 = f"Compare the fractions: 1/{scales[0]} is greater than 1/{scales[2]}."
-    t3 = f"The largest fraction is 1/{smallest_denom}, meaning 1 cm on the model represents only {smallest_denom} cm in reality, producing the largest physical model."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Express scales as unit fractions: 1/{scales[0]}, 1/{scales[1]}, and 1/{scales[2]} [1 Mark: Method].",
@@ -120,7 +120,7 @@ def gen_subskill_02(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Convert real dimensions from metres to centimetres (multiply by 100)."
     t2 = "Divide real dimensions in cm by each scale factor to find the drawing dimensions."
-    t3 = f"1 : 20 produces a plan that exceeds the 29,7 cm page length. 1 : {valid_scale} fits ({_fmt(ml_cm, 1)} cm ≤ 29,7 cm) while maximizing detail."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Convert real dimensions to cm: Length = {_fmt(real_l_m * 100, 0)} cm, Width = {_fmt(real_w_m * 100, 0)} cm [1 Mark: Method].",
@@ -181,7 +181,7 @@ def gen_subskill_03(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Convert the sports hall dimensions from metres to centimetres."
     t2 = "Divide the real dimensions in cm by each candidate scale."
-    t3 = f"At 1 : {chosen_scale}, length is {_fmt(plan_l, 1)} cm and width is {_fmt(plan_w, 1)} cm, which fits within the 42,0 cm × 29,7 cm board."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Real dimensions in cm: Length = {_fmt(length_m * 100, 0)} cm, Width = {_fmt(width_m * 100, 0)} cm [1 Mark: Method].",
@@ -236,8 +236,8 @@ def gen_subskill_04(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = "First find the model's footprint by dividing real dimensions (in cm) by the scale denominator."
-    t2 = f"Remember that the border extends on BOTH opposite sides, so add 2 × {_fmt(border_cm, 1)} cm = {_fmt(2 * border_cm, 1)} cm to both length and width."
-    t3 = f"Model length = {_fmt(model_l_cm, 1)} cm. Baseboard length = {_fmt(model_l_cm, 1)} + {_fmt(2 * border_cm, 1)} = {_fmt(board_l_cm, 1)} cm. Model width = {_fmt(model_w_cm, 1)} cm. Baseboard width = {_fmt(model_w_cm, 1)} + {_fmt(2 * border_cm, 1)} = {_fmt(board_w_cm, 1)} cm."
+    t2 = f"Evaluate Remember that the border extends on BOTH opposite sides, so add 2 × {_fmt(border_cm, 1)} cm carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate model building footprint: Length = ({_fmt(real_l, 1)} × 100) ÷ {scale} = {_fmt(model_l_cm, 1)} cm; Width = ({_fmt(real_w, 1)} × 100) ÷ {scale} = {_fmt(model_w_cm, 1)} cm [1 Mark: Method].",
@@ -298,7 +298,7 @@ def gen_subskill_05(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Add the wall height and roof apex height together to find the total real-life vertical height."
     t2 = "Convert the total real height to centimetres, then divide by the scale denominator."
-    t3 = f"Total real height = {_fmt(wall_h_m, 2)} m + {_fmt(roof_h_m, 2)} m = {_fmt(total_real_h_m, 2)} m = {_fmt(total_real_h_m * 100, 0)} cm. Model height = {_fmt(total_real_h_m * 100, 0)} ÷ {scale} = {_fmt(model_h_cm, 2)} cm."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Total real vertical height = {_fmt(wall_h_m, 2)} m + {_fmt(roof_h_m, 2)} m = {_fmt(total_real_h_m, 2)} m = {_fmt(total_real_h_m * 100, 0)} cm [1 Mark: Method].",
@@ -355,7 +355,7 @@ def gen_subskill_06(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Consider the physical size of 7 metres reduced by this scale."
     t2 = "A scale of 1 : 500 would make a 7 m house only 1,4 cm long, whereas 1 : 5 would make it 1,4 metres long."
-    t3 = f"The correct critique is that it is {item['size']}."
+    t3 = "Compare the scaled model length in cm against practical physical construction limits."
 
     explanation = [
         f"Step 1: Calculate the model size resulting from {item['scale']} [1 Mark: Method].",
@@ -403,7 +403,7 @@ def gen_subskill_07(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Convert the real length from metres to millimetres by multiplying by 1 000."
     t2 = f"Divide the real millimetres by the scale denominator ({scale})."
-    t3 = f"Real length = {_fmt(real_m, 2)} m × 1 000 = {_fmt(real_mm, 0)} mm. Model length = {_fmt(real_mm, 0)} ÷ {scale} = {_fmt(model_mm, 1)} mm."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Convert real length to mm: {_fmt(real_m, 2)} m × 1 000 = {_fmt(real_mm, 0)} mm [1 Mark: Method].",
@@ -449,7 +449,7 @@ def gen_subskill_08(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Multiply the measured model length in cm by the scale denominator ({scale})."
     t2 = "Convert the resulting actual length from centimetres to metres by dividing by 100."
-    t3 = f"Actual cm = {_fmt(measured_cm, 1)} cm × {scale} = {_fmt(real_cm, 1)} cm. In metres = {_fmt(real_cm, 1)} ÷ 100 = {_fmt(real_m, 2)} m."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Multiply model measurement by scale factor: {_fmt(measured_cm, 1)} cm × {scale} = {_fmt(real_cm, 1)} cm [1 Mark: Method].",

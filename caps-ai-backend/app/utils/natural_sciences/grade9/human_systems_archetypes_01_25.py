@@ -111,7 +111,7 @@ def _make_organ_plate_question(
         "hints": {
             "tier_1": f"Observe where Pin {target_pin} is pointing on the {system_label} diagram.",
             "tier_2": f"This structure is known for: {target['description'][:60]}...",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for make organ plate question, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": [f"organ_plate_identification_{target_key}_misconception"],
     }
@@ -216,7 +216,7 @@ def arch_13_human_body_systems_overview_and_integration(rng: random.Random) -> D
         "hints": {
             "tier_1": f"Think about what the {sys_name} accomplishes for the body.",
             "tier_2": f"Match {sys_name} to its defining physiological function.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human body systems overview and integration, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["body_systems_purposes_overview_misconception"],
     }
@@ -263,7 +263,7 @@ def arch_14_digestive_system_four_core_processes_ingestion_digestion_absorption_
         "hints": {
             "tier_1": f"Is {target_stage} taking in food, breaking it down, absorbing it, or expelling faeces?",
             "tier_2": f"Match {target_stage} to its exact biological definition.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for digestive system four core processes ingestion digestion absorption egestion, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["digestion_vs_absorption_vs_egestion_misconception"],
     }
@@ -316,7 +316,7 @@ def arch_15_mechanical_vs_chemical_digestion_peristalsis_and_enzymes(rng: random
         "hints": {
             "tier_1": "Does mechanical digestion break chemical bonds or only physical size?",
             "tier_2": "Mechanical digestion physically breaks food to increase surface area; chemical digestion breaks bonds using enzymes.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for mechanical vs chemical digestion peristalsis and enzymes, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["mechanical_vs_chemical_digestion_misconception"],
     }
@@ -362,7 +362,7 @@ def arch_16_digestive_enzymes_carbohydrases_proteases_and_lipases(rng: random.Ra
         "hints": {
             "tier_1": f"Is {target_enz.split()[0]} a carbohydrase, protease, or lipase?",
             "tier_2": f"Match {target_enz} to its specific food substrate and monomer products.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for digestive enzymes carbohydrases proteases and lipases, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["digestive_enzymes_substrate_products_misconception"],
     }
@@ -418,7 +418,7 @@ def arch_17_circulatory_system_closed_double_circulation_pulmonary_and_systemic(
         "hints": {
             "tier_1": f"Does {target_c} travel to the lungs or to the rest of the body?",
             "tier_2": "Pulmonary goes to lungs for oxygenation; systemic goes to body organs at higher pressure.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for circulatory system closed double circulation pulmonary and systemic, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["pulmonary_vs_systemic_circulation_misconception"],
     }
@@ -471,7 +471,7 @@ def arch_18_blood_vessels_structural_comparison_arteries_veins_capillaries(rng: 
         "hints": {
             "tier_1": f"Think about wall thickness, lumen width, and valves for an {target_v.lower()}.",
             "tier_2": f"Arteries have thick elastic walls; veins have valves and wide lumens; capillaries are 1 cell thick.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for blood vessels structural comparison arteries veins capillaries, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["artery_vein_capillary_structural_differences_misconception"],
     }
@@ -517,7 +517,7 @@ def arch_19_components_of_blood_plasma_erythrocytes_leukocytes_platelets(rng: ra
         "hints": {
             "tier_1": f"Is {target_comp.split()[0]} liquid plasma, oxygen-carrying, immune defense, or clotting?",
             "tier_2": f"Match {target_comp} to its specific physiological role in blood.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for components of blood plasma erythrocytes leukocytes platelets, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["blood_components_and_functions_misconception"],
     }
@@ -561,7 +561,7 @@ def arch_20_respiratory_system_tract_anatomy_trachea_bronchi_alveoli(rng: random
         "hints": {
             "tier_1": f"Why does the body need {target_s.split()[0]} in the respiratory tract?",
             "tier_2": "Cartilage keeps airways open; cilia sweep mucus; alveoli provide surface area for gas diffusion.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for respiratory system tract anatomy trachea bronchi alveoli, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["respiratory_anatomy_cartilage_alveoli_misconception"],
     }
@@ -614,7 +614,7 @@ def arch_21_breathing_ventilation_mechanics_inhalation_vs_exhalation(rng: random
         "hints": {
             "tier_1": f"During {target_p}, does the diaphragm contract or relax, and does thoracic volume increase or decrease?",
             "tier_2": "Inhalation increases thoracic volume causing lower pressure; exhalation decreases volume causing higher pressure.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for breathing ventilation mechanics inhalation vs exhalation, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["breathing_mechanics_diaphragm_pressure_misconception"],
     }
@@ -633,9 +633,9 @@ def arch_22_alveolar_gas_exchange_diffusion_gradients_oxygen_and_carbon_dioxide(
     )
     options = [
         correct,
-        "A thick wall of dry limestone rock that prevents any liquid water from contacting air.",
-        "Zero concentration difference between air and blood so gases remain completely stationary.",
-        "A cold vacuum chamber that freezes all gas molecules into solid carbon crystals.",
+        "A thick impermeable wall of dry limestone rock that prevents any liquid water from contacting air.",
+        "Zero partial-pressure concentration difference between alveolar air and blood so gases remain stationary.",
+        "A cold vacuum chamber inside the thorax that freezes all gas molecules into solid carbon crystals.",
     ]
     rng.shuffle(options)
     sol = (
@@ -661,7 +661,7 @@ def arch_22_alveolar_gas_exchange_diffusion_gradients_oxygen_and_carbon_dioxide(
         "hints": {
             "tier_1": "What features make an efficient gas exchange surface?",
             "tier_2": "Large surface area, thin membrane (1 cell thick), moist surface, and steep concentration gradients.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for alveolar gas exchange diffusion gradients oxygen and carbon dioxide, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["alveolar_gas_exchange_adaptations_misconception"],
     }
@@ -706,7 +706,7 @@ def arch_23_musculoskeletal_system_bone_tissue_cartilage_and_marrow(rng: random.
         "hints": {
             "tier_1": f"Is {target_t.split()[0]} dense, spongy with marrow, or smooth joint cartilage?",
             "tier_2": f"Match {target_t} to its specific histological structure and role.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for musculoskeletal system bone tissue cartilage and marrow, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["bone_histology_cartilage_marrow_misconception"],
     }
@@ -750,7 +750,7 @@ def arch_24_joints_classification_ball_and_socket_hinge_and_pivot(rng: random.Ra
         "hints": {
             "tier_1": f"Think about how the shoulder/hip, elbow/knee, or neck pivots.",
             "tier_2": "Ball-and-socket allows all-plane rotation; hinge allows single-plane movement; pivot allows rotation on an axis.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for joints classification ball and socket hinge and pivot, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["synovial_joints_movement_planes_misconception"],
     }
@@ -803,7 +803,7 @@ def arch_25_tendons_vs_ligaments_connective_tissue_function(rng: random.Random) 
         "hints": {
             "tier_1": "Does it connect muscle-to-bone or bone-to-bone?",
             "tier_2": "Tendons connect muscle to bone; ligaments connect bone to bone at joints.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for tendons vs ligaments connective tissue function, checking units, signs, and Human Systems conventions.',
         },
         "misconception_tags": ["tendon_vs_ligament_confusion_misconception"],
     }

@@ -45,7 +45,7 @@ def arch_26_perimeter_of_square_algebraic_simplification(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_26",
-        "hints": {"tier_1": "Multiply the side length by 4.", "tier_2": f"4({expr}) = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply the side length by 4.", "tier_2": 'Recall the governing rule, relationship, or classification for perimeter of square algebraic simplification and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for perimeter of square algebraic simplification, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["multiplying_only_the_first_term_by_four"]
     }
 
@@ -78,7 +78,7 @@ def arch_27_perimeter_of_equilateral_triangle_algebraic(rng: random.Random) -> D
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_27",
-        "hints": {"tier_1": "Multiply the side length by 3.", "tier_2": f"3({c}a + {k}) = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply the side length by 3.", "tier_2": 'Recall the governing rule, relationship, or classification for perimeter of equilateral triangle algebraic and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for perimeter of equilateral triangle algebraic, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["adding_instead_of_multiplying_three_sides"]
     }
 
@@ -111,7 +111,7 @@ def arch_28_perimeter_of_regular_pentagon_algebraic(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_28",
-        "hints": {"tier_1": "A regular pentagon has 5 equal sides.", "tier_2": f"5({c}y - {k}) = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": "A regular pentagon has 5 equal sides.", "tier_2": 'Recall the governing rule, relationship, or classification for perimeter of regular pentagon algebraic and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for perimeter of regular pentagon algebraic, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["confusing_pentagon_with_hexagon"]
     }
 
@@ -144,7 +144,7 @@ def arch_29_perimeter_of_regular_hexagon_algebraic(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_29",
-        "hints": {"tier_1": "Hexagon has 6 sides.", "tier_2": f"6({c}m + {k}) = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": "Hexagon has 6 sides.", "tier_2": 'Recall the governing rule, relationship, or classification for perimeter of regular hexagon algebraic and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for perimeter of regular hexagon algebraic, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["distributive_bracket_expansion_error"]
     }
 
@@ -180,7 +180,7 @@ def arch_30_perimeter_of_composite_l_shape_algebraic(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_alg2_30",
-        "hints": {"tier_1": "Perimeter = 2(width + height) for rectilinear L-shape.", "tier_2": "2(3x + 4) + 2(2x + 5).", "tier_3": ans},
+        "hints": {"tier_1": "Perimeter = 2(width + height) for rectilinear L-shape.", "tier_2": "2(3x + 4) + 2(2x + 5).", "tier_3": 'Execute the full calculation or structured reasoning for perimeter of composite l shape algebraic, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["attempting_to_subtract_inner_corners_from_perimeter"]
     }
 
@@ -214,7 +214,7 @@ def arch_31_area_of_rectangle_monomial_by_binomial(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_31",
-        "hints": {"tier_1": "Area = length × width.", "tier_2": f"{w}({c}x + {k}) = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": "Area = length × width.", "tier_2": 'Recall the governing rule, relationship, or classification for area of rectangle monomial by binomial and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for area of rectangle monomial by binomial, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["confusing_area_with_perimeter_formula"]
     }
 
@@ -246,7 +246,7 @@ def arch_32_area_of_square_algebraic_side_length(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_32",
-        "hints": {"tier_1": "Square both the coefficient and the variable.", "tier_2": f"({c}x) × ({c}x) = {c*c}x^2.", "tier_3": ans},
+        "hints": {"tier_1": "Square both the coefficient and the variable.", "tier_2": 'Recall the governing rule, relationship, or classification for area of square algebraic side length and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for area of square algebraic side length, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["forgetting_to_square_the_coefficient"]
     }
 
@@ -278,7 +278,7 @@ def arch_33_fractional_coefficients_collecting_like_terms(rng: random.Random) ->
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_33",
-        "hints": {"tier_1": "Convert 1/2 to 2/4.", "tier_2": "2/4 + 1/4 = 3/4.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to fractional coefficients collecting like terms within Algebraic Expressions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for fractional coefficients collecting like terms and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for fractional coefficients collecting like terms, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["adding_numerators_and_denominators_directly"]
     }
 
@@ -310,7 +310,7 @@ def arch_34_fractional_coefficients_subtraction(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_34",
-        "hints": {"tier_1": "Express 1/3 as 2/6.", "tier_2": "5/6 - 2/6 = 3/6 = 1/2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to fractional coefficients subtraction within Algebraic Expressions 2.', "tier_2": "5/6 - 2/6 = 3/6 = 1/2.", "tier_3": 'Execute the full calculation or structured reasoning for fractional coefficients subtraction, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["forgetting_to_simplify_fractional_coefficient"]
     }
 
@@ -342,7 +342,7 @@ def arch_35_decimal_coefficients_addition(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg2_35",
-        "hints": {"tier_1": f"Add {a} and {b}.", "tier_2": f"({a} + {b})x = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to decimal coefficients addition within Algebraic Expressions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for decimal coefficients addition and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for decimal coefficients addition, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["decimal_point_misalignment_addition"]
     }
 
@@ -374,7 +374,7 @@ def arch_36_decimal_coefficients_subtraction(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg2_36",
-        "hints": {"tier_1": f"Calculate {a} - {b}.", "tier_2": f"({a} - {b})m = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to decimal coefficients subtraction within Algebraic Expressions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for decimal coefficients subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for decimal coefficients subtraction, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["decimal_borrowing_subtraction_error"]
     }
 
@@ -409,7 +409,7 @@ def arch_37_like_terms_with_squared_variables(rng: random.Random) -> Dict[str, A
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_37",
-        "hints": {"tier_1": "All terms share x^2.", "tier_2": f"({c1} + {c2} - {c3})x^2 = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": "All terms share x^2.", "tier_2": 'Recall the governing rule, relationship, or classification for like terms with squared variables and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for like terms with squared variables, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["adding_powers_when_collecting_like_terms"]
     }
 
@@ -447,7 +447,7 @@ def arch_38_distinguishing_x_and_x_squared_terms(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_38",
-        "hints": {"tier_1": "x^2 and x are different terms.", "tier_2": f"Combine {a1}x^2+{a2}x^2 and {b1}x+{b2}x.", "tier_3": ans},
+        "hints": {"tier_1": "x^2 and x are different terms.", "tier_2": f"Combine {a1}x^2+{a2}x^2 and {b1}x+{b2}x.", "tier_3": 'Execute the full calculation or structured reasoning for distinguishing x and x squared terms, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["combining_x_and_x_squared_terms"]
     }
 
@@ -484,7 +484,7 @@ def arch_39_cubed_and_squared_terms_combining(rng: random.Random) -> Dict[str, A
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_39",
-        "hints": {"tier_1": "Group x^3 terms together and x^2 terms together.", "tier_2": f"{c1-c2}x^3 + {s1+s2}x^2.", "tier_3": ans},
+        "hints": {"tier_1": "Group x^3 terms together and x^2 terms together.", "tier_2": 'Recall the governing rule, relationship, or classification for cubed and squared terms combining and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cubed and squared terms combining, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["adding_different_power_terms_together"]
     }
 
@@ -520,7 +520,7 @@ def arch_40_algebraic_word_problem_consecutive_integers(rng: random.Random) -> D
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_alg2_40",
-        "hints": {"tier_1": "Consecutive integers are n, n+1, and n+2.", "tier_2": "Add them: n + n + 1 + n + 2 = 3n + 3.", "tier_3": ans},
+        "hints": {"tier_1": "Consecutive integers are n, n+1, and n+2.", "tier_2": 'Recall the governing rule, relationship, or classification for algebraic word problem consecutive integers and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for algebraic word problem consecutive integers, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["consecutive_numbers_step_error"]
     }
 
@@ -555,7 +555,7 @@ def arch_41_algebraic_word_problem_ages_in_years(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_alg2_41",
-        "hints": {"tier_1": f"Father = {mult}x + {extra}.", "tier_2": f"Total = x + {mult}x + {extra} = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to algebraic word problem ages in years within Algebraic Expressions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for algebraic word problem ages in years and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for algebraic word problem ages in years, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["forgetting_to_include_thabos_own_age_in_sum"]
     }
 
@@ -595,7 +595,7 @@ def arch_42_algebraic_word_problem_shopping_cost(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg2_42",
-        "hints": {"tier_1": "Combine the notebooks (x) and pens (y).", "tier_2": f"({n1}+{n2})x + ({p1}+{p2})y = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": "Combine the notebooks (x) and pens (y).", "tier_2": 'Recall the governing rule, relationship, or classification for algebraic word problem shopping cost and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for algebraic word problem shopping cost, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["combining_different_item_cost_variables"]
     }
 
@@ -630,7 +630,7 @@ def arch_43_algebraic_word_problem_travel_distance(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_alg2_43",
-        "hints": {"tier_1": "Total = 60t + 80(t - 1).", "tier_2": "60t + 80t - 80 = 140t - 80.", "tier_3": ans},
+        "hints": {"tier_1": "Total = 60t + 80(t - 1).", "tier_2": 'Recall the governing rule, relationship, or classification for algebraic word problem travel distance and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for algebraic word problem travel distance, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["forgetting_to_expand_bracket_in_distance"]
     }
 
@@ -668,7 +668,7 @@ def arch_44_substitution_into_simplified_expression(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_alg2_44",
-        "hints": {"tier_1": "Simplified form is 4x + 14.", "tier_2": f"4({x_val}) + 14 = {ans_val}.", "tier_3": ans},
+        "hints": {"tier_1": "Simplified form is 4x + 14.", "tier_2": 'Recall the governing rule, relationship, or classification for substitution into simplified expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for substitution into simplified expression, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["sign_error_expanding_negative_bracket"]
     }
 
@@ -841,7 +841,7 @@ def arch_49_nested_algebraic_simplification(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_alg2_49",
-        "hints": {"tier_1": "Expand inner round brackets first.", "tier_2": "2(3x + 10) = 6x + 20.", "tier_3": ans},
+        "hints": {"tier_1": "Expand inner round brackets first.", "tier_2": 'Recall the governing rule, relationship, or classification for nested algebraic simplification and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for nested algebraic simplification, checking units, signs, and Algebraic Expressions 2 conventions.'},
         "misconception_tags": ["order_of_operations_with_nested_brackets"]
     }
 

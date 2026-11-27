@@ -43,7 +43,7 @@ def generate_25_calculating_range_and_limitations(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Subtract the minimum mark from the maximum mark.",
-        tier_2=f"{max_v}% - {min_v}% = {rng_val}%.",
+        tier_2=f"Evaluate {max_v}% - {min_v}% carefully and check the units.",
         tier_3="The range is sensitive to single extreme values and does not show how marks cluster in the middle.",
         r=r,
     )
@@ -91,7 +91,7 @@ def generate_26_quartiles_odd_dataset(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Locate the middle number (median), then find the middle of the bottom half (Q1) and top half (Q3).",
         tier_2=f"The median is {med}%. The bottom half middle is {q1}%, and the top half middle is {q3}%.",
-        tier_3=f"Q1 = {q1}%, Median = {med}%, Q3 = {q3}%.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -139,7 +139,7 @@ def generate_27_quartiles_even_dataset(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Split the 12 numbers into two equal groups of 6 numbers.",
         tier_2=f"Q1 is the average of {data[2]} and {data[3]}; Q3 is the average of {data[8]} and {data[9]}.",
-        tier_3=f"Q1 = {_fmt(q1, 1)}%, Median = {_fmt(med, 1)}%, Q3 = {_fmt(q3, 1)}%.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -176,8 +176,8 @@ def generate_28_calculating_iqr(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract Q1 from Q3.",
-        tier_2=f"{q3}% - {q1}% = {iqr}%.",
-        tier_3=f"The IQR is {iqr}%, representing the spread of the middle 50% of data.",
+        tier_2=f"Evaluate {q3}% - {q1}% carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -215,8 +215,8 @@ def generate_29_semi_interquartile_range(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="First find the IQR by subtracting Q1 from Q3, then divide by 2.",
-        tier_2=f"({q3} - {q1}) ÷ 2 = {iqr} ÷ 2.",
-        tier_3=f"The semi-IQR is {_fmt(siqr, 1)}%.",
+        tier_2=f"Evaluate ({q3} - {q1}) ÷ 2 carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -252,7 +252,7 @@ def generate_30_interpreting_percentile_ranks(r: random.Random) -> Dict[str, Any
         explanation=explanation,
         tier_1="Percentile rank measures standing relative to the rest of the cohort, not the actual test mark.",
         tier_2=f"The {percentile}th percentile means {percentile}% of students scored at or below Patrick's score of {score}%.",
-        tier_3=f"{percentile}% scored ≤ {score}%, and {100 - percentile}% scored > {score}%.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -337,6 +337,6 @@ def generate_32_position_of_kth_percentile(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Multiply the percentile fraction (p / 100) by the total number of data values.",
         tier_2=f"Calculate ({p} ÷ 100) × {n}.",
-        tier_3=f"The rank position is {rank}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )

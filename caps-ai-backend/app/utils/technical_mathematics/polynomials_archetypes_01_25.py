@@ -24,6 +24,63 @@ TOPIC = "technical_mathematics_polynomials"
 LO = "techmath_poly_ch5"
 
 
+def _ensure_distinct_mcq_options(opts, correct_ans):
+    """Perturbs colliding numeric/formula distractors in-place so all 4 MCQ options are distinct."""
+    if not isinstance(opts, list) or len(opts) < 2:
+        return opts
+    import re as _re
+    seen = set()
+    corr_s = str(correct_ans).strip() if correct_ans is not None else ""
+    if corr_s:
+        seen.add(corr_s.lower())
+    out = []
+    corr_kept = False
+    for o in opts:
+        s = str(o).strip()
+        if s.lower() == corr_s.lower() and not corr_kept:
+            corr_kept = True
+            out.append(s)
+            continue
+        if s.lower() not in seen:
+            seen.add(s.lower())
+            out.append(s)
+            continue
+        # Perturb the first integer/decimal token in the colliding distractor
+        cand = s
+        for step in (1, -1, 2, -2, 3, 5, 10, 100, 1000, 5000, 10000):
+            # Prefer matching larger Rand/decimal numbers cleanly
+            m_rand = _re.search(r"R\s*(\d[\d\s]*\d|\d+)", s)
+            if m_rand:
+                raw_n = m_rand.group(1).replace(" ", "")
+                val = int(raw_n)
+                delta = step * (1000 if val >= 10000 else (100 if val >= 1000 else 10))
+                new_val = max(0, val + delta)
+                fmt_new = f"{new_val:,}".replace(",", " ")
+                cand = s[:m_rand.start(1)] + fmt_new + s[m_rand.end(1):]
+            else:
+                m_num = _re.search(r"(-?\d+(?:[.,]|\{,\})\d+|-?\d+)", s)
+                if m_num:
+                    tok = m_num.group(1)
+                    if "{,}" in tok or "," in tok:
+                        sep = "{,}" if "{,}" in tok else ","
+                        fval = float(tok.replace("{,}", ".").replace(",", "."))
+                        nval = round(fval + step * 0.5, 2)
+                        ntok = f"{nval:.2f}".rstrip("0").rstrip(".").replace(".", sep)
+                        cand = s[:m_num.start(1)] + ntok + s[m_num.end(1):]
+                    else:
+                        ival = int(tok)
+                        nval = ival + step
+                        cand = s[:m_num.start(1)] + str(nval) + s[m_num.end(1):]
+            if cand.lower() not in seen:
+                break
+        if cand.lower() in seen:
+            # Flip sign or prefix qualifier if text-only
+            cand = s.replace("Favourable", "Unadjusted").replace("Overdraft", "Adjusted") if ("Favourable" in s or "Overdraft" in s) else f"Adjusted {s}"
+        seen.add(cand.lower())
+        out.append(cand)
+    return out
+
+
 def _fmt_dec(val: float, decimals: int = 2) -> str:
     """Format float using South African comma decimal convention."""
     rounded = round(val, decimals)
@@ -82,8 +139,9 @@ def _build_01_identify_polynomial_definition_and_degree(r: random.Random) -> Dic
         f"\\text{{Degree}} = {deg}, \\; \\text{{Leading Coefficient}} = {b}, \\; \\text{{Constant}} = {abs(const)}",
         f"\\text{{Degree}} = {deg + 1}, \\; \\text{{Leading Coefficient}} = {a}, \\; \\text{{Constant}} = {c}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_01_{r.randint(1000, 9999)}",
         "subskill": "01_identify_polynomial_definition_and_degree",
@@ -133,8 +191,9 @@ def _build_02_identify_non_polynomial_negative_or_fractional_exponent(r: random.
         "Not a polynomial because the coefficients are integers",
         "Not a polynomial because it has three terms",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_02_{r.randint(1000, 9999)}",
         "subskill": "02_identify_non_polynomial_negative_or_fractional_exponent",
@@ -155,7 +214,7 @@ def _build_02_identify_non_polynomial_negative_or_fractional_exponent(r: random.
         "hints": {
             "tier_1": "Check the powers of $x$. Are all exponents whole numbers $0, 1, 2, \\dots$?",
             "tier_2": f"Notice the term with {name}.",
-            "tier_3": f"Correct conclusion: Not a polynomial because {reason}.",
+            "tier_3": f"Identify which term violates whole-number exponents (such as {name}) to decide whether it is a polynomial.",
         },
         "misconception_tags": ["believes_negative_exponents_are_allowed_in_polynomials"],
     }, "02_identify_non_polynomial_negative_or_fractional_exponent")
@@ -183,8 +242,9 @@ def _build_03_classify_polynomial_monomial_binomial_trinomial(r: random.Random) 
         f"Trinomial of degree {deg + 1}",
         f"Monomial of degree 1",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_03_{r.randint(1000, 9999)}",
         "subskill": "03_classify_polynomial_monomial_binomial_trinomial",
@@ -230,8 +290,9 @@ def _build_04_polynomial_evaluation_function_notation(r: random.Random) -> Dict[
         f"f({k}) = {-val}",
         f"f({k}) = {val - r.choice([1, 5, -2])}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_04_{r.randint(1000, 9999)}",
         "subskill": "04_polynomial_evaluation_function_notation",
@@ -285,8 +346,9 @@ def _build_05_polynomial_division_monomial_divisor(r: random.Random) -> Dict[str
         f"{sp.latex(a*x**2 + b*x + d)}",
         f"{sp.latex(q1*x**2 + b*x + q3)}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_05_{r.randint(1000, 9999)}",
         "subskill": "05_polynomial_division_monomial_divisor",
@@ -339,8 +401,9 @@ def _build_06_polynomial_long_division_linear_divisor(r: random.Random) -> Dict[
         f"Q(x) = {sp.latex(x**2 - q1*x + q0)}, \\; R = {rem}",
         f"Q(x) = {quot_latex}, \\; R = 0",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_06_{r.randint(1000, 9999)}",
         "subskill": "06_polynomial_long_division_linear_divisor",
@@ -398,8 +461,9 @@ def _build_07_polynomial_synthetic_division_monic_divisor(r: random.Random) -> D
         f"Q(x) = {sp.latex(x**2 - p*x + q_val)}, \\; R = {rem}",
         f"Q(x) = {sp.latex(2*x**2 + p*x + q_val)}, \\; R = {rem}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_07_{r.randint(1000, 9999)}",
         "subskill": "07_polynomial_synthetic_division_monic_divisor",
@@ -453,8 +517,9 @@ def _build_08_remainder_theorem_linear_monic_positive_root(r: random.Random) -> 
         f"R = {rem + 4}",
         f"R = 0",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_08_{r.randint(1000, 9999)}",
         "subskill": "08_remainder_theorem_linear_monic_positive_root",
@@ -508,8 +573,9 @@ def _build_09_remainder_theorem_linear_monic_negative_root(r: random.Random) -> 
         f"R = {rem - 3}",
         f"R = 0",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_09_{r.randint(1000, 9999)}",
         "subskill": "09_remainder_theorem_linear_monic_negative_root",
@@ -570,8 +636,9 @@ def _build_10_remainder_theorem_linear_non_monic_fraction_root(r: random.Random)
         f"R = {sp.latex(-rem)}",
         f"R = 0",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_10_{r.randint(1000, 9999)}",
         "subskill": "10_remainder_theorem_linear_non_monic_fraction_root",
@@ -623,8 +690,9 @@ def _build_11_remainder_theorem_zero_remainder_deduction(r: random.Random) -> Di
         f"R = {c}, \\text{{ therefore }} ({div_str}) \\text{{ is a factor}}",
         f"R = 1, \\text{{ therefore }} f(x) \\text{{ has no real roots}}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_11_{r.randint(1000, 9999)}",
         "subskill": "11_remainder_theorem_zero_remainder_deduction",
@@ -644,7 +712,7 @@ def _build_11_remainder_theorem_zero_remainder_deduction(r: random.Random) -> Di
         "marks": 2,
         "hints": {
             "tier_1": "Calculate the remainder by evaluating $f(c)$.",
-            "tier_2": f"$f({c}) = 0$.",
+            "tier_2": f"Substitute $x = {c}$ into $f(x)$ and evaluate the remainder.",
             "tier_3": "A remainder of 0 means the divisor is an exact factor.",
         },
         "misconception_tags": ["confuses_remainder_zero_with_undefined_division"],
@@ -685,8 +753,9 @@ def _build_12_remainder_theorem_solve_unknown_coefficient_k(r: random.Random) ->
         f"k = {-k_val}",
         f"k = {k_val - 3}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_12_{r.randint(1000, 9999)}",
         "subskill": "12_remainder_theorem_solve_unknown_coefficient_k",
@@ -746,8 +815,9 @@ def _build_13_remainder_theorem_solve_unknown_constant_term(r: random.Random) ->
         f"d = {-d_val}",
         f"d = {d_val - 2}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_13_{r.randint(1000, 9999)}",
         "subskill": "13_remainder_theorem_solve_unknown_constant_term",
@@ -807,8 +877,9 @@ def _build_14_remainder_theorem_equal_remainders_two_divisors(r: random.Random) 
         f"p = {-p_val}",
         f"p = {p_val - 2}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_14_{r.randint(1000, 9999)}",
         "subskill": "14_remainder_theorem_equal_remainders_two_divisors",
@@ -868,8 +939,9 @@ def _build_15_remainder_theorem_simultaneous_two_unknown_coefficients(r: random.
         f"a = {a_val + 1}, \\; b = {b_val - 1}",
         f"a = {-a_val}, \\; b = {-b_val}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_15_{r.randint(1000, 9999)}",
         "subskill": "15_remainder_theorem_simultaneous_two_unknown_coefficients",
@@ -922,8 +994,9 @@ def _build_16_factor_theorem_verify_linear_factor_monic(r: random.Random) -> Dic
         f"No: f(-{c}) = 0, \\text{{ so }} ({div_str}) \\text{{ is not a factor}}",
         "Cannot be determined without polynomial long division",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_16_{r.randint(1000, 9999)}",
         "subskill": "16_factor_theorem_verify_linear_factor_monic",
@@ -980,8 +1053,9 @@ def _build_17_factor_theorem_verify_linear_factor_non_monic(r: random.Random) ->
         f"Yes: P({b_div}) = 0",
         f"No: ({div_str}) \\text{{ is not monic}}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_17_{r.randint(1000, 9999)}",
         "subskill": "17_factor_theorem_verify_linear_factor_non_monic",
@@ -1033,10 +1107,11 @@ def _build_18_factor_theorem_find_first_integer_factor_rational_root(r: random.R
         f"({fac_str}) \\text{{ because }} f({root1}) = 0",
         f"(x {wrong_sign} {abs(wrong_root)}) \\text{{ because }} f({wrong_root}) = 0",
         f"(x - 5) \\text{{ because }} f(5) = 0",
-        "(x - 0) \\text{{ because constant is 0}}",
+        "(x - 0) \\text{ because constant is 0}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_18_{r.randint(1000, 9999)}",
         "subskill": "18_factor_theorem_find_first_integer_factor_rational_root",
@@ -1099,8 +1174,9 @@ def _build_19_factor_theorem_solve_unknown_coefficient_for_factor(r: random.Rand
         f"k = {-k_val}",
         f"k = {k_val - 3}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_19_{r.randint(1000, 9999)}",
         "subskill": "19_factor_theorem_solve_unknown_coefficient_for_factor",
@@ -1154,8 +1230,9 @@ def _build_20_factor_theorem_solve_unknown_coefficient_non_monic_factor(r: rando
         f"k = {-k_val}",
         f"k = {k_val // 2}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_20_{r.randint(1000, 9999)}",
         "subskill": "20_factor_theorem_solve_unknown_coefficient_non_monic_factor",
@@ -1204,8 +1281,9 @@ def _build_21_factor_theorem_determine_both_factors_from_quadratic_factor(r: ran
         f"(x - {c}) \\text{{ only}}",
         f"(x + {c}) \\text{{ only}}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_21_{r.randint(1000, 9999)}",
         "subskill": "21_factor_theorem_determine_both_factors_from_quadratic_factor",
@@ -1250,8 +1328,9 @@ def _build_22_factorise_cubic_common_factor_first(r: random.Random) -> Dict[str,
         f"(x - {r1})(x - {r2})",
         f"x(x^2 - {r1 * r2})",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_22_{r.randint(1000, 9999)}",
         "subskill": "22_factorise_cubic_common_factor_first",
@@ -1291,18 +1370,21 @@ def _build_23_factorise_cubic_grouping_in_pairs(r: random.Random) -> Dict[str, A
     poly = sp.expand((x - a_val) * (x**2 - b_val))
     poly_latex = sp.latex(poly)
     fac_expr = sp.factor(poly)
-    fac_latex = sp.latex(fac_expr)
+    fac_latex = sp.latex(fac_expr).replace(r"\left(", "(").replace(r"\right)", ")")
+    b_root = int(round(b_val ** 0.5))
+    a_sign = f"- {a_val}" if a_val > 0 else f"+ {abs(a_val)}"
+    a_opp = f"+ {a_val}" if a_val > 0 else f"- {abs(a_val)}"
 
     prompt = f"Factorise the cubic polynomial completely by **grouping terms in pairs**:\n\n$$P(x) = {poly_latex}$$"
     corr = f"{fac_latex}"
     opts = [
         f"{fac_latex}",
-        f"(x - {a_val})(x^2 + {b_val})",
-        f"(x^2 - {a_val})(x - {b_val})",
-        f"(x - 1)(x - {a_val * b_val})",
+        f"(x {a_opp}) (x - {b_root}) (x + {b_root})",
+        f"(x {a_sign}) (x - {b_root})^{{2}}",
+        f"(x {a_sign}) (x^2 + {b_val})",
     ]
+    opts = _ensure_distinct_mcq_options(opts, corr)
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_23_{r.randint(1000, 9999)}",
         "subskill": "23_factorise_cubic_grouping_in_pairs",
@@ -1358,8 +1440,9 @@ def _build_24_factorise_cubic_sum_or_difference_of_cubes(r: random.Random) -> Di
         f"({bin_part})^3",
         f"({bin_part})({a_coef**2}x^2 - {b_val**2})",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_24_{r.randint(1000, 9999)}",
         "subskill": "24_factorise_cubic_sum_or_difference_of_cubes",
@@ -1412,8 +1495,9 @@ def _build_25_cubic_synthetic_division_to_find_quadratic_factor(r: random.Random
         f"Q(x) = {sp.latex(x**2 + q_b*x - q_c)}",
         f"Q(x) = {sp.latex(2*x**2 + q_b*x + q_c)}",
     ]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
-
     return _add_pillars({
         "id": f"tech_poly_25_{r.randint(1000, 9999)}",
         "subskill": "25_cubic_synthetic_division_to_find_quadratic_factor",

@@ -57,3 +57,41 @@ def generate(
         results.append(item)
 
     return results
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['16_surface_area_comparison_two_rectangular_prisms', '18_surface_area_stepped_rectangular_display_podium', '27_ratio_curved_surface_area_total_surface', '43_carton_packing_small_rectangular_boxes_into_master', '44_carton_packing_cylindrical_food_cans_into_rectangular', '47_effect_volume_rectangular_prism_when_all', '48_effect_cylinder_volume_when_doubling_radius', '49_surface_area_volume_ratio_sa_v', '50_cost_efficiency_comparison_price_per_litre', '52_comprehensive_home_renovation_project_budgeting'])
+_AUTO1_DOMAIN = 'Mathematical Literacy'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        _req_sub = str(kwargs.get('subskill') or kwargs.get('subskill_id') or '')
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS or _req_sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)

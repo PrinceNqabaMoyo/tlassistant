@@ -393,7 +393,7 @@ def arch_01_production_definition_transformation(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Think of what turns raw ingredients or timber into finished products.",
             "tier_2": "Production always transforms inputs into useful outputs.",
-            "tier_3": "Select 'Production: transforming inputs into goods and services that satisfy human needs and wants'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_definition",
         concept_id="production_definition",
@@ -432,7 +432,7 @@ def arch_02_consumer_vs_producer_perspective(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Compare creating/supplying products against buying/using them.",
             "tier_2": "Producers transform resources for sale; consumers buy outputs to satisfy wants and needs.",
-            "tier_3": "Choose the statement distinguishing input-transformation for profit/income from buying and using outputs.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_consumer_vs_producer",
         concept_id="producer_vs_consumer",
@@ -477,7 +477,7 @@ def arch_03_goods_vs_services_classification(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Ask yourself: can you hold, weigh, and store this output on a shelf?",
             "tier_2": "Tangible physical products are goods; intangible performed activities are services.",
-            "tier_3": f"Select '{correct}'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_goods_vs_services",
         concept_id="goods_vs_services",
@@ -554,7 +554,7 @@ def arch_05_inputs_process_outputs_ipo_flowchart(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Examine the middle box labelled '2. PROCESS' and follow the arrows from left to right.",
             "tier_2": "Production turns low-value raw inputs into higher-value outputs through a transformation stage.",
-            "tier_3": f"Describe '{proc}' as transforming '{inp}' into useful finished '{outp}'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_ipo_flowchart",
         concept_id="ipo_production_system",
@@ -591,7 +591,7 @@ def arch_06_factors_of_production_natural_resources(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Identify which of the four factors covers raw gifts of nature rather than human effort or man-made tools.",
             "tier_2": "Land/natural resources earn Rent, whereas Labour earns Wages and Capital earns Interest.",
-            "tier_3": "Select 'Natural resources (Land) — paid Rent'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_factor_land",
         concept_id="factor_natural_resources",
@@ -627,7 +627,7 @@ def arch_07_factors_of_production_labour(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Focus on human physical and mental effort.",
             "tier_2": "Employees earn Wages or Salaries for supplying Labour.",
-            "tier_3": "Select 'Labour — paid Wages or Salaries'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_factor_labour",
         concept_id="factor_labour",
@@ -663,7 +663,7 @@ def arch_08_factors_of_production_capital(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Man-made machines and start-up money are NOT natural gifts of nature.",
             "tier_2": "Machines, buildings, and finance together make up Capital, which earns Interest.",
-            "tier_3": "Select 'Capital — paid Interest'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_factor_capital",
         concept_id="factor_capital",
@@ -807,7 +807,7 @@ def arch_11_intermediate_vs_final_goods(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Ask who buys the flour, fabric, or steel — an end household consumer or another factory/bakery?",
             "tier_2": "Goods processed further by another enterprise before reaching the final user are intermediate goods.",
-            "tier_3": "Select 'They are inputs purchased by another business to be processed further into a finished good for end consumers'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_intermediate_goods",
         concept_id="intermediate_vs_final_goods",
@@ -847,7 +847,7 @@ def arch_12_primary_sector_extraction_role(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Identify which stage comes FIRST before factories process anything.",
             "tier_2": "Extracting minerals, crops, timber, and fish directly from nature is Primary production.",
-            "tier_3": "Select 'Primary sector — harvesting and extracting raw materials directly from nature'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_primary_sector",
         concept_id="primary_sector",
@@ -888,7 +888,7 @@ def arch_13_secondary_sector_manufacturing_processing(rng: random.Random) -> Dic
         hints={
             "tier_1": "Think of the SECOND stage after farming/mining: factories and builders.",
             "tier_2": "Turning raw inputs into finished tangible products happens in the Secondary sector.",
-            "tier_3": "Select 'Secondary sector — processing raw materials from the primary sector into finished or semi-finished goods'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_secondary_sector",
         concept_id="secondary_sector",
@@ -928,7 +928,7 @@ def arch_14_tertiary_sector_services_distribution(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Retail shops, banks, transport, and healthcare do not farm or manufacture physical products.",
             "tier_2": "Distribution and service delivery belong to the third (Tertiary) sector.",
-            "tier_3": "Select 'Tertiary sector — delivering services and distributing goods from producers to final consumers'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_tertiary_sector",
         concept_id="tertiary_sector",
@@ -973,7 +973,7 @@ def arch_15_three_sector_production_chain_diagram(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Read each of the three boxes from left to right along the arrows.",
             "tier_2": "Primary extracts raw material -> Secondary processes/manufactures -> Tertiary transports and sells.",
-            "tier_3": f"Describe Primary ({p_name}), Secondary ({s_name}), and Tertiary ({t_name}) in sequence.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_three_sector_chain",
         concept_id="three_sector_chain",
@@ -1108,7 +1108,7 @@ def arch_18_developing_countries_primary_sector_dependency(rng: random.Random) -
         hints={
             "tier_1": "Compare the price of raw iron ore or raw cacao beans against a finished car or chocolate bar.",
             "tier_2": "Most profit and skilled jobs are created during Secondary manufacturing, not raw extraction.",
-            "tier_3": "Select the option noting lower/volatile prices for raw commodities and fewer value-added local jobs.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_developing_primary_share",
         concept_id="developing_country_sectors",
@@ -1157,7 +1157,7 @@ def arch_19_sector_share_gdp_comparison_bar_graph(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Locate the two Tertiary bars ('Dev-ing Tert' and 'Adv-ed Tert').",
             "tier_2": f"Subtract {dev_tert}% from {adv_tert}%.",
-            "tier_3": f"{adv_tert}% - {dev_tert}% = {diff} percentage points.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_sector_gdp_bar_graph",
         concept_id="sector_gdp_comparison",
@@ -1200,7 +1200,7 @@ def arch_20_sector_interdependence_domino_effect(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Remember: Primary feeds Secondary, Secondary supplies tools/goods, Tertiary moves/finances everything.",
             "tier_2": "Trace how missing inputs or stalled transport cascades down to mills/factories and shops/consumers.",
-            "tier_3": f"State sector interdependence and trace specific impacts onto {sec_hit} and {third_hit}.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_interdependence",
         concept_id="sector_interdependence",
@@ -1238,7 +1238,7 @@ def arch_21_renewable_resources_definition_and_examples(rng: random.Random) -> D
         hints={
             "tier_1": "Think about what 're-new-able' means regarding supply over a human lifetime.",
             "tier_2": "Solar energy arrives continuously and replanted trees regrow within years, unlike coal.",
-            "tier_3": "Select 'They are naturally replenished over a human lifetime or regrow continuously if harvested responsibly'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_renewable_resources",
         concept_id="renewable_resources",
@@ -1275,7 +1275,7 @@ def arch_22_non_renewable_resources_finite_depletion(rng: random.Random) -> Dict
         hints={
             "tier_1": "Can coal or crude oil regrow after a power station burns it?",
             "tier_2": "Non-renewable stocks are fixed/finite over human lifetimes.",
-            "tier_3": "Select 'Their Earth reserves are finite and cannot be replaced on a human timescale once extracted and burned/used'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_non_renewable_resources",
         concept_id="non_renewable_resources",
@@ -1312,7 +1312,7 @@ def arch_23_sustainable_use_of_resources_definition(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Look for the balance between TODAY'S production needs and FUTURE generations.",
             "tier_2": "Sustainability neither wastes everything now nor stops all human production.",
-            "tier_3": "Choose 'Using natural resources responsibly today without depleting them or damaging ecosystems for future generations'.",
+            "tier_3": "Identify inputs, transformation, and outputs, and calculate productivity and sustainable resource use.",
         },
         learning_objective_id="lo_prod_sustainable_definition",
         concept_id="sustainable_resource_use",

@@ -221,8 +221,8 @@ def arch_06_miscible_vs_immiscible_liquids(rng: random.Random) -> Dict[str, Any]
         "misconception_tags": ["miscibility_meaning"],
         "hints": {
             "tier_1": "Do these liquids mix into one phase or form layers?",
-            "tier_2": f"Miscible means mixable; immiscible means they separate. This pair is {term}.",
-            "tier_3": f"{term.capitalize()}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for miscible vs immiscible liquids and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for miscible vs immiscible liquids, checking units, signs, and Separating Mixtures conventions.'
         }
     }
 
@@ -319,8 +319,8 @@ def arch_09_solid_gas_liquid_gas_mixtures(rng: random.Random) -> Dict[str, Any]:
         "misconception_tags": ["smoke_and_foam_states"],
         "hints": {
             "tier_1": "What states of matter are interacting in this mixture?",
-            "tier_2": f"This is a {mix_type} mixture.",
-            "tier_3": f"{mix_type}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for solid gas liquid gas mixtures and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for solid gas liquid gas mixtures, checking units, signs, and Separating Mixtures conventions.'
         }
     }
 
@@ -395,8 +395,8 @@ def arch_11_sieving_particle_size_separation(rng: random.Random) -> Dict[str, An
         "misconception_tags": ["sieving_particle_size"],
         "hints": {
             "tier_1": "What allows smaller pieces to fall through the holes?",
-            "tier_2": "Particle size.",
-            "tier_3": f"Particle size; {passes_through} passes through."
+            "tier_2": 'Recall the governing rule, relationship, or classification for sieving particle size separation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for sieving particle size separation, checking units, signs, and Separating Mixtures conventions.'
         }
     }
 

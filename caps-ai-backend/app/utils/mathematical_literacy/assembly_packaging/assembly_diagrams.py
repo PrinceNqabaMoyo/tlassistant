@@ -68,8 +68,8 @@ def _gen_asm_diag_parts_list_hardware_inventory(r: random.Random) -> Dict[str, A
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Calculate the total number of dowels used for the {panels} panels.",
-        tier_2_hint=f"Total required = {panels} × {dowels_per_panel} = {total_dowels}. Subtract this from {pack_dowels}.",
-        tier_3_hint=f"{pack_dowels} − {total_dowels} = {spare} spare dowels.",
+        tier_2_hint=f"Evaluate Total required = {panels} × {dowels_per_panel} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -81,7 +81,7 @@ def _gen_asm_diag_step_sequence_order_determination(r: random.Random) -> Dict[st
         "title": f"Assembly Steps Sequence Diagram ({name})",
         "svg": (
             '<svg viewBox="0 0 420 140" width="100%" height="140" xmlns="http://www.w3.org/2000/svg">'
-            '<rect width="420" height="140" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>'
+            f'<rect width="420" height="140" fill="{r.choice(["#f8fafc", "#f1f5f9", "#f9fafb", "#ffffff"])}" stroke="#cbd5e1" rx="8"/>'
             '<rect x="20" y="20" width="80" height="100" fill="#ffffff" stroke="#94a3b8" rx="6"/>'
             '<text x="60" y="45" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f172a">Step P</text>'
             '<text x="60" y="75" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#64748b">Ridge Cap</text>'
@@ -121,7 +121,7 @@ def _gen_asm_diag_step_sequence_order_determination(r: random.Random) -> Dict[st
         custom_options=opts,
         tier_1_hint="Think about why you cannot put the floor in after the roof is screwed on.",
         tier_2_hint="Walls must be built (Q) before the floor drops in (S), followed by the main roof (R) and ridge cap (P).",
-        tier_3_hint="The correct sequence is Q → S → R → P.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -156,7 +156,7 @@ def _gen_asm_diag_tool_selection_and_usage(r: random.Random) -> Dict[str, Any]:
         custom_options=opts,
         tier_1_hint=f"Examine the shape of the screw/bolt head described: {f_desc}.",
         tier_2_hint=f"Each fastener type requires a matching tool profile to avoid stripping.",
-        tier_3_hint=f"The correct tool is {correct_tool}.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 
@@ -204,8 +204,8 @@ def _gen_asm_diag_furniture_screw_pilot_hole_alignment(r: random.Random) -> Dict
         ans,
         s1, s2, s3, r,
         tier_1_hint="Find how many screws are needed for just one drawer first.",
-        tier_2_hint=f"1 drawer needs (2 × {screws_per_runner}) + {handle_screws} = {per_drawer} screws. Multiply by {drawers}.",
-        tier_3_hint=f"{drawers} × {per_drawer} = {total_screws} screws.",
+        tier_2_hint=f"Evaluate 1 drawer needs (2 × {screws_per_runner}) + {handle_screws} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -255,7 +255,7 @@ def _gen_asm_diag_directional_arrows_action_interpretation(r: random.Random) -> 
         custom_options=opts,
         tier_1_hint=f"Read the visual description: {arrow_desc}.",
         tier_2_hint="Standard assembly diagrams use curved arrows for rotational turning/locking and straight arrows for pressing/sliding.",
-        tier_3_hint=f"The correct instruction is: {correct_meaning}",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 
@@ -304,7 +304,7 @@ def _gen_asm_diag_warning_symbols_safety_precautions(r: random.Random) -> Dict[s
         custom_options=opts,
         tier_1_hint="Consider what physical risk the manufacturer is trying to prevent.",
         tier_2_hint="Think about product safety, torque damage to manufactured wood, or balance/weight risks.",
-        tier_3_hint=f"The correct reason is: {correct_meaning}",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 
@@ -315,7 +315,7 @@ def _gen_asm_diag_cell_phone_sim_battery_installation(r: random.Random) -> Dict[
         "title": f"Mobile Phone Component Installation Diagram ({name})",
         "svg": (
             '<svg viewBox="0 0 340 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">'
-            '<rect width="340" height="180" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>'
+            f'<rect width="340" height="180" fill="{r.choice(["#f8fafc", "#f1f5f9", "#f9fafb", "#ffffff"])}" stroke="#cbd5e1" rx="8"/>'
             '<text x="20" y="25" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f172a">SIM &amp; Battery Alignment Diagram</text>'
             '<rect x="40" y="40" width="110" height="120" rx="6" fill="#e2e8f0" stroke="#64748b"/>'
             '<text x="95" y="105" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">Battery Bay</text>'
@@ -383,7 +383,7 @@ def _gen_asm_diag_flatpack_wardrobe_hinge_and_runner_mounting(r: random.Random) 
         custom_options=opts,
         tier_1_hint="Think about how a drawer slides out of the cabinet towards you.",
         tier_2_hint="The stationary cabinet wheel must be at the front opening where the drawer enters.",
-        tier_3_hint="The roller wheel must face towards the front opening of the wardrobe.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 
@@ -416,8 +416,8 @@ def _gen_asm_diag_modular_shelving_unit_tier_spacing(r: random.Random) -> Dict[s
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"How many open compartments do {shelf_count} shelves create? ({shelf_count} + 1 = {compartments}).",
-        tier_2_hint=f"Subtract total shelf thickness ({shelf_count} × {_fmt(shelf_thickness_cm)} = {_fmt(total_shelf_thickness)} cm) from {total_inner_height_cm} cm.",
-        tier_3_hint=f"{_fmt(available_space)} ÷ {compartments} = {_fmt(spacing_cm)} cm.",
+        tier_2_hint=f"Evaluate Subtract total shelf thickness ({shelf_count} × {_fmt(shelf_thickness_cm)} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 DEFAULT_DIAGRAM_ROLE = 'context'

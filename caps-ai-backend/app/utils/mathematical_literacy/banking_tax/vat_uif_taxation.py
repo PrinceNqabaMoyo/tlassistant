@@ -48,7 +48,7 @@ def _gen_bank_tax_vat_inclusive_calculation_15_percent(r: random.Random) -> Dict
     hints = {
         "tier_1": f"Either calculate 15% of {_fmt_curr(exclusive_cost)} and add it, or multiply by 1,15 directly.",
         "tier_2": f"Calculate: {exclusive_cost} × 1,15.",
-        "tier_3": f"{exclusive_cost} × 1,15 = {inclusive_price:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_tax_vat_inclusive_calculation_15_percent", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -84,7 +84,7 @@ def _gen_bank_tax_vat_exclusive_calculation_15_percent(r: random.Random) -> Dict
     hints = {
         "tier_1": "Divide the inclusive price by 1,15 (do not multiply by 0,85).",
         "tier_2": f"Calculate: {inclusive_price:.2f} ÷ 1,15.",
-        "tier_3": f"{inclusive_price:.2f} ÷ 1,15 = {exclusive_base:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_tax_vat_exclusive_calculation_15_percent", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -120,7 +120,7 @@ def _gen_bank_tax_vat_amount_from_inclusive_or_exclusive(r: random.Random) -> Di
     hints = {
         "tier_1": f"First find the price excluding VAT: {_fmt_curr(inclusive_price)} ÷ 1,15.",
         "tier_2": f"Subtract that exclusive price ({_fmt_curr(exclusive_base)}) from the inclusive price ({_fmt_curr(inclusive_price)}).",
-        "tier_3": f"{inclusive_price:.2f} - {exclusive_base:.2f} = {vat_amt:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_tax_vat_amount_from_inclusive_or_exclusive", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -167,8 +167,8 @@ def _gen_bank_tax_vat_exempt_foodstuffs_till_slip_verification(r: random.Random)
     ]
     hints = {
         "tier_1": "Do NOT calculate VAT on the brown bread or fresh milk; they are basic foodstuffs exempt from VAT.",
-        "tier_2": f"Add only the chips and soap: {_fmt_curr(chips_price)} + {_fmt_curr(soap_price)} = {_fmt_curr(taxable_excl)}.",
-        "tier_3": f"Calculate 15% of {_fmt_curr(taxable_excl)}: {taxable_excl} × 0,15 = {vat_15:.2f}, giving {ans_str}."
+        "tier_2": f"Evaluate Add only the chips and soap: {_fmt_curr(chips_price)} + {_fmt_curr(soap_price)} carefully and check the units.",
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_tax_vat_exempt_foodstuffs_till_slip_verification", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -217,7 +217,7 @@ def _gen_bank_tax_uif_deduction_employee_and_employer(r: random.Random) -> Dict[
     hints = {
         "tier_1": f"Calculate 1% of {_fmt_curr(gross_salary)} by dividing by 100.",
         "tier_2": "Remember that if 1% of the salary exceeds R 177,12, the deduction is capped at R 177,12.",
-        "tier_3": f"For a salary of {_fmt_curr(gross_salary)}, the UIF deduction is {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_tax_uif_deduction_employee_and_employer", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -263,7 +263,7 @@ def _gen_bank_tax_sars_income_tax_bracket_calculation(r: random.Random) -> Dict[
     hints = {
         "tier_1": f"First find how much {name}'s income exceeds {_fmt_curr(threshold)}: {taxable_income} - {threshold}.",
         "tier_2": f"Find 26% of that excess, then add the fixed base tax of {_fmt_curr(base_tax)}.",
-        "tier_3": f"{base_tax} + (0,26 × {above_threshold}) = {total_tax:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_tax_sars_income_tax_bracket_calculation", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -301,7 +301,7 @@ def _gen_bank_tax_sars_primary_secondary_rebate_reduction(r: random.Random) -> D
     hints = {
         "tier_1": f"Since {name} is under 65, subtract the Primary Rebate ({_fmt_curr(primary_rebate)}) from the gross tax.",
         "tier_2": f"Calculate: {gross_tax:.2f} - {primary_rebate:.2f}.",
-        "tier_3": f"{gross_tax:.2f} - {primary_rebate:.2f} = {net_tax:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_tax_sars_primary_secondary_rebate_reduction", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -358,6 +358,6 @@ def _gen_bank_tax_sars_medical_scheme_fees_tax_credit(r: random.Random) -> Dict[
     hints = {
         "tier_1": f"Add the credit for the main member ({_fmt_curr(main_member_credit)}) and the first dependent ({_fmt_curr(first_dep_credit)}).",
         "tier_2": f"If there are additional dependents, add {_fmt_curr(add_dep_credit)} for each.",
-        "tier_3": f"The total monthly medical tax credit is {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_tax_sars_medical_scheme_fees_tax_credit", prompt, ans_str, sol, rubric, hints, 2, r=r)

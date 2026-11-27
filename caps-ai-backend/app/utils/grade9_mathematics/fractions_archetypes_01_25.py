@@ -207,7 +207,7 @@ def arch_03_simplify_fraction_to_lowest_terms_via_hcf(rng: random.Random) -> Dic
         ],
         "hints": [
             "Find the greatest integer that divides evenly into both the numerator and denominator.",
-            f"The HCF is {hcf}.",
+            'Recall the governing rule, relationship, or classification for simplify fraction to lowest terms via hcf and write out the setup step.',
             f"Divide top and bottom by {hcf} to get {ans_text}.",
         ],
     }
@@ -546,7 +546,7 @@ def arch_09_addition_proper_fractions_like_denominators(rng: random.Random) -> D
         ],
         "hints": [
             "When denominators are identical, add the numerators and keep the same denominator.",
-            f"Add {a} + {b} = {tot}.",
+            'Recall the governing rule, relationship, or classification for addition proper fractions like denominators and write out the setup step.',
             f"Simplify {tot}/{d} to lowest terms.",
         ],
     }
@@ -934,7 +934,7 @@ def arch_15_multiplication_fraction_by_whole_number(rng: random.Random) -> Dict[
         "hints": [
             "Multiply the top number by the whole number, then divide by the denominator.",
             f"Product is ({a} × {k}) / {b} = {prod_num}/{b}.",
-            f"Simplify to {ans_latex}.",
+            'Execute the full calculation or structured reasoning for multiplication fraction by whole number, checking units, signs, and Fractions conventions.',
         ],
     }
 

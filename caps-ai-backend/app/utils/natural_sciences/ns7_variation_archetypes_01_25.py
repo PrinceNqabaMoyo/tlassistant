@@ -48,9 +48,9 @@ def arch_01_variation_within_species_concept(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "hints": {
-            "tier_1": "Think about the word 'vary' or 'variation'.",
-            "tier_2": "Physical differences between individuals of the same species are called variation.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_1": "Think about why individuals belonging to the exact same organism group do not look identical.",
+            "tier_2": "Focus on the biological concept describing measurable or observable trait differences among members of one species.",
+            "tier_3": "Rule out abiotic, cellular, and geological distractors; identify the biological term for natural trait diversity among individuals of a single species.",
         },
         "misconception_tags": ["variation_definition_confusion"],
     }
@@ -97,7 +97,7 @@ def arch_02_dog_breed_morphological_variation(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "What is the biological definition of a species? The ability to produce fertile babies.",
             "tier_2": "All domestic dogs belong to one species because they can interbreed and produce fertile offspring.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for dog breed morphological variation, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["breed_vs_species_confusion"],
     }
@@ -119,9 +119,9 @@ def arch_03_cattle_breed_nguni_coat_pattern_variation(rng: random.Random) -> Dic
     correct = f"It provides ecological adaptations ({survival_benefit}) and confers resilience against heat stress and parasite burdens across changing climates."
     options = [
         correct,
-        "It forces the cattle to turn into marine fish that swim in dry river sand.",
-        "It stops the cattle from ever needing to eat grass or drink water.",
-        "It proves that Nguni cattle are an extinct species of prehistoric dinosaur.",
+        "It forces the indigenous cattle to transform into aquatic species that inhabit seasonal riverbeds.",
+        "It prevents the cattle from ever needing to graze on grass or drink freshwater in the veld.",
+        "It proves that Nguni cattle are an extinct lineage of prehistoric reptiles rather than mammals.",
     ]
     rng.shuffle(options)
     sol = (
@@ -145,7 +145,7 @@ def arch_03_cattle_breed_nguni_coat_pattern_variation(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Think about why indigenous Nguni cattle do so well in the harsh African climate.",
             "tier_2": "Coat variation protects against hot African sun, parasites, and predators.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cattle breed nguni coat pattern variation, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["indigenous_breed_variation_underestimation"],
     }
@@ -189,7 +189,7 @@ def arch_04_plant_intraspecific_variation_flower_colour(rng: random.Random) -> D
         "hints": {
             "tier_1": "What controls petal color inside plant cells? Genes and pigments.",
             "tier_2": "Different alleles in DNA produce different flower pigments.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for plant intraspecific variation flower colour, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["floral_pigment_genetic_basis"],
     }
@@ -234,7 +234,7 @@ def arch_05_human_physical_variation_facial_features(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Match the named human facial trait to its physical appearance.",
             "tier_2": "Look at whether it describes earlobes, hairlines, thumbs, or cheek dimples.",
-            "tier_3": f"The answer is: {feat_desc}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human physical variation facial features, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["human_trait_morphology_confusion"],
     }
@@ -279,7 +279,7 @@ def arch_06_human_fingerprint_uniqueness_variation(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Identical twins have identical genes, but their fingerprints are still different.",
             "tier_2": "Physical forces and fluid pressures in the womb shape fingerprint details.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human fingerprint uniqueness variation, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["identical_twin_fingerprint_myth"],
     }
@@ -325,7 +325,7 @@ def arch_07_inherited_variation_definition_and_mechanism(rng: random.Random) -> 
         "hints": {
             "tier_1": "Inherited traits come from parents' DNA inside sperm and egg cells.",
             "tier_2": "Eye color and blood groups are inborn genetic traits passed down through genes.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for inherited variation definition and mechanism, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["inherited_trait_transmission_error"],
     }
@@ -347,9 +347,9 @@ def arch_08_environmental_variation_definition_and_causes(rng: random.Random) ->
     correct = f"Because it is an acquired characteristic caused by external environmental influences ({reason}), and cannot be passed on to biological offspring."
     options = [
         correct,
-        "Because it was written in the person's DNA chromosomes before they were born.",
-        "Because any characteristic on a human body is automatically inherited from ancestors.",
-        "Because scars and dyed hair are caused by volcanic rock weathering.",
+        "Because it was permanently encoded in the person's gamete DNA chromosomes before they were born.",
+        "Because any physical or behavioural characteristic on a human body is automatically inherited by offspring.",
+        "Because acquired scars and dyed hair are caused by geological rock weathering rather than biology.",
     ]
     rng.shuffle(options)
     sol = (
@@ -373,7 +373,7 @@ def arch_08_environmental_variation_definition_and_causes(rng: random.Random) ->
         "hints": {
             "tier_1": "Ask: If a father gets a scar or dyes his hair purple, will his baby be born with a scar or purple hair? No.",
             "tier_2": "Acquired environmental changes do not alter genes in sex cells.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for environmental variation definition and causes, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["lamarckian_inheritance_misconception"],
     }
@@ -422,7 +422,7 @@ def arch_09_classifying_traits_inherited_vs_environmental(rng: random.Random) ->
         "hints": {
             "tier_1": "Is the trait in your DNA from birth, or did you get it from life experience or an accident?",
             "tier_2": "Blood group and earlobes are genetic; tattoos and broken bones are environmental.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for classifying traits inherited vs environmental, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["trait_classification_confusion"],
     }
@@ -464,7 +464,7 @@ def arch_10_interaction_genes_and_environment_height(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Can a building reach 50 floors without bricks, even if the architect's plan is for 50 floors?",
             "tier_2": "Genes give the height potential, but food and nutrients are needed to build bones.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for interaction genes and environment height, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["genetic_determinism_fallacy"],
     }
@@ -506,7 +506,7 @@ def arch_11_interaction_genes_and_environment_skin_tanning(rng: random.Random) -
         "hints": {
             "tier_1": "Genes decide baseline skin tone; sunlight stimulates melanin to protect cells.",
             "tier_2": "Sunlight (environment) stimulates genes to produce extra protective melanin pigment.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for interaction genes and environment skin tanning, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["tanning_mechanism_misconception"],
     }
@@ -552,7 +552,7 @@ def arch_12_interaction_genes_and_environment_plant_growth(rng: random.Random) -
         "hints": {
             "tier_1": "The cuttings have identical genes, but one grew in rich soil and one in poor sand.",
             "tier_2": "Environment causes differences even between identical genetic clones.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for interaction genes and environment plant growth, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["clone_environmental_plasticity"],
     }
@@ -593,7 +593,7 @@ def arch_13_discontinuous_variation_definition_and_traits(rng: random.Random) ->
         "hints": {
             "tier_1": "Think about blood groups: you are either A, B, AB, or O. There is no blood group 2.5.",
             "tier_2": "Discontinuous variation has clear, distinct categories with no in-between spectrum.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for discontinuous variation definition and traits, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["discontinuous_variation_definition_error"],
     }
@@ -638,7 +638,7 @@ def arch_14_discontinuous_variation_tongue_rolling(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Can someone half-roll their tongue on a continuous numerical scale? No, you either roll or you can't.",
             "tier_2": "Clear either/or categories define discontinuous variation.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for discontinuous variation tongue rolling, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["tongue_rolling_categorization_error"],
     }
@@ -678,7 +678,7 @@ def arch_15_discontinuous_variation_earlobe_attachment(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Look for the trait that has categories rather than a tape-measure number.",
             "tier_2": "Height, mass, and hand span are measured in numbers; earlobes are free or attached.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for discontinuous variation earlobe attachment, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["discontinuous_trait_identification_confusion"],
     }
@@ -720,7 +720,7 @@ def arch_16_discontinuous_variation_abo_blood_groups(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "You cannot have a blood type between A and B; you are A, B, AB, or O.",
             "tier_2": "Distinct separate categories mean discontinuous variation.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for discontinuous variation abo blood groups, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["blood_group_variation_type_error"],
     }
@@ -734,9 +734,9 @@ def arch_17_continuous_variation_definition_and_spectrum(rng: random.Random) -> 
     correct = "Variation that exhibits a continuous numerical spectrum of measurable values ranging smoothly from one extreme to another without distinct categories, typically polygenic and influenced by environmental factors."
     options = [
         correct,
-        "Variation that has only two opposite states, such as having eyes or having no eyes.",
-        "Characteristics that disappear permanently whenever an organism goes to sleep.",
-        "Traits that are found only in non-living mineral crystals like granite.",
+        "Variation that exhibits only two mutually exclusive states, such as having eyes or having no eyes.",
+        "Acquired characteristics that disappear permanently whenever an organism enters a dormant sleep state.",
+        "Physical traits that are found exclusively in non-living mineral crystals such as granite and quartz.",
     ]
     rng.shuffle(options)
     sol = (
@@ -761,7 +761,7 @@ def arch_17_continuous_variation_definition_and_spectrum(rng: random.Random) -> 
         "hints": {
             "tier_1": "Think about traits you measure with a tape measure, ruler, or scale.",
             "tier_2": "Continuous variation forms a smooth unbroken numerical range from minimum to maximum.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for continuous variation definition and spectrum, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["continuous_variation_definition_confusion"],
     }
@@ -775,7 +775,7 @@ def arch_18_continuous_variation_human_height(rng: random.Random) -> Dict[str, A
         f"In a Grade 7 class, learner heights range from {min_h} cm to {max_h} cm. "
         f"Why is human height classified as **continuous variation**?"
     )
-    correct = "Because height is a quantitative measurement that can take any value along a continuous numerical scale between {min_h} cm and {max_h} cm, rather than falling into separate distinct boxes."
+    correct = f"Because height is a quantitative measurement that can take any value along a continuous numerical scale between {min_h} cm and {max_h} cm, rather than falling into separate distinct boxes."
     options = [
         correct,
         "Because all humans are either exactly 1 metre or exactly 2 metres tall with no numbers in between.",
@@ -804,7 +804,7 @@ def arch_18_continuous_variation_human_height(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Height is measured with a tape measure on a continuous scale.",
             "tier_2": "Any numerical value between the minimum and maximum is possible.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for continuous variation human height, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["height_continuity_misunderstanding"],
     }
@@ -848,7 +848,7 @@ def arch_19_continuous_variation_hand_span_measurements(rng: random.Random) -> D
         "hints": {
             "tier_1": "Hand span is measured in centimetres and millimetres (continuous).",
             "tier_2": "Continuous data is plotted as a histogram (bars touching).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for continuous variation hand span measurements, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["hand_span_graph_type_confusion"],
     }
@@ -888,7 +888,7 @@ def arch_20_continuous_variation_body_mass_and_shoe_size(rng: random.Random) -> 
         "hints": {
             "tier_1": "Look for the traits that are measured on a scale or ruler.",
             "tier_2": "Body mass (kg) and foot length (mm) are continuous measurements.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for continuous variation body mass and shoe size, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["continuous_trait_selection_error"],
     }
@@ -958,7 +958,7 @@ def arch_21_graphical_representation_bar_chart_vs_histogram(rng: random.Random) 
         "hints": {
             "tier_1": "Spaces between bars show separate categories; touching bars show a continuous number scale.",
             "tier_2": "Bar chart = discontinuous (spaces); Histogram = continuous (no spaces).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for graphical representation bar chart vs histogram, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["bar_chart_vs_histogram_convention_confusion"],
     }
@@ -1009,7 +1009,7 @@ def arch_22_frequency_table_grouping_continuous_data(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Think about having 40 different heights with decimal numbers.",
             "tier_2": "Grouping into intervals summarizes continuous data so patterns can be seen.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for frequency table grouping continuous data, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["frequency_interval_purpose_misunderstanding"],
     }
@@ -1058,7 +1058,7 @@ def arch_23_calculating_statistical_mean_from_variation_data(rng: random.Random)
         "hints": {
             "tier_1": "Add all 4 numbers together, then divide by 4.",
             "tier_2": f"Sum = {total_h}. Now divide {total_h} by 4.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for calculating statistical mean from variation data, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["mean_calculation_arithmetic_error"],
     }
@@ -1120,7 +1120,7 @@ def arch_24_calculating_median_mode_range_variation_data(rng: random.Random) -> 
         "hints": {
             "tier_1": "Mode = most frequent; Median = middle number when arranged in order; Range = Highest minus Lowest.",
             "tier_2": f"Find the {target_stat}.",
-            "tier_3": f"The answer is: {ans}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for calculating median mode range variation data, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["median_mode_range_confusion"],
     }
@@ -1164,7 +1164,7 @@ def arch_25_evaluating_sample_size_and_reliability_in_surveys(rng: random.Random
         "hints": {
             "tier_1": "Is a survey of 2 people representative of a whole school? No.",
             "tier_2": "A larger sample size reduces bias and gives a true picture of population variation.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for evaluating sample size and reliability in surveys, checking units, signs, and Variation conventions.',
         },
         "misconception_tags": ["sample_size_reliability_misconception"],
     }

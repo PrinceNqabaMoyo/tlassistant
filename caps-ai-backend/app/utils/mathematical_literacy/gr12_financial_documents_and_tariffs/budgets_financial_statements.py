@@ -62,7 +62,7 @@ def gen_subskill_47(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Sum the income line items: {_fmt_curr(sales)} + {_fmt_curr(commissions)}."
     t2 = "Sum all four expenditure line items."
-    t3 = f"Net Surplus = Total Income - Total Expenditure = {_fmt_curr(net_surplus)}."
+    t3 = "Compare total income against total expenses and verify percentage or inflation adjustments."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -115,7 +115,7 @@ def gen_subskill_48(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate the difference between actual ({_fmt_curr(actual)}) and budgeted ({_fmt_curr(budgeted)})."
     t2 = "For expenses: Actual < Budgeted is Favourable; Actual > Budgeted is Unfavourable."
-    t3 = f"Variance = {correct_ans}."
+    t3 = "Compare total income against total expenses and verify percentage or inflation adjustments."
 
     return _build_question_payload(
         "gr12_tariffs_subskill_48",
@@ -156,7 +156,7 @@ def gen_subskill_49(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Subtract budgeted ({_fmt_curr(budgeted)}) from actual ({_fmt_curr(actual)})."
     t2 = f"Divide the difference by the original budgeted amount ({_fmt_curr(budgeted)})."
-    t3 = f"Multiply by 100%: ({diff} / {budgeted}) × 100% = {correct_ans}."
+    t3 = "Compare total income against total expenses and verify percentage or inflation adjustments."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -196,7 +196,7 @@ def gen_subskill_50(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Divide the sector allocation by total national expenditure."
     t2 = f"Calculate: {sector_alloc_billion} ÷ {total_budget_billion}."
-    t3 = f"Multiply by 100: ({sector_alloc_billion} / {total_budget_billion}) × 100% = {correct_ans}."
+    t3 = "Compare total income against total expenses and verify percentage or inflation adjustments."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -236,7 +236,7 @@ def gen_subskill_51(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Subtract total revenue from total planned expenditure."
     t2 = f"Calculate: {expenditure_billion} - {revenue_billion}."
-    t3 = f"Deficit = {correct_ans}."
+    t3 = "Compare total income against total expenses and verify percentage or inflation adjustments."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -287,7 +287,7 @@ def gen_subskill_52(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Calculate Month 1 closing balance: {opening_balance} + {month1_in} - {month1_out} = {_fmt_curr(close_m1)}."
     t2 = f"Carry forward {_fmt_curr(close_m1)} as the opening balance for Month 2."
-    t3 = f"Calculate Month 2 closing balance: {_fmt_curr(close_m1)} + {month2_in} - {month2_out} = {_fmt_curr(close_m2)}."
+    t3 = "Compare total income against total expenses and verify percentage or inflation adjustments."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

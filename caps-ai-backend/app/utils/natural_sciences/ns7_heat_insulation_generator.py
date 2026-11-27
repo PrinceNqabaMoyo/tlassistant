@@ -155,3 +155,33 @@ def generate(
         questions.append(q)
 
     return questions
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['01_definition_of_thermal_insulator', '02_distinguishing_thermal_conductors_from_insulators', '03_role_of_trapped_air_in_insulating_materials', '05_identifying_variables_in_insulation_investigation', '07_bubble_wrap_and_cardboard_packaging_insulation', '09_cellulose_and_recycled_paper_ceiling_batts', '10_reflective_foil_radiant_barrier_in_roofs', '11_hot_box_wonderbag_thermal_cooking_concept', '12_hot_box_food_safety_and_fuel_saving_benefits', '13_solar_water_heater_storage_tank_insulation', '14_evacuated_glass_tube_solar_collector_insulation', '18_thatch_grass_roof_versus_corrugated_iron_sheet', '19_mud_brick_thermal_mass_in_traditional_dwellings', '20_corrugated_iron_shack_temperature_extremes', '21_passive_solar_building_orientation_south_africa', '22_roof_overhangs_and_eaves_seasonal_sun_angles', '23_window_placement_and_sizing_for_solar_gain', '24_thermal_curtains_pelmets_and_double_glazing', '25_shading_with_deciduous_trees_seasonal_benefit', '27_white_reflective_cool_roof_technology', '28_draught_proofing_doors_and_windows', '30_penguin_feather_density_and_down_layer', '31_human_goosebumps_piloerection_evolutionary_purpose', '32_thermos_flask_as_insulation_case_study', '33_comparing_energy_consumption_insulated_vs_uninsulated_home', '36_environmental_benefit_reducing_coal_power_demand', '37_reducing_greenhouse_gas_emissions_via_insulation', '38_energy_star_and_appliance_efficiency_labels', '39_efficient_cooking_pot_lids_and_matching_plate_sizes', '40_efficient_electric_kettle_water_volume_usage', '41_refrigerator_door_seal_maintenance_and_efficiency', '42_insulation_in_clothing_layering_principle', '43_down_feather_jackets_versus_compacted_cotton', '44_fire_safety_considerations_with_thermal_insulators', '45_misconception_insulators_only_keep_things_warm_not_cold', '46_misconception_insulators_produce_thermal_energy', '47_misconception_metals_cannot_be_insulated', '48_misconception_thicker_material_is_always_better_than_trapped_air', '49_designing_an_energy_efficient_house_in_south_africa', '50_heat_insulation_and_energy_saving_comprehensive_diagnostic'])
+_AUTO1_DOMAIN = 'Natural Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

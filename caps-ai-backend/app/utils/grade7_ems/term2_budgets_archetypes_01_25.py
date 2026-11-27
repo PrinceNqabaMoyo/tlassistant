@@ -63,7 +63,7 @@ def _make_mcq(
         "term": 2,
         "caps_weight_percent": 20,
         "suggested_duration_mins": max(2, marks + 1),
-        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": f"Select: {correct}"},
+        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions."},
         "marking_points": [correct],
         "marking_schema": {
             "total_marks": marks,
@@ -121,7 +121,7 @@ def _make_calc(
         "term": 2,
         "caps_weight_percent": 20,
         "suggested_duration_mins": max(2, marks + 1),
-        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": f"Expected answer: {disp}"},
+        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions."},
         "marking_points": [disp],
         "marking_schema": {
             "total_marks": marks,
@@ -178,7 +178,7 @@ def _make_typed(
         "term": 2,
         "caps_weight_percent": 20,
         "suggested_duration_mins": max(3, marks + 1),
-        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": sample_answer},
+        "hints": {"tier_1": t1, "tier_2": t2, "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions."},
         "guidelines": [f"Address {len(marking_points)} distinct points clearly."],
         "marking_schema": {
             "total_marks": marks,
@@ -382,7 +382,7 @@ def build_04_budget_tracking_affordability_awareness(rng: random.Random) -> Dict
         f"and then struggles to pay rent. Explain how a personal budget helps prevent this shortfall."
     )
     mps = [
-        f"Reveals hidden cumulative small leaks ({days} × {_fmt_r(small_amt)} = {_fmt_r(tot)}/month).",
+        f"Evaluate Reveals hidden cumulative small leaks ({days} × {_fmt_r(small_amt)} step by step to find the Rand amount.",
         "Forces essential priorities (rent, electricity, transport) to be allocated before discretionary treats.",
         "Provides exact affordability limits showing how much can safely be spent each week.",
     ]
@@ -438,7 +438,7 @@ def build_06_net_take_home_pay_after_salary_deductions(rng: random.Random) -> Di
         rng, "06_net_take_home_pay_after_salary_deductions", "Net Take-Home Salary for Budget", prompt,
         net_pay, "Net Salary = Gross Salary - Total Deductions", sol,
         "Always budget using Net Take-Home Pay after tax, medical aid, and pension deductions.",
-        f"{gross} - {tax + med + pens} = {net_pay}.",
+        f"Evaluate {gross} - {tax + med + pens} step by step to find the Rand amount.",
         ["ems_budgets_using_gross_salary"], marks=3,
     )
 
@@ -460,7 +460,7 @@ def build_07_personal_budget_total_income_and_expenses_calc(rng: random.Random) 
         rng, "07_personal_budget_total_income_and_expenses_calc", "Total Budgeted Expenses Calculation", prompt,
         tot_exp, "Total Expenses = Sum of all Expense Line Items", sol,
         "Add all five monthly expense items carefully.",
-        f"Sum = {tot_exp}.",
+        "Add or subtract the given Rand amounts carefully to find the total.",
         ["ems_expense_summation_error"], marks=3,
     )
 
@@ -484,7 +484,7 @@ def build_08_personal_budget_monthly_savings_surplus_calc(rng: random.Random) ->
         rng, "08_personal_budget_monthly_savings_surplus_calc", "Personal Budget Savings Surplus", prompt,
         savings, "Savings = Total Budgeted Income - Total Budgeted Expenses", sol,
         "Sum all budgeted income sources before subtracting total planned expenses.",
-        f"{tot_inc} - {tot_exp} = {savings}.",
+        f"Evaluate {tot_inc} - {tot_exp} step by step to find the Rand amount.",
         ["ems_forgets_secondary_income_stream"], marks=4,
     )
 
@@ -503,7 +503,7 @@ def build_09_personal_budget_deficit_identification_calc(rng: random.Random) -> 
         rng, "09_personal_budget_deficit_identification_calc", "Budget Deficit Calculation", prompt,
         diff, "Budget Surplus/Deficit = Income - Expenses", sol,
         "When expenses exceed income, Income - Expenses produces a negative deficit.",
-        f"{inc} - {exp} = {diff}.",
+        f"Evaluate {inc} - {exp} step by step to find the Rand amount.",
         ["ems_drops_deficit_negative_sign"], marks=3,
     )
 
@@ -563,7 +563,7 @@ def build_10_priya_style_personal_budget_table(rng: random.Random) -> Dict[str, 
         rng, "10_priya_style_personal_budget_table", "Personal Budget Table Completion",
         prompt, headers, rows, cmap, chints, md_memo,
         "Sum all 5 expense lines first, then subtract from net salary.",
-        f"Total Expenses = {tot_exp}; Savings = {net_sal} - {tot_exp} = {savings} (Surplus).",
+        f"Evaluate Total Expenses = {tot_exp}; Savings = {net_sal} - {tot_exp} step by step to find the Rand amount.",
         ["ems_personal_budget_table_error"], marks=6,
     )
 
@@ -584,7 +584,7 @@ def build_11_personal_budget_allocation_bar_visual(rng: random.Random) -> Dict[s
         rng, "11_personal_budget_allocation_bar_visual", "Budget Allocation Bar Visual", prompt,
         sav, "Savings = Net Income - (Fixed Expenses + Variable Expenses)", sol,
         "The full bar equals Net Income; subtract both blue Fixed and amber Variable segments.",
-        f"{inc} - ({fixed} + {var}) = {sav}.",
+        f"Evaluate {inc} - ({fixed} + {var}) step by step to find the Rand amount.",
         ["ems_budget_bar_subtraction_error"], marks=3,
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     )
@@ -717,7 +717,7 @@ def build_16_personal_budget_impact_on_net_worth(rng: random.Random) -> Dict[str
         f"Explain how disciplined budgeting improves {name}'s **Statement of Net Worth** over a full year."
     )
     mps = [
-        f"Increases Assets: Monthly savings ({_fmt_r(surplus)} × 12 = {_fmt_r(surplus * 12)}) raise bank balances or investments.",
+        f"Evaluate Increases Assets: Monthly savings ({_fmt_r(surplus)} × 12 step by step to find the Rand amount.",
         "Reduces or avoids Liabilities: Spending within income limits stops credit-card and store-account debt from growing.",
         "Raises Net Worth: Since Net Worth = Total Assets - Total Liabilities, higher assets and lower debt expand long-term Net Worth.",
     ]
@@ -748,7 +748,7 @@ def build_17_months_required_to_reach_savings_goal_calc(rng: random.Random) -> D
         rng, "17_months_required_to_reach_savings_goal_calc", "Months to Reach Savings Goal", prompt,
         months, "Months = Target Cost / Monthly Savings", sol,
         "Divide the total Rand target by the fixed monthly surplus saved.",
-        f"{target} ÷ {sav_mo} = {months}.",
+        f"Evaluate {target} ÷ {sav_mo} step by step to find the Rand amount.",
         ["ems_goal_timeline_division_error"], marks=3, unit="months",
     )
 
@@ -771,7 +771,7 @@ def build_18_annualising_monthly_budget_surplus_calc(rng: random.Random) -> Dict
         rng, "18_annualising_monthly_budget_surplus_calc", "Annual Budget Surplus Projection", prompt,
         yr_surp, "Annual Surplus = (Monthly Income - Monthly Expenses) × 12", sol,
         "Find one month's surplus first, then multiply by 12 months.",
-        f"Monthly = {m_surp}; 12 × {m_surp} = {yr_surp}.",
+        f"Evaluate Monthly = {m_surp}; 12 × {m_surp} step by step to find the Rand amount.",
         ["ems_forgets_12_month_multiplier"], marks=3,
     )
 
@@ -795,7 +795,7 @@ def build_19_four_month_budget_cashflow_bars_visual(rng: random.Random) -> Dict[
         rng, "19_four_month_budget_cashflow_bars_visual", "4-Month Budget Deficit Visual", prompt,
         net_mar, "March Balance = Income - March Expenses", sol,
         "Notice which single month shows the red Expense bar rising higher than the blue Income bar.",
-        f"{inc} - {e3} = {net_mar}.",
+        f"Evaluate {inc} - {e3} step by step to find the Rand amount.",
         ["ems_misreads_grouped_bar_deficit"], marks=3,
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     )
@@ -814,7 +814,7 @@ def build_20_monthly_sinking_fund_for_annual_expense_calc(rng: random.Random) ->
         rng, "20_monthly_sinking_fund_for_annual_expense_calc", "Monthly Provision for Annual Cost", prompt,
         m_set, "Monthly Provision = Annual Cost ÷ 12", sol,
         "Spread the once-a-year expense evenly across 12 monthly budgets.",
-        f"{annual} ÷ 12 = {m_set}.",
+        f"Evaluate {annual} ÷ 12 step by step to find the Rand amount.",
         ["ems_fails_to_smooth_irregular_expenses"], marks=3,
     )
 
@@ -877,7 +877,7 @@ def build_21_household_budget_reallocation_table(rng: random.Random) -> Dict[str
         rng, "21_household_budget_reallocation_table", "Revised Household Budget Table",
         prompt, headers, rows, cmap, chints, md_memo,
         "Apply the -900 adjustment to Entertainment & Takeaways first.",
-        f"New wants = {new_want}; Revised expenses = {rent + groc + tr + new_want}; New surplus = {new_sav}.",
+        f"Evaluate New wants = {new_want}; Revised expenses = {rent + groc + tr + new_want}; New surplus step by step to find the Rand amount.",
         ["ems_budget_reallocation_arithmetic_error"], marks=8,
     )
 
@@ -901,7 +901,7 @@ def build_22_credit_instalment_vs_cash_budget_affordability(rng: random.Random) 
         rng, "22_credit_instalment_vs_cash_budget_affordability", "Credit Instalment vs Cash Price Cost", prompt,
         extra, "Extra Cost = (Monthly Instalment × Months) - Cash Price", sol,
         "Multiply monthly instalment by 18 first, then subtract the cash price.",
-        f"{tot_credit} - {cash_p} = {extra}.",
+        f"Evaluate {tot_credit} - {cash_p} step by step to find the Rand amount.",
         ["ems_compares_monthly_instalment_to_cash_price"], marks=3,
     )
 
@@ -921,7 +921,7 @@ def build_23_utility_tariff_spike_budget_impact_calc(rng: random.Random) -> Dict
         rng, "23_utility_tariff_spike_budget_impact_calc", "Adjusting Budget for Tariff Increase", prompt,
         new_elec, "New Amount = Old Budget + (% Increase × Old Budget)", sol,
         "Calculate the percentage increase and add it onto the previous electricity budget.",
-        f"{pct}% of {old_elec} = {increase}; new budget = {new_elec}.",
+        f"Evaluate {pct}% of {old_elec} = {increase}; new budget step by step to find the Rand amount.",
         ["ems_forgets_to_add_increase_to_base"], marks=3,
     )
 

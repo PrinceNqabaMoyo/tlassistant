@@ -636,7 +636,7 @@ def _build_38_allotropes_of_carbon_diamond_graphite_fullerenes_svg(r: random.Ran
     al = r.choice(allotropes)
 
     # Simplified graphic showing graphite layers vs diamond tetrahedral
-    svg = f"""<svg viewBox="0 0 460 200" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+    svg = f"""<svg viewBox="0 0 460 200" width="100%" height="180" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>
   <!-- Allotrope of carbon: {al['name']} -->
   <rect x="30" y="30" width="400" height="140" fill="#F8FAFC" stroke="#334155" stroke-width="2" rx="6" />
   <text x="230" y="60" font-size="16" fill="#0F172A" font-weight="bold" text-anchor="middle">Carbon Allotrope: {al['name']}</text>
@@ -709,7 +709,7 @@ def _build_39_percentage_composition_by_mass_calculation(r: random.Random, diffi
         "hints": {
             "tier_1": "Calculate molar mass of the compound first.",
             "tier_2": "Divide the total mass of the specific element by the molar mass and multiply by 100.",
-            "tier_3": f"{pct_str}%.",
+            "tier_3": "Compute (element mass / compound molar mass) * 100 and round to two decimal places (%).",
         },
     }
     q.update(_make_meta("39_percentage_composition_by_mass_calculation", 2, 15, 3, ["forgets_to_multiply_element_by_its_subscript"]))
@@ -839,7 +839,7 @@ def _build_42_water_of_crystallisation_hydrated_salts_formula(r: random.Random, 
         "hints": {
             "tier_1": "Mass of water lost = initial mass of hydrate - final mass of dry anhydrous salt.",
             "tier_2": "Convert both masses into moles: n(salt) = m/M and n(H2O) = m/18. Divide n(H2O) by n(salt) to find x.",
-            "tier_3": f"x = {salt['x']}.",
+            "tier_3": "Round the mole ratio n(H2O) / n(anhydrous salt) to the nearest whole-number hydration coefficient x.",
         },
     }
     q.update(_make_meta("42_water_of_crystallisation_hydrated_salts_formula", 2, 15, 4, ["divides_water_mass_by_total_mass_instead_of_salt_moles"]))
@@ -890,7 +890,7 @@ def _build_43_concentration_of_solutions_standard_volumetric_prep(r: random.Rand
         "hints": {
             "tier_1": "Remember: 1 dm3 = 1000 cm3. Divide cm3 by 1000.",
             "tier_2": "Calculate moles using n = c * V, then mass using m = n * M.",
-            "tier_3": f"Mass = {mass_str} g.",
+            "tier_3": "Multiply moles n by molar mass M (in g/mol) to obtain the required solute mass in grams (g).",
         },
     }
     q.update(_make_meta("43_concentration_of_solutions_standard_volumetric_prep", 3, 20, 3, ["cm3_to_dm3_volume_conversion"]))

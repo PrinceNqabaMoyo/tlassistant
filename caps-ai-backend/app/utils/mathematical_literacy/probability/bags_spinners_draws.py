@@ -54,8 +54,8 @@ def _gen_prob_bag_single_colour_from_total(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find the total number of marbles first.",
-        tier_2=f"Total = {red} + {blue} + {green} = {total}.",
-        tier_3=f"P(Blue) = {correct_ans}.",
+        tier_2=f"Evaluate Total = {red} + {blue} + {green} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -110,8 +110,8 @@ def _gen_prob_bag_or_compound_disjunction(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add the red and yellow tokens together.",
-        tier_2=f"Favourable = {red} + {yellow} = {fav} out of {total}.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_2=f"Evaluate Favourable = {red} + {yellow} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -164,8 +164,8 @@ def _gen_prob_bag_not_colour_complement(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract white beads from the total to find non-white beads.",
-        tier_2=f"{total} - {white} = {other} non-white beads.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_2=f"Evaluate {total} - {white} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -219,7 +219,7 @@ def _gen_prob_bag_missing_colour_count(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Multiply total balls by the probability percentage.",
         tier_2=f"Calculate ({pct} ÷ 100) × {total_balls}.",
-        tier_3=f"Green balls = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -274,7 +274,7 @@ def _gen_prob_spinner_equal_sectors(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Divide the number of gold sectors by total sectors.",
         tier_2=f"{fav_sectors} ÷ {total_sectors} and simplify.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
         diagram_spec=spinner_diag,
     )
@@ -321,8 +321,8 @@ def _gen_prob_spinner_unequal_sectors_angles(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="Divide the sector's angle by 360°.",
-        tier_2=f"{angle}° ÷ 360° = {simp_frac}.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_2=f"Evaluate {angle}° ÷ 360° carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -363,7 +363,7 @@ def _gen_prob_raffle_single_ticket_winning_chance(r: random.Random) -> Dict[str,
         explanation=explanation,
         tier_1="Probability = Number of tickets owned ÷ Total tickets sold.",
         tier_2=f"1 ticket out of {total_tickets}.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -407,7 +407,7 @@ def _gen_prob_raffle_multiple_tickets_winning_chance(r: random.Random) -> Dict[s
         explanation=explanation,
         tier_1="Divide the tickets bought by total tickets sold.",
         tier_2=f"Calculate {bought} ÷ {total_tickets}.",
-        tier_3=f"Winning chance = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -461,7 +461,7 @@ def _gen_prob_luckydraw_token_selection(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find total tokens: winning + blank.",
-        tier_2=f"Total = {winning} + {blank} = {total}.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_2=f"Evaluate Total = {winning} + {blank} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )

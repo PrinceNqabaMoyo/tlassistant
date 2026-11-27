@@ -111,7 +111,7 @@ def _b27(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Recall the contrast between achieving the goal (effective) and doing it with minimal waste (efficient).",
             "tier_2": "Focus on cutting water or electricity waste while getting the exact same job done.",
-            "tier_3": "Select 'Efficient use of resources'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["confuses_efficiency_with_wasteful_speed"],
     )
@@ -219,7 +219,7 @@ def _b30(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Multiply the number of taps by litres wasted per tap each day.",
             "tier_2": "Multiply the combined daily waste by 30 days.",
-            "tier_3": f"Compute {taps} x {litres_per_day} x 30 = {total_month} L.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["forgets_to_multiply_by_number_of_taps_or_days"],
         [
@@ -264,7 +264,7 @@ def _b31(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Subtract the green LED bar from the red old-bulb bar to find one month's saving.",
             "tier_2": "Multiply the monthly Rand saving by 12 months.",
-            "tier_3": f"Compute ({_fmt_rand(old_cost)} - {_fmt_rand(new_cost)}) x 12 = {_fmt_rand(annual_save)}.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["gives_monthly_saving_instead_of_12_month_saving"],
         [
@@ -296,7 +296,7 @@ def _b32(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ask whether the jar or bag went to a factory shredder, or was simply cleaned and used again.",
             "tier_2": "Distinguish direct household reuse from industrial recycling.",
-            "tier_3": "Select 'Reusing'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["confuses_household_reuse_with_industrial_recycling"],
     )
@@ -326,7 +326,7 @@ def _b33(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Subtract the repair cost from the cost of buying brand new.",
             "tier_2": f"Compute {_fmt_rand(new_price)} minus {_fmt_rand(repair_cost)}.",
-            "tier_3": f"State the Rand saving: {_fmt_rand(saving)}.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["adds_repair_and_new_costs_together"],
         [
@@ -398,7 +398,7 @@ def _b35(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Distinguish buying/using less (Reduce), keeping intact items (Reuse), fixing breaks (Repair), and melting/pulping scrap (Recycle).",
             "tier_2": "Double-sided printing->Reduce, tub storage->Reuse, fixing chairs->Repair, melting cans->Recycle.",
-            "tier_3": "Enter Reduce, Reuse, Repair, or Recycle.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["uses_recycle_as_catch_all_for_reuse_and_reduce"],
     )
@@ -420,7 +420,7 @@ def _b36(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Notice waste is shredded or melted inside a mill/foundry to form brand-new products.",
             "tier_2": "Contrast reprocessing scrap material against burning or burying rubbish.",
-            "tier_3": "Choose 'Recycling'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["confuses_incineration_with_recycling"],
     )
@@ -577,7 +577,7 @@ def _b40(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Calculate cardboard earnings and aluminium earnings separately first.",
             "tier_2": f"Multiply {paper_kg} x {paper_rate} and {cans_kg} x {cans_rate}, then add.",
-            "tier_3": f"Sum {_fmt_rand(paper_kg * paper_rate)} + {_fmt_rand(cans_kg * cans_rate)} = {_fmt_rand(total_rand)}.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["adds_kilograms_instead_of_multiplying_by_rates"],
         [
@@ -612,7 +612,7 @@ def _b41(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Trace each material back to the natural earth resource used to make it originally.",
             "tier_2": "Paper->trees/water, Glass->silica sand, Aluminium->bauxite/electricity, PET Plastic->crude oil.",
-            "tier_3": "Fill in the matching resource labels accurately.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["thinks_plastic_comes_from_trees_or_sand"],
     )
@@ -679,7 +679,7 @@ def _b43(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Compare how much rubbish lands in the bin after the product finishes.",
             "tier_2": "Single-use sachets and foam trays create maximum waste; returnables and concentrates minimise it.",
-            "tier_3": "Choose 'Refillable concentrated detergent pouches and returnable glass milk bottles'.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["picks_individually_wrapped_single_use_sachets"],
     )
@@ -755,7 +755,7 @@ def _b45(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Focus on WHO buys the item and WHAT they use it for.",
             "tier_2": f"Separate {name1}'s private hobby use from {name2}'s business production for paying clients.",
-            "tier_3": f"Classify {name1}'s as a durable consumer good and {name2}'s as a capital good.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["thinks_classification_is_fixed_by_object_only_never_purpose"],
         [
@@ -798,7 +798,7 @@ def _b46(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Subtract the raw primary log revenue bar from the finished secondary desk bar.",
             "tier_2": f"Compute {_fmt_rand(proc_val)} minus {_fmt_rand(raw_val)}.",
-            "tier_3": f"State the extra Rand gain: {_fmt_rand(gain)}.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["divides_instead_of_subtracting_to_find_extra_rands"],
         [
@@ -842,7 +842,7 @@ def _b47(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Compute pie sales and lamination sales separately first.",
             "tier_2": f"Multiply {pies_qty} x {pie_p} and {print_qty} x {print_p}, then sum both totals.",
-            "tier_3": f"Compute {_fmt_rand(goods_rev)} + {_fmt_rand(serv_rev)} = {_fmt_rand(total_rev)}.",
+            "tier_3": "Distinguish tangible physical goods from intangible services and free goods from economic goods.",
         },
         ["forgets_to_include_service_revenue_in_total"],
         [

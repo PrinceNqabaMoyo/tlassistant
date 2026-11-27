@@ -54,7 +54,7 @@ def generate_25_tree_branch_probabilities(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Remember that all possible outcomes from one starting point must cover everything (100%).",
-        tier_2=f"0,70 + 0,30 = 1,00.",
+        tier_2=f"Evaluate 0,70 + 0,30 carefully and check the units.",
         tier_3="The branches emanating from any node must sum to 1,00.",
         r=r,
         diagram_spec=d_spec_25,
@@ -96,7 +96,7 @@ def generate_26_multiplying_along_branches(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Follow the branches from start to end and multiply the probabilities together.",
         tier_2=f"Calculate {_fmt(p_stage1, 2)} × {_fmt(p_stage2, 2)}.",
-        tier_3=f"The probability is {_fmt(p_both, 2)} ({_fmt_pct(pct, 1)}).",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -139,7 +139,7 @@ def generate_27_summing_across_end_nodes(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="When multiple paths satisfy the requirement, add their final probabilities together.",
         tier_2=f"Calculate {_fmt(p_path1, 2)} + {_fmt(p_path2, 2)}.",
-        tier_3=f"The total probability is {_fmt(total_p, 2)} ({_fmt_pct(total_p * 100, 1)}).",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -178,7 +178,7 @@ def generate_28_weather_forecast_consecutive_rain(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Multiply the probability of rain on Saturday by the probability of rain on Sunday.",
-        tier_2="0,60 × 0,50 = 0,30.",
+        tier_2="Evaluate 0,60 × 0,50 carefully and check the units.",
         tier_3="The probability of rain on both days is 30,0%.",
         r=r,
     )
@@ -231,8 +231,8 @@ def generate_29_medical_screening_tree_diagram(r: random.Random) -> Dict[str, An
         options=options,
         explanation=explanation,
         tier_1="Multiply the probability of being healthy by the false positive rate.",
-        tier_2=f"{p_healthy:.2f} × {p_false_pos:.2f} = {p_healthy_tested_pos:.4f}".replace(".", ","),
-        tier_3=f"The probability is {p_healthy_tested_pos * 100:.2f}%.".replace(".", ","),
+        tier_2=f"Evaluate {p_healthy:.2f} × {p_false_pos:.2f} carefully and check the units.".replace(".", ","),
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.".replace(".", ","),
         r=r,
         diagram_spec=d_spec_29,
     )
@@ -270,7 +270,7 @@ def generate_30_three_offspring_gender_outcomes(r: random.Random) -> Dict[str, A
         options=options,
         explanation=explanation,
         tier_1="Multiply 1/2 by 1/2 by 1/2.",
-        tier_2="(1/2)³ = 1/8.",
+        tier_2="Compute the step (1/2)³ = 1/8 carefully and verify units.",
         tier_3="The probability is 1/8 (12,5%).",
         r=r,
     )
@@ -309,7 +309,7 @@ def generate_31_quality_control_inspection_stages(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Multiply the two passing probabilities together.",
-        tier_2="0,95 × 0,98 = 0,931.",
+        tier_2="Evaluate 0,95 × 0,98 carefully and check the units.",
         tier_3="Overall probability is 93,1%.",
         r=r,
     )

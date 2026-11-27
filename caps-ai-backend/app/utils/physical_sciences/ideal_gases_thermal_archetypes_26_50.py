@@ -546,7 +546,7 @@ def build_33_ideal_gas_law_solve_pressure(rng: random.Random) -> Dict[str, Any]:
     hints = {
         "tier_1": "In PV = nRT, V must be in m^3 and T in K.",
         "tier_2": f"V = {v_m3:.3f} m^3, T = {t_k} K. Solve P = (n * R * T) / V in Pa, then divide by 1000 for kPa.",
-        "tier_3": f"P = {_fmt(p_kpa)} kPa.",
+        "tier_3": "Evaluate (n * 8,31 * T) / V in Pascals and divide by 1000 to express pressure in kPa.",
     }
     return {
         "id": qid,
@@ -802,7 +802,7 @@ def build_37_ideal_gas_law_from_mass(rng: random.Random) -> Dict[str, Any]:
     hints = {
         "tier_1": "First find n = m / M. Then apply PV = nRT.",
         "tier_2": f"n = {mass_g} / {m_molar} = {_fmt(n_mol, 3)} mol. Convert V to m^3 and T to K.",
-        "tier_3": f"P = {_fmt(p_kpa)} kPa.",
+        "tier_3": "Evaluate P = (n * 8,31 * T) / V in Pascals and divide by 1000 to express kPa.",
     }
     return {
         "id": qid,
@@ -1128,7 +1128,7 @@ def build_42_avogadro_hypothesis_and_molar_volume_stp(rng: random.Random) -> Dic
     hints = {
         "tier_1": "At STP, 1 mole of any ideal gas occupies 22,4 dm^3.",
         "tier_2": f"Multiply n = {_fmt(n_mol)} mol by 22,4 dm^3/mol.",
-        "tier_3": f"V = {_fmt(v_stp)} dm^3.",
+        "tier_3": "Evaluate n * 22,4 and express the STP gas volume in dm^3.",
     }
     return {
         "id": qid,

@@ -14,7 +14,7 @@ Subskills 39 to 50:
 50: Comprehensive technical calculus & mensuration synthesis (autopsy & repair)
 
 Fully compliant with 6-pillar contract, zero-LLM deterministic SymPy/math,
-South African comma decimal notation {{,}}, and dynamic seed-varied inline SVGs.
+South African comma decimal notation {,}, and dynamic seed-varied inline SVGs.
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def _fmt_sa(val: float | int, places: int = 2) -> str:
 
 
 def _fmt_katex(val: float | int, places: int = 2) -> str:
-    """Format numbers for KaTeX with {{,}} decimal separator."""
+    """Format numbers for KaTeX with {,} decimal separator."""
     if isinstance(val, int) or (isinstance(val, float) and val.is_integer()):
         return str(int(val))
     s = f"{val:.{places}f}".rstrip("0").rstrip(".")

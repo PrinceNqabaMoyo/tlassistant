@@ -91,8 +91,8 @@ def arch_27_calculate_quantity_from_sector_percentage(rng: random.Random) -> Dic
         "subskill": "27_calculate_quantity_from_sector_percentage",
         "hints": {
             "tier_1": f"Multiply {pct}/100 by {total_learners}.",
-            "tier_2": f"({pct} * {total_learners}) / 100.",
-            "tier_3": f"{quantity} learners."
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate quantity from sector percentage and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate quantity from sector percentage, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -136,8 +136,8 @@ def arch_28_find_missing_sector_percentage(rng: random.Random) -> Dict[str, Any]
         "subskill": "28_find_missing_sector_percentage",
         "hints": {
             "tier_1": "Subtract the known percentages from 100%.",
-            "tier_2": f"100 - ({p1} + {p2}).",
-            "tier_3": f"{p3}%."
+            "tier_2": 'Recall the governing rule, relationship, or classification for find missing sector percentage and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for find missing sector percentage, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -179,8 +179,8 @@ def arch_29_reverse_total_from_known_sector(rng: random.Random) -> Dict[str, Any
         "subskill": "29_reverse_total_from_known_sector",
         "hints": {
             "tier_1": f"Divide {count} by {pct} to find 1%, then multiply by 100.",
-            "tier_2": f"({count} * 100) / {pct}.",
-            "tier_3": f"{total} members."
+            "tier_2": 'Recall the governing rule, relationship, or classification for reverse total from known sector and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for reverse total from known sector, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -223,8 +223,8 @@ def arch_30_compare_two_sectors_on_pie_chart(rng: random.Random) -> Dict[str, An
         "subskill": "30_compare_two_sectors_on_pie_chart",
         "hints": {
             "tier_1": "Subtract the smaller sector percentage from the larger.",
-            "tier_2": f"{c_pct} - {b_pct}.",
-            "tier_3": f"{diff}%."
+            "tier_2": 'Recall the governing rule, relationship, or classification for compare two sectors on pie chart and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for compare two sectors on pie chart, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -297,7 +297,7 @@ def arch_32_simplest_fraction_for_sector(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": f"Write {pct}/100 and simplify.",
             "tier_2": f"Reduce to lowest terms.",
-            "tier_3": f"{frac}."
+            "tier_3": 'Execute the full calculation or structured reasoning for simplest fraction for sector, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -339,9 +339,9 @@ def arch_33_budget_allocation_pie_chart(rng: random.Random) -> Dict[str, Any]:
         "diagram_spec": spec,
         "subskill": "33_budget_allocation_pie_chart",
         "hints": {
-            "tier_1": f"Find 30% of {salary}.",
-            "tier_2": f"0.30 * {salary}.",
-            "tier_3": f"R{food_amount}."
+            "tier_1": 'Focus on the core quantities and terms linked to budget allocation pie chart within Data Representation.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for budget allocation pie chart and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for budget allocation pie chart, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -370,8 +370,8 @@ def arch_34_convert_percentage_to_degrees(rng: random.Random) -> Dict[str, Any]:
         "subskill": "34_convert_percentage_to_degrees",
         "hints": {
             "tier_1": f"Multiply ({pct}/100) by 360.",
-            "tier_2": f"{pct} * 3.6.",
-            "tier_3": f"{deg}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for convert percentage to degrees and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for convert percentage to degrees, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -406,9 +406,9 @@ def arch_35_sector_angle_for_simple_fractions(rng: random.Random) -> Dict[str, A
         "term": 1,
         "subskill": "35_sector_angle_for_simple_fractions",
         "hints": {
-            "tier_1": f"Divide 360° by {div}.",
-            "tier_2": f"360 / {div} = {deg}.",
-            "tier_3": f"{deg}°."
+            "tier_1": 'Focus on the core quantities and terms linked to sector angle for simple fractions within Data Representation.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for sector angle for simple fractions and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for sector angle for simple fractions, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -437,8 +437,8 @@ def arch_36_sector_angle_from_frequency_and_total(rng: random.Random) -> Dict[st
         "subskill": "36_sector_angle_from_frequency_and_total",
         "hints": {
             "tier_1": f"Multiply ({freq}/{total}) by 360°.",
-            "tier_2": f"({freq} * 360) / {total}.",
-            "tier_3": f"{deg}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for sector angle from frequency and total and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for sector angle from frequency and total, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -470,8 +470,8 @@ def arch_37_remaining_sector_degrees(rng: random.Random) -> Dict[str, Any]:
         "subskill": "37_remaining_sector_degrees",
         "hints": {
             "tier_1": "Angles around a central point always total 360°.",
-            "tier_2": f"360 - ({a1} + {a2} + {a3}).",
-            "tier_3": f"{a4}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for remaining sector degrees and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for remaining sector degrees, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -505,8 +505,8 @@ def arch_38_verify_sector_angles_sum_to_360(rng: random.Random) -> Dict[str, Any
         "subskill": "38_verify_sector_angles_sum_to_360",
         "hints": {
             "tier_1": "Add the angles together and see if they equal exactly 360°.",
-            "tier_2": f"Sum is {tot}°.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for verify sector angles sum to 360 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for verify sector angles sum to 360, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -535,8 +535,8 @@ def arch_39_frequency_from_known_angle(rng: random.Random) -> Dict[str, Any]:
         "subskill": "39_frequency_from_known_angle",
         "hints": {
             "tier_1": f"Multiply ({angle}/360) by {total_survey}.",
-            "tier_2": f"({angle} * {total_survey}) / 360.",
-            "tier_3": f"{freq} people."
+            "tier_2": 'Recall the governing rule, relationship, or classification for frequency from known angle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for frequency from known angle, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -653,7 +653,7 @@ def arch_42_three_sector_preference_poll(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": f"Write {a_pct} : {d_pct} and simplify by dividing both numbers by {d_pct}.",
             "tier_2": f"{a_pct}/{d_pct} = 2 and {d_pct}/{d_pct} = 1.",
-            "tier_3": "2:1."
+            "tier_3": 'Execute the full calculation or structured reasoning for three sector preference poll, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -683,7 +683,7 @@ def arch_43_choose_graph_for_discrete_categories(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Are colours numbers with intervals, or separate distinct categories?",
             "tier_2": "Distinct separate categories use a bar graph with spaces.",
-            "tier_3": "Bar graph."
+            "tier_3": 'Execute the full calculation or structured reasoning for choose graph for discrete categories, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -709,7 +709,7 @@ def arch_44_choose_graph_for_continuous_data(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "Continuous measurements grouped into intervals use touching bars.",
             "tier_2": "Touching bars form a histogram.",
-            "tier_3": "Histogram."
+            "tier_3": 'Execute the full calculation or structured reasoning for choose graph for continuous data, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -734,8 +734,8 @@ def arch_45_choose_graph_for_proportions_of_whole(rng: random.Random) -> Dict[st
         "subskill": "45_choose_graph_for_proportions_of_whole",
         "hints": {
             "tier_1": "What circular chart shows parts of a whole 100%?",
-            "tier_2": "A pie chart.",
-            "tier_3": "Pie chart."
+            "tier_2": 'Recall the governing rule, relationship, or classification for choose graph for proportions of whole and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for choose graph for proportions of whole, checking units, signs, and Data Representation conventions.'
         }
     }
 
@@ -760,8 +760,8 @@ def arch_46_choose_graph_for_trends_over_time(rng: random.Random) -> Dict[str, A
         "subskill": "46_choose_graph_for_trends_over_time",
         "hints": {
             "tier_1": "Connecting points with line segments shows trends over time.",
-            "tier_2": "A line graph.",
-            "tier_3": "Broken line graph."
+            "tier_2": 'Recall the governing rule, relationship, or classification for choose graph for trends over time and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for choose graph for trends over time, checking units, signs, and Data Representation conventions.'
         }
     }
 

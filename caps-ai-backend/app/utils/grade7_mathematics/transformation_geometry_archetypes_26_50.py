@@ -251,7 +251,7 @@ def arch_29_reflection_across_y_axis(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Across the vertical y-axis, right becomes left.",
             "tier_2": f"Change sign of x: x becomes -{x_val}. y stays {y_val}.",
-            "tier_3": f"P'(-{x_val}; {y_val})."
+            "tier_3": 'Execute the full calculation or structured reasoning for reflection across y axis, checking units, signs, and Transformation Geometry conventions.'
         },
         "misconception_tags": ["negating_wrong_coordinate_in_y_axis_reflection"],
         "marking_schema": {
@@ -300,7 +300,7 @@ def arch_30_reflection_across_x_axis(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Across the horizontal x-axis, top flips to bottom.",
             "tier_2": f"x stays {x_val}; y changes sign to -{y_val}.",
-            "tier_3": f"Q'({x_val}; -{y_val})."
+            "tier_3": 'Execute the full calculation or structured reasoning for reflection across x axis, checking units, signs, and Transformation Geometry conventions.'
         },
         "misconception_tags": ["negating_wrong_coordinate_in_x_axis_reflection"],
         "marking_schema": {
@@ -347,7 +347,7 @@ def arch_31_reflection_across_line_y_equals_x(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "In line y = x, the x-value becomes the y-value, and the y-value becomes the x-value.",
             "tier_2": f"Swap coordinates: ({x_val}; {y_val}) becomes ({y_val}; {x_val}).",
-            "tier_3": f"R'({y_val}; {x_val})."
+            "tier_3": 'Execute the full calculation or structured reasoning for reflection across line y equals x, checking units, signs, and Transformation Geometry conventions.'
         },
         "misconception_tags": ["negating_instead_of_swapping_in_y_equals_x"],
         "marking_schema": {
@@ -674,7 +674,7 @@ def arch_38_rotation_90_degrees_clockwise(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Clockwise rotation by 90° moves point from Quadrant 1 to Quadrant 4.",
             "tier_2": "Swap the coordinates and negate the new second coordinate: (y; -x).",
-            "tier_3": f"A'({y_val}; -{x_val})."
+            "tier_3": 'Execute the full calculation or structured reasoning for rotation 90 degrees clockwise, checking units, signs, and Transformation Geometry conventions.'
         },
         "misconception_tags": ["clockwise_anticlockwise_rule_confusion"],
         "marking_schema": {
@@ -720,7 +720,7 @@ def arch_39_rotation_90_degrees_anticlockwise(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Anticlockwise by 90° moves point from Quadrant 1 to Quadrant 2.",
             "tier_2": "Swap the coordinates and negate the new first coordinate: (-y; x).",
-            "tier_3": f"B'(-{y_val}; {x_val})."
+            "tier_3": 'Execute the full calculation or structured reasoning for rotation 90 degrees anticlockwise, checking units, signs, and Transformation Geometry conventions.'
         },
         "misconception_tags": ["clockwise_anticlockwise_rule_confusion"],
         "marking_schema": {
@@ -769,7 +769,7 @@ def arch_40_rotation_180_degrees_about_origin(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "A 180° rotation is a straight line through the origin into the opposite quadrant.",
             "tier_2": "Both coordinates simply change signs: (-x; -y).",
-            "tier_3": f"C'(-{x_val}; -{y_val})."
+            "tier_3": 'Execute the full calculation or structured reasoning for rotation 180 degrees about origin, checking units, signs, and Transformation Geometry conventions.'
         },
         "misconception_tags": ["swapping_coordinates_in_180_rotation"],
         "marking_schema": {
@@ -1110,7 +1110,7 @@ def arch_47_reduction_side_lengths(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Multiply each dimension by 1/2 (divide by 2).",
             "tier_2": f"New length = {orig_l} / 2 = {ans_l}; new width = {orig_w} / 2 = {ans_w}.",
-            "tier_3": f"{ans_l} cm by {ans_w} cm."
+            "tier_3": 'Execute the full calculation or structured reasoning for reduction side lengths, checking units, signs, and Transformation Geometry conventions.'
         },
         "misconception_tags": ["subtracting_instead_of_multiplying_by_scale_factor"],
         "marking_schema": {

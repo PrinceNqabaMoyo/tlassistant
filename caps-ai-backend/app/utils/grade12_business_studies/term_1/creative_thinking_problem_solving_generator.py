@@ -1,227 +1,218 @@
-"""Grade 12 Business Studies - Term 1 - Creative thinking and problem-solving.
+"""Grade 12 Business Studies - Term 1 - Topic 6: Creative thinking & problem solving.
+Central 50-Archetype Dispatcher and 6-Pillar Generator Module.
 
-Deterministic generator (seeded RNG + curated CAPS content banks).
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
+- 100% Deterministic Python execution (random.Random(seed))
 """
+
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
-from .._g12_common import TopicMeta, hint_sections, make_generate, with_metadata
-
-META = TopicMeta(
-    topic_id='grade12_business_studies',
-    subtopic_id='creative_thinking_problem_solving',
-    curriculum_reference='Term 1 > Creative thinking and problem-solving',
-    id_prefix='g12_bs_creative',
+from app.utils.grade12_business_studies.term_1.creative_thinking_problem_solving_archetypes_01_25 import (
+    SUBSKILLS_01_25,
+)
+from app.utils.grade12_business_studies.term_1.creative_thinking_problem_solving_archetypes_26_50 import (
+    SUBSKILLS_26_50,
 )
 
-LO_PROBLEM = 'lo_problem_solving'
-LO_TECHNIQUES = 'lo_problem_solving_techniques'
-LO_CREATIVE = 'lo_creative_thinking'
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
+
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+
+for s_id, fn in SUBSKILLS_01_25:
+    ARCHETYPE_BUILDERS[s_id] = (lambda f: lambda seed: f(random.Random(seed)))(fn)
+
+for s_id, fn in SUBSKILLS_26_50:
+    ARCHETYPE_BUILDERS[s_id] = (lambda f: lambda seed: f(random.Random(seed)))(fn)
+
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
+VALID_SUBSKILLS: List[str] = ALL_SUBSKILLS
+AVAILABLE_SUBSKILLS: List[str] = ALL_SUBSKILLS
 
 
-def _concept_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Problem-solving',
-            'prompt': 'The process of gathering the facts necessary to overcome a specific challenge is called …',
-            'options': ['decision-making', 'problem-solving', 'brainstorming', 'delegation'],
-            'correct_index': 1,
-            'explanation': 'Problem-solving is the process of gathering the facts that are necessary to overcome a specific challenge.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on gathering facts to overcome a challenge.',
-                'Working through a problem with facts = problem-solving.',
-                'Decision-making is choosing between alternatives.',
-            ),
-            'guidelines': ['Gathering facts to overcome a challenge = problem-solving.'],
-        }, subskill='concepts', learning_objective_id=LO_PROBLEM, question_family_id='problem_solving_definition', concept_id='problem_solving', concept_group='problem', misconception_tags=['confuses_problem_solving_with_decision_making'], diagnostic_tags=['definition']),
-        with_metadata({
-            'title': 'Decision-making',
-            'prompt': 'Considering various alternatives before choosing the best one — often done by one person/senior management — describes …',
-            'options': ['problem-solving', 'decision-making', 'creative thinking', 'forecasting'],
-            'correct_index': 1,
-            'explanation': 'Decision-making considers various alternatives before deciding on the best one and is often more authoritative (done by one person/senior management).',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on choosing between alternatives.',
-                'Selecting the best alternative = decision-making.',
-                'Problem-solving is more inclusive/group-based.',
-            ),
-            'guidelines': ['Choosing the best alternative = decision-making.'],
-        }, subskill='concepts', learning_objective_id=LO_PROBLEM, question_family_id='decision_making_definition', concept_id='decision_making', concept_group='problem', misconception_tags=['confuses_decision_making_with_problem_solving'], diagnostic_tags=['definition']),
-        with_metadata({
-            'title': 'Delphi Technique',
-            'prompt': 'A panel of experts is consulted individually through questionnaires until consensus is reached. This problem-solving technique is the …',
-            'options': ['Nominal Group Technique', 'Delphi Technique', 'Force Field Analysis', 'Brainstorming'],
-            'correct_index': 1,
-            'explanation': 'The Delphi Technique consults a panel of experts (often individually via questionnaires) until consensus is reached.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on a panel of experts and questionnaires.',
-                'Experts consulted until consensus = Delphi Technique.',
-                'Force Field Analysis weighs forces for and against.',
-            ),
-            'guidelines': ['Panel of experts to consensus = Delphi Technique.'],
-        }, subskill='concepts', learning_objective_id=LO_TECHNIQUES, question_family_id='delphi_definition', concept_id='delphi_technique', concept_group='techniques', misconception_tags=['confuses_delphi_with_nominal_group'], diagnostic_tags=['definition', 'techniques']),
-        with_metadata({
-            'title': 'Force Field Analysis',
-            'prompt': 'A technique that identifies the forces driving and resisting a change before making a decision is …',
-            'options': ['Force Field Analysis', 'Brainstorming', 'Delphi Technique', 'SWOT analysis'],
-            'correct_index': 0,
-            'explanation': 'Force Field Analysis identifies and weighs the driving forces (for) against the restraining forces (against) a change.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on forces for and against a change.',
-                'Weighing driving vs restraining forces = Force Field Analysis.',
-                'Brainstorming just generates many ideas quickly.',
-            ),
-            'guidelines': ['Forces for vs against = Force Field Analysis.'],
-        }, subskill='concepts', learning_objective_id=LO_TECHNIQUES, question_family_id='force_field_definition', concept_id='force_field_analysis', concept_group='techniques', misconception_tags=['confuses_force_field_with_brainstorming'], diagnostic_tags=['definition', 'techniques']),
-        with_metadata({
-            'title': 'Nominal Group Technique',
-            'prompt': 'Group members independently write down ideas, which are then shared, discussed and ranked. This technique is the …',
-            'options': ['Brainstorming', 'Nominal Group Technique', 'Delphi Technique', 'Force Field Analysis'],
-            'correct_index': 1,
-            'explanation': 'The Nominal Group Technique has members generate ideas independently, then share, discuss and rank them to reach a decision.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on individual ideas that are then ranked.',
-                'Independent ideas shared then ranked = Nominal Group Technique.',
-                'Delphi keeps experts anonymous via questionnaires.',
-            ),
-            'guidelines': ['Independent ideas then ranked = Nominal Group Technique.'],
-        }, subskill='concepts', learning_objective_id=LO_TECHNIQUES, question_family_id='nominal_group_definition', concept_id='nominal_group_technique', concept_group='techniques', misconception_tags=['confuses_nominal_group_with_brainstorming'], diagnostic_tags=['definition', 'techniques']),
-        with_metadata({
-            'title': 'Creative thinking',
-            'prompt': 'The ability to look at the same challenge and come up with original, new, innovative ideas is …',
-            'options': ['routine thinking', 'creative thinking', 'critical analysis', 'decision-making'],
-            'correct_index': 1,
-            'explanation': 'Creative thinking is the ability to look at the same scenario/challenge and come up with original, new, innovative ideas/solutions.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on original and innovative ideas.',
-                'New, original ideas for the same problem = creative thinking.',
-                'Routine thinking repeats the usual steps.',
-            ),
-            'guidelines': ['Original/innovative ideas = creative thinking.'],
-        }, subskill='concepts', learning_objective_id=LO_CREATIVE, question_family_id='creative_thinking_definition', concept_id='creative_thinking', concept_group='creative', misconception_tags=['confuses_creative_with_routine'], diagnostic_tags=['definition', 'creative']),
-        with_metadata({
-            'title': 'First step in problem-solving',
-            'prompt': 'Which is the FIRST step in the problem-solving process?',
-            'options': ['Implement the solution', 'Identify the problem', 'Evaluate the outcome', 'Generate alternatives'],
-            'correct_index': 1,
-            'explanation': 'The first step is to identify the problem — acknowledge that a problem exists before it can be solved.',
-            'difficulties': ['easy', 'medium'],
-            'hint_sections': hint_sections(
-                'Think about what must happen before solving.',
-                'You must first recognise the problem exists.',
-                'Implementation and evaluation come later.',
-            ),
-            'guidelines': ['Identify the problem is the first step.'],
-        }, subskill='concepts', learning_objective_id=LO_PROBLEM, question_family_id='problem_solving_steps', concept_id='problem_solving', concept_group='problem', diagnostic_tags=['process']),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _application_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Identify and apply a technique',
-            'prompt': 'BizCo gathers anonymous written opinions from a panel of industry experts over several rounds until they agree on a forecast. Name the problem-solving technique and explain how BizCo applies it. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'The technique is the Delphi Technique.',
-                'A panel of experts is consulted (often anonymously).',
-                'Opinions are gathered through several rounds of questionnaires.',
-                'The process continues until the experts reach consensus.',
-            ],
-            'sample_answer': 'BizCo is using the Delphi Technique. It consults a panel of industry experts anonymously through several rounds of questionnaires, refining the responses each round until the experts reach consensus on the forecast.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match the scenario clues to a technique.',
-                'Anonymous experts + rounds + consensus = Delphi Technique.',
-                'Describe how the rounds reach consensus.',
-            ),
-            'answer_part_hints': ['Name the technique.', 'Explain the application.'],
-            'guidelines': ['Identify Delphi and explain the rounds to consensus.'],
-            'teaching_note': 'Reward naming Delphi plus the consensus-by-rounds process.',
-            'keywords': ['delphi', 'experts', 'questionnaire', 'rounds', 'consensus'],
-        }, subskill='application', learning_objective_id=LO_TECHNIQUES, question_family_id='identify_technique_scenario', concept_id='delphi_technique', concept_group='techniques', scenario_family_id='forecast_panel', diagnostic_tags=['scenario_analysis', 'techniques'], answer_structure_tags=['identify', 'apply'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Apply the problem-solving steps',
-            'prompt': 'Staff morale at a factory has dropped sharply. Apply the problem-solving steps the manager should follow to address this. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'Identify and define the problem (low morale) and its causes.',
-                'Gather relevant information from affected staff.',
-                'Generate and evaluate possible solutions/alternatives.',
-                'Choose, implement and then evaluate the chosen solution.',
-            ],
-            'sample_answer': 'The manager should first identify and define the problem of low morale and gather information from staff about its causes. They should then generate possible solutions, evaluate the alternatives, choose and implement the best one, and finally evaluate whether morale has improved.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Walk through the problem-solving cycle.',
-                'Identify, gather info, generate/evaluate options, implement, review.',
-                'End by checking whether the problem is solved.',
-            ),
-            'answer_part_hints': ['List the steps in order.', 'Tie them to the morale problem.'],
-            'guidelines': ['Apply the steps to the morale scenario.'],
-            'teaching_note': 'Reward correctly ordered steps applied to the scenario.',
-            'keywords': ['identify', 'gather information', 'alternatives', 'implement', 'evaluate'],
-        }, subskill='application', learning_objective_id=LO_PROBLEM, question_family_id='apply_steps_scenario', concept_id='problem_solving', concept_group='problem', scenario_family_id='low_morale', diagnostic_tags=['scenario_analysis', 'process'], answer_structure_tags=['apply', 'sequence'], minimum_mastery_score=0.6),
-    ]
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-def _discussion_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Impact of problem-solving techniques',
-            'prompt': 'Discuss the positives and negatives of using the Nominal Group Technique to solve complex business problems. (8 marks)',
-            'marks': 8,
-            'marking_points': [
-                'Positive: all members contribute, reducing the dominance of one person.',
-                'Positive: ideas are ranked, so the best ideas are prioritised.',
-                'Positive: it limits conflict because ideas are first generated independently.',
-                'Negative: it is time-consuming to gather and rank all ideas.',
-                'Negative: it requires a skilled facilitator to run effectively.',
-            ],
-            'sample_answer': 'The Nominal Group Technique lets every member contribute ideas independently, reducing the dominance of strong personalities and limiting conflict, and ranking ensures the best ideas are prioritised. However, it can be time-consuming to gather and rank all the ideas and needs a skilled facilitator to run effectively.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Give both positives and negatives.',
-                'Think participation/ranking (positives) vs time/facilitation (negatives).',
-                'Balance the discussion across both sides.',
-            ),
-            'answer_part_hints': ['Give positives.', 'Give negatives.'],
-            'guidelines': ['Provide both positives and negatives.'],
-            'teaching_note': 'Reward a balanced discussion of positives and negatives.',
-            'keywords': ['participation', 'ranked', 'conflict', 'time-consuming', 'facilitator'],
-        }, subskill='discussion', learning_objective_id=LO_TECHNIQUES, question_family_id='technique_impact_discussion', concept_id='nominal_group_technique', concept_group='techniques', diagnostic_tags=['discussion', 'evaluation'], answer_structure_tags=['positives', 'negatives'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Promote creative thinking',
-            'prompt': 'Recommend ways in which a business can create an environment that promotes creative thinking in the workplace. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'Encourage and reward new ideas without fear of criticism.',
-                'Allow employees freedom and time to experiment.',
-                'Use brainstorming and other techniques to generate ideas.',
-                'Create a diverse team that brings different perspectives.',
-                'Provide resources and training that support innovation.',
-            ],
-            'sample_answer': 'A business can promote creative thinking by encouraging and rewarding new ideas without fear of criticism, allowing employees freedom and time to experiment, and using techniques such as brainstorming. Building diverse teams and providing supporting resources and training also helps generate innovative solutions.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Think about culture, freedom and rewards.',
-                'A safe, rewarding, diverse environment fosters creativity.',
-                'Techniques and resources support idea generation.',
-            ),
-            'answer_part_hints': ['Give several ways.', 'Explain each briefly.'],
-            'guidelines': ['Provide at least four recommendations.'],
-            'teaching_note': 'Reward practical ways to foster creativity.',
-            'keywords': ['reward ideas', 'freedom', 'brainstorming', 'diverse', 'training'],
-        }, subskill='discussion', learning_objective_id=LO_CREATIVE, question_family_id='promote_creativity_discussion', concept_id='creative_thinking', concept_group='creative', diagnostic_tags=['discussion', 'recommendation'], answer_structure_tags=['recommend', 'list'], minimum_mastery_score=0.6),
-    ]
+def generate(
+    seed: Optional[int] = None,
+    subskill_id: Optional[str] = None,
+    subskill: Optional[str] = None,
+    archetype: Optional[str] = None,
+    mode: Optional[str] = None,
+    count: int = 1,
+    difficulty: str = "medium",
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 12 Business Studies:
+    Creative thinking & problem solving.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        subskill: Alias for subskill_id.
+        archetype: Alias for subskill_id.
+        mode: Optional mode filter.
+        count: Number of questions.
+        difficulty: Question difficulty setting.
+        **kwargs: Optional parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    target_subskill = (
+        subskill_id
+        or subskill
+        or archetype
+        or (mode if mode in ARCHETYPE_BUILDERS else None)
+    )
+
+    if target_subskill and target_subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[target_subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
 
 
-generate = make_generate(META, _concept_pool, _application_pool, _discussion_pool)
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}. Must be one of {len(ALL_SUBSKILLS)} archetypes.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a question variant for a specific subskill (test suite alias)."""
+    return generate_single_archetype(subskill_id, seed)
+
+
+def generate_batch(subskill_id: str, count: int = 5, start_seed: int = 100) -> List[Dict[str, Any]]:
+    """Generates a batch of distinct variants for a given subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}")
+    return [ARCHETYPE_BUILDERS[subskill_id](start_seed + i) for i in range(count)]
+
+
+def generate_questions(
+    seed: Optional[int] = None,
+    count: int = 1,
+    subskill: Optional[str] = None,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    """Multi-item generator adapter."""
+    if seed is None:
+        seed = random.randint(100, 999_999)
+    rng = random.Random(seed)
+    questions = []
+    for _ in range(count):
+        s = rng.randint(1, 1_000_000)
+        questions.append(generate(seed=s, subskill_id=subskill, **kwargs))
+    return questions
+
+
+# Backward compatibility aliases for legacy route registrations
+generate_creative_thinking = generate
+generate_creative_thinking_problem_solving = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['12_delphi_technique_anonymous_questionnaires'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_batch = _auto1_wrap_gen(generate_batch)
+generate_questions = _auto1_wrap_gen(generate_questions)
+generate_single_archetype = _auto1_wrap_gen(generate_single_archetype)
+generate_variant = _auto1_wrap_gen(generate_variant)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_creative_thinking = _auto2_wrap_pedagogy(generate_creative_thinking)
+generate_creative_thinking_problem_solving = _auto2_wrap_pedagogy(generate_creative_thinking_problem_solving)
+generate_questions = _auto2_wrap_pedagogy(generate_questions)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

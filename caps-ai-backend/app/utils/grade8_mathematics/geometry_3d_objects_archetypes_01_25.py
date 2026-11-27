@@ -253,7 +253,7 @@ def arch_06_pentagonal_prism_faces_vertices_edges(rng: random.Random) -> Dict[st
         "learning_objective_id": "math_g8_3d_penta_prism",
         "hints": {
             "tier_1": "For an n-gonal prism: F = n + 2, V = 2n, E = 3n.",
-            "tier_2": "Here n = 5.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for pentagonal prism faces vertices edges and write out the setup step.',
             "tier_3": "F = 7, V = 10, E = 15.",
         },
         "misconception_tags": ["multiplying_faces_by_3_instead_of_adding_2"],
@@ -576,8 +576,8 @@ def arch_14_pentagonal_pyramid_faces_vertices_edges(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g8_3d_penta_pyr",
         "hints": {
             "tier_1": "For an n-gonal pyramid: F = n + 1, V = n + 1, E = 2n.",
-            "tier_2": "Here n = 5.",
-            "tier_3": "F = 6, V = 6, E = 10.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for pentagonal pyramid faces vertices edges and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for pentagonal pyramid faces vertices edges, checking units, signs, and Geometry 3D Objects conventions.',
         },
         "misconception_tags": ["multiplying_edges_by_3_instead_of_2_for_pyramid"],
     }
@@ -858,8 +858,8 @@ def arch_21_eulers_formula_statement_and_variables(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g8_3d_euler_stmt",
         "hints": {
             "tier_1": "Euler's formula relates Faces, Vertices, and Edges.",
-            "tier_2": "F + V - E = 2.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for eulers formula statement and variables and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for eulers formula statement and variables, checking units, signs, and Geometry 3D Objects conventions.',
         },
         "misconception_tags": ["writing_F_plus_E_minus_V_equals_2"],
     }
@@ -897,8 +897,8 @@ def arch_22_eulers_formula_verify_cube_and_cuboid(rng: random.Random) -> Dict[st
         "learning_objective_id": "math_g8_3d_euler_cube",
         "hints": {
             "tier_1": "Add F and V, then subtract E.",
-            "tier_2": "6 + 8 - 12.",
-            "tier_3": "14 - 12 = 2.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for eulers formula verify cube and cuboid and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for eulers formula verify cube and cuboid, checking units, signs, and Geometry 3D Objects conventions.',
         },
         "misconception_tags": ["subtracting_vertices_instead_of_edges"],
     }
@@ -936,8 +936,8 @@ def arch_23_eulers_formula_verify_triangular_prism(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g8_3d_euler_tri_prism",
         "hints": {
             "tier_1": "A triangular prism has 9 edges.",
-            "tier_2": "5 + 6 - 9 = 2.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for eulers formula verify triangular prism and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for eulers formula verify triangular prism, checking units, signs, and Geometry 3D Objects conventions.',
         },
         "misconception_tags": ["miscounting_edges_of_triangular_prism"],
     }
@@ -975,8 +975,8 @@ def arch_24_eulers_formula_verify_square_pyramid(rng: random.Random) -> Dict[str
         "learning_objective_id": "math_g8_3d_euler_sq_pyr",
         "hints": {
             "tier_1": "Square pyramid has 8 edges.",
-            "tier_2": "5 + 5 - 8 = 2.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for eulers formula verify square pyramid and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for eulers formula verify square pyramid, checking units, signs, and Geometry 3D Objects conventions.',
         },
         "misconception_tags": ["adding_edges_instead_of_subtracting_in_euler"],
     }
@@ -1024,9 +1024,9 @@ def arch_25_eulers_formula_find_faces_given_vertices_and_edges(rng: random.Rando
         "subskill": "25_eulers_formula_find_faces_given_vertices_and_edges",
         "learning_objective_id": "math_g8_3d_find_f",
         "hints": {
-            "tier_1": "F = E - V + 2.",
-            "tier_2": f"F = {e} - {v} + 2.",
-            "tier_3": f"F = {f}.",
+            "tier_1": 'Focus on the core quantities and terms linked to eulers formula find faces given vertices and edges within Geometry 3D Objects.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for eulers formula find faces given vertices and edges and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for eulers formula find faces given vertices and edges, checking units, signs, and Geometry 3D Objects conventions.',
         },
         "misconception_tags": ["subtracting_2_instead_of_adding_2_in_rearrangement"],
     }

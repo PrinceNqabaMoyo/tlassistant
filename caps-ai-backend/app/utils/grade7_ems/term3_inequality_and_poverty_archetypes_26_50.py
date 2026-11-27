@@ -62,7 +62,7 @@ def arch_26_urban_vs_rural_service_access_bar_graph(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Locate the first two bars representing Urban Water and Rural Water.",
             "tier_2": "Subtract the rural piped water percentage from the urban piped water percentage.",
-            "tier_3": f"{urban_water}% - {rural_water}% = {gap} percentage points.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_urban_rural_service_gap",
         concept_id="service_delivery_gap",
@@ -109,7 +109,7 @@ def arch_27_rural_poverty_intervention_strategies(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Think about what helps rural households produce food and sell surpluses profitably.",
             "tier_2": "Infrastructure (roads, water) plus training and market access create lasting livelihoods.",
-            "tier_3": "Select the option combining infrastructure, small-scale farming support, credit, and market access.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_rural_interventions",
         concept_id="rural_poverty_interventions",
@@ -183,7 +183,7 @@ def arch_29_urban_poverty_intervention_strategies(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Focus on dignity, public health, and physical access to workplaces.",
             "tier_2": "Removing transport or housing increases poverty; upgrading services and transport reduces it.",
-            "tier_3": "Choose formal housing, basic services (water/sanitation/electricity), and affordable transport.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_urban_interventions",
         concept_id="urban_poverty_interventions",
@@ -223,7 +223,7 @@ def arch_30_sustainable_job_definition_and_meaning(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Look for words linked to long-term stability rather than temporary relief.",
             "tier_2": "A sustainable job keeps existing beyond a short contract and supports ongoing living standards.",
-            "tier_3": "Select the option emphasizing long-lasting, secure employment, ongoing income, and skill development.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_sustainable_job_def",
         concept_id="sustainable_jobs",
@@ -295,7 +295,7 @@ def arch_32_job_security_impact_on_worker_motivation(rng: random.Random) -> Dict
         hints={
             "tier_1": "How do people perform when they know their job and income are stable and safe?",
             "tier_2": "Security encourages long-term loyalty and investment in doing the job well.",
-            "tier_3": "Choose higher motivation, lower absenteeism, stronger loyalty, and better output quality.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_job_security_motivation",
         concept_id="worker_motivation",
@@ -366,7 +366,7 @@ def arch_34_epwp_purpose_and_2004_launch(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Focus on why government funds labour-intensive public projects for unemployed people.",
             "tier_2": "EPWP combines short-term income relief, useful public infrastructure/services, and training.",
-            "tier_3": "Select the option combining poverty/income relief, community work, and skills training.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_epwp_purpose",
         concept_id="epwp_programme",
@@ -433,7 +433,7 @@ def arch_35_epwp_stipend_and_payroll_budget_table(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Use Daily Stipend x Days Worked to calculate each crew's total pay.",
             "tier_2": "Sum both crew totals to complete Combined Project Payroll.",
-            "tier_3": f"Road Crew = {_fmt_zar(w1_pay)}; Clearing Crew = {_fmt_zar(w2_pay)}; Combined = {_fmt_zar(total_pay)}.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_epwp_payroll_table",
         concept_id="epwp_payroll",
@@ -471,7 +471,7 @@ def arch_36_working_for_water_programme(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think of both the environmental benefit (water) and the social benefit (work).",
             "tier_2": "Invasive alien plants consume far more water than indigenous fynbos or grassland.",
-            "tier_3": "Choose increasing scarce water flow / ecosystem health while creating rural jobs and training.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_working_for_water",
         concept_id="working_for_water",
@@ -554,7 +554,7 @@ def arch_38_epwp_sector_job_distribution_bar_graph(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Read the height of the Infrastructure bar first.",
             "tier_2": f"Convert {infra}% to {infra}/100 and multiply by {total_opportunities:,}.".replace(",", " "),
-            "tier_3": f"{infra}/100 x {total_opportunities} = {infra_jobs}.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_epwp_sector_share",
         concept_id="epwp_sector_analysis",
@@ -595,7 +595,7 @@ def arch_39_un_millennium_development_goals_overview(rng: random.Random) -> Dict
         hints={
             "tier_1": "Remember the central global challenge linking food security and income deprivation.",
             "tier_2": "All eight MDGs prioritised human dignity—starting with extreme poverty and hunger.",
-            "tier_3": "Select 'Eradicating extreme poverty and hunger worldwide'.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_un_mdgs",
         concept_id="millennium_development_goals",
@@ -766,7 +766,7 @@ def arch_42_progressive_tax_and_social_grant_budget_table(rng: random.Random) ->
         hints={
             "tier_1": "First total both income sources in the Income column.",
             "tier_2": "Next subtract Total Essential Expenses from Total Monthly Household Income.",
-            "tier_3": f"Total Income = {_fmt_zar(total_inc)}; Remaining Buffer = {_fmt_zar(balance)}.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_grant_household_budget",
         concept_id="social_grant_budget",
@@ -809,7 +809,7 @@ def arch_43_rural_vs_urban_monthly_income_gap_bar_graph(rng: random.Random) -> D
         hints={
             "tier_1": "Compare the tallest bar (Urban Metro) against the shortest bar (Deep Rural).",
             "tier_2": f"Subtract {_fmt_zar(rural)} from {_fmt_zar(metro)}.",
-            "tier_3": f"{_fmt_zar(metro)} - {_fmt_zar(rural)} = {_fmt_zar(gap)}.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_income_gap_graph",
         concept_id="income_disparity_graph",
@@ -902,7 +902,7 @@ def arch_45_epwp_worker_skills_transfer_calculation(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Convert the percentage placed into a fraction out of 100.",
             "tier_2": f"Calculate ({pct} / 100) x {cohort}.",
-            "tier_3": f"{pct}% of {cohort} = {placed} youths.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_epwp_placement_calc",
         concept_id="epwp_skills_transition",
@@ -944,7 +944,7 @@ def arch_46_environmental_sustainability_and_poverty_link(rng: random.Random) ->
         hints={
             "tier_1": "Compare who can afford alternatives when rivers or soil are ruined.",
             "tier_2": "Subsistence households depend directly on local ecosystems for water, food, and livestock.",
-            "tier_3": "Select the option explaining direct dependence on water/soil and inability to buy substitutes.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_env_poverty",
         concept_id="environmental_poverty_link",

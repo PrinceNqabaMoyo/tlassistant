@@ -595,7 +595,7 @@ def _build_12_multiply_monomial_by_trinomial(r: random.Random, difficulty: str =
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Expand: }} {to_latex(expr)}",
+        prompt_latex=f"\\text{{Expand and simplify the expression completely: }} {to_latex(expr)}",
         answer_expr=expanded,
         answer_mode="expression",
         marks=2,
@@ -680,7 +680,7 @@ def _build_14_square_of_binomial_sum(r: random.Random, difficulty: str = "medium
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Expand: }} ({to_latex(binomial)})^2",
+        prompt_latex=f"\\text{{Expand and simplify the expression completely: }} ({to_latex(binomial)})^2",
         answer_expr=expanded,
         answer_mode="expression",
         marks=2,
@@ -722,7 +722,7 @@ def _build_15_square_of_binomial_difference(r: random.Random, difficulty: str = 
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Expand: }} ({to_latex(binomial)})^2",
+        prompt_latex=f"\\text{{Expand and simplify the expression completely: }} ({to_latex(binomial)})^2",
         answer_expr=expanded,
         answer_mode="expression",
         marks=2,
@@ -763,7 +763,7 @@ def _build_16_product_of_sum_and_diff_two_squares(r: random.Random, difficulty: 
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Expand: }} ({a}x - {b})({a}x + {b})",
+        prompt_latex=f"\\text{{Expand and simplify the expression completely: }} ({a}x - {b})({a}x + {b})",
         answer_expr=expanded,
         answer_mode="expression",
         marks=2,
@@ -908,7 +908,7 @@ def _build_19_expand_and_simplify_two_binomial_products(r: random.Random, diffic
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} (x + {a})(x {'+' if b >= 0 else ''} {b}) - (x {'+' if c >= 0 else ''} {c})(x {'+' if d >= 0 else ''} {d})",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} (x + {a})(x {'+' if b >= 0 else ''} {b}) - (x {'+' if c >= 0 else ''} {c})(x {'+' if d >= 0 else ''} {d})",
         answer_expr=expanded,
         answer_mode="expression",
         marks=3,
@@ -954,7 +954,7 @@ def _build_20_expand_binomial_squared_minus_product(r: random.Random, difficulty
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} (x + {a})^2 - (x - {b})(x + {b})",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} (x + {a})^2 - (x - {b})(x + {b})",
         answer_expr=expanded,
         answer_mode="expression",
         marks=3,
@@ -1039,7 +1039,7 @@ def _build_22_expand_cube_of_binomial(r: random.Random, difficulty: str = "mediu
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Expand: }} (x {'+' if a >= 0 else ''} {a})^3",
+        prompt_latex=f"\\text{{Expand and simplify the expression completely: }} (x {'+' if a >= 0 else ''} {a})^3",
         answer_expr=expanded,
         answer_mode="expression",
         marks=3,

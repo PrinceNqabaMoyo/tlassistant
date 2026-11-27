@@ -1,319 +1,217 @@
+"""Grade 10 Accounting Term 4 Topic 1: Budgeting.
+
+Orchestrates 50 distinct semantic question archetypes across:
+- Fundamental Budgeting Concepts & Master Budget Structure (01–10):
+  * 01: Concept and purpose of budgeting as a key financial management and planning tool
+  * 02: Master Budget consolidation: coordinating operating budgets and financial budgets
+  * 03: Operating budgets component analysis (Sales, Purchases, Operating Expenses)
+  * 04: Financial budgets component analysis (Capital Budget, Cash Budget, Budgeted Balance Sheet)
+  * 05: Sales budget: projecting sales volume, selling prices, and total turnover
+  * 06: Capital budget: planning long-term investments in tangible fixed assets
+  * 07: Financing budget: projecting external funding (loans, owner capital) for capital shortfalls
+  * 08: Budgeted Income Statement: estimating projected gross and net profit
+  * 09: Budgeted Balance Sheet: projecting financial position and net worth
+  * 10: Contrast between Cash Budget and Budgeted Income Statement
+- Cash Budget Structure & Non-Cash Filter (11–20):
+  * 11: The 3-part architecture of a Cash Budget (Cash Receipts, Cash Payments, Bank Balances)
+  * 12: Non-cash filter: identifying and excluding Depreciation from the Cash Budget
+  * 13: Non-cash filter: identifying and excluding Bad Debts Written Off from the Cash Budget
+  * 14: Non-cash filter: identifying and excluding Discount Allowed and Discount Received
+  * 15: Non-cash filter: identifying and excluding Trading Stock Deficits (shrinkage)
+  * 16: Classifying cash transactions vs credit transactions
+  * 17: Capital transactions in the Cash Budget (cash purchase/sale of fixed assets, capital contributions)
+  * 18: Financing cash flows: distinguishing loan principal repayment from interest expense
+  * 19: Owner's cash drawings vs personal merchandise drawings
+  * 20: Tax payments in the Cash Budget (VAT payments to SARS and provisional tax)
+- Cash Inflows & Debtors' Collection Schedules (21–30):
+  * 21: Credit sales vs cash sales split based on sales policy ratios
+  * 22: Projecting monthly sales revenue from cost of sales and markup percentage
+  * 23: Debtors' collection schedule mechanics: timing of receipts according to credit terms
+  * 24: Debtors' settlement discount allowed: calculating net cash collected from prompt payers
+  * 25: Factoring in uncollectable debts (bad debts allowance) in collection forecasts
+  * 26: Multi-month comprehensive Debtors' Collection Schedule preparation
+  * 27: Rent income receipts projection: accounting for annual rental escalation percentages
+  * 28: Interest on fixed deposit and investment cash receipts
+  * 29: Maturing fixed deposit investments and cash inflows
+  * 30: Cash proceeds from the planned disposal of fixed assets
+- Cash Outflows & Creditors' Payment Schedules (31–40):
+  * 31: Projecting purchases of trading stock from cost of sales and inventory policy
+  * 32: Cash purchases vs credit purchases split based on supplier payment terms
+  * 33: Creditors' payment schedule mechanics: timing of cash disbursements to suppliers
+  * 34: Creditors' settlement discount received: calculating net payments to suppliers
+  * 35: Budgeted salaries and wages: incorporating annual increases and 13th cheque bonuses
+  * 36: Variable operating expenses forecasting (delivery costs, sales commission, packaging)
+  * 37: Semi-variable expenses forecasting (water and electricity, telephone and data)
+  * 38: Fixed overhead expenses forecasting (rent expense, insurance, audit fees)
+  * 39: Annual insurance payment adjustment: accounting for lump-sum advance payment in single month
+  * 40: Commercial loan repayment: separating monthly capital installment from interest payment
+- Cash Budget Completion, Variance Analysis & Corrective Actions (41–50):
+  * 41: Calculating monthly Net Cash Surplus or Deficit (Cash Receipts minus Cash Payments)
+  * 42: Calculating Bank Opening and Closing Balances across successive budget months
+  * 43: Tracing closing bank balance of month 1 to opening balance of month 2
+  * 44: Interpreting negative closing bank balance: bank overdraft implications and limits
+  * 45: Budget vs Actual variance calculation: determining absolute Rand differences
+  * 46: Classifying variances: Favourable vs Unfavourable impacts on cash flow
+  * 47: Investigating significant budget variances and identifying root operational causes
+  * 48: Management corrective actions for anticipated cash deficits (shortfalls)
+  * 49: Management investment and deployment strategies for anticipated cash surpluses
+  * 50: Comprehensive Cash Budget Master Problem: integrating inflows, outflows, and bank reconciliation
+
+Completely compliant with the 6-Pillar Generator Contract. Zero synthetic shims.
 """
-Grade 10 Accounting: Budgeting (Introductory Sole Trader Cash Budgets)
-Strictly aligned with South African National Curriculum Standards for Grade 10 Accounting (Term 4).
-No company ("Ltd") or corporate dividend/tax items.
-"""
+
+from __future__ import annotations
+
 import random
 from typing import Any, Dict, List, Optional
 
-SUBSKILLS = [
-    "budgeting_concepts_and_types",
-    "sole_trader_cash_receipts_and_payments_schedule",
-    "sole_trader_cash_budget_table",
-    "debtors_collection_from_credit_sales_basic",
-    "budget_vs_actual_basic_comparison_table",
-]
+from app.utils.grade10_accounting.budgeting_archetypes_01_25 import (
+    BUILDERS_01_25,
+    SUBSKILLS_01_25,
+)
+from app.utils.grade10_accounting.budgeting_archetypes_26_50 import (
+    BUILDERS_26_50,
+    SUBSKILLS_26_50,
+)
 
-TRADERS = [
-    ("Sibusiso Fresh Mart", "S. Dlamini"),
-    ("Vhembe Stationery Shop", "R. Mudau"),
-    ("Sunrise Bakery", "N. Pillay"),
-    ("Karoo Cycle Repair", "J. Botha"),
-]
+BUILDERS: Dict[str, Any] = {}
+BUILDERS.update(BUILDERS_01_25)
+BUILDERS.update(BUILDERS_26_50)
 
+SUBSKILLS: List[str] = list(BUILDERS.keys())
+ORDERED_SUBSKILLS: List[str] = list(SUBSKILLS)
+ARCHETYPES: List[str] = list(SUBSKILLS)
 
-def _make_hints(t1: str, t2: str, t3: str) -> List[Dict[str, str]]:
-    return [
-        {"tier": 1, "title": "Conceptual Nudge", "content": t1},
-        {"tier": 2, "title": "Procedural Step", "content": t2},
-        {"tier": 3, "title": "Full Worked Example", "content": t3},
-    ]
-
-
-def _gen_budgeting_concepts(r: random.Random) -> Dict[str, Any]:
-    firm, _ = r.choice(TRADERS)
-    headers = ["Transaction / Item", "Included in Cash Budget? (Yes / No)", "Reason (Cash Inflow / Cash Outflow / Non-Cash Item)"]
-    rows = [
-        ["Cash sales of merchandise to customers", "{r0_c1}", "{r0_c2}"],
-        ["Depreciation on shop equipment", "{r1_c1}", "{r1_c2}"],
-        ["Monthly shop rent paid by EFT", "{r2_c1}", "{r2_c2}"],
-        ["Bad debts written off", "{r3_c1}", "{r3_c2}"],
-    ]
-    correct_map = {
-        "r0_c1": "Yes",
-        "r0_c2": "Cash Inflow",
-        "r1_c1": "No",
-        "r1_c2": "Non-Cash Item",
-        "r2_c1": "Yes",
-        "r2_c2": "Cash Outflow",
-        "r3_c1": "No",
-        "r3_c2": "Non-Cash Item",
-    }
-    worked = (
-        f"**Cash Budget Inclusion Rules ({firm})**\n\n"
-        f"- **Cash sales**: **Yes** (**Cash Inflow**) — actual cash received.\n"
-        f"- **Depreciation**: **No** (**Non-Cash Item**) — book entry with no cash movement.\n"
-        f"- **Monthly rent paid**: **Yes** (**Cash Outflow**) — actual cash paid.\n"
-        f"- **Bad debts written off**: **No** (**Non-Cash Item**) — no cash is paid out."
-    )
-    return {
-        "question_type": "table_fill",
-        "subskill": "budgeting_concepts_and_types",
-        "question_text": (
-            f"**{firm}** is preparing its monthly **Cash Budget**. Indicate whether each item is included in the "
-            f"Cash Budget (**Yes** or **No**) and classify the reason (**Cash Inflow**, **Cash Outflow**, or **Non-Cash Item**)."
-        ),
-        "headers": headers,
-        "rows": rows,
-        "correct_map": correct_map,
-        "marks": 6,
-        "worked_solution": worked,
-        "canonical_solution": worked,
-        "hints": _make_hints(
-            "A Cash Budget only records actual projected cash receipts and cash payments.",
-            "Exclude non-cash expenses such as depreciation, bad debts, and discount allowed.",
-            worked,
-        ),
-    }
-
-
-def _gen_cash_receipts_and_payments(r: random.Random) -> Dict[str, Any]:
-    firm, owner = r.choice(TRADERS)
-    cash_sales = r.randint(45, 85) * 1000
-    debt_coll = r.randint(25, 50) * 1000
-    rent_inc = r.randint(6, 12) * 1000
-    tot_rec = cash_sales + debt_coll + rent_inc
-
-    cash_purch = r.randint(30, 55) * 1000
-    cred_pay = r.randint(15, 30) * 1000
-    wages = r.randint(12, 22) * 1000
-    drawings_cash = r.randint(4, 9) * 1000
-    tot_pay = cash_purch + cred_pay + wages + drawings_cash
-
-    headers = ["Cash Budget Section (October)", "Amount (R)"]
-    rows = [
-        ["Cash sales", f"R{cash_sales:,}"],
-        ["Receipts from debtors", f"R{debt_coll:,}"],
-        ["Rent income received", f"R{rent_inc:,}"],
-        ["Total Cash Receipts", "{r3_c1}"],
-        ["Cash purchases of trading stock", f"R{cash_purch:,}"],
-        ["Payments to creditors", f"R{cred_pay:,}"],
-        ["Staff wages and operating expenses", f"R{wages:,}"],
-        [f"Cash drawings by owner ({owner})", f"R{drawings_cash:,}"],
-        ["Total Cash Payments", "{r8_c1}"],
-    ]
-    correct_map = {
-        "r3_c1": tot_rec,
-        "r8_c1": tot_pay,
-    }
-    worked = (
-        f"**Cash Receipts & Cash Payments Schedule ({firm})**\n\n"
-        f"- **Total Cash Receipts**: `R{cash_sales:,} + R{debt_coll:,} + R{rent_inc:,} = R{tot_rec:,}`\n"
-        f"- **Total Cash Payments**: `R{cash_purch:,} + R{cred_pay:,} + R{wages:,} + R{drawings_cash:,} = R{tot_pay:,}`"
-    )
-    return {
-        "question_type": "table_fill",
-        "subskill": "sole_trader_cash_receipts_and_payments_schedule",
-        "question_text": (
-            f"Calculate the **Total Cash Receipts** and **Total Cash Payments** for **{firm}** (owner: {owner}) for October."
-        ),
-        "headers": headers,
-        "rows": rows,
-        "correct_map": correct_map,
-        "marks": 4,
-        "worked_solution": worked,
-        "canonical_solution": worked,
-        "hints": _make_hints(
-            "Group all cash inflows under Total Cash Receipts and all cash outflows (including cash drawings) under Total Cash Payments.",
-            "Sum the first three items for Total Cash Receipts, and sum the next four items for Total Cash Payments.",
-            worked,
-        ),
-    }
-
-
-def _gen_cash_budget_table(r: random.Random) -> Dict[str, Any]:
-    firm, _ = r.choice(TRADERS)
-    rec_m1 = r.randint(70, 110) * 1000
-    pay_m1 = r.randint(55, 85) * 1000
-    surp_m1 = rec_m1 - pay_m1
-    open_m1 = r.randint(15, 35) * 1000
-    close_m1 = open_m1 + surp_m1
-
-    rec_m2 = r.randint(80, 120) * 1000
-    pay_m2 = r.randint(65, 95) * 1000
-    surp_m2 = rec_m2 - pay_m2
-    open_m2 = close_m1
-    close_m2 = open_m2 + surp_m2
-
-    headers = ["Cash Budget Summary", "November (R)", "December (R)"]
-    rows = [
-        ["Total Cash Receipts", f"R{rec_m1:,}", f"R{rec_m2:,}"],
-        ["Total Cash Payments", f"(R{pay_m1:,})", f"(R{pay_m2:,})"],
-        ["Cash Surplus / (Deficit) for the month", "{r2_c1}", "{r2_c2}"],
-        ["Opening Bank Balance (1st of month)", f"R{open_m1:,}", "{r3_c2}"],
-        ["Closing Bank Balance (end of month)", "{r4_c1}", "{r4_c2}"],
-    ]
-    correct_map = {
-        "r2_c1": surp_m1,
-        "r2_c2": surp_m2,
-        "r3_c2": open_m2,
-        "r4_c1": close_m1,
-        "r4_c2": close_m2,
-    }
-    worked = (
-        f"**Two-Month Sole Trader Cash Budget ({firm})**\n\n"
-        f"- **November**:\n"
-        f"  - Cash Surplus: `R{rec_m1:,} - R{pay_m1:,} = R{surp_m1:,}`\n"
-        f"  - Closing Bank Balance: `R{open_m1:,} + R{surp_m1:,} = R{close_m1:,}`\n"
-        f"- **December**:\n"
-        f"  - Opening Bank Balance = November Closing Balance = `R{open_m2:,}`\n"
-        f"  - Cash Surplus: `R{rec_m2:,} - R{pay_m2:,} = R{surp_m2:,}`\n"
-        f"  - Closing Bank Balance: `R{open_m2:,} + R{surp_m2:,} = R{close_m2:,}`"
-    )
-    return {
-        "question_type": "table_fill",
-        "subskill": "sole_trader_cash_budget_table",
-        "question_text": (
-            f"Complete the two-month **Cash Budget Summary** for **{firm}** for November and December."
-        ),
-        "headers": headers,
-        "rows": rows,
-        "correct_map": correct_map,
-        "marks": 5,
-        "worked_solution": worked,
-        "canonical_solution": worked,
-        "hints": _make_hints(
-            "The closing bank balance of November automatically becomes the opening bank balance of December.",
-            "Subtract Total Cash Payments from Total Cash Receipts to find the monthly surplus, then add the opening bank balance.",
-            worked,
-        ),
-    }
-
-
-def _gen_debtors_collection_basic(r: random.Random) -> Dict[str, Any]:
-    firm, _ = r.choice(TRADERS)
-    tot_sales = r.choice([100000, 120000, 150000])
-    cash_pct = 60
-    credit_pct = 40
-    cash_sales = int(tot_sales * 0.60)
-    credit_sales = int(tot_sales * 0.40)
-    coll_same_month = int(credit_sales * 0.50)
-    coll_next_month = int(credit_sales * 0.45)
-
-    headers = ["Sales & Debtors Collection Item (March Sales)", "Basis", "Amount (R)"]
-    rows = [
-        [f"Total budgeted sales for March (R{tot_sales:,})", "100% of sales", f"R{tot_sales:,}"],
-        ["Cash sales for March", f"{cash_pct}% of total sales", "{r1_c2}"],
-        ["Credit sales for March", f"{credit_pct}% of total sales", "{r2_c2}"],
-        ["Collected from March debtors in March", "50% of March credit sales", "{r3_c2}"],
-        ["Collected from March debtors in April", "45% of March credit sales (5% uncollectable)", "{r4_c2}"],
-    ]
-    correct_map = {
-        "r1_c2": cash_sales,
-        "r2_c2": credit_sales,
-        "r3_c2": coll_same_month,
-        "r4_c2": coll_next_month,
-    }
-    worked = (
-        f"**Basic Debtors Collection Calculation ({firm})**\n\n"
-        f"- **Cash sales (60%)**: `60% × R{tot_sales:,} = R{cash_sales:,}`\n"
-        f"- **Credit sales (40%)**: `40% × R{tot_sales:,} = R{credit_sales:,}`\n"
-        f"- **Collected in March (50% of credit sales)**: `50% × R{credit_sales:,} = R{coll_same_month:,}`\n"
-        f"- **Collected in April (45% of credit sales)**: `45% × R{credit_sales:,} = R{coll_next_month:,}`"
-    )
-    return {
-        "question_type": "table_fill",
-        "subskill": "debtors_collection_from_credit_sales_basic",
-        "question_text": (
-            f"**{firm}** budgets total sales of **R{tot_sales:,}** for March. **60%** of sales are for cash and **40%** are on credit. "
-            f"Debtors pay **50%** in the month of sale and **45%** in the following month. Complete the schedule."
-        ),
-        "headers": headers,
-        "rows": rows,
-        "correct_map": correct_map,
-        "marks": 5,
-        "worked_solution": worked,
-        "canonical_solution": worked,
-        "hints": _make_hints(
-            "Debtors collections are calculated only on Credit Sales, not on Total Sales.",
-            "First split Total Sales into 60% Cash Sales and 40% Credit Sales, then apply 50% and 45% to the Credit Sales figure.",
-            worked,
-        ),
-    }
-
-
-def _gen_budget_vs_actual(r: random.Random) -> Dict[str, Any]:
-    firm, _ = r.choice(TRADERS)
-    b_sales = r.randint(80, 110) * 1000
-    a_sales = b_sales + r.randint(5, 15) * 1000
-    b_tel = r.randint(3, 5) * 1000
-    a_tel = b_tel + r.randint(1, 3) * 1000
-    b_pack = r.randint(6, 10) * 1000
-    a_pack = b_pack - r.randint(1, 2) * 1000
-
-    headers = ["Budget Item", "Budgeted (R)", "Actual (R)", "Difference (R)", "Evaluation (Favourable / Unfavourable)"]
-    rows = [
-        ["Cash sales", f"R{b_sales:,}", f"R{a_sales:,}", "{r0_c3}", "{r0_c4}"],
-        ["Telephone and internet expense", f"R{b_tel:,}", f"R{a_tel:,}", "{r1_c3}", "{r1_c4}"],
-        ["Packing materials expense", f"R{b_pack:,}", f"R{a_pack:,}", "{r2_c3}", "{r2_c4}"],
-    ]
-    correct_map = {
-        "r0_c3": a_sales - b_sales,
-        "r0_c4": "Favourable",
-        "r1_c3": a_tel - b_tel,
-        "r1_c4": "Unfavourable",
-        "r2_c3": b_pack - a_pack,
-        "r2_c4": "Favourable",
-    }
-    worked = (
-        f"**Budget vs Actual Comparison ({firm})**\n\n"
-        f"- **Cash sales**: Actual (`R{a_sales:,}`) exceeded Budget (`R{b_sales:,}`) by `R{a_sales - b_sales:,}` $\\rightarrow$ **Favourable**.\n"
-        f"- **Telephone expense**: Actual (`R{a_tel:,}`) exceeded Budget (`R{b_tel:,}`) by `R{a_tel - b_tel:,}` $\\rightarrow$ **Unfavourable**.\n"
-        f"- **Packing materials**: Actual (`R{a_pack:,}`) was below Budget (`R{b_pack:,}`) by `R{b_pack - a_pack:,}` $\\rightarrow$ **Favourable**."
-    )
-    return {
-        "question_type": "table_fill",
-        "subskill": "budget_vs_actual_basic_comparison_table",
-        "question_text": (
-            f"Compare the budgeted and actual figures for **{firm}**. Enter the positive Rand difference and state whether each variance "
-            f"is **Favourable** or **Unfavourable**."
-        ),
-        "headers": headers,
-        "rows": rows,
-        "correct_map": correct_map,
-        "marks": 6,
-        "worked_solution": worked,
-        "canonical_solution": worked,
-        "hints": _make_hints(
-            "Higher actual income than budgeted is Favourable; higher actual expenses than budgeted is Unfavourable.",
-            "Calculate the positive difference between Budgeted and Actual for each row, then classify the impact on cash flow.",
-            worked,
-        ),
-    }
-
-
-_BUILDERS = {
-    "budgeting_concepts_and_types": _gen_budgeting_concepts,
-    "sole_trader_cash_receipts_and_payments_schedule": _gen_cash_receipts_and_payments,
-    "sole_trader_cash_budget_table": _gen_cash_budget_table,
-    "debtors_collection_from_credit_sales_basic": _gen_debtors_collection_basic,
-    "budget_vs_actual_basic_comparison_table": _gen_budget_vs_actual,
+LEGACY_ALIASES: Dict[str, str] = {
+    f"subskill_{i+1}": name for i, name in enumerate(SUBSKILLS)
 }
+
+# Legacy mappings for backward compatibility
+LEGACY_ALIASES["budgeting_concepts_and_types"] = SUBSKILLS[0]                               # 01_purpose_of_budgeting_management_aid
+LEGACY_ALIASES["sole_trader_cash_receipts_and_payments_schedule"] = SUBSKILLS[10]           # 11_cash_budget_three_part_architecture
+LEGACY_ALIASES["sole_trader_cash_budget_table"] = SUBSKILLS[49]                             # 50_comprehensive_cash_budget_master_case
+LEGACY_ALIASES["debtors_collection_from_credit_sales_basic"] = SUBSKILLS[22]               # 23_debtors_collection_schedule_mechanics
+LEGACY_ALIASES["budget_vs_actual_basic_comparison_table"] = SUBSKILLS[44]                  # 45_budget_vs_actual_variance_calculation
+
+# Intuitive semantic aliases
+LEGACY_ALIASES["budgeting_concepts"] = SUBSKILLS[0]
+LEGACY_ALIASES["master_budget"] = SUBSKILLS[1]
+LEGACY_ALIASES["operating_budgets"] = SUBSKILLS[2]
+LEGACY_ALIASES["financial_budgets"] = SUBSKILLS[3]
+LEGACY_ALIASES["sales_budget"] = SUBSKILLS[4]
+LEGACY_ALIASES["capital_budget"] = SUBSKILLS[5]
+LEGACY_ALIASES["financing_budget"] = SUBSKILLS[6]
+LEGACY_ALIASES["budgeted_income_statement"] = SUBSKILLS[7]
+LEGACY_ALIASES["budgeted_balance_sheet"] = SUBSKILLS[8]
+LEGACY_ALIASES["cash_budget_vs_income_statement"] = SUBSKILLS[9]
+LEGACY_ALIASES["cash_budget_structure"] = SUBSKILLS[10]
+LEGACY_ALIASES["non_cash_depreciation"] = SUBSKILLS[11]
+LEGACY_ALIASES["non_cash_bad_debts"] = SUBSKILLS[12]
+LEGACY_ALIASES["non_cash_discounts"] = SUBSKILLS[13]
+LEGACY_ALIASES["non_cash_stock_deficit"] = SUBSKILLS[14]
+LEGACY_ALIASES["cash_transactions_classification"] = SUBSKILLS[15]
+LEGACY_ALIASES["capital_transactions"] = SUBSKILLS[16]
+LEGACY_ALIASES["financing_cash_budget"] = SUBSKILLS[17]
+LEGACY_ALIASES["owner_cash_drawings"] = SUBSKILLS[18]
+LEGACY_ALIASES["tax_payments"] = SUBSKILLS[19]
+LEGACY_ALIASES["credit_sales_ratio"] = SUBSKILLS[20]
+LEGACY_ALIASES["markup_sales_projection"] = SUBSKILLS[21]
+LEGACY_ALIASES["debtors_collection"] = SUBSKILLS[22]
+LEGACY_ALIASES["debtors_settlement_discount"] = SUBSKILLS[23]
+LEGACY_ALIASES["bad_debts_allowance"] = SUBSKILLS[24]
+LEGACY_ALIASES["debtors_collection_schedule"] = SUBSKILLS[25]
+LEGACY_ALIASES["rent_income_escalation"] = SUBSKILLS[26]
+LEGACY_ALIASES["interest_on_investment"] = SUBSKILLS[27]
+LEGACY_ALIASES["maturing_fixed_deposit"] = SUBSKILLS[28]
+LEGACY_ALIASES["proceeds_disposal_fixed_assets"] = SUBSKILLS[29]
+LEGACY_ALIASES["stock_purchases_projection"] = SUBSKILLS[30]
+LEGACY_ALIASES["cash_vs_credit_purchases"] = SUBSKILLS[31]
+LEGACY_ALIASES["creditors_payment"] = SUBSKILLS[32]
+LEGACY_ALIASES["creditors_payment_schedule"] = SUBSKILLS[32]
+LEGACY_ALIASES["creditors_settlement_discount"] = SUBSKILLS[33]
+LEGACY_ALIASES["salaries_budget"] = SUBSKILLS[34]
+LEGACY_ALIASES["variable_expenses"] = SUBSKILLS[35]
+LEGACY_ALIASES["semivariable_expenses"] = SUBSKILLS[36]
+LEGACY_ALIASES["fixed_expenses"] = SUBSKILLS[37]
+LEGACY_ALIASES["insurance_advance_payment"] = SUBSKILLS[38]
+LEGACY_ALIASES["loan_repayment_installment"] = SUBSKILLS[39]
+LEGACY_ALIASES["surplus_deficit"] = SUBSKILLS[40]
+LEGACY_ALIASES["bank_opening_closing"] = SUBSKILLS[41]
+LEGACY_ALIASES["tracing_bank_balance"] = SUBSKILLS[42]
+LEGACY_ALIASES["bank_overdraft"] = SUBSKILLS[43]
+LEGACY_ALIASES["budget_vs_actual"] = SUBSKILLS[44]
+LEGACY_ALIASES["variance_analysis"] = SUBSKILLS[45]
+LEGACY_ALIASES["investigating_variances"] = SUBSKILLS[46]
+LEGACY_ALIASES["corrective_actions_deficits"] = SUBSKILLS[47]
+LEGACY_ALIASES["investment_strategies_surpluses"] = SUBSKILLS[48]
+LEGACY_ALIASES["comprehensive_cash_budget"] = SUBSKILLS[49]
+LEGACY_ALIASES["cash_budget"] = SUBSKILLS[49]
+
+# Elementary aliases
+LEGACY_ALIASES["elementary_budgeting_concepts"] = SUBSKILLS[0]
+LEGACY_ALIASES["elementary_master_budget"] = SUBSKILLS[1]
+LEGACY_ALIASES["elementary_cash_budget"] = SUBSKILLS[10]
+LEGACY_ALIASES["elementary_non_cash_items"] = SUBSKILLS[11]
+LEGACY_ALIASES["elementary_debtors_collection"] = SUBSKILLS[22]
+LEGACY_ALIASES["elementary_creditors_payment"] = SUBSKILLS[32]
+LEGACY_ALIASES["elementary_salaries_wages"] = SUBSKILLS[34]
+LEGACY_ALIASES["elementary_variance_analysis"] = SUBSKILLS[44]
+LEGACY_ALIASES["elementary_comprehensive_budget"] = SUBSKILLS[49]
+
+
+def _resolve_subskill(subskill: Optional[str], seed: int) -> str:
+    """Resolves subskill string or aliases into a canonical registered subskill key."""
+    if subskill is not None and subskill in LEGACY_ALIASES:
+        return LEGACY_ALIASES[subskill]
+    if subskill is not None and subskill in BUILDERS:
+        return subskill
+    r = random.Random(seed)
+    return r.choice(SUBSKILLS)
+
+
+def generate(
+    subskill: str = "mixed",
+    difficulty: str = "medium",
+    mode: str = "compound",
+    seed: Optional[int] = None,
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Central entry point complying with the 6-pillar contract."""
+    r = random.Random(seed)
+    actual_seed = seed if seed is not None else r.randint(1, 1_000_000_000)
+
+    chosen_subskill = _resolve_subskill(subskill, actual_seed)
+    builder_fn = BUILDERS[chosen_subskill]
+
+    question = builder_fn(actual_seed, mode=mode)
+    question["difficulty"] = difficulty
+    return question
+
+
+def generate_batch(
+    seed: int,
+    count: int = 50,
+    mode: str = "practice",
+) -> List[Dict[str, Any]]:
+    """Generates a batch of questions covering the full spectrum of subskills."""
+    results: List[Dict[str, Any]] = []
+    rng = random.Random(seed)
+    for i in range(count):
+        subskill = SUBSKILLS[i % len(SUBSKILLS)]
+        item_seed = rng.randint(100, 999999)
+        results.append(generate(subskill=subskill, seed=item_seed, mode=mode))
+    return results
 
 
 def generate_questions(
     count: int = 1,
-    subskill: Optional[str] = None,
     seed: Optional[int] = None,
-    **kwargs,
-) -> List[Dict[str, Any]]:
-    r = random.Random(seed)
-    out: List[Dict[str, Any]] = []
-    for i in range(count):
-        chosen = subskill if (subskill and subskill in _BUILDERS) else r.choice(SUBSKILLS)
-        q = _BUILDERS[chosen](r)
-        q["subskill"] = chosen
-        q["topic"] = "Budgeting"
-        q["grade"] = "10"
-        out.append(q)
-    return out
+    difficulty: str = "medium",
+    subskill: Optional[str] = None,
+    mode: str = "compound",
+    **kwargs: Any,
+) -> List[Dict[str, Any]] | Dict[str, Any]:
+    """Compatibility adapter for legacy multi-item calls."""
+    if count == 1:
+        return generate(subskill=subskill, difficulty=difficulty, mode=mode, seed=seed, **kwargs)
+    return generate_batch(seed=seed or random.randint(1, 999999), count=count, mode=mode)

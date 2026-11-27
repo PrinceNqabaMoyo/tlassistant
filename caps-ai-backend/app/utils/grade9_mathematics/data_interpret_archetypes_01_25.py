@@ -54,6 +54,10 @@ def arch_01_identify_sampling_bias_convenience_sample(r: random.Random) -> Dict[
             {"step": f"Identify bias: {bias_type}", "marks": 1},
             {"step": "Explain why sample is unrepresentative", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify bias: {bias_type}", "marks": 1},
+            {"step": "Explain why sample is unrepresentative", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Consider whether every person in the school community had an equal chance of being surveyed.",
             "Selecting people from a specific convenient location introduces convenience sampling bias.",
@@ -84,6 +88,10 @@ def arch_02_identify_sampling_bias_voluntary_response(r: random.Random) -> Dict[
             {"step": "Identify voluntary response bias", "marks": 1},
             {"step": "Note that 45/800 is unrepresentative (low response rate)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify voluntary response bias", "marks": 1},
+            {"step": "Note that 45/800 is unrepresentative (low response rate)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Voluntary response bias / sample size too small"}",
         "hints": [
             "Voluntary response polls attract individuals with passionate or extreme opinions.",
             "A sample of 45 out of 800 parents is less than 6% of the population.",
@@ -158,6 +166,10 @@ def arch_04_evaluate_leading_question_in_survey(r: random.Random) -> Dict[str, A
             {"step": "Identify leading/loaded wording", "marks": 1},
             {"step": "Provide neutral alternative question", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify leading/loaded wording", "marks": 1},
+            {"step": "Provide neutral alternative question", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Leading question / loaded wording"}",
         "hints": [
             "A leading question guides or pressures the respondent to give a specific desired answer.",
             "Rephrase it using balanced, objective language without loaded adjectives.",
@@ -202,6 +214,10 @@ def arch_05_distinguish_between_population_and_sample(r: random.Random) -> Dict[
             {"step": f"Correct population: {pop}", "marks": 1},
             {"step": f"Correct sample: {samp}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Correct population: {pop}", "marks": 1},
+            {"step": f"Correct sample: {samp}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "The population is the complete group being investigated.",
             "The sample is the subset of individuals or items actually measured.",
@@ -240,6 +256,10 @@ def arch_06_detect_truncated_vertical_axis_in_bar_display(r: random.Random) -> D
             {"step": "State that vertical axis does not start at zero (truncated)", "marks": 1},
             {"step": "Explain that small differences appear exaggerated", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that vertical axis does not start at zero (truncated)", "marks": 1},
+            {"step": "Explain that small differences appear exaggerated", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Truncated axis exaggerates differences"}",
         "hints": [
             "Check where the vertical scale starts.",
             "Starting above zero cuts off the bottom of the bars, magnifying tiny differences.",
@@ -315,6 +335,10 @@ def arch_08_detect_non_uniform_axis_scaling(r: random.Random) -> Dict[str, Any]:
             {"step": "Identify non-uniform time interval (4-year gap drawn same size as 1-year gap)", "marks": 1},
             {"step": "Explain effect: distorts the apparent rate of change", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify non-uniform time interval (4-year gap drawn same size as 1-year gap)", "marks": 1},
+            {"step": "Explain effect: distorts the apparent rate of change", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Non-uniform horizontal scaling / irregular time intervals"}",
         "hints": [
             "Check the difference between consecutive years on the horizontal axis.",
             "2022 to 2026 is a 4-year leap, while earlier gaps are 1 year each.",
@@ -381,6 +405,10 @@ def arch_10_detect_omitted_baseline_or_scale_distortion(r: random.Random) -> Dic
             {"step": "Identify lack of numerical scale and labels", "marks": 1},
             {"step": "Explain that actual values and significance cannot be determined", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify lack of numerical scale and labels", "marks": 1},
+            {"step": "Explain that actual values and significance cannot be determined", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Missing numerical scale and axis values"}",
         "hints": [
             "What information is missing from the axes?",
             "Without numbers or units, heights can represent anything.",
@@ -681,6 +709,10 @@ def arch_17_choose_appropriate_measure_for_skewed_income(r: random.Random) -> Di
             {"step": "State Median (or Mode)", "marks": 1},
             {"step": "Explain that mean is skewed upward by the extreme CEO salary", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State Median (or Mode)", "marks": 1},
+            {"step": "Explain that mean is skewed upward by the extreme CEO salary", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Median (or Mode)"}",
         "hints": [
             "Calculate what the mean would be: (9 × 8000 + 200000) ÷ 10 = R27 200.",
             "Does any factory worker earn anywhere near R27 200? No.",
@@ -711,9 +743,13 @@ def arch_18_choose_appropriate_measure_for_symmetric_test_scores(r: random.Rando
             {"step": "Identify Mean", "marks": 1},
             {"step": "Explain that mean uses all data points and is reliable for symmetric distributions", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify Mean", "marks": 1},
+            {"step": "Explain that mean uses all data points and is reliable for symmetric distributions", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Mean"}",
         "hints": [
             "When there are no extreme outliers, which average utilizes every single numerical value?",
-            "The mean is the standard statistical measure for symmetric distributions.",
+            'Recall the governing rule, relationship, or classification for choose appropriate measure for symmetric test scores and write out the setup step.',
         ],
         "misconception_tags": ["measure_preference_rationale_confusion"],
     }
@@ -777,6 +813,10 @@ def arch_20_critique_graph_with_missing_sample_size(r: random.Random) -> Dict[st
             {"step": "State that percentage depends on sample size N", "marks": 1},
             {"step": "Explain that 75% of 4 doctors is meaningless compared to 75% of 1 000 doctors", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that percentage depends on sample size N", "marks": 1},
+            {"step": "Explain that 75% of 4 doctors is meaningless compared to 75% of 1 000 doctors", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Omitting sample size conceals statistical unreliability"}",
         "hints": [
             "What if N = 4? Then 3 out of 4 is 75%.",
             "Without N, readers cannot judge whether the evidence is robust.",
@@ -808,6 +848,10 @@ def arch_21_critique_claim_confusing_correlation_with_causation(r: random.Random
             {"step": "Identify correlation != causation fallacy", "marks": 1},
             {"step": "Identify hot weather / summer temperature as confounding variable", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify correlation != causation fallacy", "marks": 1},
+            {"step": "Identify hot weather / summer temperature as confounding variable", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Correlation does not equal causation; Summer heat is confounding factor"}",
         "hints": [
             "Just because two variables rise together does not mean one caused the other.",
             "What seasonal factor increases both ice cream eating and swimming?",
@@ -852,6 +896,10 @@ def arch_22_interpret_trend_and_predict_next_period(r: random.Random) -> Dict[st
             {"step": f"Identify annual increase of {inc}", "marks": 1},
             {"step": f"Predict 2025: {next_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify annual increase of {inc}", "marks": 1},
+            {"step": f"Predict 2025: {next_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(next_val)}",
         "hints": [
             f"Find the constant difference between successive years: {counts[1]} − {counts[0]}.",
             f"Add {inc} to the 2024 total ({counts[3]}).",
@@ -994,6 +1042,10 @@ def arch_25_identify_modal_category_from_survey_summary(r: random.Random) -> Dic
             {"step": f"Identify {mode_cat}", "marks": 1},
             {"step": "Explain that it represents the most frequent transit mode", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify {mode_cat}", "marks": 1},
+            {"step": "Explain that it represents the most frequent transit mode", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{mode_cat}",
         "hints": [
             "The modal category is the category with the highest frequency.",
             f"Look for the largest number in the list: {mode_count}.",

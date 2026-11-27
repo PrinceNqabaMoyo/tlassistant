@@ -259,7 +259,7 @@ def arch_05_interlocking_spheres_ecological_interaction(rng: random.Random) -> D
         "hints": {
             "tier_1": "Identify which parts of the scenario belong to air, water, rock/soil, and living organisms.",
             "tier_2": "Living things rely simultaneously on all three abiotic spheres for survival.",
-            "tier_3": f"The correct interaction is: {answer}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for interlocking spheres ecological interaction, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["sphere_isolation_misconception"],
     }
@@ -309,7 +309,7 @@ def arch_06_distinguish_living_nonliving_dead_matter(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Ask: Was this object ever part of a living plant or animal, or is it pure mineral?",
             "tier_2": "Dead wood, dried leaves, and bone are once-living; rocks, water, and sand are non-living.",
-            "tier_3": f"The correct answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for distinguish living nonliving dead matter, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["dead_vs_nonliving_confusion"],
     }
@@ -353,7 +353,7 @@ def arch_07_life_process_movement_plants_vs_animals(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Recall whether plants can move even though they are rooted in the soil.",
             "tier_2": "Plants show movement by growing towards or away from stimuli like light or gravity.",
-            "tier_3": f"The correct explanation is: {explanation}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for life process movement plants vs animals, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["plants_cannot_move_misconception"],
     }
@@ -400,7 +400,7 @@ def arch_08_life_process_cellular_respiration_vs_breathing(rng: random.Random) -
         "hints": {
             "tier_1": "Remember that cellular respiration is a chemical reaction occurring inside cells, while breathing is mechanical.",
             "tier_2": "Plants do not breathe with lungs, yet every plant cell performs cellular respiration.",
-            "tier_3": f"The answer is: {correct_def}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for life process cellular respiration vs breathing, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["breathing_respiration_conflation"],
     }
@@ -444,7 +444,7 @@ def arch_09_life_process_sensitivity_and_stimulus_response(rng: random.Random) -
         "hints": {
             "tier_1": "Separate the cause (stimulus) from the effect (response).",
             "tier_2": "Identify what environmental change the sensory organs detected.",
-            "tier_3": f"The correct stimulus-response mechanism is: {mechanism}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for life process sensitivity and stimulus response, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["stimulus_response_inversion"],
     }
@@ -536,7 +536,7 @@ def arch_11_life_process_reproduction_species_survival(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Count how many parents and whether sex cells (gametes) are involved.",
             "tier_2": "Sexual reproduction generates variation; asexual reproduction creates clones.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for life process reproduction species survival, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["reproduction_mode_confusion"],
     }
@@ -579,7 +579,7 @@ def arch_12_life_process_excretion_vs_egestion(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "Ask: Was this waste made inside cells by a chemical reaction, or is it just undigested food?",
             "tier_2": "Undigested food passing out as faeces is egestion; metabolic wastes like urea and CO2 are excretion.",
-            "tier_3": f"The correct classification is: {classification}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for life process excretion vs egestion, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["egestion_excretion_conflation"],
     }
@@ -627,7 +627,7 @@ def arch_13_life_process_nutrition_autotrophs_vs_heterotrophs(rng: random.Random
         "hints": {
             "tier_1": "Recall: 'Auto' means self (self-feeding), 'Hetero' means other (feeding on others).",
             "tier_2": "Can this organism perform photosynthesis, or must it eat other living or dead things?",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for life process nutrition autotrophs vs heterotrophs, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["plant_food_absorption_misconception"],
     }
@@ -726,7 +726,7 @@ def arch_15_requirement_energy_solar_to_chemical(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Remember that energy flows through ecosystems while nutrients cycle.",
             "tier_2": "Sunlight is converted into chemical energy (glucose) and lost as heat.",
-            "tier_3": f"The correct answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for requirement energy solar to chemical, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["energy_cycling_misconception"],
     }
@@ -773,7 +773,7 @@ def arch_16_requirement_gases_oxygen_carbon_dioxide_roles(rng: random.Random) ->
         "hints": {
             "tier_1": "Oxygen is needed to release energy from food; carbon dioxide is needed to build food in plants.",
             "tier_2": "Respiration uses O2; photosynthesis uses CO2.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for requirement gases oxygen carbon dioxide roles, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["gas_role_inversion"],
     }
@@ -818,7 +818,7 @@ def arch_17_requirement_water_biological_functions(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Match the named role (solvent, turgor, reactant, or cooling) directly to its biological mechanism.",
             "tier_2": "Think about how plants wilt when they lose water (turgor pressure) or how sweating cools animals.",
-            "tier_3": f"The correct match is: {explanation}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for requirement water biological functions, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["water_function_confusion"],
     }
@@ -904,7 +904,7 @@ def arch_19_requirement_temperature_range_and_enzyme_limits(rng: random.Random) 
         "hints": {
             "tier_1": "Recall what happens to proteins (like egg white) when heated strongly.",
             "tier_2": "Enzymes lose their specific 3D shape (denature) and can no longer catalyze biochemical reactions.",
-            "tier_3": f"The correct answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for requirement temperature range and enzyme limits, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["enzyme_denaturation_misconception"],
     }
@@ -953,7 +953,7 @@ def arch_20_scientific_investigation_aim_and_hypothesis(rng: random.Random) -> D
         "hints": {
             "tier_1": "A hypothesis is a testable predictive statement, never a question.",
             "tier_2": "Look for the 'If... then... because...' structure linking the tested factor to the outcome.",
-            "tier_3": f"The correct hypothesis is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for scientific investigation aim and hypothesis, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["hypothesis_formulation_error"],
     }
@@ -1007,7 +1007,7 @@ def arch_21_scientific_investigation_identifying_variables(rng: random.Random) -
         "hints": {
             "tier_1": "Independent = I change; Dependent = I measure; Controlled = keep constant.",
             "tier_2": f"Identify what {target_type} means in scientific inquiry.",
-            "tier_3": f"The answer is: {correct_ans}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for scientific investigation identifying variables, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["variable_identification_confusion"],
     }
@@ -1056,7 +1056,7 @@ def arch_22_scientific_investigation_control_group_necessity(rng: random.Random)
         "hints": {
             "tier_1": "Ask: How does the scientist know the plant died from lack of water and not from bad soil or disease?",
             "tier_2": "A control group provides a baseline to compare results against.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for scientific investigation control group necessity, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["control_group_misunderstanding"],
     }
@@ -1108,7 +1108,7 @@ def arch_23_scientific_investigation_seed_germination_data(rng: random.Random) -
         "hints": {
             "tier_1": "Look at which dishes produced germination and which produced none.",
             "tier_2": "Dish 3 had no water (0% germination); Dish 2 was cold (low germination); Dish 1 had both water and warmth (high germination).",
-            "tier_3": f"The valid conclusion is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for scientific investigation seed germination data, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["data_interpretation_error"],
     }
@@ -1154,7 +1154,7 @@ def arch_24_scientific_investigation_light_vs_dark_plant_growth(rng: random.Rand
         "hints": {
             "tier_1": "Think about why a plant in a cupboard stretches upwards (searching for light).",
             "tier_2": "Remember why leaves are green (chlorophyll requires light to form).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for scientific investigation light vs dark plant growth, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["height_equals_health_misconception"],
     }
@@ -1204,7 +1204,7 @@ def arch_25_scientific_investigation_evaluating_fair_test(rng: random.Random) ->
         "hints": {
             "tier_1": "A fair test changes ONLY one factor at a time.",
             "tier_2": "Look for the extra factor that was changed accidentally besides the tested factor.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for scientific investigation evaluating fair test, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["fair_test_confounding_variable"],
     }

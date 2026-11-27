@@ -38,8 +38,8 @@ def gen_subskill_33(r: random.Random) -> Dict[str, Any]:
         f"2. Calculation = {_fmt(child_weight)} kg × 15 mg/kg = {correct_ans}."
     )
     t1 = "Multiply the child's weight in kilograms by 15 mg."
-    t2 = f"{child_weight} × 15 = {total_dose_mg}."
-    t3 = f"Single dose = {correct_ans}."
+    t2 = f"Evaluate {child_weight} × 15 carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -79,8 +79,8 @@ def gen_subskill_34(r: random.Random) -> Dict[str, Any]:
         f"2. Individual dose = {_fmt(total_daily_mg)} mg ÷ 3 = {_fmt(dose_per_admin_mg, 1)} mg."
     )
     t1 = "Multiply weight by 40 for the daily total, then divide by 3 for each dose."
-    t2 = f"Total = {_fmt(total_daily_mg)} mg. Each dose = {_fmt(total_daily_mg)} ÷ 3 = {_fmt(dose_per_admin_mg, 1)} mg."
-    t3 = f"Dosage regimen: {correct_ans}."
+    t2 = f"Evaluate Total = {_fmt(total_daily_mg)} mg. Each dose = {_fmt(total_daily_mg)} ÷ 3 carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -124,8 +124,8 @@ def gen_subskill_35(r: random.Random) -> Dict[str, Any]:
         f"2. Volume = ({_fmt(prescribed_mg)} ÷ 120) × 5 mL = {correct_ans}."
     )
     t1 = "Divide the prescribed milligrams by 120, then multiply by 5 mL."
-    t2 = f"Calculation: ({prescribed_mg} ÷ 120) × 5 = {volume_ml}."
-    t3 = f"Volume = {correct_ans}."
+    t2 = f"Evaluate Calculation: ({prescribed_mg} ÷ 120) × 5 carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -161,8 +161,8 @@ def gen_subskill_36(r: random.Random) -> Dict[str, Any]:
         f"2. Volume = {_fmt(prescribed_mg)} mg ÷ 50 mg/mL = {correct_ans}."
     )
     t1 = "Divide the prescribed dose by 250, then multiply by 5 mL."
-    t2 = f"({prescribed_mg} ÷ 250) × 5 = {volume_ml}."
-    t3 = f"Volume = {correct_ans}."
+    t2 = f"Evaluate ({prescribed_mg} ÷ 250) × 5 carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -208,8 +208,8 @@ def gen_subskill_37(r: random.Random) -> Dict[str, Any]:
         f"3. Verdict: {prescribed_daily_mg} mg vs {max_safe_daily_mg} mg limit -> {safe_label}."
     )
     t1 = "Multiply child weight by 60 for the limit. Multiply single dose by 4 for the prescribed total, then compare."
-    t2 = f"Limit = {weight_kg} × 60 = {_fmt(max_safe_daily_mg)} mg. Prescribed = {dose_mg} × 4 = {_fmt(prescribed_daily_mg)} mg."
-    t3 = f"Safety assessment: {correct_ans}."
+    t2 = f"Evaluate Limit = {weight_kg} × 60 = {_fmt(max_safe_daily_mg)} mg. Prescribed = {dose_mg} × 4 carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opposite_label = "UNSAFE (exceeds maximum threshold)" if is_safe else "SAFE (does not exceed ceiling)"
     custom_opts = [
@@ -259,7 +259,7 @@ def gen_subskill_38(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Always choose the calibrated medical spoon over uncalibrated kitchen spoons."
     t2 = f"To get {_fmt(prescribed_vol, 1)} mL, use calibrated medical measures."
-    t3 = f"Accurate method: {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -301,8 +301,8 @@ def gen_subskill_39(r: random.Random) -> Dict[str, Any]:
         f"1. Number of doses = Total volume ÷ Dose volume = {bottle_vol_ml} mL ÷ {_fmt(dose_vol_ml, 1)} mL = {correct_ans}."
     )
     t1 = "Divide the total bottle volume in mL by the volume per dose."
-    t2 = f"{bottle_vol_ml} ÷ {dose_vol_ml} = {num_doses}."
-    t3 = f"Total doses = {correct_ans}."
+    t2 = f"Evaluate {bottle_vol_ml} ÷ {dose_vol_ml} carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -346,8 +346,8 @@ def gen_subskill_40(r: random.Random) -> Dict[str, Any]:
         f"4. Since medicine is sold in whole bottles, round up: {bottles_needed} bottles."
     )
     t1 = "Calculate total mL (Days × Doses per day × mL per dose), divide by bottle size, and round up."
-    t2 = f"Total = {days} × {doses_per_day} × {dose_ml} = {total_ml_needed} mL. Bottles = {bottles_needed}."
-    t3 = f"Prescription requirement: {correct_ans}."
+    t2 = f"Evaluate Total = {days} × {doses_per_day} × {dose_ml} = {total_ml_needed} mL. Bottles carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,

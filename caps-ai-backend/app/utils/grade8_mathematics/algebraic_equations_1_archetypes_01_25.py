@@ -30,9 +30,12 @@ def arch_01_inspection_one_step_addition(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Identify missing value $x = {b} - {a} = {ans}$ [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify missing value $x = {b} - {a} = {ans}$ [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Think: what number added to {a} gives {b}?",
-            f"Subtract {a} from {b}: {b} - {a} = {ans}.",
+            'Recall the governing rule, relationship, or classification for inspection one step addition and write out the setup step.',
             f"Solution: $x = {ans}$.",
         ],
         "misconception_tags": ["one_step_addition_subtraction_error"],
@@ -60,10 +63,13 @@ def arch_02_inspection_one_step_subtraction(rng: random.Random) -> Dict[str, Any
         "marking_schema": [
             f"Add {a} to {b}: $x = {b} + {a} = {ans}$ [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add {a} to {b}: $x = {b} + {a} = {ans}$ [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"What number minus {a} leaves {b}?",
-            f"Add {a} to {b}: {b} + {a} = {ans}.",
-            f"$x = {ans}$.",
+            'Recall the governing rule, relationship, or classification for inspection one step subtraction and write out the setup step.',
+            'Execute the full calculation or structured reasoning for inspection one step subtraction, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["subtraction_inverse_addition_error"],
         "diagram_spec": None,
@@ -90,10 +96,13 @@ def arch_03_inspection_subtrahend_unknown(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Calculate $x = {a} - {b} = {ans}$ [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate $x = {a} - {b} = {ans}$ [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Think: how much must you subtract from {a} to get {b}?",
             f"Calculate {a} - {b} = {ans}.",
-            f"$x = {ans}$.",
+            'Execute the full calculation or structured reasoning for inspection subtrahend unknown, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["subtrahend_sign_error"],
         "diagram_spec": None,
@@ -120,10 +129,13 @@ def arch_04_inspection_one_step_multiplication(rng: random.Random) -> Dict[str, 
         "marking_schema": [
             f"Divide {b} by {a}: $x = {b}/{a} = {ans}$ [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide {b} by {a}: $x = {b}/{a} = {ans}$ [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"What number multiplied by {a} gives {b}?",
-            f"{b} ÷ {a} = {ans}.",
-            f"$x = {ans}$.",
+            'Recall the governing rule, relationship, or classification for inspection one step multiplication and write out the setup step.',
+            'Execute the full calculation or structured reasoning for inspection one step multiplication, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["multiplication_inverse_division_error"],
         "diagram_spec": None,
@@ -150,10 +162,13 @@ def arch_05_inspection_one_step_division(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Multiply {b} by {a}: $x = {b} \\times {a} = {ans}$ [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply {b} by {a}: $x = {b} \\times {a} = {ans}$ [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"What number divided by {a} equals {b}?",
-            f"Multiply both sides by {a}: {b} x {a} = {ans}.",
-            f"$x = {ans}$.",
+            'Recall the governing rule, relationship, or classification for inspection one step division and write out the setup step.',
+            'Execute the full calculation or structured reasoning for inspection one step division, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["division_inverse_multiplication_error"],
         "diagram_spec": None,
@@ -180,10 +195,13 @@ def arch_06_inspection_divisor_unknown(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Calculate $x = {a}/{b} = {ans}$ [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate $x = {a}/{b} = {ans}$ [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"What number divides {a} into {b} equal parts?",
             f"Calculate {a} ÷ {b} = {ans}.",
-            f"$x = {ans}$.",
+            'Execute the full calculation or structured reasoning for inspection divisor unknown, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["divisor_inversion_error"],
         "diagram_spec": None,
@@ -212,10 +230,14 @@ def arch_07_inspection_two_step_mult_add(rng: random.Random) -> Dict[str, Any]:
             f"Subtract {b}: {a}x = {c - b} [1 mark]",
             f"Divide by {a}: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract {b}: {a}x = {c - b} [1 mark]",
+            f"Divide by {a}: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"First find what {a}x equals: {c} - {b} = {c - b}.",
             f"Now find what number multiplied by {a} equals {c - b}.",
-            f"{c - b} ÷ {a} = {ans}.",
+            'Execute the full calculation or structured reasoning for inspection two step mult add, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["two_step_order_inversion_error"],
         "diagram_spec": None,
@@ -244,10 +266,14 @@ def arch_08_inspection_two_step_mult_subtract(rng: random.Random) -> Dict[str, A
             f"Add {b}: {a}x = {c + b} [1 mark]",
             f"Divide by {a}: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add {b}: {a}x = {c + b} [1 mark]",
+            f"Divide by {a}: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"First find the value of {a}x: {c} + {b} = {c + b}.",
-            f"Then divide {c + b} by {a}.",
-            f"$x = {ans}$.",
+            'Recall the governing rule, relationship, or classification for inspection two step mult subtract and write out the setup step.',
+            'Execute the full calculation or structured reasoning for inspection two step mult subtract, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["two_step_subtraction_addition_inversion"],
         "diagram_spec": None,
@@ -277,10 +303,14 @@ def arch_09_inspection_two_step_div_add(rng: random.Random) -> Dict[str, Any]:
             f"Subtract {b}: x/{a} = {c - b} [1 mark]",
             f"Multiply by {a}: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract {b}: x/{a} = {c - b} [1 mark]",
+            f"Multiply by {a}: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"First isolate the fraction: $\\frac{{x}}{{{a}}} = {c} - {b} = {k}$.",
-            f"Now multiply {k} by {a}: {k} x {a} = {ans}.",
-            f"$x = {ans}$.",
+            'Recall the governing rule, relationship, or classification for inspection two step div add and write out the setup step.',
+            'Execute the full calculation or structured reasoning for inspection two step div add, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["fraction_equation_subtraction_step_error"],
         "diagram_spec": None,
@@ -310,9 +340,13 @@ def arch_10_inspection_two_step_div_subtract(rng: random.Random) -> Dict[str, An
             f"Add {b}: x/{a} = {c + b} [1 mark]",
             f"Multiply by {a}: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add {b}: x/{a} = {c + b} [1 mark]",
+            f"Multiply by {a}: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"First add {b} to both sides: $\\frac{{x}}{{{a}}} = {c} + {b} = {k}$.",
-            f"Then multiply by {a}: {k} x {a} = {ans}.",
+            'Recall the governing rule, relationship, or classification for inspection two step div subtract and write out the setup step.',
         ],
         "misconception_tags": ["fraction_equation_addition_step_error"],
         "diagram_spec": None,
@@ -339,6 +373,9 @@ def arch_11_inspection_negative_solution_addition(rng: random.Random) -> Dict[st
         "marking_schema": [
             f"Subtract {a}: $x = {b} - {a} = {ans}$ [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract {a}: $x = {b} - {a} = {ans}$ [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Notice that the target ({b}) is smaller than the added number ({a}).",
             f"This means $x$ must be a negative number.",
@@ -370,10 +407,13 @@ def arch_12_inspection_negative_solution_multiplication(rng: random.Random) -> D
         "marking_schema": [
             f"Divide -{b} by {a}: $x = -{b}/{a} = {ans}$ [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide -{b} by {a}: $x = -{b}/{a} = {ans}$ [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "A positive multiplied by what gives a negative?",
-            f"Divide -{b} by {a}.",
-            f"$x = {ans}$.",
+            'Recall the governing rule, relationship, or classification for inspection negative solution multiplication and write out the setup step.',
+            'Execute the full calculation or structured reasoning for inspection negative solution multiplication, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["negative_division_sign_rule_error"],
         "diagram_spec": None,
@@ -401,9 +441,12 @@ def arch_13_inspection_negative_coefficient_solution(rng: random.Random) -> Dict
         "marking_schema": [
             f"Divide {b} by -{a}: $x = {b}/(-{a}) = {ans}$ [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide {b} by -{a}: $x = {b}/(-{a}) = {ans}$ [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Divide both sides by -{a}.",
-            f"Positive divided by negative is negative: {b} ÷ (-{a}) = {ans}.",
+            'Recall the governing rule, relationship, or classification for inspection negative coefficient solution and write out the setup step.',
         ],
         "misconception_tags": ["dividing_by_negative_coefficient_error"],
         "diagram_spec": None,
@@ -432,9 +475,13 @@ def arch_14_inspection_two_step_negative_solution(rng: random.Random) -> Dict[st
             f"Subtract {b}: {a}x = {c - b} [1 mark]",
             f"Divide by {a}: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract {b}: {a}x = {c - b} [1 mark]",
+            f"Divide by {a}: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Subtract {b} from {c}: {c} - {b} = {c - b}.",
-            f"Divide {c - b} by {a}: ({c - b}) ÷ {a} = {ans}.",
+            'Recall the governing rule, relationship, or classification for inspection two step negative solution and write out the setup step.',
         ],
         "misconception_tags": ["two_step_negative_integer_arithmetic"],
         "diagram_spec": None,
@@ -463,6 +510,9 @@ def arch_15_inspection_variable_on_both_sides_simple(rng: random.Random) -> Dict
         "marking_schema": [
             f"Subtract {a}x from both sides: {b} = {c - a}x => x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract {a}x from both sides: {b} = {c - a}x => x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Subtract {a}x from both sides.",
             f"On the right: {c}x - {a}x = x.",
@@ -496,6 +546,10 @@ def arch_16_trial_and_improvement_bracket_evaluation(rng: random.Random) -> Dict
             "Test x = 3: 2(3) + 5 = 11 (too low) [1 mark]",
             "Test x = 4: 2(4) + 5 = 13 (correct solution) [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Test x = 3: 2(3) + 5 = 11 (too low) [1 mark]",
+            "Test x = 4: 2(4) + 5 = 13 (correct solution) [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"x = {ans}"}",
         "hints": [
             "Substitute each value into $2x + 5$:",
             f"For x = 3: 2(3) + 5 = 11.",
@@ -561,10 +615,14 @@ def arch_18_trial_and_improvement_quadratic_inspection(rng: random.Random) -> Di
             f"Test integers to find {ans}^2 + {ans} = {ans**2} + {ans} = {val} [1 mark]",
             f"Conclude positive root x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Test integers to find {ans}^2 + {ans} = {ans**2} + {ans} = {val} [1 mark]",
+            f"Conclude positive root x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Test small positive integers: 1, 2, 3, 4, 5...",
             f"Try x = {ans}: ({ans})^2 + {ans} = {ans**2} + {ans} = {val}.",
-            f"$x = {ans}$.",
+            'Execute the full calculation or structured reasoning for trial and improvement quadratic inspection, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["quadratic_trial_inspection_gap"],
         "diagram_spec": None,
@@ -590,6 +648,9 @@ def arch_19_additive_inverse_property(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Identify operation: subtract {a} from both sides [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify operation: subtract {a} from both sides [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"Subtract {a} from both sides (add -{a})"}",
         "hints": [
             f"The additive inverse of +{a} is -{a}.",
             f"Subtracting {a} from both sides leaves $x$ alone on the left.",
@@ -618,6 +679,9 @@ def arch_20_multiplicative_inverse_property(rng: random.Random) -> Dict[str, Any
         "marking_schema": [
             f"State dividing by {a} / multiplying by 1/{a} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"State dividing by {a} / multiplying by 1/{a} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"Multiply both sides by 1/{a} (or divide both sides by {a})"}",
         "hints": [
             f"The multiplicative inverse (reciprocal) of {a} is $\\frac{{1}}{{{a}}}$.",
             f"Multiplying by $\\frac{{1}}{{{a}}}$ is equivalent to dividing by {a}.",
@@ -715,6 +779,9 @@ def arch_23_identifying_root_from_multiple_choice(rng: random.Random) -> Dict[st
         "marking_schema": [
             f"Select correct root x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Select correct root x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"x = {ans}"}",
         "hints": [
             "Test each candidate value by substituting it into the equation.",
             f"For x = {ans}: {a}({ans}) - {b} = {a * ans} - {b} = {target}.",
@@ -783,7 +850,7 @@ def arch_25_translating_difference_number_puzzle(rng: random.Random) -> Dict[str
         ],
         "hints": [
             f"'Decreased by {sub}' means subtracting {sub}.",
-            f"$n - {sub} = {res}$.",
+            'Recall the governing rule, relationship, or classification for translating difference number puzzle and write out the setup step.',
             f"Add {sub} to both sides: $n = {res} + {sub} = {ans}$.",
         ],
         "misconception_tags": ["decreased_by_subtraction_direction_error"],

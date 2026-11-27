@@ -71,7 +71,7 @@ def arch_01_classify_numbers_real_rational_irrational_non_real(rng: random.Rando
         "hints": {
             "tier_1": "Rational numbers can be written as a/b (a, b integers, b != 0).",
             "tier_2": "Roots of non-perfect squares like sqrt(11) are irrational.",
-            "tier_3": ans_type,
+            "tier_3": 'Execute the full calculation or structured reasoning for classify numbers real rational irrational non real, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["confusing_irrational_with_non_real"],
         "diagram_spec": {
@@ -118,7 +118,7 @@ def arch_02_identify_non_real_even_roots_of_negative_numbers(rng: random.Random)
         "hints": {
             "tier_1": "Can you multiply any real number by itself to get a negative answer?",
             "tier_2": "Even roots of negative numbers are not real numbers.",
-            "tier_3": "Non-Real.",
+            "tier_3": 'Execute the full calculation or structured reasoning for identify non real even roots of negative numbers, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["thinking_sqrt_negative_is_negative_real_number"],
     }
@@ -162,7 +162,7 @@ def arch_03_identify_undefined_division_by_zero(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": f"Calculate the denominator: {k} - {k} = 0.",
             "tier_2": "What happens when a non-zero number is divided by zero?",
-            "tier_3": "Undefined.",
+            "tier_3": 'Execute the full calculation or structured reasoning for identify undefined division by zero, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["confusing_undefined_division_by_zero_with_zero"],
     }
@@ -274,8 +274,8 @@ def arch_05_convert_recurring_decimal_to_common_fraction_single_digit(rng: rando
         "learning_objective_id": "math_g9_rec_dec_single",
         "hints": {
             "tier_1": f"Let x = 0.{d}{d}{d}... and multiply by 10.",
-            "tier_2": f"10x - x = 9x = {d}.",
-            "tier_3": f"{num}/{den}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for convert recurring decimal to common fraction single digit and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for convert recurring decimal to common fraction single digit, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["dividing_by_10_instead_of_9_for_recurring_decimals"],
     }
@@ -321,8 +321,8 @@ def arch_06_convert_recurring_decimal_to_common_fraction_two_digits(rng: random.
         "learning_objective_id": "math_g9_rec_dec_double",
         "hints": {
             "tier_1": "Multiply by 100 because 2 digits repeat.",
-            "tier_2": f"100x - x = 99x = {val}.",
-            "tier_3": f"{num}/{den}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for convert recurring decimal to common fraction two digits and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for convert recurring decimal to common fraction two digits, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["dividing_by_100_instead_of_99_for_double_repeating_decimals"],
     }
@@ -419,8 +419,8 @@ def arch_08_properties_of_operations_distributive_over_addition(rng: random.Rand
         "learning_objective_id": "math_g9_prop_distrib",
         "hints": {
             "tier_1": f"Multiply {a} by {b}, and {a} by {c}.",
-            "tier_2": f"{step1} + {step2}.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for properties of operations distributive over addition and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for properties of operations distributive over addition, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["multiplying_only_first_term_in_brackets"],
     }
@@ -503,7 +503,7 @@ def arch_10_inverses_additive_inverse_and_reciprocal(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Additive inverse changes the sign: x -> -x.",
             "tier_2": "Multiplicative inverse flips the fraction: x -> 1/x.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for inverses additive inverse and reciprocal, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["changing_sign_when_finding_reciprocal"],
     }
@@ -600,7 +600,7 @@ def arch_12_highest_common_factor_hcf_using_prime_factors_two_numbers(rng: rando
         "hints": {
             "tier_1": "Break both numbers into prime factors.",
             "tier_2": "Multiply together only the prime factors shared by both numbers.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for highest common factor hcf using prime factors two numbers, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["taking_highest_power_instead_of_lowest_power_for_hcf"],
     }
@@ -643,7 +643,7 @@ def arch_13_highest_common_factor_hcf_using_prime_factors_three_numbers(rng: ran
         "hints": {
             "tier_1": "Find the prime factors of all three numbers.",
             "tier_2": "Select the lowest power of prime factors common to all three.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for highest common factor hcf using prime factors three numbers, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["taking_factors_shared_by_only_two_numbers_in_hcf"],
     }
@@ -685,7 +685,7 @@ def arch_14_lowest_common_multiple_lcm_using_prime_factors_two_numbers(rng: rand
         "hints": {
             "tier_1": "For LCM, take the highest power of each prime factor.",
             "tier_2": f"Formula: LCM = (a * b) / HCF.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for lowest common multiple lcm using prime factors two numbers, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["confusing_lcm_with_hcf"],
     }
@@ -724,7 +724,7 @@ def arch_15_lowest_common_multiple_lcm_using_prime_factors_three_numbers(rng: ra
         "hints": {
             "tier_1": "Prime factorise all 3 numbers.",
             "tier_2": "Take the highest power of all primes present.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for lowest common multiple lcm using prime factors three numbers, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["multiplying_all_three_numbers_together_instead_of_finding_lcm"],
     }
@@ -783,7 +783,7 @@ def arch_16_hcf_lcm_word_problem_pencils_tiles_or_traffic_lights(rng: random.Ran
         "hints": {
             "tier_1": "Simultaneous repeating events use LCM; packing items into greatest identical groups uses HCF.",
             "tier_2": "Calculate the HCF or LCM of the two numbers.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for hcf lcm word problem pencils tiles or traffic lights, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["using_hcf_when_problem_requires_lcm"],
     }
@@ -828,7 +828,7 @@ def arch_17_simplify_ratios_to_simplest_integer_form(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Find the highest common factor of both numbers.",
             "tier_2": f"Divide {a} and {b} by {common}.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for simplify ratios to simplest integer form, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["subtracting_common_difference_instead_of_dividing_by_hcf"],
     }
@@ -893,7 +893,7 @@ def arch_18_simplify_ratios_with_different_metric_units(rng: random.Random) -> D
         "hints": {
             "tier_1": "You cannot simplify a ratio until both quantities are in the same unit.",
             "tier_2": "Multiply km or kg by 1000 to convert to metres or grams.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for simplify ratios with different metric units, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["ignoring_units_when_simplifying_ratios"],
     }
@@ -1034,7 +1034,7 @@ def arch_21_find_whole_amount_given_one_ratio_share(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": f"Divide {given_share} by {r1} to find the value of 1 part.",
             "tier_2": f"Multiply 1 part by {r2} for the larger share, then add.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for find whole amount given one ratio share, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["dividing_given_share_by_total_parts"],
     }
@@ -1174,7 +1174,7 @@ def arch_24_inverse_proportion_constant_product_worker_hours(rng: random.Random)
         "hints": {
             "tier_1": "In inverse proportion, the product of workers and days stays constant.",
             "tier_2": f"Total builder-days = {w1} * {d1} = {total_man_days}. Divide by {w2}.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for inverse proportion constant product worker hours, checking units, signs, and Whole Numbers conventions.',
         },
         "misconception_tags": ["applying_direct_proportion_cross_multiplication_to_inverse_problem"],
     }

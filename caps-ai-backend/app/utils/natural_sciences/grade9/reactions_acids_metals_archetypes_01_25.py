@@ -223,7 +223,7 @@ def arch_05_density_comparison_hydrogen_air_and_carbon_dioxide(rng: random.Rando
         ["confusing_co2_sinking_with_h2_rising"],
         "Dense sinks; light rises!",
         "1,98 > 1,29 (CO2 sinks); 0,09 < 1,29 (H2 rises).",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions acids metals, checking units, signs, and Reactions Acids Metals conventions.', options=options,
     )
 
 
@@ -383,7 +383,7 @@ def arch_12_inverted_test_tube_upward_delivery_gas_collection(rng: random.Random
         ["collecting_hydrogen_in_upright_flask_error"],
         "Remember light gases rise up and trap in an inverted bell/tube.",
         "H2 rises into inverted top and pushes denser air out the bottom.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions acids metals, checking units, signs, and Reactions Acids Metals conventions.', options=options,
     )
 
 
@@ -434,7 +434,7 @@ def arch_14_investigative_question_and_hypothesis_mg_plus_hcl(rng: random.Random
         rng, "14", "14_investigative_question_and_hypothesis_mg_plus_hcl", prompt, correct, sol, 2, "short_answer",
         ["hypothesis_unrelated_to_observations_error"],
         "Mention what happens to BOTH the gas product and the acid solution.",
-        f"{correct}",
+        'Recall the governing rule, relationship, or classification for reactions acids metals and write out the setup step.',
         correct,
     )
 
@@ -545,7 +545,7 @@ def arch_19_limiting_reactant_complete_consumption_of_magnesium(rng: random.Rand
         rng, "19", "19_limiting_reactant_complete_consumption_of_magnesium", prompt, correct, sol, 2, "short_answer",
         ["reaction_stops_only_when_temperature_cools_myth"],
         "Check what visible substance or pH clue remains at the end of the reaction.",
-        conclusion,
+        'Recall the governing rule, relationship, or classification for reactions acids metals and write out the setup step.',
         correct,
     )
 
@@ -565,7 +565,7 @@ def arch_20_magnesium_plus_hydrochloric_acid_word_equation(rng: random.Random) -
         rng, "20", "20_magnesium_plus_hydrochloric_acid_word_equation", prompt, correct, sol, 2, "short_answer",
         ["magnesium_oxide_or_hydroxide_in_word_equation_error"],
         "Hydrochloric acid always gives '-chloride' salts; acid + metal gives hydrogen gas.",
-        "Magnesium + Hydrochloric acid -> Magnesium chloride + Hydrogen gas.",
+        'Recall the governing rule, relationship, or classification for reactions acids metals and write out the setup step.',
         correct,
     )
 
@@ -679,7 +679,7 @@ def arch_25_comparing_acid_metal_vs_acid_hydroxide_products(rng: random.Random) 
         ["claiming_acid_plus_metal_forms_water_myth"],
         "Check where oxygen atoms come from! Pure metals have no oxygen/hydroxide.",
         "Pure metal -> H2 gas; Metal hydroxide -> H2O.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions acids metals, checking units, signs, and Reactions Acids Metals conventions.', options=options,
     )
 
 

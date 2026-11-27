@@ -61,8 +61,8 @@ def _gen_payslip_comprehensive_audit(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract Total Deductions from Gross Pay.",
-        tier_2=f"{_fmt_curr(gross)} - {_fmt_curr(total_deductions)} = {correct_ans}.",
-        tier_3=f"Net pay = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(gross)} - {_fmt_curr(total_deductions)} carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -113,8 +113,8 @@ def _gen_salary_increase_net_impact(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1=f"Gross raise = {_fmt_curr(old_gross)} × {increase_pct}%. Take 66,5% of this raise.",
-        tier_2=f"Gross raise = {_fmt_curr(gross_increase)}. Net raise = {_fmt_curr(gross_increase)} × 0,665 = {correct_ans}.",
-        tier_3=f"Net increase = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Gross raise = {_fmt_curr(gross_increase)}. Net raise carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -155,7 +155,7 @@ def _gen_bracket_creep_inflation_impact(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Bracket creep connects inflation-based raises with progressive tax brackets.",
         tier_2="Moving into a higher tax bracket without real purchasing growth is fiscal drag.",
-        tier_3=f"Correct definition: {correct_ans}.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -193,8 +193,8 @@ def _gen_salary_package_restructuring(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the car allowance by 80% (0,80).",
-        tier_2=f"{_fmt_curr(car_allowance)} × 0,80 = {correct_ans}.",
-        tier_3=f"Taxable portion = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(car_allowance)} × 0,80 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -235,7 +235,7 @@ def _gen_independent_contractor_vs_employee(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Think about who pays tax directly: the employer or the freelancer.",
         tier_2="Freelancers pay provisional tax directly to SARS.",
-        tier_3=f"Correct answer: {correct_ans}.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -275,7 +275,7 @@ def _gen_tax_avoidance_vs_evasion_legal(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Avoidance uses legal rules to minimize tax. Evasion is illegal fraud.",
         tier_2="Contributing to a pension is legal avoidance. Hiding cash is illegal evasion.",
-        tier_3=f"Distinction: {correct_ans}.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -320,8 +320,8 @@ def _gen_tax_return_reconciliation_refund(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="PAYE deducted was greater than actual liability.",
-        tier_2=f"{_fmt_curr(paye_deducted)} - {_fmt_curr(actual_liability)} = {_fmt_curr(overpayment)} refund.",
-        tier_3=f"Outcome = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(paye_deducted)} - {_fmt_curr(actual_liability)} carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -383,7 +383,7 @@ def _gen_budgeting_net_income_living_expenses(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Sum all the living expenses, then subtract from net income.",
-        tier_2=f"Total expenses = {_fmt_curr(total_expenses)}. {_fmt_curr(net_income)} - {_fmt_curr(total_expenses)} = {_fmt_curr(surplus)} surplus.",
-        tier_3=f"Balance = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Total expenses carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )

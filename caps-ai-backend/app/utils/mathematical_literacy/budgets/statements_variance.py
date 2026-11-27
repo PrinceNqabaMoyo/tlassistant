@@ -62,7 +62,7 @@ def _gen_budg_stmt_actual_vs_budgeted_variance(r: random.Random) -> Dict[str, An
         hints={
             "tier_1": f"Subtract the smaller amount from the larger amount: |{_fmt_curr(actual)} - {_fmt_curr(budgeted)}| = {_fmt_curr(delta)}.",
             "tier_2": f"If actual expenditure is greater than budget, it is over budget. If less, under budget.",
-            "tier_3": f"Variance outcome: {ans_str}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         options=custom_opts,
         r=r
@@ -114,8 +114,8 @@ def _gen_budg_stmt_running_balance_ledger(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – previous balance - debit", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Look at the balance on 26 Nov ({_fmt_curr(opening_balance + salary_credit - rent_debit)}) and subtract the 28 Nov debit of {_fmt_curr(groceries_debit)}.",
-            "tier_2": f"{_fmt_curr(opening_balance + salary_credit - rent_debit)} - {_fmt_curr(groceries_debit)}.",
-            "tier_3": f"Closing balance = {_fmt_curr(closing_balance)}."
+            "tier_2": f"Compute {_fmt_curr(opening_balance + salary_credit - rent_debit)} - {_fmt_curr(groceries_debit)} carefully and verify the final units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -156,8 +156,8 @@ def _gen_budg_stmt_reconciliation_discrepancy(r: random.Random) -> Dict[str, Any
         rubric=["1 Mark: Method – cash_book - bank_fee + interest", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Subtract the bank fees ({_fmt_curr(unrecorded_bank_fee)}) from {_fmt_curr(cash_book_balance)} and add interest ({_fmt_curr(unrecorded_interest)}).",
-            "tier_2": f"{cash_book_balance} - {unrecorded_bank_fee} + {unrecorded_interest} = {reconciled_balance}.",
-            "tier_3": f"Reconciled balance = {_fmt_curr(reconciled_balance)}."
+            "tier_2": f"Evaluate {cash_book_balance} - {unrecorded_bank_fee} + {unrecorded_interest} carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -208,7 +208,7 @@ def _gen_budg_stmt_monthly_cash_flow_statement(r: random.Random) -> Dict[str, An
         hints={
             "tier_1": f"Inflows = {_fmt_curr(salary_inflow)} + {_fmt_curr(side_business_inflow)} = {_fmt_curr(total_inflows)}. Outflows = {_fmt_curr(living_outflow)} + {_fmt_curr(debt_outflow)} = {_fmt_curr(total_outflows)}.",
             "tier_2": f"Subtract total outflows from total inflows: {_fmt_curr(total_inflows)} - {_fmt_curr(total_outflows)}.",
-            "tier_3": f"Net cash flow = {_fmt_curr(net_cash_flow)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -255,7 +255,7 @@ def _gen_budg_stmt_bank_charges_fee_schedule(r: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": f"ATM charges = {_fmt_curr(atm_fee_per_tx)} × {atm_withdrawals_count} = {_fmt_curr(total_atm_fees)}. Debit fees = {_fmt_curr(debit_order_fee)} × {debit_order_count} = {_fmt_curr(total_debit_fees)}.",
             "tier_2": f"Add the base monthly fee ({_fmt_curr(monthly_fee)}) + ATM fees + debit fees.",
-            "tier_3": f"Total bank fees = {_fmt_curr(grand_bank_charges)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -295,7 +295,7 @@ def _gen_budg_stmt_interest_earned_on_savings(r: random.Random) -> Dict[str, Any
         hints={
             "tier_1": f"Calculate annual interest: {_fmt_curr(balance)} × {_fmt(annual_rate_pct)}% = {_fmt_curr(balance * annual_rate_pct / 100)}.",
             "tier_2": f"Divide the annual interest by 12 months.",
-            "tier_3": f"Monthly interest earned = {_fmt_curr(monthly_interest)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -334,8 +334,8 @@ def _gen_budg_stmt_vat_inclusive_adjustment(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – exclusive price × 1,15", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Multiply the exclusive price {_fmt_curr(exclusive_cost)} by 1,15 (or calculate 15% VAT and add it).",
-            "tier_2": f"VAT = {_fmt_curr(exclusive_cost)} × 0,15 = {_fmt_curr(vat_amount)}. Add to {_fmt_curr(exclusive_cost)}.",
-            "tier_3": f"Total VAT inclusive = {_fmt_curr(inclusive_cost)}."
+            "tier_2": f"Evaluate Evaluate VAT carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -376,7 +376,7 @@ def _gen_budg_stmt_unexpected_medical_impact(r: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": f"The medical scheme pays {scheme_coverage_pct}%. Therefore, {name} pays {100 - scheme_coverage_pct}%.",
             "tier_2": f"Calculate {100 - scheme_coverage_pct}% of {_fmt_curr(doctor_bill)}: {_fmt_curr(doctor_bill)} × {100 - scheme_coverage_pct} ÷ 100.",
-            "tier_3": f"Out-of-pocket co-payment = {_fmt_curr(shortfall)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )

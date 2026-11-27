@@ -202,3 +202,32 @@ def generate(
         questions.append(q)
 
     return questions
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['01_population_vs_sample_identification', '02_data_collection_methods_survey_vs_observation_vs_experiment', '03_random_sampling_vs_stratified_sampling', '04_identifying_bias_in_survey_questions', '17_effect_of_outlier_on_mean_vs_median', '18_choosing_appropriate_measure_of_central_tendency_skewed_vs_symmetric', '19_mean_from_ungrouped_frequency_table_sum_fx_over_n', '21_mode_from_ungrouped_frequency_table_highest_frequency', '28_stem_and_leaf_diagram_median_and_mode', '29_dot_plot_reading_frequency_and_spread', '33_median_class_interval_identification', '34_estimated_mean_of_grouped_data_sum_fm_over_sum_f', '37_percentage_of_data_above_or_below_given_benchmark', '42_comparing_two_datasets_using_mean_and_range', '43_comparing_two_datasets_using_median_and_iqr', '47_error_analysis_calculating_median_without_ordering_data', '48_error_analysis_confusing_frequency_with_data_value_in_mode', '49_error_analysis_dividing_by_wrong_n_in_mean_frequency_table'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)

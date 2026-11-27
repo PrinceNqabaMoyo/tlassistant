@@ -157,3 +157,33 @@ def generate_question(
 ) -> Dict[str, Any]:
     """Single question generation entry point."""
     return generate(subskill=subskill, count=1, seed=seed, **kwargs)[0]
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['02_xhosa_traditional_calendar_isilimela_pleiades', '03_sotho_tswana_starlore_selemela_agriculture', '04_san_bushman_starlore_milky_way_ashes', '05_san_bushman_celestial_hunters_magellanic_clouds', '07_southern_cross_crux_and_pointers_navigation', '08_sirius_inkwenkwezi_agricultural_calendar', '09_ancient_african_observatories_adams_calendar', '10_ancient_african_observatories_nabta_playa', '11_cultural_interpretations_shooting_stars_meteors', '12_cultural_interpretations_comets_celestial_messengers', '13_geocentric_model_aristotle_ptolemy_earth_centred', '14_ptolemaic_epicycles_explaining_planetary_motion', '15_heliocentric_model_copernicus_sun_centred', '16_apparent_retrograde_motion_mars_perspective', '17_tycho_brahe_naked_eye_astronomical_measurements', '18_keplers_first_law_elliptical_orbits', '19_keplers_second_law_orbital_speeds_perihelion_aphelion', '20_keplers_third_law_orbital_period_distance_ratio', '21_invention_of_optical_telescope_hans_lippershey', '22_galileo_galilei_systematic_telescopic_observations', '24_phases_of_venus_proving_heliocentrism', '25_lunar_craters_and_imperfection_of_celestial_bodies', '26_sunspots_observation_solar_rotation', '27_saturns_rings_early_telescopic_puzzles', '28_galileos_conflict_with_inquisition_house_arrest', '29_isaac_newton_law_of_universal_gravitation', '30_newton_explaining_keplers_elliptical_orbits', '31_invention_of_reflecting_telescope_newton_mirrors', '32_refracting_telescopes_lenses_chromatic_aberration', '33_reflecting_telescopes_concave_mirrors_advantages', '34_optical_vs_radio_telescopes_comparison', '35_radio_astronomy_history_karl_jansky', '36_radio_waves_penetrating_interstellar_dust', '37_south_african_astronomy_heritage_royal_observatory', '38_sutherland_karoo_ideal_astronomical_site', '39_south_african_large_telescope_salt_specifications', '40_salt_hexagonal_primary_mirror_technology', '41_hartraao_hartbeeshoek_radio_astronomy', '42_meerkat_radio_telescope_karoo_precursor', '43_square_kilometre_array_ska_global_scientific_collaboration', '45_space_telescopes_hubble_avoiding_atmospheric_distortion', '46_james_webb_space_telescope_infrared_astronomy', '47_ground_vs_space_based_observatories_tradeoffs', '48_multispectral_astronomy_visible_radio_xray'])
+_AUTO1_DOMAIN = 'Natural Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

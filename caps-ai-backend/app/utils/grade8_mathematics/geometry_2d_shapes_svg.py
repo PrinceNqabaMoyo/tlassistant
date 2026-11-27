@@ -82,7 +82,7 @@ def draw_triangle_svg(
             mx, my = (bx + cx) / 2, by + 18
             side_svg += f'<text x="{mx}" y="{my}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#059669">{txt}</text>'
 
-    svg = f"""{salt}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="100%">
+    svg = f"""{salt}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="100%"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>
   <rect width="{w}" height="{h}" fill="#f8fafc" rx="8"/>
   {ext_path}
   <polygon points="{ax:.1f},{ay:.1f} {bx:.1f},{by:.1f} {cx:.1f},{cy:.1f}" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
@@ -188,7 +188,7 @@ def draw_quadrilateral_svg(
         if vD in angles:
             ang_svg += f'<text x="{pD[0] + 18}" y="{pD[1] - 12}" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2563eb">{angles[vD]}</text>'
 
-    svg = f"""{salt}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="100%">
+    svg = f"""{salt}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="100%"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>
   <rect width="{w}" height="{h}" fill="#f8fafc" rx="8"/>
   <polygon points="{pA[0]},{pA[1]} {pB[0]},{pB[1]} {pC[0]},{pC[1]} {pD[0]},{pD[1]}" fill="#f0fdf4" stroke="#166534" stroke-width="2.5" stroke-linejoin="round"/>
   {diag_svg}
@@ -266,7 +266,7 @@ def draw_circle_svg(
   <text x="{cx + 40}" y="{cy + 5}" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#c2410c">Sector</text>
 """
 
-    svg = f"""{salt}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="100%">
+    svg = f"""{salt}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="100%"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>
   <rect width="{w}" height="{h}" fill="#f8fafc" rx="8"/>
   <circle cx="{cx}" cy="{cy}" r="{r}" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
   <circle cx="{cx}" cy="{cy}" r="4" fill="#0f172a"/>
@@ -303,7 +303,7 @@ def draw_regular_polygon_svg(
     if side_len:
         info_svg += f'<text x="{cx}" y="{cy + 115}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#059669">{side_len}</text>'
 
-    svg = f"""{salt}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="100%">
+    svg = f"""{salt}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="100%"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>
   <rect width="{w}" height="{h}" fill="#f8fafc" rx="8"/>
   <polygon points="{poly_pts}" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.5" stroke-linejoin="round"/>
   {info_svg}
@@ -353,7 +353,7 @@ def draw_similar_triangles_svg(
         if "right" in labels2:
             lbl_svg2 += f'<text x="{(t2_A[0]+t2_C[0])/2 + 12}" y="{(t2_A[1]+t2_C[1])/2}" font-size="12" font-weight="700" fill="#2563eb">{labels2["right"]}</text>'
 
-    svg = f"""{salt}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="100%">
+    svg = f"""{salt}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="100%"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>
   <rect width="{w}" height="{h}" fill="#f8fafc" rx="8"/>
   <!-- Triangle 1 -->
   <polygon points="{t1_A[0]},{t1_A[1]} {t1_B[0]},{t1_B[1]} {t1_C[0]},{t1_C[1]}" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/>

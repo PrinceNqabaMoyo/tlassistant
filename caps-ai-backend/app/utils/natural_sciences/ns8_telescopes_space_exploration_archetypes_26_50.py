@@ -56,7 +56,7 @@ def arch_26_electromagnetic_spectrum_beyond_visible_light(rng: random.Random) ->
         "hints": {
             "tier_1": f"What physical property characterizes {band}?",
             "tier_2": f"It possesses {feature[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for electromagnetic spectrum beyond visible light, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["electromagnetic_spectrum_astronomy_bands"]
     }
@@ -98,7 +98,7 @@ def arch_27_radio_waves_properties_long_wavelength_penetration(rng: random.Rando
         "hints": {
             "tier_1": "Can long radio waves pass through dust and clouds?",
             "tier_2": "Yes, they penetrate through cosmic dust and overcast skies without scattering.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for radio waves properties long wavelength penetration, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["radio_wave_dust_cloud_penetration"]
     }
@@ -142,7 +142,7 @@ def arch_28_radio_telescope_dish_antenna_and_feed_horn(rng: random.Random) -> Di
         "hints": {
             "tier_1": f"What does the {comp} do to radio waves?",
             "tier_2": f"Review its function: {correct[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for radio telescope dish antenna and feed horn, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["radio_telescope_components_function"]
     }
@@ -183,7 +183,7 @@ def arch_29_radio_astronomy_24_hour_and_cloud_penetration_advantage(rng: random.
         "hints": {
             "tier_1": "Do radio waves scatter in daytime air or bounce off rain clouds?",
             "tier_2": "No, they pass through unaffected, enabling 24/7 observation.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for radio astronomy 24 hour and cloud penetration advantage, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["radio_astronomy_24_hour_weather_independence"]
     }
@@ -224,7 +224,7 @@ def arch_30_radio_interferometry_combining_signals_array_baseline(rng: random.Ra
         "hints": {
             "tier_1": "How are separate dishes combined in interferometry?",
             "tier_2": "Signals are synchronized with atomic clocks and processed by a correlator.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for radio interferometry combining signals array baseline, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["radio_interferometry_correlation_concept"]
     }
@@ -266,7 +266,7 @@ def arch_31_virtual_telescope_effective_aperture_synthesis(rng: random.Random) -
         "hints": {
             "tier_1": "What determines the resolving power of an interferometer array?",
             "tier_2": "The maximum baseline distance between the outermost dishes.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for virtual telescope effective aperture synthesis, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["aperture_synthesis_baseline_resolution"]
     }
@@ -309,7 +309,7 @@ def arch_32_meerkat_array_64_dishes_carnarvon_karoo(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "How many dishes make up MeerKAT in the Karoo?",
             "tier_2": "64 dishes near Carnarvon.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for meerkat array 64 dishes carnarvon karoo, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["meerkat_specifications_and_sensitivity"]
     }
@@ -350,7 +350,7 @@ def arch_33_meerkat_breakthroughs_galactic_center_radio_bubbles(rng: random.Rand
         "hints": {
             "tier_1": "What giant structures did MeerKAT discover at the center of the galaxy?",
             "tier_2": "Gigantic radio bubbles / lobes towering above and below the core.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for meerkat breakthroughs galactic center radio bubbles, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["meerkat_galactic_center_bubbles_discovery"]
     }
@@ -392,7 +392,7 @@ def arch_34_square_kilometre_array_ska_global_mega_project(rng: random.Random) -
         "hints": {
             "tier_1": "How much more sensitive will the SKA be compared to previous telescopes?",
             "tier_2": "Roughly 50 times more sensitive, mapping skies 10 000 times faster.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for square kilometre array ska global mega project, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["ska_scale_and_capabilities"]
     }
@@ -436,7 +436,7 @@ def arch_35_ska_co_hosting_south_africa_mid_australia_low(rng: random.Random) ->
         "hints": {
             "tier_1": f"What type of SKA telescope does {country} host?",
             "tier_2": f"{country} hosts {comp[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ska co hosting south africa mid australia low, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["ska_co_hosting_sa_mid_aus_low"]
     }
@@ -482,7 +482,7 @@ def arch_36_ska_scientific_goals_cosmic_dawn_and_gravity(rng: random.Random) -> 
         "hints": {
             "tier_1": f"How does the SKA investigate {goal[:25]}...?",
             "tier_2": f"It operates by {desc[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ska scientific goals cosmic dawn and gravity, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["ska_scientific_goals_cosmic_dawn"]
     }
@@ -524,7 +524,7 @@ def arch_37_atmospheric_windows_optical_and_radio_transmission(rng: random.Rando
         "hints": {
             "tier_1": "Which two bands reach the ground through the atmosphere?",
             "tier_2": "Visible (optical) and radio waves.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for atmospheric windows optical and radio transmission, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["atmospheric_windows_optical_and_radio"]
     }
@@ -565,7 +565,7 @@ def arch_38_atmospheric_turbulence_twinkling_seeing_degradation(rng: random.Rand
         "hints": {
             "tier_1": "What happens when light travels through turbulent pockets of warm and cold air?",
             "tier_2": "It refracts rapidly, causing twinkling and blurred images.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for atmospheric turbulence twinkling seeing degradation, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["astronomical_seeing_atmospheric_turbulence"]
     }
@@ -580,9 +580,9 @@ def arch_39_adaptive_optics_laser_guide_stars_atmospheric_correction(rng: random
     correct = "A wave-front sensor measures the atmospheric distortion (often using a laser guide star projected into the upper atmosphere), and computer-controlled actuators instantly warp the deformable mirror to apply the exact opposite shape."
     options = [
         correct,
-        "A giant vacuum cleaner sucks all the air out of the atmosphere above the observatory.",
-        "The telescope mirror rotates at supersonic speeds to slice through the air.",
-        "The telescope shoots laser beams that vaporize all clouds within 500 kilometers."
+        "A giant vacuum pump removes all atmospheric air above the observatory dome during observations.",
+        "The primary telescope mirror rotates at supersonic speeds to slice smoothly through turbulent air.",
+        "The observatory projects high-energy laser beams that vaporize all clouds within 500 kilometers."
     ]
     rng.shuffle(options)
     sol = (
@@ -607,7 +607,7 @@ def arch_39_adaptive_optics_laser_guide_stars_atmospheric_correction(rng: random
         "hints": {
             "tier_1": "What does a deformable mirror do in adaptive optics?",
             "tier_2": "It flexes in real time to counteract atmospheric distortion.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for adaptive optics laser guide stars atmospheric correction, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["adaptive_optics_atmospheric_correction"]
     }
@@ -648,7 +648,7 @@ def arch_40_space_telescope_advantages_zero_atmosphere(rng: random.Random) -> Di
         "hints": {
             "tier_1": "What problems on Earth disappear when a telescope is in space?",
             "tier_2": "Atmospheric blurring, weather, light pollution, and blocked wavelengths.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for space telescope advantages zero atmosphere, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["space_telescope_operational_advantages"]
     }
@@ -690,7 +690,7 @@ def arch_41_hubble_space_telescope_low_earth_orbit_achievements(rng: random.Rand
         "hints": {
             "tier_1": "What did the Hubble Deep Field reveal in an 'empty' patch of sky?",
             "tier_2": "Thousands of distant galaxies stretching back into early cosmic history.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hubble space telescope low earth orbit achievements, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["hubble_deep_field_galaxy_abundance"]
     }
@@ -732,7 +732,7 @@ def arch_42_james_webb_space_telescope_lagrange_point_l2_location(rng: random.Ra
         "hints": {
             "tier_1": "Why is L2 ideal for a sunshield?",
             "tier_2": "Sun, Earth, and Moon stay on one side, keeping the telescope permanently cold.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for james webb space telescope lagrange point l2 location, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["jwst_lagrange_point_l2_thermal_advantage"]
     }
@@ -775,7 +775,7 @@ def arch_43_jwst_infrared_specialization_and_beryllium_gold_mirror(rng: random.R
         "hints": {
             "tier_1": "What wavelength of light does gold reflect best?",
             "tier_2": "Infrared light (>98% reflectivity).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for jwst infrared specialization and beryllium gold mirror, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["jwst_gold_coating_infrared_specialization"]
     }
@@ -818,7 +818,7 @@ def arch_44_jwst_cryogenic_sunshield_tennis_court_scale(rng: random.Random) -> D
         "hints": {
             "tier_1": "What kind of radiation does a warm object emit?",
             "tier_2": "Infrared heat; if the telescope is warm, it blinds its own infrared sensors.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for jwst cryogenic sunshield tennis court scale, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["jwst_sunshield_thermal_infrared_isolation"]
     }
@@ -863,7 +863,7 @@ def arch_45_xray_and_gamma_ray_space_telescopes_chandra_fermi(rng: random.Random
         "hints": {
             "tier_1": f"What violent events produce {band}?",
             "tier_2": f"It observes {source[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for xray and gamma ray space telescopes chandra fermi, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["high_energy_space_observatories"]
     }
@@ -910,7 +910,7 @@ def arch_46_careers_in_astronomy_astrophysicists_and_engineers(rng: random.Rando
         "hints": {
             "tier_1": f"What does an {role} do at an observatory?",
             "tier_2": f"They are responsible for {duties[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for careers in astronomy astrophysicists and engineers, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["astronomy_stem_careers_roles"]
     }
@@ -952,7 +952,7 @@ def arch_47_data_science_and_big_data_in_modern_astronomy(rng: random.Random) ->
         "hints": {
             "tier_1": "How are petabytes of data analyzed today?",
             "tier_2": "Using supercomputing clusters and automated machine learning algorithms.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for data science and big data in modern astronomy, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["astronomy_big_data_supercomputing"]
     }
@@ -994,7 +994,7 @@ def arch_48_south_african_space_agency_sansa_earth_observation(rng: random.Rando
         "hints": {
             "tier_1": "What dangerous space phenomenon does SANSA monitor to protect GPS and power grids?",
             "tier_2": "Space weather (solar flares and geomagnetic storms).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for south african space agency sansa earth observation, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["sansa_space_weather_infrastructure_protection"]
     }
@@ -1035,7 +1035,7 @@ def arch_49_deep_space_probes_vs_telescopes_complementary_roles(rng: random.Rand
         "hints": {
             "tier_1": "How do telescopes and robotic rovers differ in scope?",
             "tier_2": "Telescopes observe vast distances; probes perform close-up direct physical sampling.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for deep space probes vs telescopes complementary roles, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["telescopes_vs_probes_complementary_roles"]
     }
@@ -1083,7 +1083,7 @@ def arch_50_looking_into_space_comprehensive_diagnostic_autopsy(rng: random.Rand
         "hints": {
             "tier_1": f"What causes {trait} in {tech}?",
             "tier_2": f"The cause is {mechanism[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for looking into space comprehensive diagnostic autopsy, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["astronomical_instrumentation_diagnostic_autopsy"]
     }

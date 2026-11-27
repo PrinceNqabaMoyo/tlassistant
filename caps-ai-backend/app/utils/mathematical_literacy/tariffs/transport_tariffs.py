@@ -69,7 +69,7 @@ def _gen_fin_tar_trans_zone_distance_single_ticket(r: random.Random) -> Dict[str
     hints = {
         "tier_1": f"Look at the distance range column to find where {distance_km} km fits.",
         "tier_2": f"Find the corresponding Single Ticket fare for that zone.",
-        "tier_3": f"For {distance_km} km, the fare is {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_trans_zone_distance_single_ticket", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -111,7 +111,7 @@ def _gen_fin_tar_trans_single_vs_monthly_ticket_savings(r: random.Random) -> Dic
     hints = {
         "tier_1": f"Multiply {total_trips} trips by the single ticket price of {_fmt_curr(single_fare)}.",
         "tier_2": f"Subtract the monthly ticket price ({_fmt_curr(monthly_pass)}) from that total.",
-        "tier_3": f"{total_single_cost:.2f} - {monthly_pass:.2f} = {savings:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_trans_single_vs_monthly_ticket_savings", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -149,7 +149,7 @@ def _gen_fin_tar_trans_cost_per_trip_on_commuter_pass(r: random.Random) -> Dict[
     hints = {
         "tier_1": f"Divide the ticket price of {_fmt_curr(monthly_price)} by {trips} trips.",
         "tier_2": f"Calculate: {monthly_price} ÷ {trips}.",
-        "tier_3": f"{monthly_price:.2f} ÷ {trips} = {cost_per_trip:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_trans_cost_per_trip_on_commuter_pass", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -189,7 +189,7 @@ def _gen_fin_tar_trans_weekly_clipcard_vs_daily_return(r: random.Random) -> Dict
     hints = {
         "tier_1": f"Work out the cost of 5 daily return tickets: 5 × {_fmt_curr(return_fare)} = {_fmt_curr(daily_total)}.",
         "tier_2": f"Subtract the weekly clip-card price ({_fmt_curr(weekly_clipcard)}) from that sum.",
-        "tier_3": f"{daily_total:.2f} - {weekly_clipcard:.2f} = {savings:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_trans_weekly_clipcard_vs_daily_return", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -226,7 +226,7 @@ def _gen_fin_tar_trans_scholar_student_uniform_discount(r: random.Random) -> Dic
     hints = {
         "tier_1": f"Calculate 20% of {_fmt_curr(full_price)} to find the discount amount.",
         "tier_2": f"Subtract the discount ({_fmt_curr(discount_amt)}) from the full price ({_fmt_curr(full_price)}).",
-        "tier_3": f"{full_price:.2f} × 0,80 = {concession_price:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_trans_scholar_student_uniform_discount", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -270,7 +270,7 @@ def _gen_fin_tar_trans_minibus_taxi_fare_route_table(r: random.Random) -> Dict[s
     hints = {
         "tier_1": f"{name} makes 2 trips each day for 5 days = 10 trips per week.",
         "tier_2": f"Multiply 10 by the one-way fare of {_fmt_curr(one_way_fare)}.",
-        "tier_3": f"10 × {one_way_fare:.2f} = {weekly_fare:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_trans_minibus_taxi_fare_route_table", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -311,8 +311,8 @@ def _gen_fin_tar_trans_e_toll_highway_gantry_charges(r: random.Random) -> Dict[s
     ]
     hints = {
         "tier_1": f"Work out the standard fee: {gantries_passed} × {_fmt_curr(standard_gantry_fee)} = {_fmt_curr(total_standard)}.",
-        "tier_2": f"Work out the e-tag fee: {gantries_passed} × {_fmt_curr(etag_fee_per_gantry)} = {_fmt_curr(total_etag)}.",
-        "tier_3": f"{total_standard:.2f} - {total_etag:.2f} = {savings:.2f}, giving {ans_str}."
+        "tier_2": f"Evaluate Work out the e-tag fee: {gantries_passed} × {_fmt_curr(etag_fee_per_gantry)} carefully and check the units.",
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_trans_e_toll_highway_gantry_charges", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -363,8 +363,8 @@ def _gen_fin_tar_trans_fuel_cost_vs_public_transport(r: random.Random) -> Dict[s
     ]
     hints = {
         "tier_1": f"Find total fuel used: ({total_km} / 100) × 8,0 = {litres_needed:.1f} litres.",
-        "tier_2": f"Find car total: ({litres_needed:.1f} × {_fmt_curr(petrol_price_per_litre)}) + {_fmt_curr(monthly_parking)} = {_fmt_curr(total_car_cost)}.",
-        "tier_3": f"{total_car_cost:.2f} - {public_transport_monthly_pass:.2f} = {savings:.2f}, giving {ans_str}."
+        "tier_2": f"Evaluate Find car total: ({litres_needed:.1f} × {_fmt_curr(petrol_price_per_litre)}) + {_fmt_curr(monthly_parking)} carefully and check the units.",
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_trans_fuel_cost_vs_public_transport", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -404,6 +404,6 @@ def _gen_fin_tar_trans_luggage_excess_baggage_charge(r: random.Random) -> Dict[s
     hints = {
         "tier_1": f"Subtract the free 20 kg allowance from {actual_mass_kg} kg: {actual_mass_kg} - 20 = {excess_kg} kg.",
         "tier_2": f"Multiply the extra {excess_kg} kg by {_fmt_curr(excess_rate_per_kg)}.",
-        "tier_3": f"{excess_kg} × {excess_rate_per_kg:.2f} = {excess_fee:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_trans_luggage_excess_baggage_charge", prompt, ans_str, sol, rubric, hints, 2, r=r)

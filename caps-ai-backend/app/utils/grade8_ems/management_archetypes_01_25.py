@@ -235,7 +235,7 @@ def arch_01_definition_and_purpose_of_management(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "What keeps employees, budgets, and stock pulling in the same direction?",
             "tier_2": "Management coordinates human and material resources to reach goals efficiently.",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["equating_management_solely_with_punishing_workers"],
     )
@@ -247,7 +247,7 @@ def arch_02_three_levels_of_management_pyramid_diagram(rng: random.Random) -> Di
     mid_n = rng.choice([6, 8, 10])
     low_n = rng.choice([16, 20, 24])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="100%">'
         '<rect x="0" y="0" width="640" height="230" fill="#f8fafc" rx="10"/>'
         f'<text x="320" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Management Pyramid: {biz}</text>'
         '<polygon points="320,42 225,95 415,95" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>'
@@ -286,7 +286,7 @@ def arch_02_three_levels_of_management_pyramid_diagram(rng: random.Random) -> Di
         hints={
             "tier_1": "Look at the width of each triangle layer from top to bottom.",
             "tier_2": "Explain hands-on supervision density (why bottom is widest) and long-term vs daily time horizons.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Explains why lower tier has more supervisors (direct daily team oversight)", "marks": 2, "editable": True},
@@ -324,7 +324,7 @@ def arch_03_top_management_titles_and_strategic_horizon(rng: random.Random) -> D
         hints={
             "tier_1": "Match the CEO / Board role with company-wide, multi-year decisions.",
             "tier_2": "Top management = strategic long-term goals and corporate policy.",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["assigning_hourly_rostering_to_top_management"],
     )
@@ -361,7 +361,7 @@ def arch_04_middle_management_departmental_bridging_role(rng: random.Random) -> 
         hints={
             "tier_1": "Marketing, Finance, HR, and Production Heads sit between CEO and Floor Supervisors.",
             "tier_2": "Name Middle management plus translating strategic targets and supervising lower managers.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Identifies Middle-level management", "marks": 1, "editable": True},
@@ -400,7 +400,7 @@ def arch_05_lower_first_line_management_operational_tasks(rng: random.Random) ->
         hints={
             "tier_1": "Lower management works directly alongside frontline workers every single day.",
             "tier_2": "Focus on daily schedules, routine safety/quality, and hands-on supervision.",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["confusing_first_line_supervisors_with_board_directors"],
     )
@@ -447,7 +447,7 @@ def arch_06_management_levels_classification_table(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Company-wide 5-year/policy = Top; Departmental quarterly = Middle; Daily shift/floor = Lower.",
             "tier_2": "Enter exactly: Top, Middle, or Lower.",
-            "tier_3": sample,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{chosen[i][0]} -> {chosen[i][1]}", "marks": 1, "editable": True}
@@ -483,7 +483,7 @@ def arch_07_polc_four_management_tasks_overview(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Expand the acronym P - O - L - C.",
             "tier_2": "Do NOT confuse management TASKS (POLC) with management STYLES (autocratic/democratic/permissive).",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["confusing_management_tasks_polc_with_management_styles"],
     )
@@ -521,7 +521,7 @@ def arch_08_planning_task_definition_and_forecasting(rng: random.Random) -> Dict
         hints={
             "tier_1": "Which of P-O-L-C means thinking and deciding ahead before acting?",
             "tier_2": "Name Planning, then give two problems caused when a manager rushes in with no foresight.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Identifies Planning", "marks": 1, "editable": True},
@@ -568,7 +568,7 @@ def arch_09_planning_vs_budget_forecast_calculation(rng: random.Random) -> Dict[
         hints={
             "tier_1": f"Increase {base_units:,} by {growth_pct}% first.",
             "tier_2": f"Multiply the new unit target by {_fmt_r(unit_cost)}.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Target output = {target_units:,} units", "marks": 2, "editable": True},
@@ -607,7 +607,7 @@ def arch_10_organising_task_delegation_and_resource_allocation(rng: random.Rando
         hints={
             "tier_1": "Notice: grouping teams, assigning responsibilities, and distributing tools/vans.",
             "tier_2": "Putting structure, roles, and resources in place = Organising.",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["confusing_organising_with_leading_or_controlling"],
     )
@@ -646,7 +646,7 @@ def arch_11_span_of_control_and_organising_ratio_calculation(rng: random.Random)
         hints={
             "tier_1": "Divide total workers by the maximum workers per supervisor.",
             "tier_2": "Explain why one supervisor managing dozens of staff loses oversight quality.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correct count = {needed_sups} supervisors", "marks": 2, "editable": True},
@@ -689,7 +689,7 @@ def arch_12_leading_task_communication_and_staff_motivation(rng: random.Random) 
         hints={
             "tier_1": "Notice motivating, communicating, encouraging, and guiding people.",
             "tier_2": "Name Leading and link it to higher morale and stronger productivity/teamwork.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Identifies Leading", "marks": 1, "editable": True},
@@ -729,7 +729,7 @@ def arch_13_controlling_task_standards_and_corrective_action(rng: random.Random)
         hints={
             "tier_1": "Look for measuring results, comparing against targets, and fixing deviations.",
             "tier_2": "Monitor -> Compare -> Correct = Controlling.",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["confusing_controlling_with_autocratic_bullying"],
     )
@@ -771,7 +771,7 @@ def arch_14_controlling_variance_calculation_actual_vs_budget(rng: random.Random
         hints={
             "tier_1": "Subtract budgeted amount from actual spend, then divide the difference by the budgeted amount x 100.",
             "tier_2": "Give a practical operational fix to bring packaging expenses back on target.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Rand variance = {_fmt_r(variance)}", "marks": 1, "editable": True},
@@ -822,7 +822,7 @@ def arch_15_polc_management_tasks_scenario_table(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Goals ahead = Planning; shifts/resources = Organising; inspiring staff = Leading; checking logs/fixing = Controlling.",
             "tier_2": "Type exactly: Planning, Organising, Leading, or Controlling.",
-            "tier_3": sample,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{pool[i][0]} -> {pool[i][1]}", "marks": 1, "editable": True}
@@ -861,7 +861,7 @@ def arch_16_polc_interdependence_why_all_four_matter(rng: random.Random) -> Dict
         hints={
             "tier_1": "Separate the staff-motivation problem (missing Leading) from the error/cost-leak problem (missing Controlling).",
             "tier_2": "Show one concrete consequence for each neglected function.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Missing Leading -> low morale, weak teamwork, unclear daily motivation", "marks": 2, "editable": True},
@@ -897,7 +897,7 @@ def arch_17_management_styles_three_types_overview(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Do not mix up levels (Top/Middle/Lower) or tasks (POLC) with leadership STYLES.",
             "tier_2": "Autocratic, Democratic, Permissive (laissez-faire).",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["confusing_management_levels_with_management_styles"],
     )
@@ -935,7 +935,7 @@ def arch_18_autocratic_style_features_pros_and_cons(rng: random.Random) -> Dict[
         hints={
             "tier_1": "When is instant zero-debate command actually helpful (e.g. a fire or crisis), versus daily office morale?",
             "tier_2": "Pair crisis speed/safety with daily demotivation and lost employee ideas.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Valid situation: urgent crisis/emergency or strict safety compliance", "marks": 2, "editable": True},
@@ -973,7 +973,7 @@ def arch_19_democratic_participatory_style_features_and_buy_in(rng: random.Rando
         hints={
             "tier_1": "How do staff behave when their manager listens to and involves them?",
             "tier_2": "Higher motivation, ownership of decisions, and richer frontline ideas.",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["confusing_democratic_input_with_zero_management_direction"],
     )
@@ -1008,7 +1008,7 @@ def arch_20_permissive_laissez_faire_free_rein_delegation(rng: random.Random) ->
         hints={
             "tier_1": "Compare self-directed experts against brand-new untrained beginners.",
             "tier_2": "Explain autonomy/creativity for specialists vs confusion/errors for beginners.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Experts are skilled, self-motivated, and thrive with freedom", "marks": 2, "editable": True},
@@ -1056,7 +1056,7 @@ def arch_21_management_styles_situational_matching_table(rng: random.Random) -> 
         hints={
             "tier_1": "Crisis/strict safety = Autocratic; group brainstorming = Democratic; senior experts deciding how = Permissive.",
             "tier_2": "Use exact names: Autocratic, Democratic, or Permissive.",
-            "tier_3": sample,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{chosen[i][0]} -> {chosen[i][1]}", "marks": 1, "editable": True}
@@ -1093,7 +1093,7 @@ def arch_22_characteristics_of_a_good_manager_nine_traits(rng: random.Random) ->
         hints={
             "tier_1": "Eliminate traits showing lateness, blame-shifting, or poor communication.",
             "tier_2": "Look for accountability, people skills, punctuality, trustworthiness, and positive example.",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["assuming_fear_and_blame_make_an_effective_manager"],
     )
@@ -1129,7 +1129,7 @@ def arch_23_good_manager_taking_responsibility_vs_blaming_staff(rng: random.Rand
         hints={
             "tier_1": "Think of how workers feel toward a boss who owns mistakes instead of scapegoating.",
             "tier_2": "Connect honesty/accountability -> trust + workers copying a good example.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Builds workplace trust and honest early problem reporting", "marks": 1.5, "editable": True},
@@ -1167,7 +1167,7 @@ def arch_24_good_manager_people_skills_and_keeping_staff_happy(rng: random.Rando
         hints={
             "tier_1": "Think about attendance, staff retention, productivity, and customer service.",
             "tier_2": "Link happy workers to lower turnover/absenteeism and better customer/output quality.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Lower absenteeism and staff turnover (lower hiring costs)", "marks": 1.5, "editable": True},
@@ -1219,7 +1219,7 @@ def arch_25_management_traits_matching_scenario_table(rng: random.Random) -> Dic
         hints={
             "tier_1": "07:30 agendas = Punctual & organised; confidentiality/promises = Trustworthy; extra hour = Extra effort; owning errors = Responsibility.",
             "tier_2": "Use the exact trait wording supplied in the prompt.",
-            "tier_3": sample,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Matches row {i+1}: {chosen[i][1]}", "marks": 1, "editable": True}

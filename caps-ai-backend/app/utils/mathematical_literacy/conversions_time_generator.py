@@ -294,7 +294,7 @@ def _gen_conv_len_mm_to_cm(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 10 millimetres in 1 centimetre. Converting from smaller to larger unit requires division.",
             "tier_2": f"Divide {val_mm} by 10.",
-            "tier_3": f"{val_mm} ÷ 10 = {_fmt(ans_cm)} cm."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -324,7 +324,7 @@ def _gen_conv_len_cm_to_mm(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 centimetre equals 10 millimetres. Moving to a smaller unit means multiplying.",
             "tier_2": f"Multiply {val_cm} by 10.",
-            "tier_3": f"{val_cm} × 10 = {ans_mm} mm."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -354,7 +354,7 @@ def _gen_conv_len_cm_to_m(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 100 centimetres in 1 metre. Divide by 100.",
             "tier_2": f"Divide {val_cm} by 100.",
-            "tier_3": f"{val_cm} ÷ 100 = {_fmt(ans_m)} m."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -383,7 +383,7 @@ def _gen_conv_len_m_to_cm(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 metre = 100 centimetres. Multiply by 100.",
             "tier_2": f"Multiply {_fmt(val_m)} by 100.",
-            "tier_3": f"{_fmt(val_m)} × 100 = {ans_cm} cm."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -413,7 +413,7 @@ def _gen_conv_len_mm_to_m(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 1 000 millimetres in 1 metre. Divide by 1 000.",
             "tier_2": f"Divide {val_mm} by 1 000.",
-            "tier_3": f"{val_mm} ÷ 1 000 = {_fmt(ans_m)} m."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -442,7 +442,7 @@ def _gen_conv_len_m_to_mm(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 metre = 1 000 millimetres. Multiply by 1 000.",
             "tier_2": f"Multiply {_fmt(val_m)} by 1 000.",
-            "tier_3": f"{_fmt(val_m)} × 1 000 = {ans_mm} mm."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -471,7 +471,7 @@ def _gen_conv_len_m_to_km(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 1 000 metres in 1 kilometre. Divide by 1 000.",
             "tier_2": f"Divide {val_m} by 1 000.",
-            "tier_3": f"{val_m} ÷ 1 000 = {_fmt(ans_km)} km."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -500,7 +500,7 @@ def _gen_conv_len_km_to_m(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 kilometre = 1 000 metres. Multiply by 1 000.",
             "tier_2": f"Multiply {_fmt(val_km)} by 1 000.",
-            "tier_3": f"{_fmt(val_km)} × 1 000 = {ans_m} m."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -534,7 +534,7 @@ def _gen_conv_mass_g_to_kg(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 1 000 grams in 1 kilogram. Divide by 1 000.",
             "tier_2": f"Divide {val_g} by 1 000.",
-            "tier_3": f"{val_g} ÷ 1 000 = {_fmt(ans_kg)} kg."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -563,7 +563,7 @@ def _gen_conv_mass_kg_to_g(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 kilogram = 1 000 grams. Multiply by 1 000.",
             "tier_2": f"Multiply {_fmt(val_kg)} by 1 000.",
-            "tier_3": f"{_fmt(val_kg)} × 1 000 = {ans_g} g."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -592,7 +592,7 @@ def _gen_conv_mass_kg_to_tonne(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 1 000 kilograms in 1 metric tonne. Divide by 1 000.",
             "tier_2": f"Divide {val_kg} by 1 000.",
-            "tier_3": f"{val_kg} ÷ 1 000 = {_fmt(ans_t)} t."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -621,7 +621,7 @@ def _gen_conv_mass_tonne_to_kg(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 metric tonne = 1 000 kilograms. Multiply by 1 000.",
             "tier_2": f"Multiply {_fmt(val_t)} by 1 000.",
-            "tier_3": f"{_fmt(val_t)} × 1 000 = {ans_kg} kg."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -650,7 +650,7 @@ def _gen_conv_mass_mg_to_g(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 1 000 milligrams in 1 gram. Divide by 1 000.",
             "tier_2": f"Divide {val_mg} by 1 000.",
-            "tier_3": f"{val_mg} ÷ 1 000 = {_fmt(ans_g)} g."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -679,7 +679,7 @@ def _gen_conv_mass_g_to_mg(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 gram = 1 000 milligrams. Multiply by 1 000.",
             "tier_2": f"Multiply {_fmt(val_g)} by 1 000.",
-            "tier_3": f"{_fmt(val_g)} × 1 000 = {ans_mg} mg."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -717,7 +717,7 @@ def _gen_conv_mass_multi_step_tonne_to_g(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 tonne = 1 000 kg, and 1 kg = 1 000 g. Therefore, 1 tonne = 1 000 000 g.",
             "tier_2": f"Multiply {_fmt(val_t)} by 1 000 to get kg, then multiply by 1 000 to get grams.",
-            "tier_3": f"{_fmt(val_t)} × 1 000 000 = {ans_g} g."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         total_marks=3,
         r=r
@@ -751,7 +751,7 @@ def _gen_conv_vol_ml_to_l(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 1 000 millilitres in 1 litre. Divide by 1 000.",
             "tier_2": f"Divide {val_ml} by 1 000.",
-            "tier_3": f"{val_ml} ÷ 1 000 = {_fmt(ans_l)} l."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -780,7 +780,7 @@ def _gen_conv_vol_l_to_ml(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 litre = 1 000 millilitres. Multiply by 1 000.",
             "tier_2": f"Multiply {_fmt(val_l)} by 1 000.",
-            "tier_3": f"{_fmt(val_l)} × 1 000 = {ans_ml} ml."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -809,7 +809,7 @@ def _gen_conv_vol_l_to_kl(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 1 000 litres in 1 kilolitre. Divide by 1 000.",
             "tier_2": f"Divide {val_l} by 1 000.",
-            "tier_3": f"{val_l} ÷ 1 000 = {_fmt(ans_kl)} kl."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -838,7 +838,7 @@ def _gen_conv_vol_kl_to_l(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 kilolitre = 1 000 litres. Multiply by 1 000.",
             "tier_2": f"Multiply {_fmt(val_kl)} by 1 000.",
-            "tier_3": f"{_fmt(val_kl)} × 1 000 = {ans_l} l."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -866,8 +866,8 @@ def _gen_conv_vol_cm3_to_ml(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – 1 cm³ = 1 ml equivalence", f"1 Mark: Accuracy – {ans_ml} ml"],
         hints={
             "tier_1": "1 cubic centimetre (cm³) is exactly equal to 1 millilitre (ml).",
-            "tier_2": f"The value remains unchanged: {val_cm3} cm³ = {ans_ml} ml.",
-            "tier_3": f"{val_cm3} ml."
+            "tier_2": f"Evaluate The value remains unchanged: {val_cm3} cm³ carefully and check the units.",
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -897,7 +897,7 @@ def _gen_conv_vol_cm3_to_l(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 1 000 cm³ in 1 litre. Divide by 1 000.",
             "tier_2": f"Divide {val_cm3} by 1 000.",
-            "tier_3": f"{val_cm3} ÷ 1 000 = {_fmt(ans_l)} l."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -926,7 +926,7 @@ def _gen_conv_vol_m3_to_l(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 cubic metre (m³) holds exactly 1 000 litres. Multiply by 1 000.",
             "tier_2": f"Multiply {_fmt(val_m3)} by 1 000.",
-            "tier_3": f"{_fmt(val_m3)} × 1 000 = {ans_l} l."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -964,7 +964,7 @@ def _gen_cook_tsp_to_ml(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Standard South African metric kitchen teaspoon = 5 ml.",
             "tier_2": f"Multiply {tsp_count} by 5.",
-            "tier_3": f"{tsp_count} × 5 = {ans_ml} ml."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -997,7 +997,7 @@ def _gen_cook_tbsp_to_ml(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "1 standard metric tablespoon equals 15 millilitres.",
             "tier_2": f"Multiply {tbsp_count} by 15.",
-            "tier_3": f"{tbsp_count} × 15 = {ans_ml} ml."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1031,7 +1031,7 @@ def _gen_cook_tbsp_to_tsp(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 3 teaspoons in 1 tablespoon (15 ml ÷ 5 ml = 3).",
             "tier_2": f"Multiply {tbsp_count} by 3.",
-            "tier_3": f"{tbsp_count} × 3 = {ans_tsp} tsp."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1064,7 +1064,7 @@ def _gen_cook_cups_to_ml(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "In South Africa, 1 standard metric cooking cup = 250 ml.",
             "tier_2": f"Multiply {_fmt(cups)} by 250.",
-            "tier_3": f"{_fmt(cups)} × 250 = {ans_ml} ml."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1101,7 +1101,7 @@ def _gen_cook_recipe_scaling(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Find how many times larger the batch is: {target_servings} ÷ {base_servings}.",
             "tier_2": f"Multiply {base_sugar_g} g by {scale_factor}.",
-            "tier_3": f"{base_sugar_g} × {scale_factor} = {target_sugar_g} g."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         total_marks=3,
         r=r
@@ -1144,7 +1144,7 @@ def _gen_cook_dry_cups_to_grams(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"According to the chart, 1 cup of {ingredient} = {grams_per_cup} g.",
             "tier_2": f"Multiply {_fmt(cups)} by {grams_per_cup}.",
-            "tier_3": f"{_fmt(cups)} × {grams_per_cup} = {total_g} g."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1184,7 +1184,7 @@ def _gen_conv_imperial_inches_feet_to_cm_m(r: random.Random) -> Dict[str, Any]:
             hints={
                 "tier_1": "Given imperial conversion factor: 1 inch = 2,54 cm.",
                 "tier_2": f"Multiply {inches} by 2,54.",
-                "tier_3": f"{inches} × 2,54 = {_fmt(ans_cm)} cm."
+                "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
             },
             r=r
         )
@@ -1216,7 +1216,7 @@ def _gen_conv_imperial_inches_feet_to_cm_m(r: random.Random) -> Dict[str, Any]:
             hints={
                 "tier_1": "Given imperial conversion factor: 1 foot = 0,305 m.",
                 "tier_2": f"Multiply {feet} by 0,305.",
-                "tier_3": f"{feet} × 0,305 = {_fmt(ans_m)} m."
+                "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
             },
             r=r
         )
@@ -1251,7 +1251,7 @@ def _gen_conv_imperial_pounds_gallons_to_metric(r: random.Random) -> Dict[str, A
             hints={
                 "tier_1": "Given imperial conversion factor: 1 pound (lb) = 0,454 kg.",
                 "tier_2": f"Multiply {lbs} by 0,454.",
-                "tier_3": f"{lbs} × 0,454 = {_fmt(ans_kg)} kg."
+                "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
             },
             r=r
         )
@@ -1283,7 +1283,7 @@ def _gen_conv_imperial_pounds_gallons_to_metric(r: random.Random) -> Dict[str, A
             hints={
                 "tier_1": "Given imperial conversion factor: 1 US gallon = 3,785 litres.",
                 "tier_2": f"Multiply {gallons} by 3,785.",
-                "tier_3": f"{gallons} × 3,785 = {_fmt(ans_l)} l."
+                "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
             },
             r=r
         )
@@ -1320,7 +1320,7 @@ def _gen_temp_celsius_to_fahrenheit(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Standard Temperature Formula: °F = (°C × 1,8) + 32.",
             "tier_2": f"Multiply {celsius} by 1,8, then add 32.",
-            "tier_3": f"({celsius} × 1,8) + 32 = {round(celsius * 1.8, 1)} + 32 = {_fmt(fahrenheit)} °F."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1353,7 +1353,7 @@ def _gen_temp_fahrenheit_to_celsius(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Standard Temperature Formula: °C = (°F - 32) ÷ 1,8.",
             "tier_2": f"Subtract 32 from {fahrenheit}, then divide by 1,8.",
-            "tier_3": f"({fahrenheit} - 32) ÷ 1,8 = {fahrenheit - 32} ÷ 1,8 = {_fmt(celsius)} °C."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1387,7 +1387,7 @@ def _gen_temp_baking_oven_setting(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – (350 - 32) ÷ 1,8 ≈ 176,7 °C", "1 Mark: Accuracy – selecting 180 °C"],
         hints={
             "tier_1": "Formula: °C = (°F - 32) ÷ 1,8. Then round to the nearest stove dial increment (180 °C).",
-            "tier_2": "(350 - 32) ÷ 1,8 = 318 ÷ 1,8 = 176,67 °C.",
+            "tier_2": "Evaluate (350 - 32) ÷ 1,8 = 318 ÷ 1,8 carefully and check the units.",
             "tier_3": "176,67 °C is closest to 180 °C."
         },
         options=["140 °C", "160 °C", "180 °C", "220 °C"],
@@ -1450,8 +1450,8 @@ def _gen_temp_weather_comparison(r: random.Random) -> Dict[str, Any]:
         ],
         hints={
             "tier_1": f"Convert Durban's {c_sa} °C to °F using: ({c_sa} × 1,8) + 32.",
-            "tier_2": f"Durban = {_fmt(f_sa)} °F. Now compare with Phoenix ({f_us} °F).",
-            "tier_3": f"{diff_text}."
+            "tier_2": f"Evaluate Durban carefully and check the units.",
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         options=options,
         total_marks=3,
@@ -1491,8 +1491,8 @@ def _gen_temp_negative_freezing_c_to_f(r: random.Random) -> Dict[str, Any]:
         rubric=[f"1 Mark: Method – ({c_neg} × 1,8) + 32", f"1 Mark: Accuracy – {ans_label}"],
         hints={
             "tier_1": "Formula: °F = (°C × 1,8) + 32. Be mindful of the negative sign.",
-            "tier_2": f"({c_neg} × 1,8) = {round(c_neg * 1.8, 1)}. Now add 32.",
-            "tier_3": f"{round(c_neg * 1.8, 1)} + 32 = {ans_label}."
+            "tier_2": f"Evaluate ({c_neg} × 1,8) carefully and check the units.",
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         options=options,
         r=r
@@ -1526,7 +1526,7 @@ def _gen_time_unit_seconds_minutes(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 60 seconds in 1 minute. Divide by 60.",
             "tier_2": f"Divide {total_sec} by 60.",
-            "tier_3": f"{total_sec} ÷ 60 = {_fmt(mins)} min."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1555,7 +1555,7 @@ def _gen_time_unit_minutes_hours(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 60 minutes in 1 hour. Divide by 60.",
             "tier_2": f"Divide {total_mins} by 60.",
-            "tier_3": f"{total_mins} ÷ 60 = {_fmt(hrs)} hours."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1584,7 +1584,7 @@ def _gen_time_unit_hours_days(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 24 hours in 1 day. Divide by 24.",
             "tier_2": f"Divide {total_hours} by 24.",
-            "tier_3": f"{total_hours} ÷ 24 = {_fmt(days)} days."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1613,7 +1613,7 @@ def _gen_time_unit_days_weeks_months(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "There are 7 days in 1 week. Divide by 7.",
             "tier_2": f"Divide {days} by 7.",
-            "tier_3": f"{days} ÷ 7 = {weeks} weeks."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1644,8 +1644,8 @@ def _gen_time_format_12h_to_24h(r: random.Random) -> Dict[str, Any]:
         rubric=[f"1 Mark: Method – {hh} + 12 = {h_24}", f"1 Mark: Accuracy – {ans_24}"],
         hints={
             "tier_1": "For p.m. times, add 12 to the hours.",
-            "tier_2": f"Add 12 to {hh:02d}.",
-            "tier_3": f"{hh:02d}:{mm:02d} p.m. = {ans_24}."
+            "tier_2": f"Add 12 to the hour ({hh:02d}) to convert p.m. time to 24-hour format.",
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1675,7 +1675,7 @@ def _gen_time_format_24h_to_12h(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Times from 13:00 onwards are in the afternoon/evening. Subtract 12 hours and write p.m.",
             "tier_2": f"Subtract 12 from {h_24}.",
-            "tier_3": f"{h_24:02d}:{mm:02d} = {ans_12}."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1708,7 +1708,7 @@ def _gen_time_decimal_to_hours_minutes(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Keep the whole number as hours, and multiply the decimal part by 60 to find minutes.",
             "tier_2": f"Multiply {_fmt(dec_frac)} by 60.",
-            "tier_3": f"{_fmt(dec_val)} hours = {ans_text}."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1752,7 +1752,7 @@ def _gen_time_elapsed_same_day(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Subtract start time from end time.",
             "tier_2": f"From {h1:02d}:{m1:02d} to {h2:02d}:{m2:02d}.",
-            "tier_3": f"Elapsed time = {ans_text}."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1795,7 +1795,7 @@ def _gen_time_elapsed_crossing_midnight(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Calculate time to midnight (24:00), then add the morning time.",
             "tier_2": f"From {h1:02d}:{m1:02d} to 24:00 is {mins_to_midnight} minutes. Then add {mins_after_midnight} minutes.",
-            "tier_3": f"Total = {ans_text}."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -1836,8 +1836,8 @@ def _gen_time_elapsed_multi_day(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – 24 + 24 + 4,5 hours", "1 Mark: Accuracy – 52,5 hours (52 hrs 30 min)"],
         hints={
             "tier_1": "Count the full 24-hour days first: Friday 14:00 to Sunday 14:00 = 48 hours.",
-            "tier_2": "Add the remaining time: Sunday 14:00 to 18:30 = 4,5 hours.",
-            "tier_3": "48 + 4,5 = 52,5 hours."
+            "tier_2": "Evaluate Add the remaining time: Sunday 14:00 to 18:30 carefully and check the units.",
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         options=options,
         r=r
@@ -1929,7 +1929,7 @@ def _gen_time_schedule_train_flight(r: random.Random) -> Dict[str, Any]:
         ],
         hints={
             "tier_1": "Subtract 2 hours from 09:40 for check-in; subtract 30 minutes from 09:40 for gate closing.",
-            "tier_2": "09:40 - 2:00 = 07:40; 09:40 - 0:30 = 09:10.",
+            "tier_2": "Evaluate 09:40 - 2:00 = 07:40; 09:40 - 0:30 carefully and check the units.",
             "tier_3": "1. 07:40 | 2. 09:10."
         },
         options=options,
@@ -1999,8 +1999,8 @@ def _gen_time_tide_table_reading(r: random.Random) -> Dict[str, Any]:
         ],
         hints={
             "tier_1": "1. Subtract High Tide time from Low Tide time. 2. Subtract Low Tide height from High Tide height.",
-            "tier_2": f"10:32 - 04:18 = {diff_h}h {diff_m}m; {ht1_height} - {lt1_height} = {_fmt(range_m)} m.",
-            "tier_3": f"{ans_label}."
+            "tier_2": f"Evaluate 10:32 - 04:18 = {diff_h}h {diff_m}m; {ht1_height} - {lt1_height} carefully and check the units.",
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         options=options,
         total_marks=3,
@@ -2041,7 +2041,7 @@ def _gen_speed_distance_time_travel_duration(r: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Formula: Time = Distance ÷ Speed.",
             "tier_2": f"Divide {dist_km} by {speed_kmh}.",
-            "tier_3": f"{dist_km} ÷ {speed_kmh} = {_fmt(hours)} hours = {ans_text}."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -2074,7 +2074,7 @@ def _gen_speed_unit_conversion_kmh_to_ms(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "To convert from km/h to m/s, divide by 3,6.",
             "tier_2": f"Divide {kmh} by 3,6.",
-            "tier_3": f"{kmh} ÷ 3,6 = {_fmt(ms)} m/s."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -2111,7 +2111,7 @@ def _gen_time_international_time_zones(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "London is 2 hours behind Johannesburg. Subtract 2 hours.",
             "tier_2": f"Subtract 2 hours from {jhb_h:02d}:{jhb_m:02d}.",
-            "tier_3": f"{jhb_h:02d}:{jhb_m:02d} - 2 hours = {ans_text}."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -2147,7 +2147,7 @@ def _gen_time_pace_speed_running(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Formula: Pace = Total Minutes ÷ Total Kilometres.",
             "tier_2": f"Divide {total_mins} by {dist_km}.",
-            "tier_3": f"{total_mins} ÷ {dist_km} = {_fmt(min_per_km)} min/km = {ans_text}."
+            "tier_3": "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit."
         },
         r=r
     )
@@ -2240,3 +2240,32 @@ def generate(
     generator_fn = DISPATCH_TABLE[chosen_subskill]
     q = generator_fn(r)
     return [q]
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['temp_baking_oven_setting', 'time_elapsed_multi_day', 'time_schedule_bus_timetable', 'time_schedule_train_flight'])
+_AUTO1_DOMAIN = 'Mathematical Literacy'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)

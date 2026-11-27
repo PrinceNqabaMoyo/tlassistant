@@ -57,8 +57,8 @@ def generate_subskill_10(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Elevation plans are named according to the compass direction that the wall faces.",
-        tier_2="The wall facing North is the North Elevation.",
-        tier_3="Correct elevation: North Elevation.",
+        tier_2="Match the compass direction the exterior wall faces to the elevation view name.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -109,8 +109,8 @@ def generate_subskill_11(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The elevation is named after the cardinal direction the wall faces.",
-        tier_2=f"The wall facing {compass_cardinal} is the {compass_cardinal} Elevation.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_2="Match the compass direction the exterior wall faces to the elevation view name.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -153,8 +153,8 @@ def generate_subskill_12(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The wall faces outward. To look at it from outside, you must face towards the house, which is opposite to the wall's facing direction.",
-        tier_2=f"The {elevation_name} wall faces {elevation_name}. Looking at it means facing {observer_facing}.",
-        tier_3=f"The observer is facing {observer_facing}.",
+        tier_2="Determine the opposite compass direction a viewer faces when looking toward that wall.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -202,7 +202,7 @@ def generate_subskill_13(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Consider the path of the sun in the Southern Hemisphere.",
         tier_2="In South Africa, the sun passes through the northern sky at noon, giving the most solar energy to north-facing walls.",
-        tier_3=f"Correct reason: {correct_ans}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -254,8 +254,8 @@ def generate_subskill_14(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add the drawing height of the wall and roof, then apply the 1:100 scale (1 cm = 1 m).",
-        tier_2=f"Total plan height = {_fmt(wall_h_cm)} + {_fmt(roof_rise_cm)} = {_fmt(total_h_cm)} cm.",
-        tier_3=f"At 1:100 scale, {_fmt(total_h_cm)} cm = {_fmt(real_ridge_m)} m.",
+        tier_2=f"Evaluate Evaluate Total plan height carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -319,8 +319,8 @@ def generate_subskill_15(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Net Wall Area = Gross Wall Area - (Total Window Area + Total Door Area).",
-        tier_2=f"Gross area = {_fmt(gross_area)} m². Openings = {_fmt(door_area)} + {_fmt(total_win_area)} = {_fmt(openings_area)} m².",
-        tier_3=f"Net area = {_fmt(gross_area)} - {_fmt(openings_area)} = {_fmt(net_area)} m².",
+        tier_2=f"Evaluate Evaluate Gross area = {_fmt(gross_area)} m². Openings carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -367,8 +367,8 @@ def generate_subskill_16(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply net area by 2 coats, divide by coverage rate to find litres, then divide by 5 and round up.",
-        tier_2=f"Total area for 2 coats = {_fmt(total_paint_area)} m². Litres = {_fmt(total_paint_area)} ÷ {_fmt(coverage_rate)} = {_fmt(litres_needed, 1)} L.",
-        tier_3=f"{_fmt(litres_needed, 1)} L ÷ 5 L/tin = {_fmt(litres_needed / 5.0, 1)} → buy {tins_5l} tins.",
+        tier_2=f"Evaluate Evaluate Total area for 2 coats = {_fmt(total_paint_area)} m². Litres carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -411,7 +411,7 @@ def generate_subskill_17(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Cross-reference the position of the window on the elevation view with the floor plan layout.",
         tier_2=f"Look at the {direction} wall on the floor plan 1,5 m from the reference corner.",
-        tier_3=f"The window belongs to the {room}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -458,6 +458,6 @@ def generate_subskill_18(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Roof slope / pitch = Vertical Rise ÷ Horizontal Run.",
         tier_2=f"Divide vertical rise {_fmt(rise_m)} m by horizontal run {_fmt(run_m)} m.",
-        tier_3=f"The simplified ratio is {num} : {den}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )

@@ -84,7 +84,7 @@ def _scatter_regression_svg(
         )
 
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">'
         f'<rect width="{w}" height="{h}" fill="#ffffff" rx="6"/>'
         f'<text x="220" y="20" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">{title}</text>'
         f'<line x1="{pad_l}" y1="{pad_t}" x2="{pad_l}" y2="{h - pad_b}" stroke="#334155" stroke-width="1.5"/>'

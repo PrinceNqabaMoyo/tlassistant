@@ -2,7 +2,7 @@ from typing import Dict, Any, List, Optional
 
 from app.services.student_model import StudentModel
 from app.services.generator_registry import generate_variant
-from app.services.prerequisite_tree import get_prerequisite
+from app.services.prerequisite_tree import get_prerequisite, get_intra_topic_foundation
 
 
 # Standard package thresholds
@@ -134,8 +134,41 @@ def evaluate_pro_progression(
         threshold=0.6,
     )
 
-    if mode in ("practice", "assessment") and (is_struggling or weak_subskills or consecutive_incorrect >= 2):
+    if mode in ("practice", "assessment") and (is_struggling or weak_subskills or consecutive_incorrect >= 1):
         target = weak_subskills[0] if weak_subskills else {"subskill": subskill, "mastery_score": mastery}
+
+        # Stage 1: On 1st struggle (consecutive_incorrect == 1), regress first to intra-topic foundation subskill
+        if consecutive_incorrect == 1:
+            foundation = get_intra_topic_foundation(subject, grade, topic, target.get("subskill"))
+            if foundation and foundation.get("target_subskill") and foundation["target_subskill"] != target.get("subskill"):
+                target_sub = foundation["target_subskill"]
+                try:
+                    variants = generate_variant(
+                        topic=topic,
+                        subskill=target_sub,
+                        difficulty="easy",
+                        count=1,
+                    )
+                except Exception:
+                    variants = []
+
+                return {
+                    "action": "regress_intra_topic_foundation",
+                    "next_mode": "practice",
+                    "target_subskill": target_sub,
+                    "mastery": mastery,
+                    "streak": consecutive_incorrect,
+                    "reason": f"Initial struggle on {target.get('subskill')} — Regressing to intra-topic foundation: {target_sub} ({foundation.get('cluster_name')})",
+                    "prerequisite_banner": None,
+                    "intervention": {
+                        "type": "intra_topic_foundation_practice",
+                        "cluster_id": foundation.get("cluster_id"),
+                        "cluster_name": foundation.get("cluster_name"),
+                        "questions": variants,
+                    },
+                }
+
+        # Stage 2: On repeated struggle (consecutive_incorrect >= 2 or persistent weakness), trigger cross-grade prerequisite descent
         try:
             variants = generate_variant(
                 topic=topic,

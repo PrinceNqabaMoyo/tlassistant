@@ -897,7 +897,7 @@ def arch_41_multi_appliance_household_audit_bill(seed: Optional[int] = None) -> 
             (f"Calculate total monthly bill = R{fmt_sa(bill)}", 1),
         ],
         [
-            "Remember to multiply the single LED lamp power ($10\\text{ W} = 0{,}010\\text{ kW}$) by the number of lamps (${lights_n}$).",
+            f"Remember to multiply the single LED lamp power ($10\\text{{ W}} = 0{{,}}010\\text{{ kW}}$) by the number of lamps (${lights_n}$).",
             f"Sum the daily $\\text{{kWh}}$ values (${fmt_sa(e_day_tot, 3)}\\text{{ kWh}}$), multiply by ${days}\\text{{ days}}$, then multiply by $\\text{{R}}{fmt_sa(tariff)}$.",
             f"$E_{{\\text{{month}}}} = {fmt_sa(e_month_tot)}\\text{{ kWh}}$, $\\text{{Bill}} = \\text{{R}}{fmt_sa(bill)}$.",
         ],

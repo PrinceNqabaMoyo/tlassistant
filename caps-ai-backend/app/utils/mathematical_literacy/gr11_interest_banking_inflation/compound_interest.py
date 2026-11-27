@@ -65,8 +65,8 @@ def generate_subskill_10(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate interest each year and add it to the balance before calculating next year's interest.",
-        f"Yr 1: {_fmt_curr(end_1)}. Yr 2: {_fmt_curr(end_2)}. Yr 3: {_fmt_curr(end_3)}.",
-        f"Final balance = {ans_str}.",
+        f"Calculate each year interest on the updated balance and add it sequentially for 3 years.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -109,7 +109,7 @@ def generate_subskill_11(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Substitute into A = P(1 + i)^n: {principal} × (1 + {rate/100})^{years}.",
         f"Calculate {principal} × ({1 + rate/100})^{years}.",
-        f"Accumulated value = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -152,8 +152,8 @@ def generate_subskill_12(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate accumulated amount A first, then subtract initial principal P.",
-        f"A = {_fmt_curr(amount)}. Interest = {_fmt(amount)} - {principal}.",
-        f"Interest = {ans_str}.",
+        f"Evaluate A = {_fmt_curr(amount)}. Interest carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -198,7 +198,7 @@ def generate_subskill_13(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Divide the annual rate by 2 (4%) and multiply years by 2 ({periods} periods).",
         f"Calculate {principal} × (1,04)^{periods}.",
-        f"Final balance = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="hard",
     )
@@ -243,7 +243,7 @@ def generate_subskill_14(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Divide annual rate by 4 (2,5%) and multiply years by 4 (8 quarters).",
         f"Calculate {principal} × (1,025)^8.",
-        f"Accumulated value = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="hard",
     )
@@ -288,7 +288,7 @@ def generate_subskill_15(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Calculate with 1% monthly interest over {months} months: {principal} × (1,01)^{months}.",
         f"Calculate {principal} × (1,01)^{months}.",
-        f"Balance = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="hard",
     )
@@ -326,7 +326,7 @@ def generate_subskill_16(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Recall that compound interest grows faster and faster because interest earns interest.",
         "Compound interest is an exponential curve increasing at an increasing rate.",
-        f"Correct description = {correct}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="easy",
     )
@@ -374,8 +374,8 @@ def generate_subskill_17(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate simple interest and compound interest for R 20 000 over 5 years and subtract.",
-        f"Simple = {_fmt_curr(simple_total)}. Compound = {_fmt_curr(compound_total)}. Difference = {_fmt_curr(difference)}.",
-        f"Result = {ans_str}.",
+        f"Evaluate Simple = {_fmt_curr(simple_total)}. Compound = {_fmt_curr(compound_total)}. Difference carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -420,7 +420,7 @@ def generate_subskill_18(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Divide the future target of R 50 000 by (1,08)^3.",
         f"Calculate 50 000 ÷ (1,08)^3.",
-        f"Required deposit = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="hard",
     )

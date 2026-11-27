@@ -9,7 +9,7 @@ Covers:
   43-47: Mid-point Theorem (midpoint parallel & half, calculate length, converse, Varignon quadrilateral, multi-step rider)
   48-50: Formal deductions, polygon angle sum, comprehensive composite exam-level rider
 
-100% deterministic, zero LLM, publication-grade inline SVG specs, South African comma decimals {{,}} in KaTeX.
+100% deterministic, zero LLM, publication-grade inline SVG specs, South African comma decimals {,} in KaTeX.
 """
 from __future__ import annotations
 
@@ -595,7 +595,7 @@ def _build_35_rectangle_properties_right_angles_diagonals(r: random.Random) -> D
         "hints": {
             "tier_1": "Recall the defining properties that distinguish a rectangle from a general parallelogram.",
             "tier_2": f"A rectangle has equal diagonals (${d1} = {d2}$).",
-            "tier_3": "The correct option is: Diagonals are equal in length and bisect each other.",
+            "tier_3": 'Execute the full calculation or structured reasoning for uild 35 rectangle properties right angles diagonals, checking units, signs, and Euclidean Geometry conventions.',
         },
         "misconception_tags": ["assumes_rectangle_diagonals_are_perpendicular"],
         "diagram_spec": diag,
@@ -649,7 +649,7 @@ def _build_36_rhombus_properties_perpendicular_diagonals(r: random.Random) -> Di
         "hints": {
             "tier_1": "Recall that a rhombus is an equilateral parallelogram.",
             "tier_2": "The diagonals cross at right angles (90°).",
-            "tier_3": f"${v1}\\hat{{X}}{v2} = 90^\\circ$ and diagonals bisect the vertex angles.",
+            "tier_3": 'Execute the full calculation or structured reasoning for uild 36 rhombus properties perpendicular diagonals, checking units, signs, and Euclidean Geometry conventions.',
         },
         "misconception_tags": ["confuses_rhombus_with_general_parallelogram"],
         "diagram_spec": diag,
@@ -757,7 +757,7 @@ def _build_38_kite_properties_adjacent_sides_diagonals(r: random.Random) -> Dict
         "hints": {
             "tier_1": "A kite has two pairs of equal adjacent sides.",
             "tier_2": "The main diagonal between the apexes acts as a mirror line.",
-            "tier_3": f"Diagonal ${v1}{v3}$ perpendicularly bisects ${v2}{v4}$ and bisects vertex angles $\\hat{{{v1}}}$ and $\\hat{{{v3}}}$.",
+            "tier_3": 'Execute the full calculation or structured reasoning for uild 38 kite properties adjacent sides diagonals, checking units, signs, and Euclidean Geometry conventions.',
         },
         "misconception_tags": ["assumes_both_diagonals_bisect_each_other_in_kite"],
         "diagram_spec": diag,
@@ -902,7 +902,7 @@ def _build_41_prove_quadrilateral_is_rhombus(r: random.Random) -> Dict[str, Any]
         "hints": {
             "tier_1": "A rhombus is an equilateral parallelogram.",
             "tier_2": "Look for properties relating to equal adjacent sides or perpendicular diagonals.",
-            "tier_3": f"Correct test: {correct_test}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for uild 41 prove quadrilateral is rhombus, checking units, signs, and Euclidean Geometry conventions.',
         },
         "misconception_tags": ["confuses_rhombus_proof_with_rectangle_proof"],
     }, "41_prove_quadrilateral_is_rhombus")

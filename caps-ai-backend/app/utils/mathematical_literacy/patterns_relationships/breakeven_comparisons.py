@@ -61,8 +61,8 @@ def _gen_pat_comp_identify_intersection_point(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Write horizontal x first, then vertical y: (x; y).",
-        tier_2=f"x = {intersect_x}, y = {intersect_y}.",
-        tier_3=f"Intersection point = {correct_ans}.",
+        tier_2=f"Evaluate x = {intersect_x}, y carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=bep_diag,
     )
@@ -108,7 +108,7 @@ def _gen_pat_comp_meaning_of_intersection_point(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="At the intersection point, the y-value (cost) is identical for both graphs.",
         tier_2=f"At {minutes} minutes, both options cost R {cost}.",
-        tier_3=f"The answer is: {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -164,8 +164,8 @@ def _gen_pat_comp_contract_vs_prepaid_cheaper_option(r: random.Random) -> Dict[s
         options=options,
         explanation=explanation,
         tier_1="Calculate the cost for each option at the given minutes.",
-        tier_2=f"Option A = R {_fmt(cost_a)}, Option B = R {_fmt(cost_b)}.",
-        tier_3=f"The cheaper option is {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Option A carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -230,8 +230,8 @@ def _gen_pat_comp_car_rental_plan_comparison(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="Calculate the cost for each option at the given distance.",
-        tier_2=f"Option A = {flat_fee} + ({rate_a} × {test_km}); Option B = {rate_b} × {test_km}.",
-        tier_3=f"{correct_ans}.",
+        tier_2=f"Evaluate Option A = {flat_fee} + ({rate_a} × {test_km}); Option B carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -272,8 +272,8 @@ def _gen_pat_comp_car_rental_plan_comparison(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="Calculate the cost of Plan 2: R 250 + (R 1,50 × km).",
-        tier_2=f"Plan 1 = R 500,00; Plan 2 = R {_fmt(p2)}.",
-        tier_3=f"The cheaper package is {correct_ans}.",
+        tier_2=f"Evaluate Plan 1 = R 500,00; Plan 2 carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -334,8 +334,8 @@ def _gen_pat_comp_breakeven_units_income_equals_cost(r: random.Random) -> Dict[s
         options=options,
         explanation=explanation,
         tier_1="Subtract the variable cost from selling price to find profit per item.",
-        tier_2=f"Margin = {_fmt_curr(sell_price)} - {_fmt_curr(var_cost)} = {_fmt_curr(margin)}. Divide {fixed_cost} by {margin}.",
-        tier_3=f"Break-even = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Margin carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=bep_diag,
     )
@@ -391,8 +391,8 @@ def _gen_pat_comp_profit_or_loss_calculation(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="Profit/Loss = Income - Total Cost.",
-        tier_2=f"Income = {_fmt_curr(income)}, Cost = {_fmt_curr(cost)}.",
-        tier_3=f"Result = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Income carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -439,8 +439,8 @@ def _gen_pat_comp_income_formula_and_graph(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1=f"Multiply selling price (R {selling_price}) by items sold ({items}).",
-        tier_2=f"Income = {selling_price} × {items}.",
-        tier_3=f"Total income = {correct_ans}.",
+        tier_2=f"Evaluate Income carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -476,8 +476,8 @@ def _gen_pat_comp_income_formula_and_graph(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="If you sell zero items, you earn zero Rands: starts at (0; 0).",
-        tier_2=f"Income = {price} × n.",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_2=f"Evaluate Income carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -526,8 +526,8 @@ def _gen_pat_comp_production_cost_formula_and_graph(r: random.Random) -> Dict[st
         options=options,
         explanation=explanation,
         tier_1=f"Add fixed cost (R {fixed_cost}) to variable cost ({var_cost} × {items}).",
-        tier_2=f"Cost = {fixed_cost} + ({var_cost} × {items}).",
-        tier_3=f"Total cost = {correct_ans}.",
+        tier_2="Substitute the given values into the formula and compute the result carefully.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -565,7 +565,7 @@ def _gen_pat_comp_production_cost_formula_and_graph(r: random.Random) -> Dict[st
         options=options,
         explanation=explanation,
         tier_1="Cost includes fixed overhead even before producing any items: starts at (0; overhead).",
-        tier_2=f"Cost = {overhead} + {var_cost}n.",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_2="Substitute the given values into the formula and compute the result carefully.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )

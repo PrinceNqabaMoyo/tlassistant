@@ -90,7 +90,7 @@ def arch_26_complementary_events_sum_to_one_rule(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "The sum of the probabilities of all complementary outcomes is always 1 (100%).",
             "tier_2": f"Subtract {pct}% from 100%.",
-            "tier_3": f"{_fmt_dec(p_comp)} ({p_comp_pct}%).",
+            "tier_3": 'Execute the full calculation or structured reasoning for complementary events sum to one rule, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["forgetting_that_probabilities_sum_to_one"],
     }
@@ -161,7 +161,7 @@ def arch_28_two_coins_sample_space_tree_diagram(rng: random.Random) -> Dict[str,
     )
     sol = (
         "**Two-Coin Compound Event:**\n"
-        "1. Complete sample space: \\(S = \\{{(H, H), (H, T), (T, H), (T, T)\\}}\\)\n"
+        "1. Complete sample space: \\(S = \\{(H, H), (H, T), (T, H), (T, T)\\}\\)\n"
         "2. Total outcomes: \\(n(S) = 4\\)\n"
         "3. Each branch has probability \\(\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4} = 0{,}25 = 25\\%\\)."
     )
@@ -200,7 +200,7 @@ def arch_28_two_coins_sample_space_tree_diagram(rng: random.Random) -> Dict[str,
 def arch_29_two_coins_probability_exactly_one_head(rng: random.Random) -> Dict[str, Any]:
     prompt = (
         "Two fair coins are tossed.\n\n"
-        "1. List the outcomes from the sample space \\(S = \\{{(H,H), (H,T), (T,H), (T,T)\\}}\\) that contain **exactly one Head**.\n"
+        "1. List the outcomes from the sample space \\(S = \\{(H,H), (H,T), (T,H), (T,T)\\}\\) that contain **exactly one Head**.\n"
         "2. Calculate the theoretical probability of getting exactly one Head."
     )
     sol = (
@@ -227,7 +227,7 @@ def arch_29_two_coins_probability_exactly_one_head(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "(H, T) and (T, H) each have exactly 1 Head.",
             "tier_2": "2 favourable outcomes out of 4 total outcomes.",
-            "tier_3": "2/4 = 1/2.",
+            "tier_3": 'Execute the full calculation or structured reasoning for two coins probability exactly one head, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["counting_only_ht_and_forgetting_th"],
     }
@@ -268,7 +268,7 @@ def arch_30_two_coins_probability_at_least_one_tail(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "'At least one' means 1 or more (only (H, H) is excluded).",
             "tier_2": "3 outcomes out of 4.",
-            "tier_3": "3/4.",
+            "tier_3": 'Execute the full calculation or structured reasoning for two coins probability at least one tail, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["confusing_at_least_one_with_exactly_one"],
     }
@@ -355,7 +355,7 @@ def arch_32_coin_and_dice_probability_heads_and_even_number(rng: random.Random) 
         "hints": {
             "tier_1": "Even numbers on a die: 2, 4, 6.",
             "tier_2": "Pair with H: H2, H4, H6 (3 outcomes).",
-            "tier_3": "3/12 = 1/4.",
+            "tier_3": 'Execute the full calculation or structured reasoning for coin and dice probability heads and even number, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["dividing_by_6_instead_of_12_for_compound_experiment"],
     }
@@ -486,7 +486,7 @@ def arch_35_two_dice_probability_sum_equals_seven(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Pairs adding to 7: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1.",
             "tier_2": "There are 6 favourable pairs out of 36.",
-            "tier_3": "6/36 = 1/6.",
+            "tier_3": 'Execute the full calculation or structured reasoning for two dice probability sum equals seven, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["counting_only_three_pairs_by_omitting_reversed_order"],
     }
@@ -529,7 +529,7 @@ def arch_36_two_dice_probability_sum_greater_than_nine(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Count pairs giving sums of 10, 11, and 12.",
             "tier_2": "3 for 10, 2 for 11, 1 for 12 -> 6 pairs.",
-            "tier_3": "6/36 = 1/6.",
+            "tier_3": 'Execute the full calculation or structured reasoning for two dice probability sum greater than nine, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["including_pairs_that_sum_to_nine"],
     }
@@ -568,7 +568,7 @@ def arch_37_two_dice_probability_doubles_matching_numbers(rng: random.Random) ->
         "hints": {
             "tier_1": "There are 6 possible doubles from (1, 1) to (6, 6).",
             "tier_2": "6 favourable outcomes out of 36 total outcomes.",
-            "tier_3": "6/36 = 1/6.",
+            "tier_3": 'Execute the full calculation or structured reasoning for two dice probability doubles matching numbers, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["miscounting_number_of_doubles"],
     }
@@ -614,7 +614,7 @@ def arch_38_two_dice_probability_difference_of_numbers(rng: random.Random) -> Di
         "hints": {
             "tier_1": f"Find pairs whose difference is {target_diff}.",
             "tier_2": f"Count both orders: e.g. (1, {1+target_diff}) and ({1+target_diff}, 1).",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for two dice probability difference of numbers, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["forgetting_that_difference_can_occur_in_two_different_orders"],
     }
@@ -711,7 +711,7 @@ def arch_40_two_spinners_combined_outcomes_two_way_table(rng: random.Random) -> 
         "hints": {
             "tier_1": "3 numbers × 3 colors = 9 outcomes.",
             "tier_2": "Only 1 outcome is (2, R).",
-            "tier_3": "1/9.",
+            "tier_3": 'Execute the full calculation or structured reasoning for two spinners combined outcomes two way table, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["adding_options_instead_of_multiplying"],
         "table": tbl,
@@ -758,7 +758,7 @@ def arch_41_drawing_two_counters_with_replacement_tree_diagram(rng: random.Rando
         "hints": {
             "tier_1": "With replacement means the second draw has the same total of 5 beads.",
             "tier_2": "Multiply: 3/5 × 3/5.",
-            "tier_3": "9/25.",
+            "tier_3": 'Execute the full calculation or structured reasoning for drawing two counters with replacement tree diagram, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["reducing_denominator_when_replacement_occurred"],
         "diagram_spec": {
@@ -846,8 +846,8 @@ def arch_43_two_stage_event_independent_events_multiplication_rule(rng: random.R
         "learning_objective_id": "math_g8_prob_indep_mult",
         "hints": {
             "tier_1": "Multiply the separate probabilities together.",
-            "tier_2": "1/2 × 1/6.",
-            "tier_3": "1/12.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for two stage event independent events multiplication rule and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for two stage event independent events multiplication rule, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["adding_probabilities_instead_of_multiplying"],
     }
@@ -888,8 +888,8 @@ def arch_44_predicting_number_of_times_event_occurs_in_n_trials(rng: random.Rand
         "learning_objective_id": "math_g8_prob_expect",
         "hints": {
             "tier_1": f"Multiply total rolls ({n_trials}) by the probability (1/6).",
-            "tier_2": f"{n_trials} / 6.",
-            "tier_3": f"{expected} times.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for predicting number of times event occurs in n trials and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for predicting number of times event occurs in n trials, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["multiplying_trials_by_the_number_on_the_face_5"],
     }
@@ -940,7 +940,7 @@ def arch_45_survey_data_probability_two_way_table_gender_sport(rng: random.Rando
         "hints": {
             "tier_1": "Find the cell for Girls and Cricket (20).",
             "tier_2": "Divide 20 by the grand total 80.",
-            "tier_3": "20/80 = 1/4.",
+            "tier_3": 'Execute the full calculation or structured reasoning for survey data probability two way table gender sport, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["dividing_by_the_row_total_instead_of_grand_total"],
         "table": tbl,
@@ -990,7 +990,7 @@ def arch_46_survey_data_conditional_frequency_subset_selection(rng: random.Rando
         "hints": {
             "tier_1": "The question asks from the BOYS ONLY, so the denominator is 40.",
             "tier_2": "25 boys like Soccer out of 40 boys.",
-            "tier_3": "25/40 = 5/8.",
+            "tier_3": 'Execute the full calculation or structured reasoning for survey data conditional frequency subset selection, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["dividing_by_80_instead_of_restricted_group_size_40"],
         "table": tbl,
@@ -1101,7 +1101,7 @@ def arch_49_probability_error_analysis_ignoring_order_in_outcomes(rng: random.Ra
         "1. The learner failed to treat the two coins as distinct trials and ignored the order of outcomes. "
         "The three events described are NOT equally likely. 'One of each' can happen in TWO different ways "
         "(Coin 1 = H, Coin 2 = T) OR (Coin 1 = T, Coin 2 = H).\n\n"
-        "2. Correct sample space: \\(S = \\{{(H, H), (H, T), (T, H), (T, T)\\}}\\) (4 equally likely outcomes).\n"
+        "2. Correct sample space: \\(S = \\{(H, H), (H, T), (T, H), (T, T)\\}\\) (4 equally likely outcomes).\n"
         "Correct probability: \\(P(\\text{One of each}) = \\frac{2}{4} = \\frac{1}{2}\\)."
     )
     ans = "1. Failed to recognize that (H, T) and (T, H) are two distinct equally likely outcomes; 2. S = 4 outcomes, P = 2/4 = 1/2"
@@ -1174,7 +1174,7 @@ def arch_50_compound_probability_word_problem_school_raffle_tickets(rng: random.
         "hints": {
             "tier_1": f"Multiply tickets by price: {total_tickets} × R{ticket_price}.",
             "tier_2": f"Divide tickets bought ({bought}) by total tickets ({total_tickets}).",
-            "tier_3": f"{sim_num}/{sim_den}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for compound probability word problem school raffle tickets, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["confusing_money_amounts_with_probabilities"],
     }

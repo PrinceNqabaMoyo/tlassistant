@@ -92,3 +92,64 @@ def generate(
         questions.append(_normalize_res(q))
 
     return questions
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['16_chemical_digestion_enzymatic_hydrolysis_lock_and_key_hypothesis', '19_digestive_enzymes_lipases_bile_salts_emulsification_lipids', '21_pancreatic_juice_bicarbonate_neutralization_and_enzymes', '22_bile_synthesis_gallbladder_storage_emulsification_mechanism', '23_small_intestine_structural_adaptations_for_absorption', '24_hepatic_portal_system_liver_processing_glycogen_deamination', '25_large_intestine_water_mineral_reabsorption_and_feces_formation', '33_dietary_deficiency_kwashiorkor_protein_deficiency_edema', '34_dietary_deficiency_marasmus_severe_calorie_starvation_wasting', '35_dietary_deficiency_vitamin_c_scurvy_bleeding_gums_collagen', '36_dietary_deficiency_vitamin_d_calcium_rickets_osteomalacia', '37_dietary_deficiency_iron_anemia_fatigue_hemoglobin', '38_dietary_deficiency_vitamin_a_night_blindness_rhodopsin', '39_dietary_deficiency_iodine_goiter_thyroid_enlargement', '40_eating_disorders_anorexia_nervosa_psychological_wasting', '41_eating_disorders_bulimia_nervosa_binge_purge_tooth_erosion', '42_lifestyle_conditions_obesity_type2_diabetes_atherosclerosis', '43_gastrointestinal_pathology_peptic_ulcers_helicobacter_pylori', '44_gastrointestinal_pathology_diarrhea_cholera_dehydration_ors', '45_gastrointestinal_pathology_constipation_dietary_roughage_fiber', '46_gastrointestinal_pathology_liver_cirrhosis_alcohol_fibrosis', '48_evaluating_enzyme_activity_ph_optimum_pepsin_vs_amylase', '49_evaluating_dialysis_tubing_visking_model_of_small_intestine'])
+_AUTO1_DOMAIN = 'Natural Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)

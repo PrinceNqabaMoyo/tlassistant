@@ -54,7 +54,7 @@ def arch_01_microorganisms_definition_and_microscopic_scale(rng: random.Random) 
         "hints": {
             "tier_1": "What does the prefix 'micro-' mean? Tiny / microscopic.",
             "tier_2": "Microorganisms are living (or acellular) entities too small to be seen with the naked eye.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for microorganisms definition and microscopic scale, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["microorganism_scale_definition_misconception"],
     }
@@ -101,8 +101,8 @@ def arch_02_five_kingdom_classification_system_overview(rng: random.Random) -> D
         "marks": 2,
         "hints": {
             "tier_1": f"Think about whether members of {target_k} have a nucleus, make their own food, or are single-celled.",
-            "tier_2": f"{target_k}: {target_desc}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for five kingdom classification system overview and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for five kingdom classification system overview, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["five_kingdoms_classification_misconception"],
     }
@@ -150,7 +150,7 @@ def arch_03_prokaryote_vs_eukaryote_cellular_distinction(rng: random.Random) -> 
         "hints": {
             "tier_1": "Does this cell have a membrane-bound nucleus?",
             "tier_2": "Prokaryotes lack a membrane-bound nucleus; eukaryotes have a true nucleus.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for prokaryote vs eukaryote cellular distinction, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["prokaryote_vs_eukaryote_distinction_misconception"],
     }
@@ -169,9 +169,9 @@ def arch_04_viruses_acellular_nature_living_vs_nonliving_boundary(rng: random.Ra
     )
     options = [
         correct,
-        "They are made of solid steel and walk around using mechanical gears.",
-        "They photosynthesise continuously using green chlorophyll to make honey.",
-        "They give birth to live mammal babies every morning.",
+        "They are made of solid steel crystals and walk around using mechanical protein gears.",
+        "They photosynthesise continuously using green chlorophyll to produce glucose and honey.",
+        "They undergo sexual reproduction and give birth to live cellular offspring every morning.",
     ]
     rng.shuffle(options)
     sol = (
@@ -196,7 +196,7 @@ def arch_04_viruses_acellular_nature_living_vs_nonliving_boundary(rng: random.Ra
         "hints": {
             "tier_1": "Do viruses have cells, cytoplasm, or cellular respiration?",
             "tier_2": "Viruses are acellular and have zero independent metabolism.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for viruses acellular nature living vs nonliving boundary, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["virus_living_vs_nonliving_misconception"],
     }
@@ -265,7 +265,7 @@ def arch_05_viral_structure_capsid_protein_and_dna_or_rna_core(rng: random.Rando
         "hints": {
             "tier_1": "What is the genetic core and what is the protein shell called?",
             "tier_2": "A nucleic acid core (DNA or RNA) inside a protein coat (capsid).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for viral structure capsid protein and dna or rna core, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["viral_structure_capsid_core_misconception"],
     }
@@ -283,9 +283,9 @@ def arch_06_viruses_as_obligate_intracellular_parasites_mechanism(rng: random.Ra
     )
     options = [
         correct,
-        "A virus reproduces by laying microscopic eggs on dry wooden tables.",
-        "A virus undergoes binary fission in sterile distilled water.",
-        "A virus eats soil minerals to grow into a multicellular plant.",
+        "A virus reproduces outside cells by laying microscopic eggs on dry wooden surfaces.",
+        "A virus undergoes independent binary fission in sterile distilled water without a host.",
+        "A virus absorbs inorganic soil minerals to grow directly into a multicellular plant.",
     ]
     rng.shuffle(options)
     sol = (
@@ -311,7 +311,7 @@ def arch_06_viruses_as_obligate_intracellular_parasites_mechanism(rng: random.Ra
         "hints": {
             "tier_1": "Can a virus multiply on a clean glass table without a living cell?",
             "tier_2": "No, it must hijack the machinery inside a living host cell.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for viruses as obligate intracellular parasites mechanism, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["obligate_parasite_virus_misconception"],
     }
@@ -353,7 +353,7 @@ def arch_07_bacteriophages_structure_and_bacterial_infection(rng: random.Random)
         "hints": {
             "tier_1": "Look at the name: 'bacterio-' + '-phage'.",
             "tier_2": "Bacteriophages infect bacteria.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for bacteriophages structure and bacterial infection, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["bacteriophage_host_misconception"],
     }
@@ -404,7 +404,7 @@ def arch_08_human_viral_diseases_hiv_influenza_measles_rabies(rng: random.Random
         "hints": {
             "tier_1": "Recall which diseases are viral: flu, measles, chickenpox, rabies, HIV.",
             "tier_2": "TB and cholera are bacterial; malaria is protist.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human viral diseases hiv influenza measles rabies, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["viral_disease_identification_misconception"],
     }
@@ -450,7 +450,7 @@ def arch_09_why_antibiotics_are_ineffective_against_viruses(rng: random.Random) 
         "hints": {
             "tier_1": "Do viruses have bacterial cell walls or ribosomes?",
             "tier_2": "Antibiotics target bacterial features that viruses lack completely.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for why antibiotics are ineffective against viruses, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["antibiotics_against_viruses_misconception"],
     }
@@ -497,8 +497,8 @@ def arch_10_bacteria_prokaryotic_cell_anatomy_nucleoid_and_plasmids(rng: random.
         "marks": 2,
         "hints": {
             "tier_1": f"Think about the role of {organelle} in a bacterial cell.",
-            "tier_2": f"It is {function}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for bacteria prokaryotic cell anatomy nucleoid and plasmids and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for bacteria prokaryotic cell anatomy nucleoid and plasmids, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["bacterial_anatomy_nucleoid_plasmid_misconception"],
     }
@@ -567,8 +567,8 @@ def arch_11_bacterial_morphology_cocci_bacilli_spirilla_vibrios(rng: random.Rand
         },
         "hints": {
             "tier_1": f"Think about what shape {target_shape.split()[0]} means: round, rod, spiral, or comma?",
-            "tier_2": f"{target_shape} is {description}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for bacterial morphology cocci bacilli spirilla vibrios and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for bacterial morphology cocci bacilli spirilla vibrios, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["bacterial_shape_classification_misconception"],
     }
@@ -586,7 +586,7 @@ def arch_12_bacterial_binary_fission_asexual_reproduction_dynamics(rng: random.R
         f"divides by **binary fission** every {gen_time_mins} minutes.\n\n"
         f"How many bacterial cells will be produced from a single starting bacterium after {hours} hours of unhindered growth?"
     )
-    correct = f"{final_count} cells (doubling {generations} times: 2^{generations} = {final_count})"
+    correct = f"{final_count} cells"
     wrong_1 = generations * 2
     wrong_2 = final_count // 2
     wrong_3 = start_bacteria + generations
@@ -621,7 +621,7 @@ def arch_12_bacterial_binary_fission_asexual_reproduction_dynamics(rng: random.R
         "hints": {
             "tier_1": f"How many {gen_time_mins}-minute intervals are there in {hours} hours? That is {generations}.",
             "tier_2": f"Double the population {generations} times: 2^{generations} = {final_count}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for bacterial binary fission asexual reproduction dynamics, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["binary_fission_exponential_growth_misconception"],
     }
@@ -645,9 +645,9 @@ def arch_13_bacterial_endospores_survival_in_extreme_conditions(rng: random.Rand
     )
     options = [
         correct,
-        "A sexual reproductive egg that hatches into swimming tadpoles.",
-        "A venomous tooth used by bacteria to bite human skin.",
-        "A green leaf bud that carries out photosynthesis in pitch darkness.",
+        "A sexual reproductive egg that hatches into swimming aquatic larvae when conditions improve.",
+        "A venomous protein tooth used by pathogenic bacteria to puncture human skin cells.",
+        "A green photosynthetic leaf bud that produces glucose in complete darkness.",
     ]
     rng.shuffle(options)
     sol = (
@@ -672,7 +672,7 @@ def arch_13_bacterial_endospores_survival_in_extreme_conditions(rng: random.Rand
         "hints": {
             "tier_1": "Is an endospore a baby bacterium or a tough survival capsule for hard times?",
             "tier_2": "It is a dormant survival structure to withstand extreme heat, drought, and chemicals.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for bacterial endospores survival in extreme conditions, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["endospore_reproduction_vs_survival_misconception"],
     }
@@ -716,8 +716,8 @@ def arch_14_autotrophic_vs_heterotrophic_bacteria_nutrition(rng: random.Random) 
         "marks": 2,
         "hints": {
             "tier_1": "Does it make its own food or feed on external dead or living matter?",
-            "tier_2": f"It is classified as {nutrition_mode}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for autotrophic vs heterotrophic bacteria nutrition and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for autotrophic vs heterotrophic bacteria nutrition, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["bacterial_nutrition_mode_misconception"],
     }
@@ -764,7 +764,7 @@ def arch_15_pathogenic_bacteria_tuberculosis_transmission_and_symptoms(rng: rand
         "hints": {
             "tier_1": "How does TB spread: in the air by coughing or in food?",
             "tier_2": "TB is airborne; symptoms include persistent coughing, night sweats, and weight loss.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for pathogenic bacteria tuberculosis transmission and symptoms, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["tuberculosis_transmission_symptoms_misconception"],
     }
@@ -784,9 +784,9 @@ def arch_16_pathogenic_bacteria_cholera_waterborne_dehydration_and_treatment(rng
     )
     options = [
         correct,
-        "Transmission occurs by breathing desert dust; treatment requires drinking pure sulfuric acid.",
-        "Transmission occurs through radioactive cell phone signals; treatment requires sleeping in a magnetic box.",
-        "Transmission occurs from touching dog fur; treatment requires eating dry potato flour.",
+        "Transmission occurs by inhaling dry desert dust; treatment requires drinking concentrated sulfuric acid.",
+        "Transmission occurs through electromagnetic cell phone signals; treatment requires sleeping in a magnetic box.",
+        "Transmission occurs from touching animal fur; treatment requires eating dry unboiled potato flour.",
     ]
     rng.shuffle(options)
     sol = (
@@ -812,7 +812,7 @@ def arch_16_pathogenic_bacteria_cholera_waterborne_dehydration_and_treatment(rng
         "hints": {
             "tier_1": "How does cholera spread in poor sanitation, and how do you stop dehydration?",
             "tier_2": "Spread via contaminated water; treated with Oral Rehydration Therapy (ORT).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for pathogenic bacteria cholera waterborne dehydration and treatment, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["cholera_waterborne_rehydration_misconception"],
     }
@@ -862,7 +862,7 @@ def arch_17_antibiotic_treatment_discovery_penicillin_and_mechanism(rng: random.
         "hints": {
             "tier_1": "What famous antibiotic was discovered from Penicillium mould by Alexander Fleming?",
             "tier_2": "It was penicillin, which destroys bacterial cell walls.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for antibiotic treatment discovery penicillin and mechanism, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["penicillin_discovery_mechanism_misconception"],
     }
@@ -913,7 +913,7 @@ def arch_18_antibiotic_resistance_evolution_and_superbugs(rng: random.Random) ->
         "hints": {
             "tier_1": "What happens when patients stop taking their antibiotic pills as soon as they feel better?",
             "tier_2": "Resistant bacteria survive, multiply, and spread.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for antibiotic resistance evolution and superbugs, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["antibiotic_resistance_misuse_misconception"],
     }
@@ -931,9 +931,9 @@ def arch_19_kingdom_protista_eukaryotic_diversity_overview(rng: random.Random) -
     )
     options = [
         correct,
-        "They are all acellular nanoparticles containing only radioactive uranium.",
-        "They are all prokaryotes lacking any cellular chromosomes or nucleic acids.",
-        "They are all multicellular mammals with warm blood and mammary glands.",
+        "They are all acellular nanoparticles containing only crystalline protein coats and uranium.",
+        "They are all prokaryotic bacteria lacking any cellular chromosomes or nucleic acids.",
+        "They are all multicellular vertebrates with warm blood, specialized tissues, and mammary glands.",
     ]
     rng.shuffle(options)
     sol = (
@@ -958,7 +958,7 @@ def arch_19_kingdom_protista_eukaryotic_diversity_overview(rng: random.Random) -
         "hints": {
             "tier_1": "Are protists prokaryotes (like bacteria) or eukaryotes (with a nucleus)?",
             "tier_2": "Protists are simple eukaryotic organisms.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for kingdom protista eukaryotic diversity overview, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["protista_eukaryote_definition_misconception"],
     }
@@ -982,9 +982,9 @@ def arch_20_plant_like_protists_algae_photosynthesis_and_ecological_role(rng: ra
     )
     options = [
         correct,
-        "They hunt small fish using venomous claws to suck out their blood.",
-        "They turn ocean water into solid granite stone to build coral reefs.",
-        "They absorb all dissolved oxygen to freeze the ocean floor solid.",
+        "They hunt small aquatic fish using venomous pseudopodia to consume their blood and tissue.",
+        "They convert liquid ocean water into solid granite rock to construct coral reefs.",
+        "They absorb all dissolved oxygen in water to freeze the ocean floor solid.",
     ]
     rng.shuffle(options)
     sol = (
@@ -1009,7 +1009,7 @@ def arch_20_plant_like_protists_algae_photosynthesis_and_ecological_role(rng: ra
         "hints": {
             "tier_1": "Do algae make food by photosynthesis?",
             "tier_2": "Algae are primary producers that generate food and oxygen in aquatic ecosystems.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for plant like protists algae photosynthesis and ecological role, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["algae_ecological_role_misconception"],
     }
@@ -1056,7 +1056,7 @@ def arch_21_animal_like_protists_protozoa_amoeba_and_paramecium_locomotion(rng: 
         "hints": {
             "tier_1": f"Is {organism.split()[0]} a single-celled eukaryote or a bacterium?",
             "tier_2": "It is a single-celled eukaryotic protozoan.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for animal like protists protozoa amoeba and paramecium locomotion, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["protozoa_locomotion_classification_misconception"],
     }
@@ -1127,7 +1127,7 @@ def arch_22_malaria_plasmodium_life_cycle_and_anopheles_mosquito_vector(rng: ran
         "hints": {
             "tier_1": "Is the mosquito the disease organism itself or the carrier vector?",
             "tier_2": "The pathogen is Plasmodium (a protist); the vector is the female Anopheles mosquito.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for malaria plasmodium life cycle and anopheles mosquito vector, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["malaria_pathogen_vs_vector_misconception"],
     }
@@ -1146,9 +1146,9 @@ def arch_23_malaria_symptoms_prevention_bednets_and_treatment(rng: random.Random
     )
     options = [
         correct,
-        "Drinking 10 litres of unboiled river water every hour to wash out mosquitoes.",
-        "Taking heavy courses of antibacterial penicillin pills every night.",
-        "Wearing bright yellow clothing to blind mosquitoes with reflective glare.",
+        "Drinking 10 litres of unboiled river water every hour to flush mosquitoes out of the bloodstream.",
+        "Taking heavy daily courses of antibacterial penicillin pills to kill viral mosquito larvae.",
+        "Wearing bright yellow clothing outdoors to blind mosquitoes with reflective solar glare.",
     ]
     rng.shuffle(options)
     sol = (
@@ -1174,7 +1174,7 @@ def arch_23_malaria_symptoms_prevention_bednets_and_treatment(rng: random.Random
         "hints": {
             "tier_1": "How do you stop mosquitoes from biting you while you sleep?",
             "tier_2": "Insecticide-treated bed nets, repellents, and antimalarial medication.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for malaria symptoms prevention bednets and treatment, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["malaria_prevention_strategy_misconception"],
     }
@@ -1198,9 +1198,9 @@ def arch_24_kingdom_fungi_eukaryotic_saprophytes_chitin_cell_walls(rng: random.R
     )
     options = [
         correct,
-        "Fungi are non-living minerals made of pure silica and volcanic glass.",
-        "Fungi are animals that possess eyes, legs, and a beating heart.",
-        "Fungi produce radioactive energy that dissolves all nearby plant cells.",
+        "Fungi are non-living mineral crystals composed of pure silica and volcanic glass.",
+        "Fungi are multicellular animals that possess eyes, jointed legs, and a beating heart.",
+        "Fungi release radioactive energy that dissolves all nearby photosynthetic plant cells.",
     ]
     rng.shuffle(options)
     sol = (
@@ -1225,7 +1225,7 @@ def arch_24_kingdom_fungi_eukaryotic_saprophytes_chitin_cell_walls(rng: random.R
         "hints": {
             "tier_1": "Do mushrooms have green chlorophyll to make food from sunlight?",
             "tier_2": "Fungi cannot photosynthesise (heterotrophs) and have chitin cell walls.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for kingdom fungi eukaryotic saprophytes chitin cell walls, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["fungi_vs_plant_distinction_misconception"],
     }
@@ -1274,7 +1274,7 @@ def arch_25_fungal_morphology_hyphae_mycelium_and_spore_reproduction(rng: random
         "hints": {
             "tier_1": f"Think about whether {target_part} is a single thread, a whole network, or a spore capsule.",
             "tier_2": f"{target_part.capitalize()} is {function}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for fungal morphology hyphae mycelium and spore reproduction, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["fungal_morphology_hyphae_mycelium_misconception"],
     }

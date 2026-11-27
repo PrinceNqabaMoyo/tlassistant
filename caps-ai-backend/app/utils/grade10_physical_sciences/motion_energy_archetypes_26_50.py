@@ -226,7 +226,7 @@ def build_28_ticker_timer_tape_analysis_acceleration(r: random.Random) -> Dict[s
     hints = {
         "tier_1": "Find velocities v1 and v2 for each interval, then use a = (v2 - v1) / dt.",
         "tier_2": f"dt = {n_dot} * 0.02s = {_fmt(dt)}s. v1 = {_fmt(dx1_m)}/{_fmt(dt)}; v2 = {_fmt(dx2_m)}/{_fmt(dt)}.",
-        "tier_3": ans,
+        "tier_3": "Compute a = (v2 - v1) / dt and express the acceleration in m*s^-2.",
     }
     return _make_q(r, "28_ticker_timer_tape_analysis_acceleration", 28, prompt, ans, sol, 5, ["divided_by_total_time_instead_of_interval_time"], rubric, hints)
 
@@ -300,7 +300,7 @@ def build_30_vertical_motion_projected_downwards_from_height(r: random.Random) -
     hints = {
         "tier_1": "Use vf^2 = vi^2 + 2*g*dy when time is not given.",
         "tier_2": f"vf = sqrt({vi}^2 + 2 * 9.8 * {h}).",
-        "tier_3": ans,
+        "tier_3": "Take the square root of the sum and express final speed in m*s^-1.",
     }
     return _make_q(r, "30_vertical_motion_projected_downwards_from_height", 30, prompt, ans, sol, 3, ["assumed_vi_is_zero_when_thrown"], rubric, hints)
 
@@ -370,7 +370,7 @@ def build_32_gravitational_potential_energy_direct_calculation(r: random.Random)
     hints = {
         "tier_1": "Ep = m * g * h.",
         "tier_2": f"Ep = {mass} * 9.8 * {_fmt(height)}.",
-        "tier_3": ans,
+        "tier_3": "Multiply m * g * h and express gravitational potential energy in Joules (J).",
     }
     return _make_q(r, "32_gravitational_potential_energy_direct_calculation", 32, prompt, ans, sol, 3, ["forgot_gravity_constant_in_potential_energy"], rubric, hints)
 
@@ -403,7 +403,7 @@ def build_33_gravitational_potential_energy_solve_for_height_or_mass(r: random.R
     hints = {
         "tier_1": "h = Ep / (m * g).",
         "tier_2": f"h = {_fmt(ep)} / ({_fmt(mass)} * 9.8).",
-        "tier_3": ans,
+        "tier_3": "Divide Ep by (m * g) and express the height in metres (m).",
     }
     return _make_q(r, "33_gravitational_potential_energy_solve_for_height_or_mass", 33, prompt, ans, sol, 3, ["inverted_formula_for_height"], rubric, hints)
 
@@ -436,7 +436,7 @@ def build_34_kinetic_energy_direct_calculation(r: random.Random) -> Dict[str, An
     hints = {
         "tier_1": "Ek = 0.5 * m * v^2. Remember to square the velocity.",
         "tier_2": f"Ek = 0.5 * {mass} * {_fmt(v)}^2 = 0.5 * {mass} * {v**2}.",
-        "tier_3": ans,
+        "tier_3": "Evaluate 0.5 * m * v^2 and express the kinetic energy in Joules (J).",
     }
     return _make_q(r, "34_kinetic_energy_direct_calculation", 34, prompt, ans, sol, 3, ["forgot_squaring_velocity_in_ek"], rubric, hints)
 
@@ -470,7 +470,7 @@ def build_35_kinetic_energy_solve_for_velocity(r: random.Random) -> Dict[str, An
     hints = {
         "tier_1": "v = sqrt(2 * Ek / m).",
         "tier_2": f"v^2 = 2 * {_fmt(ek)} / {_fmt(mass)} = {v**2}. Take the square root.",
-        "tier_3": ans,
+        "tier_3": "Evaluate sqrt(2 * Ek / m) and express the speed in m*s^-1.",
     }
     return _make_q(r, "35_kinetic_energy_solve_for_velocity", 35, prompt, ans, sol, 3, ["forgot_square_root_in_v_from_ek"], rubric, hints)
 
@@ -502,8 +502,8 @@ def build_36_kinetic_energy_solve_for_mass(r: random.Random) -> Dict[str, Any]:
     ]
     hints = {
         "tier_1": "m = 2 * Ek / v^2.",
-        "tier_2": f"m = 2 * {_fmt(ek)} / ({_fmt(v)})^2 = {_fmt(mass)} kg.",
-        "tier_3": ans,
+        "tier_2": f"Substitute Ek = {_fmt(ek)} J and v = {_fmt(v)} m/s into m = 2 * Ek / v^2.",
+        "tier_3": "Evaluate (2 * Ek) / v^2 and express the object's mass in kilograms (kg).",
     }
     return _make_q(r, "36_kinetic_energy_solve_for_mass", 36, prompt, ans, sol, 3, ["forgot_factor_of_two_when_rearranging_for_mass"], rubric, hints)
 
@@ -587,7 +587,7 @@ def build_38_conservation_mechanical_energy_free_fall_impact_speed(r: random.Ran
     hints = {
         "tier_1": "At top, Ep = mgh and Ek = 0. At bottom, Ep = 0 and Ek = 0.5*m*v^2.",
         "tier_2": f"v = sqrt(2 * g * h) = sqrt(2 * 9.8 * {h}).",
-        "tier_3": ans,
+        "tier_3": "Evaluate sqrt(2 * 9.8 * h) and express the impact speed in m*s^-1.",
     }
     return _make_q(r, "38_conservation_mechanical_energy_free_fall_impact_speed", 38, prompt, ans, sol, 5, ["thought_heavier_objects_fall_faster"], rubric, hints)
 
@@ -673,7 +673,7 @@ def build_40_conservation_mechanical_energy_frictionless_inclined_slope(r: rando
     hints = {
         "tier_1": "Only vertical height h matters for gravitational potential energy, not the length of the slope.",
         "tier_2": f"v = sqrt(2 * 9.8 * {h}).",
-        "tier_3": ans,
+        "tier_3": "Take the square root of 2 * 9.8 * h and express the speed in m*s^-1.",
     }
     spec = {"kind": "inline_svg", "svg": svg, "diagram_role": "context"}
     return _make_q(r, "40_conservation_mechanical_energy_frictionless_inclined_slope", 40, prompt, ans, sol, 4, ["used_slope_length_instead_of_vertical_height_in_mgh"], rubric, hints, spec)
@@ -728,7 +728,7 @@ def build_41_conservation_mechanical_energy_roller_coaster_track(r: random.Rando
     hints = {
         "tier_1": "v2^2 = v1^2 + 2*g*(h1 - h2).",
         "tier_2": f"v2 = sqrt({v1}^2 + 2 * 9.8 * ({h1} - {h2})).",
-        "tier_3": ans,
+        "tier_3": "Evaluate the square root and express the speed at the second hill in m*s^-1.",
     }
     spec = {"kind": "inline_svg", "svg": svg, "diagram_role": "context"}
     return _make_q(r, "41_conservation_mechanical_energy_roller_coaster_track", 41, prompt, ans, sol, 4, ["ignored_initial_kinetic_energy_at_point_a"], rubric, hints, spec)
@@ -783,7 +783,7 @@ def build_42_conservation_mechanical_energy_pendulum_bob_lowest_point(r: random.
     hints = {
         "tier_1": "All Ep at the release height converts into Ek at the lowest point.",
         "tier_2": f"v = sqrt(2 * 9.8 * {h_release}).",
-        "tier_3": ans,
+        "tier_3": "Take the square root of 2 * 9.8 * h_release and express speed in m*s^-1.",
     }
     spec = {"kind": "inline_svg", "svg": svg, "diagram_role": "context"}
     return _make_q(r, "42_conservation_mechanical_energy_pendulum_bob_lowest_point", 42, prompt, ans, sol, 4, ["assumed_tension_does_work_on_pendulum"], rubric, hints, spec)
@@ -824,7 +824,7 @@ def build_43_conservation_mechanical_energy_speed_at_intermediate_height(r: rand
     hints = {
         "tier_1": "The lost potential energy mg(h_top - h_inter) converts into kinetic energy 0.5*m*v^2.",
         "tier_2": f"v = sqrt(2 * 9.8 * ({h_top} - {h_inter})).",
-        "tier_3": ans,
+        "tier_3": "Take the square root of 2 * 9.8 * (h_top - h_inter) and express speed in m*s^-1.",
     }
     return _make_q(r, "43_conservation_mechanical_energy_speed_at_intermediate_height", 43, prompt, ans, sol, 4, ["used_h_inter_instead_of_h_drop"], rubric, hints)
 

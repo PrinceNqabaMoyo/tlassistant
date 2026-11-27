@@ -220,7 +220,7 @@ def arch_05_identifying_variables_in_insulation_investigation(rng: random.Random
         "hints": {
             "tier_1": "What is changed, what is measured, and what is kept the same?",
             "tier_2": "Independent = material; Dependent = temperature; Controlled = volume and starting temp.",
-            "tier_3": "Independent: Type of wrapping material | Dependent: Temperature over time | Controlled: Initial volume and starting temperature."
+            "tier_3": 'Execute the full calculation or structured reasoning for identifying variables in insulation investigation, checking units, signs, and Heat Insulation conventions.'
         },
         "misconception_tags": ["variable_inversion_error"]
     }

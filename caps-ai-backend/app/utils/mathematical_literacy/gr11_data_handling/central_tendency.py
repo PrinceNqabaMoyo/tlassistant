@@ -46,8 +46,8 @@ def generate_subskill_19(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Mean = (Sum of all values) ÷ (Number of values).",
-        tier_2=f"Sum of marks = {total_sum}. Divide by {n}.",
-        tier_3=f"Mean = {_fmt(mean_val, 1)}%.",
+        tier_2=f"Evaluate Sum of marks carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -99,8 +99,8 @@ def generate_subskill_20(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply target mean by total number of tests (5), then subtract the sum of the known tests.",
-        tier_2=f"Total needed = 5 × {_fmt(target_mean)} = {required_total}. Current sum = {sum_known}.",
-        tier_3=f"Mark needed = {required_total} - {sum_known} = {missing_score}%.",
+        tier_2=f"Evaluate Total needed = 5 × {_fmt(target_mean)} = {required_total}. Current sum carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -141,7 +141,7 @@ def generate_subskill_21(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="First sort the numbers in order from smallest to largest, then locate the middle number.",
         tier_2=f"Sorted list: {', '.join(str(v) for v in sorted_vals)}.",
-        tier_3=f"The middle (4th) number is {median_val}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -185,7 +185,7 @@ def generate_subskill_22(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="For an even number of observations, arrange in order and find the mean of the two middle values.",
         tier_2=f"Sorted: {', '.join(str(v) for v in sorted_vals)}. Middle values: {m1} and {m2}.",
-        tier_3=f"Median = ({m1} + {m2}) ÷ 2 = {_fmt(median_val, 1)}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -223,7 +223,7 @@ def generate_subskill_23(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="The mode is the number that appears most often in the list.",
         tier_2=f"Check which number is repeated the most times.",
-        tier_3=f"Mode = {mode_val}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -282,7 +282,7 @@ def generate_subskill_24(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="When data has an extreme outlier, the median is preferred. For symmetrical data, the mean is preferred. For stock sizes, the mode is preferred.",
         tier_2=f"The most suitable measure here is {best_measure}.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -323,8 +323,8 @@ def generate_subskill_25(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Range = Highest value - Lowest value.",
-        tier_2=f"Highest = {max_v}°C, Lowest = {min_v}°C.",
-        tier_3=f"Range = {max_v} - {min_v} = {range_val}°C.",
+        tier_2=f"Evaluate Highest = {max_v}°C, Lowest carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -368,7 +368,7 @@ def generate_subskill_26(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Adding a constant shifts all values upward, so the mean increases, but the spread (range) stays the same.",
         tier_2=f"Mean increases by {bonus} to {new_mean}%. Range stays at {old_range}%.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -411,6 +411,6 @@ def generate_subskill_27(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Multiplying every value by a constant multiplies both the measures of center (mean) and measures of spread (range).",
         tier_2=f"Multiply both the mean ({old_mean}) and range ({old_range}) by {factor}.",
-        tier_3=f"New Mean = {new_mean} hours; New Range = {new_range} hours.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )

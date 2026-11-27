@@ -1,242 +1,154 @@
-"""Grade 10 Business Studies - Term 3 - Topic 13: Business opportunities and
-related factors.
+"""Grade 10 Business Studies Term 2/3 Topic 9: Business Opportunities & Related Factors.
+Central 50-Archetype Dispatcher & Generator Module.
 
-Deterministic generator (no LLM). Content hand-authored from CAPS notes and
-activities. Subskills: concepts (mcq), discussion (typed), mixed.
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
 """
+
 from __future__ import annotations
 
-from typing import Any, Callable, Dict, List
+import random
+from typing import Any, Callable, Dict, List, Optional
 
-from .._bs_common import build_generate, make_mcq, make_typed
+from app.utils.grade10_business_studies.term_3.business_opportunities_archetypes_01_25 import (
+    BUILDERS_01_25,
+    SUBSKILLS_01_25,
+)
+from app.utils.grade10_business_studies.term_3.business_opportunities_archetypes_26_50 import (
+    BUILDERS_26_50,
+    SUBSKILLS_26_50,
+)
+from app.utils.grade10_business_studies.term_3.business_opportunities_legacy_generator import (
+    generate as generate_legacy,
+)
 
-PREFIX = "g10bs_bizopp"
-VAID = "business_opportunities"
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
 
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+ARCHETYPE_BUILDERS.update(BUILDERS_01_25)
+ARCHETYPE_BUILDERS.update(BUILDERS_26_50)
 
-def _concepts(r) -> List[Callable[[], Dict[str, Any]]]:
-    return [
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="An idea for a person to start a business so they can generate an income is a …",
-            options=["business opportunity", "research protocol", "SWOT analysis", "questionnaire"],
-            correct_index=0,
-            explanation="A business opportunity is an idea for starting a business to generate income.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A strategic planning technique used to find strengths, weaknesses, opportunities and threats is a …",
-            options=["SWOT analysis", "Force Field Analysis", "research protocol", "mind map"],
-            correct_index=0,
-            explanation="A SWOT analysis identifies strengths, weaknesses, opportunities and threats.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="In a SWOT analysis, Strengths and Weaknesses relate to … factors.",
-            options=["internal", "external", "political", "global"],
-            correct_index=0,
-            explanation="Strengths and weaknesses are internal factors under the control of the business.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="In a SWOT analysis, Opportunities and Threats relate to … factors.",
-            options=["internal", "external", "financial", "personal"],
-            correct_index=1,
-            explanation="Opportunities and threats are external factors over which the business has little or no control.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A research instrument consisting of a set of questions to collect information from a respondent is a …",
-            options=["questionnaire", "SWOT analysis", "protocol", "prospectus"],
-            correct_index=0,
-            explanation="A questionnaire is a research instrument made up of a set of questions for respondents.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A person who takes part in research is called a …",
-            options=["respondent", "director", "supplier", "shareholder"],
-            correct_index=0,
-            explanation="A respondent is a person who takes part in research.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="The systematic gathering, recording and analysing of data about marketing of goods and services is …",
-            options=["market research", "auditing", "budgeting", "SWOT analysis"],
-            correct_index=0,
-            explanation="Market research is the systematic gathering, recording and analysing of marketing data.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Market research conducted by a person within the company is … market research.",
-            options=["internal", "external", "primary", "secondary"],
-            correct_index=0,
-            explanation="Internal market research is usually conducted by a person within the company.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Market research conducted by an outside specialist is … market research.",
-            options=["internal", "external", "informal", "casual"],
-            correct_index=1,
-            explanation="External market research is usually conducted by an outside specialist.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A plan with detailed guidelines that explain the rules of the research is a research …",
-            options=["protocol", "instrument", "sample", "respondent"],
-            correct_index=0,
-            explanation="A research protocol is a plan with detailed guidelines explaining the rules of the research.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Which is an advantage of internal market research?",
-            options=["Lower research costs", "Zero bias", "Niche expertise", "Objective results"],
-            correct_index=0,
-            explanation="Internal market research has lower research costs and a high response rate.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Which is an advantage of external market research?",
-            options=["Lower costs", "Zero bias / objective results", "High response rate", "Shared internal information"],
-            correct_index=1,
-            explanation="External market research offers zero bias and objective results from specialists.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Something that is feasible, logical or sensible is described as …",
-            options=["viable", "ethical", "internal", "confidential"],
-            correct_index=0,
-            explanation="Viable means something that is feasible, logical or sensible.",
-            visual_aid_key=VAID,
-        ),
-    ]
+BUILDERS = ARCHETYPE_BUILDERS
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
 
 
-def _discussion(r) -> List[Callable[[], Dict[str, Any]]]:
-    return [
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Elaborate on the meaning of a business opportunity. (4)",
-            marking_points=[
-                "An idea for a person to start a business so they can generate an income.",
-                "A chance to improve current operations and contribute to greater profitability.",
-                "Entrepreneurs constantly look for new business opportunities to remain competitive.",
-                "Often arises when there is a gap in the market.",
-            ],
-            sample_answer="A business opportunity is an idea for a person to start a business to generate income. It is a chance to improve current operations and increase profitability, often arising when there is a gap in the market. Entrepreneurs constantly look for new opportunities to stay competitive.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Explain the importance of assessing needs and desires in identifying a business opportunity. (4)",
-            marking_points=[
-                "Needs and desires are the keys to successful business opportunities.",
-                "Success depends on awareness and fulfilment of the target market's needs.",
-                "Every need and desire is a possible business opportunity / guaranteed market.",
-                "Businesses can create a desire through well-designed advertising and marketing.",
-            ],
-            sample_answer="Assessing needs and desires is important because they are the keys to successful business opportunities. Success depends on being aware of and fulfilling the target market's needs, every unmet need is a guaranteed market, and businesses can create desire through well-designed advertising and marketing campaigns.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Explain the importance of market research for a business. (6)",
-            marking_points=[
-                "Assesses the needs and desires of customers.",
-                "Provides information about industry trends and competitors' actions.",
-                "Helps develop and enhance the product.",
-                "Minimises risks and identifies gaps in customer expectations.",
-            ],
-            sample_answer="Market research assesses customers' needs and desires, gives information about industry trends and competitors, helps develop and enhance the product, minimises risks and identifies gaps in customer expectations, and keeps the business informed about constantly changing tastes and behaviours.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Outline the differences between internal and external market research. (4)",
-            marking_points=[
-                "Internal is conducted by a person within the company; external by an outside specialist.",
-                "Internal uses company resources and focuses on factors within the business.",
-                "External obtains feedback from customers, potential customers and suppliers.",
-                "External focuses on the interaction between the business and the customers.",
-            ],
-            sample_answer="Internal market research is conducted by a person within the company, using company resources and focusing on factors within the business. External market research is conducted by an outside specialist, obtaining feedback from customers and suppliers and focusing on the interaction between the business and its customers.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss the advantages and disadvantages of internal market research. (6)",
-            marking_points=[
-                "Advantages: lower research costs and shared information across the company.",
-                "Advantages: high response rate and good insight into competitors' positions.",
-                "Disadvantages: lack of anonymity.",
-                "Disadvantages: not as formalised as external market research.",
-            ],
-            sample_answer="Internal market research has lower research costs, shares information across the company, has a high response rate and gives insight into competitors. However, it has disadvantages such as a lack of anonymity and being less formalised than external market research.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Outline the protocol/ethical issues to be adhered to when conducting research. (6)",
-            marking_points=[
-                "Research must be conducted with the willing cooperation of participants.",
-                "Research within an organisation must be approved/obtain clearance first.",
-                "The researcher should not try to influence participants' opinions.",
-                "Information must be kept confidential and findings must be accurate and not misleading.",
-            ],
-            sample_answer="When conducting research, it must be done with the willing cooperation of participants, be approved if conducted within an organisation, and the researcher must not influence participants' opinions. Consent should be obtained, information kept confidential, and findings reported accurately without being misleading; research may not disadvantage, exploit or be inhumane to anyone.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Explain the SWOT analysis as a tool to determine a viable business venture. (6)",
-            marking_points=[
-                "SWOT stands for Strengths, Weaknesses, Opportunities and Threats.",
-                "Strengths and weaknesses are internal factors under the business's control.",
-                "Opportunities and threats are external factors with little or no control.",
-                "The goal is to enhance strengths, reduce weaknesses, expand opportunities and avoid threats.",
-            ],
-            sample_answer="A SWOT analysis summarises data into Strengths, Weaknesses, Opportunities and Threats. Strengths and weaknesses are internal factors under the business's control, while opportunities and threats are external factors with little or no control. The goal is to enhance strengths, reduce weaknesses, expand opportunities and avoid threats to determine a viable venture.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="List the requirements of a good questionnaire / research instrument. (4)",
-            marking_points=[
-                "States the goal of the research.",
-                "Uses clear, simple and unambiguous questions.",
-                "Is short and takes little time to complete.",
-                "Starts in a friendly, non-intimidating way and respects the respondent.",
-            ],
-            sample_answer="A good questionnaire states the goal of the research, uses clear and unambiguous questions, is short and quick to complete, and starts in a friendly, non-intimidating way that respects the respondent.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _pools(r):
-    return {
-        "concepts": _concepts(r),
-        "discussion": _discussion(r),
-    }
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-generate_business_opportunities = build_generate(_pools)
+def generate(seed: Optional[int] = None, subskill_id: Optional[str] = None, **kwargs: Any) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 10 Business Opportunities.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        **kwargs: Optional legacy parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    # Legacy subskill parameter forwarding
+    subskill = subskill_id or kwargs.get("subskill")
+    if subskill and subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
+
+
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}. Must be one of {len(ALL_SUBSKILLS)} archetypes.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a question variant for a specific subskill (test suite alias)."""
+    return generate_single_archetype(subskill_id, seed)
+
+
+def generate_batch(subskill_id: str, count: int = 5, start_seed: int = 100) -> List[Dict[str, Any]]:
+    """Generates a batch of distinct variants for a given subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}")
+    return [ARCHETYPE_BUILDERS[subskill_id](start_seed + i) for i in range(count)]
+
+
+def generate_questions(
+    seed: Optional[int] = None,
+    count: int = 1,
+    subskill: Optional[str] = None,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    """Multi-item generator adapter."""
+    if seed is None:
+        seed = random.randint(100, 999_999)
+    rng = random.Random(seed)
+    questions = []
+    for _ in range(count):
+        s = rng.randint(1, 1_000_000)
+        questions.append(generate(seed=s, subskill_id=subskill, **kwargs))
+    return questions
+
+
+# Legacy alias
+generate_business_opportunities = generate
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_business_opportunities = _auto2_wrap_pedagogy(generate_business_opportunities)
+generate_questions = _auto2_wrap_pedagogy(generate_questions)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

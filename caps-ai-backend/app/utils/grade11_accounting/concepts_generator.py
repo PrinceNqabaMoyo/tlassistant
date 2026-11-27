@@ -228,7 +228,7 @@ def generate_questions(
             },
             guidelines=[
                 "Read each definition carefully.",
-                "Choose one term from the word bank for each row."
+                "Apply IFRS/GAAP concepts, DEAD CLIC debit/credit rules, and subsidiary ledger posting conventions."
             ]
         )
     )
@@ -288,7 +288,7 @@ def generate_questions(
             correct_map=correct_map,
             guidelines=[
                 "Read each definition carefully.",
-                "Choose one term from the word bank for each row.",
+                "Apply IFRS/GAAP concepts, DEAD CLIC debit/credit rules, and subsidiary ledger posting conventions.",
             ],
         )
     )

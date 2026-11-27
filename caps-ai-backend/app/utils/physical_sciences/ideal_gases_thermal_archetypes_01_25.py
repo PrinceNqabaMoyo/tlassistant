@@ -1605,7 +1605,7 @@ def build_25_pressure_cooker_principles(rng: random.Random) -> Dict[str, Any]:
         "   - A liquid boils when its saturated vapour pressure equals the external pressure acting upon its surface [1].\n"
         f"   - Since the sealed rigid cooker traps steam, the pressure rises to {_fmt(p_cooker)}\\text{{ kPa}}, which requires water to reach a much higher temperature (approx {_fmt(t_boil)}^\\circ\\text{{C}}) before vapour pressure equals chamber pressure [1].\n"
         "2. Faster cooking explanation [2]:\n"
-        "   - Food is cooked at a higher temperature than $100^\\circ\\text{{C}}$ [1].\n"
+        "   - Food is cooked at a higher temperature than $100^\\circ\\text{C}$ [1].\n"
         "   - Higher temperature increases the rate of heat transfer and significantly accelerates the chemical reactions of cooking [1].\n"
         "3. Safety mechanism [1]: A weighted pressure-release valve (or burst disk) that vents excess steam if pressure exceeds safe limits [1]."
     )

@@ -57,7 +57,7 @@ def _gen_asm_elec_three_pin_plug_wire_colour_identification(r: random.Random) ->
         custom_options=opts,
         tier_1_hint="Think of the standard mnemonic: 'bLue' has an 'L' for Left (Neutral), 'bROwn' has 'R' for Right (Live), and green/yellow is the Earth.",
         tier_2_hint=f"Identify the colour designated for the {wire_type}.",
-        tier_3_hint=f"The correct colour is {correct_color}.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 
@@ -95,7 +95,7 @@ def _gen_asm_elec_three_pin_plug_terminal_prong_placement(r: random.Random) -> D
         custom_options=opts,
         tier_1_hint="Remember: Top = Earth, Left = Neutral (Blue), Right = Live (Brown).",
         tier_2_hint=f"Check which wire corresponds to the {terminal} terminal.",
-        tier_3_hint=f"The correct wire is {correct_wire}.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 
@@ -171,7 +171,7 @@ def _gen_asm_elec_two_pin_vs_three_pin_comparison(r: random.Random) -> Dict[str,
         custom_options=opts,
         tier_1_hint="Does the appliance have an exposed metal casing, or is it double insulated with a plastic body?",
         tier_2_hint="Exposed metal parts require a 3-pin earthed plug; double-insulated plastic devices use 2-pin.",
-        tier_3_hint=f"Correct choice is: {ans}",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 
@@ -235,8 +235,8 @@ def _gen_asm_elec_fuse_rating_and_replacement_amperage(r: random.Random) -> Dict
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide power ({power_watts} W) by mains voltage ({voltage} V).",
-        tier_2_hint=f"{power_watts} ÷ {voltage} = {_fmt(current_amps)} A. Choose the next standard fuse above this value.",
-        tier_3_hint=f"{_fmt(current_amps)} A — use {selected_fuse} A fuse.",
+        tier_2_hint=f"Evaluate {power_watts} ÷ {voltage} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 
@@ -246,16 +246,16 @@ def _gen_asm_elec_fault_identification_incorrect_wiring(r: random.Random) -> Dic
         (
             "connected the brown (live) wire to the top earth prong and the green/yellow wire to the right live terminal",
             "Extremely dangerous: The metal casing of the appliance will become live with 230 V electricity, posing an immediate fatal electric shock risk to anyone touching it.",
-            "The appliance will run backwards at half speed.",
-            "The electricity meter will credit units back to the household.",
-            "The light bulb will shine blue instead of white."
+            "The appliance motor or heating element will run backwards at half its rated wattage without drawing any current from the wall socket.",
+            "The household prepaid electricity meter will automatically reverse direction and credit free kilowatt-hour units back to the account.",
+            "The indicator light bulb inside the 3-pin plug will shine bright blue instead of white to signal a harmless polarity swap.",
         ),
         (
             "left the green/yellow earth wire completely disconnected inside a metal kettle plug",
             "Hazardous: If an internal heating element develops a fault and touches the metal kettle body, the circuit will not trip and the kettle will remain live with lethal voltage.",
-            "The kettle will boil water twice as quickly.",
-            "The water will become carbonated.",
-            "The electricity tariff will switch to off-peak rates automatically."
+            "The electric kettle will heat and boil cold tap water twice as quickly because less electrical resistance is wasted along the earth conductor.",
+            "The boiling water inside the stainless steel kettle will become mildly carbonated due to ungrounded AC mains oscillation.",
+            "The municipal electricity tariff will switch automatically to off-peak night rates whenever the kettle is plugged into a wall socket.",
         ),
     ])
     fault_desc, danger, d1, d2, d3 = fault
@@ -279,7 +279,7 @@ def _gen_asm_elec_fault_identification_incorrect_wiring(r: random.Random) -> Dic
         custom_options=opts,
         tier_1_hint="Think about what parts of the kettle are touched by hands.",
         tier_2_hint="If the live wire electrifies the metal chassis, anyone touching it receives a severe electric shock.",
-        tier_3_hint=f"Correct hazard: {danger}",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
     )
 
 

@@ -60,7 +60,7 @@ def arch_26_mean_from_frequency_table_ungrouped(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Multiply each score by its frequency, then add the products.",
             "tier_2": f"Total points = {total_prod}, total learners = {total_f}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for mean from frequency table ungrouped, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["dividing_by_number_of_rows_instead_of_frequencies"]
     }
@@ -108,7 +108,7 @@ def arch_27_median_from_frequency_table(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Find the middle position: (15 + 1) / 2 = 8th value.",
             "tier_2": "Count through frequencies: 3 are age 10, next 5 are age 11.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for median from frequency table, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["median_of_unique_values_only"]
     }
@@ -149,7 +149,7 @@ def arch_28_mode_from_frequency_table(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Look for the shoe size with the largest frequency number.",
             "tier_2": "The largest frequency is 9, for size 5.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for mode from frequency table, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["confusing_mode_with_highest_frequency_value"]
     }
@@ -190,8 +190,8 @@ def arch_29_range_from_frequency_table(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g7_data_29",
         "hints": {
             "tier_1": "Subtract the minimum number of siblings from the maximum.",
-            "tier_2": "Range = 5 - 0.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for range from frequency table and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for range from frequency table, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["range_calculated_from_frequencies"]
     }
@@ -236,8 +236,8 @@ def arch_30_missing_frequency_given_total_count(rng: random.Random) -> Dict[str,
         "learning_objective_id": "math_g7_data_30",
         "hints": {
             "tier_1": f"Sum of known frequencies is {sum(known)}.",
-            "tier_2": f"Subtract {sum(known)} from {total}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing frequency given total count and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing frequency given total count, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["arithmetic_addition_error"]
     }
@@ -282,8 +282,8 @@ def arch_31_find_missing_value_given_mean(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g7_data_31",
         "hints": {
             "tier_1": f"Total required sum = 4 * {mean_target} = {total_target}.",
-            "tier_2": f"Subtract {sum_known} from {total_target}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for find missing value given mean and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for find missing value given mean, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["dividing_instead_of_multiplying_mean"]
     }
@@ -320,7 +320,7 @@ def arch_32_find_missing_value_given_median(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": "The middle value in an ordered set of 5 numbers is the median.",
             "tier_2": "x is the 3rd number.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for find missing value given median, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["misunderstanding_median_position"]
     }
@@ -359,8 +359,8 @@ def arch_33_find_missing_value_given_range(rng: random.Random) -> Dict[str, Any]
         "learning_objective_id": "math_g7_data_33",
         "hints": {
             "tier_1": "Add the range to the minimum value.",
-            "tier_2": f"Maximum = {min_val} + {range_val}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for find missing value given range and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for find missing value given range, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["subtracting_range_from_minimum"]
     }
@@ -439,8 +439,8 @@ def arch_35_effect_of_outlier_on_median(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g7_data_35",
         "hints": {
             "tier_1": "Find the average of the two middle values: 145 and 148.",
-            "tier_2": "(145 + 148) / 2 = 146,5.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for effect of outlier on median and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for effect of outlier on median, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["believing_median_is_distorted_by_outliers"]
     }
@@ -477,7 +477,7 @@ def arch_36_effect_of_outlier_on_mode(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Which salary appears most often?",
             "tier_2": "R15 000 appears 5 times.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for effect of outlier on mode, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["mode_confused_with_highest_value"]
     }
@@ -516,7 +516,7 @@ def arch_37_choosing_appropriate_measure_mean_vs_median_with_outlier(rng: random
         "hints": {
             "tier_1": "Notice the extreme value of R15 000 000.",
             "tier_2": "Which average is not pulled by outliers?",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for choosing appropriate measure mean vs median with outlier, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["always_preferring_mean_regardless_of_skew"]
     }
@@ -555,7 +555,7 @@ def arch_38_choosing_appropriate_measure_mode_for_shoe_size(rng: random.Random) 
         "hints": {
             "tier_1": "Which measure tells the shop owner which item is purchased most frequently?",
             "tier_2": "Mode represents the most frequent item.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for choosing appropriate measure mode for shoe size, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["recommending_mean_for_discrete_categories"]
     }
@@ -603,8 +603,8 @@ def arch_39_stem_and_leaf_find_range(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g7_data_39",
         "hints": {
             "tier_1": "Lowest score is 21, highest is 47.",
-            "tier_2": "Range = 47 - 21.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for stem and leaf find range and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for stem and leaf find range, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["subtracting_leaves_only"]
     }
@@ -649,7 +649,7 @@ def arch_40_stem_and_leaf_find_median(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "With 9 numbers, the median is the 5th value.",
             "tier_2": "Count through the leaves in row 1 and row 2.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for stem and leaf find median, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["median_calculated_on_leaves_alone"]
     }
@@ -690,8 +690,8 @@ def arch_41_stem_and_leaf_find_mode(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g7_data_41",
         "hints": {
             "tier_1": "Which digit repeats 3 times on stem 5?",
-            "tier_2": "Stem 5 and leaf 4 make 54.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for stem and leaf find mode and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for stem and leaf find mode, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["reporting_leaf_only_as_mode"]
     }
@@ -733,7 +733,7 @@ def arch_42_stem_and_leaf_find_mean(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "List the 5 numbers: 10, 12, 14, 20, 24.",
             "tier_2": "Sum = 80; Mean = 80 / 5.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for stem and leaf find mean, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["adding_leaves_without_stems"]
     }
@@ -776,8 +776,8 @@ def arch_43_grouped_data_class_intervals_frequency(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g7_data_43",
         "hints": {
             "tier_1": "Add the counts in the bottom three rows (20-29, 30-39, 40-50).",
-            "tier_2": "15 + 7 + 3 = 25.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for grouped data class intervals frequency and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for grouped data class intervals frequency, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["omitting_top_intervals"]
     }
@@ -818,7 +818,7 @@ def arch_44_grouped_data_modal_class_identification(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Identify which interval has the largest number in the frequency column.",
             "tier_2": "Highest frequency is 18 for 50 - 54.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for grouped data modal class identification, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["stating_frequency_instead_of_interval"]
     }
@@ -856,7 +856,7 @@ def arch_45_grouped_data_tally_and_counts(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Find the numbers >= 15 and <= 19.",
             "tier_2": "They are 16, 18, 19.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for grouped data tally and counts, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["boundary_inclusion_error"]
     }
@@ -897,7 +897,7 @@ def arch_46_comparing_two_data_sets_using_mean_and_range(rng: random.Random) -> 
         "hints": {
             "tier_1": "A smaller range means scores are closer together (more consistent).",
             "tier_2": "Class 7A has a range of 12 vs 28.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for comparing two data sets using mean and range, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["associating_larger_range_with_better_performance"]
     }
@@ -937,7 +937,7 @@ def arch_47_comparing_two_data_sets_using_median_and_mode(rng: random.Random) ->
         "hints": {
             "tier_1": "Compare the medians (1 vs 3).",
             "tier_2": "Team Y's typical output is 3 goals.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for comparing two data sets using median and mode, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["over_relying_on_single_isolated_high_score"]
     }

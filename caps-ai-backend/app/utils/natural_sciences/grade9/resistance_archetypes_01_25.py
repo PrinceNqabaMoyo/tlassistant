@@ -77,7 +77,7 @@ def _svg_resistor_symbols(rng: random.Random, sym_kind: str, oh_val: int, comp_l
     )
     cap_txt = f"Component {comp_label} (0–{oh_val} ohm)" if is_var else f"Component {comp_label} ({oh_val} ohm)"
     svg = (
-        f'<svg viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg">'
+        f'<svg viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect width="420" height="175" fill="#ffffff" stroke="#e2e8f0"/>'
         f'<line x1="65" y1="88" x2="{x0}" y2="88" stroke="#0f172a" stroke-width="2.5"/>'
         f'<rect x="{x0}" y="70" width="{w}" height="36" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>'
@@ -169,7 +169,7 @@ def arch_02_school_corridor_and_doorway_analogy_for_resistance(rng: random.Rando
         rng, "02", "02_school_corridor_and_doorway_analogy_for_resistance", prompt, correct, sol, 2, "short_answer",
         ["reversing_field_and_doorway_analogy_for_resistance"],
         "Compare free unimpeded movement (low resistance) vs crowded bottleneck (high resistance).",
-        match.capitalize(),
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
         correct,
     )
 
@@ -255,7 +255,7 @@ def arch_06_electrical_conductors_vs_resistors_definition_and_roles(rng: random.
         rng, "06", "06_electrical_conductors_vs_resistors_definition_and_roles", prompt, correct, sol, 2, "short_answer",
         ["thinking_resistors_are_total_insulators_like_plastic_myth"],
         "Does a resistor stop all current like rubber insulation, or control/oppose current carefully?",
-        correct,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
         correct,
     )
 
@@ -284,7 +284,7 @@ def arch_07_circuit_symbols_fixed_resistor_vs_variable_rheostat(rng: random.Rand
         rng, "07", "07_circuit_symbols_fixed_resistor_vs_variable_rheostat", prompt, correct, sol, 2, "short_answer",
         ["confusing_rheostat_symbol_with_diode_or_fuse"],
         "Look for whether a diagonal adjustment arrow slashes across the rectangle.",
-        correct,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
         correct, diagram_spec=spec,
     )
 
@@ -312,7 +312,7 @@ def arch_08_resistor_colour_band_purpose_identifying_resistance_value(rng: rando
         ["thinking_resistor_stripes_are_decorative_myth"],
         "Think about reading tiny numbers on a component smaller than a grain of rice!",
         "Standardised colour code indicating resistance value in ohms + tolerance.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for resistance, checking units, signs, and Resistance conventions.', options=options,
     )
 
 
@@ -360,7 +360,7 @@ def arch_10_current_is_not_consumed_inside_a_resistor(rng: random.Random) -> Dic
         ["resistors_consume_current_electrons_myth"],
         "Ask: Are electrons consumed like petrol, or do they stay in the closed circuit loop just dropping off energy?",
         f"Same {curr} A everywhere in series!",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for resistance, checking units, signs, and Resistance conventions.', options=options,
     )
 
 
@@ -381,8 +381,8 @@ def arch_11_ohms_law_calculating_resistance_r_equals_v_over_i(rng: random.Random
         rng, "11", "11_ohms_law_calculating_resistance_r_equals_v_over_i", prompt, correct, sol, 3, "short_answer",
         ["inverting_ohms_law_as_i_over_v_error"],
         "Ohm's Law: R = V / I.",
-        f"{_fmt_num(v_val)} / {_fmt_num(i_val)} = {r_val} ohm.",
-        correct,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
+        'Execute the full calculation or structured reasoning for resistance, checking units, signs, and Resistance conventions.',
     )
 
 
@@ -409,8 +409,8 @@ def arch_12_calculating_current_or_voltage_using_ohms_law_rearrangement(rng: ran
         rng, "12", "12_calculating_current_or_voltage_using_ohms_law_rearrangement", prompt, correct, sol, 3, "short_answer",
         ["rearranging_v_equals_i_r_algebra_error"],
         "Use the Ohm triangle: V on top, I and R on the bottom.",
-        correct,
-        correct,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
+        'Execute the full calculation or structured reasoning for resistance, checking units, signs, and Resistance conventions.',
     )
 
 
@@ -433,7 +433,7 @@ def arch_13_useful_resistance_converting_electrical_to_heat_light(rng: random.Ra
         rng, "13", "13_useful_resistance_converting_electrical_to_heat_light", prompt, correct, sol, 2, "short_answer",
         ["thinking_resistance_is_always_unwanted_waste_myth"],
         "Remember heating appliances NEED high-resistance elements to convert electricity into heat/light!",
-        correct,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
         correct,
     )
 
@@ -587,7 +587,7 @@ def arch_20_diode_one_way_current_valve_definition_and_symbol(rng: random.Random
         rng, "20", "20_diode_one_way_current_valve_definition_and_symbol", prompt, correct, sol, 2, "short_answer",
         ["thinking_diodes_allow_bidirectional_current_like_resistors_myth"],
         "Compare a diode to a one-way turnstile or heart valve!",
-        correct,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
         correct,
     )
 
@@ -681,8 +681,8 @@ def arch_24_calculating_percentage_efficiency_from_sankey_values(rng: random.Ran
         rng, "24", "24_calculating_percentage_efficiency_from_sankey_values", prompt, correct, sol, 2, "short_answer",
         ["dividing_wasted_energy_by_input_and_calling_it_efficiency"],
         "Put USEFUL output on top, TOTAL input on the bottom, multiply by 100%.",
-        f"({e_use} / {e_in}) x 100% = {eff}%.",
-        correct,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
+        'Execute the full calculation or structured reasoning for resistance, checking units, signs, and Resistance conventions.',
     )
 
 

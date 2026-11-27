@@ -130,3 +130,41 @@ def generate_question(
 
 
 generate = generate_question
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['14_variables_both_sides_with_subtraction', '29_word_problem_perimeter_square_with_algebraic_side', '31_word_problem_temperature_drop_rate', '32_two_step_with_fractional_coefficient', '33_two_step_with_fractional_coefficient_subtraction', '34_two_step_decimal_equation_addition', '35_two_step_decimal_equation_subtraction', '37_combining_like_terms_subtraction_before_solving', '38_combining_constants_before_solving', '39_bracket_expansion_both_sides', '40_visual_balance_scale_with_brackets', '41_visual_balance_scale_variables_both_sides', '42_formal_verification_lhs_rhs_tabular', '43_checking_multiple_candidate_solutions', '44_common_misconception_dividing_before_subtraction_trap', '45_common_misconception_bracket_multiplication_omission_trap', '46_common_misconception_sign_flip_transposition_trap', '48_speed_distance_time_algebraic_equation', '49_water_tank_draining_equation', '50_algebraic_equations_2_comprehensive_diagnostic_autopsy'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

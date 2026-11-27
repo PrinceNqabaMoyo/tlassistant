@@ -69,8 +69,8 @@ def _gen_map_strip_consecutive_segment_distances_sum(r: random.Random) -> Dict[s
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Add all 4 segment distances together: {d1} + {d2} + {d3} + {d4}.",
-        tier_2_hint=f"{d1} + {d2} + {d3} + {d4} = {total_km}.",
-        tier_3_hint=f"Total distance = {total_km} km.",
+        tier_2_hint=f"Evaluate {d1} + {d2} + {d3} + {d4} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -123,8 +123,8 @@ def _gen_map_strip_distance_chart_matrix_reading(r: random.Random) -> Dict[str, 
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Find the row for {city_a} and trace across to the column for {city_b}.",
-        tier_2_hint=f"Read the value at the intersection: {_fmt(dist)} km.",
-        tier_3_hint=f"Distance = {_fmt(dist)} km.",
+        tier_2_hint=f"Locate the departure city row and trace across to the destination city column.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -171,8 +171,8 @@ def _gen_map_strip_toll_plaza_tariff_aggregation(r: random.Random) -> Dict[str, 
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Add {_fmt_curr(t1_cost)} + {_fmt_curr(t2_cost)} + {_fmt_curr(t3_cost)}.",
-        tier_2_hint=f"Total = {_fmt_curr(t1_cost)} + {_fmt_curr(t2_cost)} + {_fmt_curr(t3_cost)}.",
-        tier_3_hint=f"Total toll fees = {_fmt_curr(total_toll)}.",
+        tier_2_hint="Substitute the given values into the formula and compute the result carefully.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -211,8 +211,8 @@ def _gen_map_strip_toll_plaza_tariff_aggregation(r: random.Random) -> Dict[str, 
         ans,
         s1, s2, s3, r,
         tier_1_hint="Add up all 4 toll plaza fees.",
-        tier_2_hint=f"R 63 + R 86 + R 91 + R 62 = R {_fmt(total_tolls)}.",
-        tier_3_hint=f"Total = {_fmt_curr(total_tolls)}.",
+        tier_2_hint=f"Evaluate R 63 + R 86 + R 91 + R 62 carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -256,14 +256,23 @@ def _gen_map_strip_route_choice_toll_highway_vs_alternative(r: random.Random) ->
         ],
     }
 
+    other_route = "Toll Highway" if cheaper_route != "Toll Highway" else "Alternative Route (Non-Toll)"
+    custom_opts = [
+        ans,
+        f"{other_route} is cheaper by {_fmt_curr(diff)}",
+        f"{cheaper_route} is cheaper by {_fmt_curr(round(diff + 35.0, 2))}",
+        f"{other_route} is cheaper by {_fmt_curr(round(diff + 20.0, 2))}",
+    ]
+
     return _build_question_payload(
         "map_strip_route_choice_toll_highway_vs_alternative",
         prompt,
         ans,
         s1, s2, s3, r,
+        custom_options=custom_opts,
         tier_1_hint=f"Toll route cost: ({d_toll} × {_fmt_curr(fuel_cost_per_km)}) + {_fmt_curr(toll_fee)} = {_fmt_curr(total_toll_route)}.",
-        tier_2_hint=f"Alt route cost: {d_alt} × {_fmt_curr(fuel_cost_per_km)} = {_fmt_curr(fuel_alt_route)}.",
-        tier_3_hint=f"{ans}.",
+        tier_2_hint=f"Evaluate Alt route cost: {d_alt} × {_fmt_curr(fuel_cost_per_km)} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -312,7 +321,7 @@ def _gen_map_strip_route_choice_toll_highway_vs_alternative(r: random.Random) ->
         s1, s2, s3, r,
         tier_1_hint=f"Route 1 total = {_fmt_curr(total_route_1)}. Route 2 total = {_fmt_curr(total_route_2)}.",
         tier_2_hint=f"Subtract to find savings: {_fmt_curr(total_route_1)} − {_fmt_curr(total_route_2)}.",
-        tier_3_hint=f"{ans}.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -354,8 +363,8 @@ def _gen_map_strip_safety_rest_stop_frequency(r: random.Random) -> Dict[str, Any
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide {total_km} by 200 km.",
-        tier_2_hint=f"{total_km} ÷ 200 = {_fmt(round(total_km / 200, 2))}.",
-        tier_3_hint=f"Minimum rest stops = {stops} rest stops.",
+        tier_2_hint=f"Evaluate {total_km} ÷ 200 carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -398,8 +407,8 @@ def _gen_map_strip_fuel_range_refueling_stop_planning(r: random.Random) -> Dict[
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide {tank_litres} by {_fmt(rate)}, then multiply by 100.",
-        tier_2_hint=f"Range = ({tank_litres} ÷ {_fmt(rate)}) × 100 = {max_range_km} km. Compare with 850 km.",
-        tier_3_hint=f"{ans}",
+        tier_2_hint=f"Evaluate Range = ({tank_litres} ÷ {_fmt(rate)}) × 100 carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -440,8 +449,8 @@ def _gen_map_strip_average_speed_enforcement_timing(r: random.Random) -> Dict[st
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide {distance_km} km by 120 km/h.",
-        tier_2_hint=f"({distance_km} ÷ 120) × 60 = {min_time_mins} minutes.",
-        tier_3_hint=f"Minimum time = {min_time_mins} minutes.",
+        tier_2_hint=f"Evaluate ({distance_km} ÷ 120) × 60 carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -481,8 +490,8 @@ def _gen_map_strip_intermediate_town_distance_subtraction(r: random.Random) -> D
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Subtract {part_km} km from {total_km} km.",
-        tier_2_hint=f"{total_km} − {part_km} = {rem_km}.",
-        tier_3_hint=f"Remaining distance = {rem_km} km.",
+        tier_2_hint=f"Evaluate {total_km} − {part_km} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -524,7 +533,7 @@ def _gen_map_strip_road_sign_speed_limit_and_distance(r: random.Random) -> Dict[
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Subtract the distance to {town1} ({d1} km) from the distance to {town2} ({d2} km).",
-        tier_2_hint=f"{d2} − {d1} = {dist_between} km.",
-        tier_3_hint=f"Distance = {dist_between} km.",
+        tier_2_hint=f"Evaluate {d2} − {d1} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )

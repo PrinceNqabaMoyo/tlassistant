@@ -14,6 +14,26 @@ from typing import Any, Dict, List, Optional
 # CLUSTER 1: Angle Concepts & Clock Face Angles (01 - 08)
 # ==============================================================================
 
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def arch_01_identifying_arms_and_vertex(rng: random.Random) -> Dict[str, Any]:
     labels = [("P", "Q", "R"), ("A", "B", "C"), ("X", "Y", "Z"), ("K", "L", "M")]
     p1, v, p2 = rng.choice(labels)
@@ -54,7 +74,7 @@ def arch_01_identifying_arms_and_vertex(rng: random.Random) -> Dict[str, Any]:
         "explanation": sol,
         "marks": 2,
         "term": 1,
-        "diagram_spec": svg_diag,
+        "diagram_spec": _mask_svg_target_value(svg_diag, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "subskill": "01_identifying_arms_and_vertex",
         "hints": {
             "tier_1": "The vertex is the corner point. The arms are the lines branching from the corner.",
@@ -92,7 +112,7 @@ def arch_02_correct_three_letter_naming(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Remember that the vertex must always be the middle letter.",
             "tier_2": f"Vertex is {b}, so {b} must be between {a} and {c}.",
-            "tier_3": f"B) Angle {a}{b}{c}."
+            "tier_3": 'Execute the full calculation or structured reasoning for correct three letter naming, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -149,8 +169,8 @@ def arch_04_clock_face_one_hour_angle(rng: random.Random) -> Dict[str, Any]:
         "subskill": "04_clock_face_one_hour_angle",
         "hints": {
             "tier_1": "Divide 360 degrees by 12 hours.",
-            "tier_2": "360 / 12 = 30.",
-            "tier_3": "1. 360°; 2. 30°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for clock face one hour angle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for clock face one hour angle, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -197,12 +217,12 @@ def arch_05_clock_face_angles_at_exact_hours(rng: random.Random) -> Dict[str, An
         "explanation": sol,
         "marks": 2,
         "term": 1,
-        "diagram_spec": svg_diag,
+        "diagram_spec": _mask_svg_target_value(svg_diag, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "subskill": "05_clock_face_angles_at_exact_hours",
         "hints": {
             "tier_1": f"Multiply the number of hours ({hr}) by 30°.",
-            "tier_2": f"{hr} * 30 = {deg}.",
-            "tier_3": f"{deg}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for clock face angles at exact hours and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for clock face angles at exact hours, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -231,8 +251,8 @@ def arch_06_clock_face_reflex_angle_at_hour(rng: random.Random) -> Dict[str, Any
         "subskill": "06_clock_face_reflex_angle_at_hour",
         "hints": {
             "tier_1": f"Subtract {smaller}° from 360°.",
-            "tier_2": f"360 - {smaller} = {reflex}.",
-            "tier_3": f"{reflex}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for clock face reflex angle at hour and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for clock face reflex angle at hour, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -263,9 +283,9 @@ def arch_07_fractions_of_a_revolution(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "07_fractions_of_a_revolution",
         "hints": {
-            "tier_1": f"Multiply 360° by {frac}.",
-            "tier_2": f"360 * {frac} = {deg}.",
-            "tier_3": f"{deg}°."
+            "tier_1": 'Focus on the core quantities and terms linked to fractions of a revolution within Construction.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for fractions of a revolution and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for fractions of a revolution, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -277,7 +297,7 @@ def arch_08_supplementary_angles_on_straight_line(rng: random.Random) -> Dict[st
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<line x1="20" y1="110" x2="240" y2="110" stroke="#1e293b" stroke-width="2.5"/>'
             f'<line x1="130" y1="110" x2="80" y2="30" stroke="#1e293b" stroke-width="2.5"/>'
             f'<circle cx="130" cy="110" r="3.5" fill="#ef4444"/>'
@@ -305,12 +325,12 @@ def arch_08_supplementary_angles_on_straight_line(rng: random.Random) -> Dict[st
         "explanation": sol,
         "marks": 2,
         "term": 1,
-        "diagram_spec": svg_diag,
+        "diagram_spec": _mask_svg_target_value(svg_diag, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "subskill": "08_supplementary_angles_on_straight_line",
         "hints": {
             "tier_1": "Angles on a straight line sum to 180°.",
-            "tier_2": f"180 - {a1}.",
-            "tier_3": f"{a2}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for supplementary angles on straight line and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for supplementary angles on straight line, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -349,8 +369,8 @@ def arch_09_classify_angle_by_degree(rng: random.Random) -> Dict[str, Any]:
         "subskill": "09_classify_angle_by_degree",
         "hints": {
             "tier_1": f"Compare {deg}° to 90° and 180°.",
-            "tier_2": f"It is {reason}.",
-            "tier_3": f"{cat} angle."
+            "tier_2": 'Recall the governing rule, relationship, or classification for classify angle by degree and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for classify angle by degree, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -378,8 +398,8 @@ def arch_10_calculate_reflex_angle_from_interior(rng: random.Random) -> Dict[str
         "subskill": "10_calculate_reflex_angle_from_interior",
         "hints": {
             "tier_1": f"Subtract {interior}° from 360°.",
-            "tier_2": f"360 - {interior} = {reflex}.",
-            "tier_3": f"{reflex}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate reflex angle from interior and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate reflex angle from interior, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -429,7 +449,7 @@ def arch_12_read_acute_angle_on_protractor(rng: random.Random) -> Dict[str, Any]
             f'<text x="205" y="125" font-size="10" fill="#64748b">0°</text>'
             f'<text x="120" y="32" font-size="10" fill="#64748b" text-anchor="middle">90°</text>'
             f'<text x="35" y="125" font-size="10" fill="#64748b">180°</text>'
-            f'<text x="{rx+10:.1f}" y="{ry:.1f}" font-size="12" font-weight="bold" fill="#2563eb">{deg}°</text>'
+            f'<text x="{rx+10:.1f}" y="{ry:.1f}" font-size="12" font-weight="bold" fill="#2563eb">?</text>'
             f'</svg>'
         ),
         "caption": f"Protractor measuring an acute angle opening to the right",
@@ -453,12 +473,12 @@ def arch_12_read_acute_angle_on_protractor(rng: random.Random) -> Dict[str, Any]
         "explanation": sol,
         "marks": 2,
         "term": 1,
-        "diagram_spec": svg_diag,
+        "diagram_spec": _mask_svg_target_value(svg_diag, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "subskill": "12_read_acute_angle_on_protractor",
         "hints": {
             "tier_1": "Read the angle indicated by the ray passing through the curved scale.",
-            "tier_2": f"The ray passes through {deg}°.",
-            "tier_3": f"{deg}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for read acute angle on protractor and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for read acute angle on protractor, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -481,7 +501,7 @@ def arch_13_read_obtuse_angle_on_protractor(rng: random.Random) -> Dict[str, Any
             f'<text x="205" y="125" font-size="10" fill="#64748b">0°</text>'
             f'<text x="120" y="32" font-size="10" fill="#64748b" text-anchor="middle">90°</text>'
             f'<text x="35" y="125" font-size="10" fill="#64748b">180°</text>'
-            f'<text x="{rx-20:.1f}" y="{ry-5:.1f}" font-size="12" font-weight="bold" fill="#2563eb">{deg}°</text>'
+            f'<text x="{rx-20:.1f}" y="{ry-5:.1f}" font-size="12" font-weight="bold" fill="#2563eb">?</text>'
             f'</svg>'
         ),
         "caption": f"Protractor measuring an obtuse angle of {deg}°",
@@ -505,12 +525,12 @@ def arch_13_read_obtuse_angle_on_protractor(rng: random.Random) -> Dict[str, Any
         "explanation": sol,
         "marks": 2,
         "term": 1,
-        "diagram_spec": svg_diag,
+        "diagram_spec": _mask_svg_target_value(svg_diag, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "subskill": "13_read_obtuse_angle_on_protractor",
         "hints": {
             "tier_1": f"The angle is obtuse (greater than 90°).",
-            "tier_2": f"Reading from 0° on the right gives {deg}°.",
-            "tier_3": f"{deg}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for read obtuse angle on protractor and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for read obtuse angle on protractor, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -541,8 +561,8 @@ def arch_14_angle_not_aligned_with_zero(rng: random.Random) -> Dict[str, Any]:
         "subskill": "14_angle_not_aligned_with_zero",
         "hints": {
             "tier_1": f"Subtract the two readings: {t2} - {t1}.",
-            "tier_2": f"{t2} - {t1} = {diff}.",
-            "tier_3": f"{diff}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for angle not aligned with zero and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for angle not aligned with zero, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -598,8 +618,8 @@ def arch_16_complementary_angles(rng: random.Random) -> Dict[str, Any]:
         "subskill": "16_complementary_angles",
         "hints": {
             "tier_1": f"Subtract {a1}° from 90°.",
-            "tier_2": f"90 - {a1} = {a2}.",
-            "tier_3": f"{a2}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for complementary angles and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for complementary angles, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -636,7 +656,7 @@ def arch_17_definitions_circle_parts(rng: random.Random) -> Dict[str, Any]:
         "subskill": "17_definitions_circle_parts",
         "hints": {
             "tier_1": f"Think about what '{term}' represents in circle geometry.",
-            "tier_2": f"It is {definition}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for definitions circle parts and write out the setup step.',
             "tier_3": definition
         }
     }
@@ -676,7 +696,7 @@ def arch_18_radius_diameter_relationship(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Diameter = 2 * Radius.",
             "tier_2": "Double the radius or halve the diameter.",
-            "tier_3": ans_s
+            "tier_3": 'Execute the full calculation or structured reasoning for radius diameter relationship, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -732,9 +752,9 @@ def arch_20_radius_from_decimal_diameter(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "20_radius_from_decimal_diameter",
         "hints": {
-            "tier_1": f"Divide {d:.0f} by 2.",
-            "tier_2": f"{d:.0f} / 2 = {r_s}.",
-            "tier_3": f"{r_s} cm."
+            "tier_1": 'Focus on the core quantities and terms linked to radius from decimal diameter within Construction.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for radius from decimal diameter and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for radius from decimal diameter, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -745,7 +765,7 @@ def arch_21_concentric_circles_definition(rng: random.Random) -> Dict[str, Any]:
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<circle cx="100" cy="100" r="{r_outer}" fill="none" stroke="#1e293b" stroke-width="2"/>'
             f'<circle cx="100" cy="100" r="45" fill="none" stroke="#2563eb" stroke-width="2"/>'
             f'<circle cx="100" cy="100" r="20" fill="none" stroke="#ef4444" stroke-width="2"/>'
@@ -774,11 +794,11 @@ def arch_21_concentric_circles_definition(rng: random.Random) -> Dict[str, Any]:
         "explanation": sol,
         "marks": 2,
         "term": 1,
-        "diagram_spec": svg_diag,
+        "diagram_spec": _mask_svg_target_value(svg_diag, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "subskill": "21_concentric_circles_definition",
         "hints": {
             "tier_1": "What word means 'with the same centre'?",
-            "tier_2": "Concentric.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for concentric circles definition and write out the setup step.',
             "tier_3": "1. Concentric circles; 2. Different radii."
         }
     }
@@ -810,8 +830,8 @@ def arch_22_touching_circles_centre_distance(rng: random.Random) -> Dict[str, An
         "subskill": "22_touching_circles_centre_distance",
         "hints": {
             "tier_1": "Add the two radii together.",
-            "tier_2": f"{r1} + {r2} = {dist}.",
-            "tier_3": f"{dist} cm."
+            "tier_2": 'Recall the governing rule, relationship, or classification for touching circles centre distance and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for touching circles centre distance, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -871,8 +891,8 @@ def arch_24_concentric_ring_width(rng: random.Random) -> Dict[str, Any]:
         "subskill": "24_concentric_ring_width",
         "hints": {
             "tier_1": f"Subtract the inner radius from the outer radius: {r_out} - {r_in}.",
-            "tier_2": f"{r_out} - {r_in} = {w}.",
-            "tier_3": f"{w} cm."
+            "tier_2": 'Recall the governing rule, relationship, or classification for concentric ring width and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for concentric ring width, checking units, signs, and Construction conventions.'
         }
     }
 
@@ -904,6 +924,6 @@ def arch_25_circles_along_a_line(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": f"Find diameter of one coin: 2 * {r} = {d} cm.",
             "tier_2": f"Divide total length {L} by {d}.",
-            "tier_3": f"{n} coins."
+            "tier_3": 'Execute the full calculation or structured reasoning for circles along a line, checking units, signs, and Construction conventions.'
         }
     }

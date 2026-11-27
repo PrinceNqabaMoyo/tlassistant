@@ -52,7 +52,7 @@ def arch_26_emergency_fund_contingency_reserve_purpose(rng: random.Random) -> Di
         hints={
             "tier_1": "What happens if an unplanned disaster strikes mid-year and zero reserve money exists?",
             "tier_2": "A contingency reserve cushions emergencies without disrupting essential ongoing services.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["viewing_contingency_reserves_as_wasted_idle_cash"],
     )
@@ -88,7 +88,7 @@ def arch_27_japanese_2011_tsunami_supply_chain_and_reserve_lesson(rng: random.Ra
         hints={
             "tier_1": "Link the scale of the disaster cost to reserves, and factory shutdowns in Japan to SA supply/tax risk.",
             "tier_2": "Mention Emergency Fund preparedness and global supply-chain impact on domestic business/revenue.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Need for an Emergency Fund / Contingency Reserve for unexpected disasters", "marks": 1.5, "editable": True},
@@ -103,7 +103,7 @@ def arch_28_fiscal_policy_growth_tax_base_virtuous_cycle_diagram(rng: random.Ran
     infra_spend = rng.choice([450, 600, 750])
     new_jobs = rng.choice([1200, 1600, 2000])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" width="100%">'
         '<rect x="0" y="0" width="680" height="220" fill="#f8fafc" rx="10"/>'
         f'<text x="340" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Growth &amp; Tax-Base Cycle: {area}</text>'
         '<rect x="20" y="55" width="145" height="75" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>'
@@ -153,7 +153,7 @@ def arch_28_fiscal_policy_growth_tax_base_virtuous_cycle_diagram(rng: random.Ran
         hints={
             "tier_1": "Follow steps 1 -> 2 -> 3 -> 4 in the flow diagram.",
             "tier_2": "Explain jobs -> wages & shopping -> more PAYE, VAT, and business tax -> larger future budget.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Public investment stimulates SMMEs and infrastructure activity", "marks": 1, "editable": True},
@@ -201,7 +201,7 @@ def arch_29_subsidies_on_basic_goods_brown_bread_milk(rng: random.Random) -> Dic
         hints={
             "tier_1": "A subsidy lowers the price paid by the consumer.",
             "tier_2": f"Multiply the {_fmt_r(subsidy_loaf)} per-loaf saving by {loaves_month} loaves.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Subsidised loaf price = {_fmt_r(sub_price)}", "marks": 1, "editable": True},
@@ -249,7 +249,7 @@ def arch_30_public_works_epwp_job_creation_calculation(rng: random.Random) -> Di
         hints={
             "tier_1": "Multiply workers x days worked x daily wage rate.",
             "tier_2": "Give BOTH a household skills/income benefit and a community asset/retail spending benefit.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total monthly wages = {_fmt_r(total_wages)}", "marks": 2, "editable": True},
@@ -303,7 +303,7 @@ def arch_31_reducing_economic_inequality_five_mechanisms_table(rng: random.Rando
         hints={
             "tier_1": "Read the household barrier in the right column and identify the matching public programme.",
             "tier_2": "Use exact programme names supplied in the prompt.",
-            "tier_3": sample,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Matches row {i+1}: {chosen[i][0]}", "marks": 1, "editable": True}
@@ -340,7 +340,7 @@ def arch_32_school_nutrition_programme_human_capital_benefit(rng: random.Random)
         hints={
             "tier_1": "Think of how hunger affects classroom concentration today and employment opportunities 10 years later.",
             "tier_2": "Link daily nutrition -> school attendance/learning -> future employability.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["treating_school_feeding_as_unrelated_to_future_skills"],
     )
@@ -376,7 +376,7 @@ def arch_33_free_basic_water_and_electricity_poverty_alleviation(rng: random.Ran
         hints={
             "tier_1": "Consider health/study conditions inside the home AND cash left over for food.",
             "tier_2": "Give one direct utility/health benefit and one household disposable-income benefit.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Ensures health, sanitation, and safe energy/lighting access", "marks": 1.5, "editable": True},
@@ -414,7 +414,7 @@ def arch_34_progressive_vs_regressive_tax_fairness(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Notice how the tax RATE (%) rises as income rises.",
             "tier_2": "Progressive taxation matches tax burden to ability to pay.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["confusing_progressive_tax_with_flat_rate_vat"],
     )
@@ -448,7 +448,7 @@ def arch_35_tax_base_expansion_vs_increasing_tax_rates(rng: random.Random) -> Di
         hints={
             "tier_1": "Compare collecting from MORE jobs/firms against squeezing EXISTING taxpayers harder.",
             "tier_2": "Highlight broader sustainable revenue vs risk of slowing consumer spending and investment.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "More jobs/formal businesses increase total taxpayer numbers", "marks": 1.5, "editable": True},
@@ -493,7 +493,7 @@ def arch_36_debt_servicing_crowding_out_social_spending(rng: random.Random) -> D
         hints={
             "tier_1": f"Find {debt_pct}% of {_fmt_r(budget_m * 1000000)} first.",
             "tier_2": "Divide the debt interest amount by R25 000 000.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Debt interest = {_fmt_r(debt_m * 1000000)}", "marks": 2, "editable": True},
@@ -537,7 +537,7 @@ def arch_37_multi_year_budget_comparison_growth_calc(rng: random.Random) -> Dict
         hints={
             "tier_1": f"Find {pct_inc}% of R{yr1} million.",
             "tier_2": "Add the Rand increase onto the original R{yr1} million baseline.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Increase = R{increase} million", "marks": 2, "editable": True},
@@ -588,7 +588,7 @@ def arch_38_indirect_tax_household_monthly_burden_calc(rng: random.Random) -> Di
         hints={
             "tier_1": "Remember brown bread, maize meal, and milk are 0% VAT — do NOT charge 15% on them!",
             "tier_2": f"Sum: 0 + (15% of {_fmt_r(vatable_goods)}) + ({fuel_litres} x R{fuel_tax_per_l}).",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Applies 0% VAT to zero-rated basic foods", "marks": 1, "editable": True},
@@ -628,7 +628,7 @@ def arch_39_conditional_grants_to_provinces_and_municipalities(rng: random.Rando
         hints={
             "tier_1": "Notice the word 'conditional': conditions are attached to how the transfer is spent.",
             "tier_2": "Funds are ring-fenced for the national goal (clinics, schools, RDP housing) and audited.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["thinking_conditional_grants_can_be_repurposed_arbitrarily"],
     )
@@ -664,7 +664,7 @@ def arch_40_tax_evasion_vs_tax_avoidance_civic_impact(rng: random.Random) -> Dic
         hints={
             "tier_1": "One breaks tax law; the other stays inside legal deductions.",
             "tier_2": "Explain both terms clearly, then show the revenue harm to public services/borrowing.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Tax evasion defined as illegal non-disclosure/fraud", "marks": 1, "editable": True},
@@ -705,7 +705,7 @@ def arch_41_fiscal_allocation_trade_offs_opportunity_cost(rng: random.Random) ->
         hints={
             "tier_1": "Because money is limited, choosing option A forces sacrificing option B.",
             "tier_2": "Define opportunity cost using the two given projects, then link to scarce state revenue.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Defines opportunity cost as next best alternative forgone", "marks": 1.5, "editable": True},
@@ -748,7 +748,7 @@ def arch_42_emergency_drought_or_flood_reallocation_calc(rng: random.Random) -> 
         hints={
             "tier_1": "Subtract the Contingency Reserve released from total flood repair need.",
             "tier_2": "Explain why frontline health/schools take priority over discretionary admin perks.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Remaining shortfall = R{gap_m} million", "marks": 1, "editable": True},
@@ -785,7 +785,7 @@ def arch_43_rural_clinic_and_school_infrastructure_equity_budget(rng: random.Ran
         hints={
             "tier_1": "Think of how national public investment remedies historic underdevelopment.",
             "tier_2": "Targeted capital expenditure builds essential rural facilities.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["assuming_rural_regions_must_self_fund_all_capital_backlogs"],
     )
@@ -847,7 +847,7 @@ def arch_44_revenue_and_expenditure_balancing_audit_table(rng: random.Random) ->
         hints={
             "tier_1": "Sum the three inflows for Total Revenue and the three outflows for Total Expenditure.",
             "tier_2": "Deficit = Total Expenditure - Total Revenue.",
-            "tier_3": sample,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total Revenue = R{tot_rev} bn", "marks": 2, "editable": True},
@@ -872,7 +872,7 @@ def arch_45_budget_pie_share_and_percentage_comparison_diagram(rng: random.Rando
     w_bor = 520 - w_dir - w_ind
 
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 175" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 175" width="100%">'
         '<rect x="0" y="0" width="640" height="175" fill="#f8fafc" rx="10"/>'
         f'<text x="320" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Funding a R{total_spend} bn Budget: Revenue vs Borrowing Mix</text>'
         f'<rect x="60" y="55" width="{w_dir}" height="52" fill="#2563eb"/>'
@@ -909,7 +909,7 @@ def arch_45_budget_pie_share_and_percentage_comparison_diagram(rng: random.Rando
         hints={
             "tier_1": "All shares of the 100% funding bar must add up to 100%.",
             "tier_2": f"Find 100% - {pct_direct}% - {pct_indirect}%, then multiply by R{total_spend} billion.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Borrowing percentage = {pct_borrow}%", "marks": 1, "editable": True},
@@ -955,7 +955,7 @@ def arch_46_inflation_erosion_of_social_grants_and_adjustment(rng: random.Random
         hints={
             "tier_1": f"Add {inc_pct}% of {_fmt_r(old_grant)} to {_fmt_r(old_grant)}.",
             "tier_2": "Connect rising grocery prices (inflation) to protecting vulnerable pensioners' real buying power.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"New monthly grant = {_fmt_r(new_grant)}", "marks": 2, "editable": True},
@@ -995,7 +995,7 @@ def arch_47_smme_tax_compliance_and_formalisation_incentive(rng: random.Random) 
         hints={
             "tier_1": f"Think about what {biz} gains (tenders, loans) AND what SARS gains.",
             "tier_2": "Pair tender/credit access for the SMME with wider revenue for the National Budget.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Firm gains access to government tenders, bank credit, or corporate buyers", "marks": 1.5, "editable": True},
@@ -1031,7 +1031,7 @@ def arch_48_sin_tax_behavioural_shift_and_health_savings(rng: random.Random) -> 
         hints={
             "tier_1": "What happens to consumption and long-term clinic admissions when harmful products cost more?",
             "tier_2": "Discourages harmful habits -> fewer preventable illnesses in public hospitals.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["thinking_sin_taxes_never_affect_consumer_choices"],
     )
@@ -1075,7 +1075,7 @@ def arch_49_budget_misconception_error_correction_table(rng: random.Random) -> D
         hints={
             "tier_1": "Identify why each statement is wrong: direct vs indirect, fiscal dates, zero-rated staples, or emergency reserves.",
             "tier_2": "Give a concise, factual correction for each statement.",
-            "tier_3": sample,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Accurate correction row {i+1}: {chosen[i][1]}", "marks": 1, "editable": True}
@@ -1126,7 +1126,7 @@ def arch_50_comprehensive_national_budget_policy_synthesis(rng: random.Random) -
         hints={
             "tier_1": "Structure into 3 parts: Revenue/Borrowing, Inequality Redress, Growth & Tax-Base Expansion.",
             "tier_2": "Give exact tax examples + borrowing for deficit; 2 poverty tools; 2 growth/job strategies.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Direct tax, indirect tax, and deficit borrowing", "marks": 2, "editable": True},

@@ -45,7 +45,7 @@ def gen_subskill_25(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Substitute weight in kg, height in cm, and age into the equation."
     t2 = f"(10 × {weight_kg}) + (6,25 × {height_cm}) − (5 × {age}) − 161."
-    t3 = f"BMR = {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -88,7 +88,7 @@ def gen_subskill_26(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Substitute weight, height, and age into the male BMR equation."
     t2 = f"(10 × {weight_kg}) + (6,25 × {height_cm}) − (5 × {age}) + 5."
-    t3 = f"BMR = {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -121,7 +121,7 @@ def gen_subskill_27(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Look at the sign in front of the age term: it is negative (− 5 × Age)."
     t2 = "Larger age means subtracting more calories, resulting in a lower BMR."
-    t3 = f"Conclusion: {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -170,8 +170,8 @@ def gen_subskill_28(r: random.Random) -> Dict[str, Any]:
         f"1. TDEE = BMR × Multiplier = {bmr} × {_fmt(multiplier, 3)} = {correct_ans}."
     )
     t1 = "Multiply the BMR by the given activity multiplier."
-    t2 = f"{bmr} × {multiplier} = {tdee}."
-    t3 = f"TDEE = {correct_ans}."
+    t2 = f"Evaluate {bmr} × {multiplier} carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -210,8 +210,8 @@ def gen_subskill_29(r: random.Random) -> Dict[str, Any]:
         f"2. Daily caloric intake = Maintenance ({_fmt(tdee)}) − Deficit ({daily_deficit}) = {_fmt(daily_target_calories)} calories."
     )
     t1 = "Divide 3 500 by 7 to get the daily deficit, then subtract from TDEE."
-    t2 = f"3 500 ÷ 7 = 500 cal. Daily intake = {tdee} - 500 = {daily_target_calories}."
-    t3 = f"Caloric target: {correct_ans}."
+    t2 = f"Evaluate 3 500 ÷ 7 = 500 cal. Daily intake = {tdee} - 500 carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -256,8 +256,8 @@ def gen_subskill_30(r: random.Random) -> Dict[str, Any]:
         f"3. Add 49 kg: 49 + {_fmt(0.7 * (height_cm - 150), 2)} = {correct_ans}."
     )
     t1 = "Subtract 150 from height in cm, multiply the difference by 0,7, then add 49."
-    t2 = f"49 + 0,7 × ({height_cm} - 150) = 49 + {round(0.7 * (height_cm - 150), 2)}."
-    t3 = f"Ideal weight = {correct_ans}."
+    t2 = f"Evaluate 49 + 0,7 × ({height_cm} - 150) carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -295,8 +295,8 @@ def gen_subskill_31(r: random.Random) -> Dict[str, Any]:
         f"3. Add 52 kg: 52 + {_fmt(0.9 * (height_cm - 150), 2)} = {correct_ans}."
     )
     t1 = "Subtract 150 from height in cm, multiply by 0,9, then add 52."
-    t2 = f"52 + 0,9 × ({height_cm} - 150) = 52 + {round(0.9 * (height_cm - 150), 2)}."
-    t3 = f"Ideal weight = {correct_ans}."
+    t2 = f"Evaluate 52 + 0,9 × ({height_cm} - 150) carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -329,7 +329,7 @@ def gen_subskill_32(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Consider what makes people physically distinct: bone structure and muscle ratio."
     t2 = "Frame size and muscle mass are not accounted for in simple height formulas."
-    t3 = f"Key factors: {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,

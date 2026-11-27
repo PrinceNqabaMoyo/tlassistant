@@ -303,7 +303,7 @@ def _b01(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Check whether this business is registered with government and pays formal taxes.",
             "tier_2": "Registered, taxed, and regulated firms sit inside the formal sector.",
-            "tier_3": "Select 'Formal business'.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["confuses_formal_registration_with_informal_trading"],
     )
@@ -327,7 +327,7 @@ def _b02(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Notice there are no municipal trading licences, tax filings, or formal registrations.",
             "tier_2": "Micro-enterprises outside tax and business registration belong to the unregistered sector.",
-            "tier_3": "Choose 'Informal business'.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["assumes_small_formal_shops_are_informal"],
     )
@@ -357,7 +357,7 @@ def _b03(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Test each row for registration, SARS taxes, and formal regulation.",
             "tier_2": "Retail chains, dental clinics, and HACCP factories are Formal; pavement vendors, rank car washes, and unregistered home tailors are Informal.",
-            "tier_3": "Enter 'Formal Business' or 'Informal Business'.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["classifies_any_small_shop_as_informal"],
     )
@@ -378,9 +378,9 @@ def _b04(rng: random.Random) -> Dict[str, Any]:
         ["Manufacturing business", "Primary mining enterprise", "Intangible advisory firm"],
         "Trading (retail/wholesale) businesses buy finished products and sell them directly onward at a profit markup without manufacturing alterations.",
         {
-            "tier_1": "Notice {owner} buys finished goods and resells the exact same items unchanged.".format(owner=owner),
+            "tier_1": f"Notice {owner} buys finished goods and resells the exact same items unchanged.".format(owner=owner),
             "tier_2": "Distinguish buying-and-reselling from assembling goods or selling pure labour services.",
-            "tier_3": "Select 'Trading business'.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["confuses_trading_retail_with_manufacturing"],
     )
@@ -446,7 +446,7 @@ def _b06(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ask whether clients leave with physical stock from a shelf or benefit from skilled work done for them.",
             "tier_2": "Selling skills, repairs, transport, or personal care defines the third main business category.",
-            "tier_3": "Choose 'Service business'.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["confuses_plumber_or_salon_with_trading_store"],
     )
@@ -477,7 +477,7 @@ def _b07(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ignore whether the firm is large or small for a moment and look only at WHAT it sells: resold goods, made goods, or actions.",
             "tier_2": "Sweets hawker & supermarket->Trading; welder & shoe factory->Manufacturing; bank & taxi->Service.",
-            "tier_3": "Fill in Trading, Manufacturing, or Service.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["assumes_informal_firms_are_all_trading_stalls"],
     )
@@ -552,7 +552,7 @@ def _b09(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Find profit per pack first (selling price - wholesale price) or compute total sales minus total cost.",
             "tier_2": f"Multiply ({sell_p} - {buy_p}) by {packs}.",
-            "tier_3": f"Compute {_fmt_rand(rev)} - {_fmt_rand(cost)} = {_fmt_rand(profit)}.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["reports_total_sales_revenue_as_profit"],
         [
@@ -597,7 +597,7 @@ def _b10(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Compute total revenue from selling all units, and add both expense amounts together.",
             "tier_2": f"Subtract total expenses ({_fmt_rand(total_cost)}) from total sales ({_fmt_rand(sales)}).",
-            "tier_3": f"Compute {_fmt_rand(sales)} - {_fmt_rand(total_cost)} = {_fmt_rand(profit)}.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["subtracts_only_materials_and_forgets_electricity_cost"],
         [
@@ -639,7 +639,7 @@ def _b11(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Multiply the number of clients by the fee charged per client.",
             "tier_2": f"Subtract {_fmt_rand(supplies)} for supplies/transport from gross fees.",
-            "tier_3": f"Compute {_fmt_rand(income)} - {_fmt_rand(supplies)} = {_fmt_rand(net)}.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["forgets_to_subtract_transport_and_supply_costs"],
         [
@@ -714,7 +714,7 @@ def _b13(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Look for costs, taxes, and administrative paperwork burdens that informal traders avoid.",
             "tier_2": "Eliminate claims saying formal firms cannot open bank accounts or hire staff.",
-            "tier_3": "Select the option noting compliance costs, taxes, and regulatory paperwork.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["confuses_informal_barriers_with_formal_disadvantages"],
     )
@@ -835,7 +835,7 @@ def _b16(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": f"Multiply {workforce} by {inf_pct}% first, then explain why fewer formal jobs exist.",
             "tier_2": "Compute the worker count, then point to scarce formal jobs or limited capital/compliance access.",
-            "tier_3": f"State {inf_workers} workers and explain structural shortage of formal wage jobs / low barriers to informal survival trade.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["calculates_developed_city_percentage_instead"],
         [
@@ -945,7 +945,7 @@ def _b19(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Recall the four-letter national revenue agency responsible for collecting taxes across South Africa.",
             "tier_2": "Distinguish the official tax collector from trade unions or commercial banks.",
-            "tier_3": "Select 'South African Revenue Service (SARS)'.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["confuses_sars_with_cipc_or_commercial_banks"],
     )
@@ -1058,7 +1058,7 @@ def _b22(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Decide first whether the statement describes a registered or unregistered enterprise, then whether it helps or hurts the owner.",
             "tier_2": "Bank loans->Formal Advantage, high tax/paperwork->Formal Disadvantage, easy cheap start->Informal Advantage, no insurance/credit->Informal Disadvantage.",
-            "tier_3": "Use exact labels: Formal Advantage, Formal Disadvantage, Informal Advantage, Informal Disadvantage.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["confuses_informal_advantages_with_formal_advantages"],
     )
@@ -1081,7 +1081,7 @@ def _b23(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Notice floods, droughts, and earthquakes are external environmental emergencies.",
             "tier_2": "Distinguish uncontrollable environmental shocks from internal business management choices.",
-            "tier_3": "Select 'Natural disasters'.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["blames_floods_on_poor_shop_bookkeeping"],
     )

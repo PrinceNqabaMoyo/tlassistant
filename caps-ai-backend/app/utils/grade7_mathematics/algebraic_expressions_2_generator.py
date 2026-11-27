@@ -130,3 +130,41 @@ def generate_question(
 
 
 generate = generate_question
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['03_collect_like_terms_three_linear_terms', '04_collect_like_terms_with_implicit_one_coefficient', '05_collect_like_terms_resulting_in_zero', '06_collect_like_terms_with_negative_coefficients', '07_collect_like_terms_two_variables_addition', '08_collect_like_terms_two_variables_subtraction', '09_collect_like_terms_variable_and_constant', '10_collect_like_terms_multiple_variables_and_constants', '11_distributive_law_single_bracket_positive_multiplier', '12_distributive_law_single_bracket_with_subtraction', '13_distributive_law_negative_outside_multiplier', '14_distributive_law_negative_outside_with_subtraction', '15_distributive_law_variable_multiplier_x_times_x', '16_expand_and_simplify_bracket_plus_term', '17_expand_and_simplify_bracket_minus_term', '18_expand_and_simplify_term_minus_bracket', '19_expand_and_simplify_two_added_brackets', '20_expand_and_simplify_two_subtracted_brackets', '21_equivalent_expressions_verify_by_simplification', '22_equivalent_expressions_verify_by_substitution', '23_equivalent_expressions_identify_from_four_choices', '24_perimeter_of_triangle_algebraic_simplification', '25_perimeter_of_rectangle_algebraic_simplification', '30_perimeter_of_composite_l_shape_algebraic', '33_fractional_coefficients_collecting_like_terms', '34_fractional_coefficients_subtraction', '40_algebraic_word_problem_consecutive_integers', '43_algebraic_word_problem_travel_distance', '45_verify_algebraic_identity_for_multiple_values', '46_common_error_adding_unlike_terms_trap', '47_common_error_distributive_law_omission_trap', '48_common_error_sign_change_subtraction_trap', '49_nested_algebraic_simplification', '50_algebraic_expressions_2_comprehensive_diagnostic_autopsy'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

@@ -59,7 +59,7 @@ def _b26(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Link each productive input to the income word used in EMS.",
             "tier_2": "Workers earn wages, landowners receive rent, lenders earn interest, and entrepreneurs earn profit.",
-            "tier_3": "Fill in Rent, Wages / Salaries, Interest, and Profit.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["swaps_interest_and_profit_remuneration"],
     )
@@ -124,7 +124,7 @@ def _b28(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ask whether every resident in a community could afford private commercial fees for streetlights or public policing.",
             "tier_2": "Recall why tax-funded public provision guarantees universal access to essential infrastructure.",
-            "tier_3": "Select the option explaining high infrastructure costs and universal access without profit barriers.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["assumes_private_firms_provide_all_public_roads_free"],
     )
@@ -169,7 +169,7 @@ def _b29(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Apply the rule: primary survival needs come before secondary or decorative desires.",
             "tier_2": "Identify which two projects in the diagram directly protect human health and survival.",
-            "tier_3": f"Prioritise the Water Pipeline (R{water_m}m) and Clinic (R{clinic_m}m), deferring the Flag Plaza (R{monument_m}m).",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["funds_cosmetic_projects_over_water_and_clinics"],
         [
@@ -242,7 +242,7 @@ def _b31(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Match dispersed farming/village needs against dense city commuter/housing needs.",
             "tier_2": "Boreholes and irrigation suit rural settlements; commuter rail and city waste hubs suit dense metros.",
-            "tier_3": "Use exact labels: 'Rural Priority' or 'Urban Metro Priority'.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["assumes_rural_and_urban_infrastructure_priorities_are_identical"],
     )
@@ -322,7 +322,7 @@ def _b33(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Find how many tonnes were lost on each single hectare first.",
             "tier_2": f"Multiply the per-hectare drop by {hectares} hectares.",
-            "tier_3": f"Compute {hectares} x ({normal_t} - {drought_t}) = {loss_tonnes} tonnes.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["forgets_to_multiply_per_hectare_loss_by_hectares"],
         [
@@ -353,7 +353,7 @@ def _b34(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ask whether humans can regrow coal or platinum ore on a farm within a few years.",
             "tier_2": "Distinguish finite geological minerals from replenishing solar/wind flows.",
-            "tier_3": "Select 'Non-renewable natural resources'.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["thinks_coal_and_minerals_regrow_rapidly"],
     )
@@ -421,7 +421,7 @@ def _b36(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Test whether human health or safety fails without designer luxury items.",
             "tier_2": "Separate high-cost status consumption from basic survival needs.",
-            "tier_3": "Choose the statement highlighting survival without them and status/indulgence.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["rationalises_status_symbols_as_basic_needs"],
     )
@@ -455,7 +455,7 @@ def _b37(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Add all four listed Rand amounts together first.",
             "tier_2": f"Subtract {parent}'s {_fmt_rand(budget)} budget from the combined total.",
-            "tier_3": f"Compute {_fmt_rand(total_all)} - {_fmt_rand(budget)} = {_fmt_rand(shortfall)}.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["omits_one_item_when_totalling_expenses"],
         [
@@ -492,7 +492,7 @@ def _b38(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Divide basic needs spending by total monthly household income.",
             "tier_2": f"Compute ({needs_amt} / {income}) x 100.",
-            "tier_3": f"Express the fraction as a whole percentage: {pct_needs}%.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["divides_income_by_needs_instead_of_needs_by_income"],
         [
@@ -564,7 +564,7 @@ def _b40(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Think of the priority order between biological survival and social or creative hobbies.",
             "tier_2": "Foundational food, water, and shelter come first; belonging and hobbies build on top.",
-            "tier_3": "Select the option stating primary survival needs precede higher social/development needs.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["reverses_survival_and_self_actualisation_order"],
     )
@@ -609,7 +609,7 @@ def _b41(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Look for the option with both the highest survey count and genuine practical usefulness.",
             "tier_2": f"Compare {votes_repair} votes, {votes_bread} votes, and {votes_candy} votes in the diagram.",
-            "tier_3": f"Recommend Shoe & Bag Repair ({votes_repair} votes) based on peak demand and recurring household utility.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["picks_novelty_want_despite_lowest_demand"],
         [
@@ -644,7 +644,7 @@ def _b42(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ask which items must be tax-funded for all citizens, which are commercial retail, and which exist in both public and private versions.",
             "tier_2": "Policing/defence belong to Government; sportswear/salons to Private Business; schools/hospitals exist in Both.",
-            "tier_3": "Fill in Government, Private Business, and Both Government and Private.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["thinks_clinics_and_schools_are_only_private_or_only_public"],
     )
@@ -675,7 +675,7 @@ def _b43(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": f"First calculate {inc_pct}% of {_fmt_rand(old_basket)}.",
             "tier_2": "Add the Rand price increase onto the original food basket cost.",
-            "tier_3": f"Compute {_fmt_rand(old_basket)} + {_fmt_rand(extra_cost)} = {_fmt_rand(new_basket)}.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["reports_only_the_increase_not_the_new_total"],
         [
@@ -762,7 +762,7 @@ def _b45(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Add the three sector bars in R billions, then identify which sector loses R funding when R moves to Healthcare.",
             "tier_2": f"Sum R{edu_b}bn + R{health_b}bn + R{trans_b}bn and state the foregone transport value.",
-            "tier_3": f"Give R{total_b}bn total and state R{shift_b}bn foregone in Public Transport.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["assumes_government_can_spend_without_tradeoffs"],
         [
@@ -798,7 +798,7 @@ def _b46(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Think of what happens when 100 shoppers want a basket of goods and only 20 baskets arrive at market.",
             "tier_2": "Recall how scarcity affects market prices when demand exceeds supply.",
-            "tier_3": "Choose the answer explaining why prices increase.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["thinks_shortage_causes_prices_to_drop"],
     )

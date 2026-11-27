@@ -56,7 +56,7 @@ def _gen_fin_tar_elec_single_block_consumption(r: random.Random) -> Dict[str, An
     hints = {
         "tier_1": f"Since {kwh} is less than 150 kWh, all units are charged at 129,05 cents per kWh.",
         "tier_2": f"Multiply {kwh} by 129,05 cents, then divide by 100 to convert to Rands.",
-        "tier_3": f"({kwh} × 129,05) ÷ 100 = {total_rands:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_elec_single_block_consumption", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -105,7 +105,7 @@ def _gen_fin_tar_elec_two_tier_stepped_calculation(r: random.Random) -> Dict[str
     hints = {
         "tier_1": f"The first 150 kWh is charged at {_fmt_curr(rate1)}; the remaining {b2_kwh} kWh is charged at {_fmt_curr(rate2)}.",
         "tier_2": f"Calculate (150 × {rate1}) + ({b2_kwh} × {rate2}).",
-        "tier_3": f"{cost_b1:.2f} + {cost_b2:.2f} = {total_bill:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_elec_two_tier_stepped_calculation", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -160,7 +160,7 @@ def _gen_fin_tar_elec_three_tier_stepped_calculation(r: random.Random) -> Dict[s
     hints = {
         "tier_1": f"Divide the {total_kwh} kWh into: 150 kWh in Block 1, 200 kWh in Block 2, and {b3_kwh} kWh in Block 3.",
         "tier_2": f"Multiply each block by its respective rate, then sum the three amounts.",
-        "tier_3": f"{c1:.2f} + {c2:.2f} + {c3:.2f} = {total_cost:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_elec_three_tier_stepped_calculation", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -199,7 +199,7 @@ def _gen_fin_tar_elec_fixed_service_charge_plus_stepped(r: random.Random) -> Dic
     hints = {
         "tier_1": f"Multiply {kwh} kWh by {_fmt_curr(rate_per_kwh)} to get the consumption cost.",
         "tier_2": f"Add the fixed basic service fee of {_fmt_curr(fixed_charge)}.",
-        "tier_3": f"{fixed_charge:.2f} + ({kwh} × {rate_per_kwh:.2f}) = {total_bill:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_elec_fixed_service_charge_plus_stepped", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -233,7 +233,7 @@ def _gen_fin_tar_elec_cents_to_rands_conversion(r: random.Random) -> Dict[str, A
     hints = {
         "tier_1": f"Multiply {kwh} by {_fmt(rate_cents)} cents.",
         "tier_2": "Divide the cents by 100 to convert to Rands.",
-        "tier_3": f"({kwh} × {rate_cents}) ÷ 100 = {rands_total:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_elec_cents_to_rands_conversion", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -271,7 +271,7 @@ def _gen_fin_tar_elec_prepaid_electricity_token_units(r: random.Random) -> Dict[
     hints = {
         "tier_1": f"Divide the budget of {_fmt_curr(budget)} by the cost per unit ({_fmt_curr(rate_per_kwh)}).",
         "tier_2": f"Calculate: {budget} ÷ {rate_per_kwh}.",
-        "tier_3": f"{budget} ÷ {rate_per_kwh:.2f} = {kwh_units:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_elec_prepaid_electricity_token_units", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -313,7 +313,7 @@ def _gen_fin_tar_elec_seasonal_summer_vs_winter_tariff(r: random.Random) -> Dict
     hints = {
         "tier_1": f"Work out summer cost: {kwh} × {_fmt_curr(summer_rate)}.",
         "tier_2": f"Work out winter cost: {kwh} × {_fmt_curr(winter_rate)}.",
-        "tier_3": f"{winter_cost:.2f} - {summer_cost:.2f} = {diff:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_elec_seasonal_summer_vs_winter_tariff", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -360,7 +360,7 @@ def _gen_fin_tar_elec_appliance_energy_consumption_cost(r: random.Random) -> Dic
     hints = {
         "tier_1": f"First find total kWh used: {power_kw} kW × {hours_per_day} hrs × {days} days.",
         "tier_2": f"Multiply that energy ({_fmt(total_kwh)} kWh) by {_fmt_curr(tariff_rate)}.",
-        "tier_3": f"{total_kwh} × {tariff_rate:.2f} = {monthly_cost:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_elec_appliance_energy_consumption_cost", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -398,6 +398,6 @@ def _gen_fin_tar_elec_average_unit_cost_comparison(r: random.Random) -> Dict[str
     hints = {
         "tier_1": f"Divide the total bill ({_fmt_curr(total_bill)}) by the total units ({kwh} kWh).",
         "tier_2": f"Calculate: {total_bill:.2f} ÷ {kwh}.",
-        "tier_3": f"{total_bill:.2f} ÷ {kwh} = {avg_cost:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_elec_average_unit_cost_comparison", prompt, ans_str, sol, rubric, hints, 2, r=r)

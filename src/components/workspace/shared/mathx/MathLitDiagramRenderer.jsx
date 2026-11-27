@@ -27,7 +27,7 @@ export function MathLitDiagramRenderer({ spec }) {
                     </div>
                 )}
                 <div
-                    className="p-3 bg-white rounded-xl border border-slate-200 shadow-2xs overflow-auto max-w-full"
+                    className="w-full max-w-[680px] p-3 bg-white rounded-xl border border-slate-200 shadow-2xs overflow-auto flex justify-center [&>svg]:w-full [&>svg]:max-w-full [&>svg]:h-auto"
                     dangerouslySetInnerHTML={{ __html: svgString }}
                 />
             </div>

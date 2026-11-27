@@ -54,8 +54,8 @@ def generate_subskill_45(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide each carton dimension by the corresponding item dimension using whole numbers only.",
-        tier_2=f"Length: {carton_l} ÷ {item_l} = {n_l}; Width: {carton_w} ÷ {item_w} = {n_w}; Height: {carton_h} ÷ {item_h} = {n_h}.",
-        tier_3=f"Result: {correct_ans}.",
+        tier_2=f"Evaluate Length: {carton_l} ÷ {item_l} = {n_l}; Width: {carton_w} ÷ {item_w} = {n_w}; Height: {carton_h} ÷ {item_h} carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -114,7 +114,7 @@ def generate_subskill_46(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Calculate the number of boxes in each direction for both orientations, then multiply and compare.",
         tier_2=f"Orientation A gives {cnt_a} boxes; Orientation B gives {cnt_b} boxes.",
-        tier_3=f"{best_opt} packs more ({best_cnt} boxes).",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -159,7 +159,7 @@ def generate_subskill_47(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Total items = (items along length) × (items along width) × (items along height).",
         tier_2=f"Multiply {n_l} × {n_w} × {n_h}.",
-        tier_3=f"Total = {_fmt(total_packed)} boxes.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -208,8 +208,8 @@ def generate_subskill_48(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Unused Volume = Total Carton Volume - Total Volume of Packed Items.",
-        tier_2=f"Carton volume = {_fmt(carton_vol)} cm³. Packed items = {total_items} × {_fmt(item_vol)} = {_fmt(packed_vol)} cm³.",
-        tier_3=f"Difference = {_fmt(wasted_vol)} cm³.",
+        tier_2=f"Evaluate Evaluate Carton volume = {_fmt(carton_vol)} cm³. Packed items carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -247,7 +247,7 @@ def generate_subskill_49(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Space Utilization % = (Packed Volume ÷ Total Carton Volume) × 100%.",
         tier_2=f"Divide {_fmt(packed_vol)} by {_fmt(carton_vol)} and multiply by 100.",
-        tier_3=f"Efficiency = {_fmt(eff_percent, 1)}%.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -299,8 +299,8 @@ def generate_subskill_50(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Each can occupies a square footprint of (diameter × diameter) on the base.",
-        tier_2=f"Length: {carton_l} ÷ {can_diam} = {n_l}; Width: {carton_w} ÷ {can_diam} = {n_w}; Layers: {carton_h} ÷ {can_h} = {n_h}.",
-        tier_3=f"Total cans = {n_l} × {n_w} × {n_h} = {_fmt(total_cans)} cans.",
+        tier_2=f"Evaluate Length: {carton_l} ÷ {can_diam} = {n_l}; Width: {carton_w} ÷ {can_diam} = {n_w}; Layers: {carton_h} ÷ {can_h} carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -357,8 +357,8 @@ def generate_subskill_51(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Determine how many cartons fit in one layer on the 1 200 mm × 1 000 mm base, then multiply by the number of vertical layers.",
-        tier_2=f"Cartons per layer = ({pallet_l} ÷ {carton_l_mm}) × ({pallet_w} ÷ {carton_w_mm}) = {n_l} × {n_w} = {per_layer}. Layers = {max_height_mm} ÷ {carton_h_mm} = {layers}.",
-        tier_3=f"Total = {per_layer} × {layers} = {_fmt(total_pallet_cartons)} cartons.",
+        tier_2=f"Evaluate Cartons per layer = ({pallet_l} ÷ {carton_l_mm}) × ({pallet_w} ÷ {carton_w_mm}) = {n_l} × {n_w} = {per_layer}. Layers = {max_height_mm} ÷ {carton_h_mm} carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -402,7 +402,7 @@ def generate_subskill_52(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the number of cartons by the mass of each carton, then add the tare mass of the wooden pallet.",
-        tier_2=f"Cartons = {_fmt(num_cartons)} × {_fmt(mass_per_carton_kg)} = {_fmt(cartons_mass)} kg. Add {_fmt(pallet_tare_kg)} kg for the pallet.",
-        tier_3=f"Total gross mass = {_fmt(total_gross_mass)} kg.",
+        tier_2=f"Evaluate Evaluate Cartons carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )

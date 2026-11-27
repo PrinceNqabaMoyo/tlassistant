@@ -68,8 +68,8 @@ def _gen_map_compass_eight_point_direction_from_a_to_b(r: random.Random) -> Dict
         s1, s2, s3, r,
         custom_options=opts,
         tier_1_hint="Pay close attention to 'FROM' which landmark and 'TO' which landmark.",
-        tier_2_hint=f"If A is {from_origin_to_target} of B, then travelling from A to B goes {from_target_to_origin}.",
-        tier_3_hint=f"Direction: {from_target_to_origin}.",
+        tier_2_hint="Reverse the compass direction when switching the reference point from B to A.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -112,7 +112,7 @@ def _gen_map_compass_sixteen_point_intermediate_directions(r: random.Random) -> 
         custom_options=opts,
         tier_1_hint="In 16-point compass names, the nearest primary cardinal direction (N, S, E, or W) comes first.",
         tier_2_hint=f"Identify the direction located {description}.",
-        tier_3_hint=f"Direction = {correct_dir}.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -154,8 +154,8 @@ def _gen_map_compass_bearing_degrees_true_north(r: random.Random) -> Dict[str, A
         ans,
         s1, s2, s3, r,
         tier_1_hint="Bearings start at North (0°) and measure clockwise.",
-        tier_2_hint=f"North = 0°, East = 90°, South = 180°, West = 270°. {card_name} is {explanation}.",
-        tier_3_hint=f"Bearing = {deg:03d}°.",
+        tier_2_hint=f"Evaluate North = 0°, East = 90°, South = 180°, West carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -199,7 +199,7 @@ def _gen_map_compass_back_bearing_reciprocal(r: random.Random) -> Dict[str, Any]
         s1, s2, s3, r,
         tier_1_hint=f"Is {forward_bearing}° greater than or less than 180°?",
         tier_2_hint=f"{rule_desc}: {forward_bearing} {'+' if forward_bearing < 180 else '−'} 180.",
-        tier_3_hint=f"Back bearing = {back_bearing:03d}°.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -223,9 +223,9 @@ def _gen_map_grid_alphanumeric_street_guide_coordinates(r: random.Random) -> Dic
     ans = f"Locate Column '{col_letter}' along the horizontal top/bottom margin, locate Row '{row_num}' along the vertical side margin, and find the square where Column {col_letter} and Row {row_num} intersect."
     opts = [
         f"Locate Column '{col_letter}' along the horizontal top/bottom margin, locate Row '{row_num}' along the vertical side margin, and find the square where Column {col_letter} and Row {row_num} intersect.",
-        f"Multiply letter {col_letter} by number {row_num} using a scientific calculator.",
-        f"Turn to page {row_num} and measure {col_letter} centimetres from the corner.",
-        "Add 15% VAT to find the street address.",
+        f"Multiply the alphabetical position of letter {col_letter} by row number {row_num} using a scientific calculator to obtain the street number.",
+        f"Turn directly to page {row_num} of the street guide atlas and measure {col_letter} centimetres inward from the bottom-left map corner.",
+        f"Add 15% municipal VAT to the page number {row_num} and match the resulting decimal value to the street index key.",
     ]
 
     s1 = f"Explain the Cartesian-style row-and-column intersection convention used in municipal street atlas alpha-numeric grid systems."
@@ -254,7 +254,7 @@ def _gen_map_grid_alphanumeric_street_guide_coordinates(r: random.Random) -> Dic
         custom_options=opts,
         tier_1_hint="How do you read a grid coordinate like B3 on a map or chess board?",
         tier_2_hint=f"Find column {col_letter} on the horizontal margin and row {row_num} on the vertical margin.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -291,7 +291,7 @@ def _gen_map_navigational_turn_by_turn_directions(r: random.Random) -> Dict[str,
         custom_options=opts,
         tier_1_hint="North is up (0°). Turning 90° clockwise points right.",
         tier_2_hint="90° clockwise from North is East.",
-        tier_3_hint="New heading is East (E).",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -373,7 +373,7 @@ def _gen_map_gps_latitude_longitude_south_african_hemisphere(r: random.Random) -
         custom_options=opts,
         tier_1_hint="What reference line runs horizontally around the middle of the Earth? The Equator.",
         tier_2_hint="S means South of the Equator; E means East of the Greenwich Meridian.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -388,9 +388,9 @@ def _gen_map_magnetic_declination_true_vs_magnetic_north(r: random.Random) -> Di
     ans = "True North points to the geographic North Pole (the Earth's axis of rotation), whereas Magnetic North points to the Earth's shifting magnetic pole where a compass needle naturally aligns."
     opts = [
         "True North points to the geographic North Pole (the Earth's axis of rotation), whereas Magnetic North points to the Earth's shifting magnetic pole where a compass needle naturally aligns.",
-        "Magnetic North is an imaginary line invented for maritime pirate ships.",
-        "True North is only used during daylight hours.",
-        "Magnetic North points towards the nearest cellphone cellular tower.",
+        "Magnetic North is an imaginary historical navigation line invented solely for maritime shipping charts and does not correspond to Earth's magnetic field.",
+        "True North is only used for surveying during daylight hours, whereas Magnetic North is a nighttime navigation bearing calculated from southern constellations.",
+        "Magnetic North always points directly towards the nearest high-voltage electrical substation or municipal cellular communications tower.",
     ]
 
     s1 = f"Understand the distinction between Geographic True North (Earth's spin axis) and Geomagnetic North (fluid outer core dynamo alignment)."
@@ -412,7 +412,7 @@ def _gen_map_magnetic_declination_true_vs_magnetic_north(r: random.Random) -> Di
         custom_options=opts,
         tier_1_hint="Does a compass needle point to the geographic North Pole or to Earth's magnetic pole?",
         tier_2_hint="True North is the rotational axis, while Magnetic North is where magnetic compass needles point.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -437,7 +437,7 @@ def _gen_map_magnetic_declination_true_vs_magnetic_north(r: random.Random) -> Di
         custom_options=opts,
         tier_1_hint="Does a compass needle point to the geographic pole or the magnetic pole?",
         tier_2_hint="True North is the geographic rotational pole; Magnetic North is where magnetic compass needles point.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -478,7 +478,7 @@ def _gen_map_cardinal_elevation_sun_exposure_aspect(r: random.Random) -> Dict[st
         custom_options=opts,
         tier_1_hint="Where is the sun at midday in the Southern Hemisphere (South Africa)?",
         tier_2_hint="The sun is in the North, so North-facing slopes get the most warmth.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -503,6 +503,6 @@ def _gen_map_cardinal_elevation_sun_exposure_aspect(r: random.Random) -> Dict[st
         custom_options=opts,
         tier_1_hint="Where is the sun in the sky during midday in winter in South Africa?",
         tier_2_hint="The sun is to the North, so North-facing slopes catch the warm winter sun.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )

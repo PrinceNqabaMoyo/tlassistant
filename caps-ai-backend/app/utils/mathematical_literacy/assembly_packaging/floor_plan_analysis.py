@@ -84,7 +84,7 @@ def _gen_asm_plan_identify_architectural_symbols(r: random.Random) -> Dict[str, 
         custom_options=opts,
         tier_1_hint=f"Look at the visual description: {visual_desc}.",
         tier_2_hint="Arcs represent door swings, parallel breaks represent windows, and crossed boxes represent built-in cupboards.",
-        tier_3_hint=f"The symbol represents: {correct_name}.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=floor_diag,
     )
 
@@ -190,7 +190,7 @@ def _gen_asm_plan_room_type_deduction_from_fixtures(r: random.Random) -> Dict[st
         custom_options=opts,
         tier_1_hint=f"Check the fixtures: {fixture_desc}.",
         tier_2_hint="Which room in a home contains those specific appliances or sanitary fixtures?",
-        tier_3_hint=f"The room is a {correct_room}.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=fixture_diag,
     )
 
@@ -280,7 +280,7 @@ def _gen_asm_plan_kitchen_work_triangle_layout(r: random.Random) -> Dict[str, An
         custom_options=opts,
         tier_1_hint="Think about the three main activities done in a kitchen: storing food, washing it, and cooking it.",
         tier_2_hint="The triangle connects the three main stations: fridge, sink, and stove.",
-        tier_3_hint="Correct apexes: Refrigerator, Sink, and Stove/Hob.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -343,7 +343,7 @@ def _gen_asm_plan_design_flaws_clearance_hazard_audit(r: random.Random) -> Dict[
         custom_options=opts,
         tier_1_hint=f"Focus on the specific flaw described: '{flaw_desc}'.",
         tier_2_hint="Consider fire safety, physical burn collisions, or hygiene and privacy requirements.",
-        tier_3_hint=f"Correct explanation: {correct_reason}",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -392,8 +392,8 @@ def _gen_asm_plan_furniture_space_planning_placement(r: random.Random) -> Dict[s
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Subtract the door ({_fmt(door_clearance_m)} m) and window ({_fmt(window_clearance_m)} m) from total wall length ({_fmt(wall_length_m)} m).",
-        tier_2_hint=f"Available wall space = {_fmt(available_wall_m)} m. Compare this with couch length of {_fmt(couch_len_m)} m.",
-        tier_3_hint=f"{ans}",
+        tier_2_hint=f"Evaluate Available wall space carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -481,7 +481,7 @@ def _gen_asm_plan_doorway_clearance_furniture_delivery(r: random.Random) -> Dict
         s1, s2, s3, r,
         tier_1_hint="Sofas do not have to be carried upright; they can be turned onto their side or back.",
         tier_2_hint=f"Compare the sofa's height ({couch_height_mm} mm) with the door width ({door_width_mm} mm).",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 

@@ -48,7 +48,7 @@ def arch_26_risk_management_definition_and_four_responses(rng: random.Random) ->
         hints={
             "tier_1": "Good managers don't wait for disasters — they identify, assess, and mitigate.",
             "tier_2": "Identify threats -> evaluate impact/likelihood -> mitigate via controls or insurance.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["equating_risk_management_with_eliminating_all_risk"],
     )
@@ -81,7 +81,7 @@ def arch_27_general_management_strategic_and_succession_risks(rng: random.Random
         hints={
             "tier_1": "What happens if the sole leader falls ill or market trends shift unexpectedly?",
             "tier_2": "Include succession/deputy training and contingency/strategic reviews.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Key-person/succession risk + deputy training or SOPs", "marks": 2, "editable": True},
@@ -117,7 +117,7 @@ def arch_28_administration_data_loss_cybersecurity_and_popia_risk(rng: random.Ra
         hints={
             "tier_1": "Protect data both from hardware theft/crash AND unauthorised viewing.",
             "tier_2": "Encrypted off-site/cloud backups + role-based passwords/access controls.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["storing_sensitive_business_records_without_backup_or_encryption"],
     )
@@ -152,7 +152,7 @@ def arch_29_purchasing_supplier_failure_and_stock_shortage_risk(rng: random.Rand
         hints={
             "tier_1": "What happens if one sole supplier stops delivering, and how do you avoid being stranded?",
             "tier_2": "Single-source vulnerability -> backup suppliers + buffer/safety stock.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Single-supplier outage / price hike stops operations", "marks": 2, "editable": True},
@@ -196,7 +196,7 @@ def arch_30_purchasing_reorder_point_and_buffer_stock_calculation(rng: random.Ra
         hints={
             "tier_1": "Reorder Point = (Daily Usage x Lead Time Days) + Safety Buffer Stock.",
             "tier_2": f"({daily_use} x {lead_days}) + {safety_stock}.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Lead-time usage = {lead_demand} crates", "marks": 1, "editable": True},
@@ -232,7 +232,7 @@ def arch_31_production_machinery_breakdown_and_quality_defect_risk(rng: random.R
         hints={
             "tier_1": "Match equipment/energy/defect hazards with maintenance, backup power, and QA.",
             "tier_2": "Preventive servicing + backup power + safety training + quality checks.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["waiting_until_machines_fail_before_servicing"],
     )
@@ -274,8 +274,8 @@ def arch_32_production_defect_rate_and_scrap_loss_calculation(rng: random.Random
         marks=4,
         hints={
             "tier_1": "Compute defective units first, subtract from batch, then multiply defective units by unit cost.",
-            "tier_2": f"Defective = {defect_pct}% of {batch}; Loss = defective x {_fmt_r(unit_cost)}.",
-            "tier_3": expected,
+            "tier_2": f"Evaluate Evaluate Defective carefully and verify the Rand amount.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Defective units = {defective_units}", "marks": 1, "editable": True},
@@ -313,7 +313,7 @@ def arch_33_marketing_reputation_and_unsold_inventory_risk(rng: random.Random) -
         hints={
             "tier_1": "Match guessing customer wants -> market research; false adverts -> honest CPA-compliant ads.",
             "tier_2": "Identify demand mismatch (research) + misleading claims/CPA loss of trust (honest promotion).",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Demand mismatch/unsold stock solved by market research", "marks": 2, "editable": True},
@@ -349,7 +349,7 @@ def arch_34_financial_cash_flow_insolvency_and_fraud_risk(rng: random.Random) ->
         hints={
             "tier_1": "Never let one person handle cash, authorise payments, and record books alone.",
             "tier_2": "Cash-flow budgets + debtor credit vetting + dual sign-off / segregation of duties.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["assuming_high_sales_automatically_prevent_cash_flow_insolvency"],
     )
@@ -391,7 +391,7 @@ def arch_35_financial_working_capital_and_cash_shortfall_calc(rng: random.Random
         hints={
             "tier_1": "Closing Cash = Opening Balance + Cash Inflows - Cash Outflows.",
             "tier_2": f"{_fmt_r(open_cash)} + {_fmt_r(cash_in)} - {_fmt_r(cash_out)} = negative deficit.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Net cash flow deficit -{_fmt_r(cash_out - cash_in)}", "marks": 1, "editable": True},
@@ -429,7 +429,7 @@ def arch_36_human_resources_staff_turnover_and_skills_shortage_risk(rng: random.
         hints={
             "tier_1": "Think of replacement costs + skill loss, and how HR keeps good workers happy.",
             "tier_2": "Include cost/productivity loss + fair pay, training, and fair workplace practices.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Costly rehiring/retraining", "marks": 1, "editable": True},
@@ -466,7 +466,7 @@ def arch_37_public_relations_negative_publicity_crisis_risk(rng: random.Random) 
         hints={
             "tier_1": "Good crisis PR owns mistakes quickly, communicates clearly, and fixes the cause.",
             "tier_2": "Designated spokesperson -> honest prompt apology + replacement + corrective fix.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["believing_deleting_complaints_repairs_brand_trust"],
     )
@@ -520,7 +520,7 @@ def arch_38_function_risk_mitigation_matching_table(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Link backups->Admin, vendors->Purchasing, fraud->Financial, machines->Production, ads->Marketing, safety->HR, media->PR.",
             "tier_2": "Write exact function names in Column 3.",
-            "tier_3": sample,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Assigns to {chosen[i][1]}", "marks": 1, "editable": True}
@@ -536,7 +536,7 @@ def arch_39_small_micro_enterprise_multi_hat_owner_challenge(rng: random.Random)
     prompt = (
         f"**{founder}** runs a 3-person micro-bakery in **{area}**, personally ordering flour, baking bread, delivering orders, posting flyers, and keeping cashbooks.\n\n"
         "1. Does a tiny micro-business still perform all **eight business functions**? Explain briefly.\n"
-        "2. State **one** risk **{founder}** faces wearing every departmental hat alone and **one** remedy as sales grow."
+        f"2. State **one** risk **{founder}** faces wearing every departmental hat alone and **one** remedy as sales grow."
     )
     expected = (
         f"1. Yes — all 8 functions still take place even without separate departments; {founder} performs multiple functions personally. "
@@ -559,7 +559,7 @@ def arch_39_small_micro_enterprise_multi_hat_owner_challenge(rng: random.Random)
         hints={
             "tier_1": "Are tasks like buying, baking, selling, and banking happening even with one owner?",
             "tier_2": "Yes, functions happen without separate rooms/staff; burnout/errors fixed by delegating or outsourcing.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Yes: all 8 functions exist, handled by one/few people", "marks": 2, "editable": True},
@@ -596,7 +596,7 @@ def arch_40_large_corporation_departmentalisation_benefits(rng: random.Random) -
         hints={
             "tier_1": "Why hire a full-time accountant and HR officer instead of asking factory bakers to do taxes?",
             "tier_2": "Division of labour & specialist expertise increase speed, quality, and accountability.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["assuming_departmentalisation_eliminates_coordination_needs"],
     )
@@ -629,7 +629,7 @@ def arch_41_technology_modernising_administration_and_finance(rng: random.Random
         hints={
             "tier_1": "Compare slow hand-written ledgers with live cloud systems and POS scanners.",
             "tier_2": "Mention speed/fewer human errors AND live reporting/cloud backup security.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Faster processing and fewer manual calculation errors", "marks": 2, "editable": True},
@@ -673,8 +673,8 @@ def arch_42_purchasing_bulk_discount_vs_storage_cost_calculation(rng: random.Ran
         marks=4,
         hints={
             "tier_1": "Calculate the percentage discount first, then subtract extra storage expenses.",
-            "tier_2": f"Saving = {disc_pct}% of {_fmt_r(order_amt)}; subtract {_fmt_r(extra_storage)}.",
-            "tier_3": expected,
+            "tier_2": f"Evaluate Saving carefully and verify the Rand amount.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Gross discount {_fmt_r(gross_saving)}", "marks": 2, "editable": True},
@@ -716,7 +716,7 @@ def arch_43_marketing_promotional_campaign_roi_calculation(rng: random.Random) -
         hints={
             "tier_1": "Multiply extra sales by 40% gross margin first, then subtract ad spend.",
             "tier_2": f"40% of {_fmt_r(extra_sales)} minus {_fmt_r(ad_spend)}.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Extra gross profit {_fmt_r(extra_gp)}", "marks": 2, "editable": True},
@@ -756,8 +756,8 @@ def arch_44_hr_training_investment_and_productivity_gain_calc(rng: random.Random
         marks=4,
         hints={
             "tier_1": "Divide upfront training cost by monthly savings for payback; compute 12 months of gains minus cost.",
-            "tier_2": f"Payback = {_fmt_r(train_cost)} / {_fmt_r(monthly_gain)}; Annual net = 12 x {_fmt_r(monthly_gain)} - {_fmt_r(train_cost)}.",
-            "tier_3": expected,
+            "tier_2": f"Evaluate Evaluate Payback carefully and verify the Rand amount.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Payback = {payback_months} months", "marks": 2, "editable": True},
@@ -772,7 +772,7 @@ def arch_45_risk_impact_vs_likelihood_matrix_svg(rng: random.Random) -> Dict[str
     loss_amt = rng.choice([250000, 350000, 450000])
     budget_amt = rng.choice([28000, 35000, 42000])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" width="100%">'
         '<rect x="0" y="0" width="640" height="245" fill="#f8fafc" rx="10"/>'
         f'<text x="320" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Risk Matrix: {_esc(sc["business"])} (Mitigation Budget {_fmt_r(budget_amt)})</text>'
         '<text x="200" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">LOW IMPACT</text>'
@@ -821,7 +821,7 @@ def arch_45_risk_impact_vs_likelihood_matrix_svg(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Compare the top-right red box (Priority) with the bottom-right blue box (Insurance).",
             "tier_2": "Priority zone = urgent controls for frequent severe losses; rare catastrophes = insurance transfer.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Priority zone prevents frequent high-Rand losses immediately", "marks": 2, "editable": True},
@@ -865,7 +865,7 @@ def arch_46_cross_function_problem_solving_product_recall_case(rng: random.Rando
         hints={
             "tier_1": "Assign manufacturing repair, public apology, refund funding, and input tracing to the four departments.",
             "tier_2": "Production fixes line; PR handles recall messaging; Finance funds refunds; Purchasing audits vendor inputs.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Production halts line & fixes defect/QC", "marks": 1, "editable": True},
@@ -924,7 +924,7 @@ def arch_47_insurable_vs_non_insurable_business_risks_table(rng: random.Random) 
         hints={
             "tier_1": "Insurers cover unpredictable accidental perils (fire, crashes, theft), NOT ordinary market competition or trend shifts.",
             "tier_2": "Write exact terms: Insurable or Non-insurable.",
-            "tier_3": sample,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Classifies as {chosen[i][1]}", "marks": 1, "editable": True}
@@ -960,7 +960,7 @@ def arch_48_sustainable_ethical_sourcing_in_purchasing_and_pr(rng: random.Random
         hints={
             "tier_1": "Connect reliable local ethical suppliers to community reputation and loyalty.",
             "tier_2": "Purchasing gains resilient ethical inputs while PR builds strong brand goodwill.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["viewing_ethical_sourcing_as_disconnected_from_brand_value"],
     )
@@ -992,7 +992,7 @@ def arch_49_internal_vs_external_communication_admin_pr_distinction(rng: random.
         hints={
             "tier_1": "Contrast internal office memos/records against external reputation and media.",
             "tier_2": "Admin = internal record & office flow; PR = external image & stakeholder trust.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["confusing_internal_office_admin_with_external_pr"],
     )
@@ -1032,7 +1032,7 @@ def arch_50_holistic_eight_functions_and_risk_governance_synthesis(rng: random.R
         hints={
             "tier_1": "Connect POLC coordination -> specific departmental controls -> why all 8 functions depend on each other.",
             "tier_2": "Cover POLC alignment, HR/Admin/Purchasing risk controls, and systemic interdependence.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "General Management POLC aligns Finance, Production & Marketing", "marks": 2, "editable": True},

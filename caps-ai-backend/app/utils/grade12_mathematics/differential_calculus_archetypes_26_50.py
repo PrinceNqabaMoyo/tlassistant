@@ -149,8 +149,7 @@ def arch_26_tangent_perpendicular_to_given_line(rng: random.Random) -> Dict[str,
         "Point of Tangency Perpendicular to Given Linear Slope", prompt, correct, distractors, sol,
         {"tier_1": f"Perpendicular gradients satisfy m1 * m2 = -1. Here m_tangent = {m_tangent}.",
          "tier_2": f"Solve f'(x) = {m_tangent} for x, then find y = f(x).",
-         "tier_3": correct},
-        ["used_negative_slope_instead_of_negative_reciprocal"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["used_negative_slope_instead_of_negative_reciprocal"]
     )
 
 
@@ -182,8 +181,7 @@ def arch_27_horizontal_tangent_points(rng: random.Random) -> Dict[str, Any]:
         "Point of Contact of Horizontal Tangent Line", prompt, ans, sol,
         {"tier_1": "Set f'(x) = 0 because the gradient of any horizontal line is 0.",
          "tier_2": f"2*{a}x - ({two_ap}) = 0 gives x = {p}. Substitute into f(x) to get y = {q_val}.",
-         "tier_3": f"Point is ({p}; {q_val})."},
-        ["confused_horizontal_tangent_with_vertical_asymptote"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["confused_horizontal_tangent_with_vertical_asymptote"]
     )
 
 
@@ -218,8 +216,7 @@ def arch_28_second_derivative_calculation(rng: random.Random) -> Dict[str, Any]:
         "Calculation of Second Derivative of Cubic Function", prompt, correct, distractors, sol,
         {"tier_1": "Differentiate once to find f'(x), then differentiate f'(x) to obtain f''(x).",
          "tier_2": f"f'(x) = {3*a}x^2 + {2*b}x + {c}. Differentiating again gives {six_a}x + ({two_b}).",
-         "tier_3": correct},
-        ["stopped_at_first_derivative"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["stopped_at_first_derivative"]
     )
 
 
@@ -256,8 +253,7 @@ def arch_29_second_derivative_at_point(rng: random.Random) -> Dict[str, Any]:
         "Second Derivative Evaluation and Concavity Test", prompt, correct, distractors, sol,
         {"tier_1": "f''(x) > 0 indicates concave up; f''(x) < 0 indicates concave down.",
          "tier_2": f"Substitute x = {x0} into f''(x) = {6*a}x + ({2*b}).",
-         "tier_3": correct},
-        ["reversed_concavity_sign_rules"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["reversed_concavity_sign_rules"]
     )
 
 
@@ -302,8 +298,7 @@ def arch_30_cubic_stationary_turning_points(rng: random.Random) -> Dict[str, Any
         "Coordinates of Cubic Stationary Points", prompt, correct, distractors, sol,
         {"tier_1": "Stationary points occur where f'(x) = 0. Solve the quadratic equation for x.",
          "tier_2": "Substitute each x-value back into the original cubic f(x) to find the y-coordinates.",
-         "tier_3": correct},
-        ["forgot_to_calculate_y_coordinates_for_turning_points"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["forgot_to_calculate_y_coordinates_for_turning_points"]
     )
 
 
@@ -335,8 +330,7 @@ def arch_31_cubic_point_of_inflection_formula(rng: random.Random) -> Dict[str, A
         "Coordinates of Point of Inflection of Cubic Function", prompt, ans, sol,
         {"tier_1": "The point of inflection occurs where f''(x) = 0 (or x = -b / (3a)).",
          "tier_2": f"x = -({b}) / (3*1) = {p}. Then evaluate f({p}) to find y.",
-         "tier_3": f"Inflection point is ({p}; {y_infl})."},
-        ["confused_first_and_second_derivative_roots"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["confused_first_and_second_derivative_roots"]
     )
 
 
@@ -372,8 +366,7 @@ def arch_32_cubic_nature_of_turning_points_second_derivative_test(rng: random.Ra
         "Classifying Turning Points Using Second Derivative Test", prompt, correct, distractors, sol,
         {"tier_1": "Second derivative test: f''(x) < 0 indicates a local maximum; f''(x) > 0 indicates a local minimum.",
          "tier_2": f"Evaluate f''(x) = 6x at x = -{p} and x = {p}.",
-         "tier_3": correct},
-        ["inverted_second_derivative_test_max_min_classification"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["inverted_second_derivative_test_max_min_classification"]
     )
 
 
@@ -406,8 +399,7 @@ def arch_33_cubic_intervals_increasing_and_decreasing(rng: random.Random) -> Dic
         "Intervals Where Cubic Function is Decreasing", prompt, correct, distractors, sol,
         {"tier_1": "A function decreases where f'(x) < 0.",
          "tier_2": f"The roots of f'(x) are {r1} and {r2}. An upward-opening parabola is negative between its roots.",
-         "tier_3": correct},
-        ["confused_increasing_and_decreasing_derivative_regions"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["confused_increasing_and_decreasing_derivative_regions"]
     )
 
 
@@ -437,8 +429,7 @@ def arch_34_cubic_concavity_intervals(rng: random.Random) -> Dict[str, Any]:
         "Determining Concavity Intervals for Cubic Function", prompt, correct, distractors, sol,
         {"tier_1": "Concave up occurs when f''(x) > 0.",
          "tier_2": f"f''(x) = 6x - ({6*p}) > 0. Solve for x.",
-         "tier_3": correct},
-        ["reversed_concave_up_inequality"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["reversed_concave_up_inequality"]
     )
 
 
@@ -472,8 +463,7 @@ def arch_35_cubic_intercepts_axes_full(rng: random.Random) -> Dict[str, Any]:
         "Axes Intercepts of Fully Factorised Cubic Curve", prompt, correct, distractors, sol,
         {"tier_1": "Set x = 0 for the y-intercept, and each factor to 0 for x-intercepts.",
          "tier_2": f"x-intercepts are ({r1}, 0), (1, 0), ({r3}, 0). y-intercept is f(0).",
-         "tier_3": correct},
-        ["inverted_signs_of_intercept_coordinates"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["inverted_signs_of_intercept_coordinates"]
     )
 
 
@@ -503,8 +493,7 @@ def arch_36_cubic_sketching_features_identification(rng: random.Random) -> Dict[
         "End Behaviour and General Shape of Cubic Curves", prompt, correct, distractors, sol,
         {"tier_1": "Look at the sign of the leading coefficient a to determine end behaviour.",
          "tier_2": f"When a {'> 0' if a_sign == 'positive' else '< 0'}, the curve {shape}.",
-         "tier_3": correct},
-        ["confused_cubic_end_behaviour_with_parabola"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["confused_cubic_end_behaviour_with_parabola"]
     )
 
 
@@ -541,8 +530,7 @@ def arch_37_cubic_equation_from_turning_point_and_intercept(rng: random.Random) 
         "Determining Cubic Equation from Tangent Intercept and Crossing", prompt, correct, distractors, sol,
         {"tier_1": "A turning point on the x-axis corresponds to a squared linear factor (multiplicity 2).",
          "tier_2": f"Write y = a(x - {x1})^2(x - {x2}) and use (0, {y_int}) to find a = 1.",
-         "tier_3": correct},
-        ["squared_the_crossing_intercept_instead_of_turning_point"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["squared_the_crossing_intercept_instead_of_turning_point"]
     )
 
 
@@ -570,8 +558,7 @@ def arch_38_cubic_equation_from_three_intercepts_and_point(rng: random.Random) -
         "Determining Leading Coefficient of Cubic from Intercepts", prompt, ans, sol,
         {"tier_1": f"Substitute (0; {y_int}) into y = a(x+1)(x-2)(x-4).",
          "tier_2": f"{y_int} = 8a, solve for a.",
-         "tier_3": f"a = {a_mult}."},
-        ["arithmetic_error_solving_for_a"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["arithmetic_error_solving_for_a"]
     )
 
 
@@ -600,8 +587,7 @@ def arch_39_cubic_gradient_at_inflection_point(rng: random.Random) -> Dict[str, 
         "Minimum Gradient of Cubic Function at Inflection Point", prompt, ans, sol,
         {"tier_1": "The minimum or maximum gradient occurs at the point of inflection where f''(x) = 0.",
          "tier_2": f"Solve 6x - 6 = 0 => x = 1, then substitute x = 1 into f'(x).",
-         "tier_3": f"Minimum gradient is {min_grad}."},
-        ["substituted_x_into_f_instead_of_f_prime"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["substituted_x_into_f_instead_of_f_prime"]
     )
 
 
@@ -630,9 +616,8 @@ def arch_40_cubic_graph_interpretation_f_prime_positive(rng: random.Random) -> D
         rng, f"g12_calc_40_{rng.randint(100000, 999999)}", "40_cubic_graph_interpretation_f_prime_positive",
         "Deducing Gradient Sign from Stationary Points", prompt, correct, distractors, sol,
         {"tier_1": "Stationary points are where f'(x) = 0. For a > 0, the derivative is positive outside the roots.",
-         "tier_2": f"x < {r1} or x > {r2}.",
-         "tier_3": correct},
-        ["chose_interval_between_roots_instead_of_outside"]
+         "tier_2": "Solve f'(x) = 0 for its two roots, then identify the two outer intervals where the parabola lies above the x-axis.",
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["chose_interval_between_roots_instead_of_outside"]
     )
 
 
@@ -677,8 +662,7 @@ def arch_41_cubic_graph_interpretation_f_times_f_prime(rng: random.Random) -> Di
         "Graphical Meaning of Sign Product f(x) * f'(x)", prompt, correct, distractors, sol,
         {"tier_1": f"For ${cond_str}$, check when f(x) and f'(x) have {'the same' if cond_positive else 'opposite'} signs.",
          "tier_2": "f(x) sign indicates position relative to x-axis; f'(x) sign indicates increase or decrease.",
-         "tier_3": correct},
-        ["confused_product_of_signs_with_sum"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["confused_product_of_signs_with_sum"]
     )
 
 
@@ -700,9 +684,8 @@ def arch_42_parabola_derivative_graph_connection(rng: random.Random) -> Dict[str
         rng, f"g12_calc_42_{rng.randint(100000, 999999)}", "42_parabola_derivative_graph_connection",
         "Connecting Derivative x-Intercepts to Turning Points of Original Function", prompt, ans, sol,
         {"tier_1": "The x-intercepts of the derivative graph f'(x) represent the turning points of f(x).",
-         "tier_2": f"Set f'(x) = 0 to get x = {x1} and x = {x2}.",
-         "tier_3": f"x = {x1} and x = {x2}."},
-        ["confused_turning_point_of_derivative_with_turning_point_of_f"]
+         "tier_2": "Read the x-intercepts of the derivative graph f'(x) to locate the turning-point x-coordinates.",
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["confused_turning_point_of_derivative_with_turning_point_of_f"]
     )
 
 
@@ -732,8 +715,7 @@ def arch_43_number_of_real_roots_from_turning_points_k(rng: random.Random) -> Di
         "Number of Real Roots of Cubic Dependent on Parameter k", prompt, correct, distractors, sol,
         {"tier_1": "Three distinct real roots occur when the horizontal line y = k lies strictly between the local min and local max.",
          "tier_2": f"Local min is {y_min} and local max is {y_max}.",
-         "tier_3": correct},
-        ["included_equality_at_turning_points"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["included_equality_at_turning_points"]
     )
 
 
@@ -759,8 +741,7 @@ def arch_44_rate_of_change_kinematics_velocity_acceleration(rng: random.Random) 
         "Instantaneous Velocity from Displacement Function", prompt, ans, sol,
         {"tier_1": "Velocity is the derivative of displacement: v(t) = s'(t).",
          "tier_2": f"v(t) = -2t + {v0}. Substitute t = {t_val}.",
-         "tier_3": f"{v_ans} m/s."},
-        ["forgot_to_differentiate_displacement"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["forgot_to_differentiate_displacement"]
     )
 
 
@@ -786,8 +767,7 @@ def arch_45_rate_of_change_maximum_height_projectile(rng: random.Random) -> Dict
         "Maximum Height of Projectile via Optimisation", prompt, ans, sol,
         {"tier_1": "Maximum height occurs when velocity h'(t) = 0.",
          "tier_2": f"-10t + {v0} = 0 gives t = {t_max} s. Then calculate h({t_max}).",
-         "tier_3": f"{h_max} m."},
-        ["stopped_at_time_t_without_calculating_maximum_height"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["stopped_at_time_t_without_calculating_maximum_height"]
     )
 
 
@@ -841,8 +821,7 @@ def arch_46_applied_optimisation_max_area_rectangle(rng: random.Random) -> Dict[
         "Applied Optimisation of Rectangular Enclosure Area", prompt, correct, distractors, sol,
         {"tier_1": "Write area A(x) = x(L - 2x), then solve A'(x) = 0.",
          "tier_2": f"A'(x) = {L} - 4x = 0 gives x = {x_opt}. Then y = {y_opt}.",
-         "tier_3": correct},
-        ["assumed_square_gives_maximum_with_three_fenced_sides"],
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["assumed_square_gives_maximum_with_three_fenced_sides"],
         diagram_spec=_svg_spec(svg),
     )
 
@@ -878,8 +857,7 @@ def arch_47_applied_optimisation_box_volume_open_top(rng: random.Random) -> Dict
         "Applied Optimisation - Box Volume from Cardboard Sheet", prompt, ans, sol,
         {"tier_1": f"Volume V(x) = x({S} - 2x)^2. Differentiate with respect to x and set to 0.",
          "tier_2": f"V'(x) = 12x^2 - {8*S}x + {S**2} = (6x - {S})(2x - {S}) = 0.",
-         "tier_3": f"x = {x_opt} cm."},
-        ["selected_unrealistic_root_cutting_entire_sheet"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["selected_unrealistic_root_cutting_entire_sheet"]
     )
 
 
@@ -909,8 +887,7 @@ def arch_48_applied_optimisation_cylinder_volume_surface_area(rng: random.Random
         "Minimising Surface Area of Cylindrical Container", prompt, ans, sol,
         {"tier_1": "Express h in terms of r using V = pi * r^2 * h, then substitute into A = 2*pi*r^2 + 2*pi*r*h.",
          "tier_2": f"Solve A'(r) = 4*pi*r - {2*k_vol}/r^2 = 0 to get r^3 = {k_vol} / (2*pi).",
-         "tier_3": f"r = {r_val} cm."},
-        ["forgot_to_include_both_circular_bases_in_surface_area"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["forgot_to_include_both_circular_bases_in_surface_area"]
     )
 
 
@@ -973,8 +950,7 @@ def arch_49_cubic_tangent_and_stationary_points_svg(rng: random.Random) -> Dict[
         "Cubic Curve Stationary Features and Inflection Point", prompt, correct, distractors, sol,
         {"tier_1": "Local max is the peak; local min is the trough.",
          "tier_2": "The inflection point x-coordinate is the average of the stationary x-coordinates.",
-         "tier_3": correct},
-        ["swapped_local_max_and_min_coordinates"],
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["swapped_local_max_and_min_coordinates"],
         diagram_spec=_svg_spec(svg_body, 580, 240)
     )
 
@@ -1011,8 +987,7 @@ def arch_50_compound_nsc_exam_differential_calculus(rng: random.Random) -> Dict[
         "Comprehensive Examination Compound Calculus Problem", prompt, correct, distractors, sol,
         {"tier_1": "Combine first principles differentiation with cubic derivative stationary point analysis.",
          "tier_2": "Solve f'(x) = 0 by factoring out x.",
-         "tier_3": correct},
-        ["confused_different_functions_in_compound_problem"]
+         "tier_3": "Set f'(x) = 0 for stationary points, test concavity with f''(x), and verify gradient signs on each interval."},        ["confused_different_functions_in_compound_problem"]
     )
 
 

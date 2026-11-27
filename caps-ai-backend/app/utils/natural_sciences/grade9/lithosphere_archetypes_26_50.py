@@ -56,7 +56,7 @@ def arch_26_foliated_vs_non_foliated_metamorphic_textures(rng: random.Random) ->
         "hints": {
             "tier_1": f"Are mineral grains aligned or non-aligned in {tex}?",
             "tier_2": f"It occurs when {desc[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for foliated vs non foliated metamorphic textures, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["metamorphic_foliated_vs_nonfoliated_textures"]
     }
@@ -97,7 +97,7 @@ def arch_27_soapstone_talc_softness_and_traditional_carving(rng: random.Random) 
         "hints": {
             "tier_1": "What is the softest mineral on the Mohs hardness scale (hardness 1)?",
             "tier_2": "Talc, which gives soapstone its soft, greasy feel.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for soapstone talc softness and traditional carving, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["soapstone_talc_mineral_properties"]
     }
@@ -143,7 +143,7 @@ def arch_28_rock_cycle_complete_closed_interconversion_network(rng: random.Rando
         "hints": {
             "tier_1": f"How does {trans} occur?",
             "tier_2": f"It happens when {steps[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for rock cycle complete closed interconversion network, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["rock_cycle_pathways_interconversion"]
     }
@@ -192,7 +192,7 @@ def arch_29_mineral_definition_five_criteria_inorganic_crystal(rng: random.Rando
         "hints": {
             "tier_1": f"What does '{crit_name}' require in a mineral?",
             "tier_2": f"It requires that the substance is {defn[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mineral definition five criteria inorganic crystal, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["five_mineral_criteria_definition"]
     }
@@ -233,7 +233,7 @@ def arch_30_rock_vs_mineral_aggregate_distinction(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Is a rock made of minerals, or are minerals made of rocks?",
             "tier_2": "A rock is an aggregate mixture of one or more pure minerals.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for rock vs mineral aggregate distinction, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["rock_vs_mineral_distinction_aggregate"]
     }
@@ -276,7 +276,7 @@ def arch_31_quartz_silicon_dioxide_tetrahedral_crystal_network(rng: random.Rando
         "hints": {
             "tier_1": "What 3D atomic network gives quartz its hardness?",
             "tier_2": "A framework of covalently bonded silicon-oxygen tetrahedra.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for quartz silicon dioxide tetrahedral crystal network, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["quartz_silicate_tetrahedral_framework"]
     }
@@ -319,7 +319,7 @@ def arch_32_feldspar_group_most_abundant_crustal_mineral(rng: random.Random) -> 
         "hints": {
             "tier_1": "What does feldspar weather into in soils?",
             "tier_2": "Fine-grained clay minerals (like kaolinite).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for feldspar group most abundant crustal mineral, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["feldspar_abundance_and_clay_weathering"]
     }
@@ -360,7 +360,7 @@ def arch_33_calcite_calcium_carbonate_effervescence_acid_test(rng: random.Random
         "hints": {
             "tier_1": "What gas causes the fizzing when acid touches calcite?",
             "tier_2": "Carbon dioxide (CO2) gas bubbles (effervescence).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for calcite calcium carbonate effervescence acid test, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["calcite_acid_test_effervescence_co2"]
     }
@@ -405,7 +405,7 @@ def arch_34_hematite_and_magnetite_iron_ore_oxide_minerals(rng: random.Random) -
         "hints": {
             "tier_1": f"What is the key diagnostic property of {ore}?",
             "tier_2": f"It is identified by its {feat[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hematite and magnetite iron ore oxide minerals, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["iron_ore_minerals_hematite_magnetite"]
     }
@@ -450,8 +450,8 @@ def arch_35_top_eight_abundant_elements_in_earths_crust(rng: random.Random) -> D
         "marks": 2,
         "hints": {
             "tier_1": f"Recall the crustal element ranking for {rank}.",
-            "tier_2": f"It is {elem}.",
-            "tier_3": f"Select: {correct}"
+            "tier_2": 'Recall the governing rule, relationship, or classification for top eight abundant elements in earths crust and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for top eight abundant elements in earths crust, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["crustal_element_abundance_rankings"]
     }
@@ -492,7 +492,7 @@ def arch_36_silicon_and_oxygen_dominance_silicate_minerals(rng: random.Random) -
         "hints": {
             "tier_1": "What geometric pyramid of silicon and four oxygens forms silicates?",
             "tier_2": "The silicon-oxygen tetrahedron ([SiO4]⁴⁻).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for silicon and oxygen dominance silicate minerals, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["silicate_tetrahedron_building_block"]
     }
@@ -539,7 +539,7 @@ def arch_37_mohs_hardness_scale_talc_to_diamond_scratch_test(rng: random.Random)
         "hints": {
             "tier_1": "Can a softer material scratch a harder material?",
             "tier_2": "No, only the harder material scratches the softer one.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mohs hardness scale talc to diamond scratch test, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["mohs_hardness_scratch_test_rules"]
     }
@@ -585,7 +585,7 @@ def arch_38_mineral_cleavage_planes_vs_fracture_patterns(rng: random.Random) -> 
         "hints": {
             "tier_1": f"How does {min_name} break (cleavage or fracture)?",
             "tier_2": f"It exhibits {behavior[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mineral cleavage planes vs fracture patterns, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["mineral_cleavage_vs_fracture_mechanisms"]
     }
@@ -627,7 +627,7 @@ def arch_39_plate_tectonics_lithospheric_plates_convection_drive(rng: random.Ran
         "hints": {
             "tier_1": "What heat process in the mantle drives plate tectonics?",
             "tier_2": "Thermal convection currents and subduction slab pull.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for plate tectonics lithospheric plates convection drive, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["mantle_convection_plate_tectonics_engine"]
     }
@@ -673,7 +673,7 @@ def arch_40_convergent_plate_boundaries_subduction_and_mountains(rng: random.Ran
         "hints": {
             "tier_1": f"What forms during {name[:25]}...?",
             "tier_2": f"Review the outcome: {mechanism[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for convergent plate boundaries subduction and mountains, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["convergent_plate_boundary_mechanisms"]
     }
@@ -715,7 +715,7 @@ def arch_41_divergent_plate_boundaries_mid_ocean_ridges_rift_valleys(rng: random
         "hints": {
             "tier_1": "What forms at divergent boundaries under the ocean?",
             "tier_2": "New oceanic crust formed by sea-floor spreading.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for divergent plate boundaries mid ocean ridges rift valleys, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["divergent_boundary_seafloor_spreading"]
     }
@@ -730,9 +730,9 @@ def arch_42_transform_plate_boundaries_strike_slip_earthquakes(rng: random.Rando
     correct = "Frequent shallow, destructive earthquakes occur as frictional stress locks the fault until it suddenly slips; volcanism is absent because crust is neither subducted into the mantle nor pulled apart to allow magma upwelling."
     options = [
         correct,
-        "Massive volcanic super-eruptions occur every week because magma floods the fault.",
-        "Deep oceanic trenches form that swallow entire continents.",
-        "The plates float into the sky due to gravitational cancellation."
+        "Massive volcanic super-eruptions occur every week because molten magma floods the horizontal fault.",
+        "Deep oceanic subduction trenches form along the boundary and swallow entire continental plates.",
+        "The adjacent lithospheric plates float upward into the sky due to gravitational cancellation."
     ]
     rng.shuffle(options)
     sol = (
@@ -757,7 +757,7 @@ def arch_42_transform_plate_boundaries_strike_slip_earthquakes(rng: random.Rando
         "hints": {
             "tier_1": "Why do transform boundaries have earthquakes but no volcanoes?",
             "tier_2": "Plates slide horizontally; crust is neither created nor melted.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for transform plate boundaries strike slip earthquakes, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["transform_fault_earthquakes_no_volcanism"]
     }
@@ -771,9 +771,9 @@ def arch_43_african_rift_valley_continental_divergence_lithosphere(rng: random.R
     correct = "Continental rifting: a mantle thermal plume is pulling the African Plate apart into the Nubian and Somali sub-plates, creating normal fault grabens, deep rift lakes, and active volcanoes that will eventually split the continent and create a new ocean."
     options = [
         correct,
-        "Continental collision: Africa is smashing into Antarctica to form a new mountain chain.",
-        "Glacial erosion: ice sheets are carving canyons across Kenya and Tanzania.",
-        "Meteorite impact: an ancient asteroid crater is slowly expanding across the continent."
+        "Continental collision: the African Plate is colliding head-on with Antarctica to fold a new mountain chain.",
+        "Glacial erosion: continental ice sheets are actively carving deep U-shaped canyons across Kenya and Tanzania.",
+        "Meteorite impact: an ancient asteroid impact crater is slowly expanding outward across the eastern continent."
     ]
     rng.shuffle(options)
     sol = (
@@ -798,7 +798,7 @@ def arch_43_african_rift_valley_continental_divergence_lithosphere(rng: random.R
         "hints": {
             "tier_1": "What is happening to Africa along the East African Rift?",
             "tier_2": "Continental rifting: the continent is actively splitting apart.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for african rift valley continental divergence lithosphere, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["east_african_rift_continental_divergence"]
     }
@@ -812,9 +812,9 @@ def arch_44_table_mountain_geological_formation_table_sandstone(rng: random.Rand
     correct = "Horizontally bedded, weather-resistant quartzitic Table Mountain Sandstone resting unconformably atop eroded older Cape Granite and Malmesbury shale basement rocks."
     options = [
         correct,
-        "Dark basaltic lava flows resting on top of molten iron magma.",
-        "Soft chalk limestone resting on volcanic pumice deposits.",
-        "Pure solid gold ore resting on loose beach sand."
+        "Dark basaltic lava flows resting directly on top of molten iron outer-core magma.",
+        "Soft marine chalk limestone resting unconformably on porous volcanic pumice deposits.",
+        "Pure solid metallic gold ore resting directly on loose coastal beach sand."
     ]
     rng.shuffle(options)
     sol = (
@@ -839,7 +839,7 @@ def arch_44_table_mountain_geological_formation_table_sandstone(rng: random.Rand
         "hints": {
             "tier_1": "What rock forms the cliffs of Table Mountain?",
             "tier_2": "Table Mountain Sandstone resting on granite and shale.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for table mountain geological formation table sandstone, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["table_mountain_sandstone_geology"]
     }
@@ -881,7 +881,7 @@ def arch_45_karoo_supergroup_sedimentary_strata_and_reptile_fossils(rng: random.
         "hints": {
             "tier_1": "What allowed the Karoo to preserve ancient mammal-like reptiles?",
             "tier_2": "Gentle, continuous burial in subsiding river floodplain sediments.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for karoo supergroup sedimentary strata and reptile fossils, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["karoo_supergroup_fossil_preservation"]
     }
@@ -928,7 +928,7 @@ def arch_46_drakensberg_basaltic_lava_capping_flood_volcanism(rng: random.Random
         "hints": {
             "tier_1": "What broke apart when Drakensberg flood basalts poured out?",
             "tier_2": "Breakup of supercontinent Gondwana formed flood basalts.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for drakensberg basaltic lava capping flood volcanism, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["drakensberg_flood_basalts_gondwana_breakup"]
     }
@@ -974,7 +974,7 @@ def arch_47_bushveld_igneous_complex_platinum_layered_intrusion(rng: random.Rand
         "hints": {
             "tier_1": "How did minerals separate in the Bushveld magma chamber?",
             "tier_2": "Fractional crystallization and gravity settling in a cooling magma chamber.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for bushveld igneous complex platinum layered intrusion, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["bushveld_complex_fractional_crystallization"]
     }
@@ -1018,7 +1018,7 @@ def arch_48_kimberlite_pipes_volcanic_diamond_transport_from_mantle(rng: random.
         "hints": {
             "tier_1": "Why must diamond ascent from the mantle be rapid?",
             "tier_2": "Supersonic volatile-rich volcanic eruption quenches diamonds before graphitization.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for kimberlite pipes volcanic diamond transport from mantle, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["kimberlite_diamond_mantle_transport"]
     }
@@ -1060,7 +1060,7 @@ def arch_49_geological_time_scale_deep_time_rock_record(rng: random.Random) -> D
         "hints": {
             "tier_1": "Which sedimentary layer is deposited first?",
             "tier_2": "The bottom bed is the oldest; the top bed is the youngest.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for geological time scale deep time rock record, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["law_of_superposition_stratigraphy"]
     }
@@ -1111,7 +1111,7 @@ def arch_50_the_lithosphere_comprehensive_diagnostic_autopsy(rng: random.Random)
         "hints": {
             "tier_1": f"Which of the three rock families includes {rock_type}?",
             "tier_2": f"{rock_type} is a {fam} rock formed by {origin[:30]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for the lithosphere comprehensive diagnostic autopsy, checking units, signs, and Lithosphere conventions.'
         },
         "misconception_tags": ["lithosphere_comprehensive_rock_classification"]
     }

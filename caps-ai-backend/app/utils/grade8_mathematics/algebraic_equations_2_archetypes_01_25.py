@@ -33,6 +33,10 @@ def arch_01_classifying_open_vs_closed_number_sentence(rng: random.Random) -> Di
             "Statement 1: closed number sentence (all values known) [1 mark]",
             "Statement 2: open number sentence / equation (contains variable x) [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Statement 1: closed number sentence (all values known) [1 mark]",
+            "Statement 2: open number sentence / equation (contains variable x) [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"Statement 1 is a closed number sentence because all values are known and it is definitively true. Statement 2 is an open number sentence (an equation) because it contains an unknown variable (x) whose truth depends on the value substituted."}",
         "hints": [
             "A closed sentence contains only numbers and can be judged true or false immediately.",
             "An open sentence has at least one unknown variable.",
@@ -69,8 +73,8 @@ def arch_02_writing_closed_number_sentence_bus_passengers(rng: random.Random) ->
         ],
         "hints": [
             f"Subtract alighting passengers (-{off1}) and add boarding passengers (+{on1}, +{on2}).",
-            f"{start} - {off1} = {start - off1}.",
-            f"{start - off1} + {on1} + {on2} = {final_pass}.",
+            'Recall the governing rule, relationship, or classification for writing closed number sentence bus passengers and write out the setup step.',
+            'Execute the full calculation or structured reasoning for writing closed number sentence bus passengers, checking units, signs, and Algebraic Equations 2 conventions.',
         ],
         "misconception_tags": ["closed_sentence_modeling_error"],
         "diagram_spec": None,
@@ -130,6 +134,10 @@ def arch_04_linear_equation_variables_both_sides_positive_integers(rng: random.R
             f"Collect x terms: {a}x - {c}x = {d} - {b} => {diff}x = {d - b} [1 mark]",
             f"Divide by {diff}: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Collect x terms: {a}x - {c}x = {d} - {b} => {diff}x = {d - b} [1 mark]",
+            f"Divide by {diff}: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Subtract {c}x from both sides: ({a} - {c})x = {diff}x.",
             f"Subtract {b} from both sides: {d} - {b} = {d - b}.",
@@ -164,6 +172,10 @@ def arch_05_linear_equation_variables_both_sides_negative_solution(rng: random.R
             f"Collect terms: {diff}x = {d - b} [1 mark]",
             f"Divide by {diff}: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Collect terms: {diff}x = {d - b} [1 mark]",
+            f"Divide by {diff}: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Subtract {c}x from both sides: {diff}x.",
             f"Subtract {b} from both sides: {d} - {b} = {d - b}.",
@@ -198,6 +210,10 @@ def arch_06_linear_equation_variables_both_sides_negative_coefficients(rng: rand
             f"Add {c}x to both sides: ({c} - {a})x = 3x [1 mark]",
             f"Subtract {b}: 3x = {d - b} => x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add {c}x to both sides: ({c} - {a})x = 3x [1 mark]",
+            f"Subtract {b}: 3x = {d - b} => x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Add {c}x to both sides to make the $x$ coefficient positive: -{a}x + {c}x = 3x.",
             f"Subtract {b} from both sides: {d} - {b} = {d - b}.",
@@ -229,6 +245,10 @@ def arch_07_linear_equation_variables_both_sides_zero_solution(rng: random.Rando
             f"Collect terms: ({a} - {c})x = {b} - {b} = 0 [1 mark]",
             f"Conclude x = 0 [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Collect terms: ({a} - {c})x = {b} - {b} = 0 [1 mark]",
+            f"Conclude x = 0 [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"0"}",
         "hints": [
             f"Subtract {c}x from both sides: {a - c}x.",
             f"Subtract {b} from both sides: {b} - {b} = 0.",
@@ -264,6 +284,10 @@ def arch_08_equation_with_single_bracket_on_left(rng: random.Random) -> Dict[str
             f"Expand left side: {a}x + {a * b} = x + {d} [1 mark]",
             f"Collect like terms and solve: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand left side: {a}x + {a * b} = x + {d} [1 mark]",
+            f"Collect like terms and solve: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Distribute {a}: {a}x + {a * b} = x + {d}.",
             f"Subtract $x$ from both sides: {diff}x.",
@@ -300,6 +324,10 @@ def arch_09_equation_with_single_bracket_with_negative_multiplier(rng: random.Ra
             f"Expand bracket: -{a}x + {a * b} = x {d_str} [1 mark]",
             f"Solve for x: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand bracket: -{a}x + {a * b} = x {d_str} [1 mark]",
+            f"Solve for x: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Expand -{a}(x - {b}) carefully: -{a}x + {a * b}.",
             f"Add {a}x to both sides: 3x.",
@@ -338,6 +366,10 @@ def arch_10_equation_with_brackets_on_both_sides(rng: random.Random) -> Dict[str
             f"Expand both sides: {a}x + {a * b} = {c}x + {c * d} [1 mark]",
             f"Rearrange and solve: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand both sides: {a}x + {a * b} = {c}x + {c * d} [1 mark]",
+            f"Rearrange and solve: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Expand LHS: {a}x + {a * b}.",
             f"Expand RHS: {c}x + {c * d}.",
@@ -374,9 +406,13 @@ def arch_11_equation_with_brackets_on_both_sides_mixed_signs(rng: random.Random)
             f"Expand: {a}x - {a * b} = {c}x + {c * d} [1 mark]",
             f"Solve: 2x = {c * d + a * b} => x = {ans_actual} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand: {a}x - {a * b} = {c}x + {c * d} [1 mark]",
+            f"Solve: 2x = {c * d + a * b} => x = {ans_actual} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans_actual)}",
         "hints": [
-            f"LHS: {a}x - {a * b}.",
-            f"RHS: {c}x + {c * d}.",
+            'Focus on the core quantities and terms linked to equation with brackets on both sides mixed signs within Algebraic Equations 2.',
+            'Recall the governing rule, relationship, or classification for equation with brackets on both sides mixed signs and write out the setup step.',
             f"Combine x terms: {a}x - {c}x = 2x.",
             f"Combine constants: {c * d} + {a * b} = {c * d + a * b}.",
             f"2x = {c * d + a * b} \\implies x = {ans_actual}.",
@@ -409,6 +445,10 @@ def arch_12_equation_expanding_two_brackets_on_same_side(rng: random.Random) -> 
             f"Expand: {a}x + {a} + {b}x - {2 * b} = {c_val} [1 mark]",
             f"Combine like terms: {a + b}x + {a - 2 * b} = {c_val} => x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand: {a}x + {a} + {b}x - {2 * b} = {c_val} [1 mark]",
+            f"Combine like terms: {a + b}x + {a - 2 * b} = {c_val} => x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Expand first bracket: {a}x + {a}.",
             f"Expand second bracket: {b}x - {2 * b}.",
@@ -445,6 +485,10 @@ def arch_13_equation_with_subtraction_of_bracket(rng: random.Random) -> Dict[str
             f"Distribute negative sign: {a}x + {b} - {c}x + {d} = {k} [1 mark]",
             f"Simplify: 3x + 7 = {k} => x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Distribute negative sign: {a}x + {b} - {c}x + {d} = {k} [1 mark]",
+            f"Simplify: 3x + 7 = {k} => x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Be careful with the minus sign: -({c}x - {d}) = -{c}x + {d}.",
             f"Combine like terms: ({a} - {c})x + ({b} + {d}) = 3x + 7.",
@@ -476,6 +520,10 @@ def arch_14_equation_nested_brackets_combining_like_terms(rng: random.Random) ->
             f"Expand brackets: 6x - 2 - 4x - 8 = {target} [1 mark]",
             f"Combine like terms: 2x - 10 = {target} => x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand brackets: 6x - 2 - 4x - 8 = {target} [1 mark]",
+            f"Combine like terms: 2x - 10 = {target} => x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Expand: 2(3x) - 2(1) - 4(x) - 4(2) = 6x - 2 - 4x - 8.",
             f"Combine: 2x - 10 = {target}.",
@@ -713,8 +761,8 @@ def arch_21_geometric_perimeter_equilateral_vs_square(rng: random.Random) -> Dic
         "subskill": "21_geometric_perimeter_equilateral_vs_square",
         "difficulty": "hard",
         "question_text": (
-            "An equilateral triangle has sides of length **$(x + 2)\\text{{ cm}}$**.\n"
-            "A square has sides of length **$(x - 1)\\text{{ cm}}$**.\n\n"
+            "An equilateral triangle has sides of length **$(x + 2)\\text{ cm}$**.\n"
+            "A square has sides of length **$(x - 1)\\text{ cm}$**.\n\n"
             "If both shapes have the **exact same perimeter**, write an equation and solve for $x$."
         ),
         "correct_answer": "Equation: 3(x + 2) = 4(x - 1). Solution: x = 10 cm.",

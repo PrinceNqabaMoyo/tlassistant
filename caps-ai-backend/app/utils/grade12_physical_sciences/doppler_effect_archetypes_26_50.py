@@ -98,7 +98,7 @@ def _build_freq_time_graph_svg(fl_app: float, fl_rec: float, fs: float, seed: in
     path_d = f"M {ox} {y_app} L {ox + 140} {y_app} L {ox + 180} {y_rec} L {ox + 340} {y_rec}"
 
     svg_content = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto" style="background:#f8fafc; border-radius:8px;">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" style="background:#f8fafc; border-radius:8px;">'
         f'<!-- seed:{seed} -->'
         f'<rect width="{w}" height="{h}" fill="#f8fafc" />'
         # Grid lines
@@ -142,7 +142,7 @@ def _build_freq_vs_speed_svg(fs: float, v: float, seed: int) -> Dict[str, Any]:
     x_end = ox + 320
 
     svg_content = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto" style="background:#f8fafc; border-radius:8px;">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" style="background:#f8fafc; border-radius:8px;">'
         f'<!-- seed:{seed} -->'
         f'<rect width="{w}" height="{h}" fill="#f8fafc" />'
         f'<line x1="{ox}" y1="{oy}" x2="{ox + 350}" y2="{oy}" stroke="#334155" stroke-width="2" />'
@@ -171,7 +171,7 @@ def _build_binary_star_svg(shift_px: int, seed: int) -> Dict[str, Any]:
     """Generates an inline vector SVG comparing reference vs binary star spectral absorption lines."""
     w, h = 480, 200
     svg_content = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto" style="background:#ffffff; border-radius:8px;">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" style="background:#ffffff; border-radius:8px;">'
         f'<!-- seed:{seed} -->'
         f'<rect width="{w}" height="{h}" fill="#f8fafc" />'
         # Spectrum Bar 1: Laboratory Reference
@@ -213,7 +213,7 @@ def _build_ultrasound_flow_svg(angle_deg: int, v_flow: float, seed: int) -> Dict
     """Generates an inline vector SVG of Doppler ultrasound transducer over a blood vessel."""
     w, h = 480, 240
     svg_content = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto" style="background:#ffffff; border-radius:8px;">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" style="background:#ffffff; border-radius:8px;">'
         f'<!-- seed:{seed} -->'
         f'<rect width="{w}" height="{h}" fill="#f8fafc" />'
         # Skin surface
@@ -737,7 +737,7 @@ def build_42_weather_doppler_radar_precipitation_tracking(r: random.Random) -> D
 # 43. Satellite Doppler tracking and GPS
 def build_43_satellite_doppler_tracking_and_gps(r: random.Random) -> Dict[str, Any]:
     prompt = (
-        "A low-Earth-orbit satellite orbiting at $7{{,}}5\\text{{ km}}\\cdot\\text{{s}}^{{-1}}$ transmits radio telemetry at $400\\text{{ MHz}}$.\n\n"
+        "A low-Earth-orbit satellite orbiting at $7{,}5\\text{ km}\\cdot\\text{s}^{-1}$ transmits radio telemetry at $400\\text{ MHz}$.\n\n"
         "1. Describe the change in received telemetry frequency as the satellite passes from horizon to horizon over a ground tracking station.\n"
         "2. Why must modern GPS receivers compensate for the Doppler effect when locking onto satellite signals?"
     )
@@ -746,8 +746,8 @@ def build_43_satellite_doppler_tracking_and_gps(r: random.Random) -> Dict[str, A
         "1. As the satellite rises above the horizon and approaches the ground station, the received frequency is **higher than 400 MHz**. "
         "At the zenith (closest approach), the line-of-sight velocity is zero, so the frequency momentarily equals **400 MHz**. "
         "As it recedes towards the opposite horizon, the frequency drops **below 400 MHz**.\n"
-        "2. GPS satellites travel at high orbital velocities (~$3{{,}}9\\text{{ km/s}}$). The resulting Doppler frequency shifts "
-        "(up to $\\pm 5\\text{{ kHz}}$ on the $L_1$ frequency) would prevent the receiver's tracking loop from acquiring and decoding "
+        "2. GPS satellites travel at high orbital velocities (~$3{,}9\\text{ km/s}$). The resulting Doppler frequency shifts "
+        "(up to $\\pm 5\\text{ kHz}$ on the $L_1$ frequency) would prevent the receiver's tracking loop from acquiring and decoding "
         "the pseudo-random timing codes unless the Doppler shift is calculated and compensated."
     )
     return _make_q(
@@ -762,7 +762,7 @@ def build_43_satellite_doppler_tracking_and_gps(r: random.Random) -> Dict[str, A
 def build_44_sonic_boom_and_mach_number_threshold(r: random.Random) -> Dict[str, Any]:
     prompt = (
         "A supersonic jet accelerates from subsonic speed ($v_S < v$) through the sound barrier ($v_S = v$) "
-        "to supersonic flight ($v_S > v$) in air where $v = 340\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$.\n\n"
+        "to supersonic flight ($v_S > v$) in air where $v = 340\\text{ m}\\cdot\\text{s}^{-1}$.\n\n"
         "1. Describe what happens to the circular wavefronts ahead of the aircraft as $v_S \\to v$.\n"
         "2. Explain the physical origin of a **sonic boom** heard on the ground when $v_S > v$."
     )

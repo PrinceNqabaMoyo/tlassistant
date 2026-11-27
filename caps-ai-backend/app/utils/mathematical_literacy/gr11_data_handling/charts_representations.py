@@ -57,7 +57,7 @@ def generate_subskill_37(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Look for the tallest bar on the vertical bar chart and read its value from the vertical axis.",
         tier_2=f"The highest bar is '{max_cat}' reaching {_fmt_curr(max_amt)}.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -118,8 +118,8 @@ def generate_subskill_38(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract the height of the Pure Mathematics bar from the Mathematical Literacy bar for 2023.",
-        tier_2=f"{pass_mathlit[1]} - {pass_puremath[1]} = {diff_2023}.",
-        tier_3=f"Difference = {diff_2023} percentage points.",
+        tier_2=f"Evaluate {pass_mathlit[1]} - {pass_puremath[1]} carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -158,8 +158,8 @@ def generate_subskill_39(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide the electricity portion by the total stacked bar height and multiply by 100.",
-        tier_2=f"({_fmt(elec_part)} ÷ {_fmt(total_bill)}) × 100% = {_fmt(pct_elec, 1)}%.",
-        tier_3=f"Answer: {_fmt(pct_elec, 1)}%.",
+        tier_2=f"Evaluate ({_fmt(elec_part)} ÷ {_fmt(total_bill)}) × 100% carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -196,7 +196,7 @@ def generate_subskill_40(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Remember: histograms display continuous data and have touching bars; bar charts display distinct categories with gaps.",
         tier_2="Identify the statement distinguishing continuous touching bars from separated categorical bars.",
-        tier_3=f"Correct distinction: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -246,7 +246,7 @@ def generate_subskill_41(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Sector Angle = (Category Frequency ÷ Total) × 360°.",
         tier_2=f"Divide {part_learners} by {total_learners} and multiply by 360°.",
-        tier_3=f"Angle = {_fmt(sector_angle, 1)}°.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -281,8 +281,8 @@ def generate_subskill_42(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply total budget by the percentage divided by 100.",
-        tier_2=f"{pct}% of {_fmt_curr(total_people * 10000)} = ({pct} ÷ 100) × {_fmt_curr(total_people * 10000)}.",
-        tier_3=f"Allocation = {_fmt_curr(count * 10000)}.",
+        tier_2=f"Evaluate {pct}% of {_fmt_curr(total_people * 10000)} carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -330,7 +330,7 @@ def generate_subskill_43(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Check the overall direction of the line and calculate the difference between adjacent monthly points.",
         tier_2="Rainfall decreases from Jan to Jun. The biggest drop is from 85 mm to 45 mm (40 mm) between March and April.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -365,9 +365,10 @@ def generate_subskill_44(r: random.Random) -> Dict[str, Any]:
     distractors = [
         f"{other[1]} ({other[2]})"
         for other in [
-            ("", "Strong Positive Correlation", "points slope upwards from left to right"),
-            ("", "Strong Negative Correlation", "points slope downwards from left to right"),
-            ("", "Zero Correlation (No Relationship)", "points are scattered randomly with no line trend"),
+            ("", "Strong Positive Correlation", "both variables increase steadily together with points sloping upwards from left to right"),
+            ("", "Strong Negative Correlation", "as one variable increases the other decreases with points sloping downwards from left to right"),
+            ("", "Zero Correlation (No Relationship)", "the variables have no logical connection and points are scattered randomly with no trend"),
+            ("", "Weak Curvilinear Correlation", "points follow a subtle U-shaped curve rather than a straight linear upward or downward trend"),
         ]
         if other[1] != corr_type
     ][:3]
@@ -388,7 +389,7 @@ def generate_subskill_44(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Determine whether an increase in one variable leads to an increase, decrease, or has no effect on the other.",
-        tier_2=f"{corr_reason}.",
-        tier_3=f"Correlation: {corr_type}.",
+        tier_2=f"Compute the step {corr_reason} carefully and verify units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )

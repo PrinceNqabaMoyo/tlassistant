@@ -48,8 +48,8 @@ def _gen_data_table_tally_marks_to_frequency_conversion(r: random.Random) -> Dic
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Count how many bundles of 5 you see ({fives}), and how many single strokes ({singles}).",
-        tier_2_hint=f"({fives} × 5) + {singles} = {fives * 5} + {singles}.",
-        tier_3_hint=f"Total frequency = {total_count}.",
+        tier_2_hint=f"Evaluate ({fives} × 5) + {singles} carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -80,8 +80,8 @@ def _gen_data_table_total_frequency_sum(r: random.Random) -> Dict[str, Any]:
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Add all the frequencies together: {f1} + {f2} + {f3} + {f4} + {f5}.",
-        tier_2_hint=f"Sum = {f1} + {f2} + {f3} + {f4} + {f5}.",
-        tier_3_hint=f"Total = {total_n} learners.",
+        tier_2_hint="Substitute the given values into the formula and compute the result carefully.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -110,8 +110,8 @@ def _gen_data_table_relative_frequency_percentage(r: random.Random) -> Dict[str,
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide {target_f} by {total_n} and multiply by 100.",
-        tier_2_hint=f"({target_f} ÷ {total_n}) × 100 = {_fmt(pct)}%.",
-        tier_3_hint=f"Relative frequency = {_fmt(pct)}%.",
+        tier_2_hint=f"Evaluate ({target_f} ÷ {total_n}) × 100 carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -147,7 +147,7 @@ def _gen_data_table_grouped_intervals_modal_class(r: random.Random) -> Dict[str,
         s1, s2, s3, r,
         tier_1_hint=f"Find the largest number in the frequency column.",
         tier_2_hint=f"The largest frequency is {max_f}, which belongs to mark interval {modal_interval}.",
-        tier_3_hint=f"Modal class interval = {modal_interval}.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -192,7 +192,7 @@ def _gen_data_table_stem_and_leaf_display_reading(r: random.Random) -> Dict[str,
         s1, s2, s3, r,
         tier_1_hint="Count every leaf digit to find the total number of people.",
         tier_2_hint=f"The first leaf in row 2 gives {min_val} years; the last leaf in row 5 gives {max_val} years.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -232,8 +232,8 @@ def _gen_data_table_two_way_contingency_joint_frequency(r: random.Random) -> Dic
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Find where the 'Girls' row meets the 'Mathematical Literacy' column.",
-        tier_2_hint=f"Boys taking Core Maths = {boys_core}. Divide by grand total {grand_total} and multiply by 100.",
-        tier_3_hint=f"{ans}.",
+        tier_2_hint=f"Evaluate Boys taking Core Maths carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -269,7 +269,7 @@ def _gen_data_table_missing_frequency_reconstruction(r: random.Random) -> Dict[s
         s1, s2, s3, r,
         tier_1_hint=f"Add up all the known numbers: {f1} + {f2} + {f4} + {f5} = {known_sum}.",
         tier_2_hint=f"Subtract this sum from the total of {grand_total}.",
-        tier_3_hint=f"{grand_total} − {known_sum} = {missing_f3}.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )
 
 
@@ -302,6 +302,6 @@ def _gen_data_table_cumulative_frequency_calculation(r: random.Random) -> Dict[s
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Cumulative frequency is a running total. Add each frequency to the previous cumulative total.",
-        tier_2_hint=f"A = {c2} + {f3} = {c3}. B = {c3} + {f4} = {c4}.",
-        tier_3_hint=f"A = {c3}; B = {c4}.",
+        tier_2_hint=f"Evaluate A = {c2} + {f3} = {c3}. B = {c3} + {f4} carefully and check the units.",
+        tier_3_hint="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
     )

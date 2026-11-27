@@ -774,7 +774,7 @@ def build_10_exponential_trinomial_factorisation(r: random.Random) -> Dict[str, 
         },
         hints={
             "nudge": f"Let k = {base}^x. The numerator is a standard quadratic: k² - {b_coef}k + {c_val}.",
-            "concept": "Find two numbers that multiply to {c_val} and add up to -{b_coef}.",
+            "concept": f"Find two numbers that multiply to {c_val} and add up to -{b_coef}.",
             "breakdown": f"k² - {b_coef}k + {c_val} = (k - {p})(k - {q_val}). Replacing k with {base}^x and dividing by ({base}^x - {p}) gives {base}^x - {q_val}.",
         },
         misconception_tags=["failing_to_treat_exponential_expression_as_quadratic"],

@@ -65,8 +65,8 @@ def generate_subskill_1(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find the perimeter: 2 × (length + width), subtract the gate width, then multiply by the cost per metre.",
-        tier_2=f"Perimeter = 2({length} + {width}) = {perim} m. Net fencing = {perim} - {gate_width} = {fence_length} m.",
-        tier_3=f"Total cost = {fence_length} × R {cost_per_m:.2f} = {correct_ans}.",
+        tier_2=f"Evaluate Perimeter = 2({length} + {width}) = {perim} m. Net fencing = {perim} - {gate_width} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -126,8 +126,8 @@ def generate_subskill_2(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Circumference = π × diameter. Then multiply by the cost per metre.",
-        tier_2=f"Circumference = 3,142 × {diameter} = {circ} m. Cost = {circ} × R {cost_per_m:.2f}.",
-        tier_3=f"Result: {correct_ans}.",
+        tier_2=f"Evaluate Circumference = 3,142 × {diameter} = {circ} m. Cost carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -182,8 +182,8 @@ def generate_subskill_3(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="A closed semi-circle has two parts: the curved arc (π × r) plus the straight diameter (2 × r).",
-        tier_2=f"Arc = 3,142 × {radius} = {arc_len} m. Straight edge = 2 × {radius} = {diameter} m.",
-        tier_3=f"Total perimeter = {arc_len} + {diameter} = {correct_ans}.",
+        tier_2=f"Evaluate Arc = 3,142 × {radius} = {arc_len} m. Straight edge = 2 × {radius} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -235,8 +235,8 @@ def generate_subskill_4(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Floor Area = length × width. Skirting = perimeter minus the door opening.",
-        tier_2=f"Area = {length} × {width} = {area} m². Perimeter = 2({length}+{width}) = {perim} m. Skirting = {perim} - {door_opening}.",
-        tier_3=f"Result: {correct_ans}.",
+        tier_2=f"Evaluate Area = {length} × {width} = {area} m². Perimeter = 2({length}+{width}) = {perim} m. Skirting carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -287,8 +287,8 @@ def generate_subskill_5(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Use the formula Area = 1/2 × base × height.",
-        tier_2=f"Area = 0,5 × {base_m} × {height_m}.",
-        tier_3=f"Area = {correct_ans}.",
+        tier_2="Substitute the given values into the formula and compute the result carefully.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -338,8 +338,8 @@ def generate_subskill_6(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Square the radius first, then multiply by π (3,142).",
-        tier_2=f"r² = {radius_m}² = {radius_m**2:.2f}. Area = 3,142 × {radius_m**2:.2f}.",
-        tier_3=f"Area = {correct_ans}.",
+        tier_2=f"Evaluate r² = {radius_m}² = {radius_m**2:.2f}. Area carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -391,8 +391,8 @@ def generate_subskill_7(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add the two parallel sides, divide by 2, then multiply by the height.",
-        tier_2=f"({side_a} + {side_b}) ÷ 2 = {(side_a + side_b)/2}. Multiply by {height}.",
-        tier_3=f"Area = {correct_ans}.",
+        tier_2=f"Evaluate ({side_a} + {side_b}) ÷ 2 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -454,8 +454,8 @@ def generate_subskill_8(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the area of each rectangular section separately and add them together.",
-        tier_2=f"Section A = {l1} × {w1} = {area_a} m². Section B = {l2} × {w2} = {area_b} m².",
-        tier_3=f"Total area = {area_a} + {area_b} = {correct_ans}.",
+        tier_2=f"Evaluate Section A = {l1} × {w1} = {area_a} m². Section B = {l2} × {w2} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -521,7 +521,7 @@ def generate_subskill_9(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find the total wall area, calculate the area of the door and windows, then subtract the openings.",
-        tier_2=f"Gross = {wall_length} × {wall_height} = {gross_wall_area} m². Deductions = {door_area} + {window_area} = {deductions} m².",
-        tier_3=f"Net paintable area = {gross_wall_area} - {deductions} = {correct_ans}.",
+        tier_2=f"Evaluate Gross = {wall_length} × {wall_height} = {gross_wall_area} m². Deductions = {door_area} + {window_area} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

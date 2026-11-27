@@ -85,7 +85,7 @@ def arch_01_definition_of_an_entrepreneur(rng: random.Random) -> Dict[str, Any]:
         "Definition of an Entrepreneur", prompt, correct, distractors, sol,
         {"tier_1": "Notice the combination of business idea, investment, organisation, risk, and profit motive.",
          "tier_2": "Which role combines risk-taking and business ownership?",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_entrepreneur_with_employee"], curriculum_ref="Term 3 > The entrepreneur > Definition"
     )
 
@@ -117,7 +117,7 @@ def arch_02_entrepreneur_vs_salaried_employee(rng: random.Random) -> Dict[str, A
         "Entrepreneur vs Salaried Employee", prompt, correct, distractors, sol,
         {"tier_1": "Ask who carries financial loss risk and owns the business profit.",
          "tier_2": "Employees earn fixed wages; entrepreneurs risk capital for variable profit.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["equates_wage_labour_with_entrepreneurship"]
     )
 
@@ -145,7 +145,7 @@ def arch_03_smme_acronym_and_scope(rng: random.Random) -> Dict[str, Any]:
         "SMME Acronym and Definition", prompt, correct, distractors, sol,
         {"tier_1": "Think of business sizes from tiny micro-traders up to medium firms.",
          "tier_2": "Each letter represents enterprise scale: Small, Medium, Micro, Enterprises.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["misinterprets_smme_acronym"]
     )
 
@@ -183,7 +183,7 @@ def arch_04_smme_economic_weight_south_africa_svg(rng: random.Random) -> Dict[st
         "SMME Role in South African Employment", prompt, correct, distractors, sol,
         {"tier_1": "Look at both the 98% enterprise share and the employment bar (>50%).",
          "tier_2": "When small businesses grow, who hires the majority of South African jobseekers?",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["overlooks_smme_employment_share"],
         diagram_spec=_svg_spec(svg_body, 580, 185),
     )
@@ -217,7 +217,7 @@ def arch_05_push_factors_starting_a_business(rng: random.Random) -> Dict[str, An
         "Push Reasons for Entrepreneurship", prompt, correct, distractors, sol,
         {"tier_1": "What difficulty in the job market drove the decision to start a venture?",
          "tier_2": f"Think about unemployment, low pay, and working hard for someone else ({push_reason[:30]}...).",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_unemployment_driver"]
     )
 
@@ -250,7 +250,7 @@ def arch_06_autonomy_pull_motivations(rng: random.Random) -> Dict[str, Any]:
         "Autonomy: Being Your Own Boss", prompt, correct, distractors, sol,
         {"tier_1": "What benefit comes from answering to yourself rather than a manager?",
          "tier_2": "Independence lets owners pick schedule, methods, and retain profits.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["misunderstands_business_ownership_autonomy"]
     )
 
@@ -283,7 +283,7 @@ def arch_07_needs_wants_community_opportunities(rng: random.Random) -> Dict[str,
         "Turning Community Needs into Ventures", prompt, correct, distractors, sol,
         {"tier_1": "Look at how solving a customer inconvenience creates demand.",
          "tier_2": "Entrepreneurs earn income by fulfilling real needs or wants reliably.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_customer_need_fit"]
     )
 
@@ -312,7 +312,7 @@ def arch_08_market_research_definition_purpose(rng: random.Random) -> Dict[str, 
         "Market Research Definition & Purpose", prompt, correct, distractors, sol,
         {"tier_1": "What term means surveying your target customers before producing?",
          "tier_2": f"Ask yourself how {person} avoids guessing what customers want.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_market_research_with_auditing"]
     )
 
@@ -354,7 +354,7 @@ def arch_09_competitor_mapping_and_niche_svg(rng: random.Random) -> Dict[str, An
         "Competitor Analysis and Finding a Niche", prompt, correct, distractors, sol,
         {"tier_1": "Look at when and what the existing rivals fail to offer.",
          "tier_2": f"Instead of copying {rivals} tuckshops, serve the early/late commuter gap.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["copies_crowded_competitors_blindly"],
         diagram_spec=_svg_spec(svg_body, 580, 190),
     )
@@ -385,7 +385,7 @@ def arch_10_trait_calculated_risk_taking(rng: random.Random) -> Dict[str, Any]:
         "Calculated Risk-Taking vs Recklessness", prompt, correct, distractors, sol,
         {"tier_1": "Notice both willingness to take risk AND careful market testing beforehand.",
          "tier_2": "Entrepreneurs manage risk thoughtfully rather than gambling blindly.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["equates_entrepreneurial_risk_with_gambling"]
     )
 
@@ -415,7 +415,7 @@ def arch_11_trait_perseverance_in_adversity(rng: random.Random) -> Dict[str, Any
         "Trait: Perseverance Through Adversity", prompt, correct, distractors, sol,
         {"tier_1": "Focus on the response to setbacks: 'refused to quit' and 'rebuilt'.",
          "tier_2": "Which characteristic means never giving up when obstacles hit?",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_perseverance_with_luck"]
     )
 
@@ -447,7 +447,7 @@ def arch_12_trait_creativity_and_imagination(rng: random.Random) -> Dict[str, An
         "Trait: Creativity and Imagination", prompt, correct, distractors, sol,
         {"tier_1": "Inventing a novel good/approach points directly to creative thinking.",
          "tier_2": "Entrepreneurs use imagination to spot original solutions.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_creativity_with_copying"]
     )
 
@@ -476,7 +476,7 @@ def arch_13_trait_vision_and_confidence(rng: random.Random) -> Dict[str, Any]:
         "Traits: Vision and Confidence", prompt, correct, distractors, sol,
         {"tier_1": "One trait relates to picturing the future; the other relates to pitching boldly.",
          "tier_2": "Match picturing growth -> vision; pitching principal -> self-confidence.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["overlooks_vision_role"]
     )
 
@@ -505,7 +505,7 @@ def arch_14_trait_energy_and_hard_work(rng: random.Random) -> Dict[str, Any]:
         "Traits: High Energy and Hard Work", prompt, correct, distractors, sol,
         {"tier_1": "Think about how many tasks a startup founder performs alone every day.",
          "tier_2": "Long hours covering production, sales, and books demand stamina.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["assumes_entrepreneurship_needs_little_effort"]
     )
 
@@ -534,7 +534,7 @@ def arch_15_trait_curiosity_and_prototyping(rng: random.Random) -> Dict[str, Any
         "Trait: Curiosity and Trying New Ideas", prompt, correct, distractors, sol,
         {"tier_1": "Notice the questioning attitude and multiple prototype tests.",
          "tier_2": "Good entrepreneurs are curious and test new ideas systematically.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["neglects_iterative_testing"]
     )
 
@@ -563,7 +563,7 @@ def arch_16_trait_responsibility_and_service(rng: random.Random) -> Dict[str, An
         "Traits: Responsibility and Customer Service", prompt, correct, distractors, sol,
         {"tier_1": "How does owning a mistake and protecting customer trust build long-term sales?",
          "tier_2": "A good entrepreneur is responsible, enjoys people, and wants to serve others well.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["justifies_unethical_customer_neglect"]
     )
 
@@ -592,7 +592,7 @@ def arch_17_networking_with_peers_and_mentors(rng: random.Random) -> Dict[str, A
         "Networking with Like-Minded Entrepreneurs", prompt, correct, distractors, sol,
         {"tier_1": "Notice the collaborative sharing of supplier tips and mutual support.",
          "tier_2": "Entrepreneurs succeed faster when linking up with supportive peers and mentors.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["thinks_entrepreneurs_must_work_isolated"]
     )
 
@@ -622,7 +622,7 @@ def arch_18_skill_critical_vs_creative_thinking(rng: random.Random) -> Dict[str,
         "Skills: Critical vs Creative Thinking", prompt, correct, distractors, sol,
         {"tier_1": "Analysing why sales dropped vs inventing a new combo.",
          "tier_2": "Diagnosing challenges logically = critical thinking; generating new ideas = creative thinking.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_critical_analysis_with_creativity"]
     )
 
@@ -651,7 +651,7 @@ def arch_19_skill_planning_and_organising(rng: random.Random) -> Dict[str, Any]:
         "Skills: Planning and Organising", prompt, correct, distractors, sol,
         {"tier_1": "Checklists and tidy routing describe operational skills.",
          "tier_2": "Think of preparing ahead and keeping resources systematically arranged.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["underestimates_planning_and_organisation"]
     )
 
@@ -680,7 +680,7 @@ def arch_20_skill_resourcefulness_and_opportunity_finding(rng: random.Random) ->
         "Skill: Resourcefulness with Limited Funds", prompt, correct, distractors, sol,
         {"tier_1": "Notice how clever use of free off-cuts and borrowed assets overcomes low cash.",
          "tier_2": "Making the best of scarce tools = resourcefulness.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["thinks_large_capital_is_always_mandatory"]
     )
 
@@ -711,7 +711,7 @@ def arch_21_scaling_to_large_and_multinational(rng: random.Random) -> Dict[str, 
         "Scaling From Startup to Multinational", prompt, correct, distractors, sol,
         {"tier_1": "Look at where the founder started versus what the enterprise grew into.",
          "tier_2": "Entrepreneurship covers micro-ventures all the way to global firms.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["limits_entrepreneurship_to_informal_survival"]
     )
 
@@ -796,7 +796,7 @@ def arch_24_securing_startup_capital_investor_hesitation(rng: random.Random) -> 
         "Why Start-up Capital Is Hard to Raise", prompt, correct, distractors, sol,
         {"tier_1": "Put yourself in the lender's shoes lending to a business with zero sales history.",
          "tier_2": "Uncertainty about survival and loan repayment causes lender caution.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_lender_repayment_risk"]
     )
 
@@ -827,7 +827,7 @@ def arch_25_owner_time_allocation_schedule_table(rng: random.Random) -> Dict[str
         headers, rows, cmap, chints, f"Total Weekly Hours = {tot_h}", sol,
         {"tier_1": "Add the hours across Core Production, Marketing, Finance, and Administration.",
          "tier_2": f"Sum {core_h} + {mkt_h} + {fin_h} + {adm_h}.",
-         "tier_3": f"{tot_h} hours"},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["underestimates_non_production_admin_time"], marks=2,
     )
 

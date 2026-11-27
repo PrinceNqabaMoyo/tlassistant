@@ -130,7 +130,7 @@ def arch_03_periodic_table_nonmetal_region_location(rng: random.Random) -> Dict[
         ["periodic_table_nonmetal_region_error"],
         "Recall the diagonal stepped dividing line separating metals on the left from non-metals on the right.",
         "Non-metals = right of the stepped line; O & S = Group 16.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions nonmetals oxygen, checking units, signs, and Reactions Nonmetals Oxygen conventions.', options=options,
     )
 
 
@@ -245,7 +245,7 @@ def arch_08_limewater_test_positive_milky_observation(rng: random.Random) -> Dic
         ["gas_test_co2_vs_o2_h2_confusion"],
         "Remember: Oxygen relights a glowing splint; Hydrogen pops; Carbon dioxide tests with limewater.",
         "CO2 + clear limewater -> milky/cloudy white precipitate.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions nonmetals oxygen, checking units, signs, and Reactions Nonmetals Oxygen conventions.', options=options,
     )
 
 
@@ -499,7 +499,7 @@ def arch_18_sulfur_dioxide_food_preservative_dried_fruit_sa(rng: random.Random) 
         ["food_preservative_dosage_misconception"],
         "Compare the body size and lethal dose of microscopic bacteria vs humans.",
         "Tiny controlled doses inhibit bacteria/fungi without harming humans.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions nonmetals oxygen, checking units, signs, and Reactions Nonmetals Oxygen conventions.', options=options,
     )
 
 

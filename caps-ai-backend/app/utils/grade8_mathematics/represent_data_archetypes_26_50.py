@@ -34,6 +34,9 @@ def arch_26_histogram_percentage_of_learners_in_interval(rng: random.Random) -> 
         "marking_schema": [
             f"Calculate percentage: ({freq}/{total}) * 100% = {pct}% (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate percentage: ({freq}/{total}) * 100% = {pct}% (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{pct}%"}",
         "hints": [
             f"Divide frequency by total: $\\frac{{{freq}}}{{{total}}}$.",
             f"Multiply by 100%: $\\frac{{{freq}}}{{{total}}} \\times 100\\% = {pct}\\%$.",
@@ -64,9 +67,12 @@ def arch_27_histogram_determining_class_width_from_axis(rng: random.Random) -> D
         "marking_schema": [
             f"Class width = {high} - {low} = {w} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Class width = {high} - {low} = {w} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(w)}",
         "hints": [
             "For continuous boundary intervals, class width = upper boundary - lower boundary.",
-            f"$\\text{{Class width}} = {high} - {low} = {w}$.",
+            'Recall the governing rule, relationship, or classification for histogram determining class width from axis and write out the setup step.',
             f"Class width = {w}.",
         ],
         "misconception_tags": ["class_width_boundary_subtraction_slip"],
@@ -89,6 +95,9 @@ def arch_28_histogram_vs_bar_graph_distinction(rng: random.Random) -> Dict[str, 
         "marking_schema": [
             "State bar graphs = discrete/categorical data with spaces; histograms = continuous grouped data touching without spaces: 2 marks",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "State bar graphs = discrete/categorical data with spaces; histograms = continuous grouped data touching without spaces: 2 marks",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"A bar graph represents discrete or categorical data (with spaces between bars), whereas a histogram represents continuous numerical data grouped into intervals (bars touch without spaces)."}",
         "hints": [
             "Bar graphs display discrete categories (like transport modes or favorite colors).",
             "Histograms display continuous numerical measurements grouped into intervals (like height, mass, or time).",
@@ -120,6 +129,9 @@ def arch_29_histogram_identifying_least_frequent_interval(rng: random.Random) ->
         "marking_schema": [
             f"Identify interval with lowest frequency: {least_int} (frequency 4) (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify interval with lowest frequency: {least_int} (frequency 4) (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{least_int}",
         "hints": [
             "Look for the interval with the smallest frequency.",
             "The minimum frequency is 4.",
@@ -152,6 +164,9 @@ def arch_30_histogram_estimating_median_interval(rng: random.Random) -> Dict[str
         "marking_schema": [
             "Find position (25+1)/2 = 13th learner => interval 20 - 29: 2 marks",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Find position (25+1)/2 = 13th learner => interval 20 - 29: 2 marks",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"20 - 29"}",
         "hints": [
             "With $N = 25$ learners, the median is the 13th ordered value.",
             "The first interval contains learners 1 to 5.",
@@ -191,6 +206,9 @@ def arch_31_pie_chart_calculating_sector_angle_from_fraction(rng: random.Random)
         "marking_schema": [
             f"Multiply fraction by 360 degrees: ({num}/{den}) * 360 = {angle}° (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply fraction by 360 degrees: ({num}/{den}) * 360 = {angle}° (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{angle}°"}",
         "hints": [
             "A complete circle in a pie chart contains $360^\\circ$.",
             f"Multiply the fraction by $360^\\circ$: $\\frac{{{num}}}{{{den}}} \\times 360^\\circ$.",
@@ -220,10 +238,13 @@ def arch_32_pie_chart_calculating_sector_angle_from_percentage(rng: random.Rando
         "marking_schema": [
             f"Calculate angle: ({pct}/100) * 360 = {angle}° (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate angle: ({pct}/100) * 360 = {angle}° (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{angle}°"}",
         "hints": [
             f"Formula: $\\text{{Angle}} = \\frac{{\\text{{Percentage}}}}{{100}} \\times 360^\\circ$.",
             f"$\\frac{{{pct}}}{{100}} \\times 360^\\circ = {angle}^\\circ$.",
-            f"Angle = {angle}°.",
+            'Execute the full calculation or structured reasoning for pie chart calculating sector angle from percentage, checking units, signs, and Represent Data conventions.',
         ],
         "misconception_tags": ["percentage_to_angle_scaling_slip"],
         "diagram_spec": None,
@@ -250,9 +271,12 @@ def arch_33_pie_chart_calculating_frequency_from_sector_angle(rng: random.Random
         "marking_schema": [
             f"Frequency = ({angle}/360) * {total} = {freq} learners (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Frequency = ({angle}/360) * {total} = {freq} learners (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(freq)}",
         "hints": [
             f"Find what fraction of the circle {angle}° represents: $\\frac{{{angle}}}{{360}}$.",
-            f"Multiply by total learners: $\\frac{{{angle}}}{{360}} \\times {total} = {freq}$.",
+            'Recall the governing rule, relationship, or classification for pie chart calculating frequency from sector angle and write out the setup step.',
             f"Number of learners = {freq}.",
         ],
         "misconception_tags": ["angle_to_frequency_inversion_error"],
@@ -280,10 +304,13 @@ def arch_34_pie_chart_calculating_frequency_from_percentage(rng: random.Random) 
         "marking_schema": [
             f"Calculate frequency: ({pct}/100) * {total} = {freq} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate frequency: ({pct}/100) * {total} = {freq} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(freq)}",
         "hints": [
-            f"Calculate {pct}% of {total}.",
-            f"$\\frac{{{pct}}}{{100}} \\times {total} = {freq}$.",
-            f"Answer: {freq}.",
+            'Focus on the core quantities and terms linked to pie chart calculating frequency from percentage within Represent Data.',
+            'Recall the governing rule, relationship, or classification for pie chart calculating frequency from percentage and write out the setup step.',
+            'Execute the full calculation or structured reasoning for pie chart calculating frequency from percentage, checking units, signs, and Represent Data conventions.',
         ],
         "misconception_tags": ["percentage_of_total_multiplication_slip"],
         "diagram_spec": None,
@@ -320,10 +347,13 @@ def arch_35_pie_chart_reading_proportions_from_svg_diagram(rng: random.Random) -
         "marking_schema": [
             "Identify Soccer with 50% sector: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify Soccer with 50% sector: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Soccer"}",
         "hints": [
             "Half of the circle forms a semicircle with an angle of $180^\\circ$.",
-            "The legend and sector indicate that Soccer is 50%.",
-            "Sport: Soccer.",
+            'Recall the governing rule, relationship, or classification for pie chart reading proportions from svg diagram and write out the setup step.',
+            'Execute the full calculation or structured reasoning for pie chart reading proportions from svg diagram, checking units, signs, and Represent Data conventions.',
         ],
         "misconception_tags": ["pie_chart_legend_matching_error"],
         "diagram_spec": {
@@ -349,10 +379,13 @@ def arch_36_pie_chart_sum_of_angles_in_full_circle(rng: random.Random) -> Dict[s
         "marking_schema": [
             "State 360 degrees: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "State 360 degrees: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"360°"}",
         "hints": [
             "A full circular revolution consists of 360 degrees.",
             "All sectors in a pie chart must combine to fill the entire circle.",
-            "Sum = 360°.",
+            'Execute the full calculation or structured reasoning for pie chart sum of angles in full circle, checking units, signs, and Represent Data conventions.',
         ],
         "misconception_tags": ["angle_sum_full_revolution_confusion"],
         "diagram_spec": None,
@@ -382,9 +415,12 @@ def arch_37_pie_chart_half_circle_and_quarter_circle_angles(rng: random.Random) 
         "marking_schema": [
             f"State sector angle for {fraction_choice}: {ans} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"State sector angle for {fraction_choice}: {ans} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Multiply the fraction by 360°.",
-            f"Sector angle = {ans}.",
+            'Recall the governing rule, relationship, or classification for pie chart half circle and quarter circle angles and write out the setup step.',
         ],
         "misconception_tags": ["fraction_of_circle_angle_slip"],
         "diagram_spec": None,
@@ -412,10 +448,13 @@ def arch_38_pie_chart_calculating_missing_sector_angle(rng: random.Random) -> Di
         "marking_schema": [
             f"Subtract from 360: 360 - ({a1} + {a2} + {a3}) = {missing}° (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract from 360: 360 - ({a1} + {a2} + {a3}) = {missing}° (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{missing}°"}",
         "hints": [
             "All angles in a pie chart sum to 360°.",
             f"$\\text{{Missing angle}} = 360^\\circ - ({a1}^\\circ + {a2}^\\circ + {a3}^\\circ)$.",
-            f"Answer: {missing}°.",
+            'Execute the full calculation or structured reasoning for pie chart calculating missing sector angle, checking units, signs, and Represent Data conventions.',
         ],
         "misconception_tags": ["circle_angle_subtraction_slip"],
         "diagram_spec": None,
@@ -443,10 +482,13 @@ def arch_39_pie_chart_calculating_missing_sector_percentage(rng: random.Random) 
         "marking_schema": [
             f"Subtract from 100%: 100 - ({p1} + {p2} + {p3}) = {missing}% (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract from 100%: 100 - ({p1} + {p2} + {p3}) = {missing}% (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{missing}%"}",
         "hints": [
             "The sum of all percentages in a pie chart must equal 100%.",
             f"$\\text{{Missing percentage}} = 100\\% - ({p1}\\% + {p2}\\% + {p3}\\%)$.",
-            f"Result = {missing}%.",
+            'Execute the full calculation or structured reasoning for pie chart calculating missing sector percentage, checking units, signs, and Represent Data conventions.',
         ],
         "misconception_tags": ["percentage_sum_100_subtraction_error"],
         "diagram_spec": None,
@@ -472,6 +514,9 @@ def arch_40_pie_chart_converting_fraction_of_day_to_sector_angle(rng: random.Ran
         "marking_schema": [
             f"Angle = ({hours}/24) * 360 = {angle}° (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Angle = ({hours}/24) * 360 = {angle}° (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{angle}°"}",
         "hints": [
             f"Fraction of the day = $\\frac{{{hours}}}{{24}}$.",
             f"Multiply by $360^\\circ$: $\\frac{{{hours}}}{{24}} \\times 360^\\circ = {angle}^\\circ$.",
@@ -517,6 +562,9 @@ def arch_41_broken_line_graph_reading_temperature_over_time(rng: random.Random) 
         "marking_schema": [
             "Read vertical temperature at 10:00: 26 °C (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Read vertical temperature at 10:00: 26 °C (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"26 °C"}",
         "hints": [
             "Locate 10:00 (x = 4) on the horizontal time axis.",
             "Trace vertically to the data point and across to the temperature axis.",
@@ -553,9 +601,12 @@ def arch_42_broken_line_graph_identifying_steepest_rise_or_fall(rng: random.Rand
         "marking_schema": [
             "Identify 08:00 to 10:00 (rate of 6 °C/hr): 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify 08:00 to 10:00 (rate of 6 °C/hr): 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"08:00 to 10:00"}",
         "hints": [
             "Steepest rate means the greatest rise per hour.",
-            "08:00 to 10:00 had a rise of 12°C in 2 hours (6°C per hour), which is the greatest.",
+            'Recall the governing rule, relationship, or classification for broken line graph identifying steepest rise or fall and write out the setup step.',
             "Interval: 08:00 to 10:00.",
         ],
         "misconception_tags": ["steepest_slope_rate_misidentification"],
@@ -583,9 +634,12 @@ def arch_43_broken_line_graph_calculating_overall_change(rng: random.Random) -> 
         "marking_schema": [
             f"Overall change = {t_end} - {t_start} = {diff} °C (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Overall change = {t_end} - {t_start} = {diff} °C (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{diff} °C"}",
         "hints": [
             f"$\\text{{Change}} = \\text{{Final value}} - \\text{{Initial value}} = {t_end} - {t_start}$.",
-            f"Change = {diff} °C.",
+            'Recall the governing rule, relationship, or classification for broken line graph calculating overall change and write out the setup step.',
         ],
         "misconception_tags": ["overall_change_subtraction_slip"],
         "diagram_spec": None,
@@ -607,6 +661,9 @@ def arch_44_broken_line_graph_why_dots_are_connected_by_lines(rng: random.Random
         "marking_schema": [
             "Explain that lines show trends and patterns of change over continuous time: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Explain that lines show trends and patterns of change over continuous time: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Connecting segments help visualize the direction, trend, and continuous pattern of change over time."}",
         "hints": [
             "Broken-line graphs track continuous variables over time.",
             "Connecting lines make it easy to see when a quantity is rising, falling, or remaining steady.",
@@ -636,6 +693,9 @@ def arch_45_comparing_two_series_on_broken_line_graph(rng: random.Random) -> Dic
         "marking_schema": [
             "Identify May where Cow B (330 kg) > Cow A (310 kg): 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify May where Cow B (330 kg) > Cow A (310 kg): 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"May"}",
         "hints": [
             "Compare the two masses month by month.",
             "In April they were tied at 295 kg.",
@@ -662,6 +722,9 @@ def arch_46_graph_suitability_when_to_use_pie_chart(rng: random.Random) -> Dict[
         "marking_schema": [
             "Explain that pie charts show parts/proportions of a whole (100%): 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Explain that pie charts show parts/proportions of a whole (100%): 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Because a pie chart visually displays how a single whole (100%) is divided into fractional parts or proportions."}",
         "hints": [
             "A budget is a single whole sum of money (100%).",
             "Each expense represents a fraction or percentage of that total.",
@@ -688,6 +751,9 @@ def arch_47_graph_suitability_when_to_use_broken_line_graph(rng: random.Random) 
         "marking_schema": [
             "Identify broken-line graph with trend over time justification: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify broken-line graph with trend over time justification: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Broken-line graph, because it clearly illustrates continuous change and trends over time."}",
         "hints": [
             "Temperature changes continuously over time.",
             "Line graphs are ideal for showing how a continuous variable increases, decreases, or fluctuates across time intervals.",
@@ -713,6 +779,9 @@ def arch_48_graph_suitability_when_to_use_bar_graph(rng: random.Random) -> Dict[
         "marking_schema": [
             "Explain that bar graphs are best for comparing discrete categories: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Explain that bar graphs are best for comparing discrete categories: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Because sports clubs are separate, discrete categories, allowing bar heights to be easily compared with spaces between them."}",
         "hints": [
             "Sports clubs (soccer, netball, chess) are separate non-numerical categories.",
             "Bars allow easy visual comparison of individual category frequencies.",
@@ -738,6 +807,9 @@ def arch_49_graph_suitability_when_to_use_histogram(rng: random.Random) -> Dict[
         "marking_schema": [
             "Explain that height is continuous data grouped into numerical class intervals: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Explain that height is continuous data grouped into numerical class intervals: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Because height is a continuous measurement grouped into numerical intervals, requiring touching bars to represent an unbroken scale."}",
         "hints": [
             "Height can take any decimal value; it is continuous measurement data.",
             "Data is grouped into continuous intervals (e.g. 140-149 cm, 150-159 cm).",
@@ -764,6 +836,9 @@ def arch_50_misleading_graphs_identifying_truncated_vertical_axis(rng: random.Ra
         "marking_schema": [
             "Explain that starting above zero exaggerates differences and creates a false visual impression: 2 marks",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Explain that starting above zero exaggerates differences and creates a false visual impression: 2 marks",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"It exaggerates small differences between bars, making a slight increase appear dramatically larger than it actually is."}",
         "hints": [
             "When the vertical axis does not start at 0, bar heights are not proportional to their actual numerical values.",
             "A small percentage difference looks massive because the bottom 90 000 is cut off.",

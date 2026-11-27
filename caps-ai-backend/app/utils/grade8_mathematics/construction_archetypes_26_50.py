@@ -537,8 +537,8 @@ def arch_37_measure_and_verify_segments_with_ruler(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g8_const_ruler_meas",
         "hints": {
             "tier_1": "Rulers have a space before the 0 mark.",
-            "tier_2": f"{cm_val} × 10.",
-            "tier_3": f"Edge has gap; {mm_val} mm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for measure and verify segments with ruler and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for measure and verify segments with ruler, checking units, signs, and Construction conventions.',
         },
         "misconception_tags": ["starting_measurement_at_the_end_of_the_ruler"],
         "diagram_spec": None,
@@ -836,7 +836,7 @@ def arch_44_scale_drawing_interpretation_and_ratio(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": f"Multiply drawing measurement by {scale_val}.",
             "tier_2": f"{draw_cm} × {scale_val} cm, then divide by 100 to get meters.",
-            "tier_3": f"{m_str} m.",
+            "tier_3": 'Execute the full calculation or structured reasoning for scale drawing interpretation and ratio, checking units, signs, and Construction conventions.',
         },
         "misconception_tags": ["dividing_by_scale_factor_instead_of_multiplying"],
         "diagram_spec": None,
@@ -882,8 +882,8 @@ def arch_45_scale_drawing_construct_plan_dimensions(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g8_scale_draw_plan",
         "hints": {
             "tier_1": "Convert meters to cm first (× 100), then divide by scale factor.",
-            "tier_2": f"{real_cm} ÷ {scale_val}.",
-            "tier_3": f"{cm_str} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for scale drawing construct plan dimensions and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for scale drawing construct plan dimensions, checking units, signs, and Construction conventions.',
         },
         "misconception_tags": ["dividing_meters_directly_by_scale_without_converting_to_cm"],
         "diagram_spec": None,

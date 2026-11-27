@@ -498,7 +498,7 @@ def arch_01_series_circuit_single_pathway_definition(rng: random.Random) -> Dict
         ["confusing_series_and_parallel_pathways"],
         "Count how many separate routes electrons can travel from one terminal of the cell to the other.",
         "End-to-end wiring with no branches means there is only one single pathway.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -539,7 +539,7 @@ def arch_02_circuit_diagram_symbol_identification(rng: random.Random) -> Dict[st
         ["misidentifying_standard_circuit_symbols"],
         "Look closely at the letters, circle cross, parallel lines, or rectangular box in the symbol.",
         "Circle with A = ammeter; circle with V = voltmeter; circle with X = bulb; long/short lines = cell; rectangle = resistor.",
-        correct, options=options, diagram_spec=_svg_symbol_card(rng, sym_kind, tag),
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options, diagram_spec=_svg_symbol_card(rng, sym_kind, tag),
     )
 
 
@@ -672,7 +672,7 @@ def arch_07_adding_bulbs_in_series_effect_on_current_and_brightness(rng: random.
         ["more_bulbs_in_series_makes_circuit_brighter_myth"],
         "More bulbs connected one after another in a single loop create more opposition to current flow.",
         "Adding series resistors increases total resistance, which lowers current and dims all bulbs.",
-        correct, options=options, diagram_spec=_svg_compare_series_bulbs(rng, v_bat),
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options, diagram_spec=_svg_compare_series_bulbs(rng, v_bat),
     )
 
 
@@ -700,7 +700,7 @@ def arch_08_equal_brightness_of_identical_bulbs_in_series(rng: random.Random) ->
         ["first_bulb_in_series_gets_more_current_myth"],
         "Remember that electric current is NOT consumed along a single wire loop.",
         "Identical current + identical bulb resistance = equal brightness for every bulb in the loop.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -759,7 +759,7 @@ def arch_10_formulating_hypothesis_resistors_in_series(rng: random.Random) -> Di
         ["confusing_hypothesis_with_procedure_or_question"],
         "A hypothesis must be a clear prediction statement (If ... then ...), not a question or equipment list.",
         "Look for a testable cause-and-effect prediction relating series resistors to current.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -815,7 +815,7 @@ def arch_12_bulb_heating_experimental_error_in_series_lab(rng: random.Random) ->
         ["assuming_bulb_resistance_never_changes_with_heat"],
         "Think about how rising filament temperature affects atomic collisions and how meter wear affects accuracy.",
         "Higher temperature increases metal filament resistance; worn/uncalibrated meters cause systematic error.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -865,8 +865,8 @@ def arch_14_cells_in_series_polarity_alignment_and_reversal(rng: random.Random) 
         rng, "14", "14_cells_in_series_polarity_alignment_and_reversal", prompt, correct, sol, 2, "math_short",
         ["forgetting_reversed_cell_cancels_one_forward_cell"],
         "A reversed cell doesn't just add 0 V — it pushes backwards against one of the correctly aligned cells!",
-        f"One reversed cell cancels one forward cell, leaving ({n_cells} - 2) × 1,5 V.",
-        correct, diagram_spec=_svg_cells_series(rng, n_cells, cell_v, reversed_idx=rev_idx),
+        'Recall the governing rule, relationship, or classification for series parallel circuits and write out the setup step.',
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', diagram_spec=_svg_cells_series(rng, n_cells, cell_v, reversed_idx=rev_idx),
     )
 
 
@@ -920,7 +920,7 @@ def arch_16_delocalised_electron_drift_open_vs_closed_circuit(rng: random.Random
         ["thinking_electrons_start_only_at_battery_when_switched_on"],
         "Are electrons already present inside all parts of the copper wire before the switch closes?",
         "Free electrons already fill the wire; closing the switch synchronizes their drift toward the positive terminal.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -949,7 +949,7 @@ def arch_17_series_circuit_open_switch_or_broken_filament_fault(rng: random.Rand
         ["thinking_remaining_series_bulbs_stay_lit_or_brighter"],
         "How many paths does the current have around a series circuit?",
         "Breaking the single pathway creates an open circuit, stopping current everywhere.",
-        correct, options=options, diagram_spec=_svg_series_fault(rng, broken_bulb, v_bat),
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options, diagram_spec=_svg_series_fault(rng, broken_bulb, v_bat),
     )
 
 
@@ -976,7 +976,7 @@ def arch_18_parallel_circuit_multiple_pathways_definition(rng: random.Random) ->
         ["confusing_parallel_branches_with_single_loop"],
         "How many pathways are available for current when components sit on separate branches?",
         "Multiple independent pathways between common nodes define a parallel circuit.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -1010,7 +1010,7 @@ def arch_19_identifying_series_vs_parallel_circuit_topology(rng: random.Random) 
         ["misclassifying_series_vs_parallel_schematics"],
         "Trace the wire from the positive terminal: does it split into junctions, or stay in one single loop?",
         "Multiple loops/junctions = parallel; single continuous loop = series.",
-        correct, options=options, diagram_spec=_svg_topology_classify(rng, is_parallel, n_bulbs, v_bat),
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options, diagram_spec=_svg_topology_classify(rng, is_parallel, n_bulbs, v_bat),
     )
 
 
@@ -1041,7 +1041,7 @@ def arch_20_parallel_branch_current_splitting_rule(rng: random.Random) -> Dict[s
         ["thinking_branch_currents_equal_total_current_each"],
         "In a parallel circuit, main line currents A1 and A4 are equal, and they split into A2 + A3 across the branches.",
         "Apply A1 = A4 = A2 + A3.",
-        correct, diagram_spec=_svg_parallel_four_ammeters(rng, a1, a2, a3, "Bulb 1", "Bulb 2", target),
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', diagram_spec=_svg_parallel_four_ammeters(rng, a1, a2, a3, "Bulb 1", "Bulb 2", target),
     )
 
 
@@ -1100,7 +1100,7 @@ def arch_22_identical_bulbs_in_parallel_equal_brightness(rng: random.Random) -> 
         ["assuming_top_parallel_bulb_steals_all_current"],
         "Are the parallel branches connected to identical terminal voltages and identical resistances?",
         "Identical bulbs in parallel each get full battery voltage and equal branch current, so they glow equally brightly.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 
@@ -1127,7 +1127,7 @@ def arch_23_adding_bulbs_in_parallel_decreases_total_resistance(rng: random.Rand
         ["adding_parallel_resistors_increases_resistance_myth"],
         "Think about opening extra checkout lanes in a supermarket: does total resistance to flow go up or down?",
         "Adding parallel pathways lowers overall resistance and increases total battery current.",
-        correct, options=options, diagram_spec=_svg_parallel_add_branches(rng, v_bat),
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options, diagram_spec=_svg_parallel_add_branches(rng, v_bat),
     )
 
 
@@ -1155,7 +1155,7 @@ def arch_24_school_hall_doors_analogy_for_parallel_pathways(rng: random.Random) 
         ["misinterpreting_parallel_branch_flow_analogy"],
         "When extra identical exit doors open side-by-side, can more people leave per second or fewer?",
         "Extra side-by-side doors = parallel branches = lower total opposition = higher total current.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for series parallel circuits, checking units, signs, and Series Parallel Circuits conventions.', options=options,
     )
 
 

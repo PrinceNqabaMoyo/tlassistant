@@ -48,7 +48,7 @@ def arch_26_nucleus_chromatin_dna_and_hereditary_control_centre(rng: random.Rand
         "hints": {
             "tier_1": f"What specific function is carried out by {target_comp}?",
             "tier_2": "The nucleus controls cellular activities by directing protein synthesis via DNA.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for nucleus chromatin dna and hereditary control centre, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["nucleus_genetic_control_mechanism_misconception"],
     }
@@ -98,7 +98,7 @@ def arch_27_cytoplasm_cytosol_medium_for_metabolic_biochemical_reactions(rng: ra
         "hints": {
             "tier_1": "What is the physical state of the cytoplasm, and why is liquid water essential?",
             "tier_2": "The cytoplasm provides an aqueous medium for cellular enzymes and metabolic reactions.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cytoplasm cytosol medium for metabolic biochemical reactions, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["cytoplasm_metabolic_medium_misconception"],
     }
@@ -149,7 +149,7 @@ def arch_28_mitochondria_cellular_respiration_atp_energy_powerhouse(rng: random.
         "hints": {
             "tier_1": "What energy molecule do mitochondria generate during respiration?",
             "tier_2": "Mitochondria produce ATP via cellular respiration, powering cells with high energy requirements.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for mitochondria cellular respiration atp energy powerhouse, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["mitochondria_energy_respiration_misconception"],
     }
@@ -197,7 +197,7 @@ def arch_29_chloroplasts_chlorophyll_and_photosynthetic_sugar_synthesis(rng: ran
         "hints": {
             "tier_1": f"Do {tissue_name} receive sunlight, and what is the function of chloroplasts?",
             "tier_2": "Chloroplasts capture light energy for photosynthesis; their presence matches light exposure and function.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for chloroplasts chlorophyll and photosynthetic sugar synthesis, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["chloroplast_distribution_photosynthesis_misconception"],
     }
@@ -253,7 +253,7 @@ def arch_30_large_central_sap_vacuole_tonoplast_and_osmotic_turgidity(rng: rando
         "hints": {
             "tier_1": f"What happens to plant turgor pressure in {condition}?",
             "tier_2": "The vacuole maintains turgidity in watered plants; loss of water causes flaccidity and wilting.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for large central sap vacuole tonoplast and osmotic turgidity, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["vacuole_turgor_pressure_wilting_misconception"],
     }
@@ -295,8 +295,8 @@ def arch_31_ribosomes_site_of_protein_synthesis(rng: random.Random) -> Dict[str,
         "marks": 2,
         "hints": {
             "tier_1": "Which organelle translates mRNA into chains of amino acids?",
-            "tier_2": "Ribosomes are the universal protein-making factories of the cell.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for ribosomes site of protein synthesis and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for ribosomes site of protein synthesis, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["ribosome_protein_synthesis_identification_misconception"],
     }
@@ -349,7 +349,7 @@ def arch_32_endoplasmic_reticulum_rough_vs_smooth_transport_channels(rng: random
         "hints": {
             "tier_1": f"Does {target_er} have ribosomes attached to its membrane?",
             "tier_2": "Rough ER has ribosomes for protein transport; Smooth ER lacks ribosomes and synthesizes lipids.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for endoplasmic reticulum rough vs smooth transport channels, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["rough_vs_smooth_er_distinction_misconception"],
     }
@@ -372,9 +372,9 @@ def arch_33_golgi_body_packaging_sorting_and_secretory_vesicles(rng: random.Rand
     )
     options = [
         correct,
-        "It breaks down glucose to produce carbon dioxide during photosynthesis.",
-        "It stores genetic chromosomes in long coils during cellular division.",
-        "It turns all cell water into mineral salt crystals to preserve the tissue.",
+        "It breaks down glucose molecules inside the cytoplasm to produce carbon dioxide during cellular photosynthesis.",
+        "It stores condensed genetic chromosomes in long coiled strands during mitotic cellular division.",
+        "It converts all intracellular water into mineral salt crystals to preserve the surrounding tissue.",
     ]
     rng.shuffle(options)
     sol = (
@@ -398,7 +398,7 @@ def arch_33_golgi_body_packaging_sorting_and_secretory_vesicles(rng: random.Rand
         "hints": {
             "tier_1": "Which organelle acts as the packaging and distribution centre of the cell?",
             "tier_2": "The Golgi apparatus modifies, sorts, and packages proteins into secretory vesicles.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for golgi body packaging sorting and secretory vesicles, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["golgi_apparatus_secretion_packaging_misconception"],
     }
@@ -445,7 +445,7 @@ def arch_34_biological_hierarchy_organelles_cells_tissues_organs_systems(rng: ra
         "hints": {
             "tier_1": f"Where does {target_lvl} sit in the hierarchy from organelle to organism?",
             "tier_2": f"Match {target_lvl} to its biological definition.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for biological hierarchy organelles cells tissues organs systems, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["biological_hierarchy_levels_misconception"],
     }
@@ -498,7 +498,7 @@ def arch_35_tissues_definition_and_examples_in_plants_and_animals(rng: random.Ra
         "hints": {
             "tier_1": f"Are xylem and phloem in plants or animals?",
             "tier_2": f"Match the major tissue types with {target_k}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for tissues definition and examples in plants and animals, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["plant_vs_animal_tissues_distinction_misconception"],
     }
@@ -520,9 +520,9 @@ def arch_36_organs_definition_and_tissue_integration_examples(rng: random.Random
     )
     options = [
         correct,
-        "Because it consists of only one single giant cell measuring two metres in length.",
-        "Because it is a non-living mineral formed purely by limestone sedimentation.",
-        "Because it floats outside the body with no connection to any blood vessels.",
+        "Because it consists of only one single giant multinucleated cell measuring up to two metres in length.",
+        "Because it is a non-living mineral structure formed purely by calcium limestone sedimentation.",
+        "Because it floats freely outside the body cavity with no connection to any blood vessels.",
     ]
     rng.shuffle(options)
     sol = (
@@ -547,7 +547,7 @@ def arch_36_organs_definition_and_tissue_integration_examples(rng: random.Random
         "hints": {
             "tier_1": "What is the difference between a tissue and an organ?",
             "tier_2": "An organ is built from several different tissues working together.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for organs definition and tissue integration examples, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["organ_vs_tissue_integration_misconception"],
     }
@@ -592,7 +592,7 @@ def arch_37_organ_systems_collective_organ_cooperation_overview(rng: random.Rand
         "hints": {
             "tier_1": f"Which organs belong to the {sys_name}?",
             "tier_2": f"Match the {sys_name} to its composite organs and core physiological function.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for organ systems collective organ cooperation overview, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["organ_system_composite_organs_misconception"],
     }
@@ -610,9 +610,9 @@ def arch_38_specialized_cells_differentiation_and_division_of_labour(rng: random
     )
     options = [
         correct,
-        "Specialization causes every cell to turn into solid wood, allowing humans to live without oxygen.",
-        "Specialization forces all cells to stop using DNA, preventing cell division permanently.",
-        "It ensures that all cells in the body look completely identical and carry out the exact same task.",
+        "Specialization causes every cell to harden into solid cellulose wood, allowing humans to live without oxygen.",
+        "Specialization forces all somatic cells to discard their DNA, preventing mitotic cell division permanently.",
+        "It ensures that all cells in the body look completely identical and carry out the exact same metabolic task.",
     ]
     rng.shuffle(options)
     sol = (
@@ -636,7 +636,7 @@ def arch_38_specialized_cells_differentiation_and_division_of_labour(rng: random
         "hints": {
             "tier_1": "Why do humans have nerve cells, red blood cells, and muscle cells instead of only one cell type?",
             "tier_2": "Specialization allows division of labour, optimizing cells for distinct survival functions.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for specialized cells differentiation and division of labour, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["cellular_differentiation_division_of_labour_misconception"],
     }
@@ -654,9 +654,9 @@ def arch_39_root_hair_cells_elongated_surface_area_water_absorption(rng: random.
     )
     options = [
         correct,
-        "A thick waterproof waxy cuticle layer and hundreds of bright green chloroplasts.",
-        "A pair of flapping bird wings that pump oxygen directly into the soil.",
-        "A hard metallic shell with zero water permeability to keep the root completely dry.",
+        "A thick waterproof waxy cuticle layer and hundreds of bright green chloroplasts for underground photosynthesis.",
+        "A pair of motile protein flagella that actively pump atmospheric oxygen directly into the surrounding soil.",
+        "A hard impermeable silica shell with zero water permeability to keep the root interior completely dry.",
     ]
     rng.shuffle(options)
     sol = (
@@ -682,7 +682,7 @@ def arch_39_root_hair_cells_elongated_surface_area_water_absorption(rng: random.
         "hints": {
             "tier_1": "Do root hair cells have chloroplasts, and how does the long extension help?",
             "tier_2": "The long extension maximizes surface area for osmosis; they lack chloroplasts because they are underground.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for root hair cells elongated surface area water absorption, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["root_hair_chloroplast_surface_area_misconception"],
     }
@@ -727,7 +727,7 @@ def arch_40_palisade_mesophyll_cells_chloroplast_density_photosynthesis(rng: ran
         "hints": {
             "tier_1": "Where in the leaf are palisade cells located, and why do they have so many chloroplasts?",
             "tier_2": "Palisade cells are columnar and rich in chloroplasts to capture maximum sunlight for photosynthesis.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for palisade mesophyll cells chloroplast density photosynthesis, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["palisade_mesophyll_adaptations_misconception"],
     }
@@ -745,9 +745,9 @@ def arch_41_guard_cells_stomata_regulation_transpiration_and_gas_exchange(rng: r
     )
     options = [
         correct,
-        "Guard cells have magnetic hinges that flip open when exposed to moonlight.",
-        "Guard cells completely dissolve into gas every morning and reform at night.",
-        "Guard cells use muscle tendons that physically pull the pore open like a door.",
+        "Guard cells possess light-sensitive magnetic hinges that automatically flip open when exposed to moonlight.",
+        "Guard cells completely dissolve their membranes into gas every morning and re-synthesize them at night.",
+        "Guard cells contain microscopic muscle tendons that physically pull the stomatal pore open like a door.",
     ]
     rng.shuffle(options)
     sol = (
@@ -772,7 +772,7 @@ def arch_41_guard_cells_stomata_regulation_transpiration_and_gas_exchange(rng: r
         "hints": {
             "tier_1": "Are the inner and outer cell walls of a guard cell equally thick?",
             "tier_2": "The inner wall is thicker and less elastic; when turgid, the thin outer wall bows out, pulling the pore open.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for guard cells stomata regulation transpiration and gas exchange, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["guard_cells_asymmetric_wall_turgor_misconception"],
     }
@@ -791,9 +791,9 @@ def arch_42_red_blood_cells_biconcave_anucleate_hemoglobin_adaptation(rng: rando
     )
     options = [
         correct,
-        "A spherical spiky shape, multiple nuclei, and abundant green chlorophyll pigments.",
-        "A square cube shape made of chitin with rigid wooden edges to resist blood pressure.",
-        "A long tail with three flagella that propel the cell through the nervous system.",
+        "A spherical spiky shape, multiple dividing nuclei, and abundant green chlorophyll pigments for energy capture.",
+        "A rigid square cube shape composed of chitin with thick wooden edges to resist arterial blood pressure.",
+        "An elongated tail with three whip-like flagella that actively propel the cell through the nervous system.",
     ]
     rng.shuffle(options)
     sol = (
@@ -818,7 +818,7 @@ def arch_42_red_blood_cells_biconcave_anucleate_hemoglobin_adaptation(rng: rando
         "hints": {
             "tier_1": "Do mature human red blood cells have a nucleus?",
             "tier_2": "They have a biconcave disc shape, no nucleus (more hemoglobin room), and flexible membranes.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for red blood cells biconcave anucleate hemoglobin adaptation, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["red_blood_cell_anucleate_biconcave_misconception"],
     }
@@ -864,7 +864,7 @@ def arch_43_nerve_cells_neurons_axon_dendrites_and_electrical_impulses(rng: rand
         "hints": {
             "tier_1": f"Does {target_p} receive signals, transmit them away, or insulate the fibre?",
             "tier_2": f"Match {target_p} to its specific role in electrical impulse conduction.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for nerve cells neurons axon dendrites and electrical impulses, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["neuron_structural_adaptations_misconception"],
     }
@@ -882,9 +882,9 @@ def arch_44_muscle_cells_fibres_contractile_proteins_and_movement(rng: random.Ra
     )
     options = [
         correct,
-        "Rigid cellulose boxes containing solid granite stones that prevent all motion.",
-        "Acellular oil droplets that evaporate into steam when exposed to cold air.",
-        "Round hollow bags filled with pure hydrochloric acid to digest surrounding bones.",
+        "Rigid cellulose boxes containing solid mineral crystals that prevent all mechanical motion or bending.",
+        "Acellular lipid oil droplets that rapidly evaporate into steam when exposed to cool ambient air.",
+        "Round hollow membrane bags filled with concentrated hydrochloric acid to digest surrounding bones.",
     ]
     rng.shuffle(options)
     sol = (
@@ -909,7 +909,7 @@ def arch_44_muscle_cells_fibres_contractile_proteins_and_movement(rng: random.Ra
         "hints": {
             "tier_1": "What proteins slide past each other in muscle cells, and why do they have many mitochondria?",
             "tier_2": "Actin and myosin myofibrils contract using ATP generated by abundant mitochondria.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for muscle cells fibres contractile proteins and movement, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["muscle_fibre_contractile_proteins_misconception"],
     }
@@ -956,7 +956,7 @@ def arch_45_ciliated_epithelial_cells_mucus_trapping_and_sweeping_action(rng: ra
         "hints": {
             "tier_1": f"What do cilia do in {loc_name}?",
             "tier_2": "Cilia beat in coordinated waves to sweep mucus and trapped particles or transport ova.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for ciliated epithelial cells mucus trapping and sweeping action, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["ciliated_epithelial_cilia_sweeping_misconception"],
     }
@@ -1003,7 +1003,7 @@ def arch_46_sperm_cells_flagellum_acrosome_and_mitochondria_adaptations(rng: ran
         "hints": {
             "tier_1": f"What is the function of the {target_p}?",
             "tier_2": "The acrosome has enzymes, the midpiece has mitochondria, and the flagellum propels the sperm.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for sperm cells flagellum acrosome and mitochondria adaptations, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["sperm_cell_organelle_adaptations_misconception"],
     }
@@ -1022,9 +1022,9 @@ def arch_47_egg_cells_ovum_nutrient_yolk_and_protective_coat_adaptations(rng: ra
     )
     options = [
         correct,
-        "A long tail that allows the egg cell to run across dry soil like a spider.",
-        "A thick cellulose cell wall with chlorophyll that photosynthesizes inside the uterus.",
-        "An iron shell that explodes when contacted by a red blood cell.",
+        "A long whip-like flagellum tail that allows the egg cell to crawl across dry surfaces toward the sperm.",
+        "A thick rigid cellulose cell wall packed with green chloroplasts that photosynthesizes sugars inside the human uterus.",
+        "A mineralized iron shell that bursts open immediately upon contact with a circulating red blood cell.",
     ]
     rng.shuffle(options)
     sol = (
@@ -1049,7 +1049,7 @@ def arch_47_egg_cells_ovum_nutrient_yolk_and_protective_coat_adaptations(rng: ra
         "hints": {
             "tier_1": "Why is the egg cell so much larger than a sperm cell?",
             "tier_2": "The ovum contains a large nutrient-rich cytoplasm for the embryo and a jelly coat preventing polyspermy.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for egg cells ovum nutrient yolk and protective coat adaptations, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["ovum_structural_adaptations_misconception"],
     }
@@ -1102,7 +1102,7 @@ def arch_48_white_blood_cells_phagocytic_and_antibody_immune_defence(rng: random
         "hints": {
             "tier_1": f"Do {target_l.split()[0]} engulf pathogens or synthesize antibodies?",
             "tier_2": "Phagocytes engulf and digest pathogens; lymphocytes produce specific antibodies.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for white blood cells phagocytic and antibody immune defence, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["white_blood_cell_types_adaptations_misconception"],
     }
@@ -1149,7 +1149,7 @@ def arch_49_evaluating_fair_test_microscope_field_of_view_measurement(rng: rando
         "hints": {
             "tier_1": "As magnification increases, does the field of view get larger or smaller?",
             "tier_2": "Field of view is inversely proportional to magnification: multiply by low mag and divide by high mag.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for evaluating fair test microscope field of view measurement, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["microscope_field_of_view_inverse_proportion_misconception"],
     }
@@ -1208,7 +1208,7 @@ def arch_50_synthetic_case_study_cellular_pathology_and_organelle_malfunction(rn
         "hints": {
             "tier_1": f"Think about which organelle provides ATP, digests waste, or moves mucus in {disease.split()[0]}.",
             "tier_2": f"Match the symptom profile to the specific organelle failure: {organelle_cause.split()[0]}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for synthetic case study cellular pathology and organelle malfunction, checking units, signs, and Cells conventions.',
         },
         "misconception_tags": ["cellular_pathology_organelle_malfunction_misconception"],
     }

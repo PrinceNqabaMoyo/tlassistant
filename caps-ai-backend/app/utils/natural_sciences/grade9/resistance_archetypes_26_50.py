@@ -309,8 +309,8 @@ def arch_32_quantitative_resistance_ratio_when_cross_sectional_area_doubles(rng:
         rng, "32", "32_quantitative_resistance_ratio_when_cross_sectional_area_doubles", prompt, correct, sol, 2, "short_answer",
         ["multiplying_resistance_when_area_increases_error"],
         "Remember INVERSE proportionality: bigger area -> SMALLER resistance!",
-        f"{r_thin} / {scale} = {r_new} ohm.",
-        correct,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
+        'Execute the full calculation or structured reasoning for resistance, checking units, signs, and Resistance conventions.',
     )
 
 
@@ -332,7 +332,7 @@ def arch_33_thick_jumper_cables_vs_thin_fuse_wire_thickness_application(rng: ran
         rng, "33", "33_thick_jumper_cables_vs_thin_fuse_wire_thickness_application", prompt, correct, sol, 2, "short_answer",
         ["thinking_thick_car_starter_cables_are_used_for_high_resistance_myth"],
         "Does a jumper cable want ultra-low R (heavy current) or deliberate rapid heat melt (fuse)?",
-        exp.capitalize(),
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
         correct,
     )
 
@@ -397,8 +397,8 @@ def arch_36_quantitative_r_proportional_to_l_calculations(rng: random.Random) ->
         rng, "36", "36_quantitative_r_proportional_to_l_calculations", prompt, correct, sol, 2, "short_answer",
         ["dividing_resistance_when_wire_length_increases_error"],
         "Longer wire means proportional increase in resistance!",
-        f"{r1} x {factor} = {r2} ohm.",
-        correct,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
+        'Execute the full calculation or structured reasoning for resistance, checking units, signs, and Resistance conventions.',
     )
 
 
@@ -472,8 +472,8 @@ def arch_39_comparing_cold_vs_glowing_hot_light_bulb_filament_resistance(rng: ra
         rng, "39", "39_comparing_cold_vs_glowing_hot_light_bulb_filament_resistance", prompt, correct, sol, 2, "multiple_choice",
         ["assuming_ohm_resistance_never_changes_with_temperature_myth"],
         "What changed dramatically between 20 °C off and 2500 °C glowing white-hot?",
-        "Temperature!",
-        correct, options=options,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
+        'Execute the full calculation or structured reasoning for resistance, checking units, signs, and Resistance conventions.', options=options,
     )
 
 
@@ -500,7 +500,7 @@ def arch_40_combined_four_factor_wire_ranking_high_vs_low_resistance(rng: random
         rng, "40", "40_combined_four_factor_wire_ranking_high_vs_low_resistance", prompt, correct, sol, 3, "structured",
         ["confusing_one_of_four_resistance_factors_in_wire_comparison"],
         "Check all 4 levers: Material, Length, Thickness, Temperature.",
-        correct,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
         correct,
     )
 
@@ -617,7 +617,7 @@ def arch_45_designing_fair_test_isolating_length_thickness_or_temperature(rng: r
         rng, "45", "45_designing_fair_test_isolating_length_thickness_or_temperature", prompt, correct, sol, 3, "short_answer",
         ["changing_two_wire_properties_simultaneously_error"],
         "Recall all 4 resistance factors + supply voltage — change ONLY 1!",
-        ctrl,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
         correct,
     )
 
@@ -642,8 +642,8 @@ def arch_46_calculating_resistance_ratio_comparing_two_wires_length_and_area(rng
         rng, "46", "46_calculating_resistance_ratio_comparing_two_wires_length_and_area", prompt, correct, sol, 3, "short_answer",
         ["applying_both_length_and_area_scaling_backwards"],
         "Multiply by length factor (top) and divide by area factor (bottom)!",
-        f"{r_a} x {l_mult} / {a_mult} = {r_b} ohm.",
-        correct,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
+        'Execute the full calculation or structured reasoning for resistance, checking units, signs, and Resistance conventions.',
     )
 
 
@@ -711,7 +711,7 @@ def arch_49_diagnosing_faulty_resistor_investigation_anomalies(rng: random.Rando
         rng, "49", "49_diagnosing_faulty_resistor_investigation_anomalies", prompt, correct, sol, 2, "short_answer",
         ["ignoring_temperature_drift_during_long_wire_practicals"],
         "Think about both unintended heating over time AND accidental insulation contact!",
-        diag,
+        'Recall the governing rule, relationship, or classification for resistance and write out the setup step.',
         correct,
     )
 

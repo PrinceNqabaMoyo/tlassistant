@@ -46,8 +46,8 @@ def _gen_kg_to_pounds_with_factor(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the kilograms by 2,205.",
-        tier_2=f"{kg_val} × 2,205 = {_fmt(kg_val * 2.205, 2)} lb.",
-        tier_3=f"Mass = {correct_ans}.",
+        tier_2=f"Evaluate {kg_val} × 2,205 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -84,8 +84,8 @@ def _gen_pounds_to_kg_with_factor(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide the pounds by 2,205.",
-        tier_2=f"{pounds} ÷ 2,205 = {_fmt(kg_val)} kg.",
-        tier_3=f"Mass = {correct_ans}.",
+        tier_2=f"Evaluate {pounds} ÷ 2,205 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -128,8 +128,8 @@ def _gen_body_weight_stones_and_pounds_to_kg(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1=f"Convert stones to pounds: ({stones} × 14) + {pounds}. Then divide by 2,205.",
-        tier_2=f"Total lb = {total_pounds}. {total_pounds} ÷ 2,205 = {correct_ans}.",
-        tier_3=f"Weight = {correct_ans}.",
+        tier_2=f"Evaluate Total lb = {total_pounds}. {total_pounds} ÷ 2,205 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -167,8 +167,8 @@ def _gen_ounces_to_grams_cooking(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply ounces by 28,35.",
-        tier_2=f"{ounces} × 28,35 = {correct_ans}.",
-        tier_3=f"Grams = {correct_ans}.",
+        tier_2=f"Evaluate {ounces} × 28,35 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -205,8 +205,8 @@ def _gen_grams_to_ounces_baking(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide grams by 28,35.",
-        tier_2=f"{grams} ÷ 28,35 = {_fmt(ounces)} oz.",
-        tier_3=f"Ounces = {correct_ans}.",
+        tier_2=f"Evaluate {grams} ÷ 28,35 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -245,8 +245,8 @@ def _gen_metric_tonnes_to_imperial_tons(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the metric tonnes by 0,9842.",
-        tier_2=f"{tonnes} × 0,9842 = {correct_ans}.",
-        tier_3=f"Imperial tons = {correct_ans}.",
+        tier_2=f"Evaluate {tonnes} × 0,9842 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -295,8 +295,8 @@ def _gen_airline_baggage_weight_limit_pounds_to_kg(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1=f"Convert {weight_lb} lb to kg by dividing by 2,205.",
-        tier_2=f"{weight_lb} ÷ 2,205 = {_fmt(weight_kg)} kg. Compare with 23 kg.",
-        tier_3=f"Status: {correct_ans}.",
+        tier_2=f"Evaluate {weight_lb} ÷ 2,205 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -336,8 +336,8 @@ def _gen_baby_birth_weight_grams_to_pounds_ounces(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Divide grams by 28,35 to get total ounces. Then divide by 16 to find pounds.",
-        tier_2=f"{grams} ÷ 28,35 = {_fmt(total_oz)} oz = {pounds} lb {_fmt(rem_oz)} oz.",
-        tier_3=f"Weight = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate {grams} ÷ 28,35 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -376,7 +376,7 @@ def _gen_agricultural_feed_bulk_bags_conversion(r: random.Random) -> Dict[str, A
         options=options,
         explanation=explanation,
         tier_1=f"Total lb = {num_bags} × 50 lb. Divide total by 2,205.",
-        tier_2=f"{total_lb} ÷ 2,205 = {correct_ans}.",
-        tier_3=f"Total mass = {correct_ans}.",
+        tier_2=f"Evaluate {total_lb} ÷ 2,205 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )

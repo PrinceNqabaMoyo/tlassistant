@@ -42,7 +42,7 @@ def _gen_budg_inc_fixed_var_occ_classification(r: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Consider whether the amount is fixed, varies monthly, or only occurs from time to time.",
             "tier_2": f"Does {item} stay the same every month or change?",
-            "tier_3": f"Correct classification: {correct_cat}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         options=opts,
         r=r
@@ -83,7 +83,7 @@ def _gen_budg_inc_salary_vs_wage_calculation(r: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": f"Weekly wage = {hours_per_week} hrs × {_fmt_curr(hourly_rate)}.",
             "tier_2": "Monthly wage = (Weekly wage × 52) ÷ 12.",
-            "tier_3": f"Monthly equivalent = {_fmt_curr(monthly_equivalent)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -127,7 +127,7 @@ def _gen_budg_inc_hourly_overtime_pay(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Overtime rate = {_fmt_curr(normal_rate)} × 1,5 = {_fmt_curr(ot_rate)}/hr.",
             "tier_2": f"Normal pay: {normal_hours} × {_fmt_curr(normal_rate)}. Overtime pay: {ot_hours} × {_fmt_curr(ot_rate)}.",
-            "tier_3": f"Total gross: {_fmt_curr(normal_pay)} + {_fmt_curr(ot_pay)} = {_fmt_curr(total_gross)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -167,8 +167,8 @@ def _gen_budg_inc_sales_commission_tiered(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – basic + (comm% × sales)", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Commission = {_fmt(comm_pct)}% of {_fmt_curr(sales_total)}.",
-            "tier_2": f"Commission = {_fmt_curr(comm_amount)}. Add this to basic salary ({_fmt_curr(basic_salary)}).",
-            "tier_3": f"Total income = {_fmt_curr(total_income)}."
+            "tier_2": f"Evaluate Commission carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -224,8 +224,8 @@ def _gen_budg_inc_restaurant_waiter_tips(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – shift wage subtotal + (multiplier × shift wage)", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Calculate shift wages: Friday ({_fmt_curr(fri_pay)}) + Saturday ({_fmt_curr(sat_pay)}) + Sunday ({_fmt_curr(sun_pay)}) = {_fmt_curr(shift_wages)}.",
-            "tier_2": f"Calculate tips: {_fmt(tips_multiplier)} × {_fmt_curr(shift_wages)} = {_fmt_curr(tips_earned)}.",
-            "tier_3": f"Total earnings = {_fmt_curr(shift_wages)} + {_fmt_curr(tips_earned)} = {_fmt_curr(total_earnings)}."
+            "tier_2": f"Evaluate Calculate tips: {_fmt(tips_multiplier)} × {_fmt_curr(shift_wages)} carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -268,7 +268,7 @@ def _gen_budg_inc_piecework_casual_earnings(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Multiply the number of completed units by the rate per unit.",
             "tier_2": f"Calculate {units_completed} × {_fmt_curr(rate_per_unit)}.",
-            "tier_3": f"Total earnings = {_fmt_curr(total_earned)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -307,7 +307,7 @@ def _gen_budg_inc_rental_income_and_levies(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Net rental income = Gross rent - Levies - Municipal rates.",
             "tier_2": f"Subtract {_fmt_curr(body_corp_levy)} and {_fmt_curr(rates_tax)} from {_fmt_curr(gross_rent)}.",
-            "tier_3": f"Net rental = {_fmt_curr(net_rent)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -351,7 +351,7 @@ def _gen_budg_inc_state_grants_combination(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Pensions: {pension_count} × {_fmt_curr(pension_grant)}. CSG: {csg_children} × {_fmt_curr(csg_grant)}.",
             "tier_2": f"Add {_fmt_curr(total_pension)} + {_fmt_curr(total_csg)} + {_fmt_curr(stipend)}.",
-            "tier_3": f"Total income = {_fmt_curr(total_income)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -392,7 +392,7 @@ def _gen_budg_inc_annual_bonus_13th_cheque(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Pro-rata bonus = {_fmt_curr(monthly_salary)} × ({months_worked} ÷ 12) = {_fmt_curr(pro_rata_bonus)}.",
             "tier_2": f"Add the bonus ({_fmt_curr(pro_rata_bonus)}) to the monthly salary ({_fmt_curr(monthly_salary)}).",
-            "tier_3": f"December total = {_fmt_curr(december_total)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -436,7 +436,7 @@ def _gen_budg_inc_multiple_income_streams_total(r: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Add all 5 income amounts together.",
             "tier_2": f"{_fmt_curr(salary)} + {_fmt_curr(cell_allowance)} + {_fmt_curr(weekend_gig)} + {_fmt_curr(flatlet_rent)} + {_fmt_curr(fixed_interest)}.",
-            "tier_3": f"Total income = {_fmt_curr(total_inc)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )

@@ -54,7 +54,7 @@ def arch_26_yeast_unicellular_fungus_budding_reproduction(rng: random.Random) ->
         "hints": {
             "tier_1": "Is yeast unicellular or multicellular, and does it form flowers, eggs, or buds?",
             "tier_2": "Yeast is a single-celled fungus that multiplies through a process called budding.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for yeast unicellular fungus budding reproduction, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["yeast_budding_reproduction_misconception"],
     }
@@ -134,7 +134,7 @@ def arch_27_yeast_alcoholic_fermentation_baking_and_brewing(rng: random.Random) 
         "hints": {
             "tier_1": "Which gas turns limewater milky?",
             "tier_2": "Yeast breaks down glucose anaerobically to produce ethanol and carbon dioxide.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for yeast alcoholic fermentation baking and brewing, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["yeast_alcoholic_fermentation_products_misconception"],
         "diagram_spec": {
@@ -194,7 +194,7 @@ def arch_28_mould_fungi_rhizopus_bread_mould_and_penicillium(rng: random.Random)
         "hints": {
             "tier_1": f"Think about where {target_mould} grows and what structures it produces.",
             "tier_2": "Moulds produce hyphae and spores; Penicillium produces penicillin, while Rhizopus produces black sporangia on bread.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for mould fungi rhizopus bread mould and penicillium, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["mould_fungi_rhizopus_penicillium_misconception"],
     }
@@ -255,7 +255,7 @@ def arch_29_fungal_diseases_athletes_foot_ringworm_and_thrush(rng: random.Random
         "hints": {
             "tier_1": f"Is {dis_name} associated with feet, circular skin patches, or mucosal yeast overgrowth?",
             "tier_2": f"Review how {dis_name} manifests and spreads in warm, moist human environments.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for fungal diseases athletes foot ringworm and thrush, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["fungal_human_diseases_misconception"],
     }
@@ -280,9 +280,9 @@ def arch_30_antifungal_medications_vs_antibacterial_agents(rng: random.Random) -
     )
     options = [
         correct,
-        "Antibacterial antibiotics kill all living things instantly, which would turn the patient's toes into solid rock.",
-        "Fungi are acellular viruses that can only be destroyed by radioactive x-rays and drinking lemon juice.",
-        "Antibiotics only work when applied directly to animal fur, but cannot enter human skin pores.",
+        "Antibacterial antibiotics destroy all living eukaryotic and prokaryotic cells indiscriminately, which would turn the patient's tissues into solid rock.",
+        "Fungi are acellular viral particles that can only be destroyed by targeted X-ray radiation and acidic lemon juice.",
+        "Antibiotics only function when applied directly to thick animal fur, because they cannot penetrate human epithelial skin pores.",
     ]
     rng.shuffle(options)
     sol = (
@@ -307,7 +307,7 @@ def arch_30_antifungal_medications_vs_antibacterial_agents(rng: random.Random) -
         "hints": {
             "tier_1": "Do bacteria and fungi have the same cell structure?",
             "tier_2": "Fungi are eukaryotes with chitin walls; antibacterial antibiotics only affect prokaryotic bacterial targets.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for antifungal medications vs antibacterial agents, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["antibacterial_vs_antifungal_distinction_misconception"],
     }
@@ -358,7 +358,7 @@ def arch_31_decomposers_role_in_nutrient_cycling_carbon_and_nitrogen(rng: random
         "hints": {
             "tier_1": "What would happen to dead matter if decomposers did not break it down?",
             "tier_2": "Decomposers recycle dead biomass back into simple inorganic nutrients for plants.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for decomposers role in nutrient cycling carbon and nitrogen, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["decomposers_nutrient_cycling_misconception"],
     }
@@ -412,7 +412,7 @@ def arch_32_symbiotic_nitrogen_fixation_rhizobium_in_legume_nodules(rng: random.
         "hints": {
             "tier_1": "What does Rhizobium provide to the plant, and what does the plant provide in return?",
             "tier_2": "Rhizobium fixes nitrogen into nitrates for protein synthesis; the plant provides sugars from photosynthesis.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for symbiotic nitrogen fixation rhizobium in legume nodules, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["nitrogen_fixation_rhizobium_symbiosis_misconception"],
     }
@@ -468,7 +468,7 @@ def arch_33_lactic_acid_fermentation_lactobacillus_yoghurt_and_amasi(rng: random
         "hints": {
             "tier_1": "What sugar in milk is converted into acid by Lactobacillus?",
             "tier_2": "Lactose is converted to lactic acid, which drops the pH, curdles protein, and preserves milk.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for lactic acid fermentation lactobacillus yoghurt and amasi, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["lactic_acid_fermentation_amasi_misconception"],
     }
@@ -515,7 +515,7 @@ def arch_34_human_microbiome_gut_flora_digestion_and_immunity(rng: random.Random
         "hints": {
             "tier_1": "Think about vitamins made in the human colon and competitive exclusion of pathogens.",
             "tier_2": "Gut bacteria ferment fiber, make essential vitamins like vitamin K, and protect against pathogens.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human microbiome gut flora digestion and immunity, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["gut_microbiome_functions_misconception"],
     }
@@ -570,7 +570,7 @@ def arch_35_industrial_and_environmental_biotechnology_bioremediation(rng: rando
         "hints": {
             "tier_1": f"What specific microorganisms are used for {app_name}?",
             "tier_2": f"Match {app_name} to the targeted biological action of the microbes.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for industrial and environmental biotechnology bioremediation, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["biotechnology_bioremediation_applications_misconception"],
     }
@@ -623,7 +623,7 @@ def arch_36_food_preservation_refrigeration_and_freezing_temperature_inhibition(
         "hints": {
             "tier_1": "Does freezing kill all bacteria, or does it merely slow down / stop their growth?",
             "tier_2": "Low temperatures deactivate enzyme reactions without necessarily killing bacteria or bacterial endospores.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for food preservation refrigeration and freezing temperature inhibition, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["freezing_does_not_sterilise_misconception"],
     }
@@ -678,7 +678,7 @@ def arch_37_food_preservation_heat_pasteurisation_and_canning_sterilisation(rng:
         "hints": {
             "tier_1": f"What temperature and outcome are associated with {target_method}?",
             "tier_2": "Pasteurisation kills pathogens without destroying taste; canning at 121 °C destroys endospores.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for food preservation heat pasteurisation and canning sterilisation, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["pasteurisation_vs_canning_sterilisation_misconception"],
     }
@@ -704,9 +704,9 @@ def arch_38_food_preservation_dehydration_salting_and_sugaring_osmotic_control(r
     )
     options = [
         correct,
-        "Salt and sugar supply extra fuel that makes bacteria grow so large that they explode.",
-        "Drying turns bacterial cells into hard metal screws that cannot digest food.",
-        "Sugar binds to air nitrogen, removing all gravity from the food container.",
+        "Salt and sugar supply extra metabolic fuel that makes bacteria grow so rapidly that their cell walls explode.",
+        "Drying and salting convert soft bacterial cells into hard metallic crystals that cannot digest nutrients.",
+        "Sugar molecules bind directly to atmospheric nitrogen, removing all gravitational pressure from the food container.",
     ]
     rng.shuffle(options)
     sol = (
@@ -732,7 +732,7 @@ def arch_38_food_preservation_dehydration_salting_and_sugaring_osmotic_control(r
         "hints": {
             "tier_1": "What happens to water inside bacterial cells when surrounded by heavy salt or sugar?",
             "tier_2": "Osmosis draws water out of microbial cells (plasmolysis), stopping their growth.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for food preservation dehydration salting and sugaring osmotic control, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["osmotic_dehydration_preservation_misconception"],
     }
@@ -756,9 +756,9 @@ def arch_39_food_preservation_pickling_and_acidification_ph_inhibition(rng: rand
     )
     options = [
         correct,
-        "Vinegar increases the pH to 14, turning all microbes into soapy bubbles.",
-        "Vinegar removes all carbon atoms from food molecules, starving the microbes of oxygen.",
-        "Vinegar freezes the food instantly into solid carbon dioxide blocks.",
+        "Vinegar increases the food's pH to 14 (strongly alkaline), turning all microbial cells into soapy bubbles.",
+        "Vinegar removes all carbon atoms from organic food molecules, starving the microbes of dissolved oxygen.",
+        "Vinegar freezes the preserved food instantaneously into solid dry-ice carbon dioxide blocks.",
     ]
     rng.shuffle(options)
     sol = (
@@ -783,7 +783,7 @@ def arch_39_food_preservation_pickling_and_acidification_ph_inhibition(rng: rand
         "hints": {
             "tier_1": "Is vinegar an acid or a base, and what does it do to pH?",
             "tier_2": "Vinegar lowers pH (acidic), denaturing enzymes and stopping microbial growth.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for food preservation pickling and acidification ph inhibition, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["pickling_ph_inhibition_misconception"],
     }
@@ -843,7 +843,7 @@ def arch_40_water_purification_boiling_chlorination_and_filtration_methods(rng: 
         "hints": {
             "tier_1": f"What specific scientific action does {target_method.split()[0]} perform on microorganisms?",
             "tier_2": "Heat denatures proteins, chlorine oxidises structures, and UV damages DNA.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for water purification boiling chlorination and filtration methods, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["water_purification_mechanisms_misconception"],
     }
@@ -906,7 +906,7 @@ def arch_41_transmission_routes_airborne_waterborne_direct_contact_vector(rng: r
         "hints": {
             "tier_1": f"How do pathogens travel in {target_route}?",
             "tier_2": f"Match the disease pathway with the targeted prevention protocol.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for transmission routes airborne waterborne direct contact vector, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["disease_transmission_routes_misconception"],
     }
@@ -930,9 +930,9 @@ def arch_42_personal_hygiene_soap_and_handwashing_lipid_membrane_disruption(rng:
     )
     options = [
         correct,
-        "Soap contains microscopic scissors that physically snip bacterial DNA into paper confetti.",
-        "Soap heats human skin to 300 °C, vaporising all microorganisms into steam without hurting skin cells.",
-        "Soap emits loud sound waves that scare bacteria off the hands into the drain.",
+        "Soap contains microscopic enzymatic scissors that physically snip bacterial chromosomal DNA into inert fragments.",
+        "Soap heats human skin surface temperature to 300 °C, vaporising all microorganisms into steam without burning skin.",
+        "Soap molecules emit high-frequency sound waves that drive bacteria off the skin surface and down the drain.",
     ]
     rng.shuffle(options)
     sol = (
@@ -958,7 +958,7 @@ def arch_42_personal_hygiene_soap_and_handwashing_lipid_membrane_disruption(rng:
         "hints": {
             "tier_1": "What are the two parts of a soap molecule?",
             "tier_2": "The hydrophobic tail wedges into lipid membranes/envelopes, breaking them apart.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for personal hygiene soap and handwashing lipid membrane disruption, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["soap_membrane_disruption_mechanism_misconception"],
     }
@@ -1016,7 +1016,7 @@ def arch_43_immune_system_innate_barriers_skin_mucus_and_stomach_acid(rng: rando
         "hints": {
             "tier_1": f"Is {target_b} a physical barrier, a cilia escalator, an acid, or an enzyme?",
             "tier_2": f"Match {target_b} to its specific physiological protective action.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for immune system innate barriers skin mucus and stomach acid, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["innate_immune_barriers_misconception"],
     }
@@ -1070,7 +1070,7 @@ def arch_44_immune_system_white_blood_cells_phagocytes_and_lymphocytes(rng: rand
         "hints": {
             "tier_1": "Do phagocytes engulf, or do they produce antibodies?",
             "tier_2": "Phagocytes engulf and ingest microbes; lymphocytes produce antibodies.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for immune system white blood cells phagocytes and lymphocytes, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["phagocytes_vs_lymphocytes_functions_misconception"],
     }
@@ -1117,7 +1117,7 @@ def arch_45_antibodies_and_antigens_specific_immune_recognition(rng: random.Rand
         "hints": {
             "tier_1": "Which one is on the pathogen surface, and which one is made by white blood cells?",
             "tier_2": "Antigens are foreign surface markers; antibodies are Y-shaped proteins made by lymphocytes.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for antibodies and antigens specific immune recognition, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["antigen_vs_antibody_definition_misconception"],
     }
@@ -1165,9 +1165,9 @@ def arch_46_vaccination_principles_edward_jenner_and_immune_memory(rng: random.R
     )
     options = [
         correct,
-        "The secondary infection heats the bloodstream to 100 °C, boiling all pathogen cells.",
-        "The vaccine converted all red blood cells into steel plates that physically block the virus.",
-        "The human body stopped breathing oxygen, which suffocated the pathogen within seconds.",
+        "The secondary infection raises the bloodstream temperature to 100 °C, boiling all invading pathogen cells.",
+        "The vaccine converted all circulating red blood cells into rigid steel plates that physically block the virus.",
+        "The human body temporarily halted oxygen respiration, which suffocated the invading pathogen within seconds.",
     ]
     rng.shuffle(options)
     sol = (
@@ -1193,7 +1193,7 @@ def arch_46_vaccination_principles_edward_jenner_and_immune_memory(rng: random.R
         "hints": {
             "tier_1": "What type of immune cells remain in the body after the first vaccination?",
             "tier_2": "Memory cells persist and rapidly produce large amounts of antibodies upon re-exposure.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for vaccination principles edward jenner and immune memory, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["vaccination_memory_cells_response_misconception"],
         "diagram_spec": {
@@ -1225,9 +1225,9 @@ def arch_47_herd_immunity_community_protection_thresholds(rng: random.Random) ->
     )
     options = [
         correct,
-        "When cattle and sheep are vaccinated, they release magical dust into clouds that protects humans.",
-        "When 10% of a city is vaccinated, everyone can safely drink untreated raw sewage water.",
-        "Herd immunity means humans stop requiring food or clean water because they are immune to starvation.",
+        "When livestock herds are vaccinated, they release protective aerosol antibodies into clouds that shield nearby humans.",
+        "When just 10% of a city is vaccinated, the entire population can safely drink untreated raw sewage water without risk.",
+        "Herd immunity means vaccinated humans stop requiring food or clean water because their cells become permanently immune to starvation.",
     ]
     rng.shuffle(options)
     sol = (
@@ -1251,7 +1251,7 @@ def arch_47_herd_immunity_community_protection_thresholds(rng: random.Random) ->
         "hints": {
             "tier_1": "Who benefits from herd immunity even if they cannot be vaccinated themselves?",
             "tier_2": "Herd immunity breaks chains of transmission, protecting vulnerable and unvaccinated individuals.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for herd immunity community protection thresholds, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["herd_immunity_principle_misconception"],
     }
@@ -1305,7 +1305,7 @@ def arch_48_epidemics_vs_pandemics_historical_and_modern_outbreaks(rng: random.R
         "hints": {
             "tier_1": "Is an epidemic regional/local, or does it cover multiple continents worldwide?",
             "tier_2": "Epidemics affect a specific region; pandemics spread across multiple countries or worldwide.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for epidemics vs pandemics historical and modern outbreaks, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["epidemic_vs_pandemic_distinction_misconception"],
     }
@@ -1374,7 +1374,7 @@ def arch_49_evaluating_fair_test_investigation_bread_mould_growth_factors(rng: r
         "hints": {
             "tier_1": "Which factor did the learners deliberately change, and which factor did they measure?",
             "tier_2": "The independent variable is the factor changed; the dependent variable is the measured growth.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for evaluating fair test investigation bread mould growth factors, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["fair_test_variables_mould_investigation_misconception"],
     }
@@ -1434,7 +1434,7 @@ def arch_50_synthetic_case_study_public_health_outbreak_investigation_and_contai
         "hints": {
             "tier_1": f"Look at the pathogen identified: {lab_confirmation.split()[0] if lab_confirmation else 'pathogen'}.",
             "tier_2": "Match the specific pathogen and transmission route to its direct clinical treatment and public health containment measures.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for synthetic case study public health outbreak investigation and containment, checking units, signs, and Microorganisms conventions.',
         },
         "misconception_tags": ["public_health_outbreak_investigation_containment_misconception"],
     }

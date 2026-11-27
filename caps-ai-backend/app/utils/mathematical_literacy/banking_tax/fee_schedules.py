@@ -60,7 +60,7 @@ def _gen_bank_fee_flat_plus_sliding_scale_atm_withdrawal(r: random.Random) -> Di
     hints = {
         "tier_1": f"The first R 100 costs {_fmt_curr(base_fee)}. Subtract R 100 from {_fmt_curr(withdrawal)}.",
         "tier_2": f"Divide the remaining {_fmt_curr(additional_amt)} by 100 and round UP to get {additional_units} blocks.",
-        "tier_3": f"{base_fee:.2f} + ({additional_units} × {per_hundred:.2f}) = {total_fee:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     d_spec = {
         "diagram_role": "context",
@@ -112,7 +112,7 @@ def _gen_bank_fee_branch_teller_cash_deposit_percentage(r: random.Random) -> Dic
     hints = {
         "tier_1": f"First calculate {_fmt(pct)}% of {_fmt_curr(deposit)}.",
         "tier_2": f"Add the fixed base fee of {_fmt_curr(base_fee)} to that percentage amount.",
-        "tier_3": f"{base_fee:.2f} + ({deposit} × {pct/100:.4f}) = {total_fee:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_fee_branch_teller_cash_deposit_percentage", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -162,7 +162,7 @@ def _gen_bank_fee_branch_vs_atm_cost_comparison(r: random.Random) -> Dict[str, A
     hints = {
         "tier_1": f"Calculate the teller fee: 2,5% × {_fmt_curr(deposit)}.",
         "tier_2": f"Calculate the ATM fee: R 1,00 + ({deposit // 100} × R 1,20).",
-        "tier_3": f"{teller_fee:.2f} - {atm_fee:.2f} = {diff:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_fee_branch_vs_atm_cost_comparison", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -207,8 +207,8 @@ def _gen_bank_fee_tillpoint_supermarket_cashout_savings(r: random.Random) -> Dic
     ]
     hints = {
         "tier_1": f"Work out the total cost of withdrawing at the other bank's ATM first.",
-        "tier_2": f"Other ATM fee = {other_atm_base} + ({units} × {other_atm_per_100}) = {other_atm_fee:.2f}.",
-        "tier_3": f"{other_atm_fee:.2f} - {till_fee:.2f} = {savings:.2f}, giving {ans_str}."
+        "tier_2": f"Evaluate Other ATM fee = {other_atm_base} + ({units} × {other_atm_per_100}) carefully and check the units.",
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_fee_tillpoint_supermarket_cashout_savings", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -232,7 +232,7 @@ def _gen_bank_fee_bundled_package_vs_pay_as_you_transact(r: random.Random) -> Di
         2
     )
 
-    cheaper_option = "Bundled Account" if bundle_fee < payt_total else "Pay-As-You-Transact (PAYT)"
+    cheaper_option = "Bundled Account" if bundle_fee < payt_total else "PAYT"
     diff = round(abs(bundle_fee - payt_total), 2)
     ans_str = f"{cheaper_option} by {_fmt_curr(diff)}"
 
@@ -266,8 +266,8 @@ def _gen_bank_fee_bundled_package_vs_pay_as_you_transact(r: random.Random) -> Di
     ]
     hints = {
         "tier_1": f"Calculate the total PAYT cost by adding the admin fee and all individual transaction charges.",
-        "tier_2": f"PAYT total = {_fmt_curr(payt_total)}. Compare this with the bundled fee of {_fmt_curr(bundle_fee)}.",
-        "tier_3": f"The cheaper choice is the {ans_str}."
+        "tier_2": f"Evaluate PAYT total carefully and check the units.",
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_fee_bundled_package_vs_pay_as_you_transact", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -304,7 +304,7 @@ def _gen_bank_fee_tiered_balance_fee_waiver(r: random.Random) -> Dict[str, Any]:
     hints = {
         "tier_1": f"{name} saves {_fmt_curr(monthly_fee)} every single month.",
         "tier_2": f"Multiply the monthly fee by 12 months: {monthly_fee} × 12.",
-        "tier_3": f"{monthly_fee:.2f} × 12 = {annual_savings:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_fee_tiered_balance_fee_waiver", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -340,7 +340,7 @@ def _gen_bank_fee_sms_notification_monthly_total(r: random.Random) -> Dict[str, 
     hints = {
         "tier_1": f"Multiply the number of alerts ({num_sms}) by the price per alert ({_fmt_curr(sms_rate)}).",
         "tier_2": f"Calculate: {num_sms} × {sms_rate}.",
-        "tier_3": f"{num_sms} × {sms_rate:.2f} = {total_cost:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_fee_sms_notification_monthly_total", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -379,6 +379,6 @@ def _gen_bank_fee_forex_currency_conversion_commission(r: random.Random) -> Dict
     hints = {
         "tier_1": f"Calculate {commission_pct}% of {_fmt_curr(zar_spend)}.",
         "tier_2": f"Multiply {zar_spend} by {commission_pct / 100}.",
-        "tier_3": f"{zar_spend} × {commission_pct / 100:.4f} = {fee:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_fee_forex_currency_conversion_commission", prompt, ans_str, sol, rubric, hints, 2, r=r)

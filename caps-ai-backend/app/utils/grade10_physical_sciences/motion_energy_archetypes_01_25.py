@@ -188,8 +188,8 @@ def build_03_average_speed_calculation(r: random.Random) -> Dict[str, Any]:
     ]
     hints = {
         "tier_1": "Average speed = total distance / total time.",
-        "tier_2": f"Divide {lap_length_m} by {time_s}.",
-        "tier_3": ans,
+        "tier_2": f"Divide total distance {lap_length_m} m by total time {time_s} s.",
+        "tier_3": "Evaluate distance / time and express the average speed in m*s^-1.",
     }
     return _make_q(r, "03_average_speed_calculation", 3, prompt, ans, sol, 4, ["confused_speed_and_velocity"], rubric, hints)
 
@@ -224,7 +224,7 @@ def build_04_average_velocity_calculation(r: random.Random) -> Dict[str, Any]:
     hints = {
         "tier_1": "Velocity is a vector: magnitude and direction must be stated.",
         "tier_2": f"v_avg = {dx} / {dt} with direction {direction}.",
-        "tier_3": ans,
+        "tier_3": "Evaluate displacement / time and include the direction in m*s^-1.",
     }
     return _make_q(r, "04_average_velocity_calculation", 4, prompt, ans, sol, 4, ["omitted_direction_in_velocity"], rubric, hints)
 
@@ -400,7 +400,7 @@ def build_09_equation_motion_deltax_from_vi_a_t(r: random.Random) -> Dict[str, A
     hints = {
         "tier_1": "Delta x = vi*Delta t + 0.5*a*(Delta t)^2.",
         "tier_2": f"Remember to square the time: ({_fmt(t)})^2 = {_fmt(t**2)}.",
-        "tier_3": ans,
+        "tier_3": "Add vi*Delta t and 0.5*a*(Delta t)^2 and include direction in metres (m).",
     }
     return _make_q(r, "09_equation_motion_deltax_from_vi_a_t", 9, prompt, ans, sol, 3, ["forgot_squaring_time_in_kinematics"], rubric, hints)
 
@@ -435,7 +435,7 @@ def build_10_equation_motion_vf2_from_vi_a_deltax(r: random.Random) -> Dict[str,
     hints = {
         "tier_1": "Use vf^2 = vi^2 + 2*a*Delta x when time is not given.",
         "tier_2": f"vf = sqrt({vi**2} + 2*{_fmt(a)}*{_fmt(dx)}).",
-        "tier_3": ans,
+        "tier_3": "Take the square root of the sum and express final speed in m*s^-1.",
     }
     return _make_q(r, "10_equation_motion_vf2_from_vi_a_deltax", 10, prompt, ans, sol, 3, ["forgot_square_root_vf"], rubric, hints)
 
@@ -468,7 +468,7 @@ def build_11_equation_motion_deltax_from_average_velocity_t(r: random.Random) ->
     hints = {
         "tier_1": "Delta x = ((vi + vf) / 2) * Delta t.",
         "tier_2": f"Average velocity = ({vi} + {vf}) / 2 = {_fmt(v_avg)} m/s.",
-        "tier_3": ans,
+        "tier_3": "Multiply the average velocity by Delta t and include direction in metres (m).",
     }
     return _make_q(r, "11_equation_motion_deltax_from_average_velocity_t", 11, prompt, ans, sol, 3, ["forgot_halving_in_average_velocity"], rubric, hints)
 
@@ -505,7 +505,7 @@ def build_12_kinematics_solve_for_time_interval(r: random.Random) -> Dict[str, A
     hints = {
         "tier_1": "Because the car is slowing down, acceleration is negative: a = -a_mag.",
         "tier_2": f"Delta t = (vf - vi) / a = ({vf} - {vi}) / (-{_fmt(a_mag)}).",
-        "tier_3": ans,
+        "tier_3": "Evaluate (vf - vi) / a (both negative) and express time in seconds (s).",
     }
     return _make_q(r, "12_kinematics_solve_for_time_interval", 12, prompt, ans, sol, 3, ["negative_time_due_to_sign_error"], rubric, hints)
 
@@ -541,7 +541,7 @@ def build_13_kinematics_solve_for_uniform_acceleration(r: random.Random) -> Dict
     hints = {
         "tier_1": "From rest means vi = 0. So Delta x = 0.5 * a * t^2.",
         "tier_2": f"a = 2 * Delta x / t^2 = 2 * {_fmt(dx)} / ({_fmt(t)})^2.",
-        "tier_3": ans,
+        "tier_3": "Evaluate 2 * Delta x / t^2 and express the acceleration in m*s^-2.",
     }
     return _make_q(r, "13_kinematics_solve_for_uniform_acceleration", 13, prompt, ans, sol, 3, ["forgot_factor_of_half"], rubric, hints)
 
@@ -575,7 +575,7 @@ def build_14_kinematics_solve_for_initial_velocity(r: random.Random) -> Dict[str
     hints = {
         "tier_1": "vi = vf - a*Delta t.",
         "tier_2": f"vi = {_fmt(vf)} - ({_fmt(a)} * {_fmt(t)}).",
-        "tier_3": ans,
+        "tier_3": "Evaluate vf - a*Delta t and express the initial velocity in m*s^-1.",
     }
     return _make_q(r, "14_kinematics_solve_for_initial_velocity", 14, prompt, ans, sol, 3, ["added_a_t_instead_of_subtracting"], rubric, hints)
 
@@ -928,7 +928,7 @@ def build_21_velocity_time_graph_area_as_displacement_triangle(r: random.Random)
     hints = {
         "tier_1": "Area of triangle = 0.5 * base * height.",
         "tier_2": f"Area = 0.5 * {dt} * {vf} = {_fmt(area)} m.",
-        "tier_3": ans,
+        "tier_3": "Multiply 0.5 * base (Delta t) * height (vf) to find displacement in metres (m).",
     }
     spec = {"kind": "inline_svg", "svg": svg, "diagram_role": "context"}
     return _make_q(r, "21_velocity_time_graph_area_as_displacement_triangle", 21, prompt, ans, sol, 3, ["forgot_half_in_triangle_area"], rubric, hints, spec)

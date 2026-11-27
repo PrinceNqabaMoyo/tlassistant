@@ -63,7 +63,7 @@ def _gen_prob_scale_verbal_classification(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Think about where this event sits on a scale from 0 (never) to 1 (guaranteed).",
         tier_2=f"{event} has a probability of {num_rep}.",
-        tier_3=f"The correct term is: {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -125,8 +125,8 @@ def _gen_prob_scale_fraction_to_decimal_percentage(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1="Divide numerator by denominator to find decimal.",
-        tier_2=f"{num} ÷ {den} = {_fmt(dec)}. Multiply by 100 to get percentage.",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_2=f"Evaluate {num} ÷ {den} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -184,9 +184,9 @@ def _gen_prob_scale_percentage_to_fraction(r: random.Random) -> Dict[str, Any]:
         correct_ans=correct_ans,
         options=options,
         explanation=explanation,
-        tier_1="Write as a fraction over 100: {pct}/100.",
+        tier_1=f"Write as a fraction over 100: {pct}/100.",
         tier_2=f"Divide top and bottom by {gcd_val}.",
-        tier_3=f"Simplified fraction = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -235,8 +235,8 @@ def _gen_prob_scale_decimal_to_percentage(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the decimal by 100.",
-        tier_2=f"{_fmt(dec)} × 100 = {_fmt(pct)}%.",
-        tier_3=f"The percentage is {correct_ans}.",
+        tier_2=f"Evaluate {_fmt(dec)} × 100 carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -290,7 +290,7 @@ def _gen_prob_scale_bounds_validity(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Probability can never be less than 0 or greater than 1.",
         tier_2=f"{invalid_val} is outside the range 0 to 1.",
-        tier_3=f"The answer is: {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -342,7 +342,7 @@ def _gen_prob_scale_complementary_event_rule(r: random.Random) -> Dict[str, Any]
         explanation=explanation,
         tier_1="Subtract the probability from 1: P(not E) = 1 - P(E).",
         tier_2=f"Calculate 1 - {_fmt(p_event)}.",
-        tier_3=f"P(not Win) = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -394,8 +394,8 @@ def _gen_prob_scale_rain_forecast_complement(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="Subtract the rain chance from 100%.",
-        tier_2=f"100% - {rain_pct}% = {no_rain_pct}%.",
-        tier_3=f"The probability of no rain is {correct_ans}.",
+        tier_2=f"Evaluate 100% - {rain_pct}% carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -449,8 +449,8 @@ def _gen_prob_scale_sum_of_all_outcomes_equals_one(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1="All probabilities in the sample space must add up to 1.",
-        tier_2=f"Add {_fmt(p_red)} + {_fmt(p_blue)} = {_fmt(p_red + p_blue)}. Subtract from 1.",
-        tier_3=f"P(Green) = {correct_ans}.",
+        tier_2=f"Evaluate Add {_fmt(p_red)} + {_fmt(p_blue)} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -501,6 +501,6 @@ def _gen_prob_scale_ordering_events_likelihood(r: random.Random) -> Dict[str, An
         explanation=explanation,
         tier_1="Least likely has the smallest probability number.",
         tier_2="0,15 < 0,50 < 0,80.",
-        tier_3=f"Order from least to most likely: {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )

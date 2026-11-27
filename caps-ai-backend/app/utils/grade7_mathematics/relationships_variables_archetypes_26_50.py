@@ -69,7 +69,7 @@ def arch_27_relationship_formula_cost_of_hiring_hall_fixed_plus_hourly(rng: rand
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_27",
-        "hints": {"tier_1": "120 * 5 = 600.", "tier_2": "600 + 500 = 1 100.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to relationship formula cost of hiring hall fixed plus hourly within Relationships Variables.', "tier_2": 'Recall the governing rule, relationship, or classification for relationship formula cost of hiring hall fixed plus hourly and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for relationship formula cost of hiring hall fixed plus hourly, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["fixed_fee_addition_error"]
     }
 
@@ -100,7 +100,7 @@ def arch_28_relationship_formula_water_consumption_billing(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_28",
-        "hints": {"tier_1": "15 * 12 = 180.", "tier_2": "180 + 80 = 260.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to relationship formula water consumption billing within Relationships Variables.', "tier_2": 'Recall the governing rule, relationship, or classification for relationship formula water consumption billing and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for relationship formula water consumption billing, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["utility_billing_arithmetic_slip"]
     }
 
@@ -130,7 +130,7 @@ def arch_29_relationship_formula_electricity_units_and_cost(rng: random.Random) 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_29",
-        "hints": {"tier_1": "150 * 2,50.", "tier_2": "300 + 75 = 375.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to relationship formula electricity units and cost within Relationships Variables.', "tier_2": 'Recall the governing rule, relationship, or classification for relationship formula electricity units and cost and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for relationship formula electricity units and cost, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["decimal_rate_multiplication_error"]
     }
 
@@ -162,7 +162,7 @@ def arch_30_relationship_formula_distance_from_speed_and_time(rng: random.Random
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_30",
-        "hints": {"tier_1": "65 * 4.", "tier_2": "260 km.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to relationship formula distance from speed and time within Relationships Variables.', "tier_2": 'Recall the governing rule, relationship, or classification for relationship formula distance from speed and time and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for relationship formula distance from speed and time, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["speed_time_distance_formula_mixup"]
     }
 
@@ -224,7 +224,7 @@ def arch_32_relationship_formula_mass_and_volume_density_concept(rng: random.Ran
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_32",
-        "hints": {"tier_1": "1 litre = 1 kg.", "tier_2": "12,5 litres = 12,5 kg.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to relationship formula mass and volume density concept within Relationships Variables.', "tier_2": 'Recall the governing rule, relationship, or classification for relationship formula mass and volume density concept and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for relationship formula mass and volume density concept, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["density_proportionality_slip"]
     }
 
@@ -288,7 +288,7 @@ def arch_34_variable_relationship_inverse_proportion_concept(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_34",
-        "hints": {"tier_1": "More workers take less time.", "tier_2": "24 / 4 = 6 hours.", "tier_3": ans},
+        "hints": {"tier_1": "More workers take less time.", "tier_2": 'Recall the governing rule, relationship, or classification for variable relationship inverse proportion concept and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variable relationship inverse proportion concept, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["treating_worker_time_as_direct_proportion"]
     }
 
@@ -350,7 +350,7 @@ def arch_36_variable_relationship_evaluating_at_zero_starting_value(rng: random.
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_rel_36",
-        "hints": {"tier_1": "Set x = 0.", "tier_2": "C = R120.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to variable relationship evaluating at zero starting value within Relationships Variables.', "tier_2": 'Recall the governing rule, relationship, or classification for variable relationship evaluating at zero starting value and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variable relationship evaluating at zero starting value, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["zero_input_evaluation_slip"]
     }
 
@@ -381,7 +381,7 @@ def arch_37_variable_relationship_determining_rate_of_change(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_37",
-        "hints": {"tier_1": "8 litres used over 100 km.", "tier_2": "8 / 100 = 0,08.", "tier_3": ans},
+        "hints": {"tier_1": "8 litres used over 100 km.", "tier_2": 'Recall the governing rule, relationship, or classification for variable relationship determining rate of change and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variable relationship determining rate of change, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["rate_per_unit_division_error"]
     }
 
@@ -411,7 +411,7 @@ def arch_38_variable_relationship_rate_of_change_units_interpretation(rng: rando
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_rel_38",
-        "hints": {"tier_1": "Divide currency by time.", "tier_2": "Rand per hour.", "tier_3": ans},
+        "hints": {"tier_1": "Divide currency by time.", "tier_2": 'Recall the governing rule, relationship, or classification for variable relationship rate of change units interpretation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variable relationship rate of change units interpretation, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["rate_units_inversion"]
     }
 
@@ -441,7 +441,7 @@ def arch_39_variable_relationship_positive_correlation_statement(rng: random.Ran
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_rel_39",
-        "hints": {"tier_1": "Both variables move in the same direction.", "tier_2": "Positive relationship.", "tier_3": ans},
+        "hints": {"tier_1": "Both variables move in the same direction.", "tier_2": 'Recall the governing rule, relationship, or classification for variable relationship positive correlation statement and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["correlation_direction_confusion"]
     }
 
@@ -471,7 +471,7 @@ def arch_40_variable_relationship_negative_correlation_statement(rng: random.Ran
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_rel_40",
-        "hints": {"tier_1": "One goes up while the other goes down.", "tier_2": "Negative relationship.", "tier_3": ans},
+        "hints": {"tier_1": "One goes up while the other goes down.", "tier_2": 'Recall the governing rule, relationship, or classification for variable relationship negative correlation statement and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["negative_relationship_definition_slip"]
     }
 
@@ -502,7 +502,7 @@ def arch_41_variable_relationship_finding_value_from_graph_story(rng: random.Ran
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_41",
-        "hints": {"tier_1": "20 - 2(6).", "tier_2": "20 - 12 = 8.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to variable relationship finding value from graph story within Relationships Variables.', "tier_2": 'Recall the governing rule, relationship, or classification for variable relationship finding value from graph story and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variable relationship finding value from graph story, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["candle_burning_subtraction_slip"]
     }
 
@@ -538,7 +538,7 @@ def arch_42_variable_relationship_identifying_break_even_value(rng: random.Rando
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_rel_42",
-        "hints": {"tier_1": "Solve 15n = 100 + 5n.", "tier_2": "10n = 100.", "tier_3": ans},
+        "hints": {"tier_1": "Solve 15n = 100 + 5n.", "tier_2": 'Recall the governing rule, relationship, or classification for variable relationship identifying break even value and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variable relationship identifying break even value, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["break_even_equation_solving_slip"]
     }
 
@@ -571,7 +571,7 @@ def arch_43_variable_relationship_comparing_rates_of_two_linear_models(rng: rand
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_43",
-        "hints": {"tier_1": "Compare the fixed constants, then compare the rates.", "tier_2": "1. Company B; 2. Company A.", "tier_3": ans},
+        "hints": {"tier_1": "Compare the fixed constants, then compare the rates.", "tier_2": 'Recall the governing rule, relationship, or classification for variable relationship comparing rates of two linear models and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["confusing_rate_and_initial_fee"]
     }
 
@@ -601,7 +601,7 @@ def arch_44_variable_relationship_fractional_rate_per_unit(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_44",
-        "hints": {"tier_1": "Divide 12 by 4, then multiply by 3.", "tier_2": "3 * 3 = 9.", "tier_3": ans},
+        "hints": {"tier_1": "Divide 12 by 4, then multiply by 3.", "tier_2": 'Recall the governing rule, relationship, or classification for variable relationship fractional rate per unit and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variable relationship fractional rate per unit, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["fraction_multiplication_slip"]
     }
 
@@ -631,7 +631,7 @@ def arch_45_variable_relationship_decimal_rate_per_unit(rng: random.Random) -> D
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_45",
-        "hints": {"tier_1": "1,25 * 8.", "tier_2": "10.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to variable relationship decimal rate per unit within Relationships Variables.', "tier_2": 'Recall the governing rule, relationship, or classification for variable relationship decimal rate per unit and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variable relationship decimal rate per unit, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["decimal_rate_multiplication_slip"]
     }
 
@@ -758,7 +758,7 @@ def arch_49_variable_relationship_algebraic_rearrangement_for_input(rng: random.
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_rel_49",
-        "hints": {"tier_1": "Subtract 10, then divide by 2.", "tier_2": "l = (P - 10)/2.", "tier_3": ans},
+        "hints": {"tier_1": "Subtract 10, then divide by 2.", "tier_2": 'Recall the governing rule, relationship, or classification for variable relationship algebraic rearrangement for input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for variable relationship algebraic rearrangement for input, checking units, signs, and Relationships Variables conventions.'},
         "misconception_tags": ["formula_rearrangement_operation_order"]
     }
 

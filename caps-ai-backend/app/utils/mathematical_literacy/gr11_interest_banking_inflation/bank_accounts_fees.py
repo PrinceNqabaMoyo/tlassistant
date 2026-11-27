@@ -45,8 +45,8 @@ def generate_subskill_19(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Notice deposit accounts require advance notice before withdrawing money.",
-        "A 32-day notice deposit account matches all given criteria.",
-        f"Answer = {correct}.",
+        "Match the required notice period and withdrawal flexibility to the account options.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="easy",
     )
@@ -89,8 +89,8 @@ def generate_subskill_20(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate 0,75% of the withdrawal amount, then add the R 3,90 base fee.",
-        f"Variable fee = {withdrawal_val} × 0,0075 = {_fmt_curr(pct_fee)}. Add R 3,90.",
-        f"Total fee = {ans_str}.",
+        f"Evaluate Variable fee = {withdrawal_val} × 0,0075 carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -134,8 +134,8 @@ def generate_subskill_21(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate the formula fee, but remember that the fee cannot exceed the maximum cap of R 17,00.",
-        f"Calculated fee = {_fmt_curr(uncapped_fee)}, which is greater than the R 17,00 cap.",
-        f"Fee charged = {ans_str}.",
+        f"Evaluate Calculated fee carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -178,7 +178,7 @@ def generate_subskill_22(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Round up the withdrawal to the next whole hundred (e.g. R {withdrawal_val} is {hundreds} hundreds) and multiply by R 1,05.",
         f"{withdrawal_val} requires {hundreds} × R 1,05.",
-        f"Fee = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -221,7 +221,7 @@ def generate_subskill_23(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Subtract the supermarket till-point fee from the ATM withdrawal fee.",
         f"Calculate {atm_fee:.2f} - {till_fee:.2f}.",
-        f"Savings = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="easy",
     )
@@ -266,7 +266,7 @@ def generate_subskill_24(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Add the standard fee and the Saswitch interbank network surcharge.",
         f"Calculate {own_atm_fee:.2f} + {saswitch_penalty:.2f}.",
-        f"Total fee = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="easy",
     )
@@ -319,7 +319,7 @@ def generate_subskill_25(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Calculate the cost of each item and sum them up.",
         f"Sum: 45 + ({debit_order_count} × 3,50) + ({atm_withdrawals_count} × 8,50).",
-        f"Total bank fees = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -366,8 +366,8 @@ def generate_subskill_26(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Add all credits to the opening balance, then subtract all debits and bank fees.",
-        f"Closing = 3 450 + 14 200 - 5 500 - 1 850 - 78,50.",
-        f"Closing balance = {ans_str}.",
+        f"Evaluate Closing carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -416,8 +416,8 @@ def generate_subskill_27(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate the cost of the PAYT option and compare it with the R 115 bundled fee.",
-        f"PAYT = 6 + ({transfers} × 3,50) + ({withdrawals} × 9) = {_fmt_curr(payt_total)}. Difference = {_fmt_curr(diff)}.",
-        f"Outcome = {ans_str}.",
+        f"Evaluate PAYT = 6 + ({transfers} × 3,50) + ({withdrawals} × 9) = {_fmt_curr(payt_total)}. Difference carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="hard",
     )

@@ -348,7 +348,7 @@ def arch_01_service_vs_trading_business_comparison(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Think about what changes when a business sells physical merchandise instead of only labour/services.",
             "tier_2": "A trading business buys Trading Stock and sells it for Sales while simultaneously recording Cost of Sales.",
-            "tier_3": correct,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["confusing_service_and_trading_journals"],
     )
@@ -391,7 +391,7 @@ def arch_02_what_i_want_what_i_have_markup_framework(rng: random.Random) -> Dict
         hints={
             "tier_1": "Set Cost Price = 100%, Profit = Mark-up %, and Selling Price = 100% + Mark-up %.",
             "tier_2": f"Selling Price corresponds to {sp_pct}%, while Cost Price corresponds to 100%.",
-            "tier_3": f"Multiply Selling Price ({_fmt_r(sp_sample)}) by (Want / Have) = 100 / {sp_pct}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["subtracting_markup_from_selling_price"],
     )
@@ -433,7 +433,7 @@ def arch_03_selling_price_from_cost_and_markup(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Selling Price = Cost Price + Mark-up on Cost Price.",
             "tier_2": f"Using What I WANT / What I HAVE: {_fmt_r(cp)} × ({sp_pct} / 100).",
-            "tier_3": f"{_fmt_r(cp)} × {sp_pct} ÷ 100 = {expected}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correct percentage multiplier ({sp_pct}/100)", "marks": 1, "editable": True},
@@ -479,8 +479,8 @@ def arch_04_cost_of_sales_from_selling_price_and_markup(rng: random.Random) -> D
         marks=3,
         hints={
             "tier_1": "Never subtract the mark-up percentage directly from Selling Price; divide by (100 + mark-up%).",
-            "tier_2": f"Cost of Sales = {sp_disp} × 100 / {sp_pct}.",
-            "tier_3": f"Cost of Sales = {expected}.",
+            "tier_2": f"Evaluate Cost of Sales carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correct ratio 100/{sp_pct}", "marks": 1, "editable": True},
@@ -523,8 +523,8 @@ def arch_05_profit_amount_from_selling_price_and_markup(rng: random.Random) -> D
         marks=3,
         hints={
             "tier_1": "Notice you WANT Profit (mark-up %) and HAVE Selling Price (100% + mark-up %).",
-            "tier_2": f"Profit = {_fmt_r(sp)} × {markup} / {sp_pct}.",
-            "tier_3": f"Profit earned = {expected}.",
+            "tier_2": f"Evaluate Profit carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correct fraction {markup}/{sp_pct}", "marks": 1, "editable": True},
@@ -565,8 +565,8 @@ def arch_06_markup_percentage_from_sales_and_cost(rng: random.Random) -> Dict[st
         marks=3,
         hints={
             "tier_1": "First find Gross Profit (Sales minus Cost of Sales), then divide by Cost of Sales.",
-            "tier_2": f"Mark-up % = (({_fmt_r(sp)} - {_fmt_r(cp)}) ÷ {_fmt_r(cp)}) × 100.",
-            "tier_3": f"{profit} ÷ {cp} × 100 = {markup}% (enter {expected}).",
+            "tier_2": f"Evaluate Mark-up % carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Gross profit = {_fmt_r(profit)}", "marks": 1, "editable": True},
@@ -614,8 +614,8 @@ def arch_07_implied_markup_ratio_applied_to_new_sale(rng: random.Random) -> Dict
         marks=4,
         hints={
             "tier_1": "Use Sales and Cost of Sales from the Trial Balance first to calculate the mark-up percentage.",
-            "tier_2": f"Mark-up = {markup}%. Now apply 100 / {100 + markup} to {_fmt_r(new_sp)}.",
-            "tier_3": f"Cost of Sales = {expected}.",
+            "tier_2": f"Evaluate Mark-up carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Finds mark-up % = {markup}%", "marks": 2, "editable": True},
@@ -663,8 +663,8 @@ def arch_08_implied_markup_applied_to_new_cost_price(rng: random.Random) -> Dict
         marks=4,
         hints={
             "tier_1": "Determine the mark-up % from the Trial Balance balances before pricing the new stock.",
-            "tier_2": f"Mark-up = {markup}%, so Selling Price = {_fmt_r(new_cp)} × {100 + markup}/100.",
-            "tier_3": f"Selling Price = {expected}.",
+            "tier_2": f"Evaluate Evaluate Mark-up carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Derives mark-up = {markup}%", "marks": 2, "editable": True},
@@ -721,8 +721,8 @@ def arch_09_gross_profit_vs_cash_discount_received(rng: random.Random) -> Dict[s
         marks=3,
         hints={
             "tier_1": "Trade/cash discounts given at purchase reduce the Bank payment entered in the CPJ.",
-            "tier_2": f"Discount = {_fmt_r(disc_amt)}; Net stock = {_fmt_r(net_goods)}" + (f" + {_fmt_r(packing)}." if packing > 0 else "."),
-            "tier_3": f"Total Bank amount = {expected}.",
+            "tier_2": f"Evaluate Evaluate Discount carefully and verify the Rand amount." + (f" + {_fmt_r(packing)}." if packing > 0 else "."),
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Subtracts discount ({_fmt_r(disc_amt)}) from goods", "marks": 2, "editable": True},
@@ -767,7 +767,7 @@ def arch_10_capital_increase_percentage_backward_calc(rng: random.Random) -> Dic
         hints={
             "tier_1": f"The new balance ({_fmt_r(new_cap)}) already includes the {pct}% increase, so it represents {100 + pct}%.",
             "tier_2": f"Use What I WANT / What I HAVE: {_fmt_r(new_cap)} × {pct} / {100 + pct}.",
-            "tier_3": f"Capital increase = {expected}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Recognises {_fmt_r(new_cap)} represents {100 + pct}%", "marks": 1, "editable": True},
@@ -810,7 +810,7 @@ def arch_11_capital_topup_crj_entry_from_trial_balance(rng: random.Random) -> Di
         hints={
             "tier_1": "Journals record only the new transaction movement, not the old cumulative balance.",
             "tier_2": f"Subtract existing Capital ({_fmt_r(old_cap)}) from the new total ({_fmt_r(new_cap)}).",
-            "tier_3": f"CRJ Capital entry = {expected}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Subtracts {_fmt_r(old_cap)} from {_fmt_r(new_cap)} = {_fmt_r(add_cap)}", "marks": 2, "editable": True},
@@ -852,7 +852,7 @@ def arch_12_annual_rent_to_monthly_crj_or_cpj(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Cash journals cover one calendar month at a time.",
             "tier_2": f"Divide the annual rent ({_fmt_r(annual)}) by 12 months.",
-            "tier_3": f"Monthly rent = {expected}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Divides {_fmt_r(annual)} by 12 = {_fmt_r(monthly)}", "marks": 2, "editable": True},
@@ -915,7 +915,7 @@ def arch_13_mixed_payment_cheque_split_drawings(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Personal expenses paid from the business bank account belong to Drawings, never business expenses.",
             "tier_2": t2,
-            "tier_3": f"Answer: {expected}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correct split calculation = {expected}", "marks": 2, "editable": True},
@@ -957,7 +957,7 @@ def arch_14_split_consumables_stationery_and_packing_calc(rng: random.Random) ->
         hints={
             "tier_1": "A single cheque/EFT can settle two different expense accounts; the two parts must sum to the Bank outflow.",
             "tier_2": f"Subtract packing material ({_fmt_r(packing)}) from total payment ({_fmt_r(total)}).",
-            "tier_3": f"Stationery = {expected}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Subtracts {_fmt_r(packing)} from {_fmt_r(total)} = {_fmt_r(stationery)}", "marks": 2, "editable": True},
@@ -1017,7 +1017,7 @@ def arch_15_source_document_classification_crj_vs_cpj_table(rng: random.Random) 
         hints={
             "tier_1": "Cash flowing INTO the business bank uses CRJ; cash flowing OUT uses CPJ.",
             "tier_2": "Duplicates (receipts, deposit slips) and till rolls go to CRJ; counterfoils and EFT payment confirmations go to CPJ.",
-            "tier_3": sample,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"{doc}: {jnl}", "marks": 1, "editable": True} for i, (doc, jnl, _) in enumerate(pool)],
         misconception_tags=["source_document_journal_swap"],
@@ -1069,7 +1069,7 @@ def arch_16_visual_duplicate_receipt_interpretation(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Duplicate Receipts enter the CRJ; check the 'For' line to select the Sundry account.",
             "tier_2": f"This receipt is for '{reason}', which is NOT cash sales of stock, so it goes to Sundry Accounts -> {target_acc}.",
-            "tier_3": correct,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["putting_sundry_receipts_into_sales"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -1121,8 +1121,8 @@ def arch_17_visual_cash_register_roll_crj_extraction(rng: random.Random) -> Dict
         marks=3,
         hints={
             "tier_1": "Cash Register Rolls record Selling Price; Cost of Sales equals Selling Price × 100 / (100 + mark-up%).",
-            "tier_2": f"Cost of Sales = {_fmt_r(sales)} × 100 / {100 + markup}.",
-            "tier_3": f"Cost of Sales = {expected}.",
+            "tier_2": f"Evaluate Cost of Sales carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Applies 100/{100 + markup} to {_fmt_r(sales)} = {_fmt_r(cos)}", "marks": 3, "editable": True},
@@ -1168,7 +1168,7 @@ def arch_18_crj_analysis_of_receipts_same_day_banking(rng: random.Random) -> Dic
         hints={
             "tier_1": "Cash collected in the till on the same day is banked in one total deposit at day-end.",
             "tier_2": f"Analysis shows {_fmt_r(r1)} and {_fmt_r(r2)} individually; Bank shows their combined sum ({_fmt_r(bank_day)}) once.",
-            "tier_3": correct,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["banking_each_till_receipt_separately"],
     )
@@ -1205,7 +1205,7 @@ def arch_19_crj_direct_eft_deposit_bypass_rule(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Ask: Did this money ever sit inside the shop cash register / till?",
             "tier_2": "Direct EFT payments go directly into the bank account, bypassing Analysis of Receipts.",
-            "tier_3": correct,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["entering_direct_eft_in_analysis_of_receipts"],
     )
@@ -1246,8 +1246,8 @@ def arch_20_crj_cost_of_sales_memorandum_column_rule(rng: random.Random) -> Dict
         ),
         hints={
             "tier_1": "Compare cash received (Sales + Sundry) against the non-cash cost of stock sold.",
-            "tier_2": f"Notice {_fmt_r(sales_tot)} + {_fmt_r(sundry_tot)} = {_fmt_r(bank_tot)}, proving Cost of Sales is excluded.",
-            "tier_3": correct,
+            "tier_2": f"Evaluate Notice {_fmt_r(sales_tot)} + {_fmt_r(sundry_tot)} carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["adding_cost_of_sales_to_bank_total"],
     )
@@ -1315,8 +1315,8 @@ def arch_21_crj_missing_column_cross_check_table(rng: random.Random) -> Dict[str
         marks=4,
         hints={
             "tier_1": "First compute Cost of Sales from Sales and mark-up %, then remember Bank = Sales + Sundry.",
-            "tier_2": f"Cost of Sales = {sales_tot} × 100/{100 + markup}; Bank = {sales_tot} + {sundry_tot}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Cost of Sales carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Cost of Sales = {cos_tot}", "marks": 2, "editable": True},
@@ -1378,7 +1378,7 @@ def arch_22_accounting_equation_cash_purchase_of_stock(rng: random.Random) -> Di
         hints={
             "tier_1": "Buying inventory for cash swaps one Asset (Bank) for another Asset (Trading Stock).",
             "tier_2": f"Debit Trading Stock, Credit Bank; +{amt} and -{amt} cancel to net 0 on Assets.",
-            "tier_3": sample,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Account Debited = Trading Stock", "marks": 1, "editable": True},
@@ -1462,7 +1462,7 @@ def arch_23_accounting_equation_cash_sale_dual_entry(rng: random.Random) -> Dict
         hints={
             "tier_1": "Every cash sale has two double entries: (1) Selling Price received in Bank, and (2) Cost Price leaving Trading Stock.",
             "tier_2": f"Leg 1: Dr Bank / Cr Sales (+{sp}); Leg 2: Dr Cost of Sales / Cr Trading Stock (-{cp}).",
-            "tier_3": sample,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Leg 1 accounts: Bank / Sales", "marks": 2, "editable": True},
@@ -1540,8 +1540,8 @@ def arch_24_accounting_equation_mixed_cpj_expense_and_stock(rng: random.Random) 
         marks=5,
         hints={
             "tier_1": "Split the single cheque into two effects: Asset-for-Asset on stock (net 0) and Expense reducing Bank and OE on stationery.",
-            "tier_2": f"Trading Stock swaps +{stock_amt}/-{stock_amt} = 0; Stationery causes A -{stat_amt} and OE -{stat_amt}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Trading Stock swaps +{stock_amt}/-{stock_amt} carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Row 1: Trading Stock, Net Assets 0", "marks": 2, "editable": True},
@@ -1603,7 +1603,7 @@ def arch_25_stock_control_and_continuous_inventory_purpose(rng: random.Random) -
         hints={
             "tier_1": "Think of how a trading shop knows what inventory SHOULD be on the shelves without closing for a week.",
             "tier_2": "CPJ records stock coming in at cost price; CRJ Cost of Sales records stock going out at cost price.",
-            "tier_3": correct,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["stock_control_purpose_confusion"],
     )

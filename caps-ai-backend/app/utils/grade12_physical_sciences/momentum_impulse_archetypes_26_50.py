@@ -261,7 +261,7 @@ def build_29_conservation_of_momentum_opposite_direction_head_on_stick(r: random
         r, "29_conservation_of_momentum_opposite_direction_head_on_stick", 29, prompt, ans, sol, 5,
         ["added_head_on_momenta_instead_of_subtracting_vector_direction"],
         [{"step": 1, "criterion": "Formula mAvAi + mBvBi = (mA + mB)vf", "marks": 1}, {"step": 2, "criterion": f"Negative sign for westbound car (-{_fmt(v2i_mag)})", "marks": 1}, {"step": 3, "criterion": f"Total initial momentum = {_fmt(p_net)} kg·m·s⁻¹", "marks": 1}, {"step": 4, "criterion": f"Magnitude {_fmt(abs(vf))} m·s⁻¹", "marks": 1}, {"step": 5, "criterion": f"Direction {res_dir}", "marks": 1}],
-        {"tier_1": "In a head-on collision, one velocity must be given a negative sign.", "tier_2": "Substitute: m1*v1 - m2*v2 = (m1 + m2)*vf.", "tier_3": ans},
+        {"tier_1": "In a head-on collision, one velocity must be given a negative sign.", "tier_2": "Substitute: m1*v1 - m2*v2 = (m1 + m2)*vf.", "tier_3": "Divide total net initial momentum by the combined mass (m1 + m2) to get vf."},
     )
 
 
@@ -294,7 +294,7 @@ def build_30_conservation_of_momentum_one_stationary_rebound_apart(r: random.Ran
         r, "30_conservation_of_momentum_one_stationary_rebound_apart", 30, prompt, ans, sol, 4,
         ["algebraic_rearrangement_error_in_momentum_conservation"],
         [{"step": 1, "criterion": "Formula m1v1i + m2v2i = m1v1f + m2v2f", "marks": 1}, {"step": 2, "criterion": "Substitution of known values", "marks": 1}, {"step": 3, "criterion": "Correct algebraic rearrangement", "marks": 1}, {"step": 4, "criterion": f"Answer {_fmt(v2f)} m·s⁻¹ east", "marks": 1}],
-        {"tier_1": "Initial momentum is only carried by trolley X.", "tier_2": "Subtract trolley X's final momentum from initial momentum, then divide by mY.", "tier_3": ans},
+        {"tier_1": "Initial momentum is only carried by trolley X.", "tier_2": "Subtract trolley X's final momentum from initial momentum, then divide by mY.", "tier_3": "Solve (p_initial - p_X_final) / mY and state trolley Y's final velocity with direction."},
     )
 
 
@@ -529,7 +529,7 @@ def build_37_bullet_fired_into_stationary_wooden_block(r: random.Random) -> Dict
         r, "37_bullet_fired_into_stationary_wooden_block", 37, prompt, ans, sol, 4,
         ["forgot_to_convert_bullet_grams_to_kg"],
         [{"step": 1, "criterion": f"Convert bullet mass to {_fmt(m_b, 3)} kg", "marks": 1}, {"step": 2, "criterion": "Formula mb*vb = (mb + mw)*vf", "marks": 1}, {"step": 3, "criterion": "Correct substitution", "marks": 1}, {"step": 4, "criterion": f"Answer {_fmt(vf)} m·s⁻¹", "marks": 1}],
-        {"tier_1": "Divide grams by 1000 to convert to kg.", "tier_2": "Apply mb*vb = (mb + mw)*vf.", "tier_3": ans},
+        {"tier_1": "Divide grams by 1000 to convert to kg.", "tier_2": "Apply mb*vb = (mb + mw)*vf.", "tier_3": "Divide bullet initial momentum (mb*vb) by combined mass (mb + mw) in m*s^-1."},
     )
 
 
@@ -563,7 +563,7 @@ def build_38_bullet_passing_through_wooden_block_with_reduced_speed(r: random.Ra
         r, "38_bullet_passing_through_wooden_block_with_reduced_speed", 38, prompt, ans, sol, 4,
         ["treated_bullet_as_embedded_instead_of_passing_through"],
         [{"step": 1, "criterion": "Convert bullet mass to 0,010 kg", "marks": 1}, {"step": 2, "criterion": "Formula mb*vbi = mb*vbf + mw*vwf", "marks": 1}, {"step": 3, "criterion": "Substitution of velocities", "marks": 1}, {"step": 4, "criterion": f"Answer {_fmt(v_wf)} m·s⁻¹", "marks": 1}],
-        {"tier_1": "The bullet does not remain inside; each object has its own separate final velocity.", "tier_2": "Calculate momentum transferred: 0,010*(400 - 150) = 2,5 N·s; divide by block mass.", "tier_3": ans},
+        {"tier_1": "The bullet does not remain inside; each object has its own separate final velocity.", "tier_2": "Calculate momentum transferred: 0,010*(400 - 150) = 2,5 N·s; divide by block mass.", "tier_3": "Divide the transferred momentum (2,5 N*s) by the block's mass in kg to get vf in m*s^-1."},
     )
 
 

@@ -55,7 +55,7 @@ def arch_26_food_test_iodine_test_for_starch_blue_black_coloration(rng: random.R
         "hints": {
             "tier_1": f"Does {food} contain starch? What color does iodine turn in the presence of starch?",
             "tier_2": "Iodine turns blue-black with starch; it stays yellow-brown if starch is absent.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for food test iodine test for starch blue black coloration, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["food_test_iodine_starch_blue_black_misconception"],
     }
@@ -105,7 +105,7 @@ def arch_27_food_test_benedicts_test_for_reducing_sugars_color_gradient(rng: ran
         "hints": {
             "tier_1": f"Recall the color scale of Benedict's test for: {conc}.",
             "tier_2": "Blue = 0; Green = trace; Yellow/Orange = moderate; Brick-red = high reducing sugars.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for food test benedicts test for reducing sugars color gradient, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["food_test_benedicts_reducing_sugars_gradient_misconception"],
     }
@@ -158,7 +158,7 @@ def arch_28_food_test_biuret_test_for_proteins_violet_purple_coloration(rng: ran
         "hints": {
             "tier_1": f"Does {sample} contain protein? What color does the Biuret test turn for proteins?",
             "tier_2": "Biuret test turns violet/purple in the presence of peptide bonds in proteins.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for food test biuret test for proteins violet purple coloration, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["food_test_biuret_protein_peptide_bonds_misconception"],
     }
@@ -210,7 +210,7 @@ def arch_29_food_test_ethanol_emulsion_test_for_lipids_cloudy_white(rng: random.
         "hints": {
             "tier_1": f"Does {food} contain fats/lipids? What indicates a positive emulsion test?",
             "tier_2": "A positive ethanol emulsion test forms a cloudy-white milky emulsion when poured into water.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for food test ethanol emulsion test for lipids cloudy white, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["food_test_ethanol_emulsion_lipids_milky_misconception"],
     }
@@ -259,7 +259,7 @@ def arch_30_food_test_translucent_grease_spot_test_filter_paper(rng: random.Rand
         "hints": {
             "tier_1": f"Does {name} leave a permanent see-through grease spot after drying?",
             "tier_2": "Fats leave a permanent translucent mark; water dries and leaves opaque paper.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for food test translucent grease spot test filter paper, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["grease_spot_test_lipids_translucent_mark_misconception"],
     }
@@ -320,7 +320,7 @@ def arch_31_evaluating_food_test_investigation_unknown_foodstuff_analysis(rng: r
         "hints": {
             "tier_1": "Match each test: Iodine = starch; Benedict's = sugar; Biuret = protein; Ethanol = lipid.",
             "tier_2": "Check which tests are positive (blue-black, orange/red, violet, cloudy) and which are negative.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for evaluating food test investigation unknown foodstuff analysis, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["food_test_matrix_data_analysis_deduction_misconception"],
     }
@@ -365,7 +365,7 @@ def arch_32_balanced_diet_seven_essential_components_energy_and_growth(rng: rand
         "hints": {
             "tier_1": f"Recall what {name} is used for: energy, building tissue, fiber bulk, or solvent?",
             "tier_2": "Carbs = quick energy; Proteins = repair/growth; Fats = storage/insulation; Fiber = peristalsis bulk.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for balanced diet seven essential components energy and growth, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["balanced_diet_seven_nutrient_classes_roles_misconception"],
     }
@@ -382,13 +382,13 @@ def arch_33_dietary_deficiency_kwashiorkor_protein_deficiency_edema(rng: random.
         "enlarged fatty liver, reddish-orange thinning hair, and apathy; caused by low plasma albumin reducing oncotic pressure, leaking fluid into peritoneal tissues."
     )
     wrong1 = (
-        "Severe vitamin C deficiency causing teeth to fall out within 2 hours of eating rice."
+        "Severe dietary vitamin C deficiency causing weakened gums and teeth to loosen within days of consuming starchy maize porridge."
     )
     wrong2 = (
-        "Excess protein intake causing muscles to grow three times larger than the skeleton."
+        "Excessive dietary protein consumption causing skeletal muscles to hypertrophy to three times the normal mass of the skeleton."
     )
     wrong3 = (
-        "Lack of dietary table salt causing red blood cells to dissolve in the stomach."
+        "Chronic lack of dietary sodium chloride (table salt) causing red blood cells to swell and lyse inside the stomach lumen."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -414,7 +414,7 @@ def arch_33_dietary_deficiency_kwashiorkor_protein_deficiency_edema(rng: random.
         "hints": {
             "tier_1": "What nutrient is lacking in Kwashiorkor, and why is the child's belly swollen?",
             "tier_2": "Protein deficiency causes low blood albumin, leaking fluid into the abdomen (edema).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for dietary deficiency kwashiorkor protein deficiency edema, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["kwashiorkor_protein_deficiency_edema_distended_belly_misconception"],
     }
@@ -432,13 +432,13 @@ def arch_34_dietary_deficiency_marasmus_severe_calorie_starvation_wasting(rng: r
         "prominent ribs, and absence of edema (no swollen abdomen)."
     )
     wrong1 = (
-        "Excess consumption of sugary sweets causing the body to grow three times faster than normal."
+        "Excessive consumption of refined dietary sugars causing rapid abnormal bone elongation and accelerated childhood growth."
     )
     wrong2 = (
-        "Vitamin A overdose causing green skin and severe bone hardening."
+        "Chronic vitamin A toxicity causing greenish skin pigmentation, severe joint calcification, and abnormal skeletal hardening."
     )
     wrong3 = (
-        "Lack of dietary fiber causing food to turn into kidney stones inside the lungs."
+        "Severe lack of insoluble dietary fiber causing undigested food residues to crystallize into mineral stones inside the lungs."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -463,7 +463,7 @@ def arch_34_dietary_deficiency_marasmus_severe_calorie_starvation_wasting(rng: r
         "hints": {
             "tier_1": "Is Marasmus just protein deficiency, or total calorie starvation? Is there edema?",
             "tier_2": "Marasmus is total starvation (calories + protein), causing severe skeletal wasting without edema.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for dietary deficiency marasmus severe calorie starvation wasting, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["marasmus_vs_kwashiorkor_starvation_wasting_no_edema_misconception"],
     }
@@ -480,13 +480,13 @@ def arch_35_dietary_deficiency_vitamin_c_scurvy_bleeding_gums_collagen(rng: rand
         "defective collagen weakens capillaries and connective tissues, causing spongy bleeding gums, subperiosteal hemorrhages, poor wound healing, and opening of healed scars."
     )
     wrong1 = (
-        "Night blindness; Vitamin C is needed to synthesize visual purple in retinal rod cells."
+        "Night blindness; Vitamin C is required as the light-absorbing chromophore to synthesize rhodopsin visual purple in retinal rod cells."
     )
     wrong2 = (
-        "Rickets; Vitamin C failure prevents calcium absorption in the small intestine."
+        "Rickets; Vitamin C deficiency prevents active calcium and phosphate ion absorption across the mucosal wall of the small intestine."
     )
     wrong3 = (
-        "Goiter; Vitamin C is the direct building block for thyroid thyroxine hormones."
+        "Goiter; Vitamin C serves as the direct iodine-binding amino acid precursor required to synthesize thyroid thyroxine hormones."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -511,7 +511,7 @@ def arch_35_dietary_deficiency_vitamin_c_scurvy_bleeding_gums_collagen(rng: rand
         "hints": {
             "tier_1": "What disease did sailors get when lacking fresh citrus fruits?",
             "tier_2": "Scurvy is caused by Vitamin C deficiency, disrupting collagen and causing bleeding gums.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for dietary deficiency vitamin c scurvy bleeding gums collagen, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["vitamin_c_deficiency_scurvy_collagen_synthesis_misconception"],
     }
@@ -528,13 +528,13 @@ def arch_36_dietary_deficiency_vitamin_d_calcium_rickets_osteomalacia(rng: rando
         "growing bone matrix fails to mineralize with calcium phosphate, remaining soft and pliable so that leg bones bend under body weight, causing bowed legs and pigeon chest."
     )
     wrong1 = (
-        "Anemia; bones become brittle because bone marrow turns into pure calcium metal."
+        "Anemia; growing long bones become brittle because red bone marrow converts directly into unmineralized calcium metal."
     )
     wrong2 = (
-        "Scurvy; teeth turn completely black and dissolve within 24 hours."
+        "Scurvy; tooth enamel turns completely black and dissolves within 24 hours due to lack of dietary calcium phosphate."
     )
     wrong3 = (
-        "Kwashiorkor; legs swell with water because skin absorbs sunlight as glucose."
+        "Kwashiorkor; lower leg tissues swell with excess water because skin keratinocytes absorb sunlight directly as glucose."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -560,7 +560,7 @@ def arch_36_dietary_deficiency_vitamin_d_calcium_rickets_osteomalacia(rng: rando
         "hints": {
             "tier_1": "What bone disease in children causes bowed legs due to lack of Vitamin D?",
             "tier_2": "Rickets causes soft, unmineralized bones that bow under body weight.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for dietary deficiency vitamin d calcium rickets osteomalacia, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["vitamin_d_calcium_rickets_bowed_legs_misconception"],
     }
@@ -577,13 +577,13 @@ def arch_37_dietary_deficiency_iron_anemia_fatigue_hemoglobin(rng: random.Random
         "symptoms include chronic fatigue, pallor (pale conjunctiva and skin), shortness of breath (dyspnea) on mild exertion, and dizziness."
     )
     wrong1 = (
-        "Osteoporosis; lack of iron causes bones to turn into fragile porous glass."
+        "Osteoporosis; inadequate dietary iron causes compact bone mineral matrix to dissolve into fragile, porous glass-like tissue."
     )
     wrong2 = (
-        "Goiter; iron deficiency causes the thyroid gland in the neck to swell."
+        "Goiter; low dietary iron triggers pituitary TSH hypersecretion, causing the thyroid gland in the neck to swell visibly."
     )
     wrong3 = (
-        "Kwashiorkor; lack of iron causes the stomach to fill with pure hydrochloric acid."
+        "Kwashiorkor; lack of dietary iron causes gastric parietal cells to fill the entire stomach cavity with concentrated hydrochloric acid."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -609,7 +609,7 @@ def arch_37_dietary_deficiency_iron_anemia_fatigue_hemoglobin(rng: random.Random
         "hints": {
             "tier_1": "What condition results from low iron and leads to pale skin and fatigue?",
             "tier_2": "Iron deficiency anemia impairs hemoglobin synthesis, causing fatigue and shortness of breath.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for dietary deficiency iron anemia fatigue hemoglobin, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["iron_deficiency_anemia_hemoglobin_fatigue_misconception"],
     }
@@ -626,13 +626,13 @@ def arch_38_dietary_deficiency_vitamin_a_night_blindness_rhodopsin(rng: random.R
         "(the light-sensitive pigment in retinal rod cells required for vision in dim light); severe prolonged deficiency leads to xerophthalmia and irreversible blindness."
     )
     wrong1 = (
-        "Scurvy; inability to synthesize collagen in the teeth."
+        "Scurvy; inability of connective tissue fibroblasts to synthesize triple-helix collagen fibers supporting the gums and teeth."
     )
     wrong2 = (
-        "Rickets; loss of calcium from the enamel of the teeth."
+        "Rickets; rapid demineralization and loss of calcium phosphate crystals from the outer enamel layer of permanent teeth."
     )
     wrong3 = (
-        "Goiter; sudden enlargement of the pituitary gland behind the eyes."
+        "Goiter; sudden hypertrophy and benign enlargement of the anterior pituitary gland located directly behind the optic nerves."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -658,7 +658,7 @@ def arch_38_dietary_deficiency_vitamin_a_night_blindness_rhodopsin(rng: random.R
         "hints": {
             "tier_1": "What visual problem occurs when a person lacks Vitamin A?",
             "tier_2": "Vitamin A deficiency causes night blindness because rhodopsin cannot be synthesized.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for dietary deficiency vitamin a night blindness rhodopsin, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["vitamin_a_deficiency_night_blindness_rhodopsin_misconception"],
     }
@@ -675,13 +675,13 @@ def arch_39_dietary_deficiency_iodine_goiter_thyroid_enlargement(rng: random.Ran
         "the anterior pituitary to secrete excess Thyroid Stimulating Hormone (TSH) in an attempt to stimulate the gland, causing massive hypertrophy and swelling of the thyroid gland in the neck."
     )
     wrong1 = (
-        "Anemia; red blood cells turn white and shrink into platelets."
+        "Anemia; circulating red blood cells lose hemoglobin pigment, turn white, and shrink into small clotting platelets."
     )
     wrong2 = (
-        "Scurvy; connective tissues around the lips bleed continuously."
+        "Scurvy; weak capillary walls and defective collagen in connective tissues around the gums and lips bleed continuously throughout life."
     )
     wrong3 = (
-        "Marasmus; muscle fibers turn into pure fat deposits in the lungs."
+        "Marasmus; skeletal muscle protein fibers break down and convert directly into dense fat deposits inside the lungs."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -707,7 +707,7 @@ def arch_39_dietary_deficiency_iodine_goiter_thyroid_enlargement(rng: random.Ran
         "hints": {
             "tier_1": "What neck swelling occurs when a person lacks iodine?",
             "tier_2": "Goiter: low thyroxine causes high TSH, swelling the thyroid gland in the neck.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for dietary deficiency iodine goiter thyroid enlargement, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["iodine_deficiency_goiter_tsh_thyroid_swelling_misconception"],
     }
@@ -724,13 +724,13 @@ def arch_40_eating_disorders_anorexia_nervosa_psychological_wasting(rng: random.
         "leads to severe emaciation, amenorrhea (cessation of menstrual periods), hypothermia, cardiac arrhythmias (bradycardia), bone loss (osteopenia), and fine body hair growth (lanugo)."
     )
     wrong1 = (
-        "Compulsive overeating of 50 loaves of bread every morning followed by sleeping for 20 hours."
+        "Compulsive overeating of 50 loaves of bread every morning followed by sleeping for 20 hours without exercise, causing rapid weight gain."
     )
     wrong2 = (
-        "Bacterial infection of the tongue causing food to taste like solid coal."
+        "Chronic bacterial infection of the taste buds on the tongue causing all solid food to taste like bitter coal and triggering vomiting."
     )
     wrong3 = (
-        "Complete loss of all salivary glands caused by drinking cold water."
+        "Complete congenital absence of all salivary glands caused by drinking cold water, preventing starch hydrolysis in the oral cavity."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -756,7 +756,7 @@ def arch_40_eating_disorders_anorexia_nervosa_psychological_wasting(rng: random.
         "hints": {
             "tier_1": "Recall the features of Anorexia: self-starvation, fear of weight gain, amenorrhea.",
             "tier_2": "Anorexia involves severe self-starvation, distorted body image, and medical complications like amenorrhea.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for eating disorders anorexia nervosa psychological wasting, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["anorexia_nervosa_eating_disorder_amenorrhea_misconception"],
     }
@@ -773,13 +773,13 @@ def arch_41_eating_disorders_bulimia_nervosa_binge_purge_tooth_erosion(rng: rand
         "laxative abuse, or extreme fasting (purging); recurrent exposure of teeth to acidic gastric juices causes severe enamel erosion, salivary gland enlargement, and electrolyte imbalances (hypokalemia)."
     )
     wrong1 = (
-        "Refusal to ever eat solid food from birth, surviving strictly on filtered seawater."
+        "Complete refusal to ever eat solid food from birth, surviving strictly on filtered seawater and daily intravenous glucose infusions."
     )
     wrong2 = (
-        "Genetic mutation causing teeth to turn into iron nails inside the gums."
+        "A rare genetic mutation causing tooth enamel to calcify into rigid iron-like spikes inside the upper and lower gums."
     )
     wrong3 = (
-        "Inability to absorb water in the stomach causing permanent swelling of the toes."
+        "Inability of the stomach lining to absorb water molecules, causing permanent fluid retention and swelling of the toes."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -805,7 +805,7 @@ def arch_41_eating_disorders_bulimia_nervosa_binge_purge_tooth_erosion(rng: rand
         "hints": {
             "tier_1": "What eating disorder involves bingeing followed by purging (vomiting), causing tooth erosion?",
             "tier_2": "Bulimia nervosa features binge-purge cycles; gastric acid from vomiting erodes tooth enamel.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for eating disorders bulimia nervosa binge purge tooth erosion, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["bulimia_nervosa_binge_purge_dental_erosion_misconception"],
     }
@@ -822,13 +822,13 @@ def arch_42_lifestyle_conditions_obesity_type2_diabetes_atherosclerosis(rng: ran
         "pancreatic beta cells become exhausted leading to chronic hyperglycemia (Type 2 Diabetes), while dyslipidemia and hypertension accelerate arterial atherosclerosis."
     )
     wrong1 = (
-        "Obesity causes all bones to soften into cartilage within 48 hours."
+        "Excessive adipose tissue causes all skeletal bones to soften rapidly into flexible cartilage within 48 hours."
     )
     wrong2 = (
-        "Fat cells turn into bacteria that consume white blood cells in the liver."
+        "Subcutaneous fat cells convert into pathogenic bacteria that consume white blood cells inside the liver."
     )
     wrong3 = (
-        "Excess calories turn into pure iron that clogs the bronchial tubes of the lungs."
+        "Excess dietary calories convert into solid elemental iron that physically clogs the narrow bronchial tubes of the lungs."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -854,7 +854,7 @@ def arch_42_lifestyle_conditions_obesity_type2_diabetes_atherosclerosis(rng: ran
         "hints": {
             "tier_1": "How does excess body fat lead to insulin resistance and clogged arteries?",
             "tier_2": "Visceral fat causes insulin resistance leading to Type 2 diabetes and accelerates atherosclerosis.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for lifestyle conditions obesity type2 diabetes atherosclerosis, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["obesity_type_2_diabetes_insulin_resistance_misconception"],
     }
@@ -872,13 +872,13 @@ def arch_43_gastrointestinal_pathology_peptic_ulcers_helicobacter_pylori(rng: ra
         "treated with 'triple therapy' (two antibiotics plus a proton pump inhibitor acid suppressor)."
     )
     wrong1 = (
-        "Eating spicy curry; spicy food directly burns a physical hole through the stomach in 10 minutes."
+        "Eating spicy chilli curry; capsaicin directly burns a physical hole straight through the muscular stomach wall within 10 minutes of ingestion."
     )
     wrong2 = (
-        "Viral infection of red blood cells that turns saliva into hydrochloric acid."
+        "A systemic viral infection of circulating red blood cells that converts salivary amylase into concentrated hydrochloric acid."
     )
     wrong3 = (
-        "Drinking cold milk that curdles and turns into sharp stones cutting the stomach wall."
+        "Drinking cold cow's milk that curdles in gastric juice and hardens into sharp mineral stones that lacerate the stomach lining."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -904,7 +904,7 @@ def arch_43_gastrointestinal_pathology_peptic_ulcers_helicobacter_pylori(rng: ra
         "hints": {
             "tier_1": "What bacterium causes most stomach ulcers, and how is it treated?",
             "tier_2": "*Helicobacter pylori* bacteria cause ulcers by weakening the mucus barrier; treated with antibiotics.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for gastrointestinal pathology peptic ulcers helicobacter pylori, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["peptic_ulcers_helicobacter_pylori_acid_erosion_misconception"],
     }
@@ -921,13 +921,13 @@ def arch_44_gastrointestinal_pathology_diarrhea_cholera_dehydration_ors(rng: ran
         "ORS solution (water, glucose, sodium chloride) utilizes intact sodium-glucose cotransporters (SGLT-1) in enterocytes to pull water back into blood by osmosis, reversing dehydration."
     )
     wrong1 = (
-        "Cholera stops all bowel movements, causing the stomach to fill with solid salt; treated by giving pure alcohol."
+        "Cholera toxin paralyses peristalsis and stops all bowel movements, causing the stomach to fill with solid salt; treated by giving pure ethanol."
     )
     wrong2 = (
-        "Cholera turns red blood cells into liquid bile; treated by applying ice to the chest."
+        "Cholera bacteria convert circulating red blood cells into liquid bile pigments; treated clinically by applying ice packs directly to the chest."
     )
     wrong3 = (
-        "Cholera is treated by complete fluid restriction, withholding all water for 5 days."
+        "Cholera dehydration is treated by enforcing complete oral fluid restriction, withholding all drinking water and electrolytes for 5 consecutive days."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -952,7 +952,7 @@ def arch_44_gastrointestinal_pathology_diarrhea_cholera_dehydration_ors(rng: ran
         "hints": {
             "tier_1": "How does cholera cause water loss, and why does ORS use glucose with salt?",
             "tier_2": "Cholera causes massive water secretion; ORS uses sodium-glucose cotransporters to pull water back into blood.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for gastrointestinal pathology diarrhea cholera dehydration ors, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["diarrhea_cholera_toxin_ors_sodium_glucose_cotransport_misconception"],
     }
@@ -969,13 +969,13 @@ def arch_45_gastrointestinal_pathology_constipation_dietary_roughage_fiber(rng: 
         "adding soft bulk to the fecal mass; this physical stretch stimulates mechanoreceptors in the intestinal wall, triggering strong peristaltic waves that shorten colon transit time."
     )
     wrong1 = (
-        "Fiber dissolves into pure glucose that provides instant energy to abdominal muscles."
+        "Dietary cellulose fiber dissolves rapidly in the stomach into pure glucose, supplying instant ATP energy to abdominal smooth muscles."
     )
     wrong2 = (
-        "Fiber kills all gut bacteria, preventing any fecal material from ever forming."
+        "Insoluble plant fiber sterilizes the large intestine and kills all symbiotic gut bacteria, preventing solid fecal material from forming."
     )
     wrong3 = (
-        "Fiber chemically binds all water so that feces become rock-hard and cannot move."
+        "Dietary fiber chemically dehydrates the colon lumen by binding all water molecules so that feces become rock-hard and immobile."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -1001,7 +1001,7 @@ def arch_45_gastrointestinal_pathology_constipation_dietary_roughage_fiber(rng: 
         "hints": {
             "tier_1": "How does fiber help food move through the large intestine?",
             "tier_2": "Fiber holds water and adds bulk to stools, stimulating peristalsis and preventing hard, dry feces.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for gastrointestinal pathology constipation dietary roughage fiber, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["constipation_dietary_fiber_peristalsis_bulk_misconception"],
     }
@@ -1018,13 +1018,13 @@ def arch_46_gastrointestinal_pathology_liver_cirrhosis_alcohol_fibrosis(rng: ran
         "and regenerative nodules; hepatic blood flow is obstructed (portal hypertension), leading to failure of bile production, deamination, and detoxification."
     )
     wrong1 = (
-        "The liver doubles in size and turns into a second heart pumping bile to the brain."
+        "The liver doubles in size and transforms into a second muscular heart pumping emulsified bile directly to the brain."
     )
     wrong2 = (
-        "The liver completely converts into an extra lung that exhales alcohol fumes."
+        "The liver completely converts into an extra respiratory lung that exhales volatile alcohol fumes through the trachea."
     )
     wrong3 = (
-        "Liver cells turn into skeletal muscle fibers, making the abdomen rock hard."
+        "Hepatic liver cells convert into dense skeletal muscle fibers, making the upper right abdomen permanently rock hard."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -1050,7 +1050,7 @@ def arch_46_gastrointestinal_pathology_liver_cirrhosis_alcohol_fibrosis(rng: ran
         "hints": {
             "tier_1": "What happens to functional liver cells when damaged by chronic alcohol abuse?",
             "tier_2": "Healthy hepatocytes are replaced by irreversible fibrous scar tissue, compromising liver function.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for gastrointestinal pathology liver cirrhosis alcohol fibrosis, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["liver_cirrhosis_alcohol_hepatocyte_fibrosis_misconception"],
     }
@@ -1070,13 +1070,13 @@ def arch_47_evaluating_enzyme_activity_temperature_optimum_denaturation(rng: ran
         f"the active site permanently loses its complementary shape ('lock'), so it can no longer bind starch substrates."
     )
     wrong1 = (
-        "The enzyme enters hibernation and falls asleep until next winter."
+        "The enzyme molecules enter a reversible dormant hibernation state at high temperature and resume catalysis the following winter."
     )
     wrong2 = (
-        "The starch molecules turn into iron crystals that crush the enzyme."
+        "The dissolved starch polysaccharide molecules crystallize into sharp iron needles that physically crush the enzyme active site."
     )
     wrong3 = (
-        "The water in the test tube breaks down into explosive hydrogen gas."
+        "The heated distilled water in the test tube decomposes into explosive hydrogen gas, halting all enzymatic starch hydrolysis."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -1102,7 +1102,7 @@ def arch_47_evaluating_enzyme_activity_temperature_optimum_denaturation(rng: ran
         "hints": {
             "tier_1": f"What happens to the 3D shape of an enzyme at {temp}°C?",
             "tier_2": "Thermal denaturation destroys the tertiary structure and active site shape, inactivating the enzyme permanently.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for evaluating enzyme activity temperature optimum denaturation, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["enzyme_temperature_optimum_denaturation_active_site_misconception"],
     }
@@ -1119,13 +1119,13 @@ def arch_48_evaluating_enzyme_activity_ph_optimum_pepsin_vs_amylase(rng: random.
         "amino acid residues, disrupting tertiary folding and destroying substrate binding capability."
     )
     wrong1 = (
-        "Amylase becomes ten times more active and digests all stomach walls in 5 seconds."
+        "Salivary amylase becomes ten times more catalytically active in stomach acid and digests the muscular stomach walls within seconds."
     )
     wrong2 = (
-        "Amylase converts into stomach pepsin by absorbing acid ions."
+        "Salivary amylase absorbs hydrogen ions from gastric HCl and chemically transforms into active protein-digesting stomach pepsin."
     )
     wrong3 = (
-        "Amylase begins to digest water into pure oxygen bubbles."
+        "Salivary amylase alters its substrate specificity in acid and begins hydrolyzing liquid water into pure oxygen gas bubbles."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -1151,7 +1151,7 @@ def arch_48_evaluating_enzyme_activity_ph_optimum_pepsin_vs_amylase(rng: random.
         "hints": {
             "tier_1": "Can salivary amylase work in stomach acid (pH 2)?",
             "tier_2": "Extreme stomach acid denatures salivary amylase, stopping starch digestion in the stomach.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for evaluating enzyme activity ph optimum pepsin vs amylase, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["enzyme_ph_optimum_amylase_vs_pepsin_denaturation_misconception"],
     }
@@ -1170,13 +1170,13 @@ def arch_49_evaluating_dialysis_tubing_visking_model_of_small_intestine(rng: ran
         "diffuse freely through the pores into the water, while large, insoluble starch polymers are too large to pass through."
     )
     wrong1 = (
-        "Starch actively eats the dialysis tubing from the inside, preventing itself from leaving."
+        "Large starch polymers actively digest the cellulose dialysis tubing from the inside, preventing themselves from diffusing out."
     )
     wrong2 = (
-        "Glucose turns into a gas that evaporates through the glass beaker."
+        "Dissolved glucose molecules vaporize into a gas inside the tubing and diffuse directly through the solid glass beaker."
     )
     wrong3 = (
-        "Water in the beaker actively repels starch using magnetic force."
+        "Distilled water in the outer beaker actively repels starch polymers using an electrostatic magnetic force across the membrane."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -1202,7 +1202,7 @@ def arch_49_evaluating_dialysis_tubing_visking_model_of_small_intestine(rng: ran
         "hints": {
             "tier_1": "Why can glucose pass through dialysis tubing pores while starch cannot?",
             "tier_2": "Dialysis membrane pores allow small glucose molecules to diffuse through, but block large starch polymers.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for evaluating dialysis tubing visking model of small intestine, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["visking_dialysis_tubing_model_selective_permeability_misconception"],
     }
@@ -1258,7 +1258,7 @@ def arch_50_synthetic_case_study_acute_malnutrition_refeeding_triage(rng: random
         "hints": {
             "tier_1": f"Is this child presenting with edema (Kwashiorkor) or severe wasting without edema (Marasmus)?",
             "tier_2": "Edema + distended belly = Kwashiorkor; severe skin-and-bone wasting without edema = Marasmus.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for synthetic case study acute malnutrition refeeding triage, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["acute_malnutrition_triage_kwashiorkor_vs_marasmus_misconception"],
     }

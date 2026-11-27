@@ -96,7 +96,7 @@ def svg_value_chain(
 ) -> Dict[str, Any]:
     """Render parameterized SVG 3-stage Primary -> Secondary -> Tertiary value chain."""
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 220" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 220" width="100%">'
         '<defs>'
         '<marker id="arrChain" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">'
         '<path d="M0,1 L7,4 L0,7 Z" fill="#0f172a"/></marker>'
@@ -159,7 +159,7 @@ def _build_01_three_economic_sectors_overview(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Start with nature, move to factory processing, end with distribution/services.",
             "tier_2": "Primary = raw extraction; Secondary = manufacturing; Tertiary = services/retail.",
-            "tier_3": correct,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["confuses_three_sectors_with_circular_flow_participants"],
         options=[correct] + distractors,
@@ -201,7 +201,7 @@ def _build_02_primary_sector_definition_industries(rng: random.Random, mode: str
         hints={
             "tier_1": "Think of raw materials harvested straight from land, forest, sea or underground.",
             "tier_2": "Include agriculture, mining, forestry and fishing.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["includes_factory_smelting_inside_primary_sector"],
     )
@@ -235,7 +235,7 @@ def _build_03_secondary_sector_definition_industries(rng: random.Random, mode: s
         hints={
             "tier_1": "Notice raw resources are transformed or assembled into new products.",
             "tier_2": "Manufacturing, processing and construction all belong to the Secondary sector.",
-            "tier_3": desc.capitalize(),
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["classifies_house_construction_as_tertiary"],
         options=[desc.capitalize()] + [d.capitalize() for d in distractors],
@@ -276,7 +276,7 @@ def _build_04_tertiary_sector_definition_services(rng: random.Random, mode: str)
         hints={
             "tier_1": "Ask whether these firms sell physical raw ore, manufactured goods, or services/distribution.",
             "tier_2": "Retail, transport, banking, healthcare and education are tertiary.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["places_supermarket_retailing_in_secondary_sector"],
     )
@@ -324,7 +324,7 @@ def _build_05_classifying_sa_businesses_into_sectors(rng: random.Random, mode: s
         hints={
             "tier_1": "Check whether the firm extracts raw nature, processes goods, or delivers services.",
             "tier_2": "Assembly/furniture = Secondary; transport/banking = Tertiary; orchards/mines = Primary.",
-            "tier_3": md_table,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["places_mining_company_offices_confusion_over_core_activity"],
         table_payload={
@@ -372,7 +372,7 @@ def _build_06_agriculture_mining_forestry_fishing_examples(rng: random.Random, m
         hints={
             "tier_1": "Name which of the four primary industries (agriculture, mining, forestry, fishing) applies.",
             "tier_2": "Multiply tonnes by Rand price per tonne.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["omits_zeros_when_multiplying_tonnes_by_price"],
     )
@@ -412,7 +412,7 @@ def _build_07_construction_and_manufacturing_subsectors(rng: random.Random, mode
         hints={
             "tier_1": "Ask whether building a house creates a tangible structure from raw/processed materials.",
             "tier_2": f"Multiply {units} houses by selling value per house.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["classifies_civil_construction_as_tertiary_service"],
     )
@@ -452,7 +452,7 @@ def _build_08_commerce_transport_finance_and_public_services(rng: random.Random,
         hints={
             "tier_1": "Transporting agricultural produce without growing or canning it is a service.",
             "tier_2": f"Multiply {loads} loads by {fmt_zar(fee_per_load)}.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["puts_farm_trucking_into_primary_sector_just_because_cargo_is_apples"],
     )
@@ -507,7 +507,7 @@ def _build_09_bokomo_wheat_to_retail_value_chain_svg(rng: random.Random, mode: s
         hints={
             "tier_1": "Value added at each stage = Selling price minus Input purchase price.",
             "tier_2": "Verify that Stage 1 + Stage 2 VA + Stage 3 VA equals final shelf price.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["sums_gross_sales_of_all_three_stages_instead_of_value_added"],
         diagram_spec=diagram,
@@ -562,7 +562,7 @@ def _build_10_timber_to_school_desk_production_chain(rng: random.Random, mode: s
         hints={
             "tier_1": "Processing raw timber into furniture is Secondary.",
             "tier_2": "Subtract upstream input price from stage selling price.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["treats_sawmill_furniture_making_as_forestry"],
         diagram_spec=diagram,
@@ -613,7 +613,7 @@ def _build_11_iron_ore_to_motor_vehicle_chain(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Subtract raw ore input value from assembled factory value.",
             "tier_2": "Think of what a car dealership, bank and insurer add after manufacturing.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["confuses_car_dealership_with_secondary_sector"],
         diagram_spec=diagram,
@@ -653,7 +653,7 @@ def _build_12_cotton_to_clothing_retail_chain(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Follow the chain from raw crop/wool -> factory stitching -> retail delivery.",
             "tier_2": "X=Primary, Y=Secondary, Z=Tertiary.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["places_textile_mill_into_primary_sector"],
     )
@@ -700,7 +700,7 @@ def _build_13_sectoral_value_added_percentage_calc(rng: random.Random, mode: str
         hints={
             "tier_1": f"First subtract R{p1} from R{p2}, then express over final R{p3}.",
             "tier_2": "Compute value added for all three stages before comparing sizes.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["uses_gross_p2_70_percent_instead_of_value_added"],
     )
@@ -744,7 +744,7 @@ def _build_14_interdependence_primary_relies_on_secondary_tertiary(rng: random.R
         hints={
             "tier_1": "Group manufactured physical inputs (Secondary) separately from transport/insurance (Tertiary).",
             "tier_2": "Explain what happens to crops without tractors, fertiliser, trucks or insurance.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["mixes_fertiliser_with_tertiary_services"],
     )
@@ -784,7 +784,7 @@ def _build_15_interdependence_secondary_relies_on_primary_tertiary(rng: random.R
         hints={
             "tier_1": "Identify what enters the factory (raw) vs what moves/finances its output.",
             "tier_2": "Cover both upstream raw inputs and downstream services.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["assumes_factories_can_manufacture_without_raw_commodities"],
     )
@@ -819,7 +819,7 @@ def _build_16_interdependence_tertiary_relies_on_primary_secondary(rng: random.R
         hints={
             "tier_1": "Services and shops still need physical goods, equipment and food produced upstream.",
             "tier_2": "Match raw food/minerals (Primary) and manufactured equipment/goods (Secondary).",
-            "tier_3": correct,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["thinks_service_businesses_operate_without_physical_goods"],
         options=[correct] + distractors,
@@ -866,7 +866,7 @@ def _build_17_interrelationship_three_sector_matrix(rng: random.Random, mode: st
         hints={
             "tier_1": "Match Primary -> raw inputs, Secondary -> finished items, Tertiary -> services/retail.",
             "tier_2": "Notice every sector both supplies outputs and purchases inputs/services.",
-            "tier_3": md_table,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["treats_primary_sector_as_independent_from_banks_and_factories"],
         table_payload={
@@ -913,7 +913,7 @@ def _build_18_drought_cascading_shock_across_sectors(rng: random.Random, mode: s
         hints={
             "tier_1": f"Reduce {normal_tonnes} tonnes by {drop_pct}%.",
             "tier_2": "Follow the wheat from farm -> flour mill/bakery -> grocery shelf.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["isolates_drought_to_farms_without_mill_or_shop_impact"],
     )
@@ -954,7 +954,7 @@ def _build_19_loadshedding_impact_mining_forestry_agriculture(rng: random.Random
         hints={
             "tier_1": f"Multiply R{gdp_bn}bn by {fmt_dec(hit_pct)}%.",
             "tier_2": "Focus on lifts/ventilation in mines, sawmills in forestry, and irrigation/cold storage on farms.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["gives_generic_no_lights_answer_without_mining_forestry_farm_mechanisms"],
     )
@@ -993,7 +993,7 @@ def _build_20_factory_fire_or_strike_ripple_across_sectors(rng: random.Random, m
         hints={
             "tier_1": "Ask who sells raw inputs TO the factory (Primary) and who distributes outputs FROM it (Tertiary).",
             "tier_2": "Secondary shocks travel both backward and forward.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["thinks_secondary_disruptions_only_move_forward"],
     )
@@ -1031,7 +1031,7 @@ def _build_21_sustainable_primary_resource_forestry(rng: random.Random, mode: st
         hints={
             "tier_1": f"Multiply harvested trees by {ratio}.",
             "tier_2": "Think of both timber supply for factories and tourist trails/biodiversity.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["divides_felled_trees_by_ratio"],
     )
@@ -1069,7 +1069,7 @@ def _build_22_sustainable_fishing_quotas_marine_care(rng: random.Random, mode: s
         hints={
             "tier_1": f"Divide {tac} tonnes equally by {num_fleets} fleets.",
             "tier_2": "Recall mesh-size rules or breeding-season bans.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["thinks_larger_mesh_size_catches_smaller_fish"],
     )
@@ -1110,7 +1110,7 @@ def _build_23_sustainable_agriculture_soil_and_water(rng: random.Random, mode: s
         hints={
             "tier_1": f"Find {save_pct}% of {flood_l} litres, then subtract from {flood_l}.",
             "tier_2": "Recall crop rotation, contour ploughing or anti-overgrazing measures.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["subtracts_incorrectly_after_percentage_water_saving"],
     )
@@ -1148,7 +1148,7 @@ def _build_24_sustainable_mining_and_rehabilitation(rng: random.Random, mode: st
         hints={
             "tier_1": f"Multiply R{rev_m} million by {rehab_pct}%.",
             "tier_2": "Think about rivers, soil fertility and post-closure land safety.",
-            "tier_3": ans,
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.",
         },
         misconception_tags=["thinks_rehabilitation_means_regrowing_coal_underground"],
     )
@@ -1182,7 +1182,7 @@ def _build_25_renewable_vs_non_renewable_primary_resources(rng: random.Random, m
         hints={
             "tier_1": "Biological living stocks/crops can regenerate; underground minerals take millions of years.",
             "tier_2": "Remember even renewable stocks can collapse if overexploited beyond recovery.",
-            "tier_3": ans.capitalize(),
+            "tier_3": "Classify primary (extraction), secondary (manufacturing), and tertiary (services) economic sectors.".capitalize(),
         },
         misconception_tags=["classifies_coal_or_minerals_as_renewable"],
         options=[ans.capitalize()] + [d.capitalize() for d in distractors],

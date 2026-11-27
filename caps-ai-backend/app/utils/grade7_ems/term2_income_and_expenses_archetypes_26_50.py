@@ -200,7 +200,7 @@ def build_30_dividend_payout_income_calculation(rng: random.Random) -> Dict[str,
         rng, "30_dividend_payout_income_calculation", "Total Dividend Income Calculation", prompt,
         total, "Dividends = Number of Shares × Dividend per Share", sol,
         "Multiply shares held by the dividend declared per share.",
-        f"{shares} × {div_rands} = {total}.",
+        f"Evaluate {shares} × {div_rands} step by step to find the Rand amount.",
         ["ems_dividend_multiplication_error"], marks=2,
     )
 
@@ -334,7 +334,7 @@ def build_35_gross_profit_formula_and_calculation(rng: random.Random) -> Dict[st
         rng, "35_gross_profit_formula_and_calculation", "Gross Profit Calculation", prompt,
         gp, "Gross Profit = Sales - Cost of Sales", sol,
         "Subtract the cost of inventory sold from total Sales revenue.",
-        f"{sales} - {cos} = {gp}.",
+        "Use Gross Profit = Sales Income - Cost of Sales and double-check the subtraction.",
         ["ems_adds_cos_to_sales"], marks=3,
     )
 
@@ -362,7 +362,7 @@ def build_36_net_profit_after_operating_expenses_calc(rng: random.Random) -> Dic
         rng, "36_net_profit_after_operating_expenses_calc", "Net Profit Calculation", prompt,
         np, "Net Profit = (Sales - Cost of Sales) - Total Operating Expenses", sol,
         "First find Gross Profit (Sales - Cost of Sales), then subtract all operating expenses.",
-        f"GP = {gp}; OpEx = {opex}; Net Profit = {np}.",
+        f"Evaluate GP = {gp}; OpEx = {opex}; Net Profit step by step to find the Rand amount.",
         ["ems_forgets_operating_expenses_in_net_profit"], marks=5,
     )
 
@@ -384,7 +384,7 @@ def build_37_profitability_waterfall_bar_visual(rng: random.Random) -> Dict[str,
         rng, "37_profitability_waterfall_bar_visual", "Profitability Waterfall Visual Calculation", prompt,
         np, "Net Profit = Gross Profit - Operating Expenses", sol,
         "Gross Profit already accounts for Cost of Sales; now subtract Operating Expenses.",
-        f"{gp} - {opex} = {np}.",
+        f"Evaluate {gp} - {opex} step by step to find the Rand amount.",
         ["ems_double_subtracts_cost_of_sales"], marks=3,
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     )
@@ -445,7 +445,7 @@ def build_38_business_income_summary_statement_table(rng: random.Random) -> Dict
         rng, "38_business_income_summary_statement_table", "Business Income & Profit Table",
         prompt, headers, rows, cmap, chints, md_memo,
         "Sum all incomes first, sum all expenses second, then subtract.",
-        f"Total Income = {tot_inc}; Total Expenses = {tot_exp}; Net Profit = {np}.",
+        f"Evaluate Total Income = {tot_inc}; Total Expenses = {tot_exp}; Net Profit step by step to find the Rand amount.",
         ["ems_income_summary_table_error"], marks=6,
     )
 
@@ -464,7 +464,7 @@ def build_39_break_even_revenue_deficit_reverse_calc(rng: random.Random) -> Dict
         rng, "39_break_even_revenue_deficit_reverse_calc", "Break-Even Revenue Shortfall", prompt,
         shortfall, "Additional Income = Total Expenses - Income Earned So Far", sol,
         "To avoid a loss, Total Income must at least equal Total Expenses.",
-        f"{tot_exp} - {earned} = {shortfall}.",
+        f"Evaluate {tot_exp} - {earned} step by step to find the Rand amount.",
         ["ems_breakeven_shortfall_error"], marks=3,
     )
 
@@ -633,7 +633,7 @@ def build_46_unit_trust_pooling_flow_diagram_visual(rng: random.Random) -> Dict[
         rng, "46_unit_trust_pooling_flow_diagram_visual", "Unit Trust Pooled Capital Visual", prompt,
         pool, "Total Pooled Capital = Number of Investors × Monthly Contribution", sol,
         "Multiply the number of investors by each person's monthly deposit.",
-        f"{n_inv} × {monthly} = {pool}.",
+        f"Evaluate {n_inv} × {monthly} step by step to find the Rand amount.",
         ["ems_unit_trust_pooling_calc_error"], marks=3,
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     )
@@ -685,7 +685,7 @@ def build_48_simple_annual_investment_return_calc(rng: random.Random) -> Dict[st
         rng, "48_simple_annual_investment_return_calc", "1-Year Investment Value Calculation", prompt,
         final_val, "Final Value = Principal + (Principal × Rate)", sol,
         "Note the question asks for the TOTAL final value (principal plus interest), not just the interest.",
-        f"Interest = {interest}; add back {principal}.",
+        f"Evaluate Interest step by step to find the Rand amount.",
         ["ems_forgets_to_add_principal_on_investment"], marks=4,
     )
 
@@ -707,7 +707,7 @@ def build_49_compound_savings_two_year_growth_calc(rng: random.Random) -> Dict[s
         rng, "49_compound_savings_two_year_growth_calc", "2-Year Compound Growth Calculation", prompt,
         yr2, "Year 2 Balance = Principal × 1,10 × 1,10", sol,
         "In Year 2, calculate 10% on the NEW Year 1 balance, not just the original deposit.",
-        f"Yr 1 = {yr1}; 10% of {yr1} = {yr1 // 10}; Yr 2 = {yr2}.",
+        f"Evaluate Yr 1 = {yr1}; 10% of {yr1} = {yr1 // 10}; Yr 2 step by step to find the Rand amount.",
         ["ems_uses_simple_instead_of_compound_interest"], marks=4,
     )
 
@@ -761,7 +761,7 @@ def build_50_capstone_net_worth_and_profit_review_table(rng: random.Random) -> D
         rng, "50_capstone_net_worth_and_profit_review_table", "Capstone Profit & Net Worth Review",
         prompt, headers, rows, cmap, chints, md_memo,
         "Keep Business Profit calculations separate from Personal Net Worth.",
-        f"GP = {gp}; NP = {np}; Personal Net Worth = {p_nw} (Surplus).",
+        f"Evaluate GP = {gp}; NP = {np}; Personal Net Worth step by step to find the Rand amount.",
         ["ems_capstone_income_networth_error"], marks=8,
     )
 

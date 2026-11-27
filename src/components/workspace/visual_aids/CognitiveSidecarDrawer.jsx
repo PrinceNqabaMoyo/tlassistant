@@ -26,8 +26,12 @@ export default function CognitiveSidecarDrawer({
   simuLearnKey = 'accounting_crj_vat',
   initialCompanionTab = 'atlas',
   progressionMode = 'scaffold',
+  isSubmitted = false,
 }) {
-  const isExamLocked = progressionMode === 'assessment' || progressionMode === 'diagnostic';
+  const isExamLocked =
+    progressionMode === 'assessment' ||
+    progressionMode === 'diagnostic' ||
+    (progressionMode === 'practice' && !isSubmitted);
   const [internalActiveId, setInternalActiveId] = useState(
     activeAidId || availableAids[0]?.id || 'aid_periodic_table'
   );

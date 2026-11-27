@@ -75,7 +75,7 @@ def _b26_business_budget_definition_purpose(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Notice budgets look FORWARD into next quarter rather than backward.",
             "tier_2": "A budget forecasts estimated income and expenses to manage cash flow responsibly.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_budget_forecast_with_past_records"],
         question_family_id="budget_purpose",
@@ -118,7 +118,7 @@ def _b27_cash_budget_surplus_or_deficit_calc(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Add Opening Bank Balance and Budgeted Receipts first.",
             "tier_2": "Then subtract Budgeted Cash Payments to find the Closing Bank Balance.",
-            "tier_3": f"{fmt_r(open_bank)} + {fmt_r(receipts)} - {fmt_r(payments)} = {ans}.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["ignores_opening_cash_balance_in_budget"],
         question_family_id="cash_budget_calc",
@@ -156,7 +156,7 @@ def _b28_personal_vs_business_budget(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think about what happens if shop cash pays for household groceries without tracking.",
             "tier_2": "Mention separating entity cash flows, measuring true profit, and prioritising needs over wants.",
-            "tier_3": sample,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["mixes_personal_and_business_finances"],
         question_family_id="budget_separation_rubric",
@@ -191,7 +191,7 @@ def _b29_savings_definition_purpose(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Unspent income set aside for future use or emergencies has a specific financial term.",
             "tier_2": "Savings protect against unexpected shocks and reduce reliance on borrowed capital.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_savings_with_expenses"],
         question_family_id="savings_concept",
@@ -225,7 +225,7 @@ def _b30_savings_compound_interest_comparison(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": f"First find {rate}% of {fmt_r(principal)}.",
             "tier_2": "Add the interest earned to the original principal deposit.",
-            "tier_3": f"{fmt_r(principal)} + {fmt_r(interest)} = {ans}.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["forgets_to_add_principal_to_interest"],
         question_family_id="savings_interest_calc",
@@ -262,7 +262,7 @@ def _b31_banking_role_modern_economy(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Consider physical risk, bookkeeping records, payment convenience, and future credit.",
             "tier_2": "Cover safety from theft/fire, bank statements, EFTs/debit orders, and loan access/interest.",
-            "tier_3": sample,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["ignores_non_security_benefits_of_banking"],
         question_family_id="banking_importance_rubric",
@@ -296,7 +296,7 @@ def _b32_banking_services_cheque_and_current_acct(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Separate banking services from government tax/labour law roles or internal stock counting.",
             "tier_2": "Banks handle EFTs, debit/stop orders, overdrafts, and bank statements.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_banking_with_government_regulation"],
         question_family_id="banking_services",
@@ -339,7 +339,7 @@ def _b33_debit_order_vs_stop_order(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Check who initiates the payment and whether the Rand amount can change each month.",
             "tier_2": "Stop order = account holder instructs fixed payment; Debit order = creditor pulls variable/agreed bill with mandate.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_debit_order_and_stop_order"],
         question_family_id="debit_vs_stop_order",
@@ -373,7 +373,7 @@ def _b34_atm_eft_online_banking_services(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think of the standard electronic bank-to-bank payment method used on banking apps.",
             "tier_2": "EFT transfers funds electronically without handling physical notes.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_eft_with_physical_cash"],
         question_family_id="eft_digital_banking",
@@ -409,7 +409,7 @@ def _b35_bank_loan_and_credit_facility(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Weigh speed of business growth against the cost and repayment commitment of debt.",
             "tier_2": "Include immediate productive capacity (benefit) + interest expense and rigid repayments (risks).",
-            "tier_3": sample,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["ignores_interest_and_repayment_risk_of_loans"],
         question_family_id="bank_loan_evaluation",
@@ -446,7 +446,7 @@ def _b36_economic_importance_of_banks(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Trace the arrows from savers through the bank to productive enterprises.",
             "tier_2": "Banks channel idle savings into business loans that fund investment and jobs.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["thinks_commercial_banks_print_money"],
         question_family_id="economic_role_banks",
@@ -480,7 +480,7 @@ def _b37_financial_records_definition_examples(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Look for formal accounting documents that verify monetary transactions.",
             "tier_2": "Receipts, invoices, journals, ledgers, and bank statements are official financial records.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["includes_marketing_material_as_financial_records"],
         question_family_id="financial_records_id",
@@ -512,7 +512,7 @@ def _b38_financial_transactions_definition(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Ask: Did money, goods, or a legal debt actually change hands in Rands?",
             "tier_2": "Only events changing Assets, Owner's Equity, or Liabilities (measurable in Rands) are financial transactions.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["records_quotations_or_interviews_as_transactions"],
         question_family_id="financial_transaction_def",
@@ -594,7 +594,7 @@ def _b40_purpose_of_keeping_financial_records(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Think about profit measurement, tax authorities, banks, and internal control.",
             "tier_2": "Address profit calculation, SARS compliance, loan applications, and fraud prevention.",
-            "tier_3": sample,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["equates_cash_on_hand_with_profit"],
         question_family_id="purpose_financial_records",
@@ -637,7 +637,7 @@ def _b41_cash_vs_credit_transaction_id(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Check whether money leaves the bank today or is promised in 30 days.",
             "tier_2": "Pay immediately = Cash (Bank); buy on 30-day invoice = Credit (Creditors Control).",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_card_eft_with_credit_account"],
         question_family_id="cash_vs_credit",
@@ -671,7 +671,7 @@ def _b42_sole_trader_concept_and_entity_rule(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Accounting keeps the business's transactions completely separate from the owner's family spending.",
             "tier_2": "Recall the Business Entity Rule: personal expenses paid with business cash are Drawings.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["violates_business_entity_rule"],
         question_family_id="business_entity_rule",
@@ -707,7 +707,7 @@ def _b43_sole_trader_profit_retention_vs_drawings(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Start with Opening Equity, add anything that grows the owner's stake, and subtract personal withdrawals.",
             "tier_2": "Closing OE = Opening OE + Additional Capital + Net Profit - Drawings.",
-            "tier_3": f"Closing Owner's Equity = {ans}.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["omits_additional_capital_or_drawings"],
         question_family_id="closing_oe_multi",
@@ -741,7 +741,7 @@ def _b44_legal_compliance_sars_vat_tax(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think about the national tax authority that inspects business earnings and expenses.",
             "tier_2": "SARS requires financial proof to verify declared income, expenses, and taxes over 5 years.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["ignores_legal_tax_retention_purpose"],
         question_family_id="sars_compliance",
@@ -773,7 +773,7 @@ def _b45_fraud_prevention_internal_control(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Think about comparing two independent records and dividing cash vs recording duties.",
             "tier_2": "Mention matching till/receipt totals with bank deposits and using sequential numbering or duty separation.",
-            "tier_3": sample,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["misses_cross_verification_principle"],
         question_family_id="fraud_prevention_rubric",
@@ -812,7 +812,7 @@ def _b46_accounting_terminology_matching_table(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Read every keyword: 'owner personal use', 'customers owe', 'till change', 'owe suppliers'.",
             "tier_2": "Recall standard Grade 8 terms: Capital, Drawings, Creditors Control, Debtors Control, Bank Overdraft, Cash Float, Owner's Equity.",
-            "tier_3": "; ".join(f"{t}" for _, t in chosen),
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.".join(f"{t}" for _, t in chosen),
         },
         misconception_tags=["confuses_standard_accounting_terms"],
         question_family_id="terminology_table",
@@ -862,7 +862,7 @@ def _b47_calculate_missing_asset_or_liability_table(rng: random.Random) -> Dict[
         hints={
             "tier_1": "First group Fixed Assets and Current Assets separately, then add them to get Total Assets.",
             "tier_2": "Subtract Total Liabilities from Total Assets to get Owner's Equity (Net Worth).",
-            "tier_3": f"Fixed: {fmt_r(tot_fixed)}, Current: {fmt_r(tot_curr)}, Assets: {fmt_r(tot_assets)}, Liab: {fmt_r(tot_liab)}, OE: {fmt_r(net_worth)}.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["adds_liabilities_instead_of_subtracting_for_net_worth"],
         question_family_id="net_worth_table",
@@ -907,7 +907,7 @@ def _b48_true_false_concepts_audit(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Test the trainee's reasoning against the exact definition of the accounting element.",
             "tier_2": "Watch out for common misconceptions: Drawings vs Expense, Overdraft vs Bank, Stock vs Equipment.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["accepts_common_bookkeeping_misconception"],
         question_family_id="statement_audit_tf",
@@ -948,7 +948,7 @@ def _b49_case_study_profit_and_savings_advice(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "First compute Net Profit (Income - Expenses) and compare it to Drawings.",
             "tier_2": "When Drawings > Profit, Owner's Equity shrinks instead of growing.",
-            "tier_3": sample,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["ignores_drawings_exceeding_profit"],
         question_family_id="case_study_drawings",
@@ -1000,7 +1000,7 @@ def _b50_comprehensive_net_worth_and_records_synthesis(rng: random.Random) -> Di
         hints={
             "tier_1": "Use A - L = OE for part (a) and Income - Expenses = Profit for part (b).",
             "tier_2": "Part (c) focuses on proof of creditworthiness and legal compliance for external lenders.",
-            "tier_3": sample,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["mixes_balance_sheet_net_worth_with_profit"],
         question_family_id="comprehensive_synthesis",

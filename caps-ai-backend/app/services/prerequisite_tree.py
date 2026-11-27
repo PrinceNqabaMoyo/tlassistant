@@ -12,6 +12,45 @@ rather than endlessly drilling the failing compound question.
 """
 
 from typing import Dict, Any, List, Optional
+import json
+import pathlib
+import re
+
+_GRAPH_PATH = pathlib.Path(__file__).resolve().parent.parent / "data" / "curriculum_concept_graph.json"
+CONCEPT_GRAPH: Dict[str, Any] = {}
+if _GRAPH_PATH.exists():
+    try:
+        with open(_GRAPH_PATH, "r", encoding="utf-8") as _f:
+            CONCEPT_GRAPH = json.load(_f)
+    except Exception:
+        CONCEPT_GRAPH = {}
+
+
+def canonical_node_id(subject: str, grade: Any, topic: str) -> str:
+    """Computes the deterministic canonical node identifier for the 458-topic concept graph."""
+    s = re.sub(r"[^a-z0-9]+", "_", str(subject or "").strip().lower()).strip("_")
+    if "economic" in s or "ems" in s:
+        s = "ems"
+    elif "math" in s and "lit" not in s and "tech" not in s:
+        s = "mathematics"
+    elif "math" in s and "lit" in s:
+        s = "mathematical_literacy"
+    elif "math" in s and "tech" in s:
+        s = "technical_mathematics"
+    elif "physic" in s:
+        s = "physical_sciences"
+    elif "life" in s:
+        s = "life_sciences"
+    elif "natural" in s:
+        s = "natural_sciences"
+    elif "account" in s:
+        s = "accounting"
+    elif "business" in s:
+        s = "business_studies"
+    g = str(grade or "").strip()
+    t = re.sub(r"[^a-z0-9]+", "_", str(topic or "").strip().lower()).strip("_")
+    return f"{s}:{g}:{t}"
+
 
 # Declarative Cross-Grade Dependency Graph
 # Key: (subject_normalized, grade_str, topic_normalized)
@@ -320,15 +359,28 @@ def normalize_key(subject: str, grade: str, topic: str) -> str:
 
 
 def get_prerequisite(subject: str, grade: str, topic: str, subskill: Optional[str] = None) -> Optional[Dict[str, Any]]:
-    """Look up direct prerequisite for the given subject, grade, and topic.
+    """Look up direct prerequisite for the given subject, grade, and topic across all 458 topics.
     Returns dictionary with target_grade, target_topic, target_subskill, gap_title, explanation, route.
     """
+    can_id = canonical_node_id(subject, grade, topic)
+    vert_edges = CONCEPT_GRAPH.get("vertical_prerequisites", {})
+    if can_id in vert_edges:
+        return dict(vert_edges[can_id])
+
+    # Legacy curated key lookup
     key = normalize_key(subject, grade, topic)
     if key in PREREQUISITE_GRAPH:
         return dict(PREREQUISITE_GRAPH[key])
 
-    # Fallback fuzzy scan by subject and grade
+    # Fallback fuzzy scan across concept graph vertical edges
     norm_topic = str(topic or '').lower()
+    for graph_key, data in vert_edges.items():
+        k_subj, k_grade, k_topic = graph_key.split(':', 2)
+        if str(grade) == k_grade and k_subj in can_id:
+            if k_topic in norm_topic or norm_topic in k_topic:
+                return dict(data)
+
+    # Fallback fuzzy scan across legacy curated graph
     for graph_key, data in PREREQUISITE_GRAPH.items():
         k_subj, k_grade, k_topic = graph_key.split(':', 2)
         if str(grade) == k_grade and k_subj in str(subject).lower():
@@ -336,6 +388,62 @@ def get_prerequisite(subject: str, grade: str, topic: str, subskill: Optional[st
                 return dict(data)
 
     return None
+
+
+def get_intra_topic_foundation(
+    subject: str,
+    grade: str,
+    topic: str,
+    failing_subskill: Optional[str] = None
+) -> Optional[Dict[str, Any]]:
+    """Retrieves the K/R foundation subskill for intra-topic first-principles regression (MV-6)."""
+    can_id = canonical_node_id(subject, grade, topic)
+    nodes = CONCEPT_GRAPH.get("nodes", {})
+    node = nodes.get(can_id)
+    if not node:
+        # Fuzzy scan
+        for k, n in nodes.items():
+            if n.get("grade") == str(grade) and (topic.lower() in n.get("topic_name", "").lower() or n.get("topic_name", "").lower() in topic.lower()):
+                node = n
+                break
+                
+    if not node:
+        return None
+
+    clusters = node.get("clusters", [])
+    if not clusters:
+        return None
+
+    # Find the specific cluster containing the failing subskill
+    target_cluster = None
+    if failing_subskill:
+        for c in clusters:
+            if failing_subskill in c.get("subskills", []):
+                target_cluster = c
+                break
+
+    # If failing subskill is already the foundation or not found, fall back to cluster 1 (pure foundational principles)
+    if not target_cluster or (failing_subskill and target_cluster.get("foundation_subskill") == failing_subskill):
+        target_cluster = clusters[0]
+
+    return {
+        "target_subskill": target_cluster.get("foundation_subskill"),
+        "cluster_id": target_cluster.get("cluster_id"),
+        "cluster_name": target_cluster.get("name"),
+        "cognitive_distribution": target_cluster.get("cognitive_distribution", {}),
+        "subject": node.get("subject"),
+        "grade": str(node.get("grade")),
+        "topic": node.get("topic_name"),
+    }
+
+
+def get_horizontal_bridges(subject: str, grade: str, topic: str) -> List[Dict[str, Any]]:
+    """Retrieves cross-discipline horizontal curriculum bridges at the same grade."""
+    can_id = canonical_node_id(subject, grade, topic)
+    bridges = CONCEPT_GRAPH.get("horizontal_bridges", {})
+    if can_id in bridges:
+        return list(bridges[can_id])
+    return []
 
 
 def get_full_lineage(subject: str, grade: str, topic: str) -> List[Dict[str, Any]]:

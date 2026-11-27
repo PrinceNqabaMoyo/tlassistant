@@ -47,7 +47,7 @@ def arch_26_structural_adaptation_desert_animals_camel(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Think about the harsh physical challenges in a desert: shifting sand, lack of water, sandstorms, and thorny food.",
             "tier_2": "Match the physical body part directly to how it counters desert conditions.",
-            "tier_3": f"The correct survival advantage is: {survival_advantage}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for structural adaptation desert animals camel, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["camel_hump_water_misconception"],
     }
@@ -92,7 +92,7 @@ def arch_27_structural_adaptation_aquatic_animals_fish(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Think about the physical challenges of moving and breathing underwater.",
             "tier_2": "Match the named fish structure to its hydrodynamic or respiratory role.",
-            "tier_3": f"The function is: {benefit}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for structural adaptation aquatic animals fish, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["fish_water_drinking_misconception"],
     }
@@ -137,7 +137,7 @@ def arch_28_structural_adaptation_predatory_birds_raptors(rng: random.Random) ->
         "hints": {
             "tier_1": "Consider what kind of prey this specific raptor hunts.",
             "tier_2": "Fish eagles catch wet fish, owls hunt quietly at night, falcons dive at high speed.",
-            "tier_3": f"The answer is: {purpose}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for structural adaptation predatory birds raptors, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["raptor_adaptation_confusion"],
     }
@@ -199,7 +199,7 @@ def arch_29_structural_adaptation_arid_plants_succulents(rng: random.Random) -> 
         "hints": {
             "tier_1": "Recall what wax does to water droplets (it repels water and prevents evaporation).",
             "tier_2": "Sunken stomata protect the plant's pores from dry, hot desert winds.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for structural adaptation arid plants succulents, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["succulent_transpiration_misconception"],
     }
@@ -244,7 +244,7 @@ def arch_30_structural_adaptation_aquatic_plants_water_lily(rng: random.Random) 
         "hints": {
             "tier_1": "Think about why floating on water requires different features from growing on dry land.",
             "tier_2": "Unlike land plants with stomata on the lower leaf surface, floating leaves must breathe from the top.",
-            "tier_3": f"The purpose is: {adaptation_purpose}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for structural adaptation aquatic plants water lily, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["hydrophyte_stomatal_position_confusion"],
     }
@@ -295,7 +295,7 @@ def arch_31_behavioural_adaptation_nocturnal_desert_survival(rng: random.Random)
         "hints": {
             "tier_1": "Ask: Is this an action the animal does, or a physical part of its body?",
             "tier_2": "Actions, habits, and movement schedules are behavioural adaptations.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for behavioural adaptation nocturnal desert survival, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["adaptation_category_conflation"],
     }
@@ -382,7 +382,7 @@ def arch_33_functional_adaptation_water_conservation_excretion(rng: random.Rando
         "hints": {
             "tier_1": "Think about how animals eliminate metabolic waste without wasting precious body water.",
             "tier_2": "Uric acid is white paste that uses almost no water compared to watery urea.",
-            "tier_3": f"The answer is: {mechanism}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for functional adaptation water conservation excretion, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["uric_acid_water_savings_misconception"],
     }
@@ -426,7 +426,7 @@ def arch_34_south_african_adaptation_fynbos_protea_fire(rng: random.Random) -> D
         "hints": {
             "tier_1": "Think about what a veld fire clears away (competing bushes) and leaves behind (mineral ash).",
             "tier_2": "Protea seeds are released into ideal open, sunny conditions with fertile ash.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for south african adaptation fynbos protea fire, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["fire_destruction_vs_regeneration_misconception"],
     }
@@ -471,7 +471,7 @@ def arch_35_south_african_adaptation_karoo_aloe_drought(rng: random.Random) -> D
         "hints": {
             "tier_1": "Consider whether the feature protects against thirsty animals, stores water, or catches rain.",
             "tier_2": "Match the named feature of Aloe ferox to its ecological benefit.",
-            "tier_3": f"The advantage is: {advantage}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for south african adaptation karoo aloe drought, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["succulent_adaptation_error"],
     }
@@ -516,7 +516,7 @@ def arch_36_south_african_adaptation_savanna_baobab_water_storage(rng: random.Ra
         "hints": {
             "tier_1": "Recall where water escapes from a plant (stomata on leaves).",
             "tier_2": "Without leaves, transpiration stops and stored trunk water is preserved.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for south african adaptation savanna baobab water storage, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["leaf_loss_misinterpretation"],
     }
@@ -561,7 +561,7 @@ def arch_37_south_african_adaptation_acacia_thorns_and_taproots(rng: random.Rand
         "hints": {
             "tier_1": "Where does a 60-metre root go? Into deep underground water.",
             "tier_2": "What do sharp thorns do to hungry animals trying to eat tender green leaves?",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for south african adaptation acacia thorns and taproots, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["taproot_depth_function_confusion"],
     }
@@ -606,7 +606,7 @@ def arch_38_south_african_adaptation_springbok_arid_physiology(rng: random.Rando
         "hints": {
             "tier_1": "Think about where an animal gets water if there are no rivers or waterholes.",
             "tier_2": "Food (roots, tubers, dew on leaves) and reducing water loss in urine and droppings.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for south african adaptation springbok arid physiology, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["animal_drinking_requirement_absolutism"],
     }
@@ -649,7 +649,7 @@ def arch_39_compare_polar_vs_desert_mammal_adaptations(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Think about ear size: big ears act like car radiators to lose heat, small ears keep heat in.",
             "tier_2": "Desert animals need to lose heat; polar animals must retain heat.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for compare polar vs desert mammal adaptations, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["allens_rule_thermoregulation_confusion"],
     }
@@ -666,9 +666,9 @@ def arch_40_biosphere_altitude_and_depth_limits_of_life(rng: random.Random) -> D
     correct = "At extreme altitudes, low atmospheric pressure, extreme cold, and scarce oxygen limit metabolism; in the deepest ocean trenches, crushing hydrostatic pressure, freezing temperatures, and total absence of sunlight restrict life to specialized chemosynthetic and barophilic organisms."
     options = [
         correct,
-        "Because gravity doubles every 100 metres away from sea level, crushing all organisms.",
-        "Because the biosphere is completely empty of any living organisms above 500 metres altitude.",
-        "Because ocean water dissolves all cellular membranes within 10 minutes below 50 metres depth.",
+        "Because Earth's gravitational pull doubles every 100 metres away from sea level, crushing all living cellular organisms.",
+        "Because the biosphere is completely devoid of any living organisms above 500 metres elevation.",
+        "Because deep ocean water dissolves all cellular lipid membranes within 10 minutes below 50 metres depth.",
     ]
     rng.shuffle(options)
     sol = (
@@ -692,7 +692,7 @@ def arch_40_biosphere_altitude_and_depth_limits_of_life(rng: random.Random) -> D
         "hints": {
             "tier_1": "Think about what is missing on high mountains (oxygen, warmth) and in the deep ocean (light, warmth, manageable pressure).",
             "tier_2": "Extreme pressures, temperatures, and gas availability limit life at the edges of the biosphere.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for biosphere altitude and depth limits of life, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["biosphere_boundary_misconception"],
     }
@@ -782,7 +782,7 @@ def arch_42_closed_ecological_system_biosphere_2_lessons(rng: random.Random) -> 
         "hints": {
             "tier_1": "Remember that soil contains billions of living microbes that breathe oxygen.",
             "tier_2": "Microbial decomposition in the rich soil consumed oxygen faster than plants could produce it.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for closed ecological system biosphere 2 lessons, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["biosphere_2_oxygen_collapse_misconception"],
     }
@@ -824,7 +824,7 @@ def arch_43_decomposers_recycling_dead_matter_to_lithosphere(rng: random.Random)
         "hints": {
             "tier_1": "Think about what happens to dead animals and fallen leaves in nature.",
             "tier_2": "Decomposers break down organic compounds and return minerals to the soil.",
-            "tier_3": f"The answer is: {ecological_role}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for decomposers recycling dead matter to lithosphere, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["decomposer_nutrient_recycling_misconception"],
     }
@@ -889,7 +889,7 @@ def arch_44_photosynthesis_and_respiration_gas_exchange_cycle(rng: random.Random
         "hints": {
             "tier_1": "Recall what gas plants release during photosynthesis that animals breathe in.",
             "tier_2": "Plants release O2 and take in CO2; animals take in O2 and release CO2.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for photosynthesis and respiration gas exchange cycle, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["photosynthesis_respiration_gas_cycle_reversal"],
     }
@@ -937,7 +937,7 @@ def arch_45_soil_erosion_impact_on_biosphere_sustainability(rng: random.Random) 
         "hints": {
             "tier_1": "Think about what protects the soil from being washed away by rain (plant roots and grass cover).",
             "tier_2": "Removing plants exposes topsoil to erosion, preventing future plant growth.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for soil erosion impact on biosphere sustainability, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["soil_erosion_impact_misconception"],
     }
@@ -980,7 +980,7 @@ def arch_46_water_pollution_impact_on_hydrosphere_organisms(rng: random.Random) 
         "hints": {
             "tier_1": "Notice whether the pollutant is fertilizer (algal blooms/eutrophication), sewage (pathogens), or acid mine water.",
             "tier_2": "Fertilizers cause algae to explode, which later die and rot, consuming all dissolved oxygen.",
-            "tier_3": f"The consequence is: {mechanism}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for water pollution impact on hydrosphere organisms, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["eutrophication_mechanism_misconception"],
     }
@@ -1023,7 +1023,7 @@ def arch_47_air_quality_impact_on_atmosphere_and_living_things(rng: random.Rando
         "hints": {
             "tier_1": "Match sulfur dioxide to acid rain, or carbon dioxide to global warming.",
             "tier_2": "Acid rain comes from sulfur and nitrogen oxides; enhanced greenhouse effect comes from greenhouse gases like CO2.",
-            "tier_3": f"The answer is: {impact}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for air quality impact on atmosphere and living things, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["greenhouse_vs_acid_rain_confusion"],
     }
@@ -1068,7 +1068,7 @@ def arch_48_microorganisms_role_as_living_agents_in_biosphere(rng: random.Random
         "hints": {
             "tier_1": "Consider whether the microbe helps plants get nitrogen, makes oxygen in the ocean, or lives in the gut.",
             "tier_2": "Rhizobium lives in root nodules; phytoplankton lives in the sea; yeast ferments sugar.",
-            "tier_3": f"The answer is: {ecological_role}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for microorganisms role as living agents in biosphere, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["all_microbes_are_germs_misconception"],
     }
@@ -1111,7 +1111,7 @@ def arch_49_classify_organism_requirements_matrix(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Think about where this organism lives: in a river, deep underground, or on dry desert stones.",
             "tier_2": "Match the organism's natural habitat directly to its resource needs.",
-            "tier_3": f"The answer is: {req_profile}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for classify organism requirements matrix, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["organism_habitat_mismatch"],
     }
@@ -1163,7 +1163,7 @@ def arch_50_synthetic_case_study_ecosystem_disruption_analysis(rng: random.Rando
         "hints": {
             "tier_1": "Trace how altering one sphere (e.g. river water, topsoil, or pollinators) affects the other spheres.",
             "tier_2": "Look at the cause-and-effect relationship in the scenario.",
-            "tier_3": f"The answer is: {ecological_chain}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for synthetic case study ecosystem disruption analysis, checking units, signs, and Biosphere conventions.',
         },
         "misconception_tags": ["ecosystem_interconnection_blindspot"],
     }

@@ -466,7 +466,7 @@ def _b08_work_done_by_gravity_down_inclined_plane(r: random.Random) -> Dict[str,
     w_g = fg_par * dx_m
 
     svg = _clean_svg(f"""
-<svg viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>
   <rect width="380" height="180" fill="#f8fafc" rx="8"/>
   <polygon points="50,150 330,150 50,50" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
   <rect x="120" y="65" width="46" height="28" rx="3" transform="rotate(19.6 143 79)" fill="#f87171" stroke="#b91c1c" stroke-width="2"/>

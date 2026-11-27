@@ -50,7 +50,7 @@ def arch_26_stokvel_definition_and_apartheid_history(rng: random.Random) -> Dict
         hints={
             "tier_1": "Name the traditional South African rotating community savings club.",
             "tier_2": "Think of why historically excluded communities needed pooled self-help finance.",
-            "tier_3": "Select 'A stokvel — born in communities historically excluded from formal banking under apartheid as a trusted way to pool credit and savings'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_stokvel_history",
         concept_id="stokvel_definition_history",
@@ -84,7 +84,7 @@ def arch_27_stokvel_rotational_lump_sum_calculation(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Add every member's contribution for that single month together.",
             "tier_2": f"Multiply {members} members by {_fmt_zar(monthly)}.",
-            "tier_3": f"{members} x {_fmt_zar(monthly)} = {_fmt_zar(lump_sum)}.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_stokvel_payout_calc",
         concept_id="stokvel_lump_sum",
@@ -154,7 +154,7 @@ def arch_28_stokvel_payout_schedule_table(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Each month, the recipient receives 100% of the Monthly Member Pool.",
             "tier_2": "Cumulative Payouts add the current month's payout onto the previous cumulative total.",
-            "tier_3": f"Monthly pool={_fmt_zar(monthly_pool)}; Cum Month 2={_fmt_zar(cum_2)}; Cum Month 3={_fmt_zar(cum_3)}.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_stokvel_ledger",
         concept_id="stokvel_schedule_table",
@@ -226,7 +226,7 @@ def arch_30_grocery_clubs_and_bulk_buying_savings(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Compare buying 1 sack of maize flour at retail against buying 30 sacks at a wholesaler.",
             "tier_2": "Pooling monthly savings unlocks bulk wholesale prices and smooths year-end expenses.",
-            "tier_3": "Select the option mentioning wholesale bulk discounts and spreading costs across 12 months.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_grocery_clubs",
         concept_id="grocery_clubs",
@@ -263,7 +263,7 @@ def arch_31_burial_and_funeral_societies_role(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Think about sudden funeral expenses that can overwhelm one household alone.",
             "tier_2": "A burial society acts as collective community risk-pooling for dignified funerals.",
-            "tier_3": "Select 'Pooling affordable regular contributions to cover sudden funeral expenses and bereavement support so families avoid ruinous debt'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_burial_societies",
         concept_id="burial_societies",
@@ -359,7 +359,7 @@ def arch_33_south_african_reserve_bank_sarb_role(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Distinguish the national CENTRAL bank from commercial retail banks like Absa or Capitec.",
             "tier_2": "Can an ordinary Grade 7 learner walk into SARB to open a R10 savings account? No!",
-            "tier_3": "Select 'Acting as South Africa's central bank: issuing currency, protecting price/Rand stability, regulating commercial banks, and banking for government'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_sarb_role",
         concept_id="south_african_reserve_bank",
@@ -485,8 +485,8 @@ def arch_36_startup_capital_definition_for_small_business(rng: random.Random) ->
         ),
         hints={
             "tier_1": "Identify the financial capital required specifically to LAUNCH a new enterprise.",
-            "tier_2": "Equipment + initial stock + opening rent + permits = start-up capital.",
-            "tier_3": "Select 'Start-up capital'.",
+            "tier_2": "Identify the initial funding required to purchase equipment, stock, and premises to launch a venture.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_startup_capital_def",
         concept_id="startup_capital_definition",
@@ -523,7 +523,7 @@ def arch_37_startup_capital_requirement_calculation(rng: random.Random) -> Dict[
         hints={
             "tier_1": "First add equipment, initial stock, and rent deposit to get total start-up capital needed.",
             "tier_2": f"Subtract {name}'s own savings ({_fmt_zar(own_savings)}) from that total.",
-            "tier_3": f"Total={_fmt_zar(total_needed)}; Shortfall={_fmt_zar(total_needed)} - {_fmt_zar(own_savings)} = {_fmt_zar(shortfall)}.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_startup_capital_calc",
         concept_id="startup_capital_calculation",
@@ -564,7 +564,7 @@ def arch_38_loan_capital_borrowed_with_interest(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "What happens to a bank loan contract even if the business has a slow sales month?",
             "tier_2": "A lender does not share business losses—repayments plus interest remain due.",
-            "tier_3": "Select 'The principal plus agreed interest must be repaid on schedule whether the business makes a profit or a loss'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_loan_capital",
         concept_id="loan_capital",
@@ -602,7 +602,7 @@ def arch_39_partner_equity_capital_shared_ownership(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Does an equity partner charge fixed monthly loan interest, or earn a share of profits?",
             "tier_2": "Equity capital trades part of ownership/profits in return for permanent risk-sharing investment.",
-            "tier_3": "Select the option noting zero fixed debt interest and shared ownership, profits, losses, and decisions.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_partner_equity",
         concept_id="partner_equity_capital",
@@ -695,7 +695,7 @@ def arch_41_small_business_support_seda_and_dti(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Identify South Africa's Trade & Industry department and Small Enterprise Development Agency.",
             "tier_2": "Match the acronym SEDA to Small Enterprise Development Agency.",
-            "tier_3": "Select 'The Department of Trade and Industry (the dti) and SEDA (Small Enterprise Development Agency)'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_seda_dti",
         concept_id="smme_support_seda_dti",
@@ -801,7 +801,7 @@ def arch_44_bank_loan_simple_interest_repayment_calculation(rng: random.Random) 
         hints={
             "tier_1": f"First find {rate}% of {_fmt_zar(principal)} for 1 year.",
             "tier_2": f"Next add that interest ({_fmt_zar(interest)}) back onto the original {_fmt_zar(principal)} loan.",
-            "tier_3": f"Interest={_fmt_zar(interest)}; Total repayment={_fmt_zar(principal)} + {_fmt_zar(interest)} = {_fmt_zar(total_repay)}.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_simple_interest_calc",
         concept_id="simple_interest_loan_repayment",
@@ -841,7 +841,7 @@ def arch_45_deficit_net_profit_inventory_liquidity_definitions(rng: random.Rando
         hints={
             "tier_1": "Distinguish Deficit (loss/shortfall), Net profit (surplus), Inventory (goods held for sale), and Liquidity (cash speed).",
             "tier_2": "Re-read the definition carefully to match the exact financial term.",
-            "tier_3": f"Select '{correct}'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_exam_glossary_terms",
         concept_id="financial_literacy_glossary",
@@ -878,7 +878,7 @@ def arch_46_statement_of_net_worth_assets_vs_liabilities_concept(rng: random.Ran
         hints={
             "tier_1": "Assets are what you OWN; Liabilities are what you OWE.",
             "tier_2": "To find what remains truly yours debt-free, subtract debts (liabilities) from assets.",
-            "tier_3": "Select 'Net Worth = Total Assets minus Total Liabilities'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_net_worth_concept",
         concept_id="statement_of_net_worth_formula",
@@ -956,7 +956,7 @@ def arch_47_statement_of_net_worth_ledger_table(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Sum all assets in the Assets column first.",
             "tier_2": "Next compute Personal Net Worth = Total Assets - Total Liabilities.",
-            "tier_3": f"Total Assets={_fmt_zar(tot_assets)}; Personal Net Worth={_fmt_zar(net_worth)}.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_net_worth_ledger",
         concept_id="statement_of_net_worth_table",
@@ -1009,7 +1009,7 @@ def arch_48_net_worth_comparison_bar_graph(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Find Net Worth = Assets - Debts for Household A and Household B separately.",
             "tier_2": "Then subtract Household B's Net Worth from Household A's Net Worth.",
-            "tier_3": f"A NW={_fmt_zar(h1_nw)}; B NW={_fmt_zar(h2_nw)}; Difference={_fmt_zar(diff)}.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_net_worth_graph",
         concept_id="net_worth_comparison_graph",

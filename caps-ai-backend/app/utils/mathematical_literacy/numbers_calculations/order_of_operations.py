@@ -45,7 +45,7 @@ def _gen_num_op_bodmas_brackets_multiplication_addition(r: random.Random) -> Dic
         hints={
             "tier_1": f"Add the numbers inside the brackets first: {hours_day1} + {hours_day2} = {total_hours}.",
             "tier_2": f"Multiply {_fmt_curr(hourly_rate)} by {total_hours} to get {_fmt_curr(hourly_rate * total_hours)}, then add {_fmt_curr(base_fee)}.",
-            "tier_3": f"Total cost = {_fmt_curr(total_cost)}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -86,7 +86,7 @@ def _gen_num_op_bodmas_division_fraction_bar(r: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": f"Subtract expenses from sales first: {_fmt_curr(total_sales)} - {_fmt_curr(expenses)} = {_fmt_curr(net_profit)}.",
             "tier_2": f"Divide {_fmt_curr(net_profit)} by {partners} partners.",
-            "tier_3": f"Share per partner = {_fmt_curr(share_per_partner)}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -128,8 +128,8 @@ def _gen_num_op_consecutive_discounts_order(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – sequential discount calculation", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Do not add the percentages! First find {trade_disc_pct}% off {_fmt_curr(original_price)} = {_fmt_curr(after_trade)}.",
-            "tier_2": f"Take 5% off the new price {_fmt_curr(after_trade)}: {_fmt_curr(after_trade)} × 0,95 = {_fmt_curr(final_price)}.",
-            "tier_3": f"Final price = {_fmt_curr(final_price)}."
+            "tier_2": f"Evaluate Take 5% off the new price {_fmt_curr(after_trade)}: {_fmt_curr(after_trade)} × 0,95 carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -176,8 +176,8 @@ def _gen_num_op_calculator_memory_chain_totals(r: random.Random) -> Dict[str, An
         rubric=["1 Mark: Method – sum of (quantity × unit price)", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": "Multiply each item quantity by its unit price, then add the products together.",
-            "tier_2": "Bread = R 49,50; Milk = R 68,00; Margarine = R 57,00; Tea = R 42,00.",
-            "tier_3": f"Grand total = {_fmt_curr(subtotal)}."
+            "tier_2": "Evaluate Bread = R 49,50; Milk = R 68,00; Margarine = R 57,00; Tea carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -219,8 +219,8 @@ def _gen_num_op_fraction_addition_subtraction_practical(r: random.Random) -> Dic
         rubric=["1 Mark: Method – 1 - (1/4 + 1/3) with LCM 12", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": "Convert both fractions to twelfths: 1/4 = 3/12 and 1/3 = 4/12.",
-            "tier_2": "Add them: 3/12 + 4/12 = 7/12. Subtract from 12/12.",
-            "tier_3": f"Remaining fraction = {ans_str}."
+            "tier_2": "Evaluate Add them: 3/12 + 4/12 carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r
@@ -267,7 +267,7 @@ def _gen_num_op_mixed_number_multiplication(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Convert 1 3/4 to 1,75 and 2 1/2 to 2,5.",
             "tier_2": "Multiply 2,5 × 1,75.",
-            "tier_3": f"Total sugar = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r
@@ -303,8 +303,8 @@ def _gen_num_op_reciprocal_unit_rate(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – 1 ÷ coverage rate", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide 1 by {coverage_rate}.",
-            "tier_2": f"1 ÷ {coverage_rate} = {1/coverage_rate:.4f}.",
-            "tier_3": f"Rate per m² = {ans_str}."
+            "tier_2": f"Evaluate 1 ÷ {coverage_rate} carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -351,7 +351,7 @@ def _gen_num_op_estimation_mental_rounding_check(r: random.Random) -> Dict[str, 
         hints={
             "tier_1": f"Round {_fmt_curr(exact_price)} to {_fmt_curr(rounded_price)} and {quantity} to {rounded_qty}.",
             "tier_2": f"Multiply {rounded_price} × {rounded_qty}.",
-            "tier_3": f"Estimated total = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r

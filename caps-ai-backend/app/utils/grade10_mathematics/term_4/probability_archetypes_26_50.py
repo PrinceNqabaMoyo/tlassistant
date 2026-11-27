@@ -1,5 +1,5 @@
 """Grade 10 Mathematics — Term 4: Probability Archetypes 26 to 50.
-100% aligned with South African CAPS Curriculum (Grade 10 Mathematics: Probability).
+100% aligned with South African South African National Curriculum Standards (Grade 10 Mathematics: Probability).
 Covers:
 - Two-stage sample space grids (two dice sums and differences)
 - Tree diagrams: fair coin tosses, marbles with and without replacement, weather/sports sequences
@@ -39,7 +39,7 @@ def _fmt_dec(val: float | int, places: int = 2) -> str:
 
 
 def _fmt_katex(val: float | int, places: int = 2) -> str:
-    """Format number for KaTeX with {{,}} separator."""
+    """Format number for KaTeX with {,} separator."""
     dec = _fmt_dec(val, places)
     return dec.replace(",", "{,}")
 
@@ -61,7 +61,7 @@ def _make_shaded_venn_svg(
     box_fill = "#FEFCBF" if highlight == "neither" else "#F7FAFC"
     inter_fill = "#FEB2B2" if highlight in ("union", "intersection") else "none"
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220" width="100%" height="auto" style="background:#FFFFFF; font-family:sans-serif;">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220" width="100%" style="background:#FFFFFF; font-family:sans-serif;">
     <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A202C">{title}</text>
     <!-- Sample Space Box -->
     <rect x="40" y="30" width="420" height="175" rx="8" fill="{box_fill}" stroke="#4A5568" stroke-width="2"/>
@@ -96,7 +96,7 @@ def _make_tree_diagram_svg(
     s2 = sub_probs[2]
     s3 = sub_probs[3]
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="100%" height="auto" style="background:#FFFFFF; font-family:sans-serif;">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="100%" style="background:#FFFFFF; font-family:sans-serif;">
     <text x="260" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A202C">{title}</text>
     <!-- Stage 1 Branches -->
     <line x1="50" y1="110" x2="180" y2="60" stroke="#2B6CB0" stroke-width="2.5"/>

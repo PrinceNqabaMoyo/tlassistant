@@ -1,329 +1,234 @@
+"""Grade 10 Accounting: Ethics Generator.
+Grounded in curriculum_docs_auto/Accounting_Gr10/Term 2/01. Ethics.md
+(Via Afrika Grade 10 Accounting, Term 2 Topic 1, Pages 1-358).
+
+Enforces >=50 distinct semantic subskills:
+  - 01–25: Authored in ethics_archetypes_01_25.py
+  - 26–50: Authored in ethics_archetypes_26_50.py
+
+Pillars covered:
+  1. Fundamental Concepts and Code of Ethics Foundations (01–10)
+  2. Professional Accounting Body Ethical Principles (11–20)
+  3. The 3 P's of Responsible Management & Corporate Governance (21–30)
+  4. Financial Ethics, Fraud Detection, and Forensic Scenarios (31–40)
+  5. Whistleblowing, Legal Compliance, and Comprehensive Case Studies (41–50)
+"""
 from __future__ import annotations
 
 import random
-import uuid
-from typing import Any, Dict, List, Optional
-from .scenario_builder import build_scenario
+from typing import Any, Callable, Dict, List, Optional
+
+from app.utils.grade10_accounting import (
+    ethics_archetypes_01_25 as a01_25,
+    ethics_archetypes_26_50 as a26_50,
+)
+
+ARCHETYPES: Dict[str, Callable[[int], Dict[str, Any]]] = {
+    # 01–25
+    "01_code_of_ethics_definition_and_scope": a01_25.archetype_01_code_of_ethics_definition_and_scope,
+    "02_code_of_ethics_purpose_and_stakeholder_trust": a01_25.archetype_02_code_of_ethics_purpose_and_stakeholder_trust,
+    "03_core_universal_values_honesty_integrity_diversity": a01_25.archetype_03_core_universal_values_honesty_integrity_diversity,
+    "04_joint_employer_employee_responsibility": a01_25.archetype_04_joint_employer_employee_responsibility,
+    "05_disciplinary_procedures_and_consequences_for_violations": a01_25.archetype_05_disciplinary_procedures_and_consequences_for_violations,
+    "06_transparency_in_financial_reporting_and_operations": a01_25.archetype_06_transparency_in_financial_reporting_and_operations,
+    "07_accountability_taking_responsibility_and_justifying_actions": a01_25.archetype_07_accountability_taking_responsibility_and_justifying_actions,
+    "08_fairness_and_objective_unbiased_treatment": a01_25.archetype_08_fairness_and_objective_unbiased_treatment,
+    "09_professional_conduct_workplace_etiquette_and_respect": a01_25.archetype_09_professional_conduct_workplace_etiquette_and_respect,
+    "10_technical_and_professional_standards_compliance": a01_25.archetype_10_technical_and_professional_standards_compliance,
+    "11_integrity_principle_honesty_and_sincerity": a01_25.archetype_11_integrity_principle_honesty_and_sincerity,
+    "12_objectivity_principle_resisting_undue_influence_and_bias": a01_25.archetype_12_objectivity_principle_resisting_undue_influence_and_bias,
+    "13_professional_competence_and_due_care_diligent_service": a01_25.archetype_13_professional_competence_and_due_care_diligent_service,
+    "14_confidentiality_rule_client_privacy_and_prohibited_leaks": a01_25.archetype_14_confidentiality_rule_client_privacy_and_prohibited_leaks,
+    "15_boundaries_of_confidentiality_subpoenas_vs_whistleblowing": a01_25.archetype_15_boundaries_of_confidentiality_subpoenas_vs_whistleblowing,
+    "16_professional_behaviour_and_reputation_preservation": a01_25.archetype_16_professional_behaviour_and_reputation_preservation,
+    "17_conflict_of_interest_undisclosed_supplier_affiliations": a01_25.archetype_17_conflict_of_interest_undisclosed_supplier_affiliations,
+    "18_gifts_hospitality_and_bribery_risk_thresholds": a01_25.archetype_18_gifts_hospitality_and_bribery_risk_thresholds,
+    "19_ethical_dilemma_identification_competing_loyalties": a01_25.archetype_19_ethical_dilemma_identification_competing_loyalties,
+    "20_ethical_dilemma_resolution_framework_four_stages": a01_25.archetype_20_ethical_dilemma_resolution_framework_four_stages,
+    "21_triple_bottom_line_three_ps_sustainable_management": a01_25.archetype_21_triple_bottom_line_three_ps_sustainable_management,
+    "22_people_stakeholder_fair_wages_and_workplace_safety": a01_25.archetype_22_people_stakeholder_fair_wages_and_workplace_safety,
+    "23_planet_environmental_stewardship_and_resource_care": a01_25.archetype_23_planet_environmental_stewardship_and_resource_care,
+    "24_profit_ethical_sustainable_return_without_exploitation": a01_25.archetype_24_profit_ethical_sustainable_return_without_exploitation,
+    "25_king_iv_corporate_governance_ethical_culture": a01_25.archetype_25_king_iv_corporate_governance_ethical_culture,
+
+    # 26–50
+    "26_ethical_leadership_characteristics_tone_at_the_top": a26_50.archetype_26_ethical_leadership_characteristics_tone_at_the_top,
+    "27_exploitation_vs_fair_trade_supplier_terms": a26_50.archetype_27_exploitation_vs_fair_trade_supplier_terms,
+    "28_consumer_protection_and_transparency_in_labeling": a26_50.archetype_28_consumer_protection_and_transparency_in_labeling,
+    "29_employee_rights_and_ethical_workplace_culture": a26_50.archetype_29_employee_rights_and_ethical_workplace_culture,
+    "30_corporate_social_responsibility_csr_initiatives": a26_50.archetype_30_corporate_social_responsibility_csr_initiatives,
+    "31_fictitious_expenses_fraud_diagnostic": a26_50.archetype_31_fictitious_expenses_fraud_diagnostic,
+    "32_inappropriate_drawings_unrecorded_cash_or_stock": a26_50.archetype_32_inappropriate_drawings_unrecorded_cash_or_stock,
+    "33_inventory_shrinkage_and_count_sheet_falsification": a26_50.archetype_33_inventory_shrinkage_and_count_sheet_falsification,
+    "34_overstating_asset_valuations_loan_inflation_diagnostic": a26_50.archetype_34_overstating_asset_valuations_loan_inflation_diagnostic,
+    "35_understating_income_cash_skimming_tax_evasion": a26_50.archetype_35_understating_income_cash_skimming_tax_evasion,
+    "36_misclassifying_operating_expenses_as_assets": a26_50.archetype_36_misclassifying_operating_expenses_as_assets,
+    "37_premature_revenue_recognition_unearned_sales": a26_50.archetype_37_premature_revenue_recognition_unearned_sales,
+    "38_teeming_and_lading_lapping_cash_concealment": a26_50.archetype_38_teeming_and_lading_lapping_cash_concealment,
+    "39_payroll_fraud_ghost_employees_and_timecard_padding": a26_50.archetype_39_payroll_fraud_ghost_employees_and_timecard_padding,
+    "40_kickbacks_and_procurement_collusion_tender_fraud": a26_50.archetype_40_kickbacks_and_procurement_collusion_tender_fraud,
+    "41_whistleblowing_definition_and_protected_disclosures_act": a26_50.archetype_41_whistleblowing_definition_and_protected_disclosures_act,
+    "42_internal_reporting_mechanisms_ethics_hotlines": a26_50.archetype_42_internal_reporting_mechanisms_ethics_hotlines,
+    "43_retaliation_risks_and_occupational_detriment_safeguards": a26_50.archetype_43_retaliation_risks_and_occupational_detriment_safeguards,
+    "44_statutory_compliance_precca_and_companies_act": a26_50.archetype_44_statutory_compliance_precca_and_companies_act,
+    "45_tax_avoidance_vs_illegal_tax_evasion_distinction": a26_50.archetype_45_tax_avoidance_vs_illegal_tax_evasion_distinction,
+    "46_environmental_liability_and_industrial_pollution_ethics": a26_50.archetype_46_environmental_liability_and_industrial_pollution_ethics,
+    "47_case_study_manager_pressured_to_conceal_cash_from_sars": a26_50.archetype_47_case_study_manager_pressured_to_conceal_cash_from_sars,
+    "48_case_study_purchasing_officer_receiving_luxury_supplier_trips": a26_50.archetype_48_case_study_purchasing_officer_receiving_luxury_supplier_trips,
+    "49_case_study_warehouse_supervisor_colluding_with_drivers": a26_50.archetype_49_case_study_warehouse_supervisor_colluding_with_drivers,
+    "50_comprehensive_multi_stakeholder_ethical_dilemma_matrix": a26_50.archetype_50_comprehensive_multi_stakeholder_ethical_dilemma_matrix,
+}
+
+ARCHETYPE_KEYS: List[str] = list(ARCHETYPES.keys())
+SUBSKILLS: List[str] = ARCHETYPE_KEYS
+VALID_SUBSKILLS: List[str] = ARCHETYPE_KEYS
+AVAILABLE_SUBSKILLS: List[str] = ARCHETYPE_KEYS
+BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = ARCHETYPES
 
 
-def _rng(seed: Optional[int]) -> random.Random:
-    r = random.Random()
-    if seed is None:
-        r.seed()
-    else:
-        r.seed(int(seed))
-    return r
+def _normalize_payload(raw: Dict[str, Any], seed: int, subskill_id: str) -> Dict[str, Any]:
+    """Ensures consistent, schema-compliant keys across all consumers."""
+    payload = dict(raw)
+    p_text = payload.get("question_text") or payload.get("prompt") or ""
+    c_ans = payload.get("correct_answer") or payload.get("expected_answer") or payload.get("sample_answer") or ""
+
+    if not payload.get("worked_solution"):
+        rubric_items = [
+            f"• {item.get('criterion')} ({item.get('marks')} mark)"
+            for item in payload.get("marking_schema", [])
+            if isinstance(item, dict) and "criterion" in item
+        ]
+        rubric_str = "\n".join(rubric_items) if rubric_items else "• Correct ethical evaluation and adherence to accounting standards."
+        payload["worked_solution"] = (
+            f"### Memorandum & Worked Solution\n\n"
+            f"**Correct Evaluation:**\n{c_ans}\n\n"
+            f"**Scoring Guidelines:**\n{rubric_str}\n\n"
+            f"**Ethical Principle / Dimension:**\n{subskill_id.replace('_', ' ').title()}"
+        )
+
+    payload["id"] = payload.get("id") or f"acct10_ethics_{subskill_id}_{seed}"
+    payload["subskill_id"] = subskill_id
+    payload["subskill"] = subskill_id
+    payload["prompt"] = p_text
+    payload["question_text"] = p_text
+    payload["sample_answer"] = c_ans
+    payload["expected_answer"] = c_ans
+    payload["explanation"] = payload.get("explanation") or payload["worked_solution"]
+    payload["difficulty"] = payload.get("difficulty") or "medium"
+    payload["modality"] = "accounting"
+    payload["solution_type"] = payload.get("solution_type") or "multiple_choice"
+    payload["seed"] = seed
+    return payload
 
 
-def _make_id(prefix: str) -> str:
-    return f"{prefix}_{uuid.uuid4().hex[:12]}"
-
-
-def _make_mcq(*, prompt: str, options: List[str], correct_index: int, explanation: str, hint_trigger: Optional[str] = None) -> Dict[str, Any]:
-    return {
-        "id": _make_id("acct10_ethics_mcq"),
-        "question_type": "mcq",
-        "prompt": prompt,
-        "options": options,
-        "correct_index": int(correct_index),
-        "explanation": explanation,
-        "expected_answer_type": "mcq",
-        "marks": 2,
-        "hint_trigger": hint_trigger or explanation,
-        "guidelines": [hint_trigger or explanation],
-        "visual_aid_key": "ethics_principles",
-    }
-
-
-def _make_typed(*, prompt: str, sample_answer: str, grading_rubric: List[str]) -> Dict[str, Any]:
-    return {
-        "id": _make_id("acct10_ethics_typed"),
-        "question_type": "typed",
-        "prompt": prompt,
-        "sample_answer": sample_answer,
-        "expected_answer_type": "text",
-        "grading_rubric": grading_rubric,
-        "marks": 4,
-        "hint_trigger": f"Ensure your answer touches on: {', '.join(grading_rubric)}",
-        "guidelines": [f"Ensure your answer touches on: {', '.join(grading_rubric)}"],
-        "visual_aid_key": "ethics_principles",
-    }
-
-
-def _make_table_wordbank(
-    *,
-    prompt: str,
-    headers: List[str],
-    rows: List[List[str]],
-    word_bank: List[Dict[str, str]],
-    correct_map: Dict[str, Dict[str, str]],
-    guidelines: Optional[List[str]] = None,
+def generate_single_archetype(
+    target_subskill: str,
+    seed: int,
 ) -> Dict[str, Any]:
-    id_to_label = {str(w.get("id")): str(w.get("label")) for w in (word_bank or []) if isinstance(w, dict)}
-    clean_headers = [h for h in headers[:3] if h]
-    if len(clean_headers) < 3:
-        clean_headers = ["No.", "Description", "Ethical Term"]
-    norm_rows: List[List[str]] = []
-    flat_map: Dict[str, str] = {}
-    for r_idx, row in enumerate(rows):
-        row_cells = [str(row[0]) if len(row) > 0 else str(r_idx + 1), str(row[1]) if len(row) > 1 else "", f"{{r{r_idx}_c2}}"]
-        norm_rows.append(row_cells)
-        row_map = correct_map.get(str(r_idx), {})
-        tok_id = str(row_map.get("2") or "") if isinstance(row_map, dict) else str(row_map)
-        flat_map[f"r{r_idx}_c2"] = id_to_label.get(tok_id, tok_id)
-    bank_labels = " | ".join(f"`{w.get('label')}`" for w in (word_bank or []) if isinstance(w, dict) and w.get("label"))
-    full_prompt = f"{prompt}\n\n**Term Bank:** {bank_labels}" if bank_labels else prompt
-    return {
-        "id": _make_id("acct10_ethics_table_fill"),
-        "question_type": "table_fill",
-        "prompt": full_prompt,
-        "question_text": full_prompt,
-        "headers": clean_headers,
-        "rows": norm_rows,
-        "correct_map": flat_map,
-        "guidelines": guidelines or [],
-        "marks": len(norm_rows) * 2,
-    }
+    """Executes a single designated archetype builder with full normalization."""
+    builder = ARCHETYPES.get(target_subskill)
+    if not builder:
+        builder = ARCHETYPES[ARCHETYPE_KEYS[seed % len(ARCHETYPE_KEYS)]]
+        target_subskill = ARCHETYPE_KEYS[seed % len(ARCHETYPE_KEYS)]
+    raw = builder(seed)
+    return _normalize_payload(raw, seed, target_subskill)
 
 
 def generate_questions(
     *,
-    subskill: str = "mixed",
-    difficulty: str = "easy",
-    question_type: str = "mixed",
+    subskill: Optional[str] = None,
+    subskill_id: Optional[str] = None,
+    difficulty: str = "medium",
+    question_type: Optional[str] = None,
     count: int = 1,
     seed: Optional[int] = None,
+    **kwargs: Any,
 ) -> List[Dict[str, Any]]:
-    r = _rng(seed)
+    """Master entry point for Grade 10 Accounting Ethics questions (50-Archetype Engine)."""
+    base_seed = seed if seed is not None else random.randint(1000, 99999)
+    n = max(1, min(int(count), 50))
 
-    n = int(count) if isinstance(count, int) else 1
-    if n < 1:
-        n = 1
-    if n > 20:
-        n = 20
+    target = subskill or subskill_id or kwargs.get("archetype")
+    if target in ("mixed", "all", "concepts", "ethics", "", None):
+        target = None
 
-    subskill_norm = str(subskill or "mixed").strip().lower()
-    
-    # Generate Scenario for Context Injection
-    scenario = build_scenario(seed=seed)
-    intro = scenario["intro"]
+    results: List[Dict[str, Any]] = []
+    for i in range(n):
+        s_seed = base_seed + (i * 1007)
+        if target and target in ARCHETYPES:
+            active_sub = target
+        else:
+            active_sub = ARCHETYPE_KEYS[(base_seed + i) % len(ARCHETYPE_KEYS)]
+        q = generate_single_archetype(active_sub, s_seed)
+        results.append(q)
 
-    concepts_pool: List[Dict[str, Any]] = []
-    principles_pool: List[Dict[str, Any]] = []
-    leadership_pool: List[Dict[str, Any]] = []
-    principles_matching_pool: List[Dict[str, Any]] = []
-    terminology_matching_pool: List[Dict[str, Any]] = []
+    return results
 
-    concepts_pool.append(
-        _make_mcq(
-            prompt=f"{intro}\n\nWhat is the main purpose of {scenario['business']}'s code of ethics?",
-            options=[
-                f"To simply act as a marketing tool to increase sales for the {scenario['industry']}.",
-                "To describe acceptable behaviour and guide decisions about right and wrong.",
-                "To replace all company operational procedures.",
-                f"To guarantee {scenario['owner']} makes a profit this financial year.",
-            ],
-            correct_index=1,
-            explanation="A code of ethics states norms and beliefs and helps people know what is right/wrong in specific situations.",
-        )
-    )
 
-    concepts_pool.append(
-        _make_typed(
-            prompt=f"{intro}\n\nIn your own words, explain to {scenario['owner']} what a 'code of ethics' is and why it's necessary.",
-            sample_answer="A code of ethics is a written statement of a business's norms and beliefs that explains acceptable behaviour and guides people on what is right and wrong at work.",
-            grading_rubric=["written statement", "norms and beliefs", "acceptable behavior / right and wrong"],
-        )
-    )
+def generate(
+    subskill: Optional[str] = None,
+    subskill_id: Optional[str] = None,
+    seed: Optional[int] = None,
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Single question generation entry point."""
+    actual_seed = seed if seed is not None else random.randint(1000, 99999)
+    target = subskill or subskill_id or kwargs.get("archetype")
+    if not target or target not in ARCHETYPES:
+        target = ARCHETYPE_KEYS[actual_seed % len(ARCHETYPE_KEYS)]
+    return generate_single_archetype(target, actual_seed)
 
-    principles_pool.append(
-        _make_mcq(
-            prompt=f"{intro}\n\nWhen {scenario['owner']} makes a mistake on the financial statements, they immediately correct it and notify the stakeholders. Which principle means taking responsibility for what you say and do, and being able to justify your actions?",
-            options=["Transparency", "Accountability", "Objectivity", "Confidentiality"],
-            correct_index=1,
-            explanation="Accountability is taking responsibility and being able to justify actions.",
-        )
-    )
 
-    principles_pool.append(
-        _make_mcq(
-            prompt=f"{intro}\n\nA friend of {scenario['owner']} asks for a discount that violates company policy. Which principle describes acting without bias and not being influenced by personal feelings?",
-            options=["Objectivity", "Discipline", "Integrity", "Sustainability"],
-            correct_index=0,
-            explanation="Objectivity is the ability to act in an unbiased way and base decisions on true facts.",
-        )
-    )
+def generate_variant(
+    seed: Optional[int] = None,
+    subskill: Optional[str] = None,
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Compatibility wrapper returning a single variant payload."""
+    return generate(subskill=subskill, seed=seed, **kwargs)
 
-    leadership_pool.append(
-        _make_mcq(
-            prompt=f"{intro}\n\nGood ethical leadership from {scenario['owner']} is most visible when their employees obey because they: ",
-            options=[
-                f"fear punishment and losing their job at {scenario['business']}.",
-                f"respect what {scenario['owner']} says and does.",
-                "want to be promoted quickly to middle management.",
-                "have no other choice in the local area.",
-            ],
-            correct_index=1,
-            explanation="Good leadership is visible when followers obey out of respect for the leader's actions and words.",
-        )
-    )
 
-    leadership_pool.append(
-        _make_typed(
-            prompt=f"{intro}\n\nGive one example of how {scenario['owner']} as a manager can show 'integrity' at work.",
-            sample_answer="Example: The manager is honest and does not use their position to enrich themselves; they set a positive example and follow the same rules as everyone else.",
-            grading_rubric=["honesty / not self-enriching", "setting positive examples", "following rules"],
-        )
-    )
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of 50 subskill IDs."""
+    return list(ARCHETYPE_KEYS)
 
-    matching_items = [
-        {
-            "definition": "Can be defined as honesty, efficiency, sincerity, and upholding values and norms.",
-            "term": "Integrity",
-        },
-        {
-            "definition": "Taking responsibility for what you say and do; being able to justify your actions.",
-            "term": "Accountability",
-        },
-        {
-            "definition": "Behaviour must be such that it is clear that you have nothing to hide.",
-            "term": "Transparency",
-        },
-        {
-            "definition": "The ability to act in an unbiased way.",
-            "term": "Objectivity",
-        },
-    ]
 
-    distractors = [
-        "Discipline",
-        "Confidentiality",
-        "Fairness",
-        "Sustainability",
-        "Professional conduct",
-    ]
-
-    r.shuffle(matching_items)
-    used_distractors = r.sample(distractors, k=2)
-    terms = [m["term"] for m in matching_items] + used_distractors
-    r.shuffle(terms)
-
-    word_bank: List[Dict[str, str]] = [
-        {"id": f"t{i}", "label": t} for i, t in enumerate(terms)
-    ]
-    label_to_id = {t["label"]: t["id"] for t in word_bank}
-
-    rows = []
-    correct_map: Dict[str, Dict[str, str]] = {}
-    for i, item in enumerate(matching_items):
-        rows.append([str(i + 1), item["definition"], "", ""])
-        correct_map[str(i)] = {
-            "2": str(label_to_id[item["term"]]),
-            "3": None,
-        }
-
-    principles_matching_pool.append(
-        _make_table_wordbank(
-            prompt=f"{intro}\n\nMatching columns. Choose the correct ethical term for each definition.",
-            headers=["No.", "Definition (Column A)", "Term (Column B)", ""],
-            rows=rows,
-            word_bank=word_bank,
-            correct_map=correct_map,
-            guidelines=[
-                "Read the definition carefully.",
-                "Place one term in the 'Term (Column B)' column for each row.",
-            ],
-        )
-    )
-
-    # Activity 2 (Crossword adaptation)
-    terminology_items = [
-        {"definition": "A statement of norms and beliefs of the business, describing acceptable behaviour in the work place.", "term": "Code of ethics"},
-        {"definition": "The quality of being reasonable and just.", "term": "Fairness"},
-        {"definition": "Honesty, efficiency, sincerity, and upholding values and norms.", "term": "Integrity"},
-        {"definition": "A position or state of being in control of a group of people or an organisation.", "term": "Leadership"},
-        {"definition": "Information should not be leaked to people outside the business.", "term": "Confidentiality"},
-        {"definition": "Showing respect towards the environment and the use of resources over the long term.", "term": "Sustainability"},
-    ]
-    term_distractors = ["Discipline", "Accountability", "Objectivity", "Due care"]
-    r.shuffle(terminology_items)
-    used_term_distractors = r.sample(term_distractors, k=2)
-    terminology_terms = [m["term"] for m in terminology_items] + used_term_distractors
-    r.shuffle(terminology_terms)
-
-    term_word_bank: List[Dict[str, str]] = [
-        {"id": f"t2_{i}", "label": t} for i, t in enumerate(terminology_terms)
-    ]
-    term_label_to_id = {t["label"]: t["id"] for t in term_word_bank}
-
-    term_rows = []
-    term_correct_map: Dict[str, Dict[str, str]] = {}
-    for i, item in enumerate(terminology_items):
-        term_rows.append([str(i + 1), item["definition"], "", ""])
-        term_correct_map[str(i)] = {
-            "2": str(term_label_to_id[item["term"]]),
-            "3": None,
-        }
-
-    terminology_matching_pool.append(
-        _make_table_wordbank(
-            prompt=f"{intro}\n\nEthics Terminology. Choose the correct ethical term for each definition below.",
-            headers=["No.", "Definition", "Term", ""],
-            rows=term_rows,
-            word_bank=term_word_bank,
-            correct_map=term_correct_map,
-            guidelines=[
-                "Read the definition carefully.",
-                "Place one term in the 'Term' column for each row.",
-            ],
-        )
-    )
-
-    concepts_pool = [{**q, "subskill": "code_of_ethics_concepts"} for q in concepts_pool if q.get("question_type") != "typed"]
-    principles_pool = [{**q, "subskill": "ethical_principles_application"} for q in principles_pool if q.get("question_type") != "typed"]
-    leadership_pool = [{**q, "subskill": "ethical_leadership_and_integrity"} for q in leadership_pool if q.get("question_type") != "typed"]
-    principles_matching_pool = [{**q, "subskill": "ethical_principles_matching"} for q in principles_matching_pool]
-    terminology_matching_pool = [{**q, "subskill": "ethics_terminology_matching"} for q in terminology_matching_pool]
-
-    all_pools = {
-        "concepts": concepts_pool,
-        "code_of_ethics": concepts_pool,
-        "code_of_ethics_concepts": concepts_pool,
-        "principles": principles_pool,
-        "ethical_principles_application": principles_pool,
-        "leadership": leadership_pool,
-        "ethical_leadership_and_integrity": leadership_pool,
-        "principles_matching": principles_matching_pool,
-        "ethical_principles_matching": principles_matching_pool,
-        "terminology_matching": terminology_matching_pool,
-        "ethics_terminology_matching": terminology_matching_pool,
-        "mixed": concepts_pool + principles_pool + leadership_pool + principles_matching_pool + terminology_matching_pool,
-        "ethics": concepts_pool + principles_pool + leadership_pool + principles_matching_pool + terminology_matching_pool,
+def get_topic_archetypes() -> Dict[str, Any]:
+    """Returns archetype inventory for registry discovery."""
+    return {
+        "topic": "Ethics",
+        "grade": "10",
+        "subject": "Accounting",
+        "archetypes": list(ARCHETYPE_KEYS),
+        "count": len(ARCHETYPE_KEYS),
     }
 
-    sub_pools = [p for p in (concepts_pool, principles_pool, leadership_pool, principles_matching_pool, terminology_matching_pool) if p]
-    if subskill_norm in ("mixed", "ethics", "all", "") and sub_pools:
-        questions: List[Dict[str, Any]] = []
-        for _ in range(n):
-            chosen_pool = r.choice(sub_pools)
-            questions.append(r.choice(chosen_pool))
-        return questions
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['15_boundaries_of_confidentiality_subpoenas_vs_whistleblowing', '16_professional_behaviour_and_reputation_preservation', '20_ethical_dilemma_resolution_framework_four_stages', '25_king_iv_corporate_governance_ethical_culture'])
+_AUTO1_DOMAIN = 'Accounting'
+_AUTO1_ENTROPY_WIRED = True
 
-    pool = all_pools.get(subskill_norm, all_pools["mixed"])
-    if not pool:
-        pool = all_pools["mixed"]
-
-    questions = []
-    for _ in range(n):
-        questions.append(r.choice(pool))
-
-    return questions
-
-
-SUBSKILLS = [
-    "code_of_ethics_concepts",
-    "ethical_principles_application",
-    "ethical_leadership_and_integrity",
-    "ethical_principles_matching",
-    "ethics_terminology_matching",
-]
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_questions = _auto1_wrap_gen(generate_questions)

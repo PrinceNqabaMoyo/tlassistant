@@ -269,7 +269,7 @@ def arch_01_trade_union_definition_and_core_purpose(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Think about why employees band together in an organisation.",
             "tier_2": "A trade union protects and advances workers' rights, pay, and conditions.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["confusing_trade_union_with_employer_association"],
     )
@@ -302,7 +302,7 @@ def arch_02_union_membership_voluntary_dues_and_strength(rng: random.Random) -> 
         hints={
             "tier_1": "How does a union afford lawyers, offices, and organisers without relying on employers?",
             "tier_2": "Member subscriptions fund union operations, training, and legal support.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["assuming_union_dues_are_taxes"],
     )
@@ -358,7 +358,7 @@ def arch_03_major_sa_trade_unions_and_sectors_matching_table(rng: random.Random)
         hints={
             "tier_1": "Use the capital initials of the full union name given in column 2.",
             "tier_2": "Examples include SADTU (teachers), NUM (mineworkers), FAWU (food), DENOSA (nursing).",
-            "tier_3": sample,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Row {i+1}: {chosen[i][0]}", "marks": 1, "editable": True}
@@ -395,7 +395,7 @@ def arch_04_cosatu_and_sa_union_federations(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "The 'C' stands for Congress, and a federation groups multiple individual unions.",
             "tier_2": "COSATU = Congress of South African Trade Unions, uniting affiliate unions nationally.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["confusing_cosatu_name_or_role"],
     )
@@ -449,7 +449,7 @@ def arch_05_four_worker_categories_classification_table(rng: random.Random) -> D
         hints={
             "tier_1": "Separate office staff (white-collar), factory/mine manual staff (blue-collar), certified artisans (tradesmen), and unskilled helpers (general).",
             "tier_2": "Use exact names: General workers, Tradesmen, Blue-collar workers, White-collar workers.",
-            "tier_3": sample,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Categorises '{chosen[i][0][:32]}...' as {chosen[i][1]}", "marks": 1, "editable": True}
@@ -486,7 +486,7 @@ def arch_06_general_workers_vs_skilled_tradesmen_distinction(rng: random.Random)
         hints={
             "tier_1": "Focus on formal apprenticeship, trade certificates, and specialised craft skills.",
             "tier_2": "Tradesmen are certified skilled artisans; general workers perform unskilled or semi-skilled tasks.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["confusing_general_workers_with_certified_tradesmen"],
     )
@@ -519,7 +519,7 @@ def arch_07_blue_collar_vs_white_collar_workers(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Contrast factory/manual labour with office/professional roles.",
             "tier_2": "Give one defining work environment for each group plus one clear job example.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Defines blue-collar as manual/industrial labour", "marks": 1, "editable": True},
@@ -558,7 +558,7 @@ def arch_08_early_sa_labour_history_1922_to_1946(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Why would miners risk confrontation during the 1920s–1940s?",
             "tier_2": "Focus on hazardous underground work, low wages, and job/pay cuts.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["ignoring_economic_causes_of_early_sa_strikes"],
     )
@@ -591,7 +591,7 @@ def arch_09_apartheid_labour_restrictions_migrant_labour_impact(rng: random.Rand
         hints={
             "tier_1": "Consider union recognition and movement/job restrictions (pass laws & job reservation).",
             "tier_2": "Mention (1) lack of legal union/strike recognition and (2) migrant pass controls or racial job reservation.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Unrecognised black unions / illegal strike prohibition", "marks": 2, "editable": True},
@@ -627,7 +627,7 @@ def arch_10_eighties_union_mobilisation_stay_aways_and_cosatu(rng: random.Random
         hints={
             "tier_1": "Think about why workplace grievances connected to national political exclusion in the 1980s.",
             "tier_2": "Unions became a democratic voice against both unfair labour treatment and apartheid laws.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["separating_1980s_union_history_from_political_rights"],
     )
@@ -659,7 +659,7 @@ def arch_11_post_1994_labour_law_transformation(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "What changed after 1994 regarding equality and union rights?",
             "tier_2": "Mention ending racial discrimination plus legal protection under the Constitution/LRA/BCEA.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Equal rights / end of racial job reservation", "marks": 2, "editable": True},
@@ -695,7 +695,7 @@ def arch_12_primary_sector_mining_farm_worker_exploitation(rng: random.Random) -
         hints={
             "tier_1": "Think about the physical risks and living dependence in mines and remote farms.",
             "tier_2": "Hazardous conditions, low pay, and isolated/employer housing increased vulnerability.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["misunderstanding_primary_sector_working_conditions"],
     )
@@ -727,7 +727,7 @@ def arch_13_constitution_section_23_labour_rights(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Section 23 is the supreme constitutional clause protecting workers and unions.",
             "tier_2": "Look for fair labour practices, union membership, bargaining, and lawful strikes.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["confusing_section_23_with_company_policy"],
     )
@@ -738,7 +738,7 @@ def arch_14_freedom_of_association_and_closed_shop_limits(rng: random.Random) ->
     worker = rng.choice(NAMES)
     prompt = (
         f"At **{sc['business']}** in **{sc['area']}**, **{worker}** chooses NOT to join the local trade union, while colleagues try to pressure **{worker}**.\n\n"
-        "1. What constitutional principle protects **{worker}**'s choice to join or not join a union?\n"
+        f"1. What constitutional principle protects **{worker}**'s choice to join or not join a union?\n"
         "2. State **one** duty trade unions have toward non-members during recruitment drives."
     )
     expected = (
@@ -762,7 +762,7 @@ def arch_14_freedom_of_association_and_closed_shop_limits(rng: random.Random) ->
         hints={
             "tier_1": "Joining a union must be voluntary, not forced.",
             "tier_2": "Name Freedom of Association and state that coercion/intimidation is forbidden.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Freedom of association", "marks": 1, "editable": True},
@@ -798,7 +798,7 @@ def arch_15_labour_relations_act_lra_objectives(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "The LRA balances economic growth with fair worker rights and dispute resolution.",
             "tier_2": "Look for social justice, workplace democracy, and structured dispute resolution.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["confusing_lra_with_tax_or_price_regulation"],
     )
@@ -830,7 +830,7 @@ def arch_16_international_labour_organisation_ilo_alignment(rng: random.Random) 
         hints={
             "tier_1": "What global body safeguards workers' human rights and decent work standards?",
             "tier_2": "ILO champions decent work, no child/forced labour, and freedom of association.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["confusing_ilo_with_trade_tariffs"],
     )
@@ -892,7 +892,7 @@ def arch_17_roles_vs_responsibilities_classification_table(rng: random.Random) -
         hints={
             "tier_1": "A Role is what a union does to empower members; a Responsibility is a duty to act lawfully and fairly.",
             "tier_2": "Write exact labels: Role or Responsibility.",
-            "tier_3": sample,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Categorises '{selected[i][0][:30]}...' as {selected[i][1]}", "marks": 2, "editable": True}
@@ -931,7 +931,7 @@ def arch_18_collective_bargaining_purpose_and_process(rng: random.Random) -> Dic
         hints={
             "tier_1": "Compare one worker negotiating alone with many workers speaking through one union team.",
             "tier_2": "Collective bargaining = group negotiations between union and employer; gives stronger unity & fair standards.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Defines union-employer group negotiation over wages/conditions", "marks": 2, "editable": True},
@@ -968,7 +968,7 @@ def arch_19_union_lobbying_government_on_labour_policy(rng: random.Random) -> Di
         hints={
             "tier_1": "Lobbying goes beyond one company to influence lawmakers.",
             "tier_2": "Unions persuade government to enact worker-friendly legislation and social protections.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["limiting_union_role_strictly_to_one_factory"],
     )
@@ -1002,7 +1002,7 @@ def arch_20_worker_education_training_and_legal_representation(rng: random.Rando
         hints={
             "tier_1": "Unions do more than negotiate pay — think of training and legal aid.",
             "tier_2": "Mention (1) education/skills training and (2) legal representation at hearings/CCMA.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Education / skills training / rights awareness", "marks": 2, "editable": True},
@@ -1017,7 +1017,7 @@ def arch_21_shop_steward_workplace_representation_role(rng: random.Random) -> Di
     name = rng.choice(NAMES)
     prompt = (
         f"Workers at **{sc['business']}** in **{sc['area']}** elect fellow employee **{name}** as their **shop steward**.\n\n"
-        "What is **{name}**'s main duty as a shop steward on the factory or office floor?"
+        f"What is **{name}**'s main duty as a shop steward on the factory or office floor?"
     )
     correct = "To represent co-workers in day-to-day grievances, monitor compliance with labour agreements, and accompany members in disciplinary inquiries."
     distractors = [
@@ -1039,7 +1039,7 @@ def arch_21_shop_steward_workplace_representation_role(rng: random.Random) -> Di
         hints={
             "tier_1": "A shop steward works on-site alongside fellow union members.",
             "tier_2": "Shop stewards handle day-to-day grievances, safety monitoring, and disciplinary representation.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["confusing_shop_steward_with_company_manager"],
     )
@@ -1072,7 +1072,7 @@ def arch_22_bargaining_councils_sector_wide_agreements(rng: random.Random) -> Di
         hints={
             "tier_1": "Think of negotiations covering an entire sector rather than just one company.",
             "tier_2": "Bargaining Councils create industry-wide agreements on wages and prevent unfair undercutting.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["confusing_bargaining_council_with_ccma_court"],
     )
@@ -1106,7 +1106,7 @@ def arch_23_workplace_forums_joint_decision_making(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Workplace forums (>100 employees) focus on cooperation and operational efficiency rather than wages.",
             "tier_2": "State cooperative consultation + two non-wage topics like new tech, restructuring, or training.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Promotes worker participation / cooperative efficiency on non-wage issues", "marks": 2, "editable": True},
@@ -1122,7 +1122,7 @@ def arch_24_ccma_and_lra_dispute_escalation_diagram(rng: random.Random) -> Dict[
     notice_hrs = 48
     conciliation_days = 30
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" width="100%">'
         '<rect x="0" y="0" width="680" height="220" fill="#f8fafc" rx="10"/>'
         f'<text x="340" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">LRA Dispute Resolution Path: {_esc(sc["business"])} &amp; {union_short}</text>'
         '<rect x="18" y="65" width="142" height="82" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>'
@@ -1176,7 +1176,7 @@ def arch_24_ccma_and_lra_dispute_escalation_diagram(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Read Boxes 2 and 3 between Deadlock and Protected action in the flowchart.",
             "tier_2": "Include CCMA conciliation (30 days), Certificate of Non-Resolution, and 48h written notice.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "CCMA conciliation (30 days)", "marks": 2, "editable": True},
@@ -1214,7 +1214,7 @@ def arch_25_protected_vs_unprotected_strike_requirements(rng: random.Random) -> 
         hints={
             "tier_1": "Check the legal procedural prerequisites set by the LRA before striking.",
             "tier_2": "Protected strikes require CCMA referral, non-resolution certificate, and 48h written notice.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["believing_all_worker_walkouts_are_automatically_protected"],
     )

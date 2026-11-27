@@ -160,7 +160,7 @@ def _receipt_svg(
     )
 
 
-def _crr_slip_svg(biz_name: str, doc_no: str, date_str: str, items: List[Tuple[str, int]]) -> str:
+def _crr_slip_svg(biz_name: str, doc_no: str, date_str: str, items: List[Tuple[str, int]], hide_total: bool = False) -> str:
     """Context SVG rendering a Cash Register Roll (till slip) with itemized service fees."""
     total = sum(a for _, a in items)
     rows_svg = []
@@ -181,7 +181,7 @@ def _crr_slip_svg(biz_name: str, doc_no: str, date_str: str, items: List[Tuple[s
         + "".join(rows_svg)
         + f'<line x1="30" y1="{y}" x2="410" y2="{y}" stroke="#0f172a" stroke-width="1.5"/>'
         + f'<text x="40" y="{y + 24}" font-size="13" font-weight="bold" fill="#0f172a">DAILY TILL TOTAL</text>'
-        + f'<text x="400" y="{y + 24}" font-size="13" font-weight="bold" text-anchor="end" fill="#047857">{_fmt_r(total)}</text>'
+        + f'<text x="400" y="{y + 24}" font-size="13" font-weight="bold" text-anchor="end" fill="#047857">{"?" if hide_total else _fmt_r(total)}</text>'
         + '</svg>'
     )
 
@@ -592,7 +592,7 @@ def build_02_crj_heading_three_required_elements(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Every CRJ heading states who owns the book, which period it covers, and its sequence code.",
             "tier_2": "Combine the journal title with the business name, then state the month/year and CRJ number.",
-            "tier_3": f"Use 'Cash Receipts Journal of {ctx['biz_name']}', '{ctx['month_full']}', and 'CRJ{j_num}'.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=mps,
         misconception_tags=["missing_journal_heading_elements", "missing_crj_number"],
@@ -629,7 +629,7 @@ def build_03_crj_journal_number_sequence_and_trading_month(rng: random.Random) -
         hints={
             "tier_1": "Ask yourself which journal number is used in the very first month a business opens.",
             "tier_2": f"CRJ1 marks month 1 of operations; CRJ{j_num} is month {j_num} of operations.",
-            "tier_3": f"Since CRJ{j_num} is after CRJ1, the {_fmt_r(cap_amt)} deposit increases existing Capital rather than starting the business from zero.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["crj_sequence_misread", "startup_vs_additional_capital_confusion"],
     )
@@ -762,7 +762,7 @@ def build_06_crj_source_doc_cash_register_roll_services(rng: random.Random) -> D
         hints={
             "tier_1": "Walk-in till customers are rung up on a cash register rather than issued individual handwritten receipts.",
             "tier_2": "Sum all three till amounts on the roll to get one daily service income figure.",
-            "tier_3": f"Record Doc No 'CRR' and add {_fmt_r(a1)} + {_fmt_r(a2)} + {_fmt_r(a3)} = {_fmt_r(total)}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["crr_vs_receipt_confusion", "separate_till_slip_posting"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -845,8 +845,8 @@ def build_08_crj_doc_no_abbreviation_conventions(rng: random.Random) -> Dict[str
         explanation=expl,
         hints={
             "tier_1": "Match the abbreviation to the initials of the source document.",
-            "tier_2": "R# = Receipt, CRR = Cash Register Roll, BS = Bank Statement.",
-            "tier_3": "Select the code whose letters match the transaction description above.",
+            "tier_2": "Expand the initials of Receipt, Cash Register Roll, and Bank Statement to match the document code.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["doc_code_abbreviation_error"],
     )
@@ -963,7 +963,7 @@ def build_11_crj_analysis_of_receipts_purpose_cash_till(rng: random.Random) -> D
         hints={
             "tier_1": "Think about whether you walk to the bank five times a day or make one combined deposit at closing time.",
             "tier_2": "Analysis of Receipts tracks money inside the till before banking; Bank shows the single daily deposit.",
-            "tier_3": f"One combined deposit of {_fmt_r(r1 + r2)} matches the single duplicate deposit slip stamped by the bank.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["analysis_of_receipts_posted_to_gl"],
     )
@@ -995,7 +995,7 @@ def build_12_crj_single_cash_service_receipt_row(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Cash received at the till passes through Analysis of Receipts, then Bank, then Current Income.",
             "tier_2": "Use 'Services rendered' in Details and keep all Sundry columns empty.",
-            "tier_3": f"Enter {amt} in Analysis of Receipts, Bank, and Current Income.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["crr_sundry_confusion", "missing_analysis_entry"],
     )
@@ -1032,7 +1032,7 @@ def build_13_crj_single_owner_capital_cash_vs_direct_deposit(rng: random.Random)
         hints={
             "tier_1": "Ask: did this money ever sit inside the business cash register till?",
             "tier_2": "Because it went directly into the bank, skip Analysis of Receipts and classify it under Sundry Accounts.",
-            "tier_3": f"Leave Analysis of Receipts and Current Income blank; put {amt} in Bank and Sundry Amount ('Capital').",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["direct_deposit_in_analysis", "capital_in_current_income"],
     )
@@ -1072,7 +1072,7 @@ def build_14_crj_direct_eft_deposit_analysis_rule(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Analysis of Receipts tracks physical cash/till receipts waiting to be banked.",
             "tier_2": "Since an EFT lands straight in the bank, it never waits in the till.",
-            "tier_3": f"Skip Analysis of Receipts; record {_fmt_r(amt)} directly in Bank and Sundry Amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["eft_recorded_in_analysis_of_receipts"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -1114,7 +1114,7 @@ def build_15_crj_same_day_two_receipts_banking_rule(rng: random.Random) -> Dict[
         hints={
             "tier_1": "When two physical cash receipts happen on the same day, the business makes ONE deposit at closing time.",
             "tier_2": "Record each receipt in Analysis of Receipts, keep Bank blank on Row 1, and sum both into Bank on Row 2.",
-            "tier_3": f"Row 2 Bank = {_fmt_r(rent_amt)} + {_fmt_r(svc_amt)} = {_fmt_r(bank_sum)}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["same_day_banked_separately", "forgot_combined_deposit"],
     )
@@ -1133,6 +1133,7 @@ def build_16_crj_same_day_three_receipts_combined_deposit(rng: random.Random) ->
         f"Day {day} Till",
         f"{day} {ctx['month_short']}",
         [(f"Receipt R11 ({ctx['tenant']})", r1), ("Receipt R12 (Donation)", r2), (f"CRR ({ctx['svc_desc']})", r3)],
+        hide_total=True,
     )
     prompt = (
         f"Inspect the till summary card below for {ctx['biz_name']} on {day} {ctx['month_short']}: "
@@ -1157,7 +1158,7 @@ def build_16_crj_same_day_three_receipts_combined_deposit(rng: random.Random) ->
         hints={
             "tier_1": "Only group cash amounts received in the till on THAT exact day.",
             "tier_2": f"Ignore the earlier EFT on Day {int(day) - 2:02d}; sum the three receipts from Day {day}.",
-            "tier_3": f"Compute {_fmt_r(r1)} + {_fmt_r(r2)} + {_fmt_r(r3)}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Sums only Day {day} cash receipts ({_fmt_r(r1)} + {_fmt_r(r2)} + {_fmt_r(r3)})", "marks": 2, "editable": True},
@@ -1202,7 +1203,7 @@ def build_17_crj_multi_day_separate_banking_comparison(rng: random.Random) -> Di
         hints={
             "tier_1": "Check the Day column carefully before combining deposits!",
             "tier_2": "Different days mean two separate trips to the bank, so each row populates Bank independently.",
-            "tier_3": f"Row 1 Bank = {a1}; Row 2 Bank = {a2}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["different_days_wrongly_summed"],
     )
@@ -1254,7 +1255,7 @@ def build_18_crj_current_income_vs_sundry_classification(rng: random.Random) -> 
         hints={
             "tier_1": "Only core day-to-day service revenue goes into Current Income.",
             "tier_2": "Capital, Rent income, and Bank Loans are infrequent/non-service receipts handled in Sundry Accounts.",
-            "tier_3": f"Match Rent -> Rent income, Owner investment -> Capital, Loan -> Loan: {ctx['bank_name']}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=mps,
         misconception_tags=["rent_income_in_current_income", "loan_misclassified_as_income"],
@@ -1287,7 +1288,7 @@ def build_19_crj_sundry_capital_contribution_entry(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Direct bank transfer -> skip Analysis of Receipts.",
             "tier_2": "Capital is an Owner's Equity account recorded in Sundry Accounts.",
-            "tier_3": f"Enter {amt} in Bank and Sundry Amount, and write 'Capital' in Sundry Details.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["capital_in_analysis", "capital_in_current_income"],
     )
@@ -1322,7 +1323,7 @@ def build_20_crj_sundry_bank_loan_receipt_entry(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "A loan is money deposited by the bank directly — never in the cash till, and never earned service income.",
             "tier_2": "Leave Analysis of Receipts and Current Income empty; record in Bank and Sundry.",
-            "tier_3": f"Details = {ctx['bank_name']}; Bank = {amt}; Sundry Amount = {amt}; Sundry Details = {loan_acct}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["loan_treated_as_current_income"],
     )
@@ -1356,7 +1357,7 @@ def build_21_crj_sundry_rent_income_tenant_entry(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Cash paid at the premises goes into Analysis of Receipts first; rent goes into Sundry Accounts.",
             "tier_2": "Write the tenant's name in Details and 'Rent income' in Sundry Details.",
-            "tier_3": f"Enter {amt_str} in Analysis of Receipts, Bank, and Sundry Amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["rent_income_in_current_income", "cash_receipt_skipped_analysis"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -1389,7 +1390,7 @@ def build_22_crj_sundry_interest_received_on_current_account(rng: random.Random)
         hints={
             "tier_1": "Interest comes straight from the Bank Statement (BS) into your bank balance.",
             "tier_2": "Skip Analysis of Receipts; leave Current Income empty.",
-            "tier_3": f"Details = {ctx['bank_name']}; Bank = {amt_str}; Sundry Amount = {amt_str}; Sundry Details = Interest income.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["interest_entered_in_analysis", "interest_in_current_income"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -1424,7 +1425,7 @@ def build_23_crj_sundry_commission_or_donation_receipt(rng: random.Random) -> Di
         hints={
             "tier_1": "EFT inflows bypass the cash till, and non-service income goes to Sundry Accounts.",
             "tier_2": "Enter the payer in Details and the exact miscellaneous income account in Sundry Details.",
-            "tier_3": f"Enter {amt} in Bank and Sundry Amount with '{acct}' in Sundry Details.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["misc_income_in_current_income"],
     )

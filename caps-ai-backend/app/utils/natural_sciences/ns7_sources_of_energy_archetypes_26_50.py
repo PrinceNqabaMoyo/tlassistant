@@ -52,7 +52,7 @@ def arch_26_solar_energy_photovoltaic_conversion(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Recall what 'photo' and 'voltaic' mean.",
             "tier_2": "'Photo' relates to light; 'voltaic' relates to electricity (voltage).",
-            "tier_3": "Radiant light energy is converted directly into electrical energy.",
+            "tier_3": 'Execute the full calculation or structured reasoning for solar energy photovoltaic conversion, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["solar_panels_boil_water_internally", "pv_panels_need_heat_not_light"],
     }
@@ -145,7 +145,7 @@ def arch_28_solar_potential_northern_cape(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "What is the weather like in the Northern Cape and Karoo?",
             "tier_2": "Lots of sunshine, few clouds, and high solar radiation.",
-            "tier_3": "Choose the option mentioning high solar irradiance and cloudless sunshine.",
+            "tier_3": 'Execute the full calculation or structured reasoning for solar potential northern cape, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["all_regions_have_identical_solar_potential", "solar_parks_need_rain"],
     }
@@ -239,7 +239,7 @@ def arch_30_wind_energy_geographic_location_coastal(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Where in South Africa is it famously windy?",
             "tier_2": "Coastal provinces like Eastern and Western Cape have strong, steady ocean winds.",
-            "tier_3": "Choose the option explaining strong, consistent coastal wind regimes.",
+            "tier_3": 'Execute the full calculation or structured reasoning for wind energy geographic location coastal, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["wind_turbines_work_anywhere_equally", "wind_is_stronger_in_caves"],
     }
@@ -286,7 +286,7 @@ def arch_31_wind_energy_advantages_and_disadvantages(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Recall: wind is clean and renewable, but what happens when the wind stops blowing?",
             "tier_2": "Wind produces no greenhouse emissions, but its supply is intermittent.",
-            "tier_3": f"Advantage: {pro} | Disadvantage: {con}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for wind energy advantages and disadvantages, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["wind_turbines_emit_radiation", "wind_power_has_zero_drawbacks"],
     }
@@ -472,7 +472,7 @@ def arch_35_hydropower_advantages_and_limitations(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Is South Africa a wet or water-scarce country?",
             "tier_2": "SA is water-stressed with limited perennial rivers, so hydro cannot power the whole country.",
-            "tier_3": f"Advantage: {benefit} | Limitation: {limitation}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for hydropower advantages and limitations, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["south_africa_has_unlimited_hydro_potential", "hydro_dam_produces_co2"],
     }
@@ -540,7 +540,7 @@ def arch_37_biogas_anaerobic_digester_process(rng: random.Random) -> Dict[str, A
     )
     correct = (
         "They break down complex organic compounds in an oxygen-free environment, "
-        "releasing a combustible gas mixture rich in methane (\\(\\text{{CH}}_4\\))."
+        "releasing a combustible gas mixture rich in methane (\\(\\text{CH}_4\\))."
     )
     distractors = [
         "They set the manure on fire underwater using microscopic spark plugs.",
@@ -713,7 +713,7 @@ def arch_40_wood_as_energy_source_sustainability(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Look at whether trees are being replaced faster or slower than they are cut down.",
             "tier_2": "Regrowth keeps it renewable; deforestation makes it non-renewable.",
-            "tier_3": f"Identify {verdict}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for wood as energy source sustainability, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["wood_is_always_renewable_regardless_of_deforestation"],
     }
@@ -722,7 +722,7 @@ def arch_40_wood_as_energy_source_sustainability(rng: random.Random) -> Dict[str
 # 41. Indoor air pollution wood coal braziers
 def arch_41_indoor_air_pollution_wood_coal_braziers(rng: random.Random) -> Dict[str, Any]:
     appliances = [
-        ("an unventilated coal brazier (imbawula)", "carbon monoxide (\\(\\text{{CO}}\\)) and fine particulate soot", "severe respiratory illness and fatal poisoning"),
+        ("an unventilated coal brazier (imbawula)", "carbon monoxide (\\(\\text{CO}\\)) and fine particulate soot", "severe respiratory illness and fatal poisoning"),
         ("an indoor open wood fire inside a closed room during cold winter nights", "toxic smoke containing carbon monoxide and particulates", "asphyxiation and chronic lung damage"),
     ]
     app, pollutants, hazard = rng.choice(appliances)
@@ -769,8 +769,8 @@ def arch_41_indoor_air_pollution_wood_coal_braziers(rng: random.Random) -> Dict[
 # 42. Acid rain causes coal combustion
 def arch_42_acid_rain_causes_coal_combustion(rng: random.Random) -> Dict[str, Any]:
     gases = [
-        ("sulfur impurities inside coal", "sulfur dioxide (\\(\\text{{SO}}_2\\))", "dilute sulfuric acid (\\(\\text{{H}}_2\\text{{SO}}_4\\))"),
-        ("high combustion temperatures in coal boilers", "nitrogen oxides (\\(\\text{{NO}}_x\\))", "dilute nitric acid (\\(\\text{{HNO}}_3\\))"),
+        ("sulfur impurities inside coal", "sulfur dioxide (\\(\\text{SO}_2\\))", "dilute sulfuric acid (\\(\\text{H}_2\\text{SO}_4\\))"),
+        ("high combustion temperatures in coal boilers", "nitrogen oxides (\\(\\text{NO}_x\\))", "dilute nitric acid (\\(\\text{HNO}_3\\))"),
     ]
     origin, gas, acid = rng.choice(gases)
     prompt = (
@@ -856,7 +856,7 @@ def arch_43_acid_rain_impact_environment_materials(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Recall how acid affects aquatic life, limestone rocks, and metals.",
             "tier_2": "Acids dissolve calcium carbonate (stone) and make water toxic to aquatic organisms.",
-            "tier_3": f"Identify the option describing how it {damage}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for acid rain impact environment materials, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["acid_rain_only_harms_plants", "acid_rain_does_not_affect_metals"],
     }
@@ -907,7 +907,7 @@ def arch_44_energy_source_comparison_table_cost_reliability(rng: random.Random) 
         "hints": {
             "tier_1": "Consider both reliability (when does it work?) and environmental impact.",
             "tier_2": "Look at the summary that balances both points accurately.",
-            "tier_3": f"The correct summary is: {summary}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for energy source comparison table cost reliability, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["a_single_perfect_energy_source_exists", "all_renewables_are_dispatchable"],
     }
@@ -954,7 +954,7 @@ def arch_45_baseload_vs_intermittent_power_grid(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Consider what 'base' or 'intermittent' suggests in regular English.",
             "tier_2": "Baseload is the constant foundation; intermittent means variable/on-and-off.",
-            "tier_3": f"{defn}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for baseload vs intermittent power grid, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["grid_can_run_without_baseload_or_storage", "solar_panels_generate_baseload_at_night"],
     }
@@ -1055,7 +1055,7 @@ def arch_47_renewable_energy_myths_and_facts(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "Consider modern solutions like battery energy storage systems (BESS).",
             "tier_2": "Look for the factual statement backed by engineering reality.",
-            "tier_3": f"{fact}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for renewable energy myths and facts, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["renewables_cannot_support_modern_grids", "energy_payback_myth"],
     }
@@ -1102,7 +1102,7 @@ def arch_48_misconception_clean_infinite_vs_renewable(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Can a fuel be zero-emission but still have a finite supply?",
             "tier_2": "Uranium emits no carbon dioxide, but mineral ore reserves are finite.",
-            "tier_3": f"It {distinction}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for misconception clean infinite vs renewable, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["clean_energy_always_equals_renewable", "nuclear_is_renewable"],
     }
@@ -1200,7 +1200,7 @@ def arch_50_sources_of_energy_comprehensive_diagnostic(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Identify what is being replaced (fossil fuels) and what replaces it (renewables).",
             "tier_2": "Look for the option showing the shift from non-renewable to renewable.",
-            "tier_3": f"Shift: {classification_shift}. Primary Outcome: {outcome}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for sources of energy comprehensive diagnostic, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["energy_transitions_have_no_benefits", "all_energy_resources_are_equivalent"],
     }

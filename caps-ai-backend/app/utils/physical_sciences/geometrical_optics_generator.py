@@ -6,7 +6,7 @@ Complies strictly with the 6-Pillar Generator Contract:
 - Multi-grade vertical strand (Gr8 NS, Gr11 PS)
 - 50 semantic subskills with 0 shims
 - Seed-deterministic via random.Random(seed)
-- South African comma decimal convention ({{,}})
+- South African comma decimal convention ({,})
 - Zero curriculum trademarks (CAPS/IEB/DBE/NSC)
 - Valid DiagramRenderer inline_svg specifications with dynamic seed variation
 - Teacher-editable marking schema with [M] and [A] marks
@@ -158,3 +158,74 @@ def generate(
         questions.append(q)
 
     return questions
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['15_tir_in_45_degree_right_angle_prisms_periscope', '16_tir_in_porro_prisms_binoculars', '19_dispersion_of_white_light_prism_refractive_index_vs_wavelength', '20_atmospheric_refraction_mirages_and_delayed_sunset', '21_diamond_brilliance_critical_angle_cut_geometry', '23_multi_layer_parallel_refraction_air_water_glass', '27_thin_diverging_lens_virtual_focus_and_ray_diagram', '32_compound_microscope_or_refracting_telescope_principles', '33_wavefront_definition_and_ray_perpendicularity', '35_huygens_principle_statement_and_secondary_wavelets', '37_huygens_construction_proving_snells_law_of_refraction', '38_diffraction_definition_and_wave_nature_evidence', '39_diffraction_qualitative_aperture_size_vs_wavelength_ratio', '40_single_slit_diffraction_pattern_central_broad_maximum', '43_single_slit_effect_of_decreasing_increasing_slit_width', '44_single_slit_effect_of_changing_wavelength_red_vs_blue_light', '45_single_slit_white_light_diffraction_colored_fringes', '46_single_slit_intensity_distribution_profile_analysis', '48_sound_diffraction_around_corners_vs_light_diffraction', '49_capstone_optics_wavefront_synthesis_multi_tier', '50_wavefronts_diffraction_diagnostic_misconception_autopsy_part2'])
+_AUTO1_DOMAIN = 'Physical Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_question = _auto2_wrap_pedagogy(generate_question)

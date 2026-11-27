@@ -501,8 +501,89 @@ export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathema
     }
   }
 
-  // Dynamic synthesis from canonical_solution.steps or worked_solution lines
+  // Dynamic synthesis from canonical_solution.steps, table_data, or worked_solution lines
   const dSpec = question.diagram_spec || question.diagram || question.graph || question.function_graph || null;
+
+  // 1. 2D Table / Ledger Synthesizer (Tier B)
+  const tableData = question.table_data || question.tables || question.rows || null;
+  if (tableData && (typeof tableData === 'object' || Array.isArray(tableData))) {
+    const rows = Array.isArray(tableData) ? tableData : (tableData.rows || tableData.data || []);
+    const headers = Array.isArray(tableData?.headers) ? tableData.headers : [];
+    
+    const requiredCells = [];
+    rows.forEach((r, rIdx) => {
+      const cells = Array.isArray(r) ? r : (r.cells || Object.values(r));
+      cells.forEach((c, cIdx) => {
+        if (typeof c === 'object' && c !== null) {
+          if (c.status === 'required' || c.required || c.is_input) {
+            requiredCells.push({
+              rIdx,
+              cIdx,
+              val: c.expected || c.value || c.val || '',
+              label: c.label || headers[cIdx] || `Row ${rIdx + 1}, Col ${cIdx + 1}`
+            });
+          }
+        }
+      });
+    });
+
+    if (requiredCells.length > 0 || rows.length >= 2) {
+      const t1 = (typeof question.hints === 'object' && question.hints?.tier_1) || question.hints?.[0] || 'Inspect the source document and transaction parameters.';
+      const t2 = (typeof question.hints === 'object' && question.hints?.tier_2) || question.hints?.[1] || 'Apply the governing accounting equation or journal classification rule.';
+      const t3 = (typeof question.hints === 'object' && question.hints?.tier_3) || question.hints?.[2] || 'Calculate the required cell amounts and balance the ledger.';
+
+      const frames = [
+        {
+          time_ms: 0,
+          action: 'introduce_ledger',
+          latex: `\\text{Transaction & Ledger Setup: } ${String(question.prompt || topic).slice(0, 80).replace(/[{}]/g, '')}`,
+          operation_badge: 'Step 1: Inspect Source Transaction',
+          narrative: `Step 1: ${t1}`
+        }
+      ];
+
+      if (requiredCells.length > 0) {
+        requiredCells.slice(0, 4).forEach((cell, idx) => {
+          frames.push({
+            time_ms: (idx + 1) * 2800,
+            action: 'fill_cell',
+            latex: `\\mathbf{\\text{${cell.label}: }} ${String(cell.val).replace(/\$/g, '')}`,
+            operation_badge: `Step ${idx + 2}: Calculate ${cell.label}`,
+            narrative: `Step ${idx + 2}: Enter ${cell.label}. ${t2}`
+          });
+        });
+      } else {
+        frames.push({
+          time_ms: 2800,
+          action: 'apply_rule',
+          latex: `\\text{Governing Classification: } ${String(t2).slice(0, 85).replace(/[{}]/g, '')}`,
+          operation_badge: 'Step 2: Accounting Rule',
+          narrative: `Step 2: ${t2}`
+        });
+      }
+
+      frames.push({
+        time_ms: frames.length * 2800,
+        action: 'final_solution',
+        latex: `\\mathbf{\\text{Verified Balance / Total: }} ${String(question.expected_answer || question.correct_answer || 'Balanced').slice(0, 75).replace(/[{}]/g, '')}`,
+        operation_badge: 'Step Final: Balance & Verification',
+        narrative: `Final Step: Verify the complete ledger entries. ${t3}`
+      });
+
+      return {
+        archetype: arch || 'dynamic_ledger_table',
+        title: `SimuLearn Walkthrough • ${topic}`,
+        subject,
+        grade,
+        grid_type: 'journal_table',
+        diagram_spec: dSpec,
+        table_data: tableData,
+        frames
+      };
+    }
+  }
+
+  // 2. Canonical steps synthesis
   const canonicalSteps = question.canonical_solution?.steps;
   if (Array.isArray(canonicalSteps) && canonicalSteps.length > 0) {
     const frames = canonicalSteps.map((st, idx) => {
@@ -529,14 +610,18 @@ export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathema
     };
   }
 
+  // 3. Diagram + 3-Tier Hint + Memo Synthesizer (Tier B — always question-driven whenever prompt/hints/memo/diagram exist)
   const rawWorked = String(question.worked_solution || question.explanation || question.sample_answer || '').trim();
-  if (rawWorked) {
+  const hasQuestionContext = Boolean(dSpec || rawWorked || question.prompt || question.question_text || question.hints || question.expected_answer || question.correct_answer);
+  if (hasQuestionContext) {
     const rawLines = rawWorked
-      .split(/\n+/)
-      .map((l) => l.replace(/^\*\*.*?\*\*:?\s*/, '').trim())
-      .filter((l) => l.length > 2);
+      ? rawWorked
+          .split(/\n+/)
+          .map((l) => l.replace(/^\*\*.*?\*\*:?\s*/, '').trim())
+          .filter((l) => l.length > 2)
+      : [];
 
-    if (rawLines.length > 0) {
+    if (rawLines.length >= 3) {
       const frames = rawLines.slice(0, 6).map((line, idx) => {
         const cleanMath = line.replace(/\$/g, '');
         return {
@@ -567,6 +652,53 @@ export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathema
         frames
       };
     }
+
+    // Synthesize structured 4-step walkthrough from hints + memo
+    const t1 = (typeof question.hints === 'object' && question.hints?.tier_1) || question.hints?.[0] || 'Carefully inspect the given parameters and identify the knowns and unknowns.';
+    const t2 = (typeof question.hints === 'object' && question.hints?.tier_2) || question.hints?.[1] || 'Identify the governing scientific, mathematical, or curriculum rule.';
+    const t3 = (typeof question.hints === 'object' && question.hints?.tier_3) || question.hints?.[2] || 'Substitute the given values into the governing relation and evaluate.';
+    const finalAns = String(question.expected_answer || question.correct_answer || (rawLines[0] || 'Verified')).replace(/\$/g, '');
+
+    const frames = [
+      {
+        time_ms: 0,
+        action: 'setup_givens',
+        latex: `\\text{Problem Setup: } ${String(question.prompt || topic).slice(0, 85).replace(/[{}]/g, '')}`,
+        operation_badge: 'Step 1: Inspect Givens',
+        narrative: `Step 1: ${t1}`
+      },
+      {
+        time_ms: 2800,
+        action: 'governing_rule',
+        latex: `\\text{Governing Principle: } ${String(t2).slice(0, 85).replace(/[{}]/g, '')}`,
+        operation_badge: 'Step 2: Core Concept',
+        narrative: `Step 2: ${t2}`
+      },
+      {
+        time_ms: 5600,
+        action: 'procedural_application',
+        latex: `\\text{Application: } ${String(rawLines[0] || t3).slice(0, 85).replace(/[{}]/g, '')}`,
+        operation_badge: 'Step 3: Execute Working',
+        narrative: `Step 3: ${rawLines[0] || t3}`
+      },
+      {
+        time_ms: 8400,
+        action: 'final_solution',
+        latex: `\\mathbf{\\text{Verified Result: } ${finalAns.slice(0, 75).replace(/[{}]/g, '')}}`,
+        operation_badge: 'Step 4: Verified Conclusion',
+        narrative: `Step 4: Final conclusion is ${finalAns}. ${rawLines.slice(1).join(' ') || ''}`.trim()
+      }
+    ];
+
+    return {
+      archetype: arch || 'dynamic_structured_4step',
+      title: `SimuLearn Walkthrough • ${topic}`,
+      subject,
+      grade,
+      grid_type: dSpec ? 'diagram_and_steps' : 'stepwise_math',
+      diagram_spec: dSpec,
+      frames
+    };
   }
 
   return null;
@@ -597,7 +729,7 @@ export default function SimuLearnPlayer({
   const [tableValues, setTableValues] = useState({});
   const timerRef = useRef(null);
 
-  // Reset playback and frames whenever modal opens or script changes
+  // Reset playback and frames whenever modal opens or active question/script changes
   useEffect(() => {
     if (isOpen) {
       setCurrentFrameIndex(0);
@@ -607,7 +739,7 @@ export default function SimuLearnPlayer({
       setIsPlaying(false);
       if (timerRef.current) clearTimeout(timerRef.current);
     }
-  }, [isOpen, archetypeKey]);
+  }, [isOpen, archetypeKey, activeQuestion?.id, activeQuestion?.seed, script?.archetype]);
 
   const currentFrame = frames[currentFrameIndex] || frames[0];
   const isFinished = currentFrameIndex >= frames.length - 1;
@@ -672,6 +804,7 @@ export default function SimuLearnPlayer({
   return (
     <div
       data-testid={embedded ? "embedded-simulearn-player" : "modal-simulearn-player"}
+      data-simulearn-archetype={script.archetype || activeQuestion?.subskill || activeQuestion?.archetype || archetypeKey || ''}
       className={
         embedded
           ? "w-full flex flex-col animate-fade-in"

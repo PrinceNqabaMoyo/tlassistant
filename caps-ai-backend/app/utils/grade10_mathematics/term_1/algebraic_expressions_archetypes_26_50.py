@@ -108,7 +108,7 @@ def _build_27_factorise_difference_of_squares_with_coefficient(r: random.Random,
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Factorise: }} {to_latex(expr)}",
+        prompt_latex=f"\\text{{Factorise the algebraic expression completely: }} {to_latex(expr)}",
         answer_expr=factored,
         answer_mode="factored",
         marks=2,
@@ -372,7 +372,7 @@ def _build_33_factorise_trinomial_monic_positive_roots(r: random.Random, difficu
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Factorise: }} {to_latex(expanded)}",
+        prompt_latex=f"\\text{{Factorise the algebraic expression completely: }} {to_latex(expanded)}",
         answer_expr=expr,
         answer_mode="factored",
         marks=2,
@@ -415,7 +415,7 @@ def _build_34_factorise_trinomial_monic_mixed_signs(r: random.Random, difficulty
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Factorise: }} {to_latex(expanded)}",
+        prompt_latex=f"\\text{{Factorise the algebraic expression completely: }} {to_latex(expanded)}",
         answer_expr=expr,
         answer_mode="factored",
         marks=2,
@@ -460,7 +460,7 @@ def _build_35_factorise_trinomial_non_monic(r: random.Random, difficulty: str = 
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Factorise: }} {to_latex(expanded)}",
+        prompt_latex=f"\\text{{Factorise the algebraic expression completely: }} {to_latex(expanded)}",
         answer_expr=expr,
         answer_mode="factored",
         marks=3,
@@ -587,7 +587,7 @@ def _build_38_factorise_sum_of_two_cubes(r: random.Random, difficulty: str = "me
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Factorise: }} {to_latex(expr)}",
+        prompt_latex=f"\\text{{Factorise the algebraic expression completely: }} {to_latex(expr)}",
         answer_expr=factored,
         answer_mode="factored",
         marks=2,
@@ -627,7 +627,7 @@ def _build_39_factorise_difference_of_two_cubes(r: random.Random, difficulty: st
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Factorise: }} {to_latex(expr)}",
+        prompt_latex=f"\\text{{Factorise the algebraic expression completely: }} {to_latex(expr)}",
         answer_expr=factored,
         answer_mode="factored",
         marks=2,
@@ -725,7 +725,7 @@ def _build_41_simplify_fraction_monomial_over_monomial(r: random.Random, difficu
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\dfrac{{{to_latex(num_expr)}}}{{{to_latex(den_expr)}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\dfrac{{{to_latex(num_expr)}}}{{{to_latex(den_expr)}}}",
         answer_expr=simplified,
         answer_mode="expression",
         marks=2,
@@ -772,7 +772,7 @@ def _build_42_simplify_fraction_common_factor_cancel(r: random.Random, difficult
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\dfrac{{{to_latex(sp.expand(num_expr))}}}{{{to_latex(den_expr)}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\dfrac{{{to_latex(sp.expand(num_expr))}}}{{{to_latex(den_expr)}}}",
         answer_expr=simplified,
         answer_mode="expression",
         marks=2,
@@ -818,7 +818,7 @@ def _build_43_simplify_fraction_diff_squares_cancel(r: random.Random, difficulty
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\dfrac{{{to_latex(num_expr)}}}{{{to_latex(den_expr)}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\dfrac{{{to_latex(num_expr)}}}{{{to_latex(den_expr)}}}",
         answer_expr=simplified,
         answer_mode="expression",
         marks=2,
@@ -864,7 +864,7 @@ def _build_44_simplify_fraction_trinomial_cancel(r: random.Random, difficulty: s
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\dfrac{{{to_latex(sp.expand(num_expr))}}}{{{to_latex(den_expr)}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\dfrac{{{to_latex(sp.expand(num_expr))}}}{{{to_latex(den_expr)}}}",
         answer_expr=simplified,
         answer_mode="expression",
         marks=2,
@@ -915,7 +915,7 @@ def _build_45_simplify_fraction_sum_diff_cubes_cancel(r: random.Random, difficul
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\dfrac{{{to_latex(num_expr)}}}{{{to_latex(den_expr)}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\dfrac{{{to_latex(num_expr)}}}{{{to_latex(den_expr)}}}",
         answer_expr=simplified,
         answer_mode="expression",
         marks=2,
@@ -964,7 +964,7 @@ def _build_46_simplify_fraction_multiplication(r: random.Random, difficulty: str
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\dfrac{{{to_latex(p_num)}}}{{{to_latex(p_den)}}} \\times \\dfrac{{{to_latex(q_num)}}}{{{to_latex(q_den)}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\dfrac{{{to_latex(p_num)}}}{{{to_latex(p_den)}}} \\times \\dfrac{{{to_latex(q_num)}}}{{{to_latex(q_den)}}}",
         answer_expr=simplified,
         answer_mode="expression",
         marks=3,
@@ -1013,7 +1013,7 @@ def _build_47_simplify_fraction_division(r: random.Random, difficulty: str = "me
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\dfrac{{{to_latex(p_num)}}}{{{to_latex(p_den)}}} \\div \\dfrac{{{to_latex(q_num)}}}{{{to_latex(q_den)}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\dfrac{{{to_latex(p_num)}}}{{{to_latex(p_den)}}} \\div \\dfrac{{{to_latex(q_num)}}}{{{to_latex(q_den)}}}",
         answer_expr=simplified,
         answer_mode="expression",
         marks=3,
@@ -1063,7 +1063,7 @@ def _build_48_simplify_fraction_addition_monomial_denominators(r: random.Random,
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\dfrac{{{a}}}{{{m}x}} + \\dfrac{{{b}}}{{{n}x}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\dfrac{{{a}}}{{{m}x}} + \\dfrac{{{b}}}{{{n}x}}",
         answer_expr=ans,
         answer_mode="expression",
         marks=2,

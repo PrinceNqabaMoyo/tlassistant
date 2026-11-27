@@ -273,7 +273,7 @@ def _b01(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ask whether life and physical health depend directly on having these items.",
             "tier_2": "Distinguish survival essentials from non-essential desires.",
-            "tier_3": "Select the economic term for essentials people cannot live without.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["confuses_needs_with_wants"],
     )
@@ -297,7 +297,7 @@ def _b02(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Check whether going without these items puts physical survival at risk.",
             "tier_2": "Items driven by lifestyle, fashion, or entertainment fall outside basic needs.",
-            "tier_3": "Choose 'Wants'.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["treats_branded_luxuries_as_survival_needs"],
     )
@@ -334,7 +334,7 @@ def _b03(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Compare the functional purpose of the cheaper item against the extra cost of the luxury version.",
             "tier_2": "Ask: is the extra money buying survival protection, or fashion and prestige?",
-            "tier_3": f"Classify {item[0]} as a need and explain why the {_fmt_rand(price_high)} brand version is a want.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["classifies_all_shoes_or_food_strictly_as_needs"],
         [
@@ -397,7 +397,7 @@ def _b05(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Focus strictly on immediate physical survival needs.",
             "tier_2": "Secondary needs (like education or recreation) and luxury wants come only after survival essentials.",
-            "tier_3": "Pick the list containing water, food, shelter, basic clothes, and healthcare.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["confuses_secondary_needs_with_primary_survival"],
     )
@@ -464,7 +464,7 @@ def _b07(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Separate biological survival (today) from education, recreation, and transport (wellbeing).",
             "tier_2": "Water, shelter, and staple food are Primary Needs; libraries, sports clubs, and buses are Secondary Needs.",
-            "tier_3": "Use exact labels: 'Primary Need' or 'Secondary Need'.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["blurs_primary_survival_with_secondary_growth"],
     )
@@ -507,7 +507,7 @@ def _b08(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Add up the three primary expense bars first.",
             "tier_2": f"Subtract ({_fmt_rand(food_cost)} + {_fmt_rand(water_elec)} + {_fmt_rand(med_cost)}) from {_fmt_rand(budget)}.",
-            "tier_3": f"Compute {_fmt_rand(budget)} - {_fmt_rand(total_primary)} = {_fmt_rand(remaining)}.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["spends_on_wants_before_totalling_primary_needs"],
         [
@@ -539,7 +539,7 @@ def _b09(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Look at who directly experiences this need: one learner or the whole municipal town?",
             "tier_2": "Distinguish personal survival/study requirements from shared public infrastructure.",
-            "tier_3": "Select 'Individual needs'.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["confuses_individual_and_national_needs"],
     )
@@ -603,7 +603,7 @@ def _b11(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Ask whether one household builds its own municipal clinic and tarred road, or whether the whole neighbourhood shares them.",
             "tier_2": "Shared neighbourhood facilities fall between family needs and national defence.",
-            "tier_3": "Pick 'Community needs'.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["mistakes_public_community_services_for_private_wants"],
     )
@@ -746,7 +746,7 @@ def _b15(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Name the fundamental condition where there is never enough of a resource to satisfy every single want.",
             "tier_2": "Eliminate words suggesting excess abundance or household isolation.",
-            "tier_3": "Choose 'Scarcity'.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["confuses_scarcity_with_zero_quantity"],
     )
@@ -828,7 +828,7 @@ def _b17(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Add the prices of all three desired items together first.",
             "tier_2": f"Subtract {learner}'s available {_fmt_rand(budget)} from the combined price.",
-            "tier_3": f"Compute ({_fmt_rand(bag)} + {_fmt_rand(shoes)} + {_fmt_rand(headset)}) - {_fmt_rand(budget)}.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["subtracts_only_two_items"],
         [
@@ -869,7 +869,7 @@ def _b18(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Look at what item was NOT bought because the scarce Rands went to the chosen item.",
             "tier_2": "Opportunity cost is not the Rand amount spent alone; it is the sacrificed alternative option.",
-            "tier_3": f"State {opt_b} as the opportunity cost and define it as the next-best alternative given up.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["thinks_opportunity_cost_means_price_paid"],
         [
@@ -906,7 +906,7 @@ def _b19(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Add the two study blocks together first.",
             "tier_2": f"Subtract total study minutes from {free_mins} minutes.",
-            "tier_3": f"Compute {free_mins} - ({ems_mins} + {math_mins}) = {left_mins} minutes.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["forgets_to_subtract_second_study_block"],
         [
@@ -953,7 +953,7 @@ def _b20(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Find how many litres are saved in a single day from the two bars first.",
             "tier_2": "Multiply the daily water saving by 30 days.",
-            "tier_3": f"Compute ({old_l} - {new_l}) x 30 = {saved_month} L.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["forgets_to_multiply_daily_saving_by_30"],
         [
@@ -984,8 +984,8 @@ def _b21(rng: random.Random) -> Dict[str, Any]:
         "Natural resources (land) include all untouched gifts of nature — fertile soil, water, minerals, sunlight, and forests — used in production.",
         {
             "tier_1": "Ask whether humans built these items in a factory or found them occurring in nature.",
-            "tier_2": "Recall the four factors of production: natural resources (land), labour, capital, entrepreneurship.",
-            "tier_3": "Select 'Natural resources (Land)'.",
+            "tier_2": "Recall the four factors of production and distinguish natural gifts of nature from human labour or man-made tools.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["confuses_raw_natural_inputs_with_capital"],
     )
@@ -1049,7 +1049,7 @@ def _b23(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Notice these machines and buildings were manufactured by humans specifically to help make more goods.",
             "tier_2": "Do not confuse factory equipment with untouched gifts of nature (land) or worker effort (labour).",
-            "tier_3": "Pick 'Capital'.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["thinks_capital_means_only_cash_never_machinery"],
     )
@@ -1135,7 +1135,7 @@ def _b25(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Review the four factors of production: nature, human work, man-made equipment, and business founder.",
             "tier_2": "Match raw water/land->Natural Resources, workers->Labour, ovens/bakkie->Capital, founder->Entrepreneurship.",
-            "tier_3": "Fill in Natural Resources (Land), Labour, Capital, and Entrepreneurship.",
+            "tier_3": "Distinguish basic survival needs from discretionary wants and apply scarcity and opportunity cost.",
         },
         ["swaps_capital_and_natural_resources"],
     )

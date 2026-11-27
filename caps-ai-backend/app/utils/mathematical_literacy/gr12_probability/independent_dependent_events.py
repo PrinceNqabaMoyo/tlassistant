@@ -132,7 +132,7 @@ def generate_11_two_stage_draw_with_replacement(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="With replacement, the bag always has 7 beads for both draws.",
         tier_2="Multiply the probability of yellow (3/7) by the probability of black (4/7).",
-        tier_3=f"3/7 × 4/7 = {frac_str}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
         diagram_spec=d_spec_11,
     )
@@ -176,7 +176,7 @@ def generate_12_two_stage_draw_without_replacement(r: random.Random) -> Dict[str
         explanation=explanation,
         tier_1="Remember that without replacement, the total number of apples drops from 8 to 7 for the second draw.",
         tier_2="First draw is 3/8. Second draw is 5/7.",
-        tier_3=f"Multiply: 3/8 × 5/7 = {frac_str}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -219,7 +219,7 @@ def generate_13_identical_items_without_replacement(r: random.Random) -> Dict[st
         explanation=explanation,
         tier_1="Both the numerator (number of reds) and the denominator (total marbles) decrease by 1 on the second draw.",
         tier_2="Calculate (4/10) × (3/9).",
-        tier_3=f"The simplified probability is {frac_str}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -258,8 +258,8 @@ def generate_14_at_least_one_desired_outcome(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="The only outcome with no heads is getting three tails in a row (TTT).",
-        tier_2="P(TTT) = (1/2)³ = 1/8. Subtract this from 1.",
-        tier_3=f"1 - 1/8 = {p_at_least_one} ({pct}).",
+        tier_2="Evaluate P(TTT) = (1/2)³ carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -299,8 +299,8 @@ def generate_15_testing_independence_rule(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply P(A) by P(B) and compare the product to P(A and B).",
-        tier_2="0,50 × 0,30 = 0,15. This is identical to P(A and B).",
-        tier_3="Since P(A and B) = P(A) × P(B), the events are independent.",
+        tier_2="Evaluate 0,50 × 0,30 carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 

@@ -933,9 +933,9 @@ def arch_47_misconception_metals_cannot_be_insulated(rng: random.Random) -> Dict
     correct_opt = "Heat escaping from the metal must still pass through the outer insulating layer to reach the surroundings; the insulator provides a high-resistance barrier that restricts the entire heat flow."
     options = [
         correct_opt,
-        "Insulating foam chemically converts metal atoms into non-metallic wood.",
-        "Metals cease being conductors when placed inside darkness.",
-        "Heat cannot travel through metal if the metal is painted with any colour."
+        "Insulating foam chemically transforms conducting metal atoms into non-metallic wood.",
+        "Metals cease behaving as thermal conductors whenever placed inside complete darkness.",
+        "Thermal energy cannot conduct through metal if the metal surface is painted with any colour."
     ]
     rng.shuffle(options)
     sol = (

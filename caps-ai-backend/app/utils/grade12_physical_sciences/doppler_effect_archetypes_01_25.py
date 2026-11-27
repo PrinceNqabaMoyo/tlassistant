@@ -102,7 +102,7 @@ def _build_wavefront_svg(v_s: float, v: float, dir_str: str, seed: int) -> Dict[
     obs_b_x = 80
 
     svg_content = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" width="100%" height="auto" style="background:#f8fafc; border-radius:8px;">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" width="100%" style="background:#f8fafc; border-radius:8px;">'
         f'<!-- seed:{seed} -->'
         f'<rect width="500" height="300" fill="#f8fafc" />'
         f'{"".join(circles)}'
@@ -277,7 +277,7 @@ def build_06_apparent_wavelength_behind_receding_source(r: random.Random) -> Dic
         r, "06_apparent_wavelength_behind_receding_source", 6, prompt, ans, sol, 3,
         ["used_subtraction_for_receding_wavelength"],
         [{"step": 1, "criterion": "Formula lambda_L = (v + v_S) / f_S", "marks": 1}, {"step": 2, "criterion": f"Substitution ({v} + {_fmt(vs)}) / {fs}", "marks": 1}, {"step": 3, "criterion": f"Answer {_fmt(lam_behind)} m", "marks": 1}],
-        {"tier_1": "Behind the source, wavefronts are further apart: lambda' = (v + vs) / f.", "tier_2": f"Add source speed to sound speed: ({v} + {vs}) / {fs}.", "tier_3": ans},
+        {"tier_1": "Behind the source, wavefronts are further apart: lambda' = (v + vs) / f.", "tier_2": f"Add source speed to sound speed: ({v} + {vs}) / {fs}.", "tier_3": "Evaluate (v + vs) / fS and express the apparent wavelength in metres (m)."},
     )
 
 
@@ -334,7 +334,7 @@ def build_08_doppler_formula_moving_source_receding_from_stationary_listener(r: 
         r, "08_doppler_formula_moving_source_receding_from_stationary_listener", 8, prompt, ans, sol, 3,
         ["used_minus_sign_in_denominator_for_receding_source"],
         [{"step": 1, "criterion": "Formula fL = (v / (v + vS)) * fS", "marks": 1}, {"step": 2, "criterion": f"Substitution ({v} / ({v} + {_fmt(vs)})) * {fs}", "marks": 1}, {"step": 3, "criterion": f"Answer {_fmt(fl)} Hz", "marks": 1}],
-        {"tier_1": "Receding source means lower frequency, so denominator is (v + vs).", "tier_2": f"fL = ({v} / ({v} + {vs})) * {fs}.", "tier_3": ans},
+        {"tier_1": "Receding source means lower frequency, so denominator is (v + vs).", "tier_2": f"fL = ({v} / ({v} + {vs})) * {fs}.", "tier_3": "Evaluate the fraction v / (v + vs), multiply by fS, and express fL in Hertz (Hz)."},
     )
 
 
@@ -393,7 +393,7 @@ def build_10_solving_for_source_speed_from_detected_frequency_approaching(r: ran
         r, "10_solving_for_source_speed_from_detected_frequency_approaching", 10, prompt, ans, sol, 4,
         ["algebraic_inversion_error_when_solving_for_vS"],
         [{"step": 1, "criterion": "Formula fL = (v / (v - vS)) * fS", "marks": 1}, {"step": 2, "criterion": "Substitution of known values", "marks": 1}, {"step": 3, "criterion": "Algebraic rearrangement isolating vS", "marks": 1}, {"step": 4, "criterion": f"Answer {_fmt(vs_exact)} m·s⁻¹", "marks": 1}],
-        {"tier_1": "Rearrange fL = [v / (v - vS)] * fS to isolate vS.", "tier_2": "v - vS = (v * fS) / fL, then vS = v - (v * fS) / fL.", "tier_3": ans},
+        {"tier_1": "Rearrange fL = [v / (v - vS)] * fS to isolate vS.", "tier_2": "v - vS = (v * fS) / fL, then vS = v - (v * fS) / fL.", "tier_3": "Substitute v, fS, and fL into v - (v * fS) / fL to get source speed in m*s^-1."},
     )
 
 
@@ -421,7 +421,7 @@ def build_11_solving_for_source_speed_from_detected_frequency_receding(r: random
         r, "11_solving_for_source_speed_from_detected_frequency_receding", 11, prompt, ans, sol, 4,
         ["sign_error_solving_receding_source_velocity"],
         [{"step": 1, "criterion": "Formula fL = (v / (v + vS)) * fS", "marks": 1}, {"step": 2, "criterion": "Correct substitution", "marks": 1}, {"step": 3, "criterion": "Correct algebraic rearrangement", "marks": 1}, {"step": 4, "criterion": f"Answer {_fmt(vs_exact)} m·s⁻¹", "marks": 1}],
-        {"tier_1": "For receding source: fL = [v / (v + vS)] * fS.", "tier_2": "v + vS = (v * fS) / fL, then vS = (v * fS) / fL - v.", "tier_3": ans},
+        {"tier_1": "For receding source: fL = [v / (v + vS)] * fS.", "tier_2": "v + vS = (v * fS) / fL, then vS = (v * fS) / fL - v.", "tier_3": "Evaluate (v * fS) / fL - v and express the receding source speed in m*s^-1."},
     )
 
 
@@ -448,7 +448,7 @@ def build_12_solving_for_source_frequency_from_detected_frequency(r: random.Rand
         r, "12_solving_for_source_frequency_from_detected_frequency", 12, prompt, ans, sol, 3,
         ["inverted_formula_when_solving_for_source_frequency"],
         [{"step": 1, "criterion": "Formula fL = (v / (v - vS)) * fS", "marks": 1}, {"step": 2, "criterion": "Substitution of fL, v, vS", "marks": 1}, {"step": 3, "criterion": f"Answer {fs_exact} Hz", "marks": 1}],
-        {"tier_1": "Isolate fS: fS = fL * (v - vS) / v.", "tier_2": f"Multiply {fl} by ({v} - {vs}) / {v}.", "tier_3": ans},
+        {"tier_1": "Isolate fS: fS = fL * (v - vS) / v.", "tier_2": f"Multiply {fl} by ({v} - {vs}) / {v}.", "tier_3": "Evaluate fL * (v - vS) / v and express the source frequency in Hertz (Hz)."},
     )
 
 
@@ -476,7 +476,7 @@ def build_13_solving_for_speed_of_sound_in_gas_or_air(r: random.Random) -> Dict[
         r, "13_solving_for_speed_of_sound_in_gas_or_air", 13, prompt, ans, sol, 4,
         ["failed_to_collect_like_terms_when_solving_for_wave_speed"],
         [{"step": 1, "criterion": "Doppler equation stated", "marks": 1}, {"step": 2, "criterion": "Correct substitution", "marks": 1}, {"step": 3, "criterion": "Expanding and grouping v terms", "marks": 1}, {"step": 4, "criterion": f"Answer {_fmt(v_exact)} m·s⁻¹", "marks": 1}],
-        {"tier_1": "Substitute into fL * (v - vS) = v * fS and solve for v.", "tier_2": "Group terms: v * (fL - fS) = fL * vS.", "tier_3": ans},
+        {"tier_1": "Substitute into fL * (v - vS) = v * fS and solve for v.", "tier_2": "Group terms: v * (fL - fS) = fL * vS.", "tier_3": "Divide (fL * vS) by (fL - fS) and express the speed of sound in m*s^-1."},
     )
 
 
@@ -559,7 +559,7 @@ def build_16_percentage_change_in_observed_frequency_receding(r: random.Random) 
         r, "16_percentage_change_in_observed_frequency_receding", 16, prompt, ans, sol, 3,
         ["treated_decrease_as_negative_without_stating_decrease"],
         [{"step": 1, "criterion": f"Receding frequency = {_fmt(fl)} Hz", "marks": 1}, {"step": 2, "criterion": "Percentage decrease calculation", "marks": 1}, {"step": 3, "criterion": f"Answer {_fmt(pct)}%", "marks": 1}],
-        {"tier_1": "Calculate fL for receding source with (v + vs).", "tier_2": "Percentage decrease is (fS - fL) / fS * 100.", "tier_3": ans},
+        {"tier_1": "Calculate fL for receding source with (v + vs).", "tier_2": "Percentage decrease is (fS - fL) / fS * 100.", "tier_3": "Compute ((fS - fL) / fS) * 100 and express the percentage decrease (%)."},
     )
 
 
@@ -611,7 +611,7 @@ def build_18_stationary_source_moving_listener_receding(r: random.Random) -> Dic
         r, "18_stationary_source_moving_listener_receding", 18, prompt, ans, sol, 3,
         ["used_plus_sign_in_numerator_for_receding_listener"],
         [{"step": 1, "criterion": "Formula fL = ((v - vL) / v) * fS", "marks": 1}, {"step": 2, "criterion": "Substitution", "marks": 1}, {"step": 3, "criterion": f"Answer {_fmt(fl)} Hz", "marks": 1}],
-        {"tier_1": "Listener moving away hears lower pitch: fL = [(v - vL) / v] * fS.", "tier_2": f"Subtract listener speed in numerator: ({v} - {vl}) / {v} * {fs}.", "tier_3": ans},
+        {"tier_1": "Listener moving away hears lower pitch: fL = [(v - vL) / v] * fS.", "tier_2": f"Subtract listener speed in numerator: ({v} - {vl}) / {v} * {fs}.", "tier_3": "Evaluate ((v - vL) / v) * fS and express the perceived frequency in Hertz (Hz)."},
     )
 
 
@@ -638,7 +638,7 @@ def build_19_solving_for_listener_speed_approaching_or_receding(r: random.Random
         r, "19_solving_for_listener_speed_approaching_or_receding", 19, prompt, ans, sol, 3,
         ["confused_numerator_vL_with_denominator_vS"],
         [{"step": 1, "criterion": "Formula fL = ((v + vL) / v) * fS", "marks": 1}, {"step": 2, "criterion": "Substitution and rearrangement", "marks": 1}, {"step": 3, "criterion": f"Answer {_fmt(vl_exact)} m·s⁻¹", "marks": 1}],
-        {"tier_1": "Remember listener speed vL is in the numerator.", "tier_2": "vL = (fL / fS) * v - v.", "tier_3": ans},
+        {"tier_1": "Remember listener speed vL is in the numerator.", "tier_2": "vL = (fL / fS) * v - v.", "tier_3": "Take the magnitude |(fL / fS) * v - v| and express the listener speed in m*s^-1."},
     )
 
 
@@ -699,7 +699,7 @@ def build_21_general_doppler_equation_both_moving_same_direction(r: random.Rando
         r, "21_general_doppler_equation_both_moving_same_direction", 21, prompt, ans, sol, 4,
         ["sign_errors_when_both_source_and_listener_move"],
         [{"step": 1, "criterion": "Formula fL = ((v - vL) / (v - vS)) * fS", "marks": 1}, {"step": 2, "criterion": f"Numerator (340 - {_fmt(vl)})", "marks": 1}, {"step": 3, "criterion": f"Denominator (340 - {_fmt(vs)})", "marks": 1}, {"step": 4, "criterion": f"Answer {_fmt(fl)} Hz", "marks": 1}],
-        {"tier_1": "Source approaches listener: denominator is (v - vs).", "tier_2": "Listener flees from source: numerator is (v - vl).", "tier_3": ans},
+        {"tier_1": "Source approaches listener: denominator is (v - vs).", "tier_2": "Listener flees from source: numerator is (v - vl).", "tier_3": "Evaluate [(v - vL) / (v - vS)] * fS and express the detected frequency in Hertz (Hz)."},
     )
 
 
@@ -729,7 +729,7 @@ def build_22_general_doppler_equation_both_moving_towards_each_other(r: random.R
         r, "22_general_doppler_equation_both_moving_towards_each_other", 22, prompt, ans, sol, 4,
         ["mixed_up_signs_for_mutual_approach"],
         [{"step": 1, "criterion": "Formula fL = ((v + vL) / (v - vS)) * fS", "marks": 1}, {"step": 2, "criterion": "Numerator (v + vL)", "marks": 1}, {"step": 3, "criterion": "Denominator (v - vS)", "marks": 1}, {"step": 4, "criterion": f"Answer {_fmt(fl)} Hz", "marks": 1}],
-        {"tier_1": "Both move towards: numerator gets (+), denominator gets (-).", "tier_2": f"fL = [({v} + {vl}) / ({v} - {vs})] * {fs}.", "tier_3": ans},
+        {"tier_1": "Both move towards: numerator gets (+), denominator gets (-).", "tier_2": f"fL = [({v} + {vl}) / ({v} - {vs})] * {fs}.", "tier_3": "Evaluate [(v + vL) / (v - vS)] * fS and express the detected frequency in Hertz (Hz)."},
     )
 
 
@@ -759,7 +759,7 @@ def build_23_general_doppler_equation_both_moving_away_from_each_other(r: random
         r, "23_general_doppler_equation_both_moving_away_from_each_other", 23, prompt, ans, sol, 4,
         ["mixed_up_signs_for_mutual_recession"],
         [{"step": 1, "criterion": "Formula fL = ((v - vL) / (v + vS)) * fS", "marks": 1}, {"step": 2, "criterion": "Numerator (v - vL)", "marks": 1}, {"step": 3, "criterion": "Denominator (v + vS)", "marks": 1}, {"step": 4, "criterion": f"Answer {_fmt(fl)} Hz", "marks": 1}],
-        {"tier_1": "Both move away: numerator gets (-), denominator gets (+).", "tier_2": f"fL = [({v} - {vl}) / ({v} + {vs})] * {fs}.", "tier_3": ans},
+        {"tier_1": "Both move away: numerator gets (-), denominator gets (+).", "tier_2": f"fL = [({v} - {vl}) / ({v} + {vs})] * {fs}.", "tier_3": "Evaluate [(v - vL) / (v + vS)] * fS and express the detected frequency in Hertz (Hz)."},
     )
 
 

@@ -48,8 +48,8 @@ def generate_subskill_37(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Multiply the decimal part by 60 to find the minutes.",
-        f"Calculate {_fmt(decimal_part)} × 60 = {mins_int} minutes.",
-        f"Duration = {ans_str}.",
+        f"Evaluate Calculate {_fmt(decimal_part)} × 60 carefully and check the units.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -90,7 +90,7 @@ def generate_subskill_38(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Divide the minutes by 60, then add to the whole hours.",
         f"Calculate {h} + ({m} ÷ 60).",
-        f"Decimal hours = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -137,7 +137,7 @@ def generate_subskill_39(r: random.Random) -> Dict[str, Any]:
         explanation,
         "If p.m., add 12 to the hour (except 12 p.m.). If a.m., keep the hour as is with leading zeros.",
         f"Convert {hour_12}:{minute:02d} {ampm} to 24-hour format.",
-        f"Time = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -179,7 +179,7 @@ def generate_subskill_40(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Subtract 12 if the hour is 13 or greater to get p.m., or keep it as a.m. if below 12.",
         f"Convert {time_24} to 12-hour notation.",
-        f"Time = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -226,7 +226,7 @@ def generate_subskill_41(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Subtract departure time from arrival time, borrowing 60 minutes from hours if needed.",
         f"Calculate {arr_h:02d}:{arr_m:02d} - {dep_h:02d}:{dep_m:02d}.",
-        f"Elapsed time = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -275,8 +275,8 @@ def generate_subskill_42(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Split the calculation: calculate time until midnight (24:00), then add the time after midnight.",
-        f"Time to midnight = 24:00 - {dep_h:02d}:{dep_m:02d}. Add {arr_h:02d}:{arr_m:02d}.",
-        f"Journey duration = {ans_str}.",
+        f"Evaluate Time to midnight carefully and check the units.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -321,7 +321,7 @@ def generate_subskill_43(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Add hours and minutes of duration to the departure time.",
         f"Add {dur_h} h {dur_m} min to {dep_h:02d}:{dep_m:02d}.",
-        f"Arrival time = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -371,6 +371,6 @@ def generate_subskill_44(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Subtract the travel duration from the required arrival time.",
         f"Calculate {arr_h:02d}:{arr_m:02d} - {dur_h} h {dur_m} min.",
-        f"Latest departure = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )

@@ -41,7 +41,7 @@ def arch_01_constant_difference_identification(rng: random.Random) -> Dict[str, 
         "subskill": "01_constant_difference_identification",
         "hints": {
             "tier_1": "Subtract the first term from the second term.",
-            "tier_2": f"{seq[1]} - {seq[0]} = {d}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for constant difference identification and write out the setup step.',
             "tier_3": f"Yes; common difference is +{d}."
         }
     }
@@ -78,8 +78,8 @@ def arch_02_extend_increasing_arithmetic_sequence(rng: random.Random) -> Dict[st
         "subskill": "02_extend_increasing_arithmetic_sequence",
         "hints": {
             "tier_1": f"Find the difference (+{d}) and keep adding it.",
-            "tier_2": f"Add {d} to {terms[3]}.",
-            "tier_3": next_s
+            "tier_2": 'Recall the governing rule, relationship, or classification for extend increasing arithmetic sequence and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for extend increasing arithmetic sequence, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -115,8 +115,8 @@ def arch_03_extend_decreasing_arithmetic_sequence(rng: random.Random) -> Dict[st
         "subskill": "03_extend_decreasing_arithmetic_sequence",
         "hints": {
             "tier_1": f"The numbers decrease by {d} each time.",
-            "tier_2": f"Subtract {d} from {terms[3]}.",
-            "tier_3": next_s
+            "tier_2": 'Recall the governing rule, relationship, or classification for extend decreasing arithmetic sequence and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for extend decreasing arithmetic sequence, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -149,8 +149,8 @@ def arch_04_missing_term_inside_sequence(rng: random.Random) -> Dict[str, Any]:
         "subskill": "04_missing_term_inside_sequence",
         "hints": {
             "tier_1": f"The step between consecutive terms is {d}.",
-            "tier_2": f"Add {d} to {full[miss_idx - 1]}.",
-            "tier_3": f"{ans}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing term inside sequence and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing term inside sequence, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -257,8 +257,8 @@ def arch_07_input_output_table_linear(rng: random.Random) -> Dict[str, Any]:
         "subskill": "07_input_output_table_linear",
         "hints": {
             "tier_1": f"Multiply 5 by {d} and add {c}.",
-            "tier_2": f"{d} * 5 + {c} = {t5}.",
-            "tier_3": f"{t5}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for input output table linear and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for input output table linear, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -289,8 +289,8 @@ def arch_08_flow_diagram_rule_evaluation(rng: random.Random) -> Dict[str, Any]:
         "subskill": "08_flow_diagram_rule_evaluation",
         "hints": {
             "tier_1": f"Multiply {inp} by {mult}, then subtract {sub}.",
-            "tier_2": f"{inp*mult} - {sub} = {out}.",
-            "tier_3": f"{out}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for flow diagram rule evaluation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for flow diagram rule evaluation, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -330,8 +330,8 @@ def arch_09_doubling_geometric_sequence(rng: random.Random) -> Dict[str, Any]:
         "subskill": "09_doubling_geometric_sequence",
         "hints": {
             "tier_1": "Notice each number is twice the previous number.",
-            "tier_2": f"Double {terms[3]}.",
-            "tier_3": f"{next_s}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for doubling geometric sequence and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for doubling geometric sequence, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -359,9 +359,9 @@ def arch_10_tripling_geometric_sequence(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "10_tripling_geometric_sequence",
         "hints": {
-            "tier_1": "Multiply 54 by 3.",
-            "tier_2": "54 * 3 = 162.",
-            "tier_3": "162."
+            "tier_1": 'Focus on the core quantities and terms linked to tripling geometric sequence within Patterns.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for tripling geometric sequence and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for tripling geometric sequence, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -420,9 +420,9 @@ def arch_12_cube_numbers_sequence(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "12_cube_numbers_sequence",
         "hints": {
-            "tier_1": "Cube 5 and cube 6.",
+            "tier_1": 'Focus on the core quantities and terms linked to cube numbers sequence within Patterns.',
             "tier_2": "5^3 = 125, 6^3 = 216.",
-            "tier_3": "125; 216."
+            "tier_3": 'Execute the full calculation or structured reasoning for cube numbers sequence, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -452,7 +452,7 @@ def arch_13_triangular_numbers_sequence(rng: random.Random) -> Dict[str, Any]:
         "subskill": "13_triangular_numbers_sequence",
         "hints": {
             "tier_1": "1 + 2 = 3; 3 + 3 = 6; 6 + 4 = 10; 10 + 5 = 15. Next add 6.",
-            "tier_2": "15 + 6 = 21.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for triangular numbers sequence and write out the setup step.',
             "tier_3": "Add 6; 6th term is 21."
         }
     }
@@ -513,8 +513,8 @@ def arch_15_alternating_operations_sequence(rng: random.Random) -> Dict[str, Any
         "subskill": "15_alternating_operations_sequence",
         "hints": {
             "tier_1": "3+2=5, 5*2=10, 10+2=12, 12*2=24, 24+2=26. What operation comes next?",
-            "tier_2": "Multiply 26 by 2.",
-            "tier_3": "52."
+            "tier_2": 'Recall the governing rule, relationship, or classification for alternating operations sequence and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for alternating operations sequence, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -548,7 +548,7 @@ def arch_16_classify_sequence_relationship(rng: random.Random) -> Dict[str, Any]
         "subskill": "16_classify_sequence_relationship",
         "hints": {
             "tier_1": "Subtract terms: are differences equal? Divide terms: are ratios equal?",
-            "tier_2": classification,
+            "tier_2": 'Recall the governing rule, relationship, or classification for classify sequence relationship and write out the setup step.',
             "tier_3": classification
         }
     }
@@ -607,7 +607,7 @@ def arch_17_matchstick_squares_chain(rng: random.Random) -> Dict[str, Any]:
         "subskill": "17_matchstick_squares_chain",
         "hints": {
             "tier_1": "Formula is M = 3n + 1.",
-            "tier_2": f"3 * {n} + 1.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for matchstick squares chain and write out the setup step.',
             "tier_3": f"M = 3n + 1; {total} matchsticks."
         }
     }
@@ -662,7 +662,7 @@ def arch_18_matchstick_triangles_chain(rng: random.Random) -> Dict[str, Any]:
         "subskill": "18_matchstick_triangles_chain",
         "hints": {
             "tier_1": "Formula is M = 2n + 1.",
-            "tier_2": f"2 * {n} + 1.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for matchstick triangles chain and write out the setup step.',
             "tier_3": f"M = 2n + 1; {total} matchsticks."
         }
     }
@@ -693,9 +693,9 @@ def arch_19_matchstick_pentagons_chain(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "19_matchstick_pentagons_chain",
         "hints": {
-            "tier_1": "Rule is M = 4n + 1.",
-            "tier_2": f"4 * {n} + 1.",
-            "tier_3": f"{total} matchsticks."
+            "tier_1": 'Focus on the core quantities and terms linked to matchstick pentagons chain within Patterns.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for matchstick pentagons chain and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for matchstick pentagons chain, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -725,9 +725,9 @@ def arch_20_matchstick_hexagons_chain(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "20_matchstick_hexagons_chain",
         "hints": {
-            "tier_1": "Rule is 5n + 1.",
-            "tier_2": f"5 * {n} + 1.",
-            "tier_3": f"{total} matchsticks."
+            "tier_1": 'Focus on the core quantities and terms linked to matchstick hexagons chain within Patterns.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for matchstick hexagons chain and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for matchstick hexagons chain, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -755,8 +755,8 @@ def arch_21_separate_independent_squares(rng: random.Random) -> Dict[str, Any]:
         "subskill": "21_separate_independent_squares",
         "hints": {
             "tier_1": f"Each separate square needs 4 sticks. Multiply {n} by 4.",
-            "tier_2": f"{n} * 4 = {total}.",
-            "tier_3": f"{total} matchsticks."
+            "tier_2": 'Recall the governing rule, relationship, or classification for separate independent squares and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for separate independent squares, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -782,9 +782,9 @@ def arch_22_separate_independent_triangles(rng: random.Random) -> Dict[str, Any]
         "term": 1,
         "subskill": "22_separate_independent_triangles",
         "hints": {
-            "tier_1": f"Multiply {n} by 3.",
-            "tier_2": f"{n} * 3 = {total}.",
-            "tier_3": f"{total} matchsticks."
+            "tier_1": 'Focus on the core quantities and terms linked to separate independent triangles within Patterns.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for separate independent triangles and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for separate independent triangles, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -812,9 +812,9 @@ def arch_23_matchstick_letter_h_pattern(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "23_matchstick_letter_h_pattern",
         "hints": {
-            "tier_1": f"Multiply {n} by 5.",
-            "tier_2": f"{n} * 5 = {total}.",
-            "tier_3": f"{total} matchsticks."
+            "tier_1": 'Focus on the core quantities and terms linked to matchstick letter h pattern within Patterns.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for matchstick letter h pattern and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for matchstick letter h pattern, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -842,9 +842,9 @@ def arch_24_matchstick_letter_e_pattern(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "24_matchstick_letter_e_pattern",
         "hints": {
-            "tier_1": f"Multiply {n} by 4.",
-            "tier_2": f"{n} * 4 = {total}.",
-            "tier_3": f"{total} matchsticks."
+            "tier_1": 'Focus on the core quantities and terms linked to matchstick letter e pattern within Patterns.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for matchstick letter e pattern and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for matchstick letter e pattern, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -874,7 +874,7 @@ def arch_25_inverse_matchstick_problem(rng: random.Random) -> Dict[str, Any]:
         "subskill": "25_inverse_matchstick_problem",
         "hints": {
             "tier_1": f"Subtract 1 from {matches}, then divide by 3.",
-            "tier_2": f"({matches} - 1) / 3 = {n}.",
-            "tier_3": f"{n} squares."
+            "tier_2": 'Recall the governing rule, relationship, or classification for inverse matchstick problem and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for inverse matchstick problem, checking units, signs, and Patterns conventions.'
         }
     }

@@ -51,7 +51,7 @@ def arch_01_indigenous_african_astronomy_heritage(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "How did communities without printing presses pass on wisdom?",
             "tier_2": "Oral traditions, songs, and cultural practices.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for indigenous african astronomy heritage, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["indigenous_astronomy_transmission_error"]
     }
@@ -92,7 +92,7 @@ def arch_02_xhosa_traditional_calendar_isilimela_pleiades(rng: random.Random) ->
         "hints": {
             "tier_1": "Isilimela is connected to 'ukulima' (to plow/plant).",
             "tier_2": "It marks the agricultural new year in June.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for xhosa traditional calendar isilimela pleiades, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["isilimela_calendar_significance_error"]
     }
@@ -133,7 +133,7 @@ def arch_03_sotho_tswana_starlore_selemela_agriculture(rng: random.Random) -> Di
         "hints": {
             "tier_1": "What does 'ho lema' mean in Sesotho/Setswana?",
             "tier_2": "It means to plow or cultivate crops.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sotho tswana starlore selemela agriculture, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["selemela_linguistic_agricultural_link"]
     }
@@ -174,7 +174,7 @@ def arch_04_san_bushman_starlore_milky_way_ashes(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Think about campfire ashes thrown into the night air.",
             "tier_2": "Wood embers and white ashes created the glowing starry path.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for san bushman starlore milky way ashes, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["san_starlore_mythology_confusion"]
     }
@@ -215,7 +215,7 @@ def arch_05_san_bushman_celestial_hunters_magellanic_clouds(rng: random.Random) 
         "hints": {
             "tier_1": "They were seen as celestial animals and hunting scenes.",
             "tier_2": "Hunting dogs chasing pigs (Dintsa le Dikolobe).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for san bushman celestial hunters magellanic clouds, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["magellanic_clouds_indigenous_interpretation"]
     }
@@ -262,7 +262,7 @@ def arch_06_venus_morning_evening_star_ikhwezi(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "Is the Morning Star a true star or a reflective planet?",
             "tier_2": "It is the planet Venus.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for venus morning evening star ikhwezi, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["venus_is_a_true_star_fallacy"]
     }
@@ -304,7 +304,7 @@ def arch_07_southern_cross_crux_and_pointers_navigation(rng: random.Random) -> D
         "hints": {
             "tier_1": "Which cardinal compass direction does the Southern Cross help locate?",
             "tier_2": "It points to the South Celestial Pole (True South).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for southern cross crux and pointers navigation, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["southern_cross_navigation_method_error"]
     }
@@ -345,7 +345,7 @@ def arch_08_sirius_inkwenkwezi_agricultural_calendar(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Sirius is the brightest star; how did farmers use it?",
             "tier_2": "To predict seasons, warmth, and planting cycles.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sirius inkwenkwezi agricultural calendar, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["sirius_seasonal_tracking_confusion"]
     }
@@ -386,7 +386,7 @@ def arch_09_ancient_african_observatories_adams_calendar(rng: random.Random) -> 
         "hints": {
             "tier_1": "What do ancient stone circles track in the sky?",
             "tier_2": "Solstices, equinoxes, and solar movements.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ancient african observatories adams calendar, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["megalithic_observatory_purpose_error"]
     }
@@ -428,7 +428,7 @@ def arch_10_ancient_african_observatories_nabta_playa(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Which solstice heralds the summer rainy season?",
             "tier_2": "Summer solstice sunrise alignment.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ancient african observatories nabta playa, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["nabta_playa_chronology_and_alignment"]
     }
@@ -469,7 +469,7 @@ def arch_11_cultural_interpretations_shooting_stars_meteors(rng: random.Random) 
         "hints": {
             "tier_1": "Does a real star fall from the sky?",
             "tier_2": "Small space dust particles burn in Earth's atmosphere.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for cultural interpretations shooting stars meteors, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["shooting_star_is_a_falling_star_myth"]
     }
@@ -511,7 +511,7 @@ def arch_12_cultural_interpretations_comets_celestial_messengers(rng: random.Ran
         "hints": {
             "tier_1": "What are comets made of? Ice, rock, and dust.",
             "tier_2": "Ancient societies saw them as dramatic omens.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for cultural interpretations comets celestial messengers, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["comet_omen_vs_physical_nature"]
     }
@@ -560,7 +560,7 @@ def arch_13_geocentric_model_aristotle_ptolemy_earth_centred(rng: random.Random)
         "hints": {
             "tier_1": "What does 'geo' mean? Earth.",
             "tier_2": "Geocentric means Earth-centered.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for geocentric model aristotle ptolemy earth centred, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["geocentric_model_principles_error"]
     }
@@ -602,7 +602,7 @@ def arch_14_ptolemaic_epicycles_explaining_planetary_motion(rng: random.Random) 
         "hints": {
             "tier_1": "Think about circles moving upon circles.",
             "tier_2": "Ptolemy called these circles on circles 'epicycles'.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ptolemaic epicycles explaining planetary motion, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["epicycle_concept_confusion"]
     }
@@ -652,7 +652,7 @@ def arch_15_heliocentric_model_copernicus_sun_centred(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "What does 'helios' mean? Sun.",
             "tier_2": "Copernicus placed the Sun at the center.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for heliocentric model copernicus sun centred, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["copernican_heliocentric_model_principles"]
     }
@@ -693,7 +693,7 @@ def arch_16_apparent_retrograde_motion_mars_perspective(rng: random.Random) -> D
         "hints": {
             "tier_1": "Think about passing a slower car on the highway.",
             "tier_2": "Faster inner Earth overtakes slower outer Mars.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for apparent retrograde motion mars perspective, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["retrograde_motion_physical_vs_perspective_error"]
     }
@@ -735,7 +735,7 @@ def arch_17_tycho_brahe_naked_eye_astronomical_measurements(rng: random.Random) 
         "hints": {
             "tier_1": "Tycho lived before telescopes were invented.",
             "tier_2": "He made the most accurate naked-eye planetary measurements in history.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for tycho brahe naked eye astronomical measurements, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["tycho_brahe_telescope_chronology_error"]
     }
@@ -784,7 +784,7 @@ def arch_18_keplers_first_law_elliptical_orbits(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "What oval geometric shape replaces a circle?",
             "tier_2": "An ellipse, with the Sun at one focus.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for keplers first law elliptical orbits, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["keplers_first_law_shape_error"]
     }
@@ -826,7 +826,7 @@ def arch_19_keplers_second_law_orbital_speeds_perihelion_aphelion(rng: random.Ra
         "hints": {
             "tier_1": "Does gravity pull harder when you are closer or farther?",
             "tier_2": "Fastest when closest (perihelion), slowest when farthest (aphelion).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for keplers second law orbital speeds perihelion aphelion, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["keplers_second_law_orbital_speed_inversion"]
     }
@@ -868,7 +868,7 @@ def arch_20_keplers_third_law_orbital_period_distance_ratio(rng: random.Random) 
         "hints": {
             "tier_1": "Do outer planets like Neptune take longer to orbit than inner planets like Earth?",
             "tier_2": "Greater distance means much longer orbital period.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for keplers third law orbital period distance ratio, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["keplers_third_law_distance_period_fallacy"]
     }
@@ -911,7 +911,7 @@ def arch_21_invention_of_optical_telescope_hans_lippershey(rng: random.Random) -
         "hints": {
             "tier_1": "Which instrument uses lenses to make distant stars and ships look closer?",
             "tier_2": "The telescope (refracting).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for invention of optical telescope hans lippershey, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["telescope_invention_chronology_error"]
     }
@@ -953,7 +953,7 @@ def arch_22_galileo_galilei_systematic_telescopic_observations(rng: random.Rando
         "hints": {
             "tier_1": "Did Galileo point the telescope at the sky or just use it on land?",
             "tier_2": "First to systematically observe and publish celestial telescopic discoveries.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for galileo galilei systematic telescopic observations, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["galileo_invented_telescope_myth"]
     }
@@ -997,7 +997,7 @@ def arch_23_galilean_moons_of_jupiter_revolution(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "If moons orbit Jupiter, does everything have to orbit Earth?",
             "tier_2": "Proved objects can orbit bodies other than Earth.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for galilean moons of jupiter revolution, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["galilean_moons_geocentric_refutation"]
     }
@@ -1039,7 +1039,7 @@ def arch_24_phases_of_venus_proving_heliocentrism(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "If Venus shows full and gibbous phases, must it travel behind the Sun?",
             "tier_2": "Yes, proving Venus orbits the Sun directly.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for phases of venus proving heliocentrism, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["phases_of_venus_heliocentric_proof"]
     }
@@ -1080,7 +1080,7 @@ def arch_25_lunar_craters_and_imperfection_of_celestial_bodies(rng: random.Rando
         "hints": {
             "tier_1": "Did Galileo find a smooth glass ball or rugged mountains and craters?",
             "tier_2": "Craters, valleys, and mountains like Earth.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lunar craters and imperfection of celestial bodies, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["crystalline_sphere_dogma_error"]
     }

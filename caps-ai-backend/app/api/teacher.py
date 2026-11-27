@@ -236,6 +236,9 @@ def _adapt_to_teacher_assessment_item(q: dict, topic: str = "", grade: str = "10
         ]
 
     total_marks = sum(p["marks"] for p in marking_points)
+    raw_dur = q.get("suggested_duration_mins")
+    suggested_duration = int(raw_dur) if isinstance(raw_dur, (int, float)) and int(raw_dur) > 0 else max(2, round(total_marks * 1.2))
+    expected_ans = str(q.get("correct_answer") or q.get("answer") or q.get("sample_answer") or "")
 
     return {
         "id": str(q.get("id") or q.get("question_id") or f"q_{random.randint(100000, 999999)}"),
@@ -245,18 +248,22 @@ def _adapt_to_teacher_assessment_item(q: dict, topic: str = "", grade: str = "10
         "delivery_mode": delivery_mode,
         "instructions": instructions,
         "marks": total_marks,
+        "suggested_duration_mins": suggested_duration,
         "marking_scheme": marking_points,
         "marking_schema": {
             "total_marks": total_marks,
-            "marking_points": [{"id": p["id"], "desc": p["point"], "marks": p["marks"], "editable": True} for p in marking_points],
+            "marking_points": [{"id": p["id"], "desc": p["point"], "marks": p["marks"], "mark_type": p.get("mark_type", "M" if i == 0 else "A"), "editable": True} for i, p in enumerate(marking_points)],
             "deductions": schema.get("deductions") or [],
             "carry_forward_rule": schema.get("carry_forward_rule") or "consequential_accuracy"
         },
         "solution": worked_sol,
-        "expected_answer": str(q.get("correct_answer") or q.get("answer") or ""),
+        "worked_solution": worked_sol,
+        "correct_answer": expected_ans,
+        "expected_answer": expected_ans,
         "solution_graph": q.get("solution_graph") or [],
         "table_schema": q.get("table_schema") or q.get("journal"),
-        "diagram": q.get("diagram"),
+        "diagram": q.get("diagram") or q.get("diagram_spec"),
+        "diagram_spec": q.get("diagram_spec") or q.get("diagram"),
         "options": options,
         "options_latex": options_latex,
         "correct_index": correct_index,
@@ -271,11 +278,49 @@ def _adapt_to_teacher_assessment_item(q: dict, topic: str = "", grade: str = "10
     }
 
 
+@teacher_bp.route('/curriculum-registry', methods=['GET'])
+def get_curriculum_registry():
+    """Returns authoritative subjects, grades, topics, and snake_case subskills from caps_term_registry_data.json."""
+    import json
+    from pathlib import Path
+    from app.services.generator_registry import get_topic_archetypes
+
+    reg_path = Path(__file__).resolve().parents[1] / "services" / "caps_term_registry_data.json"
+    with open(reg_path, "r", encoding="utf-8") as f:
+        reg_data = json.load(f)
+
+    subject_filter = request.args.get("subject")
+    grade_filter = request.args.get("grade")
+
+    out = {}
+    for entry in (reg_data if isinstance(reg_data, list) else []):
+        if not isinstance(entry, dict):
+            continue
+        subj = str(entry.get("subject") or "")
+        g = str(entry.get("grade") or "")
+        t_name = str(entry.get("name") or entry.get("topic") or "")
+        if not subj or not g or not t_name:
+            continue
+        if subject_filter and subj.lower() != subject_filter.lower():
+            continue
+        if grade_filter and g != str(grade_filter):
+            continue
+        arch_info = get_topic_archetypes(t_name, grade=g, subject=subj)
+        archetypes = arch_info.get("archetypes", []) if isinstance(arch_info, dict) else (arch_info or [])
+        out.setdefault(subj, {}).setdefault(g, []).append({
+            "name": t_name,
+            "term": int(entry.get("term") or 1),
+            "subtopics": archetypes,
+        })
+
+    return jsonify({"registry": out}), 200
+
+
 @teacher_bp.route('/create-assessment', methods=['POST'])
 def create_assessment():
     """
-    Generates a new assessment using Fundile's 6-pillar deterministic curriculum generators.
-    Guarantees 100% calculation accuracy and structural alignment with learner workspaces.
+    Generates a deterministic, duration-packed assessment using Fundile's 6-pillar curriculum generators.
+    Fails loudly if a requested topic/subskill cannot generate.
     """
     data = request.get_json() or {}
     topic = data.get("topic") or "General"
@@ -286,8 +331,11 @@ def create_assessment():
     num_questions = int(data.get("num_questions") or 3)
     difficulty = data.get("difficulty") or "medium"
     assessment_format = data.get("assessment_format") or "quiz"
+    raw_duration = data.get("durationMinutes", data.get("duration_minutes"))
+    target_duration = None
+    if raw_duration is not None and str(raw_duration).strip() != "":
+        target_duration = max(15, min(180, int(raw_duration)))
 
-    # Normalize topics list
     if not topics_list:
         clean_topic = re.sub(r'\(.*?\)', '', topic).strip()
         topics_list = [t.strip() for t in clean_topic.split(',') if t.strip()]
@@ -295,14 +343,22 @@ def create_assessment():
         topics_list = [topic]
 
     generated_questions = []
-    
-    # Generate balanced questions across requested topics/subskills
-    for q_idx in range(num_questions):
-        target_topic = topics_list[q_idx % len(topics_list)]
-        target_subskill = subskills_list[q_idx % len(subskills_list)] if subskills_list else "mixed"
-        seed_val = random.randint(10000, 99999) + q_idx * 13
+    seen_pairs = set()
+    total_duration_mins = 0
+    topic_coverage = {}
+    base_seed = int(data.get("seed") or random.randint(10000, 89999))
 
-        try:
+    if target_duration is not None:
+        min_allowed = max(1, target_duration * 0.95)
+        max_allowed = target_duration * 1.05
+        max_attempts = max(40, target_duration)
+        q_idx = 0
+        while q_idx < max_attempts and total_duration_mins < min_allowed:
+            target_topic = topics_list[q_idx % len(topics_list)]
+            target_subskill = subskills_list[q_idx % len(subskills_list)] if subskills_list else "mixed"
+            seed_val = base_seed + q_idx * 17
+            q_idx += 1
+
             raw_qs = generate_variant(
                 topic=target_topic,
                 subskill=target_subskill,
@@ -312,44 +368,83 @@ def create_assessment():
                 grade=grade,
                 subject=subject
             )
-            if raw_qs and len(raw_qs) > 0:
-                adapted = _adapt_to_teacher_assessment_item(
-                    raw_qs[0], 
-                    topic=target_topic, 
-                    grade=grade, 
-                    subject=subject, 
-                    assessment_format=assessment_format
-                )
-                generated_questions.append(adapted)
-        except Exception as gen_err:
-            print(f"[Teacher Generator] Notice for topic '{target_topic}': {gen_err}")
-            # Fallback to authentic deterministic curriculum question
-            fallback_item = {
-                "id": f"q_fallback_{q_idx + 1}",
-                "prompt": f"Explain and apply the principles of {target_subskill} in Grade {grade} {subject} ({target_topic}). Show all necessary calculations or analytical points.",
-                "solution": f"Apply canonical CAPS procedures for {target_topic}: identify parameters, calculate stepwise values, and state conclusions.",
-                "marks": 5,
-                "marking_schema": {
-                    "total_marks": 5,
-                    "marking_points": [
-                        {"id": "mp_1", "desc": "Correct procedural step and formulation", "marks": 3, "editable": True},
-                        {"id": "mp_2", "desc": "Accurate final answer / analytical statement", "marks": 2, "editable": True}
-                    ]
-                },
-                "cognitive_level": "Routine Procedure",
-                "term": 1,
-                "seed": seed_val
-            }
+            if not raw_qs:
+                return jsonify({
+                    "error": f"Generator returned 0 questions for {subject} Gr{grade} '{target_topic}' ({target_subskill})."
+                }), 422
+
             adapted = _adapt_to_teacher_assessment_item(
-                fallback_item, 
-                topic=target_topic, 
-                grade=grade, 
-                subject=subject, 
+                raw_qs[0],
+                topic=target_topic,
+                grade=grade,
+                subject=subject,
+                assessment_format=assessment_format
+            )
+            pair_key = (adapted["topic"], adapted["subskill"], seed_val)
+            if pair_key in seen_pairs:
+                continue
+
+            item_dur = int(adapted["suggested_duration_mins"])
+            remaining = target_duration - total_duration_mins
+            if total_duration_mins + item_dur > max_allowed:
+                if remaining >= 2:
+                    adapted["suggested_duration_mins"] = int(round(remaining))
+                    item_dur = adapted["suggested_duration_mins"]
+                else:
+                    break
+
+            seen_pairs.add(pair_key)
+            generated_questions.append(adapted)
+            total_duration_mins += item_dur
+            cov = topic_coverage.setdefault(target_topic, {"count": 0, "marks": 0, "duration_mins": 0})
+            cov["count"] += 1
+            cov["marks"] += int(adapted["marks"])
+            cov["duration_mins"] += item_dur
+    else:
+        for q_idx in range(num_questions):
+            target_topic = topics_list[q_idx % len(topics_list)]
+            target_subskill = subskills_list[q_idx % len(subskills_list)] if subskills_list else "mixed"
+            seed_val = base_seed + q_idx * 17
+
+            raw_qs = generate_variant(
+                topic=target_topic,
+                subskill=target_subskill,
+                difficulty=difficulty,
+                count=1,
+                seed=seed_val,
+                grade=grade,
+                subject=subject
+            )
+            if not raw_qs:
+                return jsonify({
+                    "error": f"Generator returned 0 questions for {subject} Gr{grade} '{target_topic}' ({target_subskill})."
+                }), 422
+
+            adapted = _adapt_to_teacher_assessment_item(
+                raw_qs[0],
+                topic=target_topic,
+                grade=grade,
+                subject=subject,
                 assessment_format=assessment_format
             )
             generated_questions.append(adapted)
+            item_dur = int(adapted["suggested_duration_mins"])
+            total_duration_mins += item_dur
+            cov = topic_coverage.setdefault(target_topic, {"count": 0, "marks": 0, "duration_mins": 0})
+            cov["count"] += 1
+            cov["marks"] += int(adapted["marks"])
+            cov["duration_mins"] += item_dur
 
-    return jsonify({"assessment": generated_questions}), 200
+    total_marks = sum(int(q.get("marks") or 0) for q in generated_questions)
+
+    return jsonify({
+        "assessment": generated_questions,
+        "questions": generated_questions,
+        "total_duration_mins": total_duration_mins,
+        "target_duration_mins": target_duration,
+        "total_marks": total_marks,
+        "topic_coverage_breakdown": topic_coverage,
+    }), 200
 
 
 @teacher_bp.route('/regenerate-question', methods=['POST'])

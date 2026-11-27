@@ -47,8 +47,8 @@ def _gen_vat_exclusive_to_vat_amount(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the exclusive price by 15% (0,15).",
-        tier_2=f"{_fmt_curr(price_excl)} × 0,15 = {correct_ans}.",
-        tier_3=f"VAT = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(price_excl)} × 0,15 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -84,8 +84,8 @@ def _gen_vat_exclusive_to_inclusive(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the exclusive price by 1,15.",
-        tier_2=f"{_fmt_curr(price_excl)} × 1,15 = {correct_ans}.",
-        tier_3=f"Inclusive price = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(price_excl)} × 1,15 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -127,8 +127,8 @@ def _gen_vat_extract_from_inclusive(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Do NOT multiply by 0,15 directly. Divide by 1,15 first, then multiply by 0,15.",
-        tier_2=f"({_fmt_curr(price_incl)} ÷ 1,15) × 0,15 = {correct_ans}.",
-        tier_3=f"VAT amount = {correct_ans}.",
+        tier_2=f"Evaluate ({_fmt_curr(price_incl)} ÷ 1,15) × 0,15 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -168,8 +168,8 @@ def _gen_vat_inclusive_to_exclusive(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide the inclusive price by 1,15.",
-        tier_2=f"{_fmt_curr(price_incl)} ÷ 1,15 = {correct_ans}.",
-        tier_3=f"Exclusive price = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(price_incl)} ÷ 1,15 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -222,7 +222,7 @@ def _gen_vat_zero_rated_basic_food_classification(r: random.Random) -> Dict[str,
         explanation=explanation,
         tier_1="Basic staples like brown bread, milk, and eggs carry 0% VAT in South Africa.",
         tier_2=f"{target_item} is an essential nutritious staple.",
-        tier_3=f"Classification: {correct_ans}.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -269,8 +269,8 @@ def _gen_vat_till_slip_multi_item_audit(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add only the standard-rated items, then calculate VAT using ÷ 1,15 × 0,15.",
-        tier_2=f"Standard items total {_fmt_curr(total_std_incl)}. ({_fmt_curr(total_std_incl)} ÷ 1,15) × 0,15 = {correct_ans}.",
-        tier_3=f"Total VAT = {correct_ans}.",
+        tier_2=f"Evaluate Standard items total {_fmt_curr(total_std_incl)}. ({_fmt_curr(total_std_incl)} ÷ 1,15) × 0,15 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -311,8 +311,8 @@ def _gen_vat_invoice_discount_then_vat(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1=f"Subtract {discount_pct}% discount from {_fmt_curr(catalogue_price)}, then multiply by 1,15.",
-        tier_2=f"Net excl = {_fmt_curr(discounted_excl)}. Total incl = {_fmt_curr(discounted_excl)} × 1,15 = {correct_ans}.",
-        tier_3=f"Final payable = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Net excl = {_fmt_curr(discounted_excl)}. Total incl carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -358,7 +358,7 @@ def _gen_vat_vendor_input_vs_output(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Output VAT = Sales × 0,15. Input VAT = Purchases × 0,15. Subtract Input from Output.",
-        tier_2=f"Output = {_fmt_curr(output_vat)}. Input = {_fmt_curr(input_vat)}. Net = {_fmt_curr(output_vat)} - {_fmt_curr(input_vat)}.",
-        tier_3=f"Net VAT payable = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Output = {_fmt_curr(output_vat)}. Input carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )

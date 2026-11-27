@@ -504,7 +504,7 @@ def build_35_thermal_expansion_and_thermal_conductivity(rng: random.Random) -> D
     ]
     sc = rng.choice(scenarios)
     prompt = f"{sc['ctx']}\n\n{sc['q']}"
-    sample = f"Explanation: {sc['ans']}."
+    sample = f"**Step 1 (Context):** {sc['ctx']}\n**Step 2 (Explanation):** {sc['ans']}."
     return _pillars(
         qid=f"ps11_35_{rng.randint(10000, 99999)}",
         subskill="35_thermal_expansion_and_thermal_conductivity",
@@ -920,7 +920,7 @@ def build_43_gold_cyanidation_redox_and_environmental_impact(rng: random.Random)
         f"$${a['eq']}$$\n\n"
         f"{a['q']}"
     )
-    sample = f"Answer: {a['ans']}."
+    sample = f"**Step 1 (Focus):** {a['focus']}\n**Step 2 (Answer):** {a['ans']}."
     return _pillars(
         qid=f"ps11_43_{rng.randint(10000, 99999)}",
         subskill="43_gold_cyanidation_redox_and_environmental_impact",

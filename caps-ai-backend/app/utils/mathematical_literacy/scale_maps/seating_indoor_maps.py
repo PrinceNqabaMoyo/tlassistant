@@ -61,7 +61,7 @@ def _gen_map_seat_cinema_theatre_grid_row_seat_number(r: random.Random) -> Dict[
         s1, s2, s3, r,
         tier_1_hint=f"Total capacity = {row_count} × {seats_per_row}.",
         tier_2_hint=f"Subtract seat {chosen_seat} from total row width {seats_per_row}.",
-        tier_3_hint=f"{ans}.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -77,12 +77,12 @@ def _gen_map_seat_stadium_stands_turnstiles_gate(r: random.Random) -> Dict[str, 
         f"**[ Admission: Gate {gate} | Stand: {stand} | Block: {block} | Seat: 42 ]**\n\n"
         f"According to the stadium perimeter map, why must the spectator enter strictly through **{gate}**?"
     )
-    ans = f"Gate {gate} is the designated perimeter turnstile providing direct, unblocked access to {stand} Block {block}, preventing overcrowding and security bottlenecks in other stadium quadrants."
+    ans = f"{gate} is the designated perimeter turnstile providing direct, unblocked access to {stand} Block {block}, preventing overcrowding and security bottlenecks in other stadium quadrants."
     opts = [
-        f"Gate {gate} is the designated perimeter turnstile providing direct, unblocked access to {stand} Block {block}, preventing overcrowding and security bottlenecks in other stadium quadrants.",
-        "Spectators can enter through any gate if they arrive before kickoff.",
-        "Gate numbers correspond to the spectator's home street address.",
-        "Tickets are only scanned at gates that sell cold drinks.",
+        ans,
+        f"Spectators holding valid tickets may enter through any perimeter gate if they arrive at least thirty minutes before kickoff and walk across the pitch.",
+        f"Stadium perimeter gate numbers correspond strictly to the spectator's residential street postal code rather than the seating block printed on the ticket.",
+        f"Electronic admission tickets can only be scanned at outer concourse gates located adjacent to the stadium food and cold-drink concession stands.",
     ]
 
     s1 = f"Understand crowd control logistics and zonal ingress routing in large sporting venues."
@@ -105,7 +105,7 @@ def _gen_map_seat_stadium_stands_turnstiles_gate(r: random.Random) -> Dict[str, 
         custom_options=opts,
         tier_1_hint="Why do large stadiums have multiple lettered/numbered gates around the outside?",
         tier_2_hint="Specific gates provide direct access to specific stands to manage crowd flow and safety.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -151,8 +151,8 @@ def _gen_map_seat_classroom_exam_hall_spacing(r: random.Random) -> Dict[str, Any
         s1, s2, s3, r,
         custom_options=opts,
         tier_1_hint=f"Multiply {rows} rows by {desks_per_row} desks.",
-        tier_2_hint=f"Total capacity = {rows} × {desks_per_row} = {total_desks}.",
-        tier_3_hint=f"{ans}",
+        tier_2_hint=f"Evaluate Total capacity = {rows} × {desks_per_row} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -206,7 +206,7 @@ def _gen_map_seat_aeroplane_cabin_window_aisle(r: random.Random) -> Dict[str, An
         custom_options=opts,
         tier_1_hint=f"Look at where Seat {seat_letter} sits in the diagram above.",
         tier_2_hint=f"A and F are at the windows; C and D are next to the aisle; B and E are in the middle.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -249,7 +249,7 @@ def _gen_map_seat_event_banquet_round_tables(r: random.Random) -> Dict[str, Any]
         s1, s2, s3, r,
         tier_1_hint=f"Find the total at round tables: {tables} × {chairs_per_table} = {tables * chairs_per_table}.",
         tier_2_hint=f"Add the {head_table_guests} head table guests: {tables * chairs_per_table} + {head_table_guests}.",
-        tier_3_hint=f"Total capacity = {total_guests} guests.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -270,9 +270,9 @@ def _gen_map_indoor_shopping_mall_directory_navigation(r: random.Random) -> Dict
     ans = f"Find column {grid_col} on the horizontal grid axis, find row {grid_row} on the vertical axis, and locate the square where column {grid_col} and row {grid_row} intersect."
     opts = [
         f"Find column {grid_col} on the horizontal grid axis, find row {grid_row} on the vertical axis, and locate the square where column {grid_col} and row {grid_row} intersect.",
-        f"Walk {grid_row} kilometres in the direction of letter {grid_col}.",
-        f"Count {grid_row} shops starting from entrance {grid_col}.",
-        f"Take elevator {grid_col} up to floor {grid_row}.",
+        f"Walk {grid_row} kilometres outside the shopping mall perimeter in the compass direction indicated by letter {grid_col}.",
+        f"Count {grid_row} individual retail storefronts clockwise starting from the main pedestrian entrance marked {grid_col}.",
+        f"Take service elevator {grid_col} directly up to shopping level {grid_row} and ask security for the store's street number.",
     ]
 
     s1 = f"Understand alphanumeric grid referencing on indoor floor plans: Column letter on one axis intersects row number on the other axis."
@@ -296,7 +296,7 @@ def _gen_map_indoor_shopping_mall_directory_navigation(r: random.Random) -> Dict
         custom_options=opts,
         tier_1_hint=f"What do the letter {grid_col} and number {grid_row} represent on a map grid?",
         tier_2_hint=f"Locate column {grid_col} and row {grid_row} and find where they meet.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -325,7 +325,7 @@ def _gen_map_indoor_shopping_mall_directory_navigation(r: random.Random) -> Dict
         custom_options=opts,
         tier_1_hint="Read the exact directions provided on the directory board.",
         tier_2_hint="The path involves walking straight past the fountain, then turning right at the elevator.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -373,7 +373,7 @@ def _gen_map_indoor_evacuation_shortest_emergency_exit(r: random.Random) -> Dict
         custom_options=opts,
         tier_1_hint=f"Compare the two distances: {_fmt(d_exit1_m)} m vs {_fmt(d_exit2_m)} m.",
         tier_2_hint="In a fire emergency, always use the closest available exit route.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -402,7 +402,7 @@ def _gen_map_indoor_evacuation_shortest_emergency_exit(r: random.Random) -> Dict
         custom_options=opts,
         tier_1_hint="What happens to electric elevators if a building's power cuts during a fire?",
         tier_2_hint="Elevators can trap passengers or fill with smoke; stairwells are protected fire escapes.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -449,7 +449,7 @@ def _gen_map_indoor_universal_wheelchair_accessibility(r: random.Random) -> Dict
         custom_options=opts,
         tier_1_hint="How can a person in a wheelchair move between different floor levels?",
         tier_2_hint="Ramps with gentle slopes and platform lifts allow step-free access.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -478,6 +478,6 @@ def _gen_map_indoor_universal_wheelchair_accessibility(r: random.Random) -> Dict
         custom_options=opts,
         tier_1_hint="How can a person in a wheelchair move between different floor levels?",
         tier_2_hint="Ramps with gentle slopes and platform lifts allow step-free access.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )

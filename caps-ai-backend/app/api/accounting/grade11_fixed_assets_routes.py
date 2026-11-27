@@ -1,7 +1,7 @@
 from flask import jsonify, request
 
 from . import accounting_bp
-from ...utils.grade11_accounting.fixed_assets_generator import generate_questions
+from ...utils.grade11_accounting.fixed_assets_legacy_generator import generate_questions
 
 
 @accounting_bp.route('/grade11/accounting/fixed-assets/generate', methods=['POST'])

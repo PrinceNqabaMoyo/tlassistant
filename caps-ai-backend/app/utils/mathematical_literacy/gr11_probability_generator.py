@@ -118,7 +118,7 @@ def _subskill_1(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Divide {n_fav} by {n_total} and simplify.", "tier_2": f"{n_fav}/{n_total} = {num}/{den}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Divide {n_fav} by {n_total} and simplify.", "tier_2": f"Evaluate {n_fav}/{n_total} carefully and check the units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_2(r: random.Random) -> Dict[str, Any]:
@@ -149,7 +149,7 @@ def _subskill_2(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Divide frequency by total trials.", "tier_2": f"{freq} / {trials}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Divide frequency by total trials.", "tier_2": f"Divide the observed frequency ({freq}) by {trials} total trials.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_3(r: random.Random) -> Dict[str, Any]:
@@ -173,7 +173,7 @@ def _subskill_3(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Think about what happens to experimental results when trials become very large.", "tier_2": "Law of Large Numbers.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Think about what happens to experimental results when trials become very large.", "tier_2": "Compute the step Law of Large Numbers carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_4(r: random.Random) -> Dict[str, Any]:
@@ -202,7 +202,7 @@ def _subskill_4(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Subtract {p_pct}% from 100%.", "tier_2": f"100 - {p_pct}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Subtract {p_pct}% from 100%.", "tier_2": f"Subtract the event percentage ({p_pct}%) from 100%.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_5(r: random.Random) -> Dict[str, Any]:
@@ -224,7 +224,7 @@ def _subskill_5(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Look for an outcome that cannot happen on a 1-6 die.", "tier_2": "Numbers greater than 6 don't exist on the die.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Look for an outcome that cannot happen on a 1-6 die.", "tier_2": "Numbers greater than 6 don't exist on the die.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_6(r: random.Random) -> Dict[str, Any]:
@@ -254,7 +254,7 @@ def _subskill_6(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "0 = impossible, 0,5 = even chance, 1 = certain.", "tier_2": f"Where does {_fmt_dec(p_val, 2)} sit?", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "0 = impossible, 0,5 = even chance, 1 = certain.", "tier_2": f"Where does {_fmt_dec(p_val, 2)} sit?", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_7(r: random.Random) -> Dict[str, Any]:
@@ -297,7 +297,7 @@ def _subskill_7(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"List outcomes in {fav} out of 6.", "tier_2": f"{n_fav}/6 simplified.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"List outcomes in {fav} out of 6.", "tier_2": f"Divide {n_fav} favourable faces by 6 and simplify the fraction.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_8(r: random.Random) -> Dict[str, Any]:
@@ -340,7 +340,7 @@ def _subskill_8(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"There are {n_fav} favourable cards in a deck of 52.", "tier_2": f"{n_fav} / 52.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"There are {n_fav} favourable cards in a deck of 52.", "tier_2": f"Divide {n_fav} favourable cards by 52 total cards and simplify.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_9(r: random.Random) -> Dict[str, Any]:
@@ -372,7 +372,7 @@ def _subskill_9(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Divide {angle} by 360.", "tier_2": f"{angle} / 360 simplified.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Divide {angle} by 360.", "tier_2": f"Compute the step {angle} / 360 simplified carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_10(r: random.Random) -> Dict[str, Any]:
@@ -402,7 +402,7 @@ def _subskill_10(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Multiply (1/6) by {trials}.", "tier_2": f"{trials} / 6.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Multiply (1/6) by {trials}.", "tier_2": f"Compute the step {trials} / 6 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 # ----------------------------------------------------------------------------
@@ -430,7 +430,7 @@ def _subskill_11(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Can a number be both even and odd at the same time?", "tier_2": "Zero common outcomes = mutually exclusive.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Can a number be both even and odd at the same time?", "tier_2": "Zero common outcomes = mutually exclusive.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_12(r: random.Random) -> Dict[str, Any]:
@@ -461,7 +461,7 @@ def _subskill_12(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Add P(A) and P(B).", "tier_2": f"{p_a} + {p_b}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Add P(A) and P(B).", "tier_2": f"Compute the step {p_a} + {p_b} carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_13(r: random.Random) -> Dict[str, Any]:
@@ -496,7 +496,7 @@ def _subskill_13(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Add P(S) and P(R), then subtract the overlap P(S and R).", "tier_2": f"{p_a} + {p_b} - {p_both}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Add P(S) and P(R), then subtract the overlap P(S and R).", "tier_2": f"Compute the step {p_a} + {p_b} - {p_both} carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_14(r: random.Random) -> Dict[str, Any]:
@@ -531,7 +531,7 @@ def _subskill_14(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "P(A and B) = P(A) + P(B) - P(A or B).", "tier_2": f"{p_a} + {p_b} - {p_or}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "P(A and B) = P(A) + P(B) - P(A or B).", "tier_2": f"Compute the step {p_a} + {p_b} - {p_or} carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_15(r: random.Random) -> Dict[str, Any]:
@@ -559,7 +559,7 @@ def _subskill_15(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Check if P(Alert 1 AND Alert 2) equals zero.", "tier_2": f"P(intersection) = {p_both}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Check if P(Alert 1 AND Alert 2) equals zero.", "tier_2": f"Evaluate P(intersection) carefully and check the units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_16(r: random.Random) -> Dict[str, Any]:
@@ -586,7 +586,7 @@ def _subskill_16(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "List the numbers: {2, 3, 4, 6} out of 6.", "tier_2": "4/6 simplified.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "List the numbers: {2, 3, 4, 6} out of 6.", "tier_2": "Compute the step 4/6 simplified carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_17(r: random.Random) -> Dict[str, Any]:
@@ -618,7 +618,7 @@ def _subskill_17(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Subtract the sum of the known probabilities from 1.", "tier_2": f"1 - ({p1} + {p2}).", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Subtract the sum of the known probabilities from 1.", "tier_2": f"Compute the step 1 - ({p1} + {p2}) carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_18(r: random.Random) -> Dict[str, Any]:
@@ -648,7 +648,7 @@ def _subskill_18(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Calculate 1 - (0,10 * 0,10).", "tier_2": "1 - 0,01 = 0,99.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Calculate 1 - (0,10 * 0,10).", "tier_2": "Compute the step 1 - 0,01 = 0,99 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_19(r: random.Random) -> Dict[str, Any]:
@@ -674,7 +674,7 @@ def _subskill_19(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "100% - 55% - 10%.", "tier_2": "100 - 65 = 35%.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "100% - 55% - 10%.", "tier_2": "Compute the step 100 - 65 = 35% carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_20(r: random.Random) -> Dict[str, Any]:
@@ -710,7 +710,7 @@ def _subskill_20(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Add {n_a} + {n_s} and subtract overlap {n_both}.", "tier_2": f"({n_at_least_one}) / 100.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Add {n_a} + {n_s} and subtract overlap {n_both}.", "tier_2": f"Compute the step ({n_at_least_one}) / 100 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 # ----------------------------------------------------------------------------
@@ -737,7 +737,7 @@ def _subskill_21(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Find the Girls row and History column.", "tier_2": "Look at the intersection.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Find the Girls row and History column.", "tier_2": "Compute the step Look at the intersection carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_22(r: random.Random) -> Dict[str, Any]:
@@ -763,7 +763,7 @@ def _subskill_22(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Subtract Passed from Total for Male Candidates.", "tier_2": "55 - 42.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Subtract Passed from Total for Male Candidates.", "tier_2": "Compute the step 55 - 42 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_23(r: random.Random) -> Dict[str, Any]:
@@ -794,7 +794,7 @@ def _subskill_23(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Divide Female Total by Grand Total.", "tier_2": "110 / 200.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Divide Female Total by Grand Total.", "tier_2": "Compute the step 110 / 200 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_24(r: random.Random) -> Dict[str, Any]:
@@ -828,7 +828,7 @@ def _subskill_24(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Divide the intersecting cell (Female & SUV) by Grand Total 200.", "tier_2": "50 / 200.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Divide the intersecting cell (Female & SUV) by Grand Total 200.", "tier_2": "Compute the step 50 / 200 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_25(r: random.Random) -> Dict[str, Any]:
@@ -864,7 +864,7 @@ def _subskill_25(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Divide number who Attended and Passed by Total who Attended.", "tier_2": "45 / 50.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Divide number who Attended and Passed by Total who Attended.", "tier_2": "Compute the step 45 / 50 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_26(r: random.Random) -> Dict[str, Any]:
@@ -888,7 +888,7 @@ def _subskill_26(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Compare 90% with 50%.", "tier_2": "Higher pass rate for attendees indicates dependence.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Compare 90% with 50%.", "tier_2": "Higher pass rate for attendees indicates dependence.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_27(r: random.Random) -> Dict[str, Any]:
@@ -927,7 +927,7 @@ def _subskill_27(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Boys Total + Accounting Total - Boys taking Accounting.", "tier_2": "60 + 70 - 32 = 98.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Boys Total + Accounting Total - Boys taking Accounting.", "tier_2": "Compute the step 60 + 70 - 32 = 98 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_28(r: random.Random) -> Dict[str, Any]:
@@ -950,7 +950,7 @@ def _subskill_28(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Positive test row, No Malaria column.", "tier_2": "Read cell (Positive, No Malaria).", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Positive test row, No Malaria column.", "tier_2": "Read cell (Positive, No Malaria).", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_29(r: random.Random) -> Dict[str, Any]:
@@ -985,7 +985,7 @@ def _subskill_29(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "True Positives divided by Total with Malaria.", "tier_2": "180 / 190.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "True Positives divided by Total with Malaria.", "tier_2": "Compute the step 180 / 190 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_30(r: random.Random) -> Dict[str, Any]:
@@ -1015,7 +1015,7 @@ def _subskill_30(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "True Negatives divided by Total with No Malaria.", "tier_2": "790 / 810.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "True Negatives divided by Total with No Malaria.", "tier_2": "Compute the step 790 / 810 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 # ----------------------------------------------------------------------------
@@ -1042,7 +1042,7 @@ def _subskill_31(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Look at the intersection count given in the prompt.", "tier_2": f"Both M and P = {n_inter}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Look at the intersection count given in the prompt.", "tier_2": f"Compute the step Both M and P = {n_inter} carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_32(r: random.Random) -> Dict[str, Any]:
@@ -1062,7 +1062,7 @@ def _subskill_32(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Subtract {inter} from 40.", "tier_2": f"40 - {inter}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Subtract {inter} from 40.", "tier_2": f"Compute the step 40 - {inter} carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_33(r: random.Random) -> Dict[str, Any]:
@@ -1092,7 +1092,7 @@ def _subskill_33(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Sum {only_a} + {both} + {only_b} and subtract from {total}.", "tier_2": f"{total} - {only_a + both + only_b}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Sum {only_a} + {both} + {only_b} and subtract from {total}.", "tier_2": f"Compute {total} - {only_a + both + only_b} carefully and verify the final units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_34(r: random.Random) -> Dict[str, Any]:
@@ -1117,7 +1117,7 @@ def _subskill_34(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Add up all four regions.", "tier_2": f"{r1} + {r2} + {r3} + {r4}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Add up all four regions.", "tier_2": f"{r1} + {r2} + {r3} + {r4}.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_35(r: random.Random) -> Dict[str, Any]:
@@ -1145,7 +1145,7 @@ def _subskill_35(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Divide {inter} by {total}.", "tier_2": f"{inter}/{total} simplified.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Divide {inter} by {total}.", "tier_2": f"{inter}/{total} simplified.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_36(r: random.Random) -> Dict[str, Any]:
@@ -1180,7 +1180,7 @@ def _subskill_36(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Sum {only_a} + {both} + {only_b} = {union}. Divide by {total}.", "tier_2": f"{union} / {total}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Sum {only_a} + {both} + {only_b} = {union}. Divide by {total}.", "tier_2": f"Compute the step {union} / {total} carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_37(r: random.Random) -> Dict[str, Any]:
@@ -1208,7 +1208,7 @@ def _subskill_37(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": f"Divide {only_a} by {total}.", "tier_2": f"{only_a} / {total}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": f"Divide {only_a} by {total}.", "tier_2": f"Compute the step {only_a} / {total} carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_38(r: random.Random) -> Dict[str, Any]:
@@ -1237,7 +1237,7 @@ def _subskill_38(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "n(A and B) = n(A) + n(B) - n(A or B).", "tier_2": f"{n_a} + {n_b} - {n_union}.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "n(A and B) = n(A) + n(B) - n(A or B).", "tier_2": f"Compute {n_a} + {n_b} - {n_union} carefully and verify the final units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_39(r: random.Random) -> Dict[str, Any]:
@@ -1264,7 +1264,7 @@ def _subskill_39(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "1 - 0,82.", "tier_2": "1 - 0,82 = 0,18.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Subtract the combined probability of A or B from 1.", "tier_2": "Compute 1 minus P(A or B) to find P(neither A nor B).", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_40(r: random.Random) -> Dict[str, Any]:
@@ -1297,7 +1297,7 @@ def _subskill_40(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Add the three probabilities and subtract from 1.", "tier_2": "1 - 0,80.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Add the three probabilities and subtract from 1.", "tier_2": "Compute the step 1 - 0,80 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 # ----------------------------------------------------------------------------
@@ -1323,7 +1323,7 @@ def _subskill_41(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply (1/2) by (1/2).", "tier_2": "1/2 * 1/2 = 1/4.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply (1/2) by (1/2).", "tier_2": "Compute the step 1/2 * 1/2 = 1/4 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_42(r: random.Random) -> Dict[str, Any]:
@@ -1346,7 +1346,7 @@ def _subskill_42(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Either count favorable outcomes (3) or compute 1 - P(T, T).", "tier_2": "1 - 1/4 = 3/4.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Either count favorable outcomes (3) or compute 1 - P(T, T).", "tier_2": "Compute the step 1 - 1/4 = 3/4 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_43(r: random.Random) -> Dict[str, Any]:
@@ -1368,7 +1368,7 @@ def _subskill_43(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply (1/2) by (1/6).", "tier_2": "1/2 * 1/6 = 1/12.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply (1/2) by (1/6).", "tier_2": "Compute the step 1/2 * 1/6 = 1/12 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_44(r: random.Random) -> Dict[str, Any]:
@@ -1403,7 +1403,7 @@ def _subskill_44(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply P(A) by P(B) and compare with P(A and B).", "tier_2": "0,40 * 0,50 = 0,20.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply P(A) by P(B) and compare with P(A and B).", "tier_2": "Compute the step 0,40 * 0,50 = 0,20 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_45(r: random.Random) -> Dict[str, Any]:
@@ -1447,7 +1447,7 @@ def _subskill_45(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Remember the second draw has only 3 red marbles and 9 total marbles left.", "tier_2": "(4/10) * (3/9).", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Remember the second draw has only 3 red marbles and 9 total marbles left.", "tier_2": "Compute the step (4/10) * (3/9) carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_46(r: random.Random) -> Dict[str, Any]:
@@ -1469,7 +1469,7 @@ def _subskill_46(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Subtract 0,65 from 1.", "tier_2": "1 - 0,65 = 0,35.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Subtract 0,65 from 1.", "tier_2": "Subtract the given branch probability from 1 so the branches at that node sum to 1.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_47(r: random.Random) -> Dict[str, Any]:
@@ -1500,7 +1500,7 @@ def _subskill_47(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply along the path branches: 0,20 * 0,40.", "tier_2": "0,20 * 0,40 = 0,08.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply along the path branches: 0,20 * 0,40.", "tier_2": "Compute the step 0,20 * 0,40 = 0,08 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_48(r: random.Random) -> Dict[str, Any]:
@@ -1532,7 +1532,7 @@ def _subskill_48(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Calculate (0,5 * 0,6) + (0,5 * 0,1).", "tier_2": "0,30 + 0,05 = 0,35.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Calculate (0,5 * 0,6) + (0,5 * 0,1).", "tier_2": "Compute the step 0,30 + 0,05 = 0,35 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_49(r: random.Random) -> Dict[str, Any]:
@@ -1556,7 +1556,7 @@ def _subskill_49(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "(1/5 * 1/3) + (4/5 * 1/6).", "tier_2": "2/30 + 4/30 = 6/30 = 1/5.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "(1/5 * 1/3) + (4/5 * 1/6).", "tier_2": "Compute the step 2/30 + 4/30 = 6/30 = 1/5 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_50(r: random.Random) -> Dict[str, Any]:
@@ -1587,7 +1587,7 @@ def _subskill_50(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply 0,95 by 0,90.", "tier_2": "0,95 * 0,90 = 0,855.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply 0,95 by 0,90.", "tier_2": "Compute the step 0,95 * 0,90 = 0,855 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_51(r: random.Random) -> Dict[str, Any]:
@@ -1618,7 +1618,7 @@ def _subskill_51(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply semi-final win probability by final win probability.", "tier_2": "0,60 * 0,50 = 0,30.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply semi-final win probability by final win probability.", "tier_2": "Compute the step 0,60 * 0,50 = 0,30 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 def _subskill_52(r: random.Random) -> Dict[str, Any]:
@@ -1651,7 +1651,7 @@ def _subskill_52(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply (1/2) three times for three consecutive heads.", "tier_2": "(1/2)^3 = 1/8.", "tier_3": f"{correct}."}
+        "hints": {"tier_1": "Multiply (1/2) three times for three consecutive heads.", "tier_2": "Compute the step (1/2)^3 = 1/8 carefully and check units.", "tier_3": "Check favourable outcomes over total outcomes, simplify the fraction or percentage, and verify probability bounds [0; 1]."}
     }
 
 # ----------------------------------------------------------------------------
@@ -1786,3 +1786,64 @@ def generate(
         results.append(payload)
 
     return results
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['03_compare_relative_frequency_theoretical_probability_law', '05_impossible_p_certain_p_event_identification', '11_test_mutually_exclusive_events_b_can', '13_general_addition_rule_inclusive_events_p', '14_intersection_probability_p_b_given_p', '16_probability_rolling_multiple_or_multiple_die', '17_solve_unknown_probability_exhaustive_partition_where', '18_complementary_probability_compound_event_p_at', '19_real_life_traffic_light_probability_p', '20_probability_student_participating_at_least_one', '21_read_cell_frequency_way_contingency_table', '22_missing_cell_value_way_contingency_table', '23_marginal_probability_contingency_table', '24_joint_probability_p_b_cell_grand', '25_conditional_probability_contingency_table_p_b', '26_compare_conditional_probabilities_evaluate_dependency_influence', '27_probability_or_b_two_way_table', '28_medical_screening_table_identify_false_positives', '29_diagnostic_sensitivity_p_positive_disease_present', '30_diagnostic_specificity_p_negative_disease_absent', '32_read_number_outcomes_strictly_only_event', '33_read_number_outcomes_strictly_outside_both', '34_total_sample_space_size_n_s', '35_probability_p_b_n_b_n', '36_probability_p_or_b_n_or', '37_probability_event_alone_p_only', '38_construct_deduce_intersection_count_given_n', '39_p_neither_nor_b_venn_representation', '40_verify_that_region_probabilities_inside_venn', '41_two_stage_coin_toss_p_h', '42_probability_getting_at_least_one_head', '43_independent_events_multiplication_rule_p_b', '45_dependent_events_without_replacement_drawing_colored', '46_multi_stage_outcomes_representation_branch_completion_fill_missing', '47_multi_stage_outcomes_representation_path_multiplication_compute_probability', '48_medical_trial_multi_stage_outcomes_representation_overall_probability', '49_weather_transition_multi_stage_outcomes_probability_rain_consecutive', '50_quality_control_multi_stage_outcomes_probability_product_passing', '51_sports_match_outcome_multi_stage_outcomes_tournament_progression', '52_stopping_rule_multi_stage_outcomes_representation_coin_game'])
+_AUTO1_DOMAIN = 'Mathematical Literacy'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)

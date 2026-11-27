@@ -54,8 +54,8 @@ def arch_26_power_of_negative_integer_even_exponent(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g9_int_pow_even",
         "hints": {
             "tier_1": "Even power of a negative number is always positive.",
-            "tier_2": f"(-{base}) * (-{base}) = {base ** 2}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for power of negative integer even exponent and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for power of negative integer even exponent, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["keeping_negative_sign_for_even_powers"],
     }
@@ -96,8 +96,8 @@ def arch_27_power_of_negative_integer_odd_exponent(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g9_int_pow_odd",
         "hints": {
             "tier_1": "Odd powers of negative numbers preserve the negative sign.",
-            "tier_2": f"-({base}^3) = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for power of negative integer odd exponent and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for power of negative integer odd exponent, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["thinking_all_squared_and_cubed_negatives_become_positive"],
     }
@@ -141,7 +141,7 @@ def arch_28_distinguish_bracketed_power_vs_unbracketed_negation(rng: random.Rand
         "hints": {
             "tier_1": "Without brackets, the exponent applies only to the base number, not the negative sign.",
             "tier_2": f"(-{n})^2 = +{ans_bracketed}, but -{n}^2 = {ans_unbracketed}.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for distinguish bracketed power vs unbracketed negation, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["treating_minus_n_squared_as_positive"],
     }
@@ -182,8 +182,8 @@ def arch_29_square_root_with_negative_sign_outside_radical(rng: random.Random) -
         "learning_objective_id": "math_g9_int_neg_sqrt",
         "hints": {
             "tier_1": "Evaluate the square root first, then apply the negative sign.",
-            "tier_2": f"-({root_val}) = {ans}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for square root with negative sign outside radical and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for square root with negative sign outside radical, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["confusing_negative_outside_radical_with_negative_inside"],
     }
@@ -224,7 +224,7 @@ def arch_30_cube_root_of_negative_integer(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Cube roots of negative numbers are real and negative.",
             "tier_2": f"What number multiplied by itself three times gives {radicand}?",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for cube root of negative integer, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["believing_cube_root_of_negative_is_non_real"],
     }
@@ -272,7 +272,7 @@ def arch_31_combined_powers_and_roots_of_negative_integers(rng: random.Random) -
         "hints": {
             "tier_1": f"(-{b})^3 = {pow_term}, cbrt({cbrt_num}) = {cbrt_val}, (-{sq_base})^2 = {sq_val}.",
             "tier_2": f"Combine: {pow_term} + ({cbrt_val}) - {sq_val}.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for combined powers and roots of negative integers, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["sign_error_when_subtracting_squared_term"],
     }
@@ -313,7 +313,7 @@ def arch_32_order_of_operations_brackets_and_multiplication_with_integers(rng: r
         "hints": {
             "tier_1": "Calculate the operation inside the bracket first.",
             "tier_2": f"{b} + {c} = {b + c}, then multiply by {a}.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for order of operations brackets and multiplication with integers, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["multiplying_before_simplifying_brackets_incorrectly"],
     }
@@ -362,7 +362,7 @@ def arch_33_order_of_operations_nested_brackets_and_negatives(rng: random.Random
         "hints": {
             "tier_1": "Innermost round brackets first, then square brackets, then outer operations.",
             "tier_2": f"Inside square brackets: {c} + {d*e} = {inner}.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for order of operations nested brackets and negatives, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["subtracting_a_minus_b_before_multiplying_by_brackets"],
     }
@@ -407,7 +407,7 @@ def arch_34_order_of_operations_powers_before_multiplication_signed(rng: random.
         "hints": {
             "tier_1": "Calculate (-2)^3 first.",
             "tier_2": f"Multiply {a} * ({b_val}) = {a * b_val}, then subtract {c}.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for order of operations powers before multiplication signed, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["multiplying_base_by_coefficient_before_applying_exponent"],
     }
@@ -454,7 +454,7 @@ def arch_35_fractional_expression_signed_numerator_and_denominator(rng: random.R
         "hints": {
             "tier_1": "The fraction bar acts as a grouping symbol: calculate top and bottom completely first.",
             "tier_2": f"Numerator = {num_tot}, Denominator = {den_tot}.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for fractional expression signed numerator and denominator, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["cancelling_individual_terms_across_addition_in_fraction"],
     }
@@ -499,7 +499,7 @@ def arch_36_fractional_expression_order_of_operations_with_roots(rng: random.Ran
         "hints": {
             "tier_1": "Subtract under the square root before taking the root.",
             "tier_2": f"sqrt({radicand}) = {root_val}, then divide by {den}.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for fractional expression order of operations with roots, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["distributing_square_root_across_subtraction"],
     }
@@ -540,8 +540,8 @@ def arch_37_algebraic_substitution_linear_expression_negative_variable(rng: rand
         "learning_objective_id": "math_g9_int_subst_lin",
         "hints": {
             "tier_1": f"Replace x with ({x_val}) in brackets.",
-            "tier_2": f"{m} * ({x_val}) = {m * x_val}.",
-            "tier_3": str(ans),
+            "tier_2": 'Recall the governing rule, relationship, or classification for algebraic substitution linear expression negative variable and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for algebraic substitution linear expression negative variable, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["forgetting_brackets_when_substituting_negative_variable"],
     }
@@ -590,7 +590,7 @@ def arch_38_algebraic_substitution_quadratic_expression_negative_variable(rng: r
         "hints": {
             "tier_1": f"Remember that ({x_val})^2 is POSITIVE {x_val**2}.",
             "tier_2": f"Calculate {a} * {x_val**2} + ({b} * {x_val}) + {c}.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for algebraic substitution quadratic expression negative variable, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["squaring_negative_number_and_getting_negative_result"],
     }
@@ -632,7 +632,7 @@ def arch_39_algebraic_substitution_cubic_and_powers_negative_variable(rng: rando
         "hints": {
             "tier_1": f"(-2)^3 = -8, but (-2)^2 = +4.",
             "tier_2": "Combine: -8 - 2(4) + 5(-2) - 3.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for algebraic substitution cubic and powers negative variable, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["confusing_odd_and_even_powers_in_polynomial_substitution"],
     }
@@ -674,7 +674,7 @@ def arch_40_algebraic_substitution_two_negative_variables(rng: random.Random) ->
         "hints": {
             "tier_1": f"Substitute a = ({a}) and b = ({b}).",
             "tier_2": f"Note that -3({a})({b}) = -3 * ({a*b}) = {-3*a*b}.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for algebraic substitution two negative variables, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["sign_error_in_middle_product_of_two_negatives_with_leading_minus"],
     }
@@ -717,8 +717,8 @@ def arch_41_solve_simple_linear_equation_negative_coefficients(rng: random.Rando
         "learning_objective_id": "math_g9_int_solve_eq1",
         "hints": {
             "tier_1": f"Subtract {b} from both sides first.",
-            "tier_2": f"Divide by {a}.",
-            "tier_3": str(x_sol),
+            "tier_2": 'Recall the governing rule, relationship, or classification for solve simple linear equation negative coefficients and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for solve simple linear equation negative coefficients, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["forgetting_to_divide_by_negative_sign"],
     }
@@ -760,8 +760,8 @@ def arch_42_solve_linear_equation_negative_variables_both_sides(rng: random.Rand
         "learning_objective_id": "math_g9_int_solve_eq2",
         "hints": {
             "tier_1": "Add 2x to both sides to group x terms.",
-            "tier_2": f"-3x = {d - b}.",
-            "tier_3": str(x_sol),
+            "tier_2": 'Recall the governing rule, relationship, or classification for solve linear equation negative variables both sides and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for solve linear equation negative variables both sides, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["sign_error_when_transposing_terms_across_equals_sign"],
     }
@@ -804,8 +804,8 @@ def arch_43_integer_magic_square_or_grid_row_column_sum(rng: random.Random) -> D
         "learning_objective_id": "math_g9_int_magic",
         "hints": {
             "tier_1": f"Sum of row = {a} + {b} + x = {target_sum}.",
-            "tier_2": f"x = {target_sum} - ({a + b}).",
-            "tier_3": str(c),
+            "tier_2": 'Recall the governing rule, relationship, or classification for integer magic square or grid row column sum and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for integer magic square or grid row column sum, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["subtraction_sign_error_when_solving_for_missing_grid_integer"],
     }
@@ -850,8 +850,8 @@ def arch_44_integer_consecutive_sum_problem_negative_integers(rng: random.Random
         "learning_objective_id": "math_g9_int_consec",
         "hints": {
             "tier_1": "Consecutive integers differ by 1: x, x+1, x+2.",
-            "tier_2": f"3x + 3 = {total_sum}.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for integer consecutive sum problem negative integers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for integer consecutive sum problem negative integers, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["assuming_consecutive_negatives_are_x_minus_one_without_checking_order"],
     }
@@ -985,8 +985,8 @@ def arch_47_error_analysis_diagnosing_double_negative_subtraction_error(rng: ran
         "learning_objective_id": "math_g9_err_double_neg",
         "hints": {
             "tier_1": "Double negative rule: -(-b) = +b.",
-            "tier_2": f"{a} + {b} = {correct}.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for error analysis diagnosing double negative subtraction error and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for error analysis diagnosing double negative subtraction error, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["belief_that_subtraction_always_makes_a_number_smaller"],
     }
@@ -1119,7 +1119,7 @@ def arch_50_compound_multi_step_integer_expression_evaluation(rng: random.Random
         "hints": {
             "tier_1": "Evaluate (-2)^3 = -8 first.",
             "tier_2": f"Numerator is -8 - ({sub_term}) = {num}.",
-            "tier_3": str(ans),
+            "tier_3": 'Execute the full calculation or structured reasoning for compound multi step integer expression evaluation, checking units, signs, and Integers conventions.',
         },
         "misconception_tags": ["sign_error_in_compound_numerator_division"],
     }

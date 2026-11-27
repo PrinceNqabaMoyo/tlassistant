@@ -193,7 +193,7 @@ def arch_30_treating_insect_stings_bee_vs_wasp(rng: random.Random) -> Dict[str, 
     prompt = (
         f"Applying chemistry to outdoor first aid:\n"
         f"Fact: '{sting_info}'.\n\n"
-        f"1. Recommend a safe household substance to apply to this sting: **{remedy}**.\n"
+        f"1. Recommend a safe household substance to apply to this sting.\n"
         f"2. Explain the scientific principle behind this first-aid treatment.\n"
         f"3. Why would applying vinegar to a bee sting worsen the irritation?"
     )
@@ -333,9 +333,9 @@ def arch_34_acid_rain_causes_emissions_so2_nox(rng: random.Random) -> Dict[str, 
     prompt = (
         f"Unpolluted clean rainwater has a slightly acidic pH of about 5,6 due to dissolved natural carbon dioxide ($CO_2$).\n"
         f"In industrialized regions (e.g. Mpumalanga Highveld), rainwater pH frequently drops below 4,0 as **acid rain**.\n\n"
-        f"1. Name the pollutant gas emitted from {source}: **{gas}**.\n"
-        f"2. Name the strong mineral acid formed when this gas dissolves in cloud water droplets: **{acid_formed}**.\n"
-        f"3. Write the chemical formula for {gas}."
+        f"1. Name the main acidic oxide pollutant gas emitted from {source}.\n"
+        f"2. Name the strong mineral acid formed when this gas dissolves and reacts with atmospheric moisture.\n"
+        f"3. Explain how this reaction lowers the pH of rainwater."
     )
     sol = (
         f"**Step 1:** Pollutant gas: **{gas}** [1 Mark: Gas].\n\n"
@@ -571,7 +571,7 @@ def arch_41_neutralisation_experiment_indicator_colour_endpoint(rng: random.Rand
     ind_name, in_acid, in_base, end_color, col_hex = rng.choice(indicators)
 
     svg = (
-        f'<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+        f'<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<path d="M 150,40 L 150,70 L 120,150 Q 115,160 125,160 L 235,160 Q 245,160 240,150 L 210,70 L 210,40 Z" fill="none" stroke="#334155" stroke-width="2"/>'
         f'<path d="M 125,158 L 235,158 Q 242,158 238,150 L 222,110 L 138,110 L 122,150 Q 118,158 125,158 Z" fill="{col_hex}" opacity="0.8"/>'
         f'<text x="180" y="140" font-family="sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">{end_color} (Endpoint)</text>'
@@ -667,8 +667,8 @@ def arch_43_swimming_pool_water_ph_maintenance(rng: random.Random) -> Dict[str, 
     prompt = (
         f"The ideal pH range for swimming pool water is strictly between 7,2 and 7,6 to ensure chlorine disinfects effectively and prevent eye stinging.\n\n"
         f"A test kit reveals a pool water pH of **{str(cur_ph).replace('.', ',')}**.\n\n"
-        f"1. Is the pool water {condition}?\n"
-        f"2. What chemical should the homeowner add to the pool: **{remedy}**?\n"
+        f"1. Diagnose whether the pool water is too acidic or too alkaline.\n"
+        f"2. What pool-treatment chemical should the homeowner add to correct this pH?\n"
         f"3. Explain how this added chemical brings the water back into the safe 7,2 - 7,6 range."
     )
     sol = (

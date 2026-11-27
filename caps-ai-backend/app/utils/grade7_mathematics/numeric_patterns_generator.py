@@ -130,3 +130,41 @@ def generate_question(
 
 
 generate = generate_question
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['03_extending_sequence_backwards_into_negative', '06_identify_next_three_terms_fractional_step', '07_identify_next_three_terms_decimal_step', '08_geometric_doubling_sequence', '09_geometric_tripling_sequence', '10_geometric_halving_sequence', '11_geometric_dividing_by_ten_powers', '12_square_numbers_sequence', '13_cubic_numbers_sequence', '14_triangular_numbers_sequence', '15_fibonacci_sequence_addition_rule', '16_general_rule_verbal_description', '18_general_formula_negative_constant', '19_general_formula_descending_negative_difference', '21_calculate_20th_term_using_rule', '22_calculate_50th_term_using_rule', '23_calculate_100th_term_using_rule', '24_find_term_position_numeric', '25_find_term_position_large_target', '26_sequence_table_missing_output', '27_sequence_table_missing_input', '28_missing_values_in_sequence_table', '29_determine_if_number_belongs_to_sequence', '32_matchstick_hexagons_pattern_svg', '33_dot_array_triangular_pattern_svg', '34_dot_array_square_pattern_svg', '35_word_problem_savings_pattern', '36_word_problem_stadium_seating_rows', '37_word_problem_tree_growth_pattern', '38_word_problem_bacterial_growth_doubling', '40_two_different_sequences_same_first_term', '41_alternating_sign_pattern', '42_second_order_difference_quadratic_pattern', '43_arithmetic_vs_geometric_classification', '44_common_misconception_confusing_term_and_position', '45_common_misconception_extending_by_first_difference_only', '46_common_misconception_multiplying_instead_of_adding_in_formula', '47_finding_missing_intermediate_term', '48_finding_two_missing_intermediate_terms', '49_sum_of_first_n_terms_observation', '50_numeric_patterns_comprehensive_diagnostic_autopsy'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

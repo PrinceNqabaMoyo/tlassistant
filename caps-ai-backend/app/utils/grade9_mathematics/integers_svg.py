@@ -28,7 +28,7 @@ def draw_integer_number_line_svg(
         return pad_x + ((v - min_val) / span) * drawable_w
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
         entropy_comment,
         '<defs>\n',
         '  <marker id="arrR" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 1 1 L 5 3 L 1 5 Z" fill="#1e293b"/></marker>\n',
@@ -93,7 +93,7 @@ def draw_thermometer_reading_svg(
     liquid_y = stem_bot - ratio * (stem_bot - stem_top)
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
         entropy_comment,
         f'<text x="{width/2}" y="20" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f172a">{title}</text>\n',
         # Stem background
@@ -140,7 +140,7 @@ def draw_elevation_depth_svg(
     bot_y = 200
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
         entropy_comment,
         f'<text x="{width/2}" y="20" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Elevation &amp; Depth Profile</text>\n',
         # Mountain triangle

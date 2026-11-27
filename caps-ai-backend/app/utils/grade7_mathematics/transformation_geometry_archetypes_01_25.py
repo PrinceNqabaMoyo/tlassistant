@@ -34,7 +34,7 @@ def _svg_shape_with_symmetry_line(shape: str, has_symmetry: bool, line_type: str
 
     legend_text = f"Dashed line ({line_type}) {dim_label}".strip()
     return (
-        f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" xmlns="http://www.w3.org/2000/svg">'
+        f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect width="{w}" height="{h}" fill="#ffffff"/>'
         f'{body}{line}'
         f'<text x="150" y="195" text-anchor="middle" font-size="12" fill="#475569">{legend_text}</text>'
@@ -699,7 +699,7 @@ def arch_14_completing_symmetric_figure_horizontal_line(rng: random.Random) -> D
         "learning_objective_id": "math_g7_tg_14",
         "hints": {
             "tier_1": "In a horizontal reflection, the x-coordinate stays the same and y moves equidistant below the line.",
-            "tier_2": f"y = 6 - {dist} = {6 - dist}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for completing symmetric figure horizontal line and write out the setup step.',
             "tier_3": f"Coordinates are ({x_val}; {6 - dist})."
         },
         "misconception_tags": ["changing_x_in_horizontal_reflection"],
@@ -895,7 +895,7 @@ def arch_18_translation_combined_coordinate_rule(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": f"Substitute x = {x_val} and y = {y_val} into the rule.",
             "tier_2": f"x' = {x_val} + {a} = {tx}, and y' = {y_val} {b_str} = {ty}.",
-            "tier_3": f"P'({tx}; {ty})."
+            "tier_3": 'Execute the full calculation or structured reasoning for translation combined coordinate rule, checking units, signs, and Transformation Geometry conventions.'
         },
         "misconception_tags": ["arithmetic_error_in_translation"],
         "marking_schema": {

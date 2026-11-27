@@ -50,7 +50,7 @@ def _gen_area_square_formula_and_calculation(r: random.Random) -> Dict[str, Any]
         explanation=explanation,
         tier_1="Area is the surface inside: multiply side by side.",
         tier_2=f"Calculate {side} × {side}.",
-        tier_3=f"{side}² = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -93,7 +93,7 @@ def _gen_area_rectangle_formula_and_calculation(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="Area of a rectangle = length × width.",
         tier_2=f"Multiply {length} by {width}.",
-        tier_3=f"{length} × {width} = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -138,8 +138,8 @@ def _gen_area_triangle_base_and_height(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Always use the perpendicular height, not the slant side.",
-        tier_2=f"Area = 0,5 × base × height = 0,5 × {base} × {height}.",
-        tier_3=f"Area = {correct_ans}.",
+        tier_2=f"Evaluate Area = 0,5 × base × height carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -184,7 +184,7 @@ def _gen_area_right_angled_triangle(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="The two sides meeting at 90° are the base and perpendicular height.",
         tier_2=f"Calculate 0,5 × {base} × {height}.",
-        tier_3=f"Area = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -227,8 +227,8 @@ def _gen_area_circle_from_radius(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Area = π × r². Remember to square the radius first.",
-        tier_2=f"Calculate {radius}² = {radius * radius}, then multiply by 3,142.",
-        tier_3=f"3,142 × {radius * radius} = {correct_ans}.",
+        tier_2=f"Evaluate Calculate {radius}² carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -272,8 +272,8 @@ def _gen_area_circle_from_diameter(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="First divide the diameter by 2 to get the radius: r = d ÷ 2.",
-        tier_2=f"r = {diameter} ÷ 2 = {_fmt(radius)} m. Area = 3,142 × ({_fmt(radius)})².",
-        tier_3=f"Area = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate r = {diameter} ÷ 2 carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -318,7 +318,7 @@ def _gen_area_semicircle_calculation(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Find the full circle area πr² and divide by 2.",
         tier_2=f"Calculate (3,142 × {radius * radius}) ÷ 2.",
-        tier_3=f"Semicircle area = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -363,7 +363,7 @@ def _gen_area_quarter_circle_calculation(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Calculate full area πr² and divide by 4.",
         tier_2=f"Calculate (3,142 × {radius * radius}) ÷ 4.",
-        tier_3=f"Area = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -409,6 +409,6 @@ def _gen_area_trapezium_parallel_sides(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Add the two parallel sides first: (a + b).",
         tier_2=f"Multiply 0,5 × ({a} + {b}) × {h}.",
-        tier_3=f"Area = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )

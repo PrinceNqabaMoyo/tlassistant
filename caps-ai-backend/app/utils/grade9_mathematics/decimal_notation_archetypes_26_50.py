@@ -199,7 +199,7 @@ def arch_29_multiplication_by_powers_of_ten_10_100_1000(rng: random.Random) -> D
         ],
         "hints": [
             f"Multiplying by {pwr} moves the decimal comma right by {1 if pwr==10 else (2 if pwr==100 else 3)} places.",
-            f"Answer: {res_str}.",
+            'Recall the governing rule, relationship, or classification for multiplication by powers of ten 10 100 1000 and write out the setup step.',
         ],
     }
 
@@ -287,9 +287,9 @@ def arch_31_multiplication_of_decimal_by_two_digit_whole(rng: random.Random) -> 
             {"desc": f"Place decimal comma correctly: {prod_str}", "marks": 1},
         ],
         "hints": [
-            f"Multiply {int(round(dec*10))} by {m}.",
+            'Focus on the core quantities and terms linked to multiplication of decimal by two digit whole within Decimal Notation.',
             "Place 1 decimal digit in the product.",
-            f"Result: {prod_str}.",
+            'Execute the full calculation or structured reasoning for multiplication of decimal by two digit whole, checking units, signs, and Decimal Notation conventions.',
         ],
     }
 
@@ -331,9 +331,9 @@ def arch_32_multiplication_of_two_decimals_tenths_by_tenths(rng: random.Random) 
             {"desc": f"Tenths × tenths gives hundredths: {prod_str}", "marks": 1},
         ],
         "hints": [
-            f"Multiply {d1} * {d2} = {d1*d2}.",
+            'Focus on the core quantities and terms linked to multiplication of two decimals tenths by tenths within Decimal Notation.',
             "Tenths multiplied by tenths yields hundredths (2 decimal places).",
-            f"Answer: {prod_str}.",
+            'Execute the full calculation or structured reasoning for multiplication of two decimals tenths by tenths, checking units, signs, and Decimal Notation conventions.',
         ],
     }
 
@@ -475,7 +475,7 @@ def arch_35_division_by_powers_of_ten_10_100_1000(rng: random.Random) -> Dict[st
         ],
         "hints": [
             f"Division by {div} moves the comma to the left.",
-            f"Answer is {ans_str}.",
+            'Recall the governing rule, relationship, or classification for division by powers of ten 10 100 1000 and write out the setup step.',
         ],
     }
 
@@ -568,7 +568,7 @@ def arch_37_division_of_decimal_by_whole_number_requiring_zero_annexing(rng: ran
         "hints": [
             "Add zeros after the last decimal digit to continue dividing.",
             f"Divide until there is no remainder.",
-            f"Answer: {ans_str}.",
+            'Execute the full calculation or structured reasoning for division of decimal by whole number requiring zero annexing, checking units, signs, and Decimal Notation conventions.',
         ],
     }
 
@@ -614,8 +614,8 @@ def arch_38_division_of_decimal_by_decimal_scaling_divisor(rng: random.Random) -
         ],
         "hints": [
             "Multiply numerator and denominator by 10 to clear the decimal from the divisor.",
-            f"Calculate {scaled_num} / {scaled_div}.",
-            f"Quotient: {quot}.",
+            'Recall the governing rule, relationship, or classification for division of decimal by decimal scaling divisor and write out the setup step.',
+            'Execute the full calculation or structured reasoning for division of decimal by decimal scaling divisor, checking units, signs, and Decimal Notation conventions.',
         ],
     }
 
@@ -664,8 +664,8 @@ def arch_39_division_of_decimal_by_decimal_yielding_decimal(rng: random.Random) 
         ],
         "hints": [
             "Multiply both numbers by 10 to make the divisor a whole number.",
-            f"Divide {scaled_num_str} by {scaled_div}.",
-            f"Answer: {ans_str}.",
+            'Recall the governing rule, relationship, or classification for division of decimal by decimal yielding decimal and write out the setup step.',
+            'Execute the full calculation or structured reasoning for division of decimal by decimal yielding decimal, checking units, signs, and Decimal Notation conventions.',
         ],
     }
 
@@ -803,7 +803,7 @@ def arch_42_square_root_of_decimal_fraction(rng: random.Random) -> Dict[str, Any
         "hints": [
             f"Write {rad} as a common fraction over 100 or 10000.",
             "Take the square root of numerator and denominator.",
-            f"Answer: {root}.",
+            'Execute the full calculation or structured reasoning for square root of decimal fraction, checking units, signs, and Decimal Notation conventions.',
         ],
     }
 
@@ -849,7 +849,7 @@ def arch_43_cube_root_of_decimal_fraction(rng: random.Random) -> Dict[str, Any]:
         "hints": [
             f"Write {rad} as a fraction over 1000.",
             "Take the cube root of numerator and denominator.",
-            f"Result: {root}.",
+            'Execute the full calculation or structured reasoning for cube root of decimal fraction, checking units, signs, and Decimal Notation conventions.',
         ],
     }
 

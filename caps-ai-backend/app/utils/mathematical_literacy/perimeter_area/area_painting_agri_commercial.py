@@ -70,8 +70,8 @@ def _gen_area_wall_painting_perimeter_height(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="Gross wall area = 2(l + w) × h.",
-        tier_2=f"Perimeter = {wall_perim} m, gross area = {_fmt(gross_area)} m². Deduct {_fmt(openings)} m².",
-        tier_3=f"Net wall area = {correct_ans}.",
+        tier_2=f"Evaluate Perimeter = {wall_perim} m, gross area carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -117,8 +117,8 @@ def _gen_area_wall_painting_two_coats_spread_rate(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="For 2 coats, multiply the wall area by 2 first.",
-        tier_2=f"Total coverage = {wall_area} × 2 = {total_coverage} m². Divide by {spread_rate} m²/L.",
-        tier_3=f"Litres needed = {correct_ans}.",
+        tier_2=f"Evaluate Total coverage = {wall_area} × 2 carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -164,8 +164,8 @@ def _gen_area_wall_painting_tin_size_and_cost(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Determine the number of 5L tins needed by rounding up.",
-        tier_2=f"{_fmt(litres_needed)} ÷ {tin_size} = {_fmt(litres_needed / tin_size, 2)} → {tins} tins.",
-        tier_3=f"Total cost = {tins} × {_fmt_curr(price_per_tin)} = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt(litres_needed)} ÷ {tin_size} carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -211,7 +211,7 @@ def _gen_area_garden_compost_application_rate(r: random.Random) -> Dict[str, Any
         explanation=explanation,
         tier_1="Calculate area of patch = length × width.",
         tier_2=f"Divide {bed_area} m² by {coverage_per_bag} m² per bag.",
-        tier_3=f"Bags needed = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -267,7 +267,7 @@ def _gen_area_seedling_planting_density(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Find bed area = length × width.",
         tier_2=f"Multiply bed area ({bed_area} m²) by {density} seedlings/m².",
-        tier_3=f"Total seedlings = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -317,8 +317,8 @@ def _gen_area_fertilizer_application_budget(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Field area = l × w. Multiply by 50 g/m² and divide by 1 000 to get kg.",
-        tier_2=f"Area = {field_area} m² → {_fmt(total_kg)} kg. Multiply by {_fmt_curr(price_per_kg)}/kg.",
-        tier_3=f"Total cost = {correct_ans}.",
+        tier_2="Substitute the given values into the formula and compute the result carefully.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -363,8 +363,8 @@ def _gen_area_commercial_property_rental(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Shop area = length × width.",
-        tier_2=f"Area = {area} m². Multiply by {_fmt_curr(rate_per_m2)} per m².",
-        tier_3=f"Monthly rent = {correct_ans}.",
+        tier_2="Substitute the given values into the formula and compute the result carefully.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -418,6 +418,6 @@ def _gen_area_municipal_property_rates_assessment(r: random.Random) -> Dict[str,
         explanation=explanation,
         tier_1="Find total property valuation = area × value/m².",
         tier_2=f"Annual rates = Total valuation × 0,008. Divide by 12 for monthly rates.",
-        tier_3=f"Monthly rates = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )

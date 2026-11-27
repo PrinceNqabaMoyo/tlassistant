@@ -387,7 +387,7 @@ def arch_01_socio_economic_imbalances_definition(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Focus on the phrase describing disparities in housing, healthcare, and education.",
             "tier_2": "Imbalances combine social access (clinics, schools) and economic means (income, housing).",
-            "tier_3": f"The correct term is: {correct}.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_imbalances",
         concept_id="socio_economic_imbalances",
@@ -427,7 +427,7 @@ def arch_02_standard_of_living_indicators(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think about what determines whether a household lives comfortably or faces daily hardship.",
             "tier_2": "Standard of living depends on access to goods, services, housing, water, and healthcare.",
-            "tier_3": "Select the option describing access to goods, services, and wellbeing.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_standard_living",
         concept_id="standard_of_living",
@@ -510,8 +510,8 @@ def arch_04_poverty_line_zar_conversion_calculation(rng: random.Random) -> Dict[
         ],
         hints={
             "tier_1": "Convert USD to ZAR first using the exchange rate, then scale up by the number of days.",
-            "tier_2": f"Daily Poverty Line (ZAR) = US${bench_comma} x R{rate_comma}.",
-            "tier_3": f"Daily = {_fmt_zar(daily_zar, 2)}; Monthly ({days} days) = {monthly_comma}.",
+            "tier_2": f"Evaluate Daily Poverty Line (ZAR) carefully and verify the Rand amount.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_poverty_calc",
         concept_id="poverty_line_zar",
@@ -581,7 +581,7 @@ def arch_06_subsistence_farming_rural_vs_urban_land(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Compare land space available in villages versus high-density city settlements.",
             "tier_2": "Subsistence farming depends primarily on access to arable land.",
-            "tier_3": f"Choose: {correct}",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_subsistence",
         concept_id="subsistence_farming",
@@ -649,7 +649,7 @@ def arch_08_apartheid_structural_exclusion_causes(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Look for policies affecting housing, job access, and school quality simultaneously.",
             "tier_2": "Apartheid restricted land ownership, job mobility, and educational investment by race.",
-            "tier_3": f"Correct answer: {correct}",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_apartheid_causes",
         concept_id="structural_exclusion",
@@ -700,7 +700,7 @@ def arch_09_intergenerational_poverty_cycle_diagram(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Follow the clockwise arrows from Stage B toward job mobility in Stage D.",
             "tier_2": "What prevents young people from qualifying for higher-paying skilled jobs?",
-            "tier_3": f"Stage C is: {correct}.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_poverty_cycle",
         concept_id="poverty_cycle",
@@ -736,7 +736,7 @@ def arch_10_twelve_year_generation_education_lag(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Count how many years a child spends in school from Grade 1 through Matric.",
             "tier_2": "Building skilled human capital cannot happen overnight; it takes ~12 years per generation.",
-            "tier_3": f"Mention the {grad_years}-year schooling timeline and gradual transition into skilled jobs.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_edu_lag",
         concept_id="education_generation_lag",
@@ -779,7 +779,7 @@ def arch_11_employment_equity_and_bbbee_reforms(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Recall what South African laws were passed after 1994 to fix historical workplace and ownership exclusion.",
             "tier_2": f"Think about fairness, representation, and inclusion under {act_name}.",
-            "tier_3": f"Select: {purpose}",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_legislation",
         concept_id="corrective_legislation",
@@ -822,7 +822,7 @@ def arch_12_fiscal_policy_wealth_luxury_tax_redistribution(rng: random.Random) -
         hints={
             "tier_1": "Explain who pays luxury/wealth taxes and who benefits from grant transfers.",
             "tier_2": f"Multiply {households} households by {_fmt_zar(grant_monthly)} per household.",
-            "tier_3": f"Redistribution raises funds for poorer areas; total monthly transfer = {_fmt_zar(total_transfer)}.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_fiscal_redistribution",
         concept_id="fiscal_policy",
@@ -873,8 +873,8 @@ def arch_13_education_budget_allocation_calculation(rng: random.Random) -> Dict[
         ],
         hints={
             "tier_1": "Multiply the total budget by 20% (or divide by 5).",
-            "tier_2": f"20% of {total_budget_bn} = 0,20 x {total_budget_bn}.",
-            "tier_3": f"Education receives R{edu_amount_bn} billion to build workforce skills.",
+            "tier_2": f"Evaluate 20% of {total_budget_bn} carefully and verify the Rand amount.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_edu_budget",
         concept_id="education_budget",
@@ -917,7 +917,7 @@ def arch_14_consequences_of_poor_quality_education(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Match the audit observation to buildings/equipment, teacher training, or morale.",
             "tier_2": f"Re-read '{clue}' carefully to identify which category it belongs to.",
-            "tier_3": f"Correct classification: {correct}.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_poor_edu_effects",
         concept_id="poor_education_consequences",
@@ -954,7 +954,7 @@ def arch_15_skills_shortage_definition_and_causes(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Notice that jobs are available, yet employers cannot find qualified people.",
             "tier_2": "This mismatch between specialised vacancies and qualified workers is a shortage of skills.",
-            "tier_3": f"Correct option: {correct}",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_skills_shortage_def",
         concept_id="skills_shortage",
@@ -1010,7 +1010,7 @@ def arch_16_sa_key_skills_shortage_sectors_bar_chart(rng: random.Random) -> Dict
         hints={
             "tier_1": "Find the tallest bar first, then add all five sector numbers together.",
             "tier_2": f"Sum: {v_eng} + {v_med} + {v_ict} + {v_teach} + {v_mgmt}.",
-            "tier_3": f"Highest: {top_sector} ({top_val}); Total: {total_vac}.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_scarce_sectors",
         concept_id="scarce_skills_sectors",
@@ -1084,7 +1084,7 @@ def arch_18_skills_development_act_1998_purpose(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Focus on how training empowers workers and fights past injustice.",
             "tier_2": "The Act invests in training and education to close skills shortages and reduce inequality.",
-            "tier_3": f"Correct answer: {correct}",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_skills_act",
         concept_id="skills_development_act",
@@ -1120,7 +1120,7 @@ def arch_19_learnerships_work_based_training_mechanics(rng: random.Random) -> Di
         hints={
             "tier_1": "Think of the two halves of a learnership: classroom theory + real workplace practice.",
             "tier_2": "A learnership lets a trainee work at a business while studying for a specific job.",
-            "tier_3": f"Correct option: {correct}",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_learnerships",
         concept_id="learnerships",
@@ -1172,8 +1172,8 @@ def arch_20_virtuous_cycle_of_skills_and_growth_diagram(rng: random.Random) -> D
         ],
         hints={
             "tier_1": "First subtract old earnings from new earnings; then trace the clockwise arrows around the loop.",
-            "tier_2": f"Gain = {_fmt_zar(wage_after)} - {_fmt_zar(wage_before)}. Trace how wages fund family education and GDP.",
-            "tier_3": f"Monthly gain = {_fmt_zar(gain)}; explain family education investment + GDP + job creation.",
+            "tier_2": "Combine the given amounts carefully and verify the final Rand value.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_virtuous_cycle",
         concept_id="skills_virtuous_cycle",
@@ -1227,8 +1227,8 @@ def arch_21_urbanization_and_rural_poverty_stats_bar_graph(rng: random.Random) -
         ],
         hints={
             "tier_1": "Compare the green Rural Pop. bar with the tall red Poor in Rural bar.",
-            "tier_2": f"Urban Pop = {urban_pop_pct}%; Rural Poor Share = {rural_poor_share}%.",
-            "tier_3": f"State {urban_pop_pct}% urban and {rural_poor_share}% rural poverty share, explaining the mismatch.",
+            "tier_2": f"Evaluate Evaluate Urban Pop carefully and verify the Rand amount.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_urban_rural_stats",
         concept_id="rural_poverty_share",
@@ -1277,8 +1277,8 @@ def arch_22_rural_tax_base_and_service_delivery_cost(rng: random.Random) -> Dict
         ],
         hints={
             "tier_1": "Multiply households by metres per household for each area, then consider municipal tax income.",
-            "tier_2": f"Rural = {households} x {rural_pipe_m}; Urban = {households} x {urban_pipe_m}.",
-            "tier_3": f"Rural needs {rural_total} m vs {urban_total} m; sparse density raises costs while fewer taxpayers cut revenue.",
+            "tier_2": f"Evaluate Evaluate Rural carefully and verify the Rand amount.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_rural_tax_base",
         concept_id="rural_service_economics",
@@ -1314,7 +1314,7 @@ def arch_23_urban_challenges_informal_settlements_and_overcrowding(rng: random.R
         hints={
             "tier_1": "Think about what happens when thousands of people move into a city faster than houses or jobs grow.",
             "tier_2": f"Match '{cause}' to housing, jobs, or infrastructure strain.",
-            "tier_3": f"Correct consequence: {effect}.",
+            "tier_3": "Analyze socio-economic causes of poverty and inequality and evaluate sustainable redress strategies.",
         },
         learning_objective_id="lo_ineq_urban_challenges",
         concept_id="urban_challenges",

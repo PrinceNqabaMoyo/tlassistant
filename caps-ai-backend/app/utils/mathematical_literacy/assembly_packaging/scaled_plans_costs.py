@@ -62,8 +62,8 @@ def _gen_asm_plan_scale_number_ratio_room_dimension(r: random.Random) -> Dict[st
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Scale 1 : {scale_val} means 1 cm on paper equals {scale_val} cm in real life.",
-        tier_2_hint=f"Real cm = {_fmt(plan_cm)} × {scale_val} = {_fmt(real_cm)} cm. Convert to metres by dividing by 100.",
-        tier_3_hint=f"{_fmt(real_cm)} ÷ 100 = {_fmt(real_m)} m.",
+        tier_2_hint=f"Evaluate Real cm = {_fmt(plan_cm)} × {scale_val} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -96,8 +96,8 @@ def _gen_asm_plan_scale_number_ratio_room_dimension(r: random.Random) -> Dict[st
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Scale 1 : {scale_val} means 1 cm on paper equals {scale_val} cm in real life.",
-        tier_2_hint=f"Real cm = {_fmt(plan_cm)} × {scale_val} = {_fmt(real_cm)} cm. Convert to metres by dividing by 100.",
-        tier_3_hint=f"{_fmt(real_cm)} ÷ 100 = {_fmt(real_m)} m.",
+        tier_2_hint=f"Evaluate Real cm = {_fmt(plan_cm)} × {scale_val} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -138,7 +138,7 @@ def _gen_asm_plan_scale_inverse_real_to_drawing_length(r: random.Random) -> Dict
         s1, s2, s3, r,
         tier_1_hint=f"Convert {_fmt(real_m)} m into cm first: {_fmt(real_m)} × 100 = {_fmt(real_cm)} cm.",
         tier_2_hint=f"Divide the real-life centimetres by the scale factor of {scale_val}.",
-        tier_3_hint=f"{_fmt(real_cm)} ÷ {scale_val} = {_fmt(drawing_cm)} cm.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -177,8 +177,8 @@ def _gen_asm_plan_bar_scale_measurement_conversion(r: random.Random) -> Dict[str
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"How many {_fmt(bar_cm)} cm segments fit into {_fmt(measured_cm)} cm?",
-        tier_2_hint=f"Segments = {_fmt(measured_cm)} ÷ {_fmt(bar_cm)}. Multiply this by {_fmt(bar_m)} m.",
-        tier_3_hint=f"Actual width = {_fmt(real_m)} m.",
+        tier_2_hint=f"Evaluate Segments carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -219,7 +219,7 @@ def _gen_asm_plan_total_floor_area_calculation(r: random.Random) -> Dict[str, An
         s1, s2, s3, r,
         tier_1_hint="Area of a rectangle = length × width.",
         tier_2_hint=f"Multiply {_fmt(length_m)} by {_fmt(width_m)}.",
-        tier_3_hint=f"{_fmt(length_m)} × {_fmt(width_m)} = {_fmt(area)} m².",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -262,8 +262,8 @@ def _gen_asm_plan_floor_tiling_box_estimate_and_wastage(r: random.Random) -> Dic
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Find 10% extra area: {_fmt(area_m2)} × 1,10 = {_fmt(total_area_with_wastage)} m².",
-        tier_2_hint=f"Divide by box coverage: {_fmt(total_area_with_wastage)} ÷ {_fmt(box_coverage_m2)} = {_fmt(round(raw_boxes, 2))}.",
-        tier_3_hint=f"Always round UP for tile boxes: {boxes_needed} boxes.",
+        tier_2_hint=f"Evaluate Divide by box coverage: {_fmt(total_area_with_wastage)} ÷ {_fmt(box_coverage_m2)} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -303,8 +303,8 @@ def _gen_asm_plan_floor_tiling_total_cost(r: random.Random) -> Dict[str, Any]:
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Multiply {boxes} boxes by {_fmt_curr(price_per_box)}.",
-        tier_2_hint=f"{boxes} × {_fmt(price_per_box)}.",
-        tier_3_hint=f"Total cost = {_fmt_curr(total_cost)}.",
+        tier_2_hint=f"Compute {boxes} × {_fmt(price_per_box)} carefully and verify the final units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -350,8 +350,8 @@ def _gen_asm_plan_skirting_board_perimeter_deducting_doors(r: random.Random) -> 
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Find the perimeter of the room first: 2 × ({_fmt(length_m)} + {_fmt(width_m)}) = {_fmt(room_perimeter)} m.",
-        tier_2_hint=f"Subtract the doorway opening width ({doors} × {_fmt(door_width_m)} = {_fmt(total_door_width)} m).",
-        tier_3_hint=f"{_fmt(room_perimeter)} − {_fmt(total_door_width)} = {_fmt(skirting_len)} m.",
+        tier_2_hint=f"Evaluate Subtract the doorway opening width ({doors} × {_fmt(door_width_m)} carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -400,8 +400,8 @@ def _gen_asm_plan_wall_painting_surface_area_deducting_openings(r: random.Random
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Find total wall area: 2 × ({_fmt(length_m)} + {_fmt(width_m)}) × {_fmt(height_m)} = {_fmt(gross_wall_area)} m².",
-        tier_2_hint=f"Total openings to subtract = {_fmt(door_area_m2)} + ({windows} × {_fmt(win_area_per_win)}) = {_fmt(total_openings)} m².",
-        tier_3_hint=f"{_fmt(gross_wall_area)} − {_fmt(total_openings)} = {_fmt(net_paint_area)} m².",
+        tier_2_hint=f"Evaluate Total openings to subtract = {_fmt(door_area_m2)} + ({windows} × {_fmt(win_area_per_win)}) carefully and check the units.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 
@@ -446,7 +446,7 @@ def _gen_asm_plan_rental_cost_per_square_metre(r: random.Random) -> Dict[str, An
         s1, s2, s3, r,
         tier_1_hint=f"Find the total area of the flat: {_fmt(length_m)} × {_fmt(width_m)} = {_fmt(flat_area_m2)} m².",
         tier_2_hint=f"Multiply the area by {_fmt_curr(rate_per_m2)}.",
-        tier_3_hint=f"{_fmt(flat_area_m2)} × {_fmt(rate_per_m2)} = {_fmt_curr(monthly_rent)}.",
+        tier_3_hint="Check spatial orientation, scale factor, and integer packing limits before selecting the final result.",
         diagram_spec=diag,
     )
 

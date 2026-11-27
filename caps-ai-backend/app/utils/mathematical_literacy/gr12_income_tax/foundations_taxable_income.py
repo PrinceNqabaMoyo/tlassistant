@@ -42,7 +42,7 @@ def gen_subskill_01(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Gross is total earnings, Taxable Income is what SARS taxes, and Net is what enters your bank account."
     t2 = "Taxable Income subtracts only tax-deductible contributions (e.g. pension, UIF), not all deductions."
-    t3 = f"The correct distinction is: {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_01", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -81,7 +81,7 @@ def gen_subskill_02(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Check whether this item reduces taxable income under SARS rules."
     t2 = "Personal loans, court orders, and union fees do not reduce taxable income."
-    t3 = f"Classification: {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_02", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -110,7 +110,7 @@ def gen_subskill_03(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "UIF is 1% of gross income."
     t2 = f"Multiply {_fmt_curr(gross)} by 0,01."
-    t3 = f"UIF = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_03", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -138,8 +138,8 @@ def gen_subskill_04(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Rounding [1 Mark]: Allowable deduction = {correct_ans}"
     )
     t1 = "Multiply gross income by 7,5% (0,075)."
-    t2 = f"{_fmt_curr(gross)} × 0,075."
-    t3 = f"Maximum deductible pension = {correct_ans}."
+    t2 = f"Compute {_fmt_curr(gross)} × 0,075 carefully and verify the final units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_04", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -170,8 +170,8 @@ def gen_subskill_05(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: Monthly Taxable Income = {correct_ans}"
     )
     t1 = "Subtract both allowable deductions (UIF and Pension) from the gross salary."
-    t2 = f"{_fmt_curr(gross)} - {_fmt_curr(uif)} - {_fmt_curr(pension_deduct)}."
-    t3 = f"Monthly taxable income = {correct_ans}."
+    t2 = f"Compute {_fmt_curr(gross)} - {_fmt_curr(uif)} - {_fmt_curr(pension_deduct)} carefully and verify the final units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_05", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -198,8 +198,8 @@ def gen_subskill_06(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: Annual Taxable Income = {correct_ans}"
     )
     t1 = "Multiply the monthly taxable income by 12 months."
-    t2 = f"{_fmt_curr(monthly_taxable)} × 12."
-    t3 = f"Annual taxable income = {correct_ans}."
+    t2 = f"Compute {_fmt_curr(monthly_taxable)} × 12 carefully and verify the final units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_06", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -226,8 +226,8 @@ def gen_subskill_07(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: Monthly PAYE = {correct_ans}"
     )
     t1 = "Divide the annual tax amount by 12 to find the monthly tax deduction."
-    t2 = f"{_fmt_curr(annual_tax)} ÷ 12."
-    t3 = f"Monthly tax = {correct_ans}."
+    t2 = f"Compute {_fmt_curr(annual_tax)} ÷ 12 carefully and verify the final units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_07", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -257,7 +257,7 @@ def gen_subskill_08(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "All sources of income are added together to determine total taxable income."
     t2 = f"Add the salary income ({_fmt_curr(salary_taxable)}) and rental profit ({_fmt_curr(rental_profit)})."
-    t3 = f"Total = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_08", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"

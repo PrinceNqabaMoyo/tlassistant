@@ -44,7 +44,7 @@ def arch_26_high_mass_star_evolutionary_pathway(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Do massive stars end gently with a planetary nebula or violently with a supernova?",
             "tier_2": "Massive stars end in a catastrophic supernova, leaving a neutron star or black hole.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for high mass star evolutionary pathway, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["massive_star_lifecycle_stages"]
     }
@@ -85,7 +85,7 @@ def arch_27_red_supergiant_multishell_fusion(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "Think of an onion: what burns in the different layers?",
             "tier_2": "Concentric shells fuse progressively heavier elements inward, leading down to silicon and iron.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for red supergiant multishell fusion, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["onion_shell_nucleosynthesis_layers"]
     }
@@ -99,9 +99,9 @@ def arch_28_iron_core_nuclear_energy_sink(rng: random.Random) -> Dict[str, Any]:
     correct = "Iron has the highest nuclear binding energy per nucleon; fusing iron requires absorbing energy rather than releasing energy, instantly cutting off the outward radiation pressure needed to support the star against gravity."
     options = [
         correct,
-        "Iron is radioactive and dissolves all the other atoms into empty space.",
-        "Iron turns into rust when exposed to cosmic solar wind.",
-        "Iron is magnetic and pulls the star out of its galaxy."
+        "Iron is intensely radioactive and spontaneously dissolves all lighter atoms into empty space.",
+        "Iron oxidizes into solid rust when exposed to cosmic solar wind inside the stellar core.",
+        "Iron is strongly ferromagnetic and pulls the entire star out of its parent galaxy."
     ]
     rng.shuffle(options)
     sol = (
@@ -126,7 +126,7 @@ def arch_28_iron_core_nuclear_energy_sink(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Does fusing iron release energy or absorb energy?",
             "tier_2": "Fusing iron consumes energy instead of releasing it, causing outward pressure to fail.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for iron core nuclear energy sink, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["iron_binding_energy_nuclear_sink"]
     }
@@ -167,7 +167,7 @@ def arch_29_core_collapse_catastrophic_gravitational_implosion(rng: random.Rando
         "hints": {
             "tier_1": "How fast does the core collapse occur?",
             "tier_2": "In a fraction of a second at near light-speed, crushing electrons and protons into neutrons.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for core collapse catastrophic gravitational implosion, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["core_collapse_speed_and_electron_capture"]
     }
@@ -208,7 +208,7 @@ def arch_30_supernova_type_ii_cosmic_explosion(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "What is the massive stellar explosion that outshines a whole galaxy?",
             "tier_2": "A Type II Supernova.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for supernova type ii cosmic explosion, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["supernova_explosion_luminosity"]
     }
@@ -250,7 +250,7 @@ def arch_31_explosive_nucleosynthesis_heavy_elements(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Where do precious heavy metals like gold and uranium come from?",
             "tier_2": "Supernova explosions and neutron star collisions forge heavy elements.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for explosive nucleosynthesis heavy elements, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["supernova_nucleosynthesis_heavy_elements"]
     }
@@ -264,9 +264,9 @@ def arch_32_chemical_enrichment_of_interstellar_medium(rng: random.Random) -> Di
     correct = "Supernovae and planetary nebulae blast synthesized carbon, oxygen, nitrogen, calcium, and iron into interstellar gas clouds, which later condense to form new solar systems with rocky planets and living organisms."
     options = [
         correct,
-        "Humans were beamed down to Earth by aliens living in the center of the Sun.",
-        "Stardust fell directly from the sky as liquid raindrops to create living animals.",
-        "Earth was formed by frozen comet ice that melted into rock over three weeks."
+        "Humans were beamed down to Earth by advanced civilizations living in the center of the Sun.",
+        "Stardust fell directly from the sky as liquid raindrops that assembled into living animals.",
+        "Earth was formed by frozen comet ice that melted into silicate rock over three weeks."
     ]
     rng.shuffle(options)
     sol = (
@@ -291,7 +291,7 @@ def arch_32_chemical_enrichment_of_interstellar_medium(rng: random.Random) -> Di
         "hints": {
             "tier_1": "How did carbon and iron get into our bodies and rocky Earth?",
             "tier_2": "Dying stars dispersed forged elements into space, which formed our solar system.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for chemical enrichment of interstellar medium, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["cosmic_chemical_recycling_stardust"]
     }
@@ -306,9 +306,9 @@ def arch_33_neutron_star_formation_and_extreme_density(rng: random.Random) -> Di
     correct = f"It has a diameter of {diameter_km}, but packs more mass than our Sun; a single sugar-cube-sized volume of neutron star material would weigh approximately 1 billion tonnes on Earth."
     options = [
         correct,
-        "It is larger than the Milky Way galaxy and has the density of clouds in the sky.",
-        "It is the size of Earth and is completely hollow inside.",
-        "It is a liquid ball of water floating in space with the density of milk."
+        "It is larger than the Milky Way galaxy and has the low density of clouds in Earth's sky.",
+        "It is the diameter of planet Earth and is completely hollow and empty inside its core.",
+        "It is a giant liquid sphere of water floating in space with the average density of milk."
     ]
     rng.shuffle(options)
     sol = (
@@ -333,7 +333,7 @@ def arch_33_neutron_star_formation_and_extreme_density(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Is a neutron star the size of a city or the size of a galaxy?",
             "tier_2": "City-sized (~20 km diameter) and extraordinarily dense (1 billion tonnes per sugar cube).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for neutron star formation and extreme density, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["neutron_star_size_and_density"]
     }
@@ -347,9 +347,9 @@ def arch_34_pulsar_rotating_magnetic_neutron_star(rng: random.Random) -> Dict[st
     correct = "A rapidly rotating neutron star with a powerful magnetic field that channels beams of electromagnetic radiation from its magnetic poles; like a cosmic lighthouse, the beam flashes across Earth as the star rotates."
     options = [
         correct,
-        "An alien spacecraft sending morse code radio signals to Earth.",
-        "A distant planet with flashing lightning storms that cover its surface.",
-        "A dying white dwarf that turns its light on and off using nuclear switches."
+        "An extraterrestrial spacecraft broadcasting modulated morse code radio signals toward Earth.",
+        "A distant gas giant planet with periodic lightning storms that cover its entire surface.",
+        "A dying white dwarf star that switches its nuclear fusion reactions on and off rapidly."
     ]
     rng.shuffle(options)
     sol = (
@@ -374,7 +374,7 @@ def arch_34_pulsar_rotating_magnetic_neutron_star(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "What spins super fast and acts like a lighthouse in space?",
             "tier_2": "A rapidly spinning magnetized neutron star beaming radiation toward Earth.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for pulsar rotating magnetic neutron star, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["pulsar_lighthouse_model"]
     }
@@ -416,7 +416,7 @@ def arch_35_black_hole_formation_extreme_core_mass(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "What forms when core mass is too huge for even neutrons to support?",
             "tier_2": "A black hole, where gravity is so strong that even light cannot escape.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for black hole formation extreme core mass, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["black_hole_formation_escape_velocity"]
     }
@@ -457,7 +457,7 @@ def arch_36_event_horizon_and_schwarzschild_radius(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "What is the point of no return around a black hole called?",
             "tier_2": "The event horizon: inside it, escape velocity exceeds light speed.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for event horizon and schwarzschild radius, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["event_horizon_point_of_no_return"]
     }
@@ -471,9 +471,9 @@ def arch_37_singularity_concept_infinite_density(rng: random.Random) -> Dict[str
     correct = "All the mass of the collapsed core is crushed into a point of zero volume, resulting in theoretically infinite density and infinite spacetime curvature where current laws of physics break down."
     options = [
         correct,
-        "A giant sphere of soft cotton wool floating at zero temperature.",
-        "A pool of liquid water where fish and plants can live comfortably.",
-        "A hollow vacuum containing zero mass and zero gravity."
+        "A giant sphere of low-density gas and dust floating at absolute zero temperature.",
+        "A vast pool of liquid water where marine organisms and plants can live comfortably.",
+        "A hollow vacuum chamber containing zero mass, zero energy, and zero gravitational pull."
     ]
     rng.shuffle(options)
     sol = (
@@ -498,7 +498,7 @@ def arch_37_singularity_concept_infinite_density(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "What is the point of zero volume and infinite density at the center called?",
             "tier_2": "A singularity, where matter is crushed to infinite density.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for singularity concept infinite density, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["gravitational_singularity_properties"]
     }
@@ -539,7 +539,7 @@ def arch_38_hertzsprung_russell_diagram_axes_and_structure(rng: random.Random) -
         "hints": {
             "tier_1": "What two properties describe a star's brightness and heat?",
             "tier_2": "Luminosity on the vertical axis, and surface temperature decreasing left-to-right on the horizontal axis.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hertzsprung russell diagram axes and structure, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["hr_diagram_axis_conventions"]
     }
@@ -581,7 +581,7 @@ def arch_39_hr_diagram_main_sequence_diagonal_band(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Where are hot/bright stars and cool/dim stars located on the H-R diagram?",
             "tier_2": "Top-left (hot and bright) down to bottom-right (cool and dim).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hr diagram main sequence diagonal band, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["hr_diagram_main_sequence_location"]
     }
@@ -622,7 +622,7 @@ def arch_40_hr_diagram_giant_and_supergiant_regions(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "What cool, red stars are huge in size and located in the upper right?",
             "tier_2": "Red Giants and Supergiants: cool surface but huge size makes them luminous.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hr diagram giant and supergiant regions, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["hr_diagram_giants_radius_luminosity"]
     }
@@ -663,7 +663,7 @@ def arch_41_hr_diagram_white_dwarf_region(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "What small, hot, dim remnants sit in the bottom left of the H-R diagram?",
             "tier_2": "White dwarfs: very hot surface, but tiny Earth-sized area means low total brightness.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hr diagram white dwarf region, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["hr_diagram_white_dwarfs_location"]
     }
@@ -703,7 +703,7 @@ def arch_42_sun_position_and_future_track_on_hr_diagram(rng: random.Random) -> D
         "hints": {
             "tier_1": "Where does the Sun start, expand to, and end up as a remnant?",
             "tier_2": "Main sequence center → Red Giant (up-right) → White Dwarf (down-left).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sun position and future track on hr diagram, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["sun_evolutionary_track_hr_diagram"]
     }
@@ -717,9 +717,9 @@ def arch_43_stellar_magnitude_apparent_vs_absolute(rng: random.Random) -> Dict[s
     correct = "Apparent magnitude measures how bright a star appears from Earth (affected by distance), while absolute magnitude measures the true, intrinsic brightness of a star if placed at a standard distance of 10 parsecs (approx. 32.6 light years)."
     options = [
         correct,
-        "Apparent magnitude is measured in kilograms, while absolute magnitude is measured in meters.",
-        "Apparent magnitude applies only to planets, while absolute magnitude applies only to moons.",
-        "Both measurements are 100% identical and cannot be differentiated."
+        "Apparent magnitude is measured in kilograms of starlight, while absolute magnitude is measured in meters.",
+        "Apparent magnitude applies strictly to orbiting planets, while absolute magnitude applies only to moons.",
+        "Both magnitude measurements are 100% identical and cannot be differentiated by astronomers."
     ]
     rng.shuffle(options)
     sol = (
@@ -744,7 +744,7 @@ def arch_43_stellar_magnitude_apparent_vs_absolute(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Which magnitude depends on how far away the star is from Earth?",
             "tier_2": "Apparent is how bright it looks from Earth; Absolute is intrinsic brightness at a standard distance.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for stellar magnitude apparent vs absolute, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["apparent_vs_absolute_magnitude"]
     }
@@ -791,7 +791,7 @@ def arch_44_spectral_classification_obafgkm_sequence(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Which letter comes first: O or M, and is it the hottest or coolest?",
             "tier_2": "O is hottest (>30 000 K), decreasing down to M which is coolest (<3 500 K).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for spectral classification obafgkm sequence, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["obafgkm_spectral_sequence_order"]
     }
@@ -832,7 +832,7 @@ def arch_45_parallax_and_astronomical_distance_measurement(rng: random.Random) -
         "hints": {
             "tier_1": "What triangulation method uses Earth's orbit as a baseline?",
             "tier_2": "Stellar parallax, using Earth's 2 AU orbital baseline.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for parallax and astronomical distance measurement, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["stellar_parallax_baseline"]
     }
@@ -872,8 +872,8 @@ def arch_46_nuclear_fusion_mass_deficit_einstein_relation(rng: random.Random) ->
         "marks": 2,
         "hints": {
             "tier_1": "What is Einstein's most famous equation relating energy and mass?",
-            "tier_2": "E = mc².",
-            "tier_3": f"Select: {correct}"
+            "tier_2": 'Recall the governing rule, relationship, or classification for nuclear fusion mass deficit einstein relation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for nuclear fusion mass deficit einstein relation, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["einstein_mass_energy_equivalence"]
     }
@@ -887,9 +887,9 @@ def arch_47_solar_radiation_pressure_and_coronal_mass_ejection(rng: random.Rando
     correct = "Colossal bubbles of magnetized plasma ejected from the stellar corona; when striking Earth's magnetosphere, they induce geomagnetic storms that can disrupt electrical power grids, GPS satellite signals, and radio communications."
     options = [
         correct,
-        "Streams of cool water droplets that wash clean solar panels on satellites.",
-        "Frozen clouds of dry ice that cause the Earth's oceans to freeze solid.",
-        "Radio signals sent by aliens to control traffic lights on highways."
+        "Streams of cool water droplets ejected from solar sunspots that wash clean solar panels on satellites.",
+        "Frozen clouds of dry ice ejected from the solar core that cause Earth's oceans to freeze solid.",
+        "Modulated radio signals sent by distant stars to interfere with traffic lights on highways."
     ]
     rng.shuffle(options)
     sol = (
@@ -914,7 +914,7 @@ def arch_47_solar_radiation_pressure_and_coronal_mass_ejection(rng: random.Rando
         "hints": {
             "tier_1": "What happens when magnetized plasma from the Sun hits Earth's magnetic field?",
             "tier_2": "It triggers geomagnetic storms that can disrupt satellites and power grids.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar radiation pressure and coronal mass ejection, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["cme_space_weather_impacts"]
     }
@@ -955,7 +955,7 @@ def arch_48_salt_sutherland_astronomical_observatory(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "What kind of telescope is SALT in Sutherland and why is the Karoo ideal?",
             "tier_2": "The largest optical telescope in the Southern Hemisphere; Sutherland has dark, dry, clear skies.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for salt sutherland astronomical observatory, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["salt_optical_astronomy_sutherland"]
     }
@@ -969,9 +969,9 @@ def arch_49_meerkat_and_ska_radio_astronomy_in_karoo(rng: random.Random) -> Dict
     correct = "Radio telescopes detect invisible long-wavelength electromagnetic radio waves rather than visible light; they can penetrate interstellar dust clouds to observe protostars, pulsar radio beams, and cold neutral hydrogen gas."
     options = [
         correct,
-        "Radio telescopes broadcast commercial FM music to astronauts living on Mars.",
-        "Radio telescopes use sound waves traveling through the air to hear star explosions.",
-        "Radio telescopes only work during the daytime and shut down completely at night."
+        "Radio telescopes broadcast commercial FM music signals to astronauts living on Mars.",
+        "Radio telescopes detect acoustic sound waves traveling through space to hear star explosions.",
+        "Radio telescopes only operate during sunny daytime hours and shut down completely at night."
     ]
     rng.shuffle(options)
     sol = (
@@ -996,7 +996,7 @@ def arch_49_meerkat_and_ska_radio_astronomy_in_karoo(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "What kind of waves do MeerKAT and SKA detect?",
             "tier_2": "Radio waves, which penetrate thick cosmic dust to reveal pulsars and star birth.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for meerkat and ska radio astronomy in karoo, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["radio_astronomy_meerkat_ska_capabilities"]
     }
@@ -1010,9 +1010,9 @@ def arch_50_cosmic_recycling_and_stellar_generations(rng: random.Random) -> Dict
     correct = "Our Sun contains approximately 1.5% to 2% 'metals' (elements heavier than helium, such as carbon, iron, and silicon); since the early universe contained almost solely hydrogen and helium, these heavy elements could only have been manufactured by earlier generations of dying stars."
     options = [
         correct,
-        "Our Sun is made entirely of pure uranium, which only forms in the Big Bang.",
-        "Our Sun has zero heavy elements and is 100% pure primordial hydrogen.",
-        "Our Sun has a ring of iron armor forged by extraterrestrial astronauts."
+        "Our Sun's core is composed entirely of pure uranium, which only forms during the initial Big Bang.",
+        "Our Sun contains zero heavy elements and is composed strictly of 100% pure primordial hydrogen and helium plasma.",
+        "Our Sun is surrounded by a solid ring of iron armor forged by an earlier civilization."
     ]
     rng.shuffle(options)
     sol = (
@@ -1037,7 +1037,7 @@ def arch_50_cosmic_recycling_and_stellar_generations(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Where did the heavy elements in our Sun come from?",
             "tier_2": "From previous generations of stars that exploded and enriched the birth cloud.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for cosmic recycling and stellar generations, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["stellar_population_metallicity_recycling"]
     }

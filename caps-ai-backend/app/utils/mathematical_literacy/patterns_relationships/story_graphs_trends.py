@@ -62,7 +62,7 @@ def _gen_pat_story_increasing_decreasing_constant_segments(r: random.Random) -> 
         explanation=explanation,
         tier_1="Look at the direction of the line from left to right.",
         tier_2=f"A line that {desc} represents a {correct_trend} graph.",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -96,7 +96,7 @@ def _gen_pat_story_increasing_decreasing_constant_segments(r: random.Random) -> 
         explanation=explanation,
         tier_1="Look at the direction of the line from left to right.",
         tier_2=f"A line that {desc} represents a {correct_trend} graph.",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -149,7 +149,7 @@ def _gen_pat_story_steepness_and_rate_of_change(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="The steeper the slope on a distance-time graph, the faster the speed.",
         tier_2=f"Segment A has a steeper slope than Segment B.",
-        tier_3=f"The faster segment is {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -183,7 +183,7 @@ def _gen_pat_story_steepness_and_rate_of_change(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="The steeper the slope on a distance-time graph, the faster the speed.",
         tier_2=f"Segment A has a steeper slope than Segment B.",
-        tier_3=f"The faster segment is {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -236,7 +236,7 @@ def _gen_pat_story_horizontal_segment_meaning(r: random.Random) -> Dict[str, Any
         explanation=explanation,
         tier_1="What happens to your distance from home when you stop to buy lunch?",
         tier_2="Time continues to pass, but the distance does not increase.",
-        tier_3=f"The vehicle is stationary (speed = 0).",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -274,7 +274,7 @@ def _gen_pat_story_horizontal_segment_meaning(r: random.Random) -> Dict[str, Any
         explanation=explanation,
         tier_1="Notice that the distance on the vertical axis stays constant while time advances.",
         tier_2="No change in distance means no movement occurred.",
-        tier_3=f"The answer is: {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -331,8 +331,8 @@ def _gen_pat_story_discrete_vs_continuous_data_type(r: random.Random) -> Dict[st
         options=options,
         explanation=explanation,
         tier_1="Ask yourself: is this counted in whole separate numbers, or measured on a continuous scale?",
-        tier_2=f"Since it is {reason}, it must be {correct_ans}.",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_2=f"Since it is {reason}, classify it according to whether fractional intermediate values are meaningful.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -383,7 +383,7 @@ def _gen_pat_story_discrete_vs_continuous_graph_style(r: random.Random) -> Dict[
         explanation=explanation,
         tier_1="Can someone buy half a concert ticket?",
         tier_2="Because tickets are discrete whole items, do not connect the points with a solid line.",
-        tier_3=f"Correct style: {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -419,7 +419,7 @@ def _gen_pat_story_discrete_vs_continuous_graph_style(r: random.Random) -> Dict[
         explanation=explanation,
         tier_1="Because ticket sales cannot take fractional values, points cannot be connected by a solid line.",
         tier_2="Discrete data must be plotted as separate distinct points/dots.",
-        tier_3=f"The correct format is: {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -481,8 +481,8 @@ def _gen_pat_story_independent_vs_dependent_variable_identification(r: random.Ra
         options=options,
         explanation=explanation,
         tier_1="Ask: which variable depends on the other?",
-        tier_2=f"The {dep} depends on the {indep}.",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_2="Identify which quantity is controlled independently first and which outcome responds to it.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -535,7 +535,7 @@ def _gen_pat_story_vertical_intercept_interpretation(r: random.Random) -> Dict[s
         explanation=explanation,
         tier_1="What is the value of x (hours) at the y-axis intercept?",
         tier_2="At 0 hours, the cost is the fixed starting call-out fee.",
-        tier_3=f"{correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -571,8 +571,8 @@ def _gen_pat_story_vertical_intercept_interpretation(r: random.Random) -> Dict[s
         options=options,
         explanation=explanation,
         tier_1="At the vertical axis, the hours worked is zero.",
-        tier_2=f"If hours = 0, the cost of R {callout} is the fixed call-out fee.",
-        tier_3=f"The correct interpretation is: {correct_ans}.",
+        tier_2=f"Evaluate If hours carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -626,8 +626,8 @@ def _gen_pat_story_horizontal_intercept_interpretation(r: random.Random) -> Dict
         options=options,
         explanation=explanation,
         tier_1="What is the value of y (petrol) at the x-axis intercept?",
-        tier_2="When y = 0 litres, the fuel tank is completely empty.",
-        tier_3=f"{correct_ans}.",
+        tier_2="Evaluate When y carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -665,7 +665,7 @@ def _gen_pat_story_horizontal_intercept_interpretation(r: random.Random) -> Dict
         explanation=explanation,
         tier_1="At the horizontal axis, the remaining fuel is 0 litres.",
         tier_2=f"When distance reaches {km} km, fuel is 0 litres (empty tank).",
-        tier_3=f"The answer is: {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -710,7 +710,7 @@ def _gen_pat_story_distance_time_average_speed_segment(r: random.Random) -> Dict
         options=options,
         explanation=explanation,
         tier_1="Change in distance = final distance - initial distance.",
-        tier_2=f"Distance = {dist_km} km, Time = {time_hrs} h. Calculate {dist_km} ÷ {time_hrs}.",
-        tier_3=f"Average speed = {correct_ans}.",
+        tier_2=f"Evaluate Distance = {dist_km} km, Time carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )

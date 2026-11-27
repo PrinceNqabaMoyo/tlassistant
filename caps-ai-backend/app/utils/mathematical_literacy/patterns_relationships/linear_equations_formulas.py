@@ -51,8 +51,8 @@ def _gen_pat_formula_from_verbal_description(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="The fixed fee is paid only once; the rate is multiplied by n.",
-        tier_2=f"Total cost = {base} + {rate} × n.",
-        tier_3=f"Formula is {correct_ans}.",
+        tier_2=f"Evaluate Total cost carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -99,8 +99,8 @@ def _gen_pat_formula_from_table_of_values(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find the difference in y-values to get m.",
-        tier_2=f"Difference = {m}. When x = 1, y = {y1} → c = {y1} - {m} = {c}.",
-        tier_3=f"The equation is {correct_ans}.",
+        tier_2=f"Evaluate Difference = {m}. When x = 1, y = {y1} → c = {y1} - {m} carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -148,7 +148,7 @@ def _gen_pat_formula_identify_rate_and_constant(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="The number multiplied by h is the hourly rate.",
         tier_2=f"The standalone number is the fixed fee: {fixed}.",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -193,8 +193,8 @@ def _gen_pat_formula_cellphone_contract_monthly_cost(r: random.Random) -> Dict[s
         options=options,
         explanation=explanation,
         tier_1="Multiply the call minutes by the call rate, then add the subscription.",
-        tier_2=f"Minutes cost = {extra_mins} × {_fmt_curr(call_rate)} = {_fmt_curr(call_cost)}. Add {_fmt_curr(monthly_sub)}.",
-        tier_3=f"Total bill = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Minutes cost carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -239,8 +239,8 @@ def _gen_pat_formula_electrician_callout_plus_hours(r: random.Random) -> Dict[st
         options=options,
         explanation=explanation,
         tier_1="Multiply hours by hourly rate, then add call-out fee.",
-        tier_2=f"Labour = {_fmt(hours)} × {_fmt_curr(hourly_rate)} = {_fmt_curr(labour)}. Add {_fmt_curr(callout)}.",
-        tier_3=f"Total fee = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Labour carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -286,8 +286,8 @@ def _gen_pat_formula_taxi_fare_flagfall_plus_km(r: random.Random) -> Dict[str, A
         options=options,
         explanation=explanation,
         tier_1="Multiply distance by rate per km, then add flagfall.",
-        tier_2=f"Distance charge = {distance} × {_fmt_curr(rate_km)} = {_fmt_curr(distance_cost)}. Add {_fmt_curr(flagfall)}.",
-        tier_3=f"Total fare = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Distance charge carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -333,8 +333,8 @@ def _gen_pat_formula_event_catering_venue_plus_guests(r: random.Random) -> Dict[
         options=options,
         explanation=explanation,
         tier_1="Multiply number of guests by cost per guest, then add venue fee.",
-        tier_2=f"Catering = {guests} × {_fmt_curr(per_guest)} = {_fmt_curr(food_cost)}. Add {_fmt_curr(venue)}.",
-        tier_3=f"Total cost = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Catering carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -379,8 +379,8 @@ def _gen_pat_formula_calculate_maximum_units_budget(r: random.Random) -> Dict[st
         options=options,
         explanation=explanation,
         tier_1="Subtract the fixed fee from your budget first.",
-        tier_2=f"Calculate ({budget} - {base}) ÷ {rate} = {_fmt(avail / rate, 2)}.",
-        tier_3=f"Round down to whole days: {correct_ans}.",
+        tier_2=f"Evaluate Calculate ({budget} - {base}) ÷ {rate} carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -421,7 +421,7 @@ def _gen_pat_formula_temperature_conversion_linear(r: random.Random) -> Dict[str
         options=options,
         explanation=explanation,
         tier_1="Multiply the Celsius value by 1,8, then add 32.",
-        tier_2=f"1,8 × {celsius} = {_fmt(1.8 * celsius)}. Add 32.",
-        tier_3=f"Temperature = {correct_ans}.",
+        tier_2=f"Evaluate 1,8 × {celsius} carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )

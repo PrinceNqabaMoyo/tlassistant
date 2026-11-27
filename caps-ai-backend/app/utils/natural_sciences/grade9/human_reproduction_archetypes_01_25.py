@@ -104,7 +104,7 @@ def _make_repro_plate_question(
         "hints": {
             "tier_1": f"Observe the position of Pin {target_pin} on the {system_label} diagram.",
             "tier_2": f"This structure is known for: {target['description'][:60]}...",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for make repro plate question, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": [f"reproductive_anatomy_pin_{target_key}_misconception"],
     }
@@ -218,7 +218,7 @@ def arch_15_puberty_secondary_sexual_characteristics_testosterone_effects_males(
         "hints": {
             "tier_1": f"Recall the role of testosterone in causing: {name}.",
             "tier_2": "Testosterone promotes anabolic muscle growth, laryngeal enlargement, and hair follicle stimulation.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for puberty secondary sexual characteristics testosterone effects males, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["male_puberty_testosterone_action_misconception"],
     }
@@ -262,7 +262,7 @@ def arch_16_puberty_secondary_sexual_characteristics_estrogen_effects_females(rn
         "hints": {
             "tier_1": f"Consider the physiological effects of estrogen on: {name}.",
             "tier_2": "Estrogen directs pelvic remodeling, mammary adipose development, and endometrial cyclicity.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for puberty secondary sexual characteristics estrogen effects females, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["female_puberty_estrogen_action_misconception"],
     }
@@ -319,7 +319,7 @@ def arch_17_gametogenesis_spermatogenesis_vs_oogenesis_comparison(rng: random.Ra
         "hints": {
             "tier_1": f"Think about how {feature} differs between testes and ovaries.",
             "tier_2": "Sperm are small, continuous, and fourfold; eggs are large, solitary per cycle, and stock nutrients.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for gametogenesis spermatogenesis vs oogenesis comparison, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["gametogenesis_spermatogenesis_oogenesis_comparison_misconception"],
     }
@@ -368,7 +368,7 @@ def arch_18_human_life_cycle_chromosome_numbers_diploid_zygote_vs_haploid_gamete
         "hints": {
             "tier_1": f"Is a {name.lower()} a gamete (n) or a body cell / zygote (2n)?",
             "tier_2": "Gametes have 23 chromosomes (haploid, n); zygotes and body cells have 46 (diploid, 2n).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for human life cycle chromosome numbers diploid zygote vs haploid gametes, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["ploidy_chromosome_number_diploid_haploid_misconception"],
     }
@@ -412,7 +412,7 @@ def arch_19_sperm_cell_specialized_structure_acrosome_midpiece_flagellum(rng: ra
         "hints": {
             "tier_1": f"Think about what the {part_name} contains and why it is needed.",
             "tier_2": "Acrosome = enzymes; Midpiece = mitochondria for ATP; Tail = flagellum for swimming; Head = haploid nucleus.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for sperm cell specialized structure acrosome midpiece flagellum, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["sperm_cell_structural_specialization_misconception"],
     }
@@ -456,7 +456,7 @@ def arch_20_ovum_structure_corona_radiata_zona_pellucida_cytoplasm(rng: random.R
         "hints": {
             "tier_1": f"Recall the protective layers around the ovum: {layer_name}.",
             "tier_2": "Corona radiata is outer follicle cells; Zona pellucida is the glycoprotein matrix blocking polyspermy.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for ovum structure corona radiata zona pellucida cytoplasm, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["ovum_protective_layer_and_cortical_reaction_misconception"],
     }
@@ -517,7 +517,7 @@ def arch_21_menstrual_cycle_four_phases_menstruation_follicular_ovulation_luteal
         "hints": {
             "tier_1": f"What happens in the ovary and uterine lining during the {name}?",
             "tier_2": "Days 1-5 shed lining; Days 6-13 estrogen rebuilds; Day 14 LH surge causes ovulation; Days 15-28 corpus luteum secretes progesterone.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for menstrual cycle four phases menstruation follicular ovulation luteal, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["menstrual_cycle_four_phases_timing_misconception"],
     }
@@ -573,7 +573,7 @@ def arch_22_hormonal_regulation_fsh_and_lh_pituitary_gonadotropins(rng: random.R
         "hints": {
             "tier_1": f"Is {h_name} responsible for growing the follicle or causing ovulation?",
             "tier_2": "FSH grows the follicle; LH surges on Day 14 to cause ovulation and maintain corpus luteum.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for hormonal regulation fsh and lh pituitary gonadotropins, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["pituitary_gonadotropins_fsh_lh_action_misconception"],
     }
@@ -626,7 +626,7 @@ def arch_23_hormonal_regulation_estrogen_and_progesterone_ovarian_feedback(rng: 
         "hints": {
             "tier_1": "Recall how high progesterone affects FSH and LH.",
             "tier_2": "Progesterone inhibits FSH/LH (negative feedback); falling progesterone triggers menstruation.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for hormonal regulation estrogen and progesterone ovarian feedback, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["ovarian_hormone_feedback_estrogen_progesterone_misconception"],
     }
@@ -674,7 +674,7 @@ def arch_24_ovulation_timing_and_fertile_window_calculation(rng: random.Random) 
         "hints": {
             "tier_1": "Remember: Ovulation occurs 14 days BEFORE the start of the next period (Cycle length - 14).",
             "tier_2": f"For a {cycle_length}-day cycle: {cycle_length} - 14 = Day {ovulation_day}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for ovulation timing and fertile window calculation, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["fertile_window_and_ovulation_calculation_misconception"],
     }
@@ -730,7 +730,7 @@ def arch_25_fertilization_acrosome_reaction_cortical_reaction_zygote_formation(r
         "hints": {
             "tier_1": f"What occurs during the {name} stage of fertilization?",
             "tier_2": "Acrosome digests outer layers; cortical reaction hardens zona pellucida to block multiple sperm; syngamy fuses pronuclei.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for fertilization acrosome reaction cortical reaction zygote formation, checking units, signs, and Human Reproduction conventions.',
         },
         "misconception_tags": ["fertilization_acrosome_cortical_reaction_polyspermy_misconception"],
     }

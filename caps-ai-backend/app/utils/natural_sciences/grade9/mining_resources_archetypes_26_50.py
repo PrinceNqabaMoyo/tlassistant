@@ -21,9 +21,9 @@ def arch_26_indigenous_copper_smelting_phalaborwa_clay_furnaces(rng: random.Rand
     correct = "They mined green malachite copper ore, crushed it, and smelted it inside domed clay furnaces fueled by hardwood charcoal, using cattle-skin bellows connected to ceramic tuyeres to pump forced air and reduce the ore into molten copper ingots."
     options = [
         correct,
-        "They used nuclear fission reactors buried beneath the sand dunes.",
-        "They imported molten copper through transatlantic steamship pipelines from Europe.",
-        "They soaked granite in ocean water until copper crystallized on the beach."
+        "They operated nuclear fission reactors buried deep beneath Limpopo coastal sand dunes to melt granite.",
+        "They imported liquid molten copper through transatlantic steamship pipelines directly from European ports.",
+        "They soaked crushed granite boulders in ocean saltwater until pure copper crystallized on the beach."
     ]
     rng.shuffle(options)
     sol = (
@@ -48,7 +48,7 @@ def arch_26_indigenous_copper_smelting_phalaborwa_clay_furnaces(rng: random.Rand
         "hints": {
             "tier_1": "What kind of clay furnaces and bellows were used at Phalaborwa?",
             "tier_2": "Clay furnaces, charcoal fuel, and hide bellows reducing malachite ore.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for indigenous copper smelting phalaborwa clay furnaces, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["indigenous_copper_smelting_phalaborwa"]
     }
@@ -62,9 +62,9 @@ def arch_27_traditional_iron_age_bloomery_smelting_tuyeres(rng: random.Random) -
     correct = "The furnace did not reach iron's melting point (1538 °C), producing a spongy solid mass of metallic iron mixed with slag called a 'bloom'; smiths repeatedly reheated and hammered the bloom on stone anvils to squeeze out slag and consolidate the metal."
     options = [
         correct,
-        "The furnace melted iron into water-like liquid that was poured into glass bottles.",
-        "The furnace vaporized iron into green smoke that was inhaled by warriors.",
-        "The furnace turned charcoal into solid diamond spearheads."
+        "The bloomery furnace melted iron ore into a water-like liquid that was poured into glass storage bottles.",
+        "The bloomery furnace vaporized iron ore into green toxic smoke that was inhaled by Iron Age warriors.",
+        "The bloomery furnace compressed hardwood charcoal directly into solid crystalline diamond spearheads."
     ]
     rng.shuffle(options)
     sol = (
@@ -89,7 +89,7 @@ def arch_27_traditional_iron_age_bloomery_smelting_tuyeres(rng: random.Random) -
         "hints": {
             "tier_1": "Did bloomery furnaces melt iron or produce a solid spongy bloom?",
             "tier_2": "They produced a solid spongy bloom hammered on anvils to expel slag.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for traditional iron age bloomery smelting tuyeres, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["iron_age_bloomery_solid_reduction"]
     }
@@ -103,9 +103,9 @@ def arch_28_witwatersrand_gold_paleoplacer_conglomerate_basin(rng: random.Random
     correct = "An ancient Archean paleoplacer deposit (~2,8 billion years old), where native gold grains and heavy minerals accumulated in quartz pebble conglomerate beds (known as 'reefs') deposited by braided rivers into an inland lake basin."
     options = [
         correct,
-        "A recent volcanic lava plateau that erupted molten gold onto grass fields fifty years ago.",
-        "A coral reef formed by ocean sea animals that secrete metallic gold shells.",
-        "A subterranean magma lake of liquid gold located in the Earth's mantle."
+        "A recent volcanic basalt lava plateau that erupted molten metallic gold onto Highveld grass fields fifty years ago.",
+        "A fossilized marine coral reef formed by ancient sea animals that secrete metallic gold carbonate shells.",
+        "A subterranean convective magma lake of pure liquid gold located deep inside the Earth's lower mantle."
     ]
     rng.shuffle(options)
     sol = (
@@ -130,7 +130,7 @@ def arch_28_witwatersrand_gold_paleoplacer_conglomerate_basin(rng: random.Random
         "hints": {
             "tier_1": "What rock type hosts Witwatersrand gold?",
             "tier_2": "Ancient quartz pebble conglomerate paleoplacer reefs.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for witwatersrand gold paleoplacer conglomerate basin, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["witwatersrand_gold_conglomerate_paleoplacer"]
     }
@@ -145,9 +145,9 @@ def arch_29_bushveld_complex_merensky_ug2_platinum_chromite(rng: random.Random) 
     correct = "Repeated pulses of primitive magma entering a vast subterranean magma chamber, where fractional crystallization, cooling, and gravity settling concentrated dense platinum- and chromite-bearing crystals into distinct horizontal layers."
     options = [
         correct,
-        "Ocean tsunamis that washed platinum dust from South America onto African beaches.",
-        "Lightning bolts striking limestone caves and turning calcite into platinum.",
-        "Underground trees that absorbed platinum from groundwater roots."
+        "Giant Atlantic ocean tsunamis that washed platinum dust from South America onto southern African beaches.",
+        "High-voltage lightning bolts striking limestone caves and transmuting calcite crystals into metallic platinum.",
+        "Subterranean forest trees that absorbed dissolved platinum ions from deep groundwater through taproots."
     ]
     rng.shuffle(options)
     sol = (
@@ -172,7 +172,7 @@ def arch_29_bushveld_complex_merensky_ug2_platinum_chromite(rng: random.Random) 
         "hints": {
             "tier_1": "How did the Bushveld reefs form in a cooling magma chamber?",
             "tier_2": "Fractional crystallization and gravity settling in a layered intrusion.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for bushveld complex merensky ug2 platinum chromite, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["bushveld_complex_magmatic_reefs"]
     }
@@ -186,9 +186,9 @@ def arch_30_sishen_and_kolomela_hematite_iron_ore_corridor(rng: random.Random) -
     correct = "Precambrian Banded Iron Formations (BIFs) where groundwater leaching dissolved away silica over millions of years, enriching the residual rock into dense, high-purity lump hematite (Fe2O3)."
     options = [
         correct,
-        "Loose beach sand that was melted by forest fires into pure iron rods.",
-        "Marine coral reefs where sea creatures deposited pure metallic iron shells.",
-        "Modern river silt that was electroplated by lightning storms."
+        "Loose coastal beach sand that was melted by seasonal bushveld forest fires into pure metallic iron rods.",
+        "Submerged marine coral reefs where sea creatures deposited pure metallic iron shells along the seabed.",
+        "Modern alluvial river silt that was electroplated into hematite boulders by summer lightning storms."
     ]
     rng.shuffle(options)
     sol = (
@@ -213,7 +213,7 @@ def arch_30_sishen_and_kolomela_hematite_iron_ore_corridor(rng: random.Random) -
         "hints": {
             "tier_1": "What rock was enriched to form Sishen iron ore?",
             "tier_2": "Banded Iron Formations (BIF) enriched by groundwater leaching of silica.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sishen and kolomela hematite iron ore corridor, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["sishen_iron_ore_bif_supergene_enrichment"]
     }
@@ -227,9 +227,9 @@ def arch_31_kalahari_manganese_field_global_resource_significance(rng: random.Ra
     correct = "It is an essential, non-substitutable alloying element in steelmaking that acts as a deoxidizer and desulfurizer, improving the strength, toughness, and wear-resistance of all carbon steel."
     options = [
         correct,
-        "It is used as a sweet food additive in place of cane sugar.",
-        "It is the main fuel burned inside automobile combustion engines.",
-        "It is woven into soft cotton fabrics to make lightweight summer clothing."
+        "It is refined into a sweet crystalline food additive used in place of cane sugar in commercial baking.",
+        "It serves as the primary liquid hydrocarbon fuel burned inside modern automobile combustion engines.",
+        "It is spun and woven into soft breathable cotton textile fabrics to manufacture summer clothing."
     ]
     rng.shuffle(options)
     sol = (
@@ -254,7 +254,7 @@ def arch_31_kalahari_manganese_field_global_resource_significance(rng: random.Ra
         "hints": {
             "tier_1": "Why is manganese essential in the production of steel?",
             "tier_2": "It acts as a deoxidizer and desulfurizer, imparting strength and toughness to steel.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for kalahari manganese field global resource significance, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["kalahari_manganese_steelmaking_role"]
     }
@@ -268,9 +268,9 @@ def arch_32_highveld_coalfields_emalahleni_thermal_power_generation(rng: random.
     correct = "Vast Permian swamps in the Karoo Basin (~260 million years ago) where dead Glossopteris vegetation accumulated in cold, anoxic peat bogs, which were subsequently buried, compacted, and chemically carbonized under heat and pressure."
     options = [
         correct,
-        "Recent forest fires along the coast that turned pine needles into liquid gasoline.",
-        "Volcanic eruptions of black basalt lava that cooled into flammable coal rocks.",
-        "Meteorite showers that deposited frozen carbon blocks across Mpumalanga."
+        "Recent coastal forest fires that converted dry pine needles directly into underground pools of liquid gasoline.",
+        "Volcanic eruptions of black basaltic lava flows that cooled rapidly into flammable bituminous coal rocks.",
+        "Ancient iron-nickel meteorite showers that deposited frozen solid carbon blocks across the Mpumalanga Highveld."
     ]
     rng.shuffle(options)
     sol = (
@@ -295,7 +295,7 @@ def arch_32_highveld_coalfields_emalahleni_thermal_power_generation(rng: random.
         "hints": {
             "tier_1": "What plant matter accumulated to form Karoo coal seams?",
             "tier_2": "Permian swamp vegetation buried and carbonized in anoxic bogs.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for highveld coalfields emalahleni thermal power generation, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["karoo_coal_formation_carbonization"]
     }
@@ -336,7 +336,7 @@ def arch_33_kimberley_big_hole_volcanic_pipe_diamond_rush(rng: random.Random) ->
         "hints": {
             "tier_1": "What rock formation was discovered to be the primary source of diamonds?",
             "tier_2": "Volcanic conduits of igneous rock called kimberlite pipes.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for kimberley big hole volcanic pipe diamond rush, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["kimberley_big_hole_kimberlite_pipe"]
     }
@@ -350,9 +350,9 @@ def arch_34_cullinan_mine_gem_diamonds_premier_pipe(rng: random.Random) -> Dict[
     correct = "Diamond possesses extreme hardness (Mohs 10), an exceptionally high refractive index (2,42) that traps light via total internal reflection, and high optical dispersion that splits white light into rainbow spectral flashes."
     options = [
         correct,
-        "Diamond is made of soft rubber that absorbs water and bends light like a lens.",
-        "Diamond is radioactive and glows with neon green light in the dark.",
-        "Diamond is liquid at room temperature and freezes into glass under sunlight."
+        "Gem diamond is composed of soft elastic rubber that absorbs rainwater and bends light like a glass lens.",
+        "Gem diamond is strongly radioactive and glows spontaneously with bright neon green light in dark rooms.",
+        "Gem diamond is a liquid hydrocarbon at room temperature that freezes into clear glass under sunlight."
     ]
     rng.shuffle(options)
     sol = (
@@ -377,7 +377,7 @@ def arch_34_cullinan_mine_gem_diamonds_premier_pipe(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "What optical properties give diamonds their brilliance and rainbow fire?",
             "tier_2": "High refractive index (2,42) and high optical dispersion splitting light.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for cullinan mine gem diamonds premier pipe, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["diamond_optical_dispersion_brilliance"]
     }
@@ -391,9 +391,9 @@ def arch_35_phalaborwa_carbonatite_complex_copper_and_phosphate(rng: random.Rand
     correct = "A carbonatite volcanic pipe (magmatic carbonate rock), mined simultaneously for copper sulfides and apatite (a rich phosphate mineral essential for agricultural fertilizer production)."
     options = [
         correct,
-        "A granite batholith mined for table salt and petroleum.",
-        "A basalt lava flow mined for drinking water and frozen ice.",
-        "A sandstone cliff mined for plastic resin and automobile tires."
+        "A coarse-grained granite batholith mined commercially for common table salt and liquid crude petroleum.",
+        "A vesicular basalt lava flow mined continuously for bottled drinking water and glacial ice blocks.",
+        "A sedimentary sandstone cliff mined simultaneously for synthetic plastic resin and vulcanized rubber tires."
     ]
     rng.shuffle(options)
     sol = (
@@ -418,7 +418,7 @@ def arch_35_phalaborwa_carbonatite_complex_copper_and_phosphate(rng: random.Rand
         "hints": {
             "tier_1": "What rare carbonate rock pipe at Phalaborwa yields copper and fertilizer phosphate?",
             "tier_2": "A carbonatite pipe yielding copper sulfides and apatite phosphate.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for phalaborwa carbonatite complex copper and phosphate, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["phalaborwa_carbonatite_copper_phosphate"]
     }
@@ -459,7 +459,7 @@ def arch_36_richards_bay_mineral_sands_titanium_and_zircon(rng: random.Random) -
         "hints": {
             "tier_1": "What white pigment is refined from Richards Bay titanium sands?",
             "tier_2": "Titanium dioxide (TiO2), used as an opaque white pigment in paints and plastics.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for richards bay mineral sands titanium and zircon, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["heavy_mineral_sands_titanium_dioxide"]
     }
@@ -473,9 +473,9 @@ def arch_37_acid_mine_drainage_pyrite_oxidation_chemistry(rng: random.Random) ->
     correct = "Iron pyrite (FeS2, fool's gold) in rock and tailings reacts with oxygen and water, generating sulfuric acid (H2SO4) and dissolved iron: 4FeS2 + 15O2 + 14H2O → 4Fe(OH)3 + 8H2SO4."
     options = [
         correct,
-        "Limestone reacts with nitrogen gas to create drinkable mineral water.",
-        "Pure gold reacts with carbon dioxide to form sweet sugary syrup.",
-        "Granite dissolves into harmless salt that purifies all groundwater."
+        "Calcium carbonate limestone reacts with atmospheric nitrogen gas to create drinkable sparkling mineral water.",
+        "Pure native gold nuggets react with dissolved carbon dioxide to form sweet concentrated sugary syrup.",
+        "Granite bedrock dissolves rapidly into harmless table salt that purifies all surrounding borehole groundwater."
     ]
     rng.shuffle(options)
     sol = (
@@ -501,7 +501,7 @@ def arch_37_acid_mine_drainage_pyrite_oxidation_chemistry(rng: random.Random) ->
         "hints": {
             "tier_1": "What mineral oxidizes in water and air to create sulfuric acid?",
             "tier_2": "Iron pyrite (FeS2) oxidizes to produce sulfuric acid (H2SO4).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for acid mine drainage pyrite oxidation chemistry, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["acid_mine_drainage_pyrite_oxidation"]
     }
@@ -515,9 +515,9 @@ def arch_38_acid_mine_drainage_heavy_metal_aquatic_toxicity(rng: random.Random) 
     correct = "The highly acidic water dissolves and leaches toxic heavy metals (aluminum, manganese, iron, and radioactive uranium) out of rocks, poisoning fish gills, wiping out aquatic organisms, and contaminating irrigation water."
     options = [
         correct,
-        "The acidic water makes fish grow to ten times their normal size and live forever.",
-        "The water freezes all aquatic plants into solid glass blocks on hot summer days.",
-        "The acidity turns river water into sparkling apple juice safe for drinking."
+        "The highly acidic mine water makes freshwater fish grow to ten times their normal body size and live forever.",
+        "The acidic decant water freezes all aquatic river plants into solid glass blocks on hot summer days.",
+        "The extreme acidity turns polluted river water into clear sparkling apple juice safe for human drinking."
     ]
     rng.shuffle(options)
     sol = (
@@ -542,7 +542,7 @@ def arch_38_acid_mine_drainage_heavy_metal_aquatic_toxicity(rng: random.Random) 
         "hints": {
             "tier_1": "What does acidic water leach out of rocks into rivers?",
             "tier_2": "It leaches toxic heavy metals (Al, Mn, U) that poison aquatic life.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for acid mine drainage heavy metal aquatic toxicity, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["amd_heavy_metal_toxicity_aquatic"]
     }
@@ -583,7 +583,7 @@ def arch_39_mine_tailings_storage_facilities_dust_and_stability(rng: random.Rand
         "hints": {
             "tier_1": "What blows off dry mine dumps into nearby communities?",
             "tier_2": "Fine silica dust with trace toxic metals causing chronic respiratory illness.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mine tailings storage facilities dust and stability, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["tailings_storage_dust_community_hazard"]
     }
@@ -597,9 +597,9 @@ def arch_40_dolomitic_dewatering_and_catastrophic_sinkholes(rng: random.Random) 
     correct = "Lowering the water table removed buoyant support from water-filled subterranean karst dissolution caverns in the dolomite, causing cavern roofs to collapse and swallowing roads, homes, and mine buildings into sudden catastrophic sinkholes."
     options = [
         correct,
-        "The ground rose into active volcanic mountains that erupted lava over the town.",
-        "The aquifer turned into solid blocks of ice that pushed buildings into the sky.",
-        "Underground rivers turned into petroleum that flooded street gutters."
+        "The overlying ground rose rapidly into active volcanic mountains that erupted basalt lava over the town.",
+        "The drained dolomite aquifer froze into solid blocks of ice that pushed buildings upward into the sky.",
+        "Underground karst rivers turned into pressurized crude petroleum that flooded municipal street gutters."
     ]
     rng.shuffle(options)
     sol = (
@@ -624,7 +624,7 @@ def arch_40_dolomitic_dewatering_and_catastrophic_sinkholes(rng: random.Random) 
         "hints": {
             "tier_1": "What happens when water is pumped out of cavernous dolomite rock?",
             "tier_2": "Loss of buoyant water support causes subterranean cavern collapse (sinkholes).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for dolomitic dewatering and catastrophic sinkholes, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["dolomitic_dewatering_karst_sinkholes"]
     }
@@ -638,9 +638,9 @@ def arch_41_silicosis_quartz_dust_respiratory_occupational_disease(rng: random.R
     correct = "Inhaling microscopic respirable crystalline silica (quartz) dust from rock drilling and blasting; alveolar macrophages engulf the sharp silica particles, triggering permanent chronic inflammation, progressive nodular fibrosis (scarring), and breathing disability."
     options = [
         correct,
-        "Drinking cold mine water contaminated with dissolved gold coins.",
-        "Standing too close to high-speed ventilation fans on cold mornings.",
-        "Wearing protective leather boots that restrict blood circulation in miners' feet."
+        "Drinking cold underground mine water contaminated with microscopic dissolved gold coins and metallic brass tokens.",
+        "Standing too close to high-speed underground mine ventilation fans on cold Highveld winter mornings.",
+        "Wearing steel-capped protective leather boots that restrict arterial blood circulation in miners' feet."
     ]
     rng.shuffle(options)
     sol = (
@@ -665,7 +665,7 @@ def arch_41_silicosis_quartz_dust_respiratory_occupational_disease(rng: random.R
         "hints": {
             "tier_1": "What microscopic dust particles cause silicosis in gold miners?",
             "tier_2": "Respirable crystalline silica (quartz) dust causing permanent lung fibrosis.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for silicosis quartz dust respiratory occupational disease, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["silicosis_crystalline_silica_fibrosis"]
     }
@@ -679,9 +679,9 @@ def arch_42_mine_safety_rockbursts_and_deep_seismic_mitigation(rng: random.Rando
     correct = "Immense lithostatic overburden stress causes brittle rock around excavations to suddenly shatter and violently explode into the tunnel; engineers mitigate this by pumping cement-stabilized tailings backfill into mined stopes and installing yielding rockbolts and wire mesh."
     options = [
         correct,
-        "Rockbursts are caused by subterranean ghosts screaming inside caves; engineers burn incense to quiet them.",
-        "Rockbursts are caused by rainwater freezing into ice cubes; engineers install outdoor electric blankets.",
-        "Rockbursts are caused by miners talking loudly; engineers require miners to whisper at all times."
+        "Rockbursts are caused by subterranean acoustic echoes; engineers require miners to wear silent rubber gloves.",
+        "Rockbursts are caused by groundwater freezing into ice wedges; engineers install outdoor electric heaters.",
+        "Rockbursts are caused by miners talking loudly underground; engineers require miners to whisper quietly at all times."
     ]
     rng.shuffle(options)
     sol = (
@@ -706,7 +706,7 @@ def arch_42_mine_safety_rockbursts_and_deep_seismic_mitigation(rng: random.Rando
         "hints": {
             "tier_1": "What violent event occurs when high rock stress causes tunnels to explode?",
             "tier_2": "Rockbursts mitigated by yielding rockbolts, mesh, and tailings backfilling.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mine safety rockbursts and deep seismic mitigation, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["rockburst_seismic_mitigation_backfill"]
     }
@@ -720,9 +720,9 @@ def arch_43_mine_rehabilitation_topsoil_stockpiling_and_revegetation(rng: random
     correct = "Backfilling open pits with waste rock, reprofiling steep slopes to natural contours, replacing previously stockpiled fertile topsoil, and reseeding with indigenous grasses and trees to prevent erosion and restore biodiversity."
     options = [
         correct,
-        "Flooding the open pit with crude oil and building plastic factories across the pit floor.",
-        "Paving the entire open pit with solid black asphalt to make an airport runway.",
-        "Covering the open pit with giant glass mirrors to reflect sunlight into outer space."
+        "Flooding the open-cast pit with crude petroleum oil and constructing plastic factories across the pit floor.",
+        "Paving the entire open-cast mine pit with solid black asphalt to convert it into a commercial airport runway.",
+        "Covering the open-cast pit floor with giant glass mirrors to reflect incoming sunlight back into outer space."
     ]
     rng.shuffle(options)
     sol = (
@@ -749,7 +749,7 @@ def arch_43_mine_rehabilitation_topsoil_stockpiling_and_revegetation(rng: random
         "hints": {
             "tier_1": "How is an open pit restored to nature?",
             "tier_2": "Backfilling, contouring slopes, replacing topsoil, and replanting indigenous vegetation.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mine rehabilitation topsoil stockpiling and revegetation, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["mine_rehabilitation_topsoil_revegetation"]
     }
@@ -763,9 +763,9 @@ def arch_44_water_treatment_limestone_neutralization_of_acid_water(rng: random.R
     correct = "The base neutralizes the acid (H2SO4 + Ca(OH)2 → CaSO4 + 2H2O), raising pH above 7; as pH rises, dissolved heavy metals lose solubility and precipitate out as solid metal hydroxide sludge (e.g. Fe(OH)3, Al(OH)3)."
     options = [
         correct,
-        "The water explodes into radioactive sparks and turns into pure gasoline.",
-        "The acid turns into pure gold nuggets that settle to the bottom of the tank.",
-        "The water boils away into poisonous chlorine gas, leaving behind dry salt."
+        "The neutralized mine water explodes into radioactive sparks and turns into pure liquid automobile gasoline.",
+        "The sulfuric acid converts dissolved iron into pure gold nuggets that settle to the bottom of the tank.",
+        "The acidic mine water boils away into poisonous chlorine gas, leaving behind dry edible kitchen salt."
     ]
     rng.shuffle(options)
     sol = (
@@ -791,7 +791,7 @@ def arch_44_water_treatment_limestone_neutralization_of_acid_water(rng: random.R
         "hints": {
             "tier_1": "What happens when a base like Ca(OH)2 neutralizes sulfuric acid?",
             "tier_2": "It neutralizes acidity, forms gypsum, and precipitates toxic heavy metal hydroxides.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for water treatment limestone neutralization of acid water, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["water_treatment_neutralization_precipitation"]
     }
@@ -805,9 +805,9 @@ def arch_45_mining_economic_significance_gdp_and_foreign_exchange(rng: random.Ra
     correct = "It contributes approximately 7% to 8% directly to national GDP, accounts for over 50% of the country's total merchandise export earnings, directly employs nearly 450 000 workers, and underwrites critical rail and energy infrastructure."
     options = [
         correct,
-        "It employs only three people nationwide and contributes 0,001% of export earnings.",
-        "It operates entirely on paper with zero physical exports or real economic impact.",
-        "It generates 100% of the nation's food and agricultural grain crops."
+        "It employs only three people nationwide and contributes less than 0,001% of South Africa's export earnings.",
+        "It operates entirely on paper derivatives with zero physical mineral exports or real macroeconomic impact.",
+        "It directly generates 100% of the nation's agricultural grain crops, livestock, and fresh food supply."
     ]
     rng.shuffle(options)
     sol = (
@@ -832,7 +832,7 @@ def arch_45_mining_economic_significance_gdp_and_foreign_exchange(rng: random.Ra
         "hints": {
             "tier_1": "What fraction of SA exports and jobs come from mining?",
             "tier_2": ">50% of export earnings, ~7–8% of GDP, and ~450 000 direct jobs.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mining economic significance gdp and foreign exchange, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["mining_macroeconomic_contribution_sa"]
     }
@@ -878,7 +878,7 @@ def arch_46_mining_infrastructure_freight_rail_and_saldanha_port(rng: random.Ran
         "hints": {
             "tier_1": f"Where does the {line_name[:20]} carry minerals?",
             "tier_2": f"It is a {desc[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mining infrastructure freight rail and saldanha port, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["bulk_mineral_transport_rail_ports"]
     }
@@ -924,7 +924,7 @@ def arch_47_minerals_for_green_energy_transition_pgm_hydrogen_cells(rng: random.
         "hints": {
             "tier_1": f"How is {min_name} used in green technology?",
             "tier_2": f"They are vital for the {tech_role[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for minerals for green energy transition pgm hydrogen cells, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["green_energy_transition_critical_minerals"]
     }
@@ -978,7 +978,7 @@ def arch_48_economic_viability_cut_off_grade_ore_valuation_formula(rng: random.R
         "hints": {
             "tier_1": "Calculate Q × P, then subtract the total costs.",
             "tier_2": f"Gross revenue = R{gross_rev:,}. Subtract R{total_cost:,}.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for economic viability cut off grade ore valuation formula, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["ore_economic_valuation_formula"]
     }
@@ -1019,7 +1019,7 @@ def arch_49_environmental_impact_assessments_mining_licensing_laws(rng: random.R
         "hints": {
             "tier_1": "What assessment and community plan are legally required to get a mining license?",
             "tier_2": "Independent EIA, public consultation, Social & Labour Plan, and rehabilitation financial bond.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for environmental impact assessments mining licensing laws, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["mprda_eia_mining_license_compliance"]
     }
@@ -1068,7 +1068,7 @@ def arch_50_mining_mineral_resources_comprehensive_diagnostic_autopsy(rng: rando
         "hints": {
             "tier_1": f"Follow the mining, separation, and refining steps for {metal_name}.",
             "tier_2": f"Mined at {mine_loc[:20]}... followed by {sep_step[:25]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mining mineral resources comprehensive diagnostic autopsy, checking units, signs, and Mining Resources conventions.'
         },
         "misconception_tags": ["mining_comprehensive_flowsheet_autopsy"]
     }

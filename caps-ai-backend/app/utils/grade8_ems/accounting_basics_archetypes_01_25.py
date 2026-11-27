@@ -392,8 +392,8 @@ def _b01_capital_definition_contribution(rng: random.Random) -> Dict[str, Any]:
         explanation=exp,
         hints={
             "tier_1": "Think about resources put INTO the business by the owner to start or grow it.",
-            "tier_2": "Capital is the owner's investment; Drawings is what the owner takes out for personal use.",
-            "tier_3": f"The contribution is Capital ({ans}).",
+            "tier_2": "Distinguish the owner's initial contribution into the business from personal withdrawals.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_capital_and_income"],
         question_family_id="capital_contribution",
@@ -439,7 +439,7 @@ def _b02_own_vs_borrowed_capital(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Check whether the funds come from the owner personally or from an outside lender.",
             "tier_2": "Borrowed capital (loans) must be repaid with interest; own capital comes from the owner's own wealth.",
-            "tier_3": f"Correct classification: {ans}.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_own_and_borrowed_capital"],
         question_family_id="capital_sources",
@@ -475,7 +475,7 @@ def _b03_owners_equity_net_worth_calc(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Net Profit increases Owner's Equity; Drawings decrease Owner's Equity.",
             "tier_2": "Use: Owner's Equity = Capital + Net Profit - Drawings.",
-            "tier_3": f"{fmt_r(cap)} + {fmt_r(profit)} - {fmt_r(drawings)} = {ans}.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["adds_drawings_instead_of_subtracting"],
         question_family_id="owners_equity_calc",
@@ -556,7 +556,7 @@ def _b05_fixed_non_current_assets_id(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "How long does the business intend to keep and use this asset?",
             "tier_2": "Long-term tangible assets used for > 1 year (Land & Buildings, Vehicles, Equipment) are Fixed Assets.",
-            "tier_3": f"{acct_name} are classified as Fixed (Non-current) Assets.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["classifies_fixed_assets_as_expenses"],
         question_family_id="fixed_assets",
@@ -592,7 +592,7 @@ def _b06_current_assets_id(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Eliminate any list containing Fixed Assets (Vehicles, Equipment) or Liabilities (Creditors, Overdraft).",
             "tier_2": "Current Assets include Trading Stock, Debtors Control, Bank, Cash Float, and Petty Cash.",
-            "tier_3": f"The correct Current Assets list is: {correct_list}.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_fixed_and_current_assets"],
         question_family_id="current_assets",
@@ -629,8 +629,8 @@ def _b07_cash_float_vs_petty_cash(rng: random.Random) -> Dict[str, Any]:
         explanation=exp,
         hints={
             "tier_1": "Compare: giving change at the cash register vs paying for minor office items like stamps and milk.",
-            "tier_2": "Till change = Cash Float; minor expense tin = Petty Cash.",
-            "tier_3": f"Correct term: {ans}.",
+            "tier_2": "Distinguish cash kept in the till for customer change from the small-expense tin.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_cash_float_and_petty_cash"],
         question_family_id="cash_funds",
@@ -664,7 +664,7 @@ def _b08_debtors_control_current_asset(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think: Does the business expect to RECEIVE this cash or PAY it out?",
             "tier_2": "Debtors owe money TO the business -> a short-term receivable -> Current Asset.",
-            "tier_3": f"Debtors Control ({fmt_r(amt)}) is a Current Asset.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_debtors_and_creditors"],
         question_family_id="debtors_asset",
@@ -699,7 +699,7 @@ def _b09_financial_investments_as_assets(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "The business owns the money deposited at the bank and receives interest — it does not owe money.",
             "tier_2": "Fixed Deposits maturing after 12 months are classified under Financial / Non-current Assets.",
-            "tier_3": "Correct classification: Financial Asset (Non-current Asset).",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_fixed_deposit_with_liability"],
         question_family_id="financial_assets",
@@ -749,7 +749,7 @@ def _b10_total_assets_calculation(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "First sort every item into Assets, Liabilities, or Expenses.",
             "tier_2": "Add Fixed Assets (Vehicles + Equipment) and Current Assets (Trading Stock + Bank).",
-            "tier_3": f"Total Assets = {fmt_r(veh + equip)} + {fmt_r(stock + bank)} = {ans}.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["includes_liabilities_or_expenses_in_assets"],
         question_family_id="total_assets_calc",
@@ -786,7 +786,7 @@ def _b11_long_term_liabilities_id(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Separate the loan owed to the bank from the building bought with the loan.",
             "tier_2": "Debts repaid over more than 12 months (Mortgage Bond, Long-term Bank Loan) are Long-term Liabilities.",
-            "tier_3": "Mortgage Bond = Long-term (Non-current) Liability.",
+            "tier_3": "Eliminate distractors that confuse multi-year bank obligations with short-term debts, assets, or owner's equity.",
         },
         misconception_tags=["confuses_mortgage_with_land_asset"],
         question_family_id="long_term_liabilities",
@@ -825,7 +825,7 @@ def _b12_current_liabilities_id(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Is this an obligation owed to outside parties, and is it due within 12 months?",
             "tier_2": "Debts due within one year (Creditors Control, Bank Overdraft, 6-month accounts) are Current Liabilities.",
-            "tier_3": f"{label} is a Current Liability.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_current_and_long_term_liabilities"],
         question_family_id="current_liabilities",
@@ -897,7 +897,7 @@ def _b14_creditors_vs_debtors_misconception(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Supplier you owe = Creditor; Customer who owes you = Debtor.",
             "tier_2": "Creditors = Liabilities (you pay them); Debtors = Assets (they pay you).",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["swaps_debtors_and_creditors"],
         question_family_id="creditors_vs_debtors",
@@ -934,7 +934,7 @@ def _b15_total_liabilities_calculation(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Only include amounts the business OWES to outside lenders or suppliers.",
             "tier_2": "Add Long-term Bank Loan + Creditors Control + Bank Overdraft (do not add Debtors or Equipment).",
-            "tier_3": f"Total Liabilities = {ans}.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["includes_debtors_or_assets_in_liabilities"],
         question_family_id="total_liabilities_calc",
@@ -967,8 +967,8 @@ def _b16_service_vs_trading_income(rng: random.Random) -> Dict[str, Any]:
         explanation=exp,
         hints={
             "tier_1": "Does this business sell physical stock or provide a skilled service?",
-            "tier_2": "Service businesses record service fees as Current Income; retail shops record goods sold as Sales.",
-            "tier_3": "Correct account: Current Income.",
+            "tier_2": "Distinguish revenue earned from rendering skilled services versus selling physical retail stock.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_current_income_and_sales"],
         question_family_id="income_accounts",
@@ -1002,7 +1002,7 @@ def _b17_operating_expenses_classification(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Are day-to-day running bills kept for future years, or used up immediately?",
             "tier_2": "Expenses reduce profit and therefore decrease Owner's Equity.",
-            "tier_3": f"{exp_item} is an Operating Expense that decreases Owner's Equity.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["thinks_expenses_increase_equity"],
         question_family_id="operating_expenses",
@@ -1036,7 +1036,7 @@ def _b18_asset_vs_expense_confusion(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Compare lasting possessions (> 1 year) vs consumable supplies used up quickly.",
             "tier_2": "Printer -> Equipment (Fixed Asset); Paper -> Stationery (Expense).",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["treats_equipment_purchase_as_expense"],
         question_family_id="asset_vs_expense",
@@ -1086,7 +1086,7 @@ def _b19_profit_calculation_basic(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Group all Income items together and all Expense items together first.",
             "tier_2": "Net Profit = Total Income - Total Expenses.",
-            "tier_3": f"{fmt_r(tot_inc)} - {fmt_r(tot_exp)} = {ans}.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["adds_expenses_to_income_for_profit"],
         question_family_id="profit_calc",
@@ -1125,7 +1125,7 @@ def _b20_loss_calculation_basic(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Sum all three expense amounts and compare with Total Income.",
             "tier_2": "When Expenses exceed Income: Net Loss = Total Expenses - Total Income.",
-            "tier_3": f"Total Expenses ({fmt_r(tot_exp)}) - Income ({fmt_r(inc)}) = {ans} Net Loss.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["confuses_profit_and_loss_direction"],
         question_family_id="loss_calc",
@@ -1158,7 +1158,7 @@ def _b21_missing_income_or_expense_reverse(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Income covers both Expenses and Profit.",
             "tier_2": "Total Expenses = Total Income - Net Profit.",
-            "tier_3": f"{fmt_r(tot_inc)} - {fmt_r(profit)} = {ans}.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["adds_profit_to_income_to_find_expenses"],
         question_family_id="reverse_profit_formula",
@@ -1247,8 +1247,8 @@ def _b23_classify_accounts_table_drill(rng: random.Random) -> Dict[str, Any]:
         cell_hints=cell_hints,
         hints={
             "tier_1": "Assets are owned; Liabilities are owed; OE is owner's stake; Income & Expenses affect profit.",
-            "tier_2": "Distinguish long-term (> 1 year) from short-term (<= 1 year) for Assets and Liabilities.",
-            "tier_3": "; ".join(f"{a}: {e} ({sub})" for a, e, sub in chosen),
+            "tier_2": "Evaluate Distinguish long-term (> 1 year) from short-term (< carefully and verify the Rand amount.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.".join(f"{a}: {e} ({sub})" for a, e, sub in chosen),
         },
         misconception_tags=["misclassifies_main_accounting_element"],
         question_family_id="classification_table",
@@ -1301,7 +1301,7 @@ def _b24_accounting_equation_table_effect(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Check the left side (A) equals the sum of the right side (OE + L) on every row.",
             "tier_2": "Capital (+A, +OE), Credit purchase (+A, +L), Cash expense (-A, -OE).",
-            "tier_3": f"Row 1: {c_str}, {c_str}, 0 | Row 2: {e_str}, 0, {e_str} | Row 3: {x_str}, {x_str}, 0.",
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["unbalanced_accounting_equation_row"],
         question_family_id="equation_table_drill",
@@ -1347,7 +1347,7 @@ def _b25_transaction_to_equity_impact(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Identify both accounts affected by the transaction before judging the net effect.",
             "tier_2": "Swapping cash for equipment changes Asset composition only (net 0 change); earning income raises both A and OE.",
-            "tier_3": ans,
+            "tier_3": "Apply the accounting equation (Assets = Owner's Equity + Liabilities) and distinguish capital, drawings, income, and expenses.",
         },
         misconception_tags=["misses_asset_swap_net_zero"],
         question_family_id="transaction_equation_mcq",

@@ -201,7 +201,7 @@ def arch_03_convert_probability_fraction_decimal_percentage(rng: random.Random) 
         "hints": {
             "tier_1": f"Divide {num} by {den} to find the decimal.",
             "tier_2": "Multiply decimal by 100 to find the percentage.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for convert probability fraction decimal percentage, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["arithmetic_division_error_in_converting_fractions"],
     }
@@ -368,7 +368,7 @@ def arch_07_theoretical_probability_single_dice_specific_number(rng: random.Rand
         "hints": {
             "tier_1": f"Only one face shows {target}.",
             "tier_2": "Divide 1 by total faces 6.",
-            "tier_3": "1/6.",
+            "tier_3": 'Execute the full calculation or structured reasoning for theoretical probability single dice specific number, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["thinking_higher_numbers_have_lower_probability"],
     }
@@ -448,7 +448,7 @@ def arch_09_theoretical_probability_single_dice_prime_numbers(rng: random.Random
         "hints": {
             "tier_1": "Prime numbers have exactly two distinct factors: 2, 3, 5.",
             "tier_2": "1 is not prime; 4 and 6 are composite.",
-            "tier_3": "3/6 = 1/2.",
+            "tier_3": 'Execute the full calculation or structured reasoning for theoretical probability single dice prime numbers, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["treating_one_as_a_prime_number"],
     }
@@ -501,7 +501,7 @@ def arch_10_theoretical_probability_single_dice_greater_or_less_than_threshold(r
         "hints": {
             "tier_1": f"List the numbers strictly {cond_str}.",
             "tier_2": f"Count how many: {k} out of 6.",
-            "tier_3": ans_frac,
+            "tier_3": 'Execute the full calculation or structured reasoning for theoretical probability single dice greater or less than threshold, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["including_the_threshold_number_in_strict_inequality"],
     }
@@ -638,7 +638,7 @@ def arch_13_relative_frequency_calculation_dice_rolls(rng: random.Random) -> Dic
         "hints": {
             "tier_1": f"Relative frequency = {f3} / {total_rolls}.",
             "tier_2": "Simplify the fraction by dividing numerator and denominator by common factor.",
-            "tier_3": f"{sim_num}/{sim_den}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for relative frequency calculation dice rolls, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["confusing_relative_frequency_with_absolute_frequency"],
     }
@@ -849,8 +849,8 @@ def arch_18_unfair_game_analysis_asymmetric_scoring_rules(rng: random.Random) ->
         "learning_objective_id": "math_g8_prob_unfair_game",
         "hints": {
             "tier_1": "Player has 1 winning outcome; operator has 5 winning outcomes.",
-            "tier_2": "1/6 vs 5/6.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for unfair game analysis asymmetric scoring rules and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for unfair game analysis asymmetric scoring rules, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["believing_each_player_has_a_50_percent_chance_regardless_of_rules"],
     }
@@ -903,7 +903,7 @@ def arch_19_spinner_equal_sectors_probability(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": f"All {n_sectors} sectors are equal in size.",
             "tier_2": f"Favourable sectors divided by {n_sectors}.",
-            "tier_3": ans,
+            "tier_3": 'Execute the full calculation or structured reasoning for spinner equal sectors probability, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["assuming_the_pointer_position_before_spinning_affects_the_result"],
         "diagram_spec": {
@@ -1012,7 +1012,7 @@ def arch_21_marbles_in_bag_single_color_selection(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": f"Add all marbles to find the total: {total}.",
             "tier_2": f"Divide {count} by {total} and simplify.",
-            "tier_3": f"{sim_num}/{sim_den}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for marbles in bag single color selection, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["dividing_by_other_colored_marbles_instead_of_total"],
     }
@@ -1063,7 +1063,7 @@ def arch_22_marbles_in_bag_not_color_complementary_event(rng: random.Random) -> 
         "hints": {
             "tier_1": f"Total counters = {total}. Non-red counters = {blue} + {yellow} = {not_red}.",
             "tier_2": f"Or 1 - (5/20) = 15/20.",
-            "tier_3": "3/4.",
+            "tier_3": 'Execute the full calculation or structured reasoning for marbles in bag not color complementary event, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["calculating_p_red_instead_of_p_not_red"],
     }
@@ -1205,8 +1205,8 @@ def arch_25_standard_playing_cards_face_card_or_ace(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g8_prob_cards_face",
         "hints": {
             "tier_1": f"Count how many {choice}s are in the deck of 52.",
-            "tier_2": f"{count} out of 52.",
-            "tier_3": ans,
+            "tier_2": 'Recall the governing rule, relationship, or classification for standard playing cards face card or ace and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for standard playing cards face card or ace, checking units, signs, and Probability conventions.',
         },
         "misconception_tags": ["counting_aces_as_face_cards_or_miscounting_face_cards"],
     }

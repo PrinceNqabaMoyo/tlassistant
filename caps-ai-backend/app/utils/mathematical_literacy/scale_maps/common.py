@@ -175,7 +175,7 @@ def _build_question_payload(
     if not tier_2_hint:
         tier_2_hint = f"Set up the mathematical conversion: e.g. Multiply plan cm by scale factor and divide by 100 000 to get kilometres."
     if not tier_3_hint:
-        tier_3_hint = f"Perform the exact calculation to obtain {correct_ans}."
+        tier_3_hint = "Verify the map scale ratio, unit conversion (cm to m or km), and rounding."
 
     payload = {
         "question_id": f"mathlit_map_{subskill}_{uuid.uuid4().hex[:8]}",

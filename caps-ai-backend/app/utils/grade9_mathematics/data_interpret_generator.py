@@ -195,3 +195,32 @@ def generate(
             )
         )
     return out
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['02_identify_sampling_bias_voluntary_response', '07_calculate_actual_vs_visual_ratio_truncated_axis', '08_detect_non_uniform_axis_scaling', '09_detect_pictogram_area_volume_distortion', '10_detect_omitted_baseline_or_scale_distortion', '14_analyse_effect_of_high_outlier_on_mean', '15_analyse_effect_of_low_outlier_on_mean', '16_resistance_of_median_to_extreme_outliers', '17_choose_appropriate_measure_for_skewed_income', '18_choose_appropriate_measure_for_symmetric_test_scores', '19_determine_mode_importance_for_inventory_ordering', '20_critique_graph_with_missing_sample_size', '21_critique_claim_confusing_correlation_with_causation', '23_compare_spread_consistency_between_two_athletes', '24_compare_pass_rates_between_two_classes', '26_evaluate_representativeness_of_school_tuckshop_sample', '27_evaluate_representativeness_of_online_poll', '28_detect_suppression_of_negative_data_in_report', '29_calculate_percentage_increase_misleadingly_reported', '30_absolute_vs_relative_change_interpretation', '31_distinguish_between_continuous_trend_and_extrapolation_risk', '32_identify_confounding_variable_in_health_claim', '33_compare_bimodal_distribution_interpretations', '34_assess_impact_of_changing_class_intervals_on_histogram_shape', '35_compare_two_teams_performance_using_median_and_range', '36_evaluate_conclusion_drawn_from_biased_phone_survey', '37_identify_circular_reasoning_or_unsubstantiated_claim', '38_interpret_effect_of_doubling_sample_size_on_reliability', '39_critique_marketing_claim_based_on_9_out_of_10_dentists', '40_identify_omission_of_non_respondents_non_response_bias', '41_recalculate_mean_after_removing_data_entry_error', '42_recalculate_median_after_adding_new_learner_score', '45_determine_effect_on_mean_when_all_scores_multiplied_by_factor', '46_compare_variability_between_two_weather_stations', '47_draw_reasoned_conclusion_from_customer_feedback_table', '48_recommend_policy_decision_based_on_bimodal_transport_survey', '49_summarise_key_findings_for_formal_statistical_report', '50_compound_multi_stage_data_interpretation_and_reporting_synthesis'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)

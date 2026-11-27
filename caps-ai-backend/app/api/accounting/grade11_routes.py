@@ -4,7 +4,7 @@ from flask import jsonify, request
 
 from . import accounting_bp
 from ...utils.grade11_accounting.concepts_generator import generate_questions as generate_concepts
-from ...utils.grade11_accounting.fixed_assets_generator import generate_questions as generate_fixed_assets
+from ...utils.grade11_accounting.fixed_assets_legacy_generator import generate_questions as generate_fixed_assets
 from ...utils.grade11_accounting.partnership_ledger_generator import generate_questions as generate_partnership_ledger
 from ...utils.grade11_accounting.partnership_balance_sheet_generator import (
     generate_questions as generate_partnership_balance_sheet,

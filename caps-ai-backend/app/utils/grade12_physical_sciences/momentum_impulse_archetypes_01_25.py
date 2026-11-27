@@ -322,7 +322,7 @@ def build_05_solving_for_mass_or_velocity_from_momentum(r: random.Random) -> Dic
         r, "05_solving_for_mass_or_velocity_from_momentum", 5, prompt, ans, sol, 2,
         ["inverted_division_when_rearranging_momentum_formula"],
         [{"step": 1, "criterion": "Formula p = mv rearranged", "marks": 1}, {"step": 2, "criterion": f"Final answer {ans}", "marks": 1}],
-        {"tier_1": "Rearrange p = m * v to isolate the unknown variable.", "tier_2": "Divide momentum p by the known variable.", "tier_3": ans},
+        {"tier_1": "Rearrange p = m * v to isolate the unknown variable.", "tier_2": "Divide momentum p by the known variable.", "tier_3": "Complete the division p / known and check that the SI unit is kg or m*s^-1."},
     )
 
 
@@ -599,7 +599,7 @@ def build_15_resultant_force_from_rate_of_change_of_momentum(r: random.Random) -
         r, "15_resultant_force_from_rate_of_change_of_momentum", 15, prompt, ans, sol, 4,
         ["multiplied_by_time_instead_of_dividing_for_force"],
         [{"step": 1, "criterion": "Formula F_net = Δp / Δt", "marks": 1}, {"step": 2, "criterion": f"Substitution {m}({_fmt(vf)} - {_fmt(vi)}) / {_fmt(dt)}", "marks": 2}, {"step": 3, "criterion": f"Answer {_fmt(abs(f_res))} N south", "marks": 1}],
-        {"tier_1": "Use F_net = m(vf - vi) / Δt.", "tier_2": "A negative value indicates a braking force acting south.", "tier_3": ans},
+        {"tier_1": "Use F_net = m(vf - vi) / Δt.", "tier_2": "A negative value indicates a braking force acting south.", "tier_3": "Evaluate m * (vf - vi) / Δt and state the magnitude and direction of F_net in Newtons (N)."},
     )
 
 
@@ -625,7 +625,7 @@ def build_16_contact_time_from_resultant_force_and_momentum_change(r: random.Ran
         r, "16_contact_time_from_resultant_force_and_momentum_change", 16, prompt, ans, sol, 3,
         ["inverted_time_formula_in_impulse_equation"],
         [{"step": 1, "criterion": "Formula F_net * Δt = Δp", "marks": 1}, {"step": 2, "criterion": "Substitution of mass, velocity and force", "marks": 1}, {"step": 3, "criterion": f"Contact time = {_fmt(dt, 4)} s", "marks": 1}],
-        {"tier_1": "Rearrange F_net * Δt = m(vf - vi) to solve for Δt.", "tier_2": f"Δt = ({_fmt(m)} * {_fmt(vf)}) / {_fmt(f_res)}.", "tier_3": ans},
+        {"tier_1": "Rearrange F_net * Δt = m(vf - vi) to solve for Δt.", "tier_2": f"Δt = ({_fmt(m)} * {_fmt(vf)}) / {_fmt(f_res)}.", "tier_3": "Evaluate the impulse-to-force ratio and state the contact time in seconds (s)."},
     )
 
 
@@ -653,7 +653,7 @@ def build_17_final_velocity_from_resultant_force_and_contact_time(r: random.Rand
         r, "17_final_velocity_from_resultant_force_and_contact_time", 17, prompt, ans, sol, 3,
         ["forgot_to_add_initial_velocity_after_impulse_calculation"],
         [{"step": 1, "criterion": "Formula F_net * Δt = m(vf - vi)", "marks": 1}, {"step": 2, "criterion": "Correct substitution", "marks": 1}, {"step": 3, "criterion": f"Final velocity = {_fmt(vf)} m·s⁻¹ east", "marks": 1}],
-        {"tier_1": "Use F_net * Δt = m(vf - vi).", "tier_2": "Solve for vf = vi + (F_net * Δt) / m.", "tier_3": ans},
+        {"tier_1": "Use F_net * Δt = m(vf - vi).", "tier_2": "Solve for vf = vi + (F_net * Δt) / m.", "tier_3": "Add vi to (F_net * Δt) / m and state the final velocity with direction in m*s^-1."},
     )
 
 

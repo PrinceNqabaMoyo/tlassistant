@@ -58,7 +58,7 @@ def _gen_fin_doc_muni_account_number_and_easypay_reference(r: random.Random) -> 
     hints = {
         "tier_1": "Look for the number specifically labeled for EasyPay payments.",
         "tier_2": "The EasyPay barcode number begins with 91404.",
-        "tier_3": f"The correct reference is the {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q(
         "fin_doc_muni_account_number_and_easypay_reference",
@@ -104,7 +104,7 @@ def _gen_fin_doc_muni_property_valuation_and_rates_formula(r: random.Random) -> 
     hints = {
         "tier_1": f"First subtract the {_fmt_curr(rebate_exempt)} exemption from {_fmt_curr(valuation)}.",
         "tier_2": f"Multiply the taxable value by 0,00685 to get annual rates, then divide by 12.",
-        "tier_3": f"(({valuation} - {rebate_exempt}) × 0,00685) ÷ 12 = {monthly_rates:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_muni_property_valuation_and_rates_formula", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -143,7 +143,7 @@ def _gen_fin_doc_muni_electricity_meter_consumption_kwh(r: random.Random) -> Dic
     hints = {
         "tier_1": "Subtract the previous reading from the current reading.",
         "tier_2": f"Calculate: {end_reading} - {start_reading}.",
-        "tier_3": f"{end_reading} - {start_reading} = {consumption}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_muni_electricity_meter_consumption_kwh", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -181,7 +181,7 @@ def _gen_fin_doc_muni_water_meter_consumption_kl(r: random.Random) -> Dict[str, 
     hints = {
         "tier_1": "Subtract the starting meter reading from the ending meter reading.",
         "tier_2": f"Calculate: {end_reading} - {start_reading}.",
-        "tier_3": f"{end_reading} - {start_reading} = {consumption}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_muni_water_meter_consumption_kl", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -227,7 +227,7 @@ def _gen_fin_doc_muni_daily_average_consumption(r: random.Random) -> Dict[str, A
     hints = {
         "tier_1": f"Divide the total usage ({_fmt(total_usage)}) by {days} days.",
         "tier_2": f"Calculate: {total_usage} ÷ {days}.",
-        "tier_3": f"{total_usage} ÷ {days} = {daily_avg}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_muni_daily_average_consumption", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -270,7 +270,7 @@ def _gen_fin_doc_muni_balance_carried_forward_reconciliation(r: random.Random) -
     hints = {
         "tier_1": f"Subtract the payment ({_fmt_curr(payment_made)}) from previous balance ({_fmt_curr(prev_balance)}).",
         "tier_2": f"Add the current charges ({_fmt_curr(current_charges)}) to that remainder.",
-        "tier_3": f"{prev_balance:.2f} - {payment_made:.2f} + {current_charges:.2f} = {total_due:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_muni_balance_carried_forward_reconciliation", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -310,7 +310,7 @@ def _gen_fin_doc_muni_overdue_interest_penalty_charge(r: random.Random) -> Dict[
     hints = {
         "tier_1": f"Find {_fmt(annual_rate)}% of {_fmt_curr(overdue_amt)}, then divide by 12 months.",
         "tier_2": f"Calculate: ({overdue_amt} × {annual_rate / 100}) ÷ 12.",
-        "tier_3": f"({overdue_amt} × {annual_rate / 100}) ÷ 12 = {interest_penalty:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_muni_overdue_interest_penalty_charge", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -346,7 +346,7 @@ def _gen_fin_doc_muni_refuse_removal_and_bin_levy(r: random.Random) -> Dict[str,
     hints = {
         "tier_1": f"Multiply the fee per bin ({_fmt_curr(monthly_per_bin)}) by {num_bins} bin(s).",
         "tier_2": "Multiply that monthly total by 12 months.",
-        "tier_3": f"{num_bins} × {monthly_per_bin:.2f} × 12 = {annual_total:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_muni_refuse_removal_and_bin_levy", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -386,6 +386,6 @@ def _gen_fin_doc_muni_sewage_sanitation_percentage_of_water(r: random.Random) ->
     hints = {
         "tier_1": f"First find 70% of {water_used_kl} kL to find the wastewater discharge volume.",
         "tier_2": f"Multiply that volume ({_fmt(sewage_volume_kl)} kL) by {_fmt_curr(sanitation_rate_per_kl)}.",
-        "tier_3": f"{sewage_volume_kl} × {sanitation_rate_per_kl:.2f} = {sanitation_cost:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_doc_muni_sewage_sanitation_percentage_of_water", prompt, ans_str, sol, rubric, hints, 2, r=r)

@@ -209,3 +209,41 @@ def generate_question(
 
 
 generate = generate_question
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['04_story_graph_identify_maximum_turning_point', '05_story_graph_identify_minimum_turning_point', '06_discrete_vs_continuous_concept_classification', '07_discrete_graph_interpretation_points_only', '08_continuous_graph_interpretation_unbroken_line', '10_axis_labels_and_scales_reading', '12_rate_of_change_increasing_faster_and_faster', '13_rate_of_change_decreasing_slower_and_slower', '14_steepness_comparison_fast_vs_slow_change', '15_reading_output_value_from_given_input', '17_distance_time_graph_stationary_period', '20_distance_time_graph_fastest_leg_comparison', '21_distance_time_graph_return_journey', '29_comparing_two_runners_point_of_overtaking', '33_plant_growth_over_weeks_table_to_graph', '34_speed_time_graph_acceleration_and_braking', '35_speed_time_graph_constant_speed_cruise', '36_matching_story_to_correct_graph_option', '38_identifying_intercepts_starting_value', '41_linear_vs_nonlinear_graph_identification', '42_interpreting_negative_slope_in_practical_context', '43_spot_the_error_misreading_axes_scale', '45_spot_the_error_connecting_discrete_dots'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

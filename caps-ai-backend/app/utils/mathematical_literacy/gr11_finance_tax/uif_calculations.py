@@ -50,8 +50,8 @@ def _gen_uif_employee_contribution_below_ceiling(r: random.Random) -> Dict[str, 
         options=options,
         explanation=explanation,
         tier_1="Multiply the gross salary by 1% (or divide by 100).",
-        tier_2=f"{_fmt_curr(salary)} × 0,01 = {correct_ans}.",
-        tier_3=f"UIF = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(salary)} × 0,01 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -88,7 +88,7 @@ def _gen_uif_employer_contribution_match(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="The employer matches the employee's 1% exactly.",
         tier_2=f"Calculate 1% of {_fmt_curr(salary)}.",
-        tier_3=f"Employer contribution = {correct_ans}.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -124,8 +124,8 @@ def _gen_uif_total_monthly_fund_contribution(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="Calculate 2% of the gross salary.",
-        tier_2=f"{_fmt_curr(salary)} × 0,02 = {correct_ans}.",
-        tier_3=f"Total UIF = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(salary)} × 0,02 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -167,7 +167,7 @@ def _gen_uif_salary_exceeding_ceiling_deduction(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1=f"Any salary above {_fmt_curr(UIF_CEILING_MONTHLY)} is capped at the ceiling.",
         tier_2=f"Calculate 1% of {_fmt_curr(UIF_CEILING_MONTHLY)}.",
-        tier_3=f"Maximum deduction = {correct_ans}.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -206,8 +206,8 @@ def _gen_uif_employer_cap_above_ceiling(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Both employee and employer contributions are capped at 1% of the ceiling.",
-        tier_2=f"1% of {_fmt_curr(UIF_CEILING_MONTHLY)} = {correct_ans}.",
-        tier_3=f"Employer contribution = {correct_ans}.",
+        tier_2=f"Evaluate 1% of {_fmt_curr(UIF_CEILING_MONTHLY)} carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -243,8 +243,8 @@ def _gen_uif_annual_contribution_calculation(r: random.Random) -> Dict[str, Any]
         options=options,
         explanation=explanation,
         tier_1="Find the monthly 1% deduction, then multiply by 12.",
-        tier_2=f"Monthly = {_fmt_curr(monthly_uif)}. Annual = {_fmt_curr(monthly_uif)} × 12.",
-        tier_3=f"Annual UIF = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Monthly carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -309,7 +309,7 @@ def _gen_uif_piecewise_graph_interpretation(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Think about why deductions would stop increasing above a certain salary.",
         tier_2=f"The ceiling cap ensures high earners pay no more than {_fmt_curr(max_ded)}.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
         diagram_spec=diag_spec,
     )
@@ -348,8 +348,8 @@ def _gen_uif_hourly_wage_weekly_deduction(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1=f"Multiply {hours} hours by {_fmt_curr(rate)} to get gross wage, then take 1%.",
-        tier_2=f"Gross = {_fmt_curr(gross_weekly)}. UIF = {_fmt_curr(gross_weekly)} × 0,01.",
-        tier_3=f"Weekly UIF = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Gross carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -389,7 +389,7 @@ def _gen_uif_qualifying_conditions_claims(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="UIF covers involuntary unemployment.",
         tier_2="Voluntary resignation is not covered by UIF.",
-        tier_3=f"Qualifying event: {correct_ans}.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 

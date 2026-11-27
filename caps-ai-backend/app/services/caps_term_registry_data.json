@@ -690,21 +690,21 @@
     "grade": "10",
     "term": 1,
     "name": "History of life on earth",
-    "generator_key": "life_sciences_environmental_population"
+    "generator_key": "grade10_life_sciences_history_of_life_earth"
   },
   {
     "subject": "Life Sciences",
     "grade": "10",
     "term": 1,
     "name": "Introduction to life sciences",
-    "generator_key": "natural_sciences_life_and_living"
+    "generator_key": "grade10_life_sciences_intro_life_sciences"
   },
   {
     "subject": "Life Sciences",
     "grade": "10",
     "term": 1,
     "name": "The chemistry of life",
-    "generator_key": "natural_sciences_matter_and_materials"
+    "generator_key": "grade10_life_sciences_chemistry_of_life"
   },
   {
     "subject": "Life Sciences",
@@ -718,14 +718,14 @@
     "grade": "10",
     "term": 2,
     "name": "Plant and animal tissues",
-    "generator_key": "life_sciences_human_organ_systems"
+    "generator_key": "grade10_life_sciences_plant_animal_tissues"
   },
   {
     "subject": "Life Sciences",
     "grade": "10",
     "term": 2,
     "name": "Support and transport systems in plants",
-    "generator_key": "life_sciences_support_transport_plants"
+    "generator_key": "grade10_life_sciences_support_transport_plants"
   },
   {
     "subject": "Life Sciences",
@@ -739,7 +739,7 @@
     "grade": "10",
     "term": 2,
     "name": "support systems in animals",
-    "generator_key": "life_sciences_human_organ_systems"
+    "generator_key": "grade10_life_sciences_support_systems_animals"
   },
   {
     "subject": "Life Sciences",
@@ -753,28 +753,28 @@
     "grade": "10",
     "term": 3,
     "name": "Biodiversity and classification",
-    "generator_key": "life_sciences_environmental_population"
+    "generator_key": "grade10_life_sciences_biodiversity_classification"
   },
   {
     "subject": "Life Sciences",
     "grade": "11",
     "term": 1,
     "name": "Biodiversity and classification of microorganisms",
-    "generator_key": "life_sciences_environmental_population"
+    "generator_key": "grade11_life_sciences_microorganisms"
   },
   {
     "subject": "Life Sciences",
     "grade": "11",
     "term": 1,
     "name": "Biodiversity of plants",
-    "generator_key": "life_sciences_environmental_population"
+    "generator_key": "grade11_life_sciences_biodiversity_plants"
   },
   {
     "subject": "Life Sciences",
     "grade": "11",
     "term": 1,
     "name": "Biodiversity of animals",
-    "generator_key": "life_sciences_environmental_population"
+    "generator_key": "grade11_life_sciences_biodiversity_animals"
   },
   {
     "subject": "Life Sciences",
@@ -823,77 +823,77 @@
     "grade": "11",
     "term": 4,
     "name": "Human impact on the environment",
-    "generator_key": "life_sciences_environmental_population"
+    "generator_key": "grade11_life_sciences_human_impact_environment"
   },
   {
     "subject": "Life Sciences",
     "grade": "12",
     "term": 1,
     "name": "DNA The code of life",
-    "generator_key": "life_sciences_genetics"
+    "generator_key": "grade12_life_sciences_dna_code_of_life"
   },
   {
     "subject": "Life Sciences",
     "grade": "12",
     "term": 1,
     "name": "Meiosis",
-    "generator_key": "life_sciences_meiosis"
+    "generator_key": "grade12_life_sciences_meiosis"
   },
   {
     "subject": "Life Sciences",
     "grade": "12",
     "term": 1,
     "name": "Genetics and inheritance",
-    "generator_key": "life_sciences_genetics"
+    "generator_key": "grade12_life_sciences_genetics_inheritance"
   },
   {
     "subject": "Life Sciences",
     "grade": "12",
     "term": 2,
     "name": "Human Reproduction",
-    "generator_key": "life_sciences_human_reproduction"
+    "generator_key": "grade12_life_sciences_human_reproduction"
   },
   {
     "subject": "Life Sciences",
     "grade": "12",
     "term": 2,
     "name": "Human responses to the environment",
-    "generator_key": "life_sciences_responding_environment_humans"
+    "generator_key": "grade12_life_sciences_human_responses_environment"
   },
   {
     "subject": "Life Sciences",
     "grade": "12",
     "term": 2,
     "name": "Reproductive strategies in vertebrates",
-    "generator_key": "life_sciences_meiosis_human_reproduction"
+    "generator_key": "grade12_life_sciences_reproductive_strategies_vertebrates"
   },
   {
     "subject": "Life Sciences",
     "grade": "12",
     "term": 2,
     "name": "Plant responses to the environment",
-    "generator_key": "life_sciences_plant_responses_environment"
+    "generator_key": "grade12_life_sciences_plant_responses_environment"
   },
   {
     "subject": "Life Sciences",
     "grade": "12",
     "term": 2,
     "name": "The human endocrine system and homeostasis",
-    "generator_key": "life_sciences_endocrine_homeostasis"
+    "generator_key": "grade12_life_sciences_endocrine_homeostasis"
   },
   {
     "subject": "Life Sciences",
     "grade": "12",
     "term": 3,
     "name": "Evolution by natural selection",
-    "generator_key": "life_sciences_genetics"
+    "generator_key": "grade12_life_sciences_evolution_natural_selection"
   },
   {
     "subject": "Life Sciences",
     "grade": "12",
     "term": 3,
     "name": "Human evolution",
-    "generator_key": "life_sciences_genetics"
+    "generator_key": "grade12_life_sciences_human_evolution"
   },
   {
     "subject": "Mathematical Literacy",

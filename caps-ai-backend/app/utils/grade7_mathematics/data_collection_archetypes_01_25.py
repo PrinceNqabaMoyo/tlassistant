@@ -30,7 +30,7 @@ def _svg_tally(count: int, width: int = 240, height: int = 60) -> str:
         
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px;">'
+        f'width="100%" style="background-color:#ffffff; max-width:{width}px;">'
         f'{"".join(lines)}'
         f'</svg>'
     )
@@ -495,7 +495,7 @@ def arch_12_frequency_table_finding_total_sample_size(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Sum the frequencies for total sample size.",
             "tier_2": f"Bus is 15 / {tot}. Simplify by 5.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for frequency table finding total sample size, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["sample_size_fraction_simplification_error"]
     }
@@ -566,8 +566,8 @@ def arch_14_grouped_frequency_table_tallying_scores(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g7_data_14",
         "hints": {
             "tier_1": "List the numbers that are >= 20 and <= 29.",
-            "tier_2": "24, 28, 29.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for grouped frequency table tallying scores and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for grouped frequency table tallying scores, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["interval_boundary_inclusion_error"]
     }
@@ -641,8 +641,8 @@ def arch_16_stem_and_leaf_display_constructing_from_data(rng: random.Random) -> 
         "learning_objective_id": "math_g7_data_16",
         "hints": {
             "tier_1": "Look at numbers starting with 2: 23, 27, 23.",
-            "tier_2": "Write leaves in order: 3, 3, 7.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for stem and leaf display constructing from data and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for stem and leaf display constructing from data, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["unordered_stem_and_leaf_leaves"]
     }
@@ -715,8 +715,8 @@ def arch_18_mode_unimodal_from_raw_list(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g7_data_18",
         "hints": {
             "tier_1": "Which number appears most often?",
-            "tier_2": f"{target_mode} appears 3 times.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for mode unimodal from raw list and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for mode unimodal from raw list, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["mode_confused_with_mean"]
     }
@@ -846,7 +846,7 @@ def arch_21_median_odd_number_of_data_values(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "First step: ALWAYS order the numbers from smallest to largest.",
             "tier_2": f"Ordered: {'; '.join(str(x) for x in ordered)}. Middle number is {med}.",
-            "tier_3": ans
+            "tier_3": 'Execute the full calculation or structured reasoning for median odd number of data values, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["median_calculated_without_ordering"]
     }
@@ -887,8 +887,8 @@ def arch_22_median_even_number_of_data_values(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g7_data_22",
         "hints": {
             "tier_1": "Order the list, then take the average of the two middle numbers.",
-            "tier_2": f"({m1} + {m2}) / 2 = {med_str}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for median even number of data values and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for median even number of data values, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["chose_one_of_the_two_middle_values"]
     }
@@ -930,8 +930,8 @@ def arch_23_median_from_ordered_stem_and_leaf(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g7_data_23",
         "hints": {
             "tier_1": "Count to the 5th leaf in order.",
-            "tier_2": "The 5th value is stem 5, leaf 8 = 58.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for median from ordered stem and leaf and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for median from ordered stem and leaf, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["stem_and_leaf_median_counting_error"]
     }
@@ -972,8 +972,8 @@ def arch_24_mean_calculation_simple_integer_list(rng: random.Random) -> Dict[str
         "learning_objective_id": "math_g7_data_24",
         "hints": {
             "tier_1": f"Add the 5 numbers together (sum = {tot}).",
-            "tier_2": f"Divide {tot} by 5.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for mean calculation simple integer list and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for mean calculation simple integer list, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["mean_addition_error"]
     }
@@ -1010,9 +1010,9 @@ def arch_25_mean_calculation_with_decimal_result(rng: random.Random) -> Dict[str
         "marks": 2,
         "learning_objective_id": "math_g7_data_25",
         "hints": {
-            "tier_1": "Sum is 66.",
-            "tier_2": "66 / 4 = 16,5.",
-            "tier_3": ans
+            "tier_1": 'Focus on the core quantities and terms linked to mean calculation with decimal result within Data Collection.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for mean calculation with decimal result and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for mean calculation with decimal result, checking units, signs, and Data Collection conventions.'
         },
         "misconception_tags": ["truncated_decimal_in_mean_calculation"]
     }

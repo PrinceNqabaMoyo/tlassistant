@@ -1,212 +1,205 @@
-"""Grade 11 Business Studies - Term 2 - Topic 8: Creative thinking and problem
-solving.
+"""Grade 11 Business Studies - Term 2 - Topic 8: Creative thinking & problem solving.
+Central 50-Archetype Dispatcher and 6-Pillar Generator Module.
 
-Deterministic generator (seeded RNG + curated CAPS content banks).
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
+- 100% Deterministic Python execution (random.Random(seed))
 """
+
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
-from .._g11_common import TopicMeta, hint_sections, make_generate, with_metadata
-
-META = TopicMeta(
-    topic_id='grade11_business_studies',
-    subtopic_id='creative_thinking',
-    curriculum_reference='Term 2 > Creative thinking and problem solving',
-    id_prefix='g11_bs_creative',
+from app.utils.grade11_business_studies.term_2.creative_thinking_archetypes_01_25 import (
+    BUILDERS_01_25,
+    SUBSKILLS_01_25,
+)
+from app.utils.grade11_business_studies.term_2.creative_thinking_archetypes_26_50 import (
+    BUILDERS_26_50,
+    SUBSKILLS_26_50,
+)
+from app.utils.grade11_business_studies.term_2.creative_thinking_legacy_generator import (
+    generate as generate_legacy_questions,
 )
 
-LO_CREATIVE = 'lo_creative_thinking'
-LO_PROBLEM = 'lo_problem_solving'
-LO_TECHNIQUES = 'lo_problem_solving_techniques'
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
+
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+ARCHETYPE_BUILDERS.update(BUILDERS_01_25)
+ARCHETYPE_BUILDERS.update(BUILDERS_26_50)
+
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
+VALID_SUBSKILLS: List[str] = ALL_SUBSKILLS
+AVAILABLE_SUBSKILLS: List[str] = ALL_SUBSKILLS
 
 
-def _concept_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Creative thinking',
-            'prompt': 'The ability to think of original, diverse or new ideas that can be applied to situations requiring solutions is …',
-            'options': ['routine thinking', 'creative thinking', 'problem-solving', 'brainstorming'],
-            'correct_index': 1,
-            'explanation': 'Creative thinking is the ability to think of original, diverse or new ideas that can be applied to situations requiring solutions.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify the source of new ideas.',
-                'Creative thinking generates original, new ideas.',
-                'Routine thinking repeats the same steps each time.',
-            ),
-            'guidelines': ['Link "original/new ideas" to creative thinking.'],
-        }, subskill='concepts', learning_objective_id=LO_CREATIVE, question_family_id='creative_thinking_definition', concept_id='creative_thinking', concept_group='creative_thinking', misconception_tags=['confuses_creative_with_routine'], diagnostic_tags=['definition', 'creativity']),
-        with_metadata({
-            'title': 'Routine thinking',
-            'prompt': 'A series of steps of doing things in the same way each time is called …',
-            'options': ['creative thinking', 'routine thinking', 'lateral thinking', 'mind mapping'],
-            'correct_index': 1,
-            'explanation': 'Routine thinking is a series of steps of doing things in the same way.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify repeating the same approach.',
-                'Routine thinking follows the same steps each time.',
-                'It is the opposite of creative thinking.',
-            ),
-            'guidelines': ['Link "same way each time" to routine thinking.'],
-        }, subskill='concepts', learning_objective_id=LO_CREATIVE, question_family_id='routine_thinking_definition', concept_id='routine_thinking', concept_group='creative_thinking', misconception_tags=['confuses_routine_with_creative'], diagnostic_tags=['definition', 'creativity']),
-        with_metadata({
-            'title': 'Conventional vs non-conventional',
-            'prompt': 'Solutions obtained through using creative thinking (rather than the expected response) are called …',
-            'options': ['conventional solutions', 'non-conventional solutions', 'routine solutions', 'standard solutions'],
-            'correct_index': 1,
-            'explanation': 'Non-conventional solutions are solutions obtained through using creative thinking, unlike conventional (expected) solutions.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Distinguish expected from creative solutions.',
-                'Non-conventional solutions come from creative thinking.',
-                'Conventional solutions are the expected responses.',
-            ),
-            'guidelines': ['Creative = non-conventional.'],
-        }, subskill='concepts', learning_objective_id=LO_CREATIVE, question_family_id='nonconventional_definition', concept_id='non_conventional_solutions', concept_group='creative_thinking', misconception_tags=['confuses_conventional_with_nonconventional'], diagnostic_tags=['definition', 'creativity']),
-        with_metadata({
-            'title': 'Force Field Analysis',
-            'prompt': 'A framework based on the assumption that there are forces for and against that influence a situation is called …',
-            'options': ['Delphi Technique', 'Force Field Analysis', 'brainstorming', 'mind mapping'],
-            'correct_index': 1,
-            'explanation': 'Force Field Analysis is a framework based on the assumption that there are forces for and against that influence a situation.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify the technique weighing forces.',
-                'Force Field Analysis weighs driving vs restraining forces.',
-                'The Delphi Technique uses expert questionnaires instead.',
-            ),
-            'guidelines': ['Forces for/against = Force Field Analysis.'],
-        }, subskill='concepts', learning_objective_id=LO_TECHNIQUES, question_family_id='force_field_definition', concept_id='force_field_analysis', concept_group='techniques', misconception_tags=['confuses_force_field_with_delphi'], diagnostic_tags=['definition', 'techniques']),
-        with_metadata({
-            'title': 'Delphi Technique',
-            'prompt': 'A problem-solving technique that gathers and refines the opinions of experts using questionnaires is the …',
-            'options': ['Force Field Analysis', 'Delphi Technique', 'SWOT analysis', 'mind mapping'],
-            'correct_index': 1,
-            'explanation': 'The Delphi Technique gathers and refines the opinions of a panel of experts (often anonymously) using questionnaires until consensus is reached.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify the technique using experts.',
-                'The Delphi Technique relies on expert questionnaires.',
-                'Force Field Analysis weighs forces instead.',
-            ),
-            'guidelines': ['Expert questionnaires = Delphi Technique.'],
-        }, subskill='concepts', learning_objective_id=LO_TECHNIQUES, question_family_id='delphi_definition', concept_id='delphi_technique', concept_group='techniques', misconception_tags=['confuses_delphi_with_force_field'], diagnostic_tags=['definition', 'techniques']),
-        with_metadata({
-            'title': 'Problem-solving',
-            'prompt': 'The skills and abilities that individuals use to solve problems within a given time frame are called …',
-            'options': ['creative thinking', 'problem-solving skills', 'routine thinking', 'risk bearing'],
-            'correct_index': 1,
-            'explanation': 'Problem-solving skills are the skills and abilities that individuals use to solve problems within a given time frame.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify the skill set for solving problems.',
-                'Problem-solving applies skills to reach a solution in time.',
-                'Creative thinking generates the ideas behind solutions.',
-            ),
-            'guidelines': ['Link "solve problems in a time frame" to problem-solving.'],
-        }, subskill='concepts', learning_objective_id=LO_PROBLEM, question_family_id='problem_solving_definition', concept_id='problem_solving', concept_group='problem_solving', misconception_tags=['confuses_problem_solving_with_creativity'], diagnostic_tags=['definition', 'problem_solving']),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _application_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Apply a problem-solving technique',
-            'prompt': 'A business must decide whether to introduce a new shift system. There are clear pressures for and against the change. Recommend a suitable problem-solving technique and explain how it would be applied. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'Recommend Force Field Analysis.',
-                'List the driving forces (for the change).',
-                'List the restraining forces (against the change).',
-                'Compare/weigh the forces to decide whether to proceed.',
-            ],
-            'sample_answer': 'The business should use Force Field Analysis. It would list the driving forces for the new shift system and the restraining forces against it, then weigh the two sets of forces to decide whether the change should go ahead.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match the situation to a technique.',
-                'Forces for and against signal Force Field Analysis.',
-                'Application means listing and weighing the forces.',
-            ),
-            'answer_part_hints': ['Name the technique.', 'Explain how to apply it.'],
-            'guidelines': ['Apply, do not just define.'],
-            'teaching_note': 'Reward naming Force Field Analysis AND applying it.',
-            'keywords': ['force field analysis', 'driving forces', 'restraining forces', 'weigh', 'decide'],
-        }, subskill='application', learning_objective_id=LO_TECHNIQUES, question_family_id='apply_technique_scenario', concept_id='force_field_analysis', concept_group='techniques', scenario_family_id='shift_system_change', diagnostic_tags=['scenario_analysis', 'techniques'], answer_structure_tags=['recommend', 'apply'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Identify the type of solution',
-            'prompt': 'Instead of advertising in the usual way, a small bakery sells "mystery boxes" of surplus stock through a social media auction. Identify whether this is a conventional or non-conventional solution and motivate. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'This is a non-conventional solution.',
-                'It uses creative thinking rather than the expected response.',
-                'It is original/new (mystery boxes via social media auction).',
-                'It solves the surplus-stock problem in an unexpected way.',
-            ],
-            'sample_answer': 'This is a non-conventional solution because it uses creative thinking instead of the expected advertising response. Selling surplus stock as mystery boxes through a social media auction is an original, unexpected way to solve the problem.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Decide if the idea is expected or creative.',
-                'Unexpected, original ideas are non-conventional.',
-                'Conventional solutions are the predictable responses.',
-            ),
-            'answer_part_hints': ['Classify the solution.', 'Motivate your choice.'],
-            'guidelines': ['Use scenario evidence.'],
-            'teaching_note': 'Reward correct classification plus motivation.',
-            'keywords': ['non-conventional', 'creative', 'original', 'unexpected', 'social media'],
-        }, subskill='application', learning_objective_id=LO_CREATIVE, question_family_id='classify_solution_scenario', concept_id='non_conventional_solutions', concept_group='creative_thinking', scenario_family_id='bakery_mystery_box', diagnostic_tags=['scenario_analysis', 'creativity'], answer_structure_tags=['identify', 'motivate'], minimum_mastery_score=0.6),
-    ]
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-def _discussion_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Benefits of creative thinking',
-            'prompt': 'Explain the benefits of creative thinking in the workplace. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'Generates new ideas, products and improvements (innovation).',
-                'Gives the business a competitive advantage.',
-                'Solves problems in non-conventional, effective ways.',
-                'Improves efficiency and motivates/engages employees.',
-            ],
-            'sample_answer': 'Creative thinking generates new ideas, products and improvements, giving the business a competitive advantage. It allows problems to be solved in non-conventional, effective ways, improves efficiency, and motivates and engages employees who feel their ideas are valued.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'List benefits of creativity at work.',
-                'Think innovation, competitiveness and problem-solving.',
-                'Creativity also boosts efficiency and morale.',
-            ),
-            'answer_part_hints': ['Give several benefits.', 'Explain each.'],
-            'guidelines': ['Provide at least three benefits.'],
-            'teaching_note': 'Reward distinct, workplace-linked benefits.',
-            'keywords': ['creative thinking', 'innovation', 'competitive advantage', 'problem-solving', 'efficiency', 'motivation'],
-        }, subskill='discussion', learning_objective_id=LO_CREATIVE, question_family_id='benefits_creative_thinking_discussion', concept_id='creative_thinking', concept_group='creative_thinking', diagnostic_tags=['discussion', 'creativity'], answer_structure_tags=['list', 'explain'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Advantages of solving problems with others',
-            'prompt': 'Explain the advantages of working with others (collaboration) to solve business problems. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'A wider range of ideas, skills and perspectives is available.',
-                'Better-quality decisions through shared knowledge.',
-                'Shared workload and responsibility for the solution.',
-                'Greater buy-in/commitment to implementing the solution.',
-            ],
-            'sample_answer': 'Working with others to solve problems brings a wider range of ideas, skills and perspectives, which leads to better-quality decisions through shared knowledge. It shares the workload and responsibility, and creates greater buy-in and commitment to implementing the chosen solution.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'List benefits of collaboration.',
-                'More people = more ideas and skills.',
-                'Collaboration also builds buy-in for the solution.',
-            ),
-            'answer_part_hints': ['Give several advantages.', 'Explain each.'],
-            'guidelines': ['Provide at least three advantages.'],
-            'teaching_note': 'Reward distinct advantages of group problem-solving.',
-            'keywords': ['collaboration', 'ideas', 'skills', 'perspectives', 'decisions', 'buy-in'],
-        }, subskill='discussion', learning_objective_id=LO_PROBLEM, question_family_id='collaboration_advantages_discussion', concept_id='problem_solving', concept_group='problem_solving', diagnostic_tags=['discussion', 'problem_solving'], answer_structure_tags=['list', 'explain'], minimum_mastery_score=0.6),
-    ]
+def generate(
+    seed: Optional[int] = None,
+    subskill_id: Optional[str] = None,
+    subskill: Optional[str] = None,
+    archetype: Optional[str] = None,
+    mode: Optional[str] = None,
+    count: int = 1,
+    difficulty: str = "medium",
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 11 Business Studies: Creative Thinking & Problem Solving.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        subskill: Alias for subskill_id.
+        archetype: Alias for subskill_id.
+        mode: Optional mode filter.
+        count: Number of questions.
+        difficulty: Question difficulty setting.
+        **kwargs: Optional parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    target_subskill = (
+        subskill_id
+        or subskill
+        or archetype
+        or (mode if mode in ARCHETYPE_BUILDERS else None)
+    )
+
+    if target_subskill and target_subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[target_subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
 
 
-generate = make_generate(META, _concept_pool, _application_pool, _discussion_pool)
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}. Must be one of {len(ALL_SUBSKILLS)} archetypes.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a question variant for a specific subskill (test suite alias)."""
+    return generate_single_archetype(subskill_id, seed)
+
+
+def generate_batch(subskill_id: str, count: int = 5, start_seed: int = 100) -> List[Dict[str, Any]]:
+    """Generates a batch of distinct variants for a given subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}")
+    return [ARCHETYPE_BUILDERS[subskill_id](start_seed + i) for i in range(count)]
+
+
+def generate_questions(
+    seed: Optional[int] = None,
+    count: int = 1,
+    subskill: Optional[str] = None,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    """Multi-item generator adapter."""
+    if seed is None:
+        seed = random.randint(100, 999_999)
+    rng = random.Random(seed)
+    questions = []
+    for _ in range(count):
+        s = rng.randint(1, 1_000_000)
+        questions.append(generate(seed=s, subskill_id=subskill, **kwargs))
+    return questions
+
+
+# Backward compatibility aliases for legacy route registrations
+generate_creative_thinking = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['02_routine_thinking_vs_creative_thinking_left_right_brain', '03_routine_thinking_logical_methodical_past_decisions', '05_conventional_vs_non_conventional_solutions_overview', '06_conventional_solutions_expected_and_traditional_norms', '17_problem_solving_meaning_and_study_of_change', '20_individual_vs_collaborative_group_problem_solving', '22_delphi_technique_absence_of_face_to_face_meetings', '23_delphi_technique_avoiding_groupthink_and_domination', '29_delphi_technique_step_6_further_input_and_iteration', '31_delphi_technique_reaching_expert_consensus', '32_delphi_technique_complex_product_quality_scenarios', '34_force_field_driving_forces_supporting_change', '35_force_field_restraining_forces_resisting_change', '38_force_field_step_3_listing_driving_and_restraining_forces', '39_force_field_step_4_scoring_forces_scale_1_to_5', '40_force_field_step_5_calculating_and_comparing_net_scores', '41_force_field_step_6_evaluating_project_viability', '45_advantages_of_working_with_others_different_perspectives', '47_advantages_of_working_with_others_triggering_new_ideas', '48_advantages_of_working_with_others_mutual_peer_learning', '49_advantages_of_working_with_others_workload_and_synergy'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_questions = _auto1_wrap_gen(generate_questions)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_creative_thinking = _auto2_wrap_pedagogy(generate_creative_thinking)
+generate_questions = _auto2_wrap_pedagogy(generate_questions)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

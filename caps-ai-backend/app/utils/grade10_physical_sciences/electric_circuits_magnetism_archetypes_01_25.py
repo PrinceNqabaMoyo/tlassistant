@@ -28,7 +28,7 @@ def _fmt(val: float | int, decimals: int = 2) -> str:
     if abs(rounded - round(rounded)) < 1e-9:
         return str(int(round(rounded)))
     s = f"{rounded:.{decimals}f}".rstrip("0").rstrip(".")
-    return s.replace(".", "{{,}}")
+    return s.replace(".", "{,}")
 
 
 def _fmt_plain(val: float | int, decimals: int = 2) -> str:
@@ -405,7 +405,7 @@ def _build_05_magnetic_field_patterns_two_bar_magnets(r: random.Random, difficul
     )
     sol = (
         f"1. Facing **{pole1}** and **{pole2}** poles results in **{'repulsion' if is_like else 'attraction'}** [1M].\n"
-        f"2. {'At the neutral point X, the magnetic fields from the two identical North poles are equal in magnitude and opposite in direction, resulting in a net magnetic field of zero ($B_{{\\text{{net}}}} = 0$)' if is_like else 'The magnetic field lines travel directly from the North pole across the gap into the South pole'} [1M].\n"
+        f"2. {'At the neutral point X, the magnetic fields from the two identical North poles are equal in magnitude and opposite in direction, resulting in a net magnetic field of zero ($B_{\\text{net}} = 0$)' if is_like else 'The magnetic field lines travel directly from the North pole across the gap into the South pole'} [1M].\n"
         f"3. Magnetic field lines indicate the unique direction of the magnetic force on a north pole. If lines crossed, a compass needle at that intersection would point in two contradictory directions simultaneously [1M].\n"
         f"4. Ferromagnetic iron filings are magnetised by induction; each filing develops opposite poles at its ends and aligns along the magnetic flux lines [1A]."
     )
@@ -916,8 +916,8 @@ def _build_15_electric_current_definition_I_Q_t(r: random.Random, difficulty: st
         ],
         {
             "tier_1": "$I = \\frac{Q}{\\Delta t}$. Current is measured in Amperes ($1\\text{ A} = 1\\text{ C/s}$).",
-            "tier_2": f"Divide {_fmt(charge_c)} C by {time_s} s.",
-            "tier_3": f"I = {_fmt(current_a)} A.",
+            "tier_2": f"Divide charge Q = {_fmt(charge_c)} C by time t = {time_s} s using I = Q / t.",
+            "tier_3": "Evaluate the quotient Q / t and express the electric current in Amperes (A).",
         },
         weight=12, duration=4,
     )
@@ -961,8 +961,8 @@ def _build_16_electric_current_time_conversion_minutes_hours(r: random.Random, d
         ],
         {
             "tier_1": "Time must always be in seconds! (1 min = 60 s; 1 hour = 3600 s).",
-            "tier_2": f"Time in seconds = {t_sec} s. $Q = I \\times \\Delta t$.",
-            "tier_3": f"Q = {_fmt(charge_c)} C.",
+            "tier_2": f"Time in seconds = {t_sec} s. Apply Q = I * Delta t using I in Amperes.",
+            "tier_3": "Multiply current I by time in seconds and state the total charge in Coulombs (C).",
         },
         weight=12, duration=4,
     )
@@ -1104,8 +1104,8 @@ def _build_19_potential_difference_definition_V_W_Q(r: random.Random, difficulty
         ],
         {
             "tier_1": "$V = \\frac{W}{Q}$. 1 Volt = 1 Joule per Coulomb.",
-            "tier_2": f"Divide work ({_fmt(work_j)} J) by charge ({_fmt(charge_c)} C).",
-            "tier_3": f"V = {_fmt(voltage_v)} V.",
+            "tier_2": f"Divide work ({_fmt(work_j)} J) by charge ({_fmt(charge_c)} C) using V = W / Q.",
+            "tier_3": "Evaluate W / Q and express the potential difference in Volts (V).",
         },
         weight=12, duration=4,
     )

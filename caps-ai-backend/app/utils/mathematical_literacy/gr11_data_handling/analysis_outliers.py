@@ -61,8 +61,8 @@ def generate_subskill_45(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the upper boundary: Q₃ + (1,5 × IQR). Any value greater than this is an outlier.",
-        tier_2=f"Upper fence = {_fmt(q3)} + 1,5({iqr}) = {_fmt(upper_fence)}.",
-        tier_3=f"Compare {test_val} with {_fmt(upper_fence)}: {conclusion}.",
+        tier_2=f"Evaluate Evaluate Upper fence carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -117,7 +117,7 @@ def generate_subskill_46(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="The mean takes every number into account so an extreme value pulls it up. The median only looks at order, so it changes very little.",
         tier_2="Mean shifted by 11,0% while median only shifted by 1,0%.",
-        tier_3=f"Conclusion: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -165,7 +165,7 @@ def generate_subskill_47(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="When a bar chart does not start at zero, the ratio of the visual bar heights is distorted.",
         tier_2="Starting at 90% makes a 3% difference look huge.",
-        tier_3=f"Misleading effect: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -204,7 +204,7 @@ def generate_subskill_48(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Equal physical spacing on an axis must represent equal time intervals.",
         tier_2="Skipping 2 years without showing a wider gap makes change appear three times faster than it really was.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -243,7 +243,7 @@ def generate_subskill_49(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="In 3D tilted charts, items in the foreground look bigger than items in the background.",
         tier_2="The 25% slice at the front appears larger than the 30% slice at the back due to 3D perspective.",
-        tier_3=f"Misleading effect: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -294,7 +294,7 @@ def generate_subskill_50(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Remember the fundamental rule: Correlation does NOT equal causation.",
         tier_2=f"Check for an external third factor (confounding variable): {explanation_text}.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -338,7 +338,7 @@ def generate_subskill_51(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="When means are equal, the better machine is the one with smaller range and IQR (most consistent).",
         tier_2="Machine 1 has a much smaller range (3,5 g vs 22,0 g).",
-        tier_3=f"Recommendation: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -380,7 +380,7 @@ def generate_subskill_52(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The Upper Quartile Q₃ is at the 75% mark, so 25% of the values lie above Q₃.",
-        tier_2=f"Q₃ = 68%, so 25% scored ≥ 68%. IQR = Q₃ - Q₁ = 68% - 45% = {iqr}%.",
-        tier_3=f"Answer: {correct_ans}.",
+        tier_2=f"Evaluate Q₃ = 68%, so 25% scored ≥ 68%. IQR = Q₃ - Q₁ = 68% - 45% carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )

@@ -789,8 +789,8 @@ def arch_40_rhombus_diagonals_bisect_corner_angles(rng: random.Random) -> Dict[s
         ],
         "hints": [
             "A diagonal in a rhombus splits the vertex angle exactly in half.",
-            f"Divide {corner_ang}° by 2.",
-            f"Result: {half_ang}°.",
+            'Recall the governing rule, relationship, or classification for rhombus diagonals bisect corner angles and write out the setup step.',
+            'Execute the full calculation or structured reasoning for rhombus diagonals bisect corner angles, checking units, signs, and Geometry 2D Shapes conventions.',
         ],
     }
 
@@ -1062,7 +1062,7 @@ def arch_45_prove_quadrilateral_is_parallelogram_conditions(rng: random.Random) 
         "hints": [
             "Recall the 5 sufficient conditions for proving a quadrilateral is a parallelogram.",
             "Both pairs of opposite sides parallel, or both pairs equal, or both pairs opp angles equal, or diags bisect, or 1 pair equal AND parallel.",
-            f"Answer: {ans}.",
+            'Execute the full calculation or structured reasoning for prove quadrilateral is parallelogram conditions, checking units, signs, and Geometry 2D Shapes conventions.',
         ],
     }
 

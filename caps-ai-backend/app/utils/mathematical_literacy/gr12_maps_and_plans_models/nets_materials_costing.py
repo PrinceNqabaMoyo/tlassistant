@@ -49,8 +49,8 @@ def gen_subskill_17(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = "The four walls consist of two pairs of opposing rectangular sides."
-    t2 = f"Wall area = 2 × (Length × Height) + 2 × (Width × Height)."
-    t3 = f"Area = 2 × ({_fmt(model_l_cm, 1)} × {_fmt(model_h_cm, 1)}) + 2 × ({_fmt(model_w_cm, 1)} × {_fmt(model_h_cm, 1)}) = 2 × {_fmt(model_l_cm * model_h_cm, 1)} + 2 × {_fmt(model_w_cm * model_h_cm, 1)} = {_fmt(wall_area_cm2, 1)} cm²."
+    t2 = f"Evaluate Wall area carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Identify wall formula: Area = 2(L × H) + 2(W × H) [1 Mark: Method].",
@@ -98,7 +98,7 @@ def gen_subskill_18(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Calculate {allowance_pct}% of {_fmt(base_area_cm2, 1)} cm²."
     t2 = "Add this tab allowance to the original net surface area."
-    t3 = f"Allowance = {_fmt(base_area_cm2, 1)} × {allowance_pct / 100} = {_fmt(extra_cm2, 1)} cm². Total = {_fmt(base_area_cm2, 1)} + {_fmt(extra_cm2, 1)} = {_fmt(total_area_cm2, 1)} cm²."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate tab margin: {_fmt(base_area_cm2, 1)} cm² × {allowance_pct}% = {_fmt(extra_cm2, 1)} cm² [1 Mark: Method].",
@@ -153,7 +153,7 @@ def gen_subskill_19(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Calculate how many panels fit along the length and width for Orientation A."
     t2 = "Calculate how many panels fit along the length and width for Orientation B (rotated 90 degrees)."
-    t3 = f"Orientation A: (1 000 ÷ {panel_l_mm} = {board_l_mm // panel_l_mm}) × (700 ÷ {panel_w_mm} = {board_w_mm // panel_w_mm}) = {fit_a}. Orientation B: (1 000 ÷ {panel_w_mm} = {board_l_mm // panel_w_mm}) × (700 ÷ {panel_l_mm} = {board_w_mm // panel_l_mm}) = {fit_b}. Maximum = {max_fit}."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Orientation A: along length = 1 000 ÷ {panel_l_mm} = {board_l_mm // panel_l_mm}; along width = 700 ÷ {panel_w_mm} = {board_w_mm // panel_w_mm}; Total = {board_l_mm // panel_l_mm} × {board_w_mm // panel_w_mm} = {fit_a} panels [1 Mark: Method].",
@@ -208,7 +208,7 @@ def gen_subskill_20(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Multiply the number of foam sheets ({sheets_needed}) by the unit price of R 85,00."
     t2 = "Add the fixed costs of the craft knife (R 45,00), glue (R 38,00), and steel ruler (R 28,00)."
-    t3 = f"Foam board = {sheets_needed} × R 85,00 = {_fmt_zar(sheets_needed * sheet_price)}. Total = {_fmt_zar(sheets_needed * sheet_price)} + R 45,00 + R 38,00 + R 28,00 = {_fmt_zar(materials_subtotal)}."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Cost of foam sheets: {sheets_needed} × R 85,00 = {_fmt_zar(sheets_needed * sheet_price)} [1 Mark: Method].",
@@ -261,7 +261,7 @@ def gen_subskill_21(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Multiply the surface area ({_fmt(total_area_m2, 2)} m²) by 2 for the two coats."
     t2 = f"Divide total paint area ({_fmt(paint_needed_m2, 2)} m²) by 0,8 m² and round UP to the next whole number."
-    t3 = f"Cans = {_fmt(paint_needed_m2, 2)} ÷ 0,8 = {_fmt(cans_exact, 2)} → {cans_to_buy} cans. Total cost = {cans_to_buy} × R 72,50 = {_fmt_zar(total_paint_cost)}."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Total painted area for 2 coats: {_fmt(total_area_m2, 2)} m² × 2 = {_fmt(paint_needed_m2, 2)} m² [1 Mark: Method].",
@@ -308,7 +308,7 @@ def gen_subskill_22(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Multiply the cutting path length ({_fmt(cut_length_m, 1)} m) by R 4,50/m."
     t2 = "Add the fixed machine setup fee of R 60,00."
-    t3 = f"Linear cutting charge = {_fmt(cut_length_m, 1)} × R 4,50 = {_fmt_zar(cut_length_m * rate_per_metre)}. Total = R 60,00 + {_fmt_zar(cut_length_m * rate_per_metre)} = {_fmt_zar(total_cut_cost)}."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate cutting length charge: {_fmt(cut_length_m, 1)} m × R 4,50/m = {_fmt_zar(cut_length_m * rate_per_metre)} [1 Mark: Method].",
@@ -368,7 +368,7 @@ def gen_subskill_23(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Calculate mass: Volume ({_fmt(model_vol_cm3, 1)} cm³) × Density (1,24 g/cm³)."
     t2 = "Divide the mass in grams by 1 000 to convert to kilograms, then multiply by R 320,00."
-    t3 = f"Mass = {_fmt(model_vol_cm3, 1)} × 1,24 = {_fmt(filament_mass_g, 1)} g. In kg = {_fmt(filament_mass_g / 1000, 3)} kg. Cost = {_fmt(filament_mass_g / 1000, 3)} × R 320,00 = {_fmt_zar(cost_filament)}."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate mass = Volume × Density = {_fmt(model_vol_cm3, 1)} cm³ × 1,24 g/cm³ = {_fmt(filament_mass_g, 1)} g [1 Mark: Method].",
@@ -422,7 +422,7 @@ def gen_subskill_24(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Sum the three cost items to determine the subtotal: {_fmt_zar(materials_cost)} + {_fmt_zar(laser_cut_cost)} + {_fmt_zar(baseboard_cost)}."
     t2 = f"Calculate {contingency_pct}% of the subtotal for contingency."
-    t3 = f"Subtotal = {_fmt_zar(subtotal)}. Contingency = {_fmt_zar(subtotal)} × 10% = {_fmt_zar(contingency)}. Grand Total = {_fmt_zar(subtotal)} + {_fmt_zar(contingency)} = {_fmt_zar(grand_total)}."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate subtotal: {_fmt_zar(materials_cost)} + {_fmt_zar(laser_cut_cost)} + {_fmt_zar(baseboard_cost)} = {_fmt_zar(subtotal)} [1 Mark: Method].",

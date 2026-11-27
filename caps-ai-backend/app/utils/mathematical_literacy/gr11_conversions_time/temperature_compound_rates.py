@@ -48,7 +48,7 @@ def generate_subskill_28(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Multiply °C by 1,8, then add 32.",
         f"Calculate ({deg_c} × 1,8) + 32.",
-        f"Temperature = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -88,7 +88,7 @@ def generate_subskill_29(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Subtract 32 first, then divide the result by 1,8.",
         f"Calculate ({_fmt(deg_f)} - 32) ÷ 1,8.",
-        f"Temperature = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -127,7 +127,7 @@ def generate_subskill_30(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Calculate (°C × 1,8) + 32.",
         f"Calculate ({c_temp} × 1,8) + 32.",
-        f"Setting = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -179,7 +179,7 @@ def generate_subskill_31(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Look up Gas Mark {gm} in the provided table.",
         f"Find the Celsius equivalent for Gas Mark {gm}.",
-        f"Gas Mark {gm} = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -218,7 +218,7 @@ def generate_subskill_32(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Divide 100 by the fuel consumption in L/100 km.",
         f"Calculate 100 ÷ {_fmt(l_per_100km)}.",
-        f"Consumption rate = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -257,7 +257,7 @@ def generate_subskill_33(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Divide 100 by the kilometres per litre.",
         f"Calculate 100 ÷ {_fmt(km_per_l)}.",
-        f"Consumption = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -298,7 +298,7 @@ def generate_subskill_34(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Multiply L/min by 60 to get L/h, then divide by 1 000 to get m³/h.",
         f"Calculate ({l_per_min} × 60) ÷ 1 000.",
-        f"Flow rate = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -343,8 +343,8 @@ def generate_subskill_35(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate total minutes in 30 days, multiply by drips/min and volume/drip, then divide by 1 000.",
-        f"Total minutes = 30 × 24 × 60 = 43 200 min. Litres = (43 200 × {drips_per_min} × 0,25) ÷ 1 000.",
-        f"Wasted volume = {ans_str}.",
+        f"Evaluate Total minutes = 30 × 24 × 60 = 43 200 min. Litres carefully and check the units.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -386,7 +386,7 @@ def generate_subskill_36(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Convert litres to mL, multiply by density to get grams, then divide by 1 000 to get kg.",
-        f"Volume = {volume_ml} mL. Mass = ({volume_ml} × 0,92) ÷ 1 000.",
-        f"Mass = {ans_str}.",
+        f"Evaluate Volume = {volume_ml} mL. Mass carefully and check the units.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )

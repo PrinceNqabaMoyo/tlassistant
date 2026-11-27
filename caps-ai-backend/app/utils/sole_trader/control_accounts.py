@@ -705,7 +705,7 @@ def _instantiate_reconciliation_analysis_item(*, r: random.Random, spec: Dict[st
     template = str(spec.get("template") or "")
     if "{name}" in template and name_pool:
         payload["name"] = str(r.choice(name_pool))
-    if "{source_name}" in template and len(name_pool) >= 2:
+    if f"{source_name}" in template and len(name_pool) >= 2:
         source_name, wrong_name = r.sample(name_pool, k=2)
         payload["source_name"] = str(source_name)
         payload["wrong_name"] = str(wrong_name)

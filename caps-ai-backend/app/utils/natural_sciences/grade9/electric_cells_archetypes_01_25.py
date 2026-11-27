@@ -258,7 +258,7 @@ def arch_06_electron_flow_external_circuit_vs_conventional_current(rng: random.R
         rng, "06", "06_electron_flow_external_circuit_vs_conventional_current", prompt, correct, sol, 2, "multiple_choice",
         ["reversing_electron_flow_vs_conventional_current"],
         "Electrons are negatively charged (repelled by negative -> positive); conventional current goes (+ -> -).",
-        correct,
+        'Recall the governing rule, relationship, or classification for electric cells and write out the setup step.',
         correct, options=options,
     )
 
@@ -299,7 +299,7 @@ def arch_08_closed_vs_open_switch_effect_on_cell_current(rng: random.Random) -> 
         rng, "08", "08_closed_vs_open_switch_effect_on_cell_current", prompt, correct, sol, 2, "short_answer",
         ["thinking_cell_drains_at_full_speed_with_open_switch_myth"],
         "An open switch breaks the loop — electrons cannot accumulate indefinitely inside cut wire ends!",
-        outcome,
+        'Recall the governing rule, relationship, or classification for electric cells and write out the setup step.',
         correct,
     )
 
@@ -348,7 +348,7 @@ def arch_10_dead_flat_cell_chemical_reactant_depletion_concept(rng: random.Rando
         ["thinking_wires_run_out_of_electrons_myth"],
         "Does a dead battery mean electrons disappeared from wires, or did cell chemistry finish?",
         "Chemical reactants inside the cell are depleted.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for electric cells, checking units, signs, and Electric Cells conventions.', options=options,
     )
 
 
@@ -569,7 +569,7 @@ def arch_20_fruit_cell_ammeter_current_vs_voltmeter_potential_difference(rng: ra
         rng, "20", "20_fruit_cell_ammeter_current_vs_voltmeter_potential_difference", prompt, correct, sol, 3, "structured",
         ["wiring_ammeter_in_parallel_across_cell_error"],
         "Ammeter = flow rate (A, series); Voltmeter = push across two points (V, parallel).",
-        correct,
+        'Recall the governing rule, relationship, or classification for electric cells and write out the setup step.',
         correct,
     )
 
@@ -604,7 +604,7 @@ def arch_22_why_identical_zinc_zinc_fruit_nails_give_zero_voltage(rng: random.Ra
     )
     correct = "0,00 V; Both electrodes are coated in the exact same zinc metal, so neither has a stronger chemical tendency to push electrons toward the other."
     sol = (
-        "**Step 1:** Voltmeter reads **$0{,}00\\text{{ V}}$** [1].\n\n"
+        "**Step 1:** Voltmeter reads **$0{,}00\\text{ V}$** [1].\n\n"
         "**Step 2:** Equal half-cell chemical tendencies on two identical zinc nails cancel out completely -> zero net potential difference [1]."
     )
     return _q(

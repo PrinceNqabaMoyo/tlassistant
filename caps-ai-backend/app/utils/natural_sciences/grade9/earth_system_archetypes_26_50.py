@@ -54,7 +54,7 @@ def arch_26_volcanic_eruption_lithosphere_to_atmosphere_cooling(rng: random.Rand
         "hints": {
             "tier_1": "What reflective chemical droplets form in the stratosphere from volcanic gas?",
             "tier_2": "Sulfate aerosols that reflect sunlight back to space.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for volcanic eruption lithosphere to atmosphere cooling, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["volcanic_stratospheric_sulfate_aerosol_cooling"]
     }
@@ -69,9 +69,9 @@ def arch_27_volcanic_eruption_hydrosphere_acid_rain_cascade(rng: random.Random) 
     correct = "The volcanic gases dissolve into condensed cloud droplets to form acid precipitation (pH < 4), which falls into lakes and rivers, causing acute acidification that kills aquatic fish, amphibians, and invertebrates."
     options = [
         correct,
-        "The volcanic gases turn all freshwater rivers into solid glass instantly.",
-        "The volcanic gases cause ocean water to evaporate into pure alcohol.",
-        "The volcanic gases make rivers glow in the dark without changing chemical pH."
+        "The volcanic gases instantly freeze all freshwater lakes and rivers into solid transparent glass sheets.",
+        "The volcanic gases cause ocean and river water to evaporate rapidly into pure flammable alcohol vapor.",
+        "The volcanic gases make freshwater rivers glow in the dark without altering their chemical pH balance."
     ]
     rng.shuffle(options)
     sol = (
@@ -96,7 +96,7 @@ def arch_27_volcanic_eruption_hydrosphere_acid_rain_cascade(rng: random.Random) 
         "hints": {
             "tier_1": "What happens when volcanic sulfur gas dissolves in cloud water?",
             "tier_2": "It forms acid rain, acidifying lakes and streams.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for volcanic eruption hydrosphere acid rain cascade, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["volcanic_acid_rain_hydrosphere_cascade"]
     }
@@ -137,7 +137,7 @@ def arch_28_volcanic_eruption_biosphere_habitat_destruction_and_soil(rng: random
         "hints": {
             "tier_1": "Why is volcanic soil so good for farming?",
             "tier_2": "Weathered ash is rich in essential nutrients like potassium and phosphorus.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for volcanic eruption biosphere habitat destruction and soil, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["volcanic_andosols_pedogenesis_fertility"]
     }
@@ -152,9 +152,9 @@ def arch_29_subsea_earthquake_lithosphere_tsunami_hydrosphere_cascade(rng: rando
     correct = "Sudden vertical displacement of the seafloor displaces the entire overlying water column, generating high-speed tsunami waves across the hydrosphere that inundate coastal lands, destroying mangroves and depositing saline sand into topsoils."
     options = [
         correct,
-        "The earthquake shakes the atmosphere until all clouds turn into liquid gasoline.",
-        "The earthquake makes all ocean water evaporate instantly into deep space.",
-        "The earthquake turns marine fish into terrestrial birds that fly away."
+        "The subsea earthquake shakes the atmosphere until all storm clouds condense into liquid gasoline rain.",
+        "The subsea earthquake causes all liquid ocean water to evaporate instantly into outer space.",
+        "The subsea earthquake forces marine fish to evolve rapidly into terrestrial birds that fly inland."
     ]
     rng.shuffle(options)
     sol = (
@@ -181,7 +181,7 @@ def arch_29_subsea_earthquake_lithosphere_tsunami_hydrosphere_cascade(rng: rando
         "hints": {
             "tier_1": "What does a vertical seabed shift create in the ocean?",
             "tier_2": "A tsunami wave that inundates coastal ecosystems.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for subsea earthquake lithosphere tsunami hydrosphere cascade, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["tsunami_megathrust_multisphere_cascade"]
     }
@@ -225,7 +225,7 @@ def arch_30_tropical_cyclone_hydrosphere_atmosphere_biosphere_impact(rng: random
         "hints": {
             "tier_1": "What fuels a tropical cyclone?",
             "tier_2": "Warm ocean water providing latent heat to the atmospheric vortex.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for tropical cyclone hydrosphere atmosphere biosphere impact, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["tropical_cyclone_energy_cascade"]
     }
@@ -239,9 +239,9 @@ def arch_31_deforestation_biosphere_to_lithosphere_erosion_cascade(rng: random.R
     correct = "Tree roots physically anchor topsoil and canopies intercept heavy raindrops; without them, raindrop impact dislodges soil particles and unhindered runoff washes fertile topsoil into streams, causing severe river siltation."
     options = [
         correct,
-        "Tree roots produce magnetic fields that hold tectonic plates together.",
-        "Without trees, soil turns into molten lava within twenty-four hours.",
-        "Cutting down trees causes earthworms to multiply until they consume all the rocks."
+        "Underground tree roots generate geomagnetic fields that physically hold continental tectonic plates together.",
+        "Without living forest trees, exposed topsoil heats up and melts into molten volcanic lava within 24 hours.",
+        "Cutting down forest trees causes earthworms to multiply uncontrollably until they consume all underlying bedrock."
     ]
     rng.shuffle(options)
     sol = (
@@ -266,7 +266,7 @@ def arch_31_deforestation_biosphere_to_lithosphere_erosion_cascade(rng: random.R
         "hints": {
             "tier_1": "What do tree roots and canopies do to protect soil?",
             "tier_2": "Canopies absorb raindrop impact; roots bind the topsoil.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for deforestation biosphere to lithosphere erosion cascade, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["deforestation_soil_erosion_cascade"]
     }
@@ -308,7 +308,7 @@ def arch_32_deforestation_impact_on_hydrological_cycle_drought(rng: random.Rando
         "hints": {
             "tier_1": "What happens to atmospheric humidity when trees that transpire are removed?",
             "tier_2": "Atmospheric moisture drops, causing reduced cloud formation and drought.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for deforestation impact on hydrological cycle drought, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["deforestation_evapotranspiration_drought"]
     }
@@ -323,9 +323,9 @@ def arch_33_anthropogenic_fossil_fuel_combustion_carbon_flux(rng: random.Random)
     correct = "It rapidly transfers carbon stored for hundreds of millions of years in the deep lithosphere into the active atmospheric reservoir at a rate hundreds of times faster than natural geological outgassing."
     options = [
         correct,
-        "It removes all carbon from the Earth system and launches it into lunar orbit.",
-        "It converts atmospheric carbon dioxide into pure solid gold on mountaintops.",
-        "It stops plant photosynthesis by making all leaves completely opaque."
+        "It removes all carbon atoms permanently from the Earth system and launches them into lunar orbit.",
+        "It converts atmospheric carbon dioxide gas directly into solid metallic gold deposits on mountain peaks.",
+        "It halts terrestrial plant photosynthesis worldwide by making all green plant leaves completely opaque."
     ]
     rng.shuffle(options)
     sol = (
@@ -350,7 +350,7 @@ def arch_33_anthropogenic_fossil_fuel_combustion_carbon_flux(rng: random.Random)
         "hints": {
             "tier_1": "What reservoir is fossil fuel carbon taken from, and where is it dumped?",
             "tier_2": "From the deep lithosphere into the atmosphere.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for anthropogenic fossil fuel combustion carbon flux, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["fossil_fuel_carbon_flux_perturbation"]
     }
@@ -392,7 +392,7 @@ def arch_34_enhanced_greenhouse_effect_and_global_warming_feedback(rng: random.R
         "hints": {
             "tier_1": "What does more CO2 do to outgoing heat radiation?",
             "tier_2": "It traps more outgoing infrared radiation, warming the surface.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for enhanced greenhouse effect and global warming feedback, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["enhanced_greenhouse_effect_radiative_forcing"]
     }
@@ -433,7 +433,7 @@ def arch_35_ice_albedo_feedback_loop_positive_amplification(rng: random.Random) 
         "hints": {
             "tier_1": "Does white ice or dark ocean water reflect more sunlight?",
             "tier_2": "White ice reflects ~80%; dark ocean absorbs ~90%, accelerating warming.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ice albedo feedback loop positive amplification, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["ice_albedo_positive_feedback_loop"]
     }
@@ -447,9 +447,9 @@ def arch_36_cloud_cover_feedback_negative_stabilizing_loop(rng: random.Random) -
     correct = "Higher temperatures increase ocean evaporation, forming more dense, low-altitude white clouds that reflect incoming sunlight back into space, reducing solar heating and counteracting temperature rise."
     options = [
         correct,
-        "Low clouds produce nuclear lasers that destroy all greenhouse molecules.",
-        "Clouds absorb all oxygen from the atmosphere so water stops evaporating.",
-        "Clouds cause the Earth to move physically farther away from the Sun."
+        "Low-altitude clouds emit high-energy nuclear lasers that break down and destroy all greenhouse gas molecules.",
+        "Dense cloud layers absorb all breathable oxygen from the troposphere so that ocean water stops evaporating.",
+        "Increased cloud cover exerts radiation pressure that pushes Earth physically farther away from the Sun."
     ]
     rng.shuffle(options)
     sol = (
@@ -474,7 +474,7 @@ def arch_36_cloud_cover_feedback_negative_stabilizing_loop(rng: random.Random) -
         "hints": {
             "tier_1": "How do bright low clouds affect incoming sunlight?",
             "tier_2": "They reflect sunlight back to space, creating a cooling effect.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for cloud cover feedback negative stabilizing loop, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["cloud_albedo_negative_feedback_stabilization"]
     }
@@ -516,7 +516,7 @@ def arch_37_ocean_acidification_co2_dissolution_coral_bleaching(rng: random.Rand
         "hints": {
             "tier_1": "What ions do shell-building marine creatures need that acidification depletes?",
             "tier_2": "Carbonate ions needed to make calcium carbonate shells.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ocean acidification co2 dissolution coral bleaching, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["ocean_acidification_carbonate_ion_depletion"]
     }
@@ -563,7 +563,7 @@ def arch_38_cryosphere_melting_sea_level_rise_coastal_flooding(rng: random.Rando
         "hints": {
             "tier_1": f"How does {name} raise ocean levels?",
             "tier_2": f"It operates by {mechanism[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for cryosphere melting sea level rise coastal flooding, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["sea_level_rise_mechanisms_thermal_expansion_land_ice"]
     }
@@ -578,9 +578,9 @@ def arch_39_acid_mine_drainage_pyrite_oxidation_hydrosphere_hazard(rng: random.R
     correct = "Iron pyrite (FeS2) exposed to air and water oxidizes to produce highly corrosive sulfuric acid (H2SO4), which leaches toxic heavy metals (uranium, arsenic, lead) into freshwater aquifers and streams."
     options = [
         correct,
-        "Gold nuggets react with oxygen to produce pure cyanide gas that evaporates.",
-        "Underground coal seams catch fire and turn all river water into boiling oil.",
-        "Miners dump household detergents into boreholes to wash underground tunnels."
+        "Pure metallic gold nuggets react with dissolved oxygen to release toxic hydrogen cyanide gas that evaporates.",
+        "Deep underground coal seams ignite spontaneously and convert all nearby river water into boiling crude oil.",
+        "Mine workers pump household laundry detergents down deep boreholes to wash out underground haulage tunnels."
     ]
     rng.shuffle(options)
     sol = (
@@ -605,7 +605,7 @@ def arch_39_acid_mine_drainage_pyrite_oxidation_hydrosphere_hazard(rng: random.R
         "hints": {
             "tier_1": "What mineral oxidizes to form sulfuric acid in mine tailings?",
             "tier_2": "Iron pyrite (FeS2), producing sulfuric acid and leaching heavy metals.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for acid mine drainage pyrite oxidation hydrosphere hazard, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["acid_mine_drainage_pyrite_oxidation"]
     }
@@ -620,9 +620,9 @@ def arch_40_wetlands_as_natural_hydrosphere_biosphere_biofilters(rng: random.Ran
     correct = "They absorb excess floodwaters like giant sponges to prevent erosion, trap suspended sediments, and utilize plant and microbial action to filter out agricultural toxins and excess nutrients."
     options = [
         correct,
-        "They generate volcanic lava that fills in ocean trenches.",
-        "They suck all oxygen out of the air to stop lightning storms.",
-        "They turn freshwater rivers into salty oceans within twenty-four hours."
+        "They generate subterranean volcanic lava flows that gradually fill in deep coastal ocean trenches.",
+        "They absorb all atmospheric oxygen out of the surrounding air to prevent lightning storms from forming.",
+        "They convert freshwater river inflows into hypersaline ocean brine within twenty-four hours of flooding."
     ]
     rng.shuffle(options)
     sol = (
@@ -647,7 +647,7 @@ def arch_40_wetlands_as_natural_hydrosphere_biosphere_biofilters(rng: random.Ran
         "hints": {
             "tier_1": "Why are wetlands called 'kidneys of the landscape'?",
             "tier_2": "They filter toxins, trap sediment, and absorb floodwaters.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for wetlands as natural hydrosphere biosphere biofilters, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["wetlands_ecosystem_services_biofilters"]
     }
@@ -662,9 +662,9 @@ def arch_41_desertification_overgrazing_and_soil_degradation(rng: random.Random)
     correct = "Livestock strip protective perennial vegetation and trample soil into hard crusts; without plant cover, rain cannot infiltrate, wind and water scour away topsoil, and productive land turns into barren desert."
     options = [
         correct,
-        "Livestock breathe out radioactive gases that scorch the grass.",
-        "Overgrazing causes earthquakes that shatter bedrock into fine dust.",
-        "Livestock drink all underground magma, causing the land to sink."
+        "Overgrazing livestock exhale radioactive methane gases that chemically scorch and sterilize grassland topsoil.",
+        "Heavy livestock overgrazing triggers deep tectonic earthquakes that shatter solid granite bedrock into dust.",
+        "Grazing livestock drink all underground mantle magma, causing the overlying continental crust to sink."
     ]
     rng.shuffle(options)
     sol = (
@@ -689,7 +689,7 @@ def arch_41_desertification_overgrazing_and_soil_degradation(rng: random.Random)
         "hints": {
             "tier_1": "What happens when livestock eat all the grass and compact the soil?",
             "tier_2": "Rain cannot soak in, topsoil erodes, and land turns into desert.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for desertification overgrazing and soil degradation, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["desertification_overgrazing_soil_erosion"]
     }
@@ -703,9 +703,9 @@ def arch_42_permafrost_thawing_methane_release_positive_feedback(rng: random.Ran
     correct = "Thawing permafrost allows anaerobic microbes to decompose centuries-old organic matter, releasing massive volumes of potent methane (CH4) and CO2 that accelerate global warming, triggering further thawing."
     options = [
         correct,
-        "Thawing permafrost causes polar bears to turn into marine fish.",
-        "Thawing permafrost turns all frozen soil into solid diamond crystals.",
-        "Thawing permafrost makes Earth's magnetic poles rotate in reverse."
+        "Thawing Arctic permafrost causes polar bears and terrestrial mammals to evolve rapidly into marine fish.",
+        "Thawing tundra permafrost compresses all frozen organic peat into solid crystalline diamond deposits.",
+        "Thawing Arctic permafrost reverses Earth's outer core convection and flips the magnetic poles."
     ]
     rng.shuffle(options)
     sol = (
@@ -730,7 +730,7 @@ def arch_42_permafrost_thawing_methane_release_positive_feedback(rng: random.Ran
         "hints": {
             "tier_1": "What potent greenhouse gas is released when Arctic permafrost thaws?",
             "tier_2": "Methane (CH4) from anaerobic decomposition, accelerating warming.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for permafrost thawing methane release positive feedback, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["permafrost_thaw_methane_positive_feedback"]
     }
@@ -745,9 +745,9 @@ def arch_43_eutrophication_fertilizer_runoff_algal_blooms_hypoxia(rng: random.Ra
     correct = "Excess nitrates and phosphates wash from agricultural fields into water (hydrosphere), sparking explosive algal blooms (biosphere); when the algae die, decomposing bacteria consume all dissolved oxygen (hypoxia), suffocating fish."
     options = [
         correct,
-        "Fertilizers freeze water into solid ice that crushes fish beneath the surface.",
-        "Algae produce radioactive lasers that blind all water organisms.",
-        "Fertilizer turns water into gasoline that ignites whenever sunlight strikes it."
+        "Dissolved fertilizers freeze freshwater reservoirs into solid ice blocks that crush fish beneath the surface.",
+        "Blooming freshwater algae emit intense radioactive lasers that blind and kill all aquatic organisms.",
+        "Nitrogen fertilizer runoff turns dam water into flammable gasoline that ignites whenever sunlight strikes it."
     ]
     rng.shuffle(options)
     sol = (
@@ -772,7 +772,7 @@ def arch_43_eutrophication_fertilizer_runoff_algal_blooms_hypoxia(rng: random.Ra
         "hints": {
             "tier_1": "What do decomposing bacteria consume after an algal bloom dies?",
             "tier_2": "Dissolved oxygen, causing hypoxia and fish kills.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for eutrophication fertilizer runoff algal blooms hypoxia, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["eutrophication_hypoxia_dead_zones"]
     }
@@ -786,9 +786,9 @@ def arch_44_plastic_pollution_marine_hydrosphere_food_web_crisis(rng: random.Ran
     correct = "Ultraviolet solar radiation and wave mechanical action break plastics down into microscopic particles (microplastics); marine filter-feeders and fish ingest them, causing physical digestive blockages and biomagnifying toxic chemical pollutants up the food chain."
     options = [
         correct,
-        "Plastic melts into natural organic sugar that feeds marine life safely.",
-        "Plastic turns into pure oxygen bubbles that aerate the deep ocean trenches.",
-        "Plastics dissolve completely into pure water within two weeks of entering the ocean."
+        "Synthetic marine plastic melts rapidly into natural organic glucose sugar that safely nourishes coastal fish.",
+        "Floating ocean plastic decomposes into pure oxygen gas bubbles that aerate deep abyssal ocean trenches.",
+        "Non-biodegradable plastics dissolve completely into harmless pure water within two weeks of entering the sea."
     ]
     rng.shuffle(options)
     sol = (
@@ -813,7 +813,7 @@ def arch_44_plastic_pollution_marine_hydrosphere_food_web_crisis(rng: random.Ran
         "hints": {
             "tier_1": "What do plastics break down into in the ocean?",
             "tier_2": "Microplastics that organisms ingest, blocking digestion and concentrating toxins.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for plastic pollution marine hydrosphere food web crisis, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["microplastics_marine_food_web_bioaccumulation"]
     }
@@ -856,7 +856,7 @@ def arch_45_biosphere_2_experiment_closed_system_challenges(rng: random.Random) 
         "hints": {
             "tier_1": "What gas plummeted dangerously inside Biosphere 2?",
             "tier_2": "Oxygen dropped from 21% to 14% due to microbial respiration.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for biosphere 2 experiment closed system challenges, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["biosphere_2_closed_ecological_system_failure"]
     }
@@ -898,7 +898,7 @@ def arch_46_gaia_hypothesis_planetary_homeostasis_concept(rng: random.Random) ->
         "hints": {
             "tier_1": "What does the Gaia hypothesis say about life regulating the planet?",
             "tier_2": "Life and the abiotic spheres form a self-regulating, homeostatic system.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for gaia hypothesis planetary homeostasis concept, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["gaia_hypothesis_planetary_homeostasis"]
     }
@@ -945,7 +945,7 @@ def arch_47_planetary_boundaries_safe_operating_space_for_humanity(rng: random.R
         "hints": {
             "tier_1": f"What metric measures the boundary for {name}?",
             "tier_2": f"It is defined by {metric[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for planetary boundaries safe operating space for humanity, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["planetary_boundaries_safe_operating_space"]
     }
@@ -990,7 +990,7 @@ def arch_48_eduard_suess_and_vladimir_vernadsky_biosphere_pioneers(rng: random.R
         "hints": {
             "tier_1": f"What did {scientist} pioneer?",
             "tier_2": f"He {contribution[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for eduard suess and vladimir vernadsky biosphere pioneers, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["biosphere_historical_pioneers_suess_vernadsky"]
     }
@@ -1036,7 +1036,7 @@ def arch_49_remote_sensing_satellites_monitoring_earth_system(rng: random.Random
         "hints": {
             "tier_1": f"How is {sensor} used in Earth observation?",
             "tier_2": f"It operates by {application[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for remote sensing satellites monitoring earth system, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["satellite_remote_sensing_earth_monitoring"]
     }
@@ -1083,7 +1083,7 @@ def arch_50_earth_as_a_system_comprehensive_diagnostic_autopsy(rng: random.Rando
         "hints": {
             "tier_1": f"Which spheres are involved in {phenomenon}?",
             "tier_2": f"It connects {primary_sphere} to {target_sphere} through {mechanism[:30]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earth as a system comprehensive diagnostic autopsy, checking units, signs, and Earth System conventions.'
         },
         "misconception_tags": ["earth_systems_diagnostic_autopsy"]
     }

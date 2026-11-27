@@ -10,9 +10,11 @@ from typing import Any, Dict, List, Optional
 
 # 01. Table linear forward fill consecutive x
 def arch_01_table_linear_forward_fill_consecutive_x(rng: random.Random) -> Dict[str, Any]:
-    # Rule: y = 3x + 2 for x in 1, 2, 3, 4
-    m, c = 3, 2
-    xs = [1, 2, 3, 4]
+    # Rule: y = m*x + c for consecutive x values
+    m = rng.randint(2, 7)
+    c = rng.randint(1, 9)
+    start_x = rng.randint(1, 4)
+    xs = [start_x + i for i in range(4)]
     ys = [m * x + c for x in xs]
     ans = str(ys[3])
     table_md = (
@@ -41,15 +43,17 @@ def arch_01_table_linear_forward_fill_consecutive_x(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_01",
-        "hints": {"tier_1": f"Multiply {xs[3]} by {m} and add {c}.", "tier_2": f"3(4) + 2.", "tier_3": ans},
+        "hints": {"tier_1": f"Multiply {xs[3]} by {m} and add {c}.", "tier_2": f"Substitute the input value x = {xs[3]} directly into y = {m}x + {c}.", "tier_3": f"Compute {m} × {xs[3]} = {m * xs[3]}, then add {c} to get {ans}."},
         "misconception_tags": ["arithmetic_substitution_error"]
     }
 
 
 # 02. Table linear forward fill step size two
 def arch_02_table_linear_forward_fill_step_size_two(rng: random.Random) -> Dict[str, Any]:
-    m, c = 4, 5
-    xs = [1, 3, 5, 7]
+    m = rng.randint(2, 6)
+    c = rng.randint(1, 9)
+    start_x = rng.randint(1, 3)
+    xs = [start_x + 2 * i for i in range(4)]
     ys = [m * x + c for x in xs]
     ans = str(ys[3])
     table_md = (
@@ -78,7 +82,7 @@ def arch_02_table_linear_forward_fill_step_size_two(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_02",
-        "hints": {"tier_1": f"Evaluate {m}({xs[3]}) + {c}.", "tier_2": f"28 + 5 = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table linear forward fill step size two within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table linear forward fill step size two and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table linear forward fill step size two, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["adding_constant_difference_without_checking_step_size"]
     }
 
@@ -112,7 +116,7 @@ def arch_03_table_linear_forward_fill_large_x(rng: random.Random) -> Dict[str, A
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_03",
-        "hints": {"tier_1": f"Multiply 50 by {m} and add {c}.", "tier_2": f"250 + 1.", "tier_3": ans},
+        "hints": {"tier_1": f"Multiply 50 by {m} and add {c}.", "tier_2": 'Recall the governing rule, relationship, or classification for table linear forward fill large x and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table linear forward fill large x, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["attempting_recursive_addition_for_large_terms"]
     }
 
@@ -151,7 +155,7 @@ def arch_04_table_linear_reverse_solve_single_missing_x(rng: random.Random) -> D
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_04",
-        "hints": {"tier_1": f"Subtract {c} from {target_y}.", "tier_2": f"Divide by {m}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table linear reverse solve single missing x within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table linear reverse solve single missing x and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table linear reverse solve single missing x, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["substituting_y_into_x_variable"]
     }
 
@@ -184,7 +188,7 @@ def arch_05_table_linear_reverse_solve_multiple_missing_x(rng: random.Random) ->
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_fn2_05",
-        "hints": {"tier_1": "Add 1 then divide by 3 for each.", "tier_2": "15 / 3 = 5, 30 / 3 = 10.", "tier_3": ans},
+        "hints": {"tier_1": "Add 1 then divide by 3 for each.", "tier_2": "15 / 3 = 5, 30 / 3 = 10.", "tier_3": 'Execute the full calculation or structured reasoning for table linear reverse solve multiple missing x, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["subtracting_instead_of_adding_in_reverse"]
     }
 
@@ -222,7 +226,7 @@ def arch_06_table_find_constant_difference_rule_positive(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_06",
-        "hints": {"tier_1": "Subtract the first y-value from the second.", "tier_2": "9 - 5 = 4.", "tier_3": ans},
+        "hints": {"tier_1": "Subtract the first y-value from the second.", "tier_2": 'Recall the governing rule, relationship, or classification for table find constant difference rule positive and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table find constant difference rule positive, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["difference_calculation_slip"]
     }
 
@@ -260,7 +264,7 @@ def arch_07_table_find_constant_difference_rule_negative(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_07",
-        "hints": {"tier_1": "Since values decrease, the difference is negative.", "tier_2": "17 - 20 = -3.", "tier_3": ans},
+        "hints": {"tier_1": "Since values decrease, the difference is negative.", "tier_2": 'Recall the governing rule, relationship, or classification for table find constant difference rule negative and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table find constant difference rule negative, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["omitting_negative_sign_in_decreasing_pattern"]
     }
 
@@ -296,7 +300,7 @@ def arch_08_table_find_constant_multiplier_proportional(rng: random.Random) -> D
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_08",
-        "hints": {"tier_1": "Divide y by x for each column.", "tier_2": "Ratio is constantly 6.", "tier_3": ans},
+        "hints": {"tier_1": "Divide y by x for each column.", "tier_2": "Ratio is constantly 6.", "tier_3": 'Execute the full calculation or structured reasoning for table find constant multiplier proportional, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["adding_instead_of_multiplying_rule"]
     }
 
@@ -334,7 +338,7 @@ def arch_09_table_find_rule_form_mx_plus_c(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_09",
-        "hints": {"tier_1": "Constant difference is 3, so rule starts with 3x.", "tier_2": "When x = 1, 3(1) + c = 7, so c = 4.", "tier_3": ans},
+        "hints": {"tier_1": "Constant difference is 3, so rule starts with 3x.", "tier_2": "When x = 1, 3(1) + c = 7, so c = 4.", "tier_3": 'Execute the full calculation or structured reasoning for table find rule form mx plus c, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["finding_difference_but_missing_constant_c"]
     }
 
@@ -370,7 +374,7 @@ def arch_10_table_find_rule_form_mx_minus_c(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_10",
-        "hints": {"tier_1": "Outputs increase by 5 each step (5x).", "tier_2": "5(1) - 2 = 3.", "tier_3": ans},
+        "hints": {"tier_1": "Outputs increase by 5 each step (5x).", "tier_2": 'Recall the governing rule, relationship, or classification for table find rule form mx minus c and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table find rule form mx minus c, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["sign_error_on_constant_c"]
     }
 
@@ -406,7 +410,7 @@ def arch_11_table_find_initial_value_at_x_zero(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_11",
-        "hints": {"tier_1": "Subtract the difference (4) from 10.", "tier_2": "10 - 4 = 6.", "tier_3": ans},
+        "hints": {"tier_1": "Subtract the difference (4) from 10.", "tier_2": 'Recall the governing rule, relationship, or classification for table find initial value at x zero and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table find initial value at x zero, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["assuming_y_is_zero_when_x_is_zero"]
     }
 
@@ -484,7 +488,7 @@ def arch_13_table_detect_inconsistent_outlier_entry(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_13",
-        "hints": {"tier_1": "Test 3(3) + 1.", "tier_2": "3(3) + 1 = 10, not 11.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table detect inconsistent outlier entry within Functions 2.', "tier_2": "3(3) + 1 = 10, not 11.", "tier_3": 'Execute the full calculation or structured reasoning for table detect inconsistent outlier entry, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["pattern_anomaly_detection_failure"]
     }
 
@@ -519,7 +523,7 @@ def arch_14_table_fraction_input_halves(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_14",
-        "hints": {"tier_1": "4 times 1,5 = 6.", "tier_2": "4 * 3/2 = 6.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table fraction input halves within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table fraction input halves and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table fraction input halves, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["fraction_multiplication_in_tables"]
     }
 
@@ -551,7 +555,7 @@ def arch_15_table_fraction_input_quarters(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_15",
-        "hints": {"tier_1": "One quarter of 8 is 2.", "tier_2": "2 + 1 = 3.", "tier_3": ans},
+        "hints": {"tier_1": "One quarter of 8 is 2.", "tier_2": 'Recall the governing rule, relationship, or classification for table fraction input quarters and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table fraction input quarters, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["fraction_arithmetic_in_formulae"]
     }
 
@@ -585,7 +589,7 @@ def arch_16_table_decimal_input_step_zero_comma_five(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_16",
-        "hints": {"tier_1": "Double 1,5 then add 1.", "tier_2": "3 + 1 = 4.", "tier_3": ans},
+        "hints": {"tier_1": "Double 1,5 then add 1.", "tier_2": 'Recall the governing rule, relationship, or classification for table decimal input step zero comma five and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table decimal input step zero comma five, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["decimal_multiplication_slip"]
     }
 
@@ -621,7 +625,7 @@ def arch_17_table_decimal_multiplier_rule(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_17",
-        "hints": {"tier_1": "Divide 1 by 2.", "tier_2": "0,5x.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table decimal multiplier rule within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table decimal multiplier rule and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table decimal multiplier rule, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["confusing_doubling_with_halving"]
     }
 
@@ -655,7 +659,7 @@ def arch_18_table_integer_inputs_including_negatives(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_18",
-        "hints": {"tier_1": "2 * (-2) = -4.", "tier_2": "-4 - 3 = -7.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table integer inputs including negatives within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table integer inputs including negatives and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table integer inputs including negatives, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["negative_integer_multiplication_in_table"]
     }
 
@@ -693,7 +697,7 @@ def arch_19_table_negative_linear_gradient_decreasing(rng: random.Random) -> Dic
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_19",
-        "hints": {"tier_1": "Difference is -3, so multiplier is -3.", "tier_2": "When x = 1, -3(1) + 10 = 7.", "tier_3": ans},
+        "hints": {"tier_1": "Difference is -3, so multiplier is -3.", "tier_2": "When x = 1, -3(1) + 10 = 7.", "tier_3": 'Execute the full calculation or structured reasoning for table negative linear gradient decreasing, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["missing_negative_gradient_in_table"]
     }
 
@@ -729,7 +733,7 @@ def arch_20_table_quadratic_pattern_square_numbers(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_20",
-        "hints": {"tier_1": "Square the input 5.", "tier_2": "5 * 5 = 25.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table quadratic pattern square numbers within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table quadratic pattern square numbers and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table quadratic pattern square numbers, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["treating_square_pattern_as_linear"]
     }
 
@@ -764,7 +768,7 @@ def arch_21_table_cubic_pattern_cube_numbers(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_21",
-        "hints": {"tier_1": "Multiply 4 by itself three times.", "tier_2": "4 * 4 * 4 = 64.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply 4 by itself three times.", "tier_2": 'Recall the governing rule, relationship, or classification for table cubic pattern cube numbers and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table cubic pattern cube numbers, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["multiplying_by_3_instead_of_cubing"]
     }
 
@@ -798,7 +802,7 @@ def arch_22_table_pattern_square_plus_constant(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_22",
-        "hints": {"tier_1": "4 squared is 16.", "tier_2": "16 + 1 = 17.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table pattern square plus constant within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table pattern square plus constant and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table pattern square plus constant, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["squaring_precedence_error"]
     }
 
@@ -830,7 +834,7 @@ def arch_23_table_pattern_double_and_square(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn2_23",
-        "hints": {"tier_1": "Square 3 first to get 9.", "tier_2": "2 * 9 = 18.", "tier_3": ans},
+        "hints": {"tier_1": "Square 3 first to get 9.", "tier_2": 'Recall the governing rule, relationship, or classification for table pattern double and square and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table pattern double and square, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["multiplying_before_squaring"]
     }
 
@@ -868,7 +872,7 @@ def arch_24_table_geometric_doubling_sequence(rng: random.Random) -> Dict[str, A
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_24",
-        "hints": {"tier_1": "Multiply the previous term by 2.", "tier_2": "16 * 2 = 32.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply the previous term by 2.", "tier_2": 'Recall the governing rule, relationship, or classification for table geometric doubling sequence and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table geometric doubling sequence, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["adding_instead_of_doubling"]
     }
 
@@ -904,6 +908,6 @@ def arch_25_table_geometric_halving_sequence(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn2_25",
-        "hints": {"tier_1": "Divide 8 by 2.", "tier_2": "8 / 2 = 4.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to table geometric halving sequence within Functions 2.', "tier_2": 'Recall the governing rule, relationship, or classification for table geometric halving sequence and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for table geometric halving sequence, checking units, signs, and Functions 2 conventions.'},
         "misconception_tags": ["halving_arithmetic_slip"]
     }

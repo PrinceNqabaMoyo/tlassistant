@@ -1,238 +1,196 @@
-"""Grade 10 Business Studies - Term 3 - Topic 14: Business location decisions.
+"""Grade 10 Business Studies Term 2/3 Topic 10: Business Location Decisions.
+Central 50-Archetype Dispatcher & Generator Module.
 
-Deterministic generator (no LLM). Content hand-authored from CAPS notes and
-activities. Subskills: concepts (mcq), discussion (typed), mixed.
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
 """
+
 from __future__ import annotations
 
-from typing import Any, Callable, Dict, List
+import random
+from typing import Any, Callable, Dict, List, Optional
 
-from .._bs_common import build_generate, make_mcq, make_typed
+from app.utils.grade10_business_studies.term_3.business_location_archetypes_01_25 import (
+    BUILDERS_01_25,
+    SUBSKILLS_01_25,
+)
+from app.utils.grade10_business_studies.term_3.business_location_archetypes_26_50 import (
+    BUILDERS_26_50,
+    SUBSKILLS_26_50,
+)
+from app.utils.grade10_business_studies.term_3.business_location_legacy_generator import (
+    generate as generate_legacy,
+)
 
-PREFIX = "g10bs_location"
-VAID = "business_location"
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
 
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+ARCHETYPE_BUILDERS.update(BUILDERS_01_25)
+ARCHETYPE_BUILDERS.update(BUILDERS_26_50)
 
-def _concepts(r) -> List[Callable[[], Dict[str, Any]]]:
-    return [
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="The availability of transport, water, electricity and communication networks is called …",
-            options=["infrastructure", "labour market", "potential market", "raw materials"],
-            correct_index=0,
-            explanation="Infrastructure refers to the availability of transport, water, electricity and communication networks.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="The people who may be interested in the product/service sold by a business is the …",
-            options=["labour market", "potential market", "supplier base", "competition"],
-            correct_index=1,
-            explanation="The potential market refers to people who may be interested in the business's product/service.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="People who are employed by businesses and available to work make up the …",
-            options=["potential market", "labour market", "raw materials", "infrastructure"],
-            correct_index=1,
-            explanation="The labour market refers to people who are employed and available to work.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Rules governing working hours, minimum wage and discrimination are … regulations.",
-            options=["environmental", "labour", "tax", "transport"],
-            correct_index=1,
-            explanation="Labour regulations govern working hours, minimum wage, breaks and discrimination.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A mine that relies on rail transport should be located close to the …",
-            options=["railway", "airport", "harbour", "highway"],
-            correct_index=0,
-            explanation="The nature of transport varies; mines relying on rail should be located close to the railway.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="An amount by which SARS reduces the actual taxes owing is a …",
-            options=["tax rebate", "dividend", "subsidy", "debenture"],
-            correct_index=0,
-            explanation="A tax rebate is an amount by which SARS reduces the actual taxes owing.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Businesses that use heavy raw materials such as iron should locate close to the …",
-            options=["source of raw materials", "potential market", "airport", "competitors"],
-            correct_index=0,
-            explanation="Heavy raw materials affect transport and price, so businesses should locate close to the source.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Agricultural and tourism industries are most directly dependent on …",
-            options=["climate conditions", "labour regulations", "tax rebates", "competition"],
-            correct_index=0,
-            explanation="Agricultural and tourism industries depend on particular climate conditions.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="If the minimum wage in an area is high, the cost of labour is …",
-            options=["lower", "expensive", "unaffected", "free"],
-            correct_index=1,
-            explanation="High minimum wage makes labour expensive, which can raise the price of products.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Strict pollution and dumping laws in an area are an example of a/an … factor affecting location.",
-            options=["environmental", "geographical", "economic", "transport"],
-            correct_index=0,
-            explanation="Strict pollution and dumping laws are environmental factors that may discourage businesses.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="Which statement about the importance of business location is correct?",
-            options=[
-                "Location has no impact on establishment costs",
-                "Location plays a role in attracting and retaining the best employees",
-                "Location does not affect access to resources",
-                "Location only affects income, never expenses",
-            ],
-            correct_index=1,
-            explanation="Location plays a huge role in attracting and retaining the best employees and affects costs and resources.",
-            visual_aid_key=VAID,
-        ),
-        lambda: make_mcq(
-            prefix=PREFIX,
-            prompt="A location far away from transport routes is generally …",
-            options=["more desirable", "less desirable", "tax exempt", "cheaper to staff"],
-            correct_index=1,
-            explanation="Locations far away from transport routes are less desirable for businesses.",
-            visual_aid_key=VAID,
-        ),
-    ]
+BUILDERS = ARCHETYPE_BUILDERS
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
 
 
-def _discussion(r) -> List[Callable[[], Dict[str, Any]]]:
-    return [
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Explain the importance of business location. (6)",
-            marking_points=[
-                "Location plays a huge role in attracting and retaining the best employees.",
-                "It has a significant impact on the establishment costs of the business.",
-                "It affects access to capital, resources and infrastructure.",
-                "A good location decision can boost long-term performance and affects income, expenses and legalities.",
-            ],
-            sample_answer="Business location is important because it plays a huge role in attracting and retaining the best employees, has a significant impact on establishment costs, and affects access to capital, resources and infrastructure. A good location decision can boost long-term performance and affects the income, expenses and legalities of the business.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss how labour regulations and the labour market impact the location of a business. (6)",
-            marking_points=[
-                "Labour regulations increase the cost of labour (working hours, minimum wage).",
-                "Strict labour regulations make a location less desirable.",
-                "Scarcity of labour in a location means labour will be expensive.",
-                "Businesses should locate where labour is available and affordable with the right skills.",
-            ],
-            sample_answer="Labour regulations increase the cost of labour through working hours and minimum wage requirements, and strict regulations make a location less desirable. The labour market matters because scarcity of labour makes it expensive, so businesses should locate where labour is available, affordable and has the right skills.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss how transport and infrastructure impact the location of a business. (6)",
-            marking_points=[
-                "Transport affects employees getting to work and the delivery of supplies.",
-                "Locations far from transport routes are less desirable.",
-                "Infrastructure is the availability of transport, water, electricity and communication.",
-                "An entrepreneur must check whether infrastructure will be upgraded and water is sufficient.",
-            ],
-            sample_answer="Transport affects how employees get to work and how supplies are delivered, and locations far from transport routes are less desirable. Infrastructure - the availability of transport, water, electricity and communication - is also vital, so an entrepreneur must check whether it will be upgraded and whether there is sufficient suitable water.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss how the potential market and raw materials impact the location of a business. (6)",
-            marking_points=[
-                "The potential market is the people who may be interested in the product/service.",
-                "Businesses must locate close to their potential market to be accessible to consumers.",
-                "The proximity of raw materials affects transport, price and availability.",
-                "Businesses must locate close to the source of raw materials, especially heavy ones.",
-            ],
-            sample_answer="The potential market is the people who may be interested in the product, so a business must locate close to them to remain accessible. Raw materials also matter because their proximity affects transport, price and availability, so businesses should locate close to the source, especially for heavy materials like iron.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Discuss how environmental factors and climate conditions impact the location of a business. (6)",
-            marking_points=[
-                "Environmental factors such as depletion of natural resources can affect operations.",
-                "Some areas restrict noisy or polluting machines, affecting location.",
-                "Strict pollution and dumping laws may discourage businesses.",
-                "Agricultural and tourism industries depend on particular climate conditions.",
-            ],
-            sample_answer="Environmental factors such as depletion of natural resources can affect operations, and some areas restrict noisy or polluting machines or have strict pollution and dumping laws that discourage businesses. Climate conditions matter too, since agricultural and tourism industries depend on particular climates, and changes in rainfall or temperature can affect raw materials.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Name SIX factors that impact the location of a business. (6)",
-            marking_points=[
-                "Labour regulations and the labour market.",
-                "Transport and infrastructure.",
-                "Potential markets (customers) and raw materials.",
-                "Environmental factors, climate, government regulations/taxes, crime and competition.",
-            ],
-            sample_answer="Factors that impact business location include labour regulations, the labour market, transport, infrastructure, potential markets, raw materials, environmental factors, climate conditions, government regulations and taxes, crime, competition, and economic and geographical factors.",
-            marks=6,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Explain how government/local regulations and taxes can impact a business location. (4)",
-            marking_points=[
-                "Government and local regulations and taxes differ between areas.",
-                "Tax rebates can reduce the taxes owing and attract businesses to an area.",
-                "High taxes or strict regulations make a location less attractive.",
-                "Regulations affect the legalities, income and expenses of the business.",
-            ],
-            sample_answer="Government and local regulations and taxes differ between areas, so tax rebates can attract businesses by reducing taxes owing, while high taxes or strict regulations make a location less attractive. These regulations affect the legalities, income and expenses of the business.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-        lambda: make_typed(
-            prefix=PREFIX,
-            prompt="Explain how crime and competition can impact a business location. (4)",
-            marking_points=[
-                "High crime areas increase security costs and risk to stock and staff.",
-                "Crime makes a location less desirable for customers and employees.",
-                "Locating near strong competition can reduce market share.",
-                "Businesses must weigh competition against access to the potential market.",
-            ],
-            sample_answer="High crime areas increase security costs and risk to stock and staff, making the location less desirable for customers and employees. Strong competition in an area can reduce market share, so businesses must weigh competition against access to the potential market when choosing a location.",
-            marks=4,
-            visual_aid_key=VAID,
-        ),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _pools(r):
-    return {
-        "concepts": _concepts(r),
-        "discussion": _discussion(r),
-    }
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-generate_business_location = build_generate(_pools)
+def generate(seed: Optional[int] = None, subskill_id: Optional[str] = None, **kwargs: Any) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 10 Business Location Decisions.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        **kwargs: Optional legacy parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    # Legacy subskill parameter forwarding
+    subskill = subskill_id or kwargs.get("subskill")
+    if subskill and subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
+
+
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}. Must be one of {len(ALL_SUBSKILLS)} archetypes.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a question variant for a specific subskill (test suite alias)."""
+    return generate_single_archetype(subskill_id, seed)
+
+
+def generate_batch(subskill_id: str, count: int = 5, start_seed: int = 100) -> List[Dict[str, Any]]:
+    """Generates a batch of distinct variants for a given subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}")
+    return [ARCHETYPE_BUILDERS[subskill_id](start_seed + i) for i in range(count)]
+
+
+def generate_questions(
+    seed: Optional[int] = None,
+    count: int = 1,
+    subskill: Optional[str] = None,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    """Multi-item generator adapter."""
+    if seed is None:
+        seed = random.randint(100, 999_999)
+    rng = random.Random(seed)
+    questions = []
+    for _ in range(count):
+        s = rng.randint(1, 1_000_000)
+        questions.append(generate(seed=s, subskill_id=subskill, **kwargs))
+    return questions
+
+
+# Legacy alias
+generate_business_location = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['40_location_spaza_informal_trading_sites'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_batch = _auto1_wrap_gen(generate_batch)
+generate_business_location = _auto1_wrap_gen(generate_business_location)
+generate_questions = _auto1_wrap_gen(generate_questions)
+generate_single_archetype = _auto1_wrap_gen(generate_single_archetype)
+generate_variant = _auto1_wrap_gen(generate_variant)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_business_location = _auto2_wrap_pedagogy(generate_business_location)
+generate_questions = _auto2_wrap_pedagogy(generate_questions)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

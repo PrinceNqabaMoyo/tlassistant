@@ -22,7 +22,7 @@ def _svg_graph(
     
     svg_parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px;">',
+        f'width="100%" style="background-color:#ffffff; max-width:{width}px;">',
         f'<defs><marker id="ar2" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">'
         f'<path d="M0,0 L0,6 L6,3 z" fill="#1e293b"/></marker></defs>',
         f'<line x1="{origin_x}" y1="{origin_y - h_plot}" x2="{origin_x + w_plot}" y2="{origin_y - h_plot}" stroke="#e2e8f0" stroke-width="1"/>',
@@ -328,8 +328,8 @@ def arch_31_savings_accumulation_linear_graph(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g7_graphs_31",
         "hints": {
             "tier_1": f"Multiply {weekly} by number of weeks and add {initial}.",
-            "tier_2": f"{weekly} * {weeks} + {initial}.",
-            "tier_3": ans
+            "tier_2": 'Recall the governing rule, relationship, or classification for savings accumulation linear graph and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for savings accumulation linear graph, checking units, signs, and Graphs conventions.'
         },
         "misconception_tags": ["omitted_initial_savings_intercept"]
     }
@@ -547,7 +547,7 @@ def arch_36_matching_story_to_correct_graph_option(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Look for upward line -> flat line -> steeper downward line.",
             "tier_2": "Jogging is faster than walking, so return leg is steeper.",
-            "tier_3": "Option B."
+            "tier_3": 'Execute the full calculation or structured reasoning for matching story to correct graph option, checking units, signs, and Graphs conventions.'
         },
         "misconception_tags": ["story_graph_matching_error"]
     }

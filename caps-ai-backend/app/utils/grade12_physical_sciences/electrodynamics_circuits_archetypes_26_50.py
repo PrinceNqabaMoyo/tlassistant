@@ -102,8 +102,8 @@ def build_26_ac_average_power_from_vrms_and_irms(r: random.Random) -> Dict[str, 
     ]
     hints = {
         "tier_1": "Recall: P_ave = V_rms * I_rms.",
-        "tier_2": f"Substitute V_rms = {v_rms} V and I_rms = {_fmt(i_rms)} A.",
-        "tier_3": ans,
+        "tier_2": f"Substitute V_rms = {v_rms} V and I_rms = {_fmt(i_rms)} A into P_ave = V_rms * I_rms.",
+        "tier_3": "Multiply the RMS voltage by the RMS current and state the average power in Watts (W).",
     }
     return _make_q(r, "26_ac_average_power_from_vrms_and_irms", 26, prompt, ans, sol, 3, ["used_peak_instead_of_rms_current"], rubric, hints)
 
@@ -202,8 +202,8 @@ def build_29_ac_peak_power_versus_average_power(r: random.Random) -> Dict[str, A
     ]
     hints = {
         "tier_1": "Peak power is exactly double average power: P_max = 2 * P_ave.",
-        "tier_2": f"P_max = 2 * {p_ave} = {p_max} W.",
-        "tier_3": ans,
+        "tier_2": f"Peak AC power is twice the average power: P_max = 2 * P_ave = 2 * {p_ave} W.",
+        "tier_3": "Double the average power value and express the peak power in Watts (W).",
     }
     return _make_q(r, "29_ac_peak_power_versus_average_power", 29, prompt, ans, sol, 3, ["assumed_average_power_equals_peak_power"], rubric, hints)
 

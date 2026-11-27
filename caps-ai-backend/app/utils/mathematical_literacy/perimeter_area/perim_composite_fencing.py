@@ -58,7 +58,7 @@ def _gen_perim_l_shaped_floor_perimeter(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Notice that the inner cutout sides equal the missing outer length and width.",
         tier_2=f"The total perimeter of this orthogonal L-shape is 2 × ({total_l} + {total_w}).",
-        tier_3=f"2 × {total_l + total_w} = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -107,7 +107,7 @@ def _gen_perim_u_shaped_courtyard_perimeter(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Account for all outer sides plus the inward-facing sidewalls of the cutout.",
         tier_2=f"Sum 2 × ({outer_l} + {outer_w}) + 2 × {indent_w}.",
-        tier_3=f"Total perimeter = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -159,7 +159,7 @@ def _gen_perim_rectangle_with_semicircular_end(r: random.Random) -> Dict[str, An
         explanation=explanation,
         tier_1="Exclude the internal divider line from the perimeter.",
         tier_2=f"Add 2 × {length} + {width} + (3,142 × {radius}).",
-        tier_3=f"Total perimeter = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -209,7 +209,7 @@ def _gen_perim_running_track_two_semicircles(r: random.Random) -> Dict[str, Any]
         explanation=explanation,
         tier_1="The two semicircular ends together equal one complete circle.",
         tier_2=f"Calculate (2 × {straight}) + (3,142 × {diameter}).",
-        tier_3=f"Total distance = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -255,7 +255,7 @@ def _gen_perim_garden_fencing_deducting_gate(r: random.Random) -> Dict[str, Any]
         explanation=explanation,
         tier_1="Find the full perimeter of the rectangle first.",
         tier_2=f"Deduct the gate width {_fmt(gate_w)} m from {full_p} m.",
-        tier_3=f"Fencing = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -301,7 +301,7 @@ def _gen_perim_fencing_multiple_strands_barbed_wire(r: random.Random) -> Dict[st
         explanation=explanation,
         tier_1="Find the perimeter for 1 strand: 2(l + w).",
         tier_2=f"Multiply the perimeter ({perimeter} m) by {strands} strands.",
-        tier_3=f"{perimeter} × {strands} = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -355,7 +355,7 @@ def _gen_perim_fencing_posts_interval_spacing(r: random.Random) -> Dict[str, Any
         explanation=explanation,
         tier_1="For a closed perimeter loop, Number of posts = Perimeter ÷ Spacing.",
         tier_2=f"Calculate {perimeter} m ÷ {spacing} m.",
-        tier_3=f"{perimeter} ÷ {spacing} = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
         diagram_spec=d_spec,
     )
@@ -405,7 +405,7 @@ def _gen_perim_skirting_boards_deducting_doorways(r: random.Random) -> Dict[str,
         explanation=explanation,
         tier_1="Calculate room perimeter 2(l + w).",
         tier_2=f"Deduct {_fmt(doorways * door_w)} m for the door opening(s).",
-        tier_3=f"Skirting = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -462,8 +462,8 @@ def _gen_perim_picture_frame_border_perimeter(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Remember the frame adds border width to BOTH sides: Length + 2(border).",
-        tier_2=f"Outer length = {outer_l} cm, outer width = {outer_w} cm.",
-        tier_3=f"Perimeter = 2 × ({outer_l} + {outer_w}) = {correct_ans}.",
+        tier_2=f"Evaluate Outer length = {outer_l} cm, outer width carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
         diagram_spec=d_spec,
     )

@@ -44,8 +44,8 @@ def gen_subskill_47(r: random.Random) -> Dict[str, Any]:
         f"3. Flow rate = {_fmt(total_drops)} drops ÷ {mins} min = {total_drops / mins:.2f} ≈ {correct_ans}."
     )
     t1 = "Convert infusion hours to minutes (hours × 60). Multiply volume by 20, then divide by minutes."
-    t2 = f"({vol_ml} × 20) ÷ ({hours} × 60) = {total_drops} ÷ {mins}."
-    t3 = f"Drip rate = {correct_ans}."
+    t2 = f"Evaluate ({vol_ml} × 20) ÷ ({hours} × 60) carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -81,8 +81,8 @@ def gen_subskill_48(r: random.Random) -> Dict[str, Any]:
         f"1. Time = Total Volume ÷ Rate = {_fmt(bag_ml)} mL ÷ {_fmt(rate_ml_hr)} mL/h = {correct_ans}."
     )
     t1 = "Divide the total bag volume by the programmed hourly flow rate."
-    t2 = f"{bag_ml} ÷ {rate_ml_hr} = {infusion_hours}."
-    t3 = f"Infusion duration = {correct_ans}."
+    t2 = f"Evaluate {bag_ml} ÷ {rate_ml_hr} carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -120,8 +120,8 @@ def gen_subskill_49(r: random.Random) -> Dict[str, Any]:
         f"2. Amount in 5 mL = {_fmt(conc_per_ml)} mg/mL × 5 mL = {_fmt(conc_per_5ml)} mg in 5 mL."
     )
     t1 = "Divide total powder mg by 100 mL to get mg/mL, then multiply by 5 for a 5 mL spoon."
-    t2 = f"2 500 ÷ 100 = {conc_per_ml} mg/mL. Multiply by 5 = {conc_per_5ml} mg."
-    t3 = f"Concentration: {correct_ans}."
+    t2 = f"Evaluate 2 500 ÷ 100 = {conc_per_ml} mg/mL. Multiply by 5 carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -168,8 +168,8 @@ def gen_subskill_50(r: random.Random) -> Dict[str, Any]:
         f"2. Salt = {num_litres} Litres × 0,5 teaspoons/L = {_fmt(salt_spoons, 1)} teaspoons salt."
     )
     t1 = f"Multiply the 1-Litre quantities (6 sugar, 0,5 salt) by {num_litres}."
-    t2 = f"Sugar = {num_litres} × 6 = {sugar_spoons}. Salt = {num_litres} × 0,5 = {salt_spoons}."
-    t3 = f"Recipe quantities: {correct_ans}."
+    t2 = f"Evaluate Sugar = {num_litres} × 6 = {sugar_spoons}. Salt = {num_litres} × 0,5 carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -224,8 +224,8 @@ def gen_subskill_51(r: random.Random) -> Dict[str, Any]:
         f"{carb_g * 17} + {prot_g * 17} + {fat_g * 38} = {_fmt(total_kj)} kJ."
     )
     t1 = "Multiply carbs and protein by 4, fat by 9, and add for kcal. Use 17 and 38 for kJ."
-    t2 = f"kcal = {carb_g*4} + {prot_g*4} + {fat_g*9} = {total_kcal}. kJ = {carb_g*17} + {prot_g*17} + {fat_g*38} = {total_kj}."
-    t3 = f"Energy = {correct_ans}."
+    t2 = f"Evaluate kcal = {carb_g*4} + {prot_g*4} + {fat_g*9} = {total_kcal}. kJ = {carb_g*17} + {prot_g*17} + {fat_g*38} carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -280,8 +280,8 @@ def gen_subskill_52(r: random.Random) -> Dict[str, Any]:
         f"3. Total payable = {_fmt_curr(subtotal)} + {_fmt_curr(vat)} = {_fmt_curr(total_bill)}."
     )
     t1 = "Sum all 4 line items to find the subtotal, calculate 15% VAT, and add to get the total."
-    t2 = f"Subtotal = {_fmt_curr(subtotal)}. VAT = {_fmt_curr(vat)}. Total = {_fmt_curr(total_bill)}."
-    t3 = f"Invoice total: {correct_ans}."
+    t2 = f"Evaluate Subtotal = {_fmt_curr(subtotal)}. VAT = {_fmt_curr(vat)}. Total carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,

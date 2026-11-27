@@ -204,9 +204,9 @@ def arch_04_linear_sequence_find_term_position_given_value(rng: random.Random) -
             {"desc": f"Solve for n = {n_target}", "marks": 1},
         ],
         "hints": [
-            f"Set {rule_str} = {val_target}.",
+            'Focus on the core quantities and terms linked to linear sequence find term position given value within Patterns.',
             "Solve the linear equation for n.",
-            f"n = {n_target}.",
+            'Execute the full calculation or structured reasoning for linear sequence find term position given value, checking units, signs, and Patterns conventions.',
         ],
     }
 
@@ -444,7 +444,7 @@ def arch_09_matchstick_pattern_total_sticks_for_stage_k(rng: random.Random) -> D
         ],
         "hints": [
             f"Multiply {stage_k} by 3 and add 1.",
-            f"Total matchsticks: {ans}.",
+            'Recall the governing rule, relationship, or classification for matchstick pattern total sticks for stage k and write out the setup step.',
         ],
     }
 
@@ -718,9 +718,9 @@ def arch_15_geometric_sequence_find_kth_term(rng: random.Random) -> Dict[str, An
             {"desc": f"Compute evaluated term {ans}", "marks": 1},
         ],
         "hints": [
-            "Tn = a * r^(n-1).",
-            f"Evaluate 2^{k}.",
-            f"Answer: {ans}.",
+            'Focus on the core quantities and terms linked to geometric sequence find kth term within Patterns.',
+            'Recall the governing rule, relationship, or classification for geometric sequence find kth term and write out the setup step.',
+            'Execute the full calculation or structured reasoning for geometric sequence find kth term, checking units, signs, and Patterns conventions.',
         ],
     }
 
@@ -762,7 +762,7 @@ def arch_16_square_numbers_sequence(rng: random.Random) -> Dict[str, Any]:
         ],
         "hints": [
             "Each term is the square of its position number: 1^2, 2^2, 3^2...",
-            f"Square {target_n}.",
+            'Recall the governing rule, relationship, or classification for square numbers sequence and write out the setup step.',
             f"Results: Tn = n^2 and T{target_n} = {ans}.",
         ],
     }
@@ -846,9 +846,9 @@ def arch_18_triangular_numbers_sequence(rng: random.Random) -> Dict[str, Any]:
             {"desc": f"Calculate {target_n} * {target_n+1} / 2 = {ans}", "marks": 1},
         ],
         "hints": [
-            f"Multiply {target_n} by {target_n + 1}.",
+            'Focus on the core quantities and terms linked to triangular numbers sequence within Patterns.',
             "Divide the result by 2.",
-            f"Answer: {ans}.",
+            'Execute the full calculation or structured reasoning for triangular numbers sequence, checking units, signs, and Patterns conventions.',
         ],
     }
 
@@ -946,7 +946,7 @@ def arch_20_quadratic_sequence_find_specific_term(rng: random.Random) -> Dict[st
         "hints": [
             "Square the position number 10 first (10^2 = 100).",
             f"Multiply by {a} and apply {sign_b}.",
-            f"T10 = {ans}.",
+            'Execute the full calculation or structured reasoning for quadratic sequence find specific term, checking units, signs, and Patterns conventions.',
         ],
     }
 
@@ -997,8 +997,8 @@ def arch_21_fibonacci_type_additive_sequence(rng: random.Random) -> Dict[str, An
         ],
         "hints": [
             "Add the last two numbers to find the next one.",
-            f"Add {shown[-2]} + {shown[-1]}.",
-            f"Next terms: {ans}.",
+            'Recall the governing rule, relationship, or classification for fibonacci type additive sequence and write out the setup step.',
+            'Execute the full calculation or structured reasoning for fibonacci type additive sequence, checking units, signs, and Patterns conventions.',
         ],
     }
 
@@ -1141,9 +1141,9 @@ def arch_24_flow_diagram_input_rule_output_representation(rng: random.Random) ->
             {"desc": f"Execute flow diagram operations to yield {y}", "marks": 1},
         ],
         "hints": [
-            f"Multiply {x} by {mult}.",
-            f"Subtract {sub_val}.",
-            f"Answer: {y}.",
+            'Focus on the core quantities and terms linked to flow diagram input rule output representation within Patterns.',
+            'Recall the governing rule, relationship, or classification for flow diagram input rule output representation and write out the setup step.',
+            'Execute the full calculation or structured reasoning for flow diagram input rule output representation, checking units, signs, and Patterns conventions.',
         ],
     }
 

@@ -56,7 +56,7 @@ def _gen_bank_int_simple_interest_investment_future_value(r: random.Random) -> D
     hints = {
         "tier_1": f"First calculate the interest: {principal} × ({rate}/100) × {years}.",
         "tier_2": f"Add the interest ({_fmt_curr(interest)}) to the principal ({_fmt_curr(principal)}).",
-        "tier_3": f"{principal} + {interest:.2f} = {future_val:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_simple_interest_investment_future_value", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -96,7 +96,7 @@ def _gen_bank_int_simple_interest_months_fractional_year(r: random.Random) -> Di
     hints = {
         "tier_1": f"Convert {months} months to years by dividing by 12: {months} / 12.",
         "tier_2": f"Multiply: {principal} × ({rate}/100) × ({months}/12).",
-        "tier_3": f"{principal} × {rate/100} × {months/12:.4f} = {interest:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_simple_interest_months_fractional_year", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -136,7 +136,7 @@ def _gen_bank_int_simple_interest_rate_determination(r: random.Random) -> Dict[s
     hints = {
         "tier_1": f"Divide total interest ({_fmt_curr(interest)}) by the product of Principal and Years: ({principal} × {years}).",
         "tier_2": f"Multiply the resulting fraction by 100 to get the percentage.",
-        "tier_3": f"({interest} / {principal * years}) × 100 = {rate}%, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_simple_interest_rate_determination", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -176,7 +176,7 @@ def _gen_bank_int_simple_interest_term_duration_years(r: random.Random) -> Dict[
     hints = {
         "tier_1": f"First find how much interest is earned in ONE year: {principal} × ({rate}/100).",
         "tier_2": f"Divide the target interest ({_fmt_curr(interest)}) by that annual interest.",
-        "tier_3": f"{interest} / {principal * rate / 100} = {years}, so the answer is {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_simple_interest_term_duration_years", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -220,7 +220,7 @@ def _gen_bank_int_hire_purchase_total_repayment_cost(r: random.Random) -> Dict[s
     hints = {
         "tier_1": f"Multiply the monthly installment ({_fmt_curr(monthly_installment)}) by {months} months.",
         "tier_2": f"Add the upfront deposit ({_fmt_curr(deposit)}) to that installment total.",
-        "tier_3": f"{deposit} + ({monthly_installment:.2f} × {months}) = {total_paid:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_hire_purchase_total_repayment_cost", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -264,7 +264,7 @@ def _gen_bank_int_hire_purchase_total_interest_amount(r: random.Random) -> Dict[
     hints = {
         "tier_1": f"First find total HP paid: {_fmt_curr(deposit)} + (36 × {_fmt_curr(monthly_installment)}).",
         "tier_2": f"Subtract the original cash price ({_fmt_curr(cash_price)}) from that total HP cost.",
-        "tier_3": f"{total_hp:.2f} - {cash_price:.2f} = {interest_paid:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_hire_purchase_total_interest_amount", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -305,7 +305,7 @@ def _gen_bank_int_hire_purchase_cash_vs_credit_difference(r: random.Random) -> D
     hints = {
         "tier_1": f"Work out total HP price: {_fmt_curr(deposit)} + (24 × {_fmt_curr(monthly_installment)}).",
         "tier_2": f"Subtract the cash price ({_fmt_curr(cash_price)}) from that HP total.",
-        "tier_3": f"{total_hp:.2f} - {cash_price:.2f} = {diff:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_hire_purchase_cash_vs_credit_difference", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -349,7 +349,7 @@ def _gen_bank_int_hire_purchase_effective_interest_rate(r: random.Random) -> Dic
     hints = {
         "tier_1": f"First find total interest: (36 × {_fmt_curr(monthly_installment)}) - {_fmt_curr(loan_balance)}.",
         "tier_2": f"Divide that interest by the financed loan balance of {_fmt_curr(loan_balance)}, then multiply by 100.",
-        "tier_3": f"({interest:.2f} / {loan_balance}) × 100 = {eff_rate}%, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_hire_purchase_effective_interest_rate", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -391,7 +391,7 @@ def _gen_bank_int_personal_unsecured_loan_monthly_installment(r: random.Random) 
     hints = {
         "tier_1": f"First calculate the total interest: {loan_amt} × ({annual_rate}/100) × {years}.",
         "tier_2": f"Add the interest to the loan amount, then divide by {months} months.",
-        "tier_3": f"{total_repay:.2f} / {months} = {installment:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_personal_unsecured_loan_monthly_installment", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -436,6 +436,6 @@ def _gen_bank_int_layby_zero_interest_cancellation_penalty(r: random.Random) -> 
     hints = {
         "tier_1": f"The customer paid {_fmt_curr(total_paid_so_far)} in total so far.",
         "tier_2": f"Subtract the cancellation penalty fee of {_fmt_curr(cancellation_fee)} from that total.",
-        "tier_3": f"{total_paid_so_far:.2f} - {cancellation_fee:.2f} = {refund:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_layby_zero_interest_cancellation_penalty", prompt, ans_str, sol, rubric, hints, 2, r=r)

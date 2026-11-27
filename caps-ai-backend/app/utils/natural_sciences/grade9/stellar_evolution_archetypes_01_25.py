@@ -47,7 +47,7 @@ def arch_01_stellar_nebulae_composition_hydrogen_helium(rng: random.Random) -> D
         "hints": {
             "tier_1": "What are the two lightest, most abundant elements in the universe?",
             "tier_2": "The simplest element with one proton, plus the second simplest noble gas.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for stellar nebulae composition hydrogen helium, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["nebula_chemical_composition"]
     }
@@ -93,7 +93,7 @@ def arch_02_gravitational_contraction_and_fragmentation(rng: random.Random) -> D
         "hints": {
             "tier_1": "Which universal attractive force pulls masses together in space?",
             "tier_2": "Gravity contracts the cloud, compressing atoms together and raising temperatures.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for gravitational contraction and fragmentation, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["gravitational_collapse_energy_conversion"]
     }
@@ -135,7 +135,7 @@ def arch_03_protostar_formation_and_accretion_disk(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "What is the baby star called at the center, and what surrounds it?",
             "tier_2": "Protostar in the center, and an accretion disk forming planets.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for protostar formation and accretion disk, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["protostar_accretion_disk_structure"]
     }
@@ -176,8 +176,8 @@ def arch_04_core_temperature_ignition_threshold(rng: random.Random) -> Dict[str,
         "marks": 2,
         "hints": {
             "tier_1": "Does nuclear fusion require thousands or millions of degrees?",
-            "tier_2": "The core must reach at least 10 to 15 million degrees Celsius.",
-            "tier_3": f"Select: {correct}"
+            "tier_2": 'Recall the governing rule, relationship, or classification for core temperature ignition threshold and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for core temperature ignition threshold, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["thermonuclear_fusion_ignition_temperature"]
     }
@@ -219,7 +219,7 @@ def arch_05_thermonuclear_fusion_hydrogen_to_helium(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "What element comes right after hydrogen on the periodic table?",
             "tier_2": "Hydrogen fuses into Helium, converting mass deficit into energy.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for thermonuclear fusion hydrogen to helium, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["nuclear_fusion_vs_fission_and_products"]
     }
@@ -262,7 +262,7 @@ def arch_06_hydrostatic_equilibrium_outward_radiation_inward_gravity(rng: random
         "hints": {
             "tier_1": "What pulls inward and what pushes outward in a star?",
             "tier_2": "Inward gravity equals outward radiation pressure from fusion.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hydrostatic equilibrium outward radiation inward gravity, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["hydrostatic_equilibrium_stellar_stability"]
     }
@@ -304,7 +304,7 @@ def arch_07_main_sequence_definition_and_stability(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "What primary nuclear fuel powers stars during their longest life stage?",
             "tier_2": "Hydrogen fusing into helium in the core.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for main sequence definition and stability, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["main_sequence_core_fusion_definition"]
     }
@@ -345,7 +345,7 @@ def arch_08_star_mass_and_lifespan_inverse_relationship(rng: random.Random) -> D
         "hints": {
             "tier_1": "Does a bigger star burn fuel faster or slower?",
             "tier_2": "Much higher core temperature forces massive stars to consume fuel exponentially faster.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for star mass and lifespan inverse relationship, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["star_mass_lifespan_inverse_relationship"]
     }
@@ -388,7 +388,7 @@ def arch_09_sun_as_main_sequence_yellow_dwarf(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "How long does a Sun-like star last, and how old is our Sun?",
             "tier_2": "Total ~10 billion years, and it is roughly halfway through.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sun as main sequence yellow dwarf, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["sun_lifespan_and_current_age"]
     }
@@ -430,7 +430,7 @@ def arch_10_star_color_and_surface_temperature_law(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Think of a gas flame: is the blue part or the red part hotter?",
             "tier_2": "Blue is hottest (>10 000 K), yellow is medium (~6 000 K), red is coolest (~3 000 K).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for star color and surface temperature law, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["star_color_temperature_inversion_misconception"]
     }
@@ -471,7 +471,7 @@ def arch_11_rigel_vs_betelgeuse_color_comparison(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Recall which Orion star is blue and which is red.",
             "tier_2": "Rigel = blue (hot >11 000 K); Betelgeuse = red (cool ~3 500 K).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for rigel vs betelgeuse color comparison, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["orion_stars_rigel_betelgeuse_temperature"]
     }
@@ -514,7 +514,7 @@ def arch_12_light_year_definition_and_astronomical_distance(rng: random.Random) 
         "hints": {
             "tier_1": "Is a light year a measure of time or a measure of distance?",
             "tier_2": "It is a distance: the distance light travels in one year (~9.5 trillion km).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for light year definition and astronomical distance, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["light_year_time_vs_distance_confusion"]
     }
@@ -556,7 +556,7 @@ def arch_13_light_speed_and_lookback_time_concept(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Does light travel instantaneously across space?",
             "tier_2": "Because light takes time to travel, seeing a star 500 ly away means seeing it 500 years ago.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for light speed and lookback time concept, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["lookback_time_finite_speed_of_light"]
     }
@@ -596,8 +596,8 @@ def arch_14_proxima_centauri_distance_calculation(rng: random.Random) -> Dict[st
         "marks": 2,
         "hints": {
             "tier_1": "How long does light take to travel 1 light year?",
-            "tier_2": "1 light year takes 1 year; therefore 4.24 light years takes 4.24 years.",
-            "tier_3": f"Select: {correct}"
+            "tier_2": 'Recall the governing rule, relationship, or classification for proxima centauri distance calculation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for proxima centauri distance calculation, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["astronomical_distance_time_conversion"]
     }
@@ -611,9 +611,9 @@ def arch_15_stellar_winds_and_protoplanetary_disk_clearing(rng: random.Random) -
     correct = "It sweeps and blows away the remaining unaccreted gas and light dust particles out of the stellar system, halting further planetary growth and leaving the newly formed planets orbiting the clear star."
     options = [
         correct,
-        "It pulls all planets directly into the star's core to be incinerated.",
-        "It turns all gas into solid iron armor plating around the star.",
-        "It causes the star to instantly cool down and freeze into solid ice."
+        "It pulls all newly formed rocky planets directly into the star's core to be incinerated.",
+        "It compresses all nebular gas into solid iron armor plating around the young star.",
+        "It causes the newly ignited star to instantly cool down and freeze into solid ice."
     ]
     rng.shuffle(options)
     sol = (
@@ -638,7 +638,7 @@ def arch_15_stellar_winds_and_protoplanetary_disk_clearing(rng: random.Random) -
         "hints": {
             "tier_1": "What does a strong wind do to loose dust and gas?",
             "tier_2": "It blows the residual light gas and dust away from the new planets.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for stellar winds and protoplanetary disk clearing, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["stellar_wind_protoplanetary_clearing"]
     }
@@ -652,9 +652,9 @@ def arch_16_orion_nebula_southern_sky_observation(rng: random.Random) -> Dict[st
     correct = "Within Orion's 'sword' (which appears above the three belt stars in the Southern Hemisphere), visible as a fuzzy, faint jewel-like patch to the naked eye."
     options = [
         correct,
-        "Directly inside the center of our Moon's craters.",
-        "At the exact position of the South Celestial Pole.",
-        "In the belt itself, replacing the central star Alnilam."
+        "Directly inside the sunlit craters on the surface of Earth's Moon.",
+        "At the exact celestial coordinates of the South Celestial Pole.",
+        "In Orion's three-star belt itself, replacing the central star Alnilam."
     ]
     rng.shuffle(options)
     sol = (
@@ -679,7 +679,7 @@ def arch_16_orion_nebula_southern_sky_observation(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Is the nebula in Orion's belt, sword, or shield?",
             "tier_2": "In Orion's sword, which lies above the belt when viewed from South Africa.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for orion nebula southern sky observation, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["southern_hemisphere_constellation_orientation"]
     }
@@ -720,7 +720,7 @@ def arch_17_pillars_of_creation_stellar_nursery(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "What are nebulae made of and what gets born there?",
             "tier_2": "Hydrogen gas and dust columns where new stars are born.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for pillars of creation stellar nursery, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["stellar_nursery_pillars_of_creation"]
     }
@@ -734,9 +734,9 @@ def arch_18_corona_australis_star_forming_region(rng: random.Random) -> Dict[str
     correct = "It is one of the closest active star-forming regions to Earth (approx. 430 light years away), enabling high-resolution telescope observations of young protostars and protoplanetary disks."
     options = [
         correct,
-        "It contains the only black hole located inside our solar system.",
-        "It is a region where stars are made entirely of liquid mercury.",
-        "It is the exact location where our Sun was born 100 years ago."
+        "It contains the only supermassive black hole located inside our solar system.",
+        "It is a molecular cloud region where stars are composed entirely of liquid mercury.",
+        "It is the exact orbital location where our Sun was born 100 years ago."
     ]
     rng.shuffle(options)
     sol = (
@@ -761,7 +761,7 @@ def arch_18_corona_australis_star_forming_region(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Why is a nearby star nursery useful to astronomers with telescopes?",
             "tier_2": "Because it is close to Earth, allowing detailed study of young protostars.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for corona australis star forming region, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["corona_australis_stellar_nursery"]
     }
@@ -802,7 +802,7 @@ def arch_19_low_mass_star_hydrogen_exhaustion_core_contraction(rng: random.Rando
         "hints": {
             "tier_1": "If outward pressure stops, what does inward gravity do to the core?",
             "tier_2": "Gravity causes the core to contract and heat up.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for low mass star hydrogen exhaustion core contraction, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["core_hydrogen_exhaustion_contraction"]
     }
@@ -843,7 +843,7 @@ def arch_20_red_giant_expansion_and_cooling(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": "Why is it called a 'Giant' and why is it 'Red'?",
             "tier_2": "Giant because it expands hugely; Red because its surface cools down.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for red giant expansion and cooling, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["red_giant_expansion_and_cooling"]
     }
@@ -884,7 +884,7 @@ def arch_21_helium_fusion_triple_alpha_process(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "What do helium atoms fuse into inside a red giant core?",
             "tier_2": "Three helium nuclei fuse into a Carbon nucleus.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for helium fusion triple alpha process, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["helium_fusion_carbon_synthesis"]
     }
@@ -925,7 +925,7 @@ def arch_22_planetary_nebula_outer_envelope_ejection(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Does a planetary nebula involve planets, or dying star gases?",
             "tier_2": "It is an ejected glowing envelope of gas from a dying red giant.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for planetary nebula outer envelope ejection, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["planetary_nebula_misleading_name"]
     }
@@ -966,7 +966,7 @@ def arch_23_white_dwarf_dense_carbon_oxygen_core(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "What is the small hot white core left behind after a red giant sheds its gas?",
             "tier_2": "A white dwarf, which has no fusion and only radiates leftover heat.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for white dwarf dense carbon oxygen core, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["white_dwarf_residual_cooling"]
     }
@@ -1007,7 +1007,7 @@ def arch_24_white_dwarf_density_and_size_comparison(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "How big is a white dwarf (Earth-sized or Sun-sized) and how heavy is it?",
             "tier_2": "Earth-sized in volume, Sun-sized in mass; extraordinarily dense.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for white dwarf density and size comparison, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["white_dwarf_extreme_density"]
     }
@@ -1021,9 +1021,9 @@ def arch_25_black_dwarf_ultimate_cooling_endpoint(rng: random.Random) -> Dict[st
     correct = "A **black dwarf**; however, none currently exist in our universe because the universe (13.8 billion years old) is far too young for any white dwarf to have cooled completely."
     options = [
         correct,
-        "A red supergiant that reignites into a new sun.",
-        "A bright pulsar emitting visible green radio pulses.",
-        "A quasar shining brighter than a trillion stars."
+        "A luminous red supergiant star that spontaneously reignites into a new main-sequence sun.",
+        "A rapidly spinning bright pulsar emitting visible green radio waves into space.",
+        "A distant active quasar shining brighter than a trillion main-sequence stars."
     ]
     rng.shuffle(options)
     sol = (
@@ -1048,7 +1048,7 @@ def arch_25_black_dwarf_ultimate_cooling_endpoint(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "What happens when a white object stops glowing and turns cold and dark?",
             "tier_2": "It becomes a black dwarf (though none exist yet because the universe is too young).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for black dwarf ultimate cooling endpoint, checking units, signs, and Stellar Evolution conventions.'
         },
         "misconception_tags": ["black_dwarf_theoretical_endpoint"]
     }

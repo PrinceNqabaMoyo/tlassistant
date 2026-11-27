@@ -47,7 +47,7 @@ def _b26_doc_stationery_purchase_analysis(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Cash paid out for consumable stationery -> CPJ.",
             "tier_2": "Cash Invoice / EFT -> CPJ -> Dr Stationery, Cr Bank.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["records_stationery_in_crj_or_as_equipment"],
         question_family_id="doc_analysis_stationery",
@@ -80,7 +80,7 @@ def _b27_doc_capital_contribution_analysis(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Cash enters Bank and Capital increases Owner's Equity.",
             "tier_2": "Duplicate Receipt / Deposit Slip -> CRJ -> +A, +OE.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["confuses_capital_source_document"],
         question_family_id="doc_analysis_capital",
@@ -113,7 +113,7 @@ def _b28_doc_telephone_payment_analysis(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Telephone is an Operating Expense paid out of Bank.",
             "tier_2": "EFT Proof / Bank Statement -> CPJ -> -A, -OE.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["records_telephone_as_liability_increase"],
         question_family_id="doc_analysis_telephone",
@@ -146,7 +146,7 @@ def _b29_doc_land_buildings_purchase_analysis(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Land & Buildings is a Fixed Asset, NOT an Operating Expense.",
             "tier_2": "EFT / Transfer Deed -> CPJ -> +A (Property) and -A (Bank).",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["treats_property_purchase_as_expense"],
         question_family_id="doc_analysis_land_buildings",
@@ -179,7 +179,7 @@ def _b30_doc_current_income_crr_analysis(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Service cash takings go into CRJ using the till tape / receipt book copy.",
             "tier_2": "CRR / Duplicate Receipt -> CRJ -> +A (Bank), +OE (Current Income).",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["confuses_crr_and_cash_invoice"],
         question_family_id="doc_analysis_current_income",
@@ -213,7 +213,7 @@ def _b31_doc_consumable_goods_purchase(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Items used up quickly in daily services are Consumable Expenses paid out via CPJ.",
             "tier_2": "Cash Invoice / EFT -> CPJ -> Dr Consumable Goods.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["classifies_consumable_goods_as_fixed_asset"],
         question_family_id="doc_analysis_consumables",
@@ -247,7 +247,7 @@ def _b32_doc_rent_income_duplicate_receipt(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Who gets the Original Receipt vs Duplicate Receipt when money is received?",
             "tier_2": "Business keeps Duplicate Receipt -> CRJ -> +A (Bank), +OE (Rent Income).",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["confuses_rent_income_with_rent_expense"],
         question_family_id="doc_analysis_rent_income",
@@ -280,7 +280,7 @@ def _b33_doc_cash_float_withdrawal(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Notice Cash Float is still cash owned by the business inside the shop till!",
             "tier_2": "Bank leaves the bank account (CPJ, -A) into Cash Float (+A) -> Net 0 Assets.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["treats_cash_float_as_expense_or_drawings"],
         question_family_id="doc_analysis_cash_float",
@@ -313,7 +313,7 @@ def _b34_doc_owner_drawings_cash_slip(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Personal purchases using business bank funds are Drawings, not Equipment.",
             "tier_2": "EFT / Withdrawal slip -> CPJ -> -A (Bank), -OE (Drawings).",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["classifies_personal_furniture_as_business_equipment"],
         question_family_id="doc_analysis_drawings",
@@ -346,7 +346,7 @@ def _b35_doc_water_electricity_municipal(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Municipal utilities are Operating Expenses paid out of Bank.",
             "tier_2": "EFT Proof -> CPJ -> Dr Water & Electricity, Cr Bank.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["reverses_utility_expense_dr_cr"],
         question_family_id="doc_analysis_utilities",
@@ -448,7 +448,7 @@ def _b37_equation_with_source_doc_table_2(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Income (Rent Income) increases both A and OE; Expenses and Drawings decrease both A and OE.",
             "tier_2": "Verify CRJ rows carry '+' and CPJ expense/drawings rows carry '-'.",
-            "tier_3": f"Rent Income (+{fmt_r(rent)}) is CRJ; Consumables, Drawings, Utilities are CPJ (-).",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["gives_positive_sign_to_expense_or_drawings"],
         question_family_id="doc_eq_table_2",
@@ -490,8 +490,8 @@ def _b38_visual_bank_reconcile_deposit_discrepancy(rng: random.Random) -> Dict[s
         steps=steps,
         hints={
             "tier_1": "Subtract actual cash deposited from total cash recorded on the CRR.",
-            "tier_2": f"{fmt_r(crr_tot)} - {fmt_r(banked)}.",
-            "tier_3": f"Cash shortfall = {ans}.",
+            "tier_2": f"Compute {fmt_r(crr_tot)} - {fmt_r(banked)} carefully and verify the Rand or unit value.",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["misses_deposit_discrepancy_audit"],
         question_family_id="visual_deposit_audit",
@@ -547,7 +547,7 @@ def _b39_visual_cheque_error_identification(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Check every mandatory field on the cheque carefully: words, figures, and signature.",
             "tier_2": "A valid cheque requires matching words and figures AND the drawer's signature.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["misses_invalid_cheque_defects"],
         question_family_id="visual_cheque_defect",
@@ -582,7 +582,7 @@ def _b40_sequential_doc_numbering_fraud_check(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Why are receipt books pre-numbered in strict sequence?",
             "tier_2": "Mention cash theft/skimming risk AND leaving spoilt receipts stamped 'CANCELLED' inside the book.",
-            "tier_3": sample,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["thinks_spoilt_receipts_should_be_thrown_away"],
         question_family_id="sequential_numbering_rubric",
@@ -617,7 +617,7 @@ def _b41_cash_vs_credit_source_doc_contrast(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Match immediate payment vs 30-day credit payment to invoice type.",
             "tier_2": "Credit purchases use an Original Credit Invoice; immediate cash/EFT uses a Cash Invoice / EFT Proof.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["confuses_cash_invoice_and_credit_invoice"],
         question_family_id="cash_vs_credit_doc",
@@ -648,7 +648,7 @@ def _b42_source_doc_retention_five_year_rule(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Think about tax inspections and resolving future disputes.",
             "tier_2": "Include SARS 5-year audit retention law and settling payment/warranty disputes.",
-            "tier_3": sample,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["discards_old_source_documents_prematurely"],
         question_family_id="retention_5_year_rule",
@@ -682,8 +682,8 @@ def _b43_till_roll_vs_bank_deposit_verification(rng: random.Random) -> Dict[str,
         steps=steps,
         hints={
             "tier_1": "Subtract the authorised Petty Cash replenishment from the day's CRR total.",
-            "tier_2": f"{fmt_r(crr)} - {fmt_r(petty_topup)}.",
-            "tier_3": f"Deposit Slip amount = {ans}.",
+            "tier_2": f"Compute {fmt_r(crr)} - {fmt_r(petty_topup)} carefully and verify the Rand or unit value.",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["adds_petty_cash_to_bank_deposit"],
         question_family_id="crr_deposit_verification",
@@ -717,7 +717,7 @@ def _b44_identify_wrong_source_doc_error(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Did any money, goods, or debt actually change hands on a Price Quotation?",
             "tier_2": "Quotations are pre-transaction offers, not valid proof of payment or purchase.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["treats_quotation_as_valid_source_document"],
         question_family_id="invalid_source_doc_error",
@@ -803,7 +803,7 @@ def _b46_scenario_multi_doc_crj_total(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Filter ONLY documents showing money coming INTO the business.",
             "tier_2": "Add Duplicate Receipt + CRR only (leave out Cash Invoice and Wages EFT).",
-            "tier_3": f"Total CRJ Receipts = {ans}.",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["includes_cpj_payments_in_crj_total"],
         question_family_id="multi_doc_crj_total",
@@ -842,7 +842,7 @@ def _b47_scenario_multi_doc_cpj_total(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Remember Bank Charges on a Bank Statement count as a CPJ cash outflow.",
             "tier_2": "Sum Cash Invoice + EFT Proof + Bank Charges (ignore CRR).",
-            "tier_3": f"Total CPJ Payments = {ans}.",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["omits_bank_charges_or_includes_crr_in_cpj"],
         question_family_id="multi_doc_cpj_total",
@@ -875,7 +875,7 @@ def _b48_digital_vs_paper_source_docs_modern(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Consider speed, backups against fire/loss, and online security against EFT scams.",
             "tier_2": "Give two practical efficiency/audit benefits plus one cybersecurity/verification safeguard.",
-            "tier_3": sample,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["assumes_digital_docs_need_no_backup_or_control"],
         question_family_id="digital_source_docs_rubric",
@@ -910,7 +910,7 @@ def _b49_case_study_missing_source_docs_audit(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Examine what happens to Profit accuracy, theft detection, and SARS tax deductions.",
             "tier_2": "Cover book accuracy, fraud risk, and disallowed tax deductions.",
-            "tier_3": sample,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["underestimates_consequences_of_missing_receipts"],
         question_family_id="missing_docs_case_study",
@@ -961,8 +961,8 @@ def _b50_comprehensive_source_doc_capstone(rng: random.Random) -> Dict[str, Any]
         marking_points=pts,
         hints={
             "tier_1": "Sort inflows (CRJ) vs outflows (CPJ), compute (Inflows - Outflows), and state Original vs Duplicate.",
-            "tier_2": f"Inflows = {fmt_r(cap_in + crr_in)}; Outflows = {fmt_r(eft_out + chg_out)}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Inflows carefully and verify the Rand amount.",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["misroutes_source_docs_or_miscalculates_net_bank"],
         question_family_id="source_doc_capstone",

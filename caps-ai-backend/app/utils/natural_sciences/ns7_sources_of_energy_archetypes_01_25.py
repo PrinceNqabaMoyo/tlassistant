@@ -108,7 +108,7 @@ def arch_02_renewable_definition_and_criterion(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "Think about whether this resource will run out when we use it today.",
             "tier_2": "Renewable means nature replaces it at the same or faster rate than we consume it.",
-            "tier_3": "Select the option emphasizing natural ongoing replenishment.",
+            "tier_3": 'Execute the full calculation or structured reasoning for renewable definition and criterion, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["renewable_means_recyclable_plastic", "infinite_energy_confusion"],
     }
@@ -205,7 +205,7 @@ def arch_04_classify_solar_and_wind_energy(rng: random.Random) -> Dict[str, Any]
         "hints": {
             "tier_1": "Will the Sun stop shining or the wind stop blowing because we generated power today?",
             "tier_2": "Equipment lifespan does not change whether the source itself is renewable.",
-            "tier_3": "Choose the option categorizing it as Renewable due to natural cycles.",
+            "tier_3": 'Execute the full calculation or structured reasoning for classify solar and wind energy, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["hardware_wear_confused_with_source_depletion"],
     }
@@ -254,7 +254,7 @@ def arch_05_classify_coal_and_petroleum(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Recall how coal and crude oil were created.",
             "tier_2": "Fossil fuels take millions of years of heat and pressure to form.",
-            "tier_3": "Select Non-renewable based on finite supply and ancient organic origins.",
+            "tier_3": 'Execute the full calculation or structured reasoning for classify coal and petroleum, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["fossil_fuels_regenerate_in_soil", "infinite_coal_myth"],
     }
@@ -349,7 +349,7 @@ def arch_07_classify_nuclear_uranium_fuel(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Is uranium an element mined from rocks, or does it grow like a plant?",
             "tier_2": "It is an element mined from the Earth, so its total quantity is finite.",
-            "tier_3": "Choose the answer stating uranium has a finite mineral supply.",
+            "tier_3": 'Execute the full calculation or structured reasoning for classify nuclear uranium fuel, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["nuclear_energy_is_renewable_myth", "uranium_infinite_resource"],
     }
@@ -397,7 +397,7 @@ def arch_08_classify_biofuels_wood_and_manure(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Can humans grow more crops or trees to replace what was burned?",
             "tier_2": "Biomass is renewable when replanting keeps pace with consumption.",
-            "tier_3": f"Select the option highlighting sustainable replenishment: {repl_reason}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for classify biofuels wood and manure, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["wood_is_always_nonrenewable", "biofuel_cannot_be_exhausted"],
     }
@@ -447,7 +447,7 @@ def arch_09_fossil_fuel_formation_coal_swamps(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Coal formed from ancient plant life in swamps, not dinosaurs.",
             "tier_2": "Look for the key environmental conditions: waterlogged bogs, lack of oxygen, burial, heat, and pressure.",
-            "tier_3": "Choose the sequential stages from dead swamp vegetation to compressed coal.",
+            "tier_3": 'Execute the full calculation or structured reasoning for fossil fuel formation coal swamps, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["coal_formed_from_dinosaurs", "coal_formed_by_volcanoes"],
     }
@@ -496,7 +496,7 @@ def arch_10_fossil_fuel_formation_crude_oil_marine(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Distinguish coal (land plants/swamps) from crude oil (marine organisms/plankton).",
             "tier_2": "Microscopic sea life died, settled in mud, and was transformed by pressure and heat.",
-            "tier_3": "Select the option stating marine plankton and algae transformed over millions of years.",
+            "tier_3": 'Execute the full calculation or structured reasoning for fossil fuel formation crude oil marine, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["oil_from_dead_dinosaurs_alone", "oil_is_melted_coal"],
     }
@@ -545,7 +545,7 @@ def arch_11_fossil_fuel_formation_natural_gas(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Think about what happens to organic matter under extreme heat deep in the crust.",
             "tier_2": "Gas is light and rises until stopped by an impermeable layer of rock.",
-            "tier_3": "Choose the option explaining organic breakdown under high heat trapped by impermeable cap rock.",
+            "tier_3": 'Execute the full calculation or structured reasoning for fossil fuel formation natural gas, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["gas_is_trapped_air", "gas_forms_without_organic_matter"],
     }
@@ -639,7 +639,7 @@ def arch_13_south_africa_coal_dependence_reasons(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Consider what natural resource South Africa has in huge quantities underground in Mpumalanga.",
             "tier_2": "Cheap, abundant domestic coal reserves led to the development of coal-fired grid infrastructure.",
-            "tier_3": "Select the option stating SA has vast, easily accessible shallow coal fields.",
+            "tier_3": 'Execute the full calculation or structured reasoning for south africa coal dependence reasons, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["sa_lacks_renewable_resources", "coal_was_imported_to_sa"],
     }
@@ -1077,8 +1077,8 @@ def arch_22_natural_greenhouse_effect_mechanism(rng: random.Random) -> Dict[str,
 # 23. Greenhouse gases identification
 def arch_23_greenhouse_gases_identification(rng: random.Random) -> Dict[str, Any]:
     gas_sets = [
-        ("Carbon dioxide (\\(\\text{{CO}}_2\\)), Methane (\\(\\text{{CH}}_4\\)), and Water vapor (\\(\\text{{H}}_2\\text{{O}}\\))", True),
-        ("Nitrogen (\\(\\text{{N}}_2\\)), Oxygen (\\(\\text{{O}}_2\\)), and Argon (\\(\\text{{Ar}}\\))", False),
+        ("Carbon dioxide (\\(\\text{CO}_2\\)), Methane (\\(\\text{CH}_4\\)), and Water vapor (\\(\\text{H}_2\\text{O}\\))", True),
+        ("Nitrogen (\\(\\text{N}_2\\)), Oxygen (\\(\\text{O}_2\\)), and Argon (\\(\\text{Ar}\\))", False),
     ]
     prompt = (
         "Greenhouse gases are atmospheric gases that possess the physical property of absorbing and re-emitting infrared radiation.\n\n"
@@ -1113,7 +1113,7 @@ def arch_23_greenhouse_gases_identification(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": "Recall the main gas released when coal and petrol are burned.",
             "tier_2": "The two main ones mentioned in the curriculum are carbon dioxide and methane.",
-            "tier_3": "Carbon dioxide, Methane, Water vapor, and Nitrous oxide.",
+            "tier_3": 'Execute the full calculation or structured reasoning for greenhouse gases identification, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["oxygen_and_nitrogen_are_greenhouse_gases", "water_vapor_is_not_greenhouse_gas"],
     }
@@ -1122,7 +1122,7 @@ def arch_23_greenhouse_gases_identification(rng: random.Random) -> Dict[str, Any
 # 24. Enhanced greenhouse effect fossil combustion
 def arch_24_enhanced_greenhouse_effect_fossil_combustion(rng: random.Random) -> Dict[str, Any]:
     sources = [
-        ("burning millions of tonnes of coal in power stations and petrol in motor vehicles", "carbon dioxide (\\(\\text{{CO}}_2\\))"),
+        ("burning millions of tonnes of coal in power stations and petrol in motor vehicles", "carbon dioxide (\\(\\text{CO}_2\\))"),
         ("flaring gas at oil refineries and combusting fossil fuels across heavy industry", "excess greenhouse gases"),
     ]
     activity, gas = rng.choice(sources)
@@ -1211,7 +1211,7 @@ def arch_25_global_warming_consequences_south_africa(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Consider real weather challenges South Africa faces: rainfall, heat, and droughts.",
             "tier_2": "Warmer climates increase evaporation, leading to harsher droughts and coastal sea rise.",
-            "tier_3": f"Identify the option describing {consequence}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for global warming consequences south africa, checking units, signs, and Sources Of Energy conventions.',
         },
         "misconception_tags": ["global_warming_has_no_local_impact", "global_warming_causes_permanent_ice_age"],
     }

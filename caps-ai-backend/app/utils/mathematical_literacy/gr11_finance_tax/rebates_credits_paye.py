@@ -48,8 +48,8 @@ def _gen_primary_rebate_deduction(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract R 17 235 from the tax before rebates.",
-        tier_2=f"{_fmt_curr(tax_before)} - R 17 235,00 = {correct_ans}.",
-        tier_3=f"Net tax = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(tax_before)} - R 17 235,00 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -92,8 +92,8 @@ def _gen_secondary_rebate_over_65(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add primary rebate (R 17 235) and secondary rebate (R 9 444), then subtract from tax.",
-        tier_2=f"Total rebate = R 26 679. Net tax = {_fmt_curr(tax_before)} - R 26 679 = {correct_ans}.",
-        tier_3=f"Net tax = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Total rebate = R 26 679. Net tax carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -138,8 +138,8 @@ def _gen_tertiary_rebate_over_75(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add primary (R 17 235), secondary (R 9 444), and tertiary (R 3 145) rebates.",
-        tier_2=f"Total rebates = R 29 824. Subtract from {_fmt_curr(tax_before)}.",
-        tier_3=f"Net tax = {correct_ans}.",
+        tier_2=f"Evaluate Total rebates carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -189,8 +189,8 @@ def _gen_annual_net_tax_after_rebates(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate gross tax using Bracket 2, then subtract R 17 235.",
-        tier_2=f"Gross tax = {_fmt_curr(gross_tax)}. Net tax = {_fmt_curr(gross_tax)} - R 17 235 = {correct_ans}.",
-        tier_3=f"Net tax = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Gross tax = {_fmt_curr(gross_tax)}. Net tax carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -226,8 +226,8 @@ def _gen_monthly_paye_deduction(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide the annual tax amount by 12.",
-        tier_2=f"{_fmt_curr(annual_tax)} ÷ 12 = {correct_ans}.",
-        tier_3=f"Monthly PAYE = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(annual_tax)} ÷ 12 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -276,8 +276,8 @@ def _gen_medical_tax_credit_annual(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1=f"Monthly = R 364 + R 364 + ({extra_deps} × R 246). Multiply total by 12.",
-        tier_2=f"Monthly = {_fmt_curr(monthly_mtc)}. Annual = {_fmt_curr(monthly_mtc)} × 12 = {correct_ans}.",
-        tier_3=f"Annual MTC = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Monthly = {_fmt_curr(monthly_mtc)}. Annual carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -323,8 +323,8 @@ def _gen_net_paye_after_medical_credits(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract the medical tax credit from preliminary PAYE.",
-        tier_2=f"{_fmt_curr(paye_before_mtc)} - {_fmt_curr(mtc_monthly)} = {correct_ans}.",
-        tier_3=f"Final PAYE = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(paye_before_mtc)} - {_fmt_curr(mtc_monthly)} carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -362,7 +362,7 @@ def _gen_effective_tax_rate_calculation(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Divide net tax paid by taxable income and multiply by 100.",
         tier_2=f"({_fmt_curr(net_tax_paid)} ÷ {_fmt_curr(taxable_income)}) × 100.",
-        tier_3=f"Effective rate = {correct_ans}.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -403,7 +403,7 @@ def _gen_bonus_thirteenth_cheque_tax(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1=f"Tax = {_fmt_curr(monthly_basic)} × {rate_pct}%. Subtract this tax from the bonus.",
-        tier_2=f"Tax = {_fmt_curr(bonus_tax)}. Net bonus = {_fmt_curr(monthly_basic)} - {_fmt_curr(bonus_tax)} = {correct_ans}.",
-        tier_3=f"Net bonus = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Tax = {_fmt_curr(bonus_tax)}. Net bonus carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )

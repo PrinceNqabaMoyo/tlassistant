@@ -1,210 +1,132 @@
-"""Grade 11 Business Studies - Term 1 - Topic 5: Business Sectors.
+"""Grade 11 Business Studies Term 1 Topic 5: Business sectors.
+Central 50-Archetype Dispatcher & Generator Module.
 
-Deterministic generator (seeded RNG + curated CAPS content banks).
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
 """
+
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
-from .._g11_common import TopicMeta, hint_sections, make_generate, with_metadata
-
-META = TopicMeta(
-    topic_id='grade11_business_studies',
-    subtopic_id='business_sectors',
-    curriculum_reference='Term 1 > Business Sectors',
-    id_prefix='g11_bs_sectors',
+from app.utils.grade11_business_studies.term_1.business_sectors_archetypes_01_25 import (
+    BUILDERS_01_25,
+)
+from app.utils.grade11_business_studies.term_1.business_sectors_archetypes_26_50 import (
+    BUILDERS_26_50,
+)
+from app.utils.grade11_business_studies.term_1.business_sectors_legacy_generator import (
+    generate as generate_legacy,
 )
 
-LO_SECTORS = 'lo_meaning_of_sectors'
-LO_LINK = 'lo_link_between_sectors'
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
+
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+ARCHETYPE_BUILDERS.update(BUILDERS_01_25)
+ARCHETYPE_BUILDERS.update(BUILDERS_26_50)
+
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
 
 
-def _concept_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Primary sector',
-            'prompt': 'The sector that deals with the extraction of raw materials and natural resources is the … sector.',
-            'options': ['primary', 'secondary', 'tertiary', 'public'],
-            'correct_index': 0,
-            'explanation': 'The primary sector deals with the extraction/collecting/cultivating of raw materials and natural resources.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match the activity to a sector.',
-                'Extraction of raw materials = primary sector.',
-                'Examples: agriculture, fishing, forestry, mining.',
-            ),
-            'guidelines': ['Link extraction of raw materials to the primary sector.'],
-        }, subskill='concepts', learning_objective_id=LO_SECTORS, question_family_id='primary_sector_definition', concept_id='primary_sector', concept_group='sectors', misconception_tags=['confuses_primary_with_secondary'], diagnostic_tags=['definition', 'sectors']),
-        with_metadata({
-            'title': 'Secondary sector',
-            'prompt': 'The sector that transforms raw materials into finished or unfinished products is the … sector.',
-            'options': ['primary', 'secondary', 'tertiary', 'informal'],
-            'correct_index': 1,
-            'explanation': 'The secondary sector transforms the raw materials from the primary sector into finished or unfinished products.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match the activity to a sector.',
-                'Transforming raw materials into products = secondary sector.',
-                'Examples: manufacturing, construction, factories.',
-            ),
-            'guidelines': ['Link processing/manufacturing to the secondary sector.'],
-        }, subskill='concepts', learning_objective_id=LO_SECTORS, question_family_id='secondary_sector_definition', concept_id='secondary_sector', concept_group='sectors', misconception_tags=['confuses_secondary_with_tertiary'], diagnostic_tags=['definition', 'sectors']),
-        with_metadata({
-            'title': 'Tertiary sector',
-            'prompt': 'The sector that offers services to other businesses and consumers is the … sector.',
-            'options': ['primary', 'secondary', 'tertiary', 'natural'],
-            'correct_index': 2,
-            'explanation': 'The tertiary sector refers to industries that offer services to other businesses and consumers (the services industry).',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match the activity to a sector.',
-                'Offering services = tertiary sector.',
-                'Examples: retailers, wholesalers, tourism, transport, banking.',
-            ),
-            'guidelines': ['Link services to the tertiary sector.'],
-        }, subskill='concepts', learning_objective_id=LO_SECTORS, question_family_id='tertiary_sector_definition', concept_id='tertiary_sector', concept_group='sectors', misconception_tags=['confuses_tertiary_with_secondary'], diagnostic_tags=['definition', 'sectors']),
-        with_metadata({
-            'title': 'Mining classification',
-            'prompt': 'A gold-mining company belongs to which sector?',
-            'options': ['primary', 'secondary', 'tertiary', 'quaternary'],
-            'correct_index': 0,
-            'explanation': 'Mining extracts natural resources (gold), so it belongs to the primary sector.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Classify a real industry.',
-                'Mining extracts minerals/metals = primary sector.',
-                'Extraction always points to the primary sector.',
-            ),
-            'guidelines': ['Classify by the nature of the activity.'],
-        }, subskill='concepts', learning_objective_id=LO_SECTORS, question_family_id='classify_industry', concept_id='primary_sector', concept_group='sectors', retry_variant='reworded', misconception_tags=['confuses_mining_with_manufacturing'], diagnostic_tags=['classification', 'sectors']),
-        with_metadata({
-            'title': 'Forward link',
-            'prompt': 'When a business sells its goods to a business in another sector, this is an example of a …',
-            'options': ['backward link', 'forward link', 'merger', 'lockout'],
-            'correct_index': 1,
-            'explanation': 'A forward link is when businesses sell goods and services to businesses in the same or another sector.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Note the direction of the transaction.',
-                'Selling forward to another business = forward link.',
-                'Buying from another business = backward link.',
-            ),
-            'guidelines': ['Selling = forward link.'],
-        }, subskill='concepts', learning_objective_id=LO_LINK, question_family_id='forward_link_definition', concept_id='forward_link', concept_group='links', misconception_tags=['confuses_forward_with_backward'], diagnostic_tags=['definition', 'links']),
-        with_metadata({
-            'title': 'Backward link',
-            'prompt': 'When a manufacturer buys raw materials from a farming business, this is an example of a …',
-            'options': ['forward link', 'backward link', 'alliance', 'strike'],
-            'correct_index': 1,
-            'explanation': 'A backward link is when businesses buy goods and services from businesses in the same or another sector.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Note the direction of the transaction.',
-                'Buying inputs from another business = backward link.',
-                'Selling output forward = forward link.',
-            ),
-            'guidelines': ['Buying = backward link.'],
-        }, subskill='concepts', learning_objective_id=LO_LINK, question_family_id='backward_link_definition', concept_id='backward_link', concept_group='links', misconception_tags=['confuses_backward_with_forward'], diagnostic_tags=['definition', 'links']),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _application_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Classify and link',
-            'prompt': 'A furniture factory buys timber from a forestry company and sells finished tables to a retailer. Identify the sector the factory belongs to and explain ONE link it has with another sector. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'The factory belongs to the secondary sector (it transforms timber into tables).',
-                'Backward link: it buys timber from the forestry company (primary sector).',
-                'Forward link: it sells tables to a retailer (tertiary sector).',
-                'Explanation must connect the factory to another sector.',
-            ],
-            'sample_answer': 'The furniture factory is in the secondary sector because it transforms timber into tables. It has a backward link with the primary sector (buying timber from the forestry company) and a forward link with the tertiary sector (selling tables to a retailer).',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Classify the business, then identify a link.',
-                'Transforming raw materials = secondary sector.',
-                'Buying inputs = backward link; selling output = forward link.',
-            ),
-            'answer_part_hints': ['Name the sector.', 'Explain a link to another sector.'],
-            'guidelines': ['Use scenario evidence for the link.'],
-            'teaching_note': 'Reward correct sector plus a correctly-named link.',
-            'keywords': ['secondary', 'transform', 'backward link', 'forward link', 'timber', 'retailer'],
-        }, subskill='application', learning_objective_id=LO_LINK, question_family_id='classify_and_link_scenario', concept_id='secondary_sector', concept_group='links', scenario_family_id='furniture_factory_links', diagnostic_tags=['scenario_analysis', 'sectors'], answer_structure_tags=['identify', 'explain'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Identify the sector',
-            'prompt': 'A tour operator arranges holiday packages and transport for tourists. Identify the sector and motivate your answer. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'The tour operator is in the tertiary sector.',
-                'It offers services (holidays, transport) to consumers.',
-                'No extraction of raw materials or manufacturing takes place.',
-                'Motivation must reference the provision of services.',
-            ],
-            'sample_answer': 'The tour operator is in the tertiary sector because it offers services such as holiday packages and transport to consumers, rather than extracting raw materials or manufacturing products.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Classify by what the business does.',
-                'Providing services = tertiary sector.',
-                'Look for "services" rather than extraction/manufacturing.',
-            ),
-            'answer_part_hints': ['Name the sector.', 'Motivate with evidence.'],
-            'guidelines': ['Justify with provision of services.'],
-            'teaching_note': 'Reward correct sector plus justification.',
-            'keywords': ['tertiary', 'services', 'transport', 'tourists', 'consumers'],
-        }, subskill='application', learning_objective_id=LO_SECTORS, question_family_id='identify_sector_scenario', concept_id='tertiary_sector', concept_group='sectors', scenario_family_id='tour_operator', diagnostic_tags=['scenario_analysis', 'sectors'], answer_structure_tags=['identify', 'motivate'], minimum_mastery_score=0.6),
-    ]
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-def _discussion_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Link between the sectors',
-            'prompt': 'Discuss the link/relationship between the primary, secondary and tertiary sectors. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'The primary sector extracts raw materials and supplies them to the secondary sector.',
-                'The secondary sector transforms raw materials into products.',
-                'The tertiary sector distributes/sells the products and provides services.',
-                'The sectors are interdependent: each relies on the others (forward and backward links).',
-            ],
-            'sample_answer': 'The primary sector extracts raw materials and supplies them to the secondary sector, which transforms them into products. The tertiary sector then distributes, sells and provides services for these products. The three sectors are interdependent through forward and backward links, each relying on the others.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Explain how the sectors depend on each other.',
-                'Trace raw materials from extraction to services.',
-                'Use the idea of forward and backward links.',
-            ),
-            'answer_part_hints': ['Explain each sector\'s role.', 'Explain how they connect.'],
-            'guidelines': ['Show interdependence between all three sectors.'],
-            'teaching_note': 'Reward the flow from primary to secondary to tertiary plus interdependence.',
-            'keywords': ['primary', 'secondary', 'tertiary', 'raw materials', 'interdependent', 'links'],
-        }, subskill='discussion', learning_objective_id=LO_LINK, question_family_id='link_between_sectors_discussion', concept_id='sector_links', concept_group='links', diagnostic_tags=['discussion', 'sectors'], answer_structure_tags=['explain', 'connect'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Meaning of the three sectors',
-            'prompt': 'Explain the meaning of the primary, secondary and tertiary sectors, giving an example of each. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'Primary: extraction of raw materials (e.g. mining/farming).',
-                'Secondary: transforms raw materials into products (e.g. manufacturing).',
-                'Tertiary: offers services to businesses and consumers (e.g. retail/banking).',
-                'Each explanation should be paired with a relevant example.',
-            ],
-            'sample_answer': 'The primary sector extracts raw materials and natural resources, for example mining or farming. The secondary sector transforms these raw materials into products, for example manufacturing. The tertiary sector offers services to businesses and consumers, for example retail or banking.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Define each sector and give an example.',
-                'Extraction, transformation, services - in that order.',
-                'Pair each definition with a clear example.',
-            ),
-            'answer_part_hints': ['Define each sector.', 'Give an example of each.'],
-            'guidelines': ['Definitions plus examples for all three sectors.'],
-            'teaching_note': 'Reward accurate definitions paired with examples.',
-            'keywords': ['primary', 'secondary', 'tertiary', 'extraction', 'manufacturing', 'services'],
-        }, subskill='discussion', learning_objective_id=LO_SECTORS, question_family_id='meaning_of_sectors_discussion', concept_id='sectors', concept_group='sectors', diagnostic_tags=['discussion', 'sectors'], answer_structure_tags=['define', 'exemplify'], minimum_mastery_score=0.6),
-    ]
+def generate(seed: Optional[int] = None, subskill_id: Optional[str] = None, **kwargs: Any) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 11 Business Sectors.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        **kwargs: Optional legacy parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    # Legacy subskill parameter forwarding
+    subskill = subskill_id or kwargs.get("subskill")
+    if subskill and subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
 
 
-generate = make_generate(META, _concept_pool, _application_pool, _discussion_pool)
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise KeyError(f"Archetype subskill '{subskill_id}' not found in registry.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(seed: int = 101, **kwargs: Any) -> Dict[str, Any]:
+    """Variant dispatcher compatible with backend query params."""
+    subskill_id = kwargs.get("subskill") or kwargs.get("subskill_id")
+    return generate(seed=seed, subskill_id=subskill_id, **kwargs)
+
+
+def generate_batch(seeds: List[int], subskill_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Generates a batch of questions across multiple seeds."""
+    return [generate(seed=s, subskill_id=subskill_id) for s in seeds]
+
+
+def generate_questions(seed: int = 101, count: int = 1) -> List[Dict[str, Any]]:
+    """Legacy question list interface."""
+    return [generate(seed=seed + i) for i in range(count)]
+
+
+# Legacy router aliases
+generate_sectors = generate
+generate_business_sectors = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['02_primary_sector_key_industries', '06_secondary_sector_key_industries', '10_tertiary_sector_key_industries', '14_forward_linkages_concept_and_mechanisms', '15_forward_linkage_forestry_to_timber_to_retail', '16_forward_linkage_agriculture_to_food_processing_to_retail', '17_forward_linkage_mining_to_smelting_to_industrial', '18_backward_linkages_concept_and_mechanisms', '22_interdependence_within_primary_sector', '23_interdependence_within_secondary_sector', '25_intersectoral_synergy_and_bottleneck_risks', '26_public_sector_meaning_and_purpose', '27_private_sector_meaning_and_purpose', '28_public_vs_private_sector_comparative_roles', '29_public_private_partnerships_ppp_infrastructure', '30_formal_sector_meaning_and_characteristics', '31_informal_sector_meaning_and_characteristics', '32_informal_sector_socio_economic_role', '33_informal_sector_challenges', '34_transition_from_informal_to_formal_sector', '35_primary_sector_value_addition_beneficiation', '38_petrol_station_case_intersectoral_linkages', '39_textile_and_apparel_case_sector_classification', '40_mining_and_metallurgy_case_sector_classification', '41_citrus_and_beverage_case_sector_classification', '46_sectoral_gdp_contribution_analysis', '47_sectoral_employment_absorption_capacity', '48_sustainable_practices_across_three_sectors', '49_government_support_programmes_across_sectors', '50_master_intersectoral_value_chain_synthesis'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_questions = _auto1_wrap_gen(generate_questions)

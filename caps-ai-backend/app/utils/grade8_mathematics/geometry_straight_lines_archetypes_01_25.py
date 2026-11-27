@@ -56,8 +56,8 @@ def arch_01_angles_on_straight_line_numerical_two_angles(rng: random.Random) -> 
         "learning_objective_id": "math_g8_lines_adj_angles_num",
         "hints": {
             "tier_1": f"Angles on a straight line add up to 180°.",
-            "tier_2": f"{var} = 180° - {ang1}°.",
-            "tier_3": f"{var} = {ang2}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for angles on straight line numerical two angles and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for angles on straight line numerical two angles, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["subtracting_from_90_instead_of_180", "omitting_geometric_reason"],
         "diagram_spec": {
@@ -111,8 +111,8 @@ def arch_02_angles_on_straight_line_three_angles(rng: random.Random) -> Dict[str
         "learning_objective_id": "math_g8_lines_three_angles_num",
         "hints": {
             "tier_1": f"All three angles on line AB add up to 180°.",
-            "tier_2": f"{ang1 + ang2}° + {var} = 180°.",
-            "tier_3": f"{var} = {ang3}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for angles on straight line three angles and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for angles on straight line three angles, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["adding_angles_to_360_for_straight_line"],
         "diagram_spec": {
@@ -163,8 +163,8 @@ def arch_03_perpendicular_lines_adjacent_supplementary(rng: random.Random) -> Di
         "learning_objective_id": "math_g8_lines_perpendicular_adj",
         "hints": {
             "tier_1": f"The perpendicular symbol indicates a 90° angle.",
-            "tier_2": f"{var} + {ang1}° = 90°.",
-            "tier_3": f"{var} = {ang2}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for perpendicular lines adjacent supplementary and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perpendicular lines adjacent supplementary, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["subtracting_from_180_instead_of_90_for_complementary"],
         "diagram_spec": {
@@ -221,8 +221,8 @@ def arch_04_angles_on_straight_line_algebraic_linear(rng: random.Random) -> Dict
         "subskill": "04_angles_on_straight_line_algebraic_linear",
         "learning_objective_id": "math_g8_lines_alg_linear",
         "hints": {
-            "tier_1": f"x + (x + {k}) = 180°.",
-            "tier_2": f"2x = {180 - k}.",
+            "tier_1": 'Focus on the core quantities and terms linked to angles on straight line algebraic linear within Geometry Straight Lines.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for angles on straight line algebraic linear and write out the setup step.',
             "tier_3": f"x = {ans_x}°, angles are {ans_x}° and {ang2}°.",
         },
         "misconception_tags": ["forgetting_to_combine_like_terms_2x"],
@@ -281,9 +281,9 @@ def arch_05_angles_on_straight_line_multipliers(rng: random.Random) -> Dict[str,
         "subskill": "05_angles_on_straight_line_multipliers",
         "learning_objective_id": "math_g8_lines_alg_multipliers",
         "hints": {
-            "tier_1": f"({a} + {c})x = 180°.",
-            "tier_2": f"{total_coeff}x = 180°.",
-            "tier_3": f"x = {ans_x}°; {ang1}° and {ang2}°.",
+            "tier_1": 'Focus on the core quantities and terms linked to angles on straight line multipliers within Geometry Straight Lines.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for angles on straight line multipliers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for angles on straight line multipliers, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["dividing_180_by_single_coefficient"],
         "diagram_spec": {
@@ -347,7 +347,7 @@ def arch_06_angles_on_straight_line_binomial_expressions(rng: random.Random) -> 
         "learning_objective_id": "math_g8_lines_binomial",
         "hints": {
             "tier_1": f"Combine like terms: ({a} + {c})x + ({b} + {d}) = 180°.",
-            "tier_2": f"{a + c}x = {180 - (b + d)}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for angles on straight line binomial expressions and write out the setup step.',
             "tier_3": f"x = {ans_x}, larger angle = {max(ang1, ang2)}°.",
         },
         "misconception_tags": ["sign_error_transposing_constants"],
@@ -402,8 +402,8 @@ def arch_07_angles_on_straight_line_three_algebraic_terms(rng: random.Random) ->
         "learning_objective_id": "math_g8_lines_three_algebraic",
         "hints": {
             "tier_1": f"Sum = ({a} + {b} + {c})x = 180°.",
-            "tier_2": f"{total}x = 180°.",
-            "tier_3": f"x = {ans_x}°; {ang1}°, {ang2}°, {ang3}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for angles on straight line three algebraic terms and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for angles on straight line three algebraic terms, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["omitting_one_of_the_angles_from_sum"],
         "diagram_spec": {
@@ -462,9 +462,9 @@ def arch_08_angles_on_straight_line_mixed_terms_and_constant(rng: random.Random)
         "subskill": "08_angles_on_straight_line_mixed_terms_and_constant",
         "learning_objective_id": "math_g8_lines_mixed_constant",
         "hints": {
-            "tier_1": f"{a}x + {b}x + {const} = 180°.",
-            "tier_2": f"{total_coeff}x = {180 - const}.",
-            "tier_3": f"x = {ans_x}, angle = {ang2}°.",
+            "tier_1": 'Focus on the core quantities and terms linked to angles on straight line mixed terms and constant within Geometry Straight Lines.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for angles on straight line mixed terms and constant and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for angles on straight line mixed terms and constant, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["adding_constant_to_180_instead_of_subtracting"],
         "diagram_spec": {
@@ -513,7 +513,7 @@ def arch_09_vertically_opposite_angles_numerical(rng: random.Random) -> Dict[str
         "learning_objective_id": "math_g8_lines_vert_opp_num",
         "hints": {
             "tier_1": f"Vertically opposite angles are always equal.",
-            "tier_2": f"{var} = {known_ang}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for vertically opposite angles numerical and write out the setup step.',
             "tier_3": f"{var} = {known_ang}° (vert opp angles).",
         },
         "misconception_tags": ["subtracting_from_180_for_vertically_opposite"],
@@ -613,9 +613,9 @@ def arch_11_vertically_opposite_angles_algebraic_one_step(rng: random.Random) ->
         "subskill": "11_vertically_opposite_angles_algebraic_one_step",
         "learning_objective_id": "math_g8_lines_vert_alg_1step",
         "hints": {
-            "tier_1": f"Equate: {a}x = {target}°.",
-            "tier_2": f"Divide by {a}.",
-            "tier_3": f"x = {ans_x}.",
+            "tier_1": 'Focus on the core quantities and terms linked to vertically opposite angles algebraic one step within Geometry Straight Lines.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for vertically opposite angles algebraic one step and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for vertically opposite angles algebraic one step, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["adding_angles_to_180_instead_of_equating"],
         "diagram_spec": {
@@ -665,9 +665,9 @@ def arch_12_vertically_opposite_angles_algebraic_two_step(rng: random.Random) ->
         "subskill": "12_vertically_opposite_angles_algebraic_two_step",
         "learning_objective_id": "math_g8_lines_vert_alg_2step",
         "hints": {
-            "tier_1": f"{a}x + {b} = {target}°.",
-            "tier_2": f"{a}x = {target - b}.",
-            "tier_3": f"x = {ans_x}.",
+            "tier_1": 'Focus on the core quantities and terms linked to vertically opposite angles algebraic two step within Geometry Straight Lines.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for vertically opposite angles algebraic two step and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for vertically opposite angles algebraic two step, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["adding_constants_instead_of_subtracting"],
         "diagram_spec": {
@@ -725,8 +725,8 @@ def arch_13_vertically_opposite_angles_variables_both_sides(rng: random.Random) 
         "learning_objective_id": "math_g8_lines_vert_variables_both",
         "hints": {
             "tier_1": f"Equate: {a}x - {b} = {c}x + {d}.",
-            "tier_2": f"({a} - {c})x = {d + b}.",
-            "tier_3": f"x = {ans_x}, angle = {ang_val}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for vertically opposite angles variables both sides and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for vertically opposite angles variables both sides, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["adding_angles_to_180_instead_of_equating"],
         "diagram_spec": {
@@ -775,7 +775,7 @@ def arch_14_intersecting_lines_perpendicular_and_opposite(rng: random.Random) ->
         "learning_objective_id": "math_g8_lines_perp_and_opposite",
         "hints": {
             "tier_1": f"Within the right angle, x + {ang1}° = 90°.",
-            "tier_2": f"x = {comp}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for intersecting lines perpendicular and opposite and write out the setup step.',
             "tier_3": f"Vertically opposite angle is also {comp}°.",
         },
         "misconception_tags": ["confusing_perpendicular_with_straight_line_sum"],
@@ -885,7 +885,7 @@ def arch_16_parallel_lines_corresponding_angles_numerical(rng: random.Random) ->
         "hints": {
             "tier_1": f"Corresponding angles on parallel lines are equal.",
             "tier_2": f"Always state the parallel lines in your reason: corresp ∠s, AB || CD.",
-            "tier_3": f"x = {ang}°.",
+            "tier_3": 'Execute the full calculation or structured reasoning for parallel lines corresponding angles numerical, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["omitting_parallel_line_names_in_reason"],
         "diagram_spec": {
@@ -932,7 +932,7 @@ def arch_17_parallel_lines_alternate_interior_angles_numerical(rng: random.Rando
         "learning_objective_id": "math_g8_lines_alt_num",
         "hints": {
             "tier_1": f"Alternate interior angles (Z-angles) are equal when lines are parallel.",
-            "tier_2": f"m = {ang}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for parallel lines alternate interior angles numerical and write out the setup step.',
             "tier_3": f"m = {ang}° (alt ∠s, AB || CD).",
         },
         "misconception_tags": ["omitting_parallel_line_names_in_reason"],
@@ -1034,7 +1034,7 @@ def arch_19_parallel_lines_alternate_exterior_angles_numerical(rng: random.Rando
         "learning_objective_id": "math_g8_lines_altext_num",
         "hints": {
             "tier_1": f"Alternate exterior angles on parallel lines are equal.",
-            "tier_2": f"z = {ang}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for parallel lines alternate exterior angles numerical and write out the setup step.',
             "tier_3": f"z = {ang}° (alt ext ∠s, AB || CD).",
         },
         "misconception_tags": ["confusing_exterior_with_interior"],
@@ -1098,8 +1098,8 @@ def arch_20_parallel_lines_corresponding_angles_algebraic(rng: random.Random) ->
         "learning_objective_id": "math_g8_lines_corresp_algebraic",
         "hints": {
             "tier_1": f"Corresponding angles are equal: {a}x - {b} = {c}x + {d}.",
-            "tier_2": f"({a} - {c})x = {d + b}.",
-            "tier_3": f"x = {ans_x}, angle = {ang_val}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for parallel lines corresponding angles algebraic and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for parallel lines corresponding angles algebraic, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["adding_angles_to_180_for_corresponding"],
         "diagram_spec": {
@@ -1287,9 +1287,9 @@ def arch_23_parallel_lines_cointerior_multipliers(rng: random.Random) -> Dict[st
         "subskill": "23_parallel_lines_cointerior_multipliers",
         "learning_objective_id": "math_g8_lines_coint_multipliers",
         "hints": {
-            "tier_1": f"{a}x + {c}x = 180°.",
-            "tier_2": f"{total}x = 180°.",
-            "tier_3": f"x = {ans_x}°; {ang1}°, {ang2}°.",
+            "tier_1": 'Focus on the core quantities and terms linked to parallel lines cointerior multipliers within Geometry Straight Lines.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for parallel lines cointerior multipliers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for parallel lines cointerior multipliers, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["equating_cointerior_multipliers"],
         "diagram_spec": {

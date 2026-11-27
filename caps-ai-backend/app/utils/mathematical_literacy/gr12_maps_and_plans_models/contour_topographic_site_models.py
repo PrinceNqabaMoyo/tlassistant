@@ -48,7 +48,7 @@ def gen_subskill_47(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Convert the contour interval from metres to millimetres by multiplying by 1 000."
     t2 = f"Divide the contour interval in millimetres by the vertical scale denominator ({vert_scale})."
-    t3 = f"Interval in mm = {_fmt(contour_interval_m, 1)} × 1 000 = {_fmt(interval_mm, 0)} mm. Layer thickness = {_fmt(interval_mm, 0)} ÷ {vert_scale} = {_fmt(layer_thickness_mm, 1)} mm."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Convert contour interval to mm: {_fmt(contour_interval_m, 1)} m × 1 000 = {_fmt(interval_mm, 0)} mm [1 Mark: Method].",
@@ -155,7 +155,7 @@ def gen_subskill_49(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Gradient = Vertical Rise ÷ Horizontal Run."
     t2 = f"To express as 1 : x, divide the run by the rise: {_fmt(run_m, 1)} ÷ {_fmt(rise_m, 1)}."
-    t3 = f"x = {_fmt(run_m, 1)} ÷ {_fmt(rise_m, 1)} = {_fmt(x_val, 1)}. Gradient ratio is 1 : {_fmt(x_val, 1)}. Percentage = ({_fmt(rise_m, 1)} ÷ {_fmt(run_m, 1)}) × 100 = {_fmt(pct_gradient, 1)}%."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: State gradient formula: Gradient = Vertical Rise ÷ Horizontal Run = {_fmt(rise_m, 1)} ÷ {_fmt(run_m, 1)} [1 Mark: Method].",
@@ -214,7 +214,7 @@ def gen_subskill_50(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Calculate the loose soil volume: {_fmt(cut_vol_m3, 0)} m³ × 1,15."
     t2 = f"Subtract the required fill volume ({_fmt(fill_required_m3, 0)} m³) from the available loose soil volume."
-    t3 = f"Available loose soil = {_fmt(cut_vol_m3, 0)} × 1,15 = {_fmt(available_fill_m3, 1)} m³. Surplus = {_fmt(available_fill_m3, 1)} - {_fmt(fill_required_m3, 0)} = {_fmt(net_surplus_m3, 1)} m³."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate expanded loose volume: {_fmt(cut_vol_m3, 0)} m³ × 1,15 = {_fmt(available_fill_m3, 1)} m³ [1 Mark: Method].",
@@ -276,7 +276,7 @@ def gen_subskill_51(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Convert all real metres to millimetres by multiplying by 1 000."
     t2 = f"Divide each measurement in millimetres by {scale}."
-    t3 = f"Bay length = (5,0 × 1 000) ÷ {scale} = {_fmt(model_bay_l_mm, 1)} mm. Bay width = (2,5 × 1 000) ÷ {scale} = {_fmt(model_bay_w_mm, 1)} mm. Aisle = (6,0 × 1 000) ÷ {scale} = {_fmt(model_aisle_mm, 1)} mm."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Convert dimensions to mm: Bay = 5 000 mm × 2 500 mm; Aisle = 6 000 mm [1 Mark: Method].",
@@ -338,7 +338,7 @@ def gen_subskill_52(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"First calculate labour cost: {labour_hours} hours × R 85,00/hr = {_fmt_zar(labour_total)}."
     t2 = "Sum all items to find the subtotal excluding VAT."
-    t3 = f"Subtotal = {_fmt_zar(subtotal)}. Add 15% VAT: {_fmt_zar(subtotal)} × 1,15 = {_fmt_zar(grand_total_quote)}."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate labour charge: {labour_hours} × R 85,00 = {_fmt_zar(labour_total)} [1 Mark: Method].",

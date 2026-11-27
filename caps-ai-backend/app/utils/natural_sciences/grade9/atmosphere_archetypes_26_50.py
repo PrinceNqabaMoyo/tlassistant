@@ -22,9 +22,9 @@ def arch_26_water_vapor_most_abundant_natural_greenhouse_gas(rng: random.Random)
     correct = "Water vapor accounts for ~60% of natural greenhouse warming, but has a very short atmospheric residence time (~9 days) controlled by temperature and the hydrological cycle, acting as an amplifying feedback rather than an initial climate forcing."
     options = [
         correct,
-        "Water vapor stays in the atmosphere for ten million years without ever raining.",
-        "Water vapor is an artificial chemical manufactured exclusively inside nuclear reactors.",
-        "Water vapor freezes the planet by reflecting 100% of all solar energy into space."
+        "Water vapor stays in the atmosphere for ten million years without ever raining or condensing into clouds.",
+        "Water vapor is an artificial greenhouse chemical manufactured exclusively inside nuclear power reactors.",
+        "Water vapor freezes the planet by reflecting 100% of all incoming solar radiation back into outer space."
     ]
     rng.shuffle(options)
     sol = (
@@ -49,7 +49,7 @@ def arch_26_water_vapor_most_abundant_natural_greenhouse_gas(rng: random.Random)
         "hints": {
             "tier_1": "Does water vapor stay in the air for centuries or just days?",
             "tier_2": "Short residence time (~9 days), acting as a natural temperature-driven feedback.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for water vapor most abundant natural greenhouse gas, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["water_vapor_greenhouse_feedback"]
     }
@@ -65,9 +65,9 @@ def arch_27_carbon_dioxide_atmospheric_residence_time_and_sources(rng: random.Ra
     correct = "CO2 has an exceptionally long atmospheric residence time (hundreds to thousands of years), accumulating steadily and setting the baseline global temperature that controls how much water vapor the atmosphere can hold."
     options = [
         correct,
-        "CO2 is radioactive and explodes when exposed to atmospheric oxygen.",
-        "CO2 falls out of the air as solid dry ice every single afternoon.",
-        "CO2 is completely non-existent in nature and was invented in 1990."
+        "CO2 is a radioactive isotope that spontaneously explodes when exposed to atmospheric oxygen in the troposphere.",
+        "CO2 precipitates out of the atmosphere as solid dry ice crystals every single afternoon as air temperatures cool.",
+        "CO2 is completely non-existent in natural geological cycles and was first synthesized in laboratories in 1990."
     ]
     rng.shuffle(options)
     sol = (
@@ -92,7 +92,7 @@ def arch_27_carbon_dioxide_atmospheric_residence_time_and_sources(rng: random.Ra
         "hints": {
             "tier_1": "How long does carbon dioxide persist in the atmosphere?",
             "tier_2": "Centuries to millennia, accumulating steadily to drive warming.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for carbon dioxide atmospheric residence time and sources, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["co2_atmospheric_residence_time"]
     }
@@ -107,9 +107,9 @@ def arch_28_methane_potent_short_lived_greenhouse_gas_sources(rng: random.Random
     correct = "Enteric fermentation in ruminant livestock (cattle belching), anaerobic decomposition in flooded rice paddies, fugitive leakage from coal mines and natural gas pipelines, and organic decay in municipal landfills."
     options = [
         correct,
-        "Solar photovoltaic panels absorbing sunlight on house rooftops.",
-        "Wind turbines rotating their blades in coastal winds.",
-        "Electric vehicles charging their lithium batteries at night."
+        "Solar photovoltaic panels absorbing incoming sunlight on residential house rooftops during peak daylight hours.",
+        "Offshore and coastal wind turbines rotating their aerodynamic blades in steady coastal trade winds.",
+        "Battery-electric passenger vehicles charging their lithium-ion battery packs from grid outlets overnight."
     ]
     rng.shuffle(options)
     sol = (
@@ -134,7 +134,7 @@ def arch_28_methane_potent_short_lived_greenhouse_gas_sources(rng: random.Random
         "hints": {
             "tier_1": "What agricultural and waste processes release methane gas?",
             "tier_2": "Cattle enteric fermentation, flooded rice paddies, coal mines, and landfills.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for methane potent short lived greenhouse gas sources, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["methane_sources_global_warming_potential"]
     }
@@ -148,9 +148,9 @@ def arch_29_nitrous_oxide_agricultural_fertilizers_and_emissions(rng: random.Ran
     correct = "Excessive application of synthetic nitrogen chemical fertilizers and livestock manure to agricultural soils, where soil bacteria convert nitrogen compounds to N2O gas through microbial nitrification and denitrification."
     options = [
         correct,
-        "Purifying tap water with chlorine tablets in municipal water treatment plants.",
-        "Manufacturing glass bottles from molten quartz sand.",
-        "Constructing wooden furniture from pine timber."
+        "Purifying municipal drinking water with chlorine disinfectant tablets in urban water treatment plants.",
+        "Manufacturing clear commercial glass bottles by melting pure silica quartz sand in industrial furnaces.",
+        "Constructing structural wooden furniture and roof trusses from harvested pine plantation timber."
     ]
     rng.shuffle(options)
     sol = (
@@ -176,7 +176,7 @@ def arch_29_nitrous_oxide_agricultural_fertilizers_and_emissions(rng: random.Ran
         "hints": {
             "tier_1": "What farming input releases nitrous oxide into the atmosphere?",
             "tier_2": "Synthetic nitrogen fertilizers and manure broken down by soil bacteria.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for nitrous oxide agricultural fertilizers and emissions, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["nitrous_oxide_fertilizer_denitrification"]
     }
@@ -190,9 +190,9 @@ def arch_30_enhanced_greenhouse_effect_anthropogenic_global_warming(rng: random.
     correct = "The natural greenhouse effect is the life-sustaining baseline warming (+33 °C) caused by natural trace gases; the enhanced greenhouse effect is the additional, unnatural warming caused by human activities elevating greenhouse gas concentrations beyond natural levels."
     options = [
         correct,
-        "The natural effect warms the Earth, while the enhanced effect causes the Earth to enter an Ice Age.",
-        "The natural effect occurs only on Mars, while the enhanced effect occurs only on Venus.",
-        "Both terms are 100% identical with zero distinction in science."
+        "The natural greenhouse effect warms Earth's surface, while the enhanced greenhouse effect cools Earth into a permanent Ice Age.",
+        "The natural greenhouse effect occurs exclusively on Mars, while the enhanced greenhouse effect occurs exclusively on Venus.",
+        "Both greenhouse effect terms are 100% identical in climate science with zero physical distinction between natural and human drivers."
     ]
     rng.shuffle(options)
     sol = (
@@ -217,7 +217,7 @@ def arch_30_enhanced_greenhouse_effect_anthropogenic_global_warming(rng: random.
         "hints": {
             "tier_1": "Which effect is natural for life and which is human-caused global warming?",
             "tier_2": "Natural = vital baseline (+33 °C); Enhanced = extra warming from human emissions.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for enhanced greenhouse effect anthropogenic global warming, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["natural_vs_enhanced_greenhouse_effect"]
     }
@@ -231,9 +231,9 @@ def arch_31_fossil_fuel_combustion_carbon_cycle_imbalance(rng: random.Random) ->
     correct = "Humans are burning and releasing ancient geological carbon back into the atmosphere in just a few decades—at rates hundreds of times faster than natural geological carbon sinks (sedimentation and rock weathering) can absorb it."
     options = [
         correct,
-        "Fossil fuel combustion turns carbon into liquid gold that sinks into the mantle.",
-        "Burning fossil fuels removes all carbon dioxide from the air, starving plants of food.",
-        "Combustion freezes carbon atoms into indestructible diamond crystals that float in clouds."
+        "Fossil fuel combustion turns ancient geological carbon into dense liquid gold that sinks into the Earth's mantle.",
+        "Burning coal and oil removes all carbon dioxide from the atmosphere, starving terrestrial plants of photosynthetic carbon.",
+        "Industrial combustion freezes atmospheric carbon atoms into indestructible diamond crystals suspended in high clouds."
     ]
     rng.shuffle(options)
     sol = (
@@ -258,7 +258,7 @@ def arch_31_fossil_fuel_combustion_carbon_cycle_imbalance(rng: random.Random) ->
         "hints": {
             "tier_1": "How does the rate of fossil fuel burning compare to natural carbon sequestration?",
             "tier_2": "Humans release geological carbon hundreds of times faster than sinks can absorb it.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for fossil fuel combustion carbon cycle imbalance, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["fossil_fuel_carbon_cycle_flux_imbalance"]
     }
@@ -272,9 +272,9 @@ def arch_32_deforestation_loss_of_photosynthetic_carbon_sinks(rng: random.Random
     correct = "Combustion and decomposition of cleared trees immediately release stored biomass carbon as CO2 gas into the atmosphere, while simultaneously destroying living tree canopies that would otherwise absorb CO2 through ongoing photosynthesis."
     options = [
         correct,
-        "Deforestation causes tree roots to turn into coal beneath the soil.",
-        "Clearing forests increases rainfall and cools the global atmosphere by 10 °C.",
-        "Cutting down trees prevents oxygen from leaking out of the Earth into space."
+        "Deforestation causes buried tree roots to turn into solid bituminous coal beneath the topsoil within days.",
+        "Clearing tropical and temperate forests increases regional rainfall and cools the global atmosphere by 10 °C.",
+        "Cutting down mature forest trees prevents breathable oxygen gas from leaking out of the Earth into space."
     ]
     rng.shuffle(options)
     sol = (
@@ -299,7 +299,7 @@ def arch_32_deforestation_loss_of_photosynthetic_carbon_sinks(rng: random.Random
         "hints": {
             "tier_1": "What happens to stored carbon when trees burn, and what happens to future CO2 absorption?",
             "tier_2": "Releases stored carbon immediately and eliminates future photosynthetic drawdown.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for deforestation loss of photosynthetic carbon sinks, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["deforestation_carbon_source_and_sink_loss"]
     }
@@ -313,9 +313,9 @@ def arch_33_keeling_curve_exponential_co2_rise_since_industrial_era(rng: random.
     correct = "A steady, monotonic long-term upward rise driven by fossil fuel emissions, superimposed with an annual seasonal sawtooth oscillation caused by the growth and decay of Northern Hemisphere land vegetation."
     options = [
         correct,
-        "A flat horizontal line proving that atmospheric CO2 has remained exactly 100 ppm forever.",
-        "A random chaotic scribble caused by volcanic ash interfering with sensors.",
-        "A steep downward curve showing that CO2 is disappearing from the planet."
+        "A flat horizontal line proving that atmospheric CO2 has remained constant at exactly 100 ppm throughout history.",
+        "A random chaotic scribble caused solely by volcanic ash interfering with infrared observatory sensors.",
+        "A steep downward exponential curve showing that atmospheric CO2 is rapidly disappearing from the planet."
     ]
     rng.shuffle(options)
     sol = (
@@ -340,7 +340,7 @@ def arch_33_keeling_curve_exponential_co2_rise_since_industrial_era(rng: random.
         "hints": {
             "tier_1": "What two trends appear on the Keeling Curve (long-term rise + seasonal zigzag)?",
             "tier_2": "Long-term upward trend from fossil fuels + annual sawtooth from seasonal vegetation.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for keeling curve exponential co2 rise since industrial era, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["keeling_curve_trend_and_seasonal_cycle"]
     }
@@ -355,9 +355,9 @@ def arch_34_ocean_acidification_carbonic_acid_and_marine_calcifiers(rng: random.
     correct = "CO2 reacts with water to form carbonic acid (CO2 + H2O → H2CO3), releasing hydrogen ions (H+) that lower ocean pH and consume carbonate ions (CO3²⁻), making it difficult or impossible for marine organisms to build and maintain calcium carbonate (CaCO3) shells."
     options = [
         correct,
-        "CO2 turns seawater into solid ice cubes that crush swimming marine animals.",
-        "CO2 evaporates all ocean water into outer space, leaving dry salt beds.",
-        "CO2 makes coral reefs grow ten times faster by turning into metallic iron."
+        "CO2 reacts with seawater to freeze ocean currents into solid ice blocks that crush swimming marine animals.",
+        "CO2 evaporates all liquid ocean water into outer space, leaving behind dry crystalline salt beds.",
+        "CO2 makes coral reefs grow ten times faster by converting calcium carbonate shells into metallic iron."
     ]
     rng.shuffle(options)
     sol = (
@@ -383,7 +383,7 @@ def arch_34_ocean_acidification_carbonic_acid_and_marine_calcifiers(rng: random.
         "hints": {
             "tier_1": "What acid forms when CO2 dissolves in water and what does it do to shells?",
             "tier_2": "Forms carbonic acid, lowering pH and depleting carbonate ions needed for shells.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ocean acidification carbonic acid and marine calcifiers, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["ocean_acidification_carbonate_depletion"]
     }
@@ -397,9 +397,9 @@ def arch_35_polar_ice_sheet_melting_and_sea_level_rise_physics(rng: random.Rando
     correct = "Thermal expansion of warming ocean water and the melting of land-based glaciers and ice sheets (Greenland and Antarctica); floating sea ice is already displacing its own mass in water (Archimedes' principle), so its melting does not add new volume."
     options = [
         correct,
-        "Underwater volcanoes pushing the ocean floor up, and human ships taking up too much room.",
-        "Rainfall falling from outer space into the Atlantic Ocean.",
-        "Melting sea ice adds 100 meters of water because ice is denser than liquid ocean water."
+        "Submarine volcanic eruptions pushing the ocean floor upward, combined with commercial ships displacing too much seawater.",
+        "Heavy torrential rainfall falling continuously from outer space directly into the Atlantic and Indian Oceans.",
+        "Melting floating Arctic sea ice adds 100 meters of water because solid ice is far denser than liquid ocean water."
     ]
     rng.shuffle(options)
     sol = (
@@ -424,7 +424,7 @@ def arch_35_polar_ice_sheet_melting_and_sea_level_rise_physics(rng: random.Rando
         "hints": {
             "tier_1": "What two factors raise sea levels and why doesn't floating sea ice add volume?",
             "tier_2": "Thermal expansion + land ice melting; floating ice already displaces its mass.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for polar ice sheet melting and sea level rise physics, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["sea_level_rise_thermal_expansion_land_ice"]
     }
@@ -438,9 +438,9 @@ def arch_36_positive_climate_feedback_ice_albedo_feedback_loop(rng: random.Rando
     correct = "Rising temperatures melt highly reflective white ice (albedo ~0,85), exposing dark open ocean water (albedo ~0,08); the dark water absorbs significantly more solar radiation as heat, which warms the ocean and melts even more ice in a continuous loop."
     options = [
         correct,
-        "Melting ice releases frozen volcanic steam that extinguishes the Sun's rays.",
-        "Melting ice freezes ocean water into dry ice, cooling the planet down instantly.",
-        "Open ocean water reflects 100% of sunlight back into space, reversing global warming."
+        "Melting polar sea ice releases frozen volcanic steam that extinguishes incoming solar radiation from the Sun.",
+        "Melting polar ice rapidly freezes surrounding ocean water into solid dry ice, cooling the planet down instantly.",
+        "Dark open ocean water reflects 100% of incoming sunlight back into outer space, reversing global warming trends."
     ]
     rng.shuffle(options)
     sol = (
@@ -465,7 +465,7 @@ def arch_36_positive_climate_feedback_ice_albedo_feedback_loop(rng: random.Rando
         "hints": {
             "tier_1": "What happens when bright ice is replaced by dark ocean water?",
             "tier_2": "Dark ocean absorbs more solar heat (lower albedo), accelerating further ice melt.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for positive climate feedback ice albedo feedback loop, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["ice_albedo_positive_feedback_loop"]
     }
@@ -479,9 +479,9 @@ def arch_37_positive_climate_feedback_permafrost_thaw_methane_release(rng: rando
     correct = "Permafrost holds massive deposits of ancient frozen organic matter; when it thaws, anaerobic microbes decompose the organic carbon, venting vast pulses of methane (CH4) and CO2 into the atmosphere, causing further warming and more thawing."
     options = [
         correct,
-        "Thawing permafrost turns into solid rock that covers the entire Northern Hemisphere.",
-        "Thawing permafrost absorbs all atmospheric oxygen, causing birds to stop flying.",
-        "Thawed permafrost freezes atmospheric carbon dioxide into diamond mountain peaks."
+        "Thawing Arctic permafrost turns into solid igneous rock that covers and cools the entire Northern Hemisphere.",
+        "Thawing tundra permafrost absorbs all atmospheric oxygen gas, causing migratory birds to stop flying.",
+        "Thawed Arctic permafrost freezes atmospheric carbon dioxide into solid diamond peaks across northern Siberia."
     ]
     rng.shuffle(options)
     sol = (
@@ -506,7 +506,7 @@ def arch_37_positive_climate_feedback_permafrost_thaw_methane_release(rng: rando
         "hints": {
             "tier_1": "What gas do microbes release when frozen tundra soil thaws?",
             "tier_2": "Anaerobic decay releases methane and CO2, amplifying global warming.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for positive climate feedback permafrost thaw methane release, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["permafrost_thaw_methane_feedback"]
     }
@@ -520,9 +520,9 @@ def arch_38_droughts_and_heatwaves_southern_african_climate_impacts(rng: random.
     correct = "Increasing frequency and severity of multi-year droughts (e.g. Cape Town 'Day Zero' and Eastern Cape droughts), heatwaves, delayed summer rains, and reduced river runoff stressing commercial crop yields and livestock farming."
     options = [
         correct,
-        "Widespread glaciation with permanent snowdrifts covering Durban and Pretoria.",
-        "Continuous 24-hour tropical rainstorms that flood the entire Kalahari Desert into a sea.",
-        "Average temperatures dropping by 15 °C across all nine provinces."
+        "Widespread continental glaciation with permanent deep snowdrifts covering coastal Durban and inland Pretoria.",
+        "Continuous 24-hour tropical monsoon rainstorms that flood the entire arid Kalahari Desert into an inland sea.",
+        "Average annual surface temperatures dropping sharply by 15 °C across all nine South African provinces."
     ]
     rng.shuffle(options)
     sol = (
@@ -547,7 +547,7 @@ def arch_38_droughts_and_heatwaves_southern_african_climate_impacts(rng: random.
         "hints": {
             "tier_1": "What happens to droughts and water security in Southern Africa under climate change?",
             "tier_2": "More frequent and severe droughts, heatwaves, and water supply shortages.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for droughts and heatwaves southern african climate impacts, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["southern_africa_climate_change_droughts"]
     }
@@ -562,9 +562,9 @@ def arch_39_coastal_erosion_and_storm_surges_cape_and_durban(rng: random.Random)
     correct = "Severe beach and dune erosion, undermining of coastal roads, railways, and seaside homes, saltwater intrusion into coastal freshwater aquifers, and destructive flooding of low-lying estuarine settlements."
     options = [
         correct,
-        "Beaches expand by ten kilometers into the ocean, creating new farmland.",
-        "Ocean water turns into fresh tap water that can be bottled and sold.",
-        "Coral reefs grow into towering mountain ranges that block all ocean waves."
+        "Coastal sandy beaches expand by ten kilometers into the ocean, creating fertile new agricultural farmland.",
+        "Rising ocean water naturally desalinates into fresh drinking tap water that municipalities can bottle and sell.",
+        "Submerged coral reefs grow rapidly into towering mountain ranges that permanently block all ocean storm waves."
     ]
     rng.shuffle(options)
     sol = (
@@ -589,7 +589,7 @@ def arch_39_coastal_erosion_and_storm_surges_cape_and_durban(rng: random.Random)
         "hints": {
             "tier_1": "What happens to coastal roads and dunes during storm surges on rising seas?",
             "tier_2": "Beach erosion, infrastructure damage, and saltwater flooding of low-lying areas.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for coastal erosion and storm surges cape and durban, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["coastal_erosion_storm_surge_sea_level"]
     }
@@ -604,9 +604,9 @@ def arch_40_eskom_coal_fired_power_stations_highveld_emissions_hotspot(rng: rand
     correct = "Sulfur dioxide (SO2), nitrogen oxides (NOx), fine fly-ash particulate matter (PM2.5), and carbon dioxide (CO2); causing severe asthma, chronic bronchitis, and premature cardiovascular deaths in local communities."
     options = [
         correct,
-        "Pure medical oxygen and drinking water vapor that improves lung health in children.",
-        "Harmless liquid nitrogen that cleans the atmosphere of all vehicle dust.",
-        "Scented floral perfume that neutralizes all industrial bad odors."
+        "Pure medical oxygen gas and clean drinking water vapor that measurably improves lung health in school children.",
+        "Harmless liquid nitrogen mist that scrubs and cleans the Highveld atmosphere of all road vehicle dust.",
+        "Scented floral aromatic compounds that neutralize industrial bad odors across surrounding Mpumalanga towns."
     ]
     rng.shuffle(options)
     sol = (
@@ -631,7 +631,7 @@ def arch_40_eskom_coal_fired_power_stations_highveld_emissions_hotspot(rng: rand
         "hints": {
             "tier_1": "What toxic gases and particles are emitted by coal-fired power stations?",
             "tier_2": "SO2, NOx, fine particulate matter (PM2.5), and CO2 causing respiratory disease.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for eskom coal fired power stations highveld emissions hotspot, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["eskom_coal_emissions_highveld_airshed"]
     }
@@ -645,9 +645,9 @@ def arch_41_carbon_footprint_measurement_individual_and_national(rng: random.Ran
     correct = "It is the total amount of greenhouse gases emitted directly and indirectly by human activities, measured in tonnes of CO2 equivalent (tCO2e); South Africa's is high because ~80% of our national electricity is generated by burning domestic coal."
     options = [
         correct,
-        "It is the shoe size of people who walk to work instead of taking the bus.",
-        "It is the weight of charcoal burned in a weekend family barbecue braai.",
-        "It is the number of trees planted in urban city parks each calendar year."
+        "It is the average shoe size of commuters who walk to work instead of taking public bus transport.",
+        "It is the total weight of wood charcoal burned in a weekend family barbecue braai across South Africa.",
+        "It is the total number of indigenous trees planted in urban municipal city parks each calendar year."
     ]
     rng.shuffle(options)
     sol = (
@@ -672,7 +672,7 @@ def arch_41_carbon_footprint_measurement_individual_and_national(rng: random.Ran
         "hints": {
             "tier_1": "What unit measures a carbon footprint and why is SA's footprint high?",
             "tier_2": "Measured in tonnes of CO2 equivalent; high because our grid relies on coal.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for carbon footprint measurement individual and national, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["carbon_footprint_measurement_definition"]
     }
@@ -715,7 +715,7 @@ def arch_42_renewable_energy_transition_south_african_solar_and_wind(rng: random
         "hints": {
             "tier_1": f"Why build renewable energy in the {prov_name}?",
             "tier_2": f"Its {adv[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for renewable energy transition south african solar and wind, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["renewable_energy_transition_geography_sa"]
     }
@@ -729,9 +729,9 @@ def arch_43_energy_efficiency_led_lighting_and_building_insulation(rng: random.R
     correct = "Incandescent bulbs waste ~90% of electrical energy as heat, whereas LEDs convert up to 80% to 90% of electricity directly into visible light, consuming a fraction of the wattage and reducing the amount of coal that must be burned at power stations."
     options = [
         correct,
-        "LEDs generate their own coal fuel from air molecules inside the glass bulb.",
-        "LEDs absorb carbon dioxide from household air and turn it into solid sugar.",
-        "LEDs operate without any electric current by harnessing moonlight."
+        "LEDs generate their own coal fuel from nitrogen and oxygen molecules trapped inside the glass bulb.",
+        "LEDs absorb carbon dioxide from household indoor air and convert it directly into solid sugar crystals.",
+        "LEDs operate continuously without any electrical current by harnessing reflected lunar moonlight."
     ]
     rng.shuffle(options)
     sol = (
@@ -757,7 +757,7 @@ def arch_43_energy_efficiency_led_lighting_and_building_insulation(rng: random.R
         "hints": {
             "tier_1": "Why do LEDs use so much less power than incandescent bulbs?",
             "tier_2": "Incandescents waste 90% as heat; LEDs convert up to 90% directly into light.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for energy efficiency led lighting and building insulation, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["energy_efficiency_led_emissions_reduction"]
     }
@@ -771,9 +771,9 @@ def arch_44_carbon_capture_and_geological_storage_technologies(rng: random.Rando
     correct = "Capturing CO2 from industrial flue gas emissions using chemical solvents (amines), compressing it into a dense supercritical liquid, transporting it via pipeline, and permanently injecting it thousands of meters underground into deep saline aquifers or depleted oil/gas reservoirs."
     options = [
         correct,
-        "Catching CO2 with giant butterfly nets and releasing it on the surface of the Moon.",
-        "Freezing CO2 into ice cubes and dropping them into domestic swimming pools.",
-        "Mixing CO2 with drinking water and pumping it through household municipal kitchen taps."
+        "Catching industrial CO2 gas with giant nylon butterfly nets and releasing it onto the surface of the Moon.",
+        "Freezing captured CO2 into solid dry-ice cubes and dropping them into domestic suburban swimming pools overnight.",
+        "Mixing compressed CO2 gas with tap drinking water and pumping it through municipal kitchen water pipes."
     ]
     rng.shuffle(options)
     sol = (
@@ -800,7 +800,7 @@ def arch_44_carbon_capture_and_geological_storage_technologies(rng: random.Rando
         "hints": {
             "tier_1": "How is CO2 captured and where is it permanently stored?",
             "tier_2": "Captured from flue gas, compressed, and injected deep underground into saline aquifers.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for carbon capture and geological storage technologies, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["carbon_capture_geological_sequestration"]
     }
@@ -815,9 +815,9 @@ def arch_45_reforestation_and_ecosystem_restoration_carbon_sinks(rng: random.Ran
     correct = "It can switch between C3 photosynthesis and Crassulacean Acid Metabolism (CAM) during drought, allowing it to photosynthesize and sequester up to 4 to 10 tonnes of carbon per hectare annually even in semi-arid, harsh conditions."
     options = [
         correct,
-        "It absorbs nitrogen from the air and emits pure liquid petroleum from its leaves.",
-        "It grows to 100 meters tall in three days and turns into solid steel timber.",
-        "It consumes atmospheric ozone and turns it into drinkable fruit juice."
+        "It absorbs atmospheric nitrogen gas and secretes pure liquid petroleum fuel from its succulent leaves.",
+        "It grows to 100 meters tall within three days of rainfall and hardens into solid structural steel timber.",
+        "It consumes stratospheric ozone molecules and converts them into drinkable citrus fruit juice inside stems."
     ]
     rng.shuffle(options)
     sol = (
@@ -842,7 +842,7 @@ def arch_45_reforestation_and_ecosystem_restoration_carbon_sinks(rng: random.Ran
         "hints": {
             "tier_1": "What makes Spekboom so effective at carbon sequestration in dry areas?",
             "tier_2": "Switches to CAM photosynthesis, sequestering up to 4–10 tonnes of CO2/ha/yr in droughts.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for reforestation and ecosystem restoration carbon sinks, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["spekboom_cam_carbon_sequestration"]
     }
@@ -884,7 +884,7 @@ def arch_46_paris_agreement_and_cop_international_climate_treaties(rng: random.R
         "hints": {
             "tier_1": "What is the global warming target in the Paris Agreement (1,5 °C / 2 °C)?",
             "tier_2": "Well below 2 °C, pursuing 1,5 °C, tracked via Nationally Determined Contributions (NDCs).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for paris agreement and cop international climate treaties, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["paris_agreement_temperature_target_ndcs"]
     }
@@ -929,7 +929,7 @@ def arch_47_air_quality_index_particulate_matter_pm25_and_pm10(rng: random.Rando
         "hints": {
             "tier_1": f"How small are {pm_type} particles and where do they penetrate?",
             "tier_2": f"It refers to {diam[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for air quality index particulate matter pm25 and pm10, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["particulate_matter_size_health_impact"]
     }
@@ -943,9 +943,9 @@ def arch_48_photochemical_smog_tropospheric_ozone_and_nox(rng: random.Random) ->
     correct = "Vehicle exhaust emissions of nitrogen oxides (NOx) and volatile organic compounds (VOCs) react in the presence of intense solar ultraviolet light; photolysis of NO2 releases free oxygen atoms that combine with O2 to form harmful ground-level ozone (O3)."
     options = [
         correct,
-        "Stratospheric ozone sinks to the ground because it becomes heavy in cold weather.",
-        "Trees produce ground-level ozone to protect themselves from insect pests.",
-        "Household refrigerators leak liquid freon that turns into brown smoke on city streets."
+        "Stratospheric ozone sinks rapidly down to ground level because it becomes too heavy in cold winter weather.",
+        "Urban shade trees actively synthesize and emit ground-level ozone to defend their leaves against insect pests.",
+        "Household kitchen refrigerators leak liquid freon that turns directly into brown toxic smoke on city streets."
     ]
     rng.shuffle(options)
     sol = (
@@ -972,7 +972,7 @@ def arch_48_photochemical_smog_tropospheric_ozone_and_nox(rng: random.Random) ->
         "hints": {
             "tier_1": "What two vehicle pollutants react with sunlight to make ground-level ozone smog?",
             "tier_2": "Nitrogen oxides (NOx) and volatile organic compounds (VOCs) under sunlight.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for photochemical smog tropospheric ozone and nox, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["photochemical_smog_ground_level_ozone"]
     }
@@ -986,9 +986,9 @@ def arch_49_acid_rain_sulfur_dioxide_and_nitrogen_oxides_chemistry(rng: random.R
     correct = "Sulfur dioxide is oxidized and dissolves in cloud droplets (2SO2 + O2 + 2H2O → 2H2SO4); the resulting acid rain leaches vital nutrient cations (Ca²⁺, Mg²⁺) from forest soils, mobilizes toxic aluminum into freshwater streams, and corrodes stone monuments."
     options = [
         correct,
-        "Sulfur dioxide freezes into solid sugar crystals that feed freshwater fish.",
-        "Sulfur dioxide turns cloud rain into pure milk that purifies forest ecosystems.",
-        "Sulfur dioxide reacts with helium to produce indestructible plastic coatings on trees."
+        "Sulfur dioxide freezes inside storm clouds into solid sugar crystals that nourish freshwater river fish.",
+        "Sulfur dioxide reacts with cloud moisture to produce pure alkaline milk that neutralizes forest soil acidity.",
+        "Sulfur dioxide combines with atmospheric helium to coat forest tree leaves in indestructible plastic."
     ]
     rng.shuffle(options)
     sol = (
@@ -1013,7 +1013,7 @@ def arch_49_acid_rain_sulfur_dioxide_and_nitrogen_oxides_chemistry(rng: random.R
         "hints": {
             "tier_1": "What acid forms when SO2 dissolves in cloud water and how does it damage soil?",
             "tier_2": "Forms sulfuric acid, leaching soil nutrients (Ca, Mg) and poisoning rivers.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for acid rain sulfur dioxide and nitrogen oxides chemistry, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["acid_rain_sulfuric_acid_leaching"]
     }
@@ -1060,7 +1060,7 @@ def arch_50_the_atmosphere_comprehensive_diagnostic_autopsy(rng: random.Random) 
         "hints": {
             "tier_1": f"Recall the thermal profile of the {layer_name}.",
             "tier_2": f"Its {thermal_char[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for the atmosphere comprehensive diagnostic autopsy, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["atmosphere_comprehensive_thermal_autopsy"]
     }

@@ -510,7 +510,7 @@ def _build_12_area_of_circular_sector_given_radians(r: random.Random, difficulty
     th_str = _fmt_sa(theta_rad, 2)
     a_str = _fmt_sa(area, 2)
 
-    svg = f"""<svg viewBox="0 0 300 200" width="100%" height="160" xmlns="http://www.w3.org/2000/svg">
+    svg = f"""<svg viewBox="0 0 300 200" width="100%" height="160" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>
   <!-- Sector area r={r_str} theta={th_str} -->
   <g stroke="#1E293B" stroke-width="2" fill="none">
     <path d="M 60 150 L 220 150 A 160 160 0 0 0 {60 + 160*math.cos(theta_rad):.1f} {150 - 160*math.sin(theta_rad):.1f} Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="2" />

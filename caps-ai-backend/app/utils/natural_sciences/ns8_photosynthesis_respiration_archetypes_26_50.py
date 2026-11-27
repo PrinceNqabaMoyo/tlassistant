@@ -48,8 +48,8 @@ def arch_26_cellular_respiration_definition_and_energy_release(rng: random.Rando
         "marks": 2,
         "hints": {
             "tier_1": "Recall the life process that releases energy from food.",
-            "tier_2": "It is cellular respiration, which occurs in all living cells.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for cellular respiration definition and energy release and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for cellular respiration definition and energy release, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["respiration_definition_misconception"],
     }
@@ -67,9 +67,9 @@ def arch_27_distinguishing_cellular_respiration_from_breathing(rng: random.Rando
     )
     options = [
         correct,
-        "Breathing takes place only in plants, while respiration takes place only in dead fossils.",
-        "Breathing releases nuclear energy, while respiration absorbs sunlight in leaves.",
-        "There is zero difference; scientists use the two words purely as artistic poetry.",
+        "Breathing takes place exclusively in green plants, while cellular respiration takes place only in dead fossils.",
+        "Breathing releases nuclear energy inside the lungs, while respiration absorbs solar energy in leaves.",
+        "There is zero biological difference; scientists use the two terms interchangeably as synonyms.",
     ]
     rng.shuffle(options)
     sol = (
@@ -94,7 +94,7 @@ def arch_27_distinguishing_cellular_respiration_from_breathing(rng: random.Rando
         "hints": {
             "tier_1": "Does a tree breathe with lungs? No, but does it respire? Yes.",
             "tier_2": "Breathing is physical air movement; cellular respiration is a chemical reaction inside cells.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for distinguishing cellular respiration from breathing, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["breathing_vs_respiration_confusion"],
     }
@@ -136,7 +136,7 @@ def arch_28_cellular_respiration_word_equation_and_symbols(rng: random.Random) -
         "hints": {
             "tier_1": "What fuel is burned with oxygen to release energy, CO2, and water?",
             "tier_2": "Glucose and oxygen react to produce carbon dioxide, water, and energy.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cellular respiration word equation and symbols, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["respiration_equation_error"],
     }
@@ -187,7 +187,7 @@ def arch_29_cellular_respiration_reactants_glucose_and_oxygen(rng: random.Random
         "hints": {
             "tier_1": "Why do aerobic organisms die if deprived of oxygen for several minutes?",
             "tier_2": "Oxygen is needed to oxidize glucose and unlock energy for vital life processes.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cellular respiration reactants glucose and oxygen, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["oxygen_role_respiration_misconception"],
     }
@@ -235,8 +235,8 @@ def arch_30_cellular_respiration_products_co2_water_and_energy(rng: random.Rando
         "marks": 2,
         "hints": {
             "tier_1": f"Think about what happens to {product_name} after respiration occurs.",
-            "tier_2": f"It serves as {description}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for cellular respiration products co2 water and energy and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for cellular respiration products co2 water and energy, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["respiration_products_fate_misconception"],
     }
@@ -286,7 +286,7 @@ def arch_31_mitochondria_as_the_cellular_powerhouse_of_respiration(rng: random.R
         "hints": {
             "tier_1": "Which cell organelle is responsible for releasing energy in cellular respiration?",
             "tier_2": "Mitochondria release energy from glucose during respiration.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for mitochondria as the cellular powerhouse of respiration, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["mitochondria_powerhouse_misconception"],
     }
@@ -332,7 +332,7 @@ def arch_32_continuous_nature_of_respiration_day_and_night(rng: random.Random) -
         "hints": {
             "tier_1": "Can a living plant survive if it stops producing energy at night?",
             "tier_2": "Respiration must occur continuously 24 hours a day to keep cells alive.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for continuous nature of respiration day and night, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["plants_only_photosynthesise_misconception"],
     }
@@ -405,7 +405,7 @@ def arch_33_clear_limewater_test_for_carbon_dioxide_milky_precipitate(rng: rando
         "hints": {
             "tier_1": "What happens to clear limewater when you blow exhaled breath through a straw?",
             "tier_2": "It turns cloudy/milky because of carbon dioxide.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for clear limewater test for carbon dioxide milky precipitate, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["limewater_test_milky_misconception"],
     }
@@ -454,7 +454,7 @@ def arch_34_bromothymol_blue_indicator_respiration_colour_shift(rng: random.Rand
         "hints": {
             "tier_1": "What acid forms when carbon dioxide dissolves in water?",
             "tier_2": "CO2 forms carbonic acid, making the solution acidic and turning BTB yellow.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for bromothymol blue indicator respiration colour shift, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["btb_indicator_acidity_misconception"],
     }
@@ -474,9 +474,9 @@ def arch_35_germinating_seeds_respiration_investigation_setup(rng: random.Random
     )
     options = [
         correct,
-        "Because germinating seeds are non-living minerals that do not consume any oxygen.",
-        "Because seeds release liquid gold instead of carbon dioxide.",
-        "Because fully grown plants never carry out cellular respiration under any conditions.",
+        "Because germinating seeds are non-living mineral structures that do not consume any oxygen gas.",
+        "Because germinating seeds release liquid mineral oil instead of measurable carbon dioxide gas.",
+        "Because fully grown leafy plants never carry out cellular respiration under any light conditions.",
     ]
     rng.shuffle(options)
     sol = (
@@ -501,7 +501,7 @@ def arch_35_germinating_seeds_respiration_investigation_setup(rng: random.Random
         "hints": {
             "tier_1": "Do seeds underground have green leaves to photosynthesise?",
             "tier_2": "Seeds only respire and do not photosynthesise, preventing mixed gas signals.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for germinating seeds respiration investigation setup, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["germinating_seeds_respiration_advantage_misconception"],
     }
@@ -573,7 +573,7 @@ def arch_36_vacuum_flask_heat_production_experiment_in_germination(rng: random.R
         "hints": {
             "tier_1": "What happens to some of the energy released during cellular chemical reactions?",
             "tier_2": "Part of the chemical energy is released as heat, raising the temperature.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for vacuum flask heat production experiment in germination, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["respiration_heat_energy_misconception"],
     }
@@ -592,9 +592,9 @@ def arch_37_control_setup_in_respiration_boiled_sterilized_seeds(rng: random.Ran
     )
     options = [
         correct,
-        "Boiling makes the peas taste sweeter for the laboratory technicians.",
-        "Disinfectant adds extra oxygen molecules into the dead seeds to revive them.",
-        "Boiling changes the peas from plants into small mammal embryos.",
+        "Boiling makes the peas softer and sweeter for the laboratory technicians to inspect.",
+        "Disinfectant adds extra dissolved oxygen molecules into the dead seeds to revive their embryos.",
+        "Boiling transforms the germinating pea seeds from plant embryos into small mammal embryos.",
     ]
     rng.shuffle(options)
     sol = (
@@ -619,7 +619,7 @@ def arch_37_control_setup_in_respiration_boiled_sterilized_seeds(rng: random.Ran
         "hints": {
             "tier_1": "What organisms would grow on dead, moist peas if they weren't disinfected?",
             "tier_2": "Bacteria and fungi would respire and produce heat, ruining the control.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for control setup in respiration boiled sterilized seeds, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["control_flask_disinfection_misconception"],
     }
@@ -668,7 +668,7 @@ def arch_38_comparing_gas_composition_inhaled_vs_exhaled_air(rng: random.Random)
         "hints": {
             "tier_1": f"Why does the level of {gas_name} change when air passes through the lungs?",
             "tier_2": f"Cells consume oxygen and produce carbon dioxide during cellular respiration.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for comparing gas composition inhaled vs exhaled air, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["inhaled_exhaled_air_respiration_misconception"],
     }
@@ -719,7 +719,7 @@ def arch_39_energy_needs_comparing_active_exercise_vs_resting_respiration(rng: r
         "hints": {
             "tier_1": "What two things do muscles need more of when working hard?",
             "tier_2": "Muscles need more oxygen and glucose for faster respiration, and need to clear CO2.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for energy needs comparing active exercise vs resting respiration, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["exercise_respiration_rate_misconception"],
     }
@@ -791,7 +791,7 @@ def arch_40_interdependence_photosynthesis_and_respiration_carbon_cycle(rng: ran
         "hints": {
             "tier_1": "What gas does photosynthesis release, and what gas does respiration release?",
             "tier_2": "The outputs of one process are the inputs of the other.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for interdependence photosynthesis and respiration carbon cycle, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["gas_balance_interdependence_misconception"],
     }
@@ -836,7 +836,7 @@ def arch_41_day_vs_night_net_gas_exchange_in_plants(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": f"Is photosynthesis active {time_period[0]}?",
             "tier_2": f"Under these conditions: {time_period[2]}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for day vs night net gas exchange in plants, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["net_gas_exchange_day_night_misconception"],
     }
@@ -857,9 +857,9 @@ def arch_42_compensation_point_rate_photosynthesis_equals_respiration(rng: rando
     )
     options = [
         correct,
-        "The freezing point; the leaf turns into solid ice crystals and ceases all life.",
-        "The boiling point; the sap vaporizes and explodes the trunk.",
-        "The extinction threshold; the plant permanently loses all genes.",
+        "The freezing point; the leaf cytoplasm turns into solid ice crystals and ceases all metabolism.",
+        "The boiling point; the xylem sap vaporizes rapidly and ruptures the woody plant stem.",
+        "The extinction threshold; the plant permanently loses all photosynthetic chlorophyll genes.",
     ]
     rng.shuffle(options)
     sol = (
@@ -885,7 +885,7 @@ def arch_42_compensation_point_rate_photosynthesis_equals_respiration(rng: rando
         "hints": {
             "tier_1": "What happens when food production rate matches food consumption rate exactly?",
             "tier_2": "At the compensation point, gas production and consumption balance with zero net exchange.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for compensation point rate photosynthesis equals respiration, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["compensation_point_misconception"],
     }
@@ -936,7 +936,7 @@ def arch_43_greenhouse_effect_and_deforestation_upsetting_gas_balance(rng: rando
         "hints": {
             "tier_1": "What happens when trees are cut down and more CO2 is released into the air?",
             "tier_2": "CO2 accumulates, enhancing the greenhouse effect and driving global warming.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for greenhouse effect and deforestation upsetting gas balance, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["greenhouse_gas_balance_misconception"],
     }
@@ -986,7 +986,7 @@ def arch_44_biological_adaptation_sea_slug_elysia_chlorotica_kleptoplasty(rng: r
         "hints": {
             "tier_1": "What plant organelle does this sea slug steal from green algae to make food?",
             "tier_2": "It retains functional chloroplasts, allowing it to photosynthesise like a plant.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for biological adaptation sea slug elysia chlorotica kleptoplasty, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["sea_slug_chloroplast_adaptation_misconception"],
     }
@@ -1034,7 +1034,7 @@ def arch_45_aquatic_photosynthesis_phytoplankton_ocean_oxygen_production(rng: ra
         "hints": {
             "tier_1": "Where does over half of Earth's breathable oxygen come from: land trees or ocean phytoplankton?",
             "tier_2": "Ocean phytoplankton generate over half of Earth's oxygen through photosynthesis.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for aquatic photosynthesis phytoplankton ocean oxygen production, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["ocean_phytoplankton_oxygen_misconception"],
     }
@@ -1081,8 +1081,8 @@ def arch_46_comparing_photosynthesis_and_respiration_master_matrix(rng: random.R
         "marks": 2,
         "hints": {
             "tier_1": f"Think carefully about how Photosynthesis and Respiration differ in {category}.",
-            "tier_2": f"{comparison_statement}",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for comparing photosynthesis and respiration master matrix and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for comparing photosynthesis and respiration master matrix, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["photosynthesis_vs_respiration_matrix_misconception"],
     }
@@ -1130,8 +1130,8 @@ def arch_47_evaluating_experimental_error_in_gas_collection(rng: random.Random) 
         "marks": 2,
         "hints": {
             "tier_1": f"How does {error_desc} distort the data?",
-            "tier_2": f"Because {reason}.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for evaluating experimental error in gas collection and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for evaluating experimental error in gas collection, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["photosynthesis_experimental_error_misconception"],
     }
@@ -1185,7 +1185,7 @@ def arch_48_food_security_greenhouse_enrichment_with_carbon_dioxide(rng: random.
         "hints": {
             "tier_1": "What happens when you remove a limiting factor like CO2 for crop plants?",
             "tier_2": "More CO2 allows faster photosynthesis and higher glucose production for growth.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for food security greenhouse enrichment with carbon dioxide, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["greenhouse_enrichment_limiting_factor_misconception"],
     }
@@ -1236,7 +1236,7 @@ def arch_49_respiration_in_microorganisms_yeast_fermentation_preview(rng: random
         "hints": {
             "tier_1": "What gas makes bread dough rise and bubble?",
             "tier_2": "Yeast carries out anaerobic fermentation, releasing CO2 and ethanol.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for respiration in microorganisms yeast fermentation preview, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["yeast_fermentation_anaerobic_misconception"],
     }
@@ -1258,9 +1258,9 @@ def arch_50_synthetic_case_study_sealed_terrarium_gas_and_energy_balance(rng: ra
     )
     options = [
         correct,
-        "The plant learned to live without any chemical atoms or molecules by using psychic energy.",
-        "Glass bottles naturally manufacture fresh air and water from ultraviolet moonlight.",
-        "The plants died on day one and were replaced by microscopic synthetic plastic replicas.",
+        "The plant survived without exchanging any chemical atoms or molecules by absorbing psychic energy.",
+        "Sealed glass bottles naturally manufacture fresh oxygen air and liquid water from ultraviolet moonlight radiation.",
+        "The original plants died on day one and were replaced by microscopic synthetic plastic replicas.",
     ]
     rng.shuffle(options)
     sol = (
@@ -1286,7 +1286,7 @@ def arch_50_synthetic_case_study_sealed_terrarium_gas_and_energy_balance(rng: ra
         "hints": {
             "tier_1": "Can matter be recycled in a closed jar if sunlight keeps entering?",
             "tier_2": "Photosynthesis and respiration recycle oxygen and carbon dioxide, while water recycles continuously.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for synthetic case study sealed terrarium gas and energy balance, checking units, signs, and Photosynthesis Respiration conventions.',
         },
         "misconception_tags": ["sealed_terrarium_matter_energy_misconception"],
     }

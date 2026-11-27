@@ -301,8 +301,8 @@ def arch_30_proving_lines_parallel_via_cointerior_angles(rng: random.Random) -> 
         "learning_objective_id": "math_g8_lines_prove_parallel_coint",
         "hints": {
             "tier_1": f"Add the two co-interior angles: {ang1}° + {ang2}°.",
-            "tier_2": f"Sum = {total}°.",
-            "tier_3": f"{ans}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for proving lines parallel via cointerior angles and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for proving lines parallel via cointerior angles, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["checking_if_cointerior_angles_are_equal_instead_of_supplementary"],
         "diagram_spec": {
@@ -355,8 +355,8 @@ def arch_31_angles_around_a_point_revolution(rng: random.Random) -> Dict[str, An
         "learning_objective_id": "math_g8_lines_around_point",
         "hints": {
             "tier_1": f"Angles around a point add up to 360°.",
-            "tier_2": f"{a1 + a2 + a3}° + x = 360°.",
-            "tier_3": f"x = {a4}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for angles around a point revolution and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for angles around a point revolution, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["adding_angles_around_point_to_180"],
         "diagram_spec": {
@@ -410,7 +410,7 @@ def arch_32_angles_around_a_point_algebraic(rng: random.Random) -> Dict[str, Any
         "learning_objective_id": "math_g8_lines_around_point_alg",
         "hints": {
             "tier_1": f"Sum all four expressions and set equal to 360°.",
-            "tier_2": f"{tot}x = 360°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for angles around a point algebraic and write out the setup step.',
             "tier_3": f"x = {ans_x}, largest angle = {max_c * ans_x}°.",
         },
         "misconception_tags": ["setting_revolution_sum_to_180"],
@@ -962,8 +962,8 @@ def arch_43_diagnosing_cointerior_angle_fallacy(rng: random.Random) -> Dict[str,
         "learning_objective_id": "math_g8_lines_diag_cointerior_fallacy",
         "hints": {
             "tier_1": f"Co-interior angles are U-shaped: they add to 180°.",
-            "tier_2": f"y = 180° - 70°.",
-            "tier_3": f"y = 110°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for diagnosing cointerior angle fallacy and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for diagnosing cointerior angle fallacy, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["equating_cointerior_angles"],
         "diagram_spec": None,
@@ -1049,8 +1049,8 @@ def arch_45_complex_two_parallel_pairs_rhomboid_grid(rng: random.Random) -> Dict
         "learning_objective_id": "math_g8_lines_two_parallel_pairs",
         "hints": {
             "tier_1": f"Adjacent angles on straight lines are supplementary.",
-            "tier_2": f"180° - {ang}° = {supp}°.",
-            "tier_3": f"x = {supp}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for complex two parallel pairs rhomboid grid and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for complex two parallel pairs rhomboid grid, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["confusing_intersecting_pairs"],
         "diagram_spec": {
@@ -1103,9 +1103,9 @@ def arch_46_straight_line_algebraic_fractional_angles(rng: random.Random) -> Dic
         "subskill": "46_straight_line_algebraic_fractional_angles",
         "learning_objective_id": "math_g8_lines_fractional_angles",
         "hints": {
-            "tier_1": f"x/2 + x/3 = 5x/6.",
-            "tier_2": f"5x/6 = {180 - k}.",
-            "tier_3": f"x = {ans_x}.",
+            "tier_1": 'Focus on the core quantities and terms linked to straight line algebraic fractional angles within Geometry Straight Lines.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for straight line algebraic fractional angles and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for straight line algebraic fractional angles, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["adding_denominators_for_fractions"],
         "diagram_spec": {
@@ -1156,8 +1156,8 @@ def arch_47_straight_line_with_decimal_angle_measures(rng: random.Random) -> Dic
         "learning_objective_id": "math_g8_lines_decimal_angles",
         "hints": {
             "tier_1": f"Subtract {ang1_sa}° from 180°.",
-            "tier_2": f"180 - {ang1_sa} = {ang2_sa}.",
-            "tier_3": f"y = {ang2_sa}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for straight line with decimal angle measures and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for straight line with decimal angle measures, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["decimal_subtraction_borrowing_error"],
         "diagram_spec": {
@@ -1211,8 +1211,8 @@ def arch_48_reflection_of_light_ray_straight_line(rng: random.Random) -> Dict[st
         "learning_objective_id": "math_g8_lines_reflection_straight",
         "hints": {
             "tier_1": f"Sum of angles along the mirror = 180°.",
-            "tier_2": f"θ = 180° - 2({grazing}°).",
-            "tier_3": f"θ = {between}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for reflection of light ray straight line and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for reflection of light ray straight line, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["subtracting_single_grazing_angle_only"],
         "diagram_spec": {
@@ -1258,8 +1258,8 @@ def arch_49_surveying_compass_bearing_straight_line(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g8_lines_surveying_bearing",
         "hints": {
             "tier_1": f"Back-bearing is in the directly opposite direction (180° away).",
-            "tier_2": f"Add 180° to {forward_bearing:03d}°.",
-            "tier_3": f"{back_bearing:03d}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for surveying compass bearing straight line and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for surveying compass bearing straight line, checking units, signs, and Geometry Straight Lines conventions.',
         },
         "misconception_tags": ["subtracting_from_360_instead_of_adding_180"],
         "diagram_spec": None,

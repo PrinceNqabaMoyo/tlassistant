@@ -332,7 +332,7 @@ def arch_02_coal_station_complete_energy_transformation_chain(rng: random.Random
         ["thinking_coal_converts_directly_to_electricity_without_heat"],
         "Identify the energy stored in coal, released in the fire, turning the turbine, and leaving in the wires.",
         "Chemical -> Thermal -> Kinetic (mechanical) -> Electrical.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options,
     )
 
 
@@ -403,7 +403,7 @@ def arch_05_cooling_towers_hyperbolic_water_vapour_myth(rng: random.Random) -> D
         ["cooling_towers_emit_toxic_smoke_myth"],
         "Distinguish the narrow furnace smokestack from the wide hyperbolic water-cooling towers.",
         "Harmless water vapour / steam droplets from cooling recycled condenser water.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options,
     )
 
 
@@ -462,7 +462,7 @@ def arch_07_south_african_coal_power_stations_geographic_clustering(rng: random.
         ["locating_all_sa_coal_stations_in_western_cape"],
         "Think about where South Africa's rich coalfields lie and why stations sit right beside the mines.",
         f"{station} -> {prov}.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options,
     )
 
 
@@ -570,8 +570,8 @@ def arch_11_south_african_hydroelectric_dams_and_river_systems(rng: random.Rando
         rng, "11", "11_south_african_hydroelectric_dams_and_river_systems", prompt, loc, sol, 1, "multiple_choice",
         ["confusing_gariep_dam_with_western_cape_stations"],
         "Recall the Orange River dams (Gariep, Vanderkloof) vs Western Cape and Drakensberg schemes.",
-        f"{station}: {loc}.",
-        loc, options=options,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.',
+        'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options,
     )
 
 
@@ -625,7 +625,7 @@ def arch_13_pumped_storage_hydro_water_battery_peak_vs_offpeak(rng: random.Rando
         rng, "13", "13_pumped_storage_hydro_water_battery_peak_vs_offpeak", prompt, correct, sol, 3, "structured",
         ["thinking_pumped_storage_creates_net_free_energy"],
         "Check whether water is flowing DOWN to generate peak power or pumped UP using surplus off-peak power.",
-        correct, correct, diagram_spec=spec,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.', correct, diagram_spec=spec,
     )
 
 
@@ -648,7 +648,7 @@ def arch_14_pumped_storage_efficiency_and_net_energy_calculation(rng: random.Ran
         rng, "14", "14_pumped_storage_efficiency_and_net_energy_calculation", prompt, correct, sol, 3, "calculation",
         ["assuming_pumped_storage_is_100_percent_efficient"],
         "Multiply input MWh by (efficiency / 100) to find useful output, then subtract from input.",
-        f"{_fmt_num(e_out, 1)} MWh recovered; {_fmt_num(e_lost, 1)} MWh lost.",
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.',
         correct,
     )
 
@@ -703,7 +703,7 @@ def arch_16_generator_rotor_stator_coil_and_magnet_configurations(rng: random.Ra
         ["believing_stationary_magnets_generate_electricity"],
         "Does a stationary magnet next to a stationary coil induce current?",
         "Drops to 0 V because relative motion / changing magnetic field stops.",
-        correct, options=options, diagram_spec=spec,
+        'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options, diagram_spec=spec,
     )
 
 
@@ -732,7 +732,7 @@ def arch_17_faraday_copper_disk_historical_generator(rng: random.Random) -> Dict
         rng, "17", "17_faraday_copper_disk_historical_generator", prompt, correct, sol, 2, "multiple_choice",
         ["confusing_faraday_disk_with_electrochemical_battery"],
         "Think about Faraday's Disk parts: horseshoe magnet (field), spinning copper disc (conductor), brushes (contacts).",
-        correct, correct, options=options,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.', 'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options,
     )
 
 
@@ -825,7 +825,7 @@ def arch_21_solar_pv_vs_concentrated_solar_steam_power(rng: random.Random) -> Di
         ["thinking_solar_pv_panels_contain_boiling_water_and_turbines"],
         "Distinguish direct light-to-electricity semiconductor panels from sun-heated steam driving a turbine.",
         "PV = direct semiconductor conversion (no turbine); sun-heated steam = boils fluid to spin turbine.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options,
     )
 
 
@@ -899,8 +899,8 @@ def arch_24_comparing_coal_hydro_and_wind_water_and_emission_footprint(rng: rand
         rng, "24", "24_comparing_coal_hydro_and_wind_water_and_emission_footprint", prompt, correct, sol, 3, "calculation",
         ["forgetting_to_divide_kg_by_1000_for_tonnes"],
         "Find difference per MWh, multiply by total MWh, then divide by 1 000.",
-        f"{_fmt_num(saved_tonnes, 2)} tonnes CO2 avoided.",
-        correct, diagram_spec=spec,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.',
+        'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', diagram_spec=spec,
     )
 
 

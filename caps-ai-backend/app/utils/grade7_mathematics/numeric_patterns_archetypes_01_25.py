@@ -46,7 +46,7 @@ def arch_01_extending_linear_ascending_sequence(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_01",
-        "hints": {"tier_1": f"Find difference {t2} - {t1}.", "tier_2": f"Add {d} repeatedly.", "tier_3": ans},
+        "hints": {"tier_1": f"Find difference {t2} - {t1}.", "tier_2": 'Recall the governing rule, relationship, or classification for extending linear ascending sequence and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for extending linear ascending sequence, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["arithmetic_addition_error_in_sequence_extension"]
     }
 
@@ -88,7 +88,7 @@ def arch_02_extending_linear_descending_sequence(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_02",
-        "hints": {"tier_1": f"Each term decreases by {d}.", "tier_2": f"{t4} - {d} = {t5}.", "tier_3": ans},
+        "hints": {"tier_1": f"Each term decreases by {d}.", "tier_2": 'Recall the governing rule, relationship, or classification for extending linear descending sequence and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for extending linear descending sequence, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["adding_instead_of_subtracting_in_descending_sequence"]
     }
 
@@ -124,7 +124,7 @@ def arch_03_extending_sequence_backwards_into_negative(rng: random.Random) -> Di
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_03",
-        "hints": {"tier_1": "Difference is +4.", "tier_2": "-1 + 4 = 3.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to extending sequence backwards into negative within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for extending sequence backwards into negative and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for extending sequence backwards into negative, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["negative_integer_sequence_addition_error"]
     }
 
@@ -157,7 +157,7 @@ def arch_04_constant_difference_calculation(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_num_04",
-        "hints": {"tier_1": f"Subtract {terms[0]} from {terms[1]}.", "tier_2": f"{terms[1]} - {terms[0]} = {d}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to constant difference calculation within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for constant difference calculation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for constant difference calculation, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["subtracting_in_wrong_order_for_difference"]
     }
 
@@ -189,7 +189,7 @@ def arch_05_constant_difference_descending(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_num_05",
-        "hints": {"tier_1": f"T2 - T1 = {terms[1]} - {terms[0]}.", "tier_2": "Because it decreases, difference is negative.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to constant difference descending within Numeric Patterns.', "tier_2": "Because it decreases, difference is negative.", "tier_3": 'Execute the full calculation or structured reasoning for constant difference descending, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["omitting_negative_sign_in_descending_difference"]
     }
 
@@ -255,7 +255,7 @@ def arch_07_identify_next_three_terms_decimal_step(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_07",
-        "hints": {"tier_1": "Add 0,5 each time.", "tier_2": "2,0 + 0,5 = 2,5.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to identify next three terms decimal step within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for identify next three terms decimal step and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify next three terms decimal step, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["decimal_point_pattern_addition_error"]
     }
 
@@ -290,7 +290,7 @@ def arch_08_geometric_doubling_sequence(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_08",
-        "hints": {"tier_1": "Multiply each term by 2.", "tier_2": "32 × 2 = 64, 64 × 2 = 128.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply each term by 2.", "tier_2": "32 × 2 = 64, 64 × 2 = 128.", "tier_3": 'Execute the full calculation or structured reasoning for geometric doubling sequence, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["treating_geometric_sequence_as_arithmetic"]
     }
 
@@ -320,7 +320,7 @@ def arch_09_geometric_tripling_sequence(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_num_09",
-        "hints": {"tier_1": "Multiply 81 by 3.", "tier_2": "81 × 3 = 243.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to geometric tripling sequence within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for geometric tripling sequence and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for geometric tripling sequence, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["multiplying_by_power_of_two_instead_of_three"]
     }
 
@@ -353,7 +353,7 @@ def arch_10_geometric_halving_sequence(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_10",
-        "hints": {"tier_1": "Divide by 2 each time.", "tier_2": "8 / 2 = 4, 4 / 2 = 2.", "tier_3": ans},
+        "hints": {"tier_1": "Divide by 2 each time.", "tier_2": "8 / 2 = 4, 4 / 2 = 2.", "tier_3": 'Execute the full calculation or structured reasoning for geometric halving sequence, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["halving_division_arithmetic_error"]
     }
 
@@ -384,7 +384,7 @@ def arch_11_geometric_dividing_by_ten_powers(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_11",
-        "hints": {"tier_1": "Divide by 10.", "tier_2": "10 / 10 = 1, then 1 / 10 = 0,1.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to geometric dividing by ten powers within Numeric Patterns.', "tier_2": "10 / 10 = 1, then 1 / 10 = 0,1.", "tier_3": 'Execute the full calculation or structured reasoning for geometric dividing by ten powers, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["thinking_pattern_stops_at_zero"]
     }
 
@@ -416,7 +416,7 @@ def arch_12_square_numbers_sequence(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_12",
-        "hints": {"tier_1": "Calculate 7 × 7 and 8 × 8.", "tier_2": "49 and 64.", "tier_3": ans},
+        "hints": {"tier_1": "Calculate 7 × 7 and 8 × 8.", "tier_2": 'Recall the governing rule, relationship, or classification for square numbers sequence and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for square numbers sequence, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["multiplying_by_two_instead_of_squaring"]
     }
 
@@ -446,7 +446,7 @@ def arch_13_cubic_numbers_sequence(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_num_13",
-        "hints": {"tier_1": "Calculate 6 × 6 × 6.", "tier_2": "36 × 6 = 216.", "tier_3": ans},
+        "hints": {"tier_1": "Calculate 6 × 6 × 6.", "tier_2": 'Recall the governing rule, relationship, or classification for cubic numbers sequence and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cubic numbers sequence, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["multiplying_by_three_instead_of_cubing"]
     }
 
@@ -478,7 +478,7 @@ def arch_14_triangular_numbers_sequence(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_14",
-        "hints": {"tier_1": "The differences are +2, +3, +4, +5, +6. Next difference is +7.", "tier_2": "21 + 7 = 28.", "tier_3": ans},
+        "hints": {"tier_1": "The differences are +2, +3, +4, +5, +6. Next difference is +7.", "tier_2": 'Recall the governing rule, relationship, or classification for triangular numbers sequence and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for triangular numbers sequence, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["triangular_numbers_step_addition_error"]
     }
 
@@ -511,7 +511,7 @@ def arch_15_fibonacci_sequence_addition_rule(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_15",
-        "hints": {"tier_1": "Add the last two numbers: 13 + 21.", "tier_2": "34, then 21 + 34 = 55.", "tier_3": ans},
+        "hints": {"tier_1": "Add the last two numbers: 13 + 21.", "tier_2": "34, then 21 + 34 = 55.", "tier_3": 'Execute the full calculation or structured reasoning for fibonacci sequence addition rule, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["fibonacci_summing_wrong_terms_error"]
     }
 
@@ -579,7 +579,7 @@ def arch_17_formula_from_numeric_rule(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_17",
-        "hints": {"tier_1": f"Difference is {d}, so {d}n.", "tier_2": f"When n=1, {d}(1) + c = {terms[0]}, so c = {c}.", "tier_3": ans},
+        "hints": {"tier_1": f"Difference is {d}, so {d}n.", "tier_2": f"When n=1, {d}(1) + c = {terms[0]}, so c = {c}.", "tier_3": 'Execute the full calculation or structured reasoning for formula from numeric rule, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["confusing_first_term_with_constant_offset"]
     }
 
@@ -613,7 +613,7 @@ def arch_18_general_formula_negative_constant(rng: random.Random) -> Dict[str, A
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_18",
-        "hints": {"tier_1": "d = 4.", "tier_2": "4(1) - 1 = 3.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to general formula negative constant within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for general formula negative constant and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for general formula negative constant, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["sign_error_in_formula_constant_calculation"]
     }
 
@@ -645,7 +645,7 @@ def arch_19_general_formula_descending_negative_difference(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_19",
-        "hints": {"tier_1": "Difference is -3.", "tier_2": "-3(1) + 20 = 17.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to general formula descending negative difference within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for general formula descending negative difference and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for general formula descending negative difference, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["negative_difference_formula_setup_error"]
     }
 
@@ -679,7 +679,7 @@ def arch_20_calculate_10th_term_using_rule(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_20",
-        "hints": {"tier_1": f"Replace n with 10.", "tier_2": f"{m}(10) + {c} = {ans_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to calculate 10th term using rule within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for calculate 10th term using rule and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for calculate 10th term using rule, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["adding_before_multiplying_in_term_formula"]
     }
 
@@ -712,7 +712,7 @@ def arch_21_calculate_20th_term_using_rule(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_21",
-        "hints": {"tier_1": "Replace n with 20.", "tier_2": f"6(20) - 2 = {ans_val}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to calculate 20th term using rule within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for calculate 20th term using rule and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for calculate 20th term using rule, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["arithmetic_subtraction_in_formula_evaluation"]
     }
 
@@ -743,7 +743,7 @@ def arch_22_calculate_50th_term_using_rule(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_22",
-        "hints": {"tier_1": "Substitute 50 for n.", "tier_2": "2(50) + 7 = 107.", "tier_3": ans},
+        "hints": {"tier_1": "Substitute 50 for n.", "tier_2": 'Recall the governing rule, relationship, or classification for calculate 50th term using rule and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for calculate 50th term using rule, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["mental_math_large_multiple_error"]
     }
 
@@ -774,7 +774,7 @@ def arch_23_calculate_100th_term_using_rule(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_23",
-        "hints": {"tier_1": "4 × 100 + 1.", "tier_2": "400 + 1 = 401.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to calculate 100th term using rule within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for calculate 100th term using rule and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for calculate 100th term using rule, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["multiplying_by_ten_instead_of_hundred"]
     }
 
@@ -808,7 +808,7 @@ def arch_24_find_term_position_numeric(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_24",
-        "hints": {"tier_1": "Set 4n + 1 = 37.", "tier_2": "4n = 36, so n = 9.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to find term position numeric within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for find term position numeric and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for find term position numeric, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["substituting_target_value_for_n_instead_of_tn"]
     }
 
@@ -842,6 +842,6 @@ def arch_25_find_term_position_large_target(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_num_25",
-        "hints": {"tier_1": "5n = 203 - 3.", "tier_2": "n = 200 / 5 = 40.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to find term position large target within Numeric Patterns.', "tier_2": 'Recall the governing rule, relationship, or classification for find term position large target and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for find term position large target, checking units, signs, and Numeric Patterns conventions.'},
         "misconception_tags": ["division_by_five_arithmetic_error"]
     }

@@ -70,7 +70,7 @@ def _svg_graph_line(
             
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px;">'
+        f'width="100%" style="background-color:#ffffff; max-width:{width}px;">'
         f'{"".join(elements)}'
         f'</svg>'
     )
@@ -135,7 +135,7 @@ def arch_02_cartesian_identifying_x_and_y_coordinates(rng: random.Random) -> Dic
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn3_02",
-        "hints": {"tier_1": "First number is x, second is y.", "tier_2": "x = 4, y = 9.", "tier_3": ans},
+        "hints": {"tier_1": "First number is x, second is y.", "tier_2": 'Recall the governing rule, relationship, or classification for cartesian identifying x and y coordinates and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cartesian identifying x and y coordinates, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["coordinate_order_confusion"]
     }
 
@@ -168,7 +168,7 @@ def arch_03_cartesian_plotting_points_first_quadrant(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn3_03",
-        "hints": {"tier_1": "Read along the horizontal axis first, then vertical.", "tier_2": f"x = {px}, y = {py}.", "tier_3": ans},
+        "hints": {"tier_1": "Read along the horizontal axis first, then vertical.", "tier_2": 'Recall the governing rule, relationship, or classification for cartesian plotting points first quadrant and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cartesian plotting points first quadrant, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["reading_y_before_x"]
     }
 
@@ -199,7 +199,7 @@ def arch_04_cartesian_points_with_negative_coordinates(rng: random.Random) -> Di
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_04",
-        "hints": {"tier_1": "Negative x means left, positive y means up.", "tier_2": "3 left, 5 up.", "tier_3": ans},
+        "hints": {"tier_1": "Negative x means left, positive y means up.", "tier_2": 'Recall the governing rule, relationship, or classification for cartesian points with negative coordinates and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cartesian points with negative coordinates, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["quadrant_direction_sign_error"]
     }
 
@@ -229,7 +229,7 @@ def arch_05_cartesian_points_on_axes_intercepts(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_05",
-        "hints": {"tier_1": "If x=0 it is on the y-axis; if y=0 it is on the x-axis.", "tier_2": "1. y-axis; 2. x-axis.", "tier_3": ans},
+        "hints": {"tier_1": "If x=0 it is on the y-axis; if y=0 it is on the x-axis.", "tier_2": 'Recall the governing rule, relationship, or classification for cartesian points on axes intercepts and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["axis_intercept_identification_confusion"]
     }
 
@@ -262,7 +262,7 @@ def arch_06_rate_of_change_gradient_from_two_points(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_06",
-        "hints": {"tier_1": "Divide (10 - 4) by (3 - 1).", "tier_2": "6 / 2 = 3.", "tier_3": ans},
+        "hints": {"tier_1": "Divide (10 - 4) by (3 - 1).", "tier_2": 'Recall the governing rule, relationship, or classification for rate of change gradient from two points and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for rate of change gradient from two points, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["inverting_gradient_formula_delta_x_over_delta_y"]
     }
 
@@ -299,7 +299,7 @@ def arch_07_rate_of_change_gradient_from_table(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_07",
-        "hints": {"tier_1": "Divide change in y (6) by change in x (2).", "tier_2": "6 / 2 = 3.", "tier_3": ans},
+        "hints": {"tier_1": "Divide change in y (6) by change in x (2).", "tier_2": 'Recall the governing rule, relationship, or classification for rate of change gradient from table and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for rate of change gradient from table, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["forgetting_to_divide_by_step_size_in_x"]
     }
 
@@ -331,7 +331,7 @@ def arch_08_rate_of_change_positive_steepness_comparison(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_08",
-        "hints": {"tier_1": "Look at the coefficient of x.", "tier_2": "5 is greater than 2.", "tier_3": ans},
+        "hints": {"tier_1": "Look at the coefficient of x.", "tier_2": "5 is greater than 2.", "tier_3": 'Execute the full calculation or structured reasoning for rate of change positive steepness comparison, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["confusing_y_intercept_with_steepness"]
     }
 
@@ -363,7 +363,7 @@ def arch_09_rate_of_change_negative_downward_slope(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_09",
-        "hints": {"tier_1": "Subtract in the same order: (4 - 10) / (2 - 0).", "tier_2": "-6 / 2 = -3.", "tier_3": ans},
+        "hints": {"tier_1": "Subtract in the same order: (4 - 10) / (2 - 0).", "tier_2": 'Recall the governing rule, relationship, or classification for rate of change negative downward slope and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for rate of change negative downward slope, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["dropping_negative_sign_in_negative_slope"]
     }
 
@@ -395,7 +395,7 @@ def arch_10_rate_of_change_horizontal_line_zero_gradient(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_10",
-        "hints": {"tier_1": "A horizontal line has zero vertical rise.", "tier_2": "Gradient is 0.", "tier_3": ans},
+        "hints": {"tier_1": "A horizontal line has zero vertical rise.", "tier_2": 'Recall the governing rule, relationship, or classification for rate of change horizontal line zero gradient and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for rate of change horizontal line zero gradient, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["confusing_zero_gradient_with_undefined"]
     }
 
@@ -433,7 +433,7 @@ def arch_11_graph_line_equation_matching_given_graph(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_fn3_11",
-        "hints": {"tier_1": f"Find where the line crosses y-axis (c = {c}).", "tier_2": f"Gradient is rise / run = {y_end - c} / 5 = {m}.", "tier_3": ans},
+        "hints": {"tier_1": f"Find where the line crosses y-axis (c = {c}).", "tier_2": f"Gradient is rise / run = {y_end - c} / 5 = {m}.", "tier_3": 'Execute the full calculation or structured reasoning for graph line equation matching given graph, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["swapping_m_and_c_in_line_equation"]
     }
 
@@ -465,7 +465,7 @@ def arch_12_graph_identifying_y_intercept_from_graph(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn3_12",
-        "hints": {"tier_1": "Look at where the line hits the vertical axis.", "tier_2": f"Point is (0; {c}).", "tier_3": ans},
+        "hints": {"tier_1": "Look at where the line hits the vertical axis.", "tier_2": 'Recall the governing rule, relationship, or classification for graph identifying y intercept from graph and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for graph identifying y intercept from graph, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["reading_x_intercept_instead_of_y_intercept"]
     }
 
@@ -498,7 +498,7 @@ def arch_13_graph_identifying_x_intercept_where_y_is_zero(rng: random.Random) ->
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_13",
-        "hints": {"tier_1": "Set y = 0 and solve 2x - 6 = 0.", "tier_2": "x = 3.", "tier_3": ans},
+        "hints": {"tier_1": "Set y = 0 and solve 2x - 6 = 0.", "tier_2": 'Recall the governing rule, relationship, or classification for graph identifying x intercept where y is zero and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for graph identifying x intercept where y is zero, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["setting_x_to_zero_for_x_intercept"]
     }
 
@@ -605,7 +605,7 @@ def arch_16_graph_table_formula_three_way_matching(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_16",
-        "hints": {"tier_1": "Check which formula produces 5 for x=1 and 8 for x=2.", "tier_2": "3(1) + 2 = 5.", "tier_3": ans},
+        "hints": {"tier_1": "Check which formula produces 5 for x=1 and 8 for x=2.", "tier_2": 'Recall the governing rule, relationship, or classification for graph table formula three way matching and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for graph table formula three way matching, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["formula_verification_slip"]
     }
 
@@ -638,7 +638,7 @@ def arch_17_graph_determining_if_point_lies_on_line(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_17",
-        "hints": {"tier_1": "Evaluate 4(5) - 1.", "tier_2": "4(5) - 1 = 19.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to graph determining if point lies on line within Functions 3.', "tier_2": 'Recall the governing rule, relationship, or classification for graph determining if point lies on line and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for graph determining if point lies on line, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["algebraic_point_verification_misconception"]
     }
 
@@ -672,7 +672,7 @@ def arch_18_graph_finding_missing_coordinate_on_line(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_18",
-        "hints": {"tier_1": "Solve 3k + 5 = 26.", "tier_2": "3k = 21.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to graph finding missing coordinate on line within Functions 3.', "tier_2": 'Recall the governing rule, relationship, or classification for graph finding missing coordinate on line and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for graph finding missing coordinate on line, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["reverse_coordinate_solution_slip"]
     }
 
@@ -744,7 +744,7 @@ def arch_20_graph_intersecting_lines_point_of_intersection(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_fn3_20",
-        "hints": {"tier_1": "Set x + 3 = 2x.", "tier_2": "x = 3, then y = 2(3) = 6.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to graph intersecting lines point of intersection within Functions 3.', "tier_2": "x = 3, then y = 2(3) = 6.", "tier_3": 'Execute the full calculation or structured reasoning for graph intersecting lines point of intersection, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["simultaneous_intersection_slip"]
     }
 
@@ -807,7 +807,7 @@ def arch_22_graph_reading_value_at_given_x(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn3_22",
-        "hints": {"tier_1": f"Find {x_q} on the x-axis, then look across to the y-axis.", "tier_2": f"y = {y_q}.", "tier_3": ans},
+        "hints": {"tier_1": f"Find {x_q} on the x-axis, then look across to the y-axis.", "tier_2": 'Recall the governing rule, relationship, or classification for graph reading value at given x and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for graph reading value at given x, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["graphical_reading_alignment_error"]
     }
 
@@ -841,7 +841,7 @@ def arch_23_graph_reading_value_at_given_y(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_fn3_23",
-        "hints": {"tier_1": f"Start from y = {y_q} on the vertical axis.", "tier_2": f"Move down to x = {x_q}.", "tier_3": ans},
+        "hints": {"tier_1": f"Start from y = {y_q} on the vertical axis.", "tier_2": 'Recall the governing rule, relationship, or classification for graph reading value at given y and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for graph reading value at given y, checking units, signs, and Functions 3 conventions.'},
         "misconception_tags": ["reading_wrong_axis_first"]
     }
 

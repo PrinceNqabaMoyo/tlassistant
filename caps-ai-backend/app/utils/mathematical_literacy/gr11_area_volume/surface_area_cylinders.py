@@ -62,8 +62,8 @@ def generate_subskill_19(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add the area of 2 circular lids (2πr²) to the curved side area (2πrh).",
-        tier_2=f"Lids = 2 × 3,142 × {radius_cm}² = {two_ends} cm². Curved = 2 × 3,142 × {radius_cm} × {height_cm} = {curved_area} cm².",
-        tier_3=f"Total Surface Area = {correct_ans}.",
+        tier_2=f"Evaluate Lids = 2 × 3,142 × {radius_cm}² = {two_ends} cm². Curved = 2 × 3,142 × {radius_cm} × {height_cm} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -113,8 +113,8 @@ def generate_subskill_20(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Because the storm-water pipe is open at both ends, calculate only the curved area: π × d × length.",
-        tier_2=f"Curved Area = 3,142 × {diameter_m} × {pipe_len_m}.",
-        tier_3=f"Curved Area = {correct_ans}.",
+        tier_2=f"Evaluate Curved Area carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -169,8 +169,8 @@ def generate_subskill_21(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="An open-top cylinder includes only 1 circular base plus the curved wall: πr² + 2πrh.",
-        tier_2=f"Base = 3,142 × {radius_m}² = {base_area} m². Curved = 2 × 3,142 × {radius_m} × {height_m} = {curved_area} m².",
-        tier_3=f"Total Surface Area = {correct_ans}.",
+        tier_2=f"Evaluate Base = 3,142 × {radius_m}² = {base_area} m². Curved = 2 × 3,142 × {radius_m} × {height_m} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -223,8 +223,8 @@ def generate_subskill_22(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find the can circumference (π × d), add the glue overlap, then multiply by the can height.",
-        tier_2=f"Circumference = 3,142 × {diameter_cm} = {circumference} cm. Length = {circumference} + {overlap_cm} = {label_length} cm.",
-        tier_3=f"Label Area = {label_length} × {height_cm} = {correct_ans}.",
+        tier_2=f"Evaluate Circumference = 3,142 × {diameter_cm} = {circumference} cm. Length = {circumference} + {overlap_cm} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -275,8 +275,8 @@ def generate_subskill_23(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the top circular lid (πr²) plus the curved side wall (2πrh). The bottom is resting on concrete.",
-        tier_2=f"Lid = {lid_area} m². Curved wall = {curved_area} m².",
-        tier_3=f"Total = {correct_ans}.",
+        tier_2=f"Evaluate Lid = {lid_area} m². Curved wall carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -329,8 +329,8 @@ def generate_subskill_24(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Radius = diameter ÷ 2. Area = circular floor (πr²) + curved wall (2πrh).",
-        tier_2=f"Floor = 3,142 × {radius_m}² = {floor_area} m². Wall = 2 × 3,142 × {radius_m} × {depth_m} = {wall_area} m².",
-        tier_3=f"Total = {correct_ans}.",
+        tier_2=f"Evaluate Floor = 3,142 × {radius_m}² = {floor_area} m². Wall = 2 × 3,142 × {radius_m} × {depth_m} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -387,8 +387,8 @@ def generate_subskill_25(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate total area in cm² (top circle + curved wall), then convert to m² by dividing by 10 000.",
-        tier_2=f"Total cm² = {top_cap_cm2:.1f} + {curved_cm2:.1f} = {total_cm2:.1f} cm². Divide by 10 000.",
-        tier_3=f"Area = {correct_ans}.",
+        tier_2=f"Evaluate Total cm² = {top_cap_cm2:.1f} + {curved_cm2:.1f} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -440,8 +440,8 @@ def generate_subskill_26(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Circumference = π × d. Then divide circumference by effective sheet width (0,85 m) and round up.",
-        tier_2=f"Circumference = 3,142 × {diameter_m} = {circumference} m. Sheets = {circumference} ÷ 0,85.",
-        tier_3=f"Result: {correct_ans}.",
+        tier_2=f"Evaluate Circumference = 3,142 × {diameter_m} = {circumference} m. Sheets carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -488,7 +488,7 @@ def generate_subskill_27(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The proportion of curved area simplifies to h ÷ (r + h).",
-        tier_2=f"h ÷ (r + h) = 8 ÷ (2 + 8) = 8 ÷ 10 = 0,8.",
-        tier_3=f"Percentage = {correct_ans}.",
+        tier_2=f"Evaluate h ÷ (r + h) = 8 ÷ (2 + 8) = 8 ÷ 10 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

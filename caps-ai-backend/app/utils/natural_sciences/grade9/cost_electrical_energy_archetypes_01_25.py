@@ -236,7 +236,7 @@ def arch_01_electrical_power_rate_of_energy_transfer_definition(rng: random.Rand
         ["confusing_electrical_power_with_total_energy"],
         "Think about what a 'rate' always compares a physical quantity against.",
         "Power measures how fast electrical energy is supplied per second (E / t).",
-        correct,
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
         options=options,
     )
 
@@ -299,8 +299,8 @@ def arch_03_calculating_power_p_equals_e_over_t_joules_seconds(rng: random.Rando
         rng, "03", "03_calculating_power_p_equals_e_over_t_joules_seconds", prompt, correct, sol, 3, "calculation",
         ["multiplying_energy_by_time_instead_of_dividing"],
         "Divide total energy in Joules by time in seconds: P = E / t.",
-        f"P = {e_j} / {t_s}.",
-        correct,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
     )
 
 
@@ -334,8 +334,8 @@ def arch_04_calculating_power_converting_kilojoules_and_minutes(rng: random.Rand
         rng, "04", "04_calculating_power_converting_kilojoules_and_minutes", prompt, correct, sol, 4, "calculation",
         ["forgetting_to_convert_kj_to_joules_or_minutes_to_seconds"],
         "Power in Watts requires Energy in Joules (multiply kJ by 1 000) and Time in seconds (multiply minutes by 60).",
-        f"E = {e_j} J; t = {t_s} s; P = E / t.",
-        correct,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
     )
 
 
@@ -562,7 +562,7 @@ def arch_11_comparing_energy_transfer_rates_joules_per_second(rng: random.Random
         ["believing_all_230v_appliances_consume_identical_power"],
         "1 J/s equals 1 Watt. Compare the energy transferred in a single second.",
         f"{high_j} J/s ({high_j} W) > {low_j} J/s ({low_j} W).",
-        correct,
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
         options=options,
     )
 
@@ -626,7 +626,7 @@ def arch_13_heating_vs_non_heating_appliance_power_demand(rng: random.Random) ->
         ["assuming_televisions_use_more_power_than_kettles"],
         "Ask yourself: does boiling/heating require far more energy per second than spinning a small fan or displaying a picture?",
         f"Thermal heating appliances ({hi_devs}) have the highest power ratings.",
-        correct,
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
         options=options,
     )
 
@@ -688,8 +688,8 @@ def arch_15_estimating_typical_household_appliance_wattages(rng: random.Random) 
         rng, "15", "15_estimating_typical_household_appliance_wattages", prompt, ans, sol, 2, "mcq",
         ["unrealistic_wattage_order_of_magnitude_estimate"],
         "Remember: LEDs ~10 W, fans/TVs ~50-150 W, microwaves ~1 200 W, kettles/geysers ~2 000-4 800 W.",
-        f"Realistic range for {app}: {ans}.",
-        ans,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
         options=options,
     )
 
@@ -747,7 +747,7 @@ def arch_17_kilowatt_hour_definition_1kw_for_1_hour(rng: random.Random) -> Dict[
         ["reading_kwh_as_kilowatts_per_hour_dividing_instead_of_multiplying"],
         "Notice there is NO 'per' in kilowatt-hour: it is kW multiplied by hours.",
         "Energy used by a 1 kW (1 000 W) appliance running for 1 hour.",
-        correct,
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
         options=options,
     )
 
@@ -773,7 +773,7 @@ def arch_18_converting_kwh_to_joules_and_megajoules(rng: random.Random) -> Dict[
         rng, "18", "18_converting_kwh_to_joules_and_megajoules", prompt, correct, sol, 3, "calculation",
         ["multiplying_1000_by_60_instead_of_3600_seconds_per_hour"],
         "1 hour = 60 x 60 = 3 600 seconds. Multiply 1 000 W by 3 600 s first.",
-        f"{_fmt_num(kwh, 1)} x 3 600 000 J = {_fmt_int(j_val)} J ({_fmt_num(mj_val, 2)} MJ).",
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
         correct,
     )
 
@@ -798,8 +798,8 @@ def arch_19_converting_seconds_and_minutes_to_decimal_hours(rng: random.Random) 
         rng, "19", "19_converting_seconds_and_minutes_to_decimal_hours", prompt, correct, sol, 2, "calculation",
         ["writing_minutes_as_decimals_directly_eg_15_min_as_0_15_h"],
         "There are 60 minutes in 1 hour, NOT 100 minutes! Divide minutes by 60.",
-        f"{mins} / 60 = {_fmt_num(hrs, 2)} h.",
-        correct,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
         diagram_spec=d_spec,
     )
 
@@ -899,8 +899,8 @@ def arch_22_short_duration_kettle_or_microwave_kwh_minutes(rng: random.Random) -
         rng, "22", "22_short_duration_kettle_or_microwave_kwh_minutes", prompt, correct, sol, 4, "calculation",
         ["multiplying_kw_by_minutes_instead_of_hours"],
         "Both conversions are needed: W -> kW (/1 000) and minutes -> hours (/60).",
-        f"P = {_fmt_num(kw, 2)} kW, t = {_fmt_num(hrs, 2)} h, E = {_fmt_num(kwh, 4)} kWh.",
-        correct,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
     )
 
 

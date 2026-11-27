@@ -52,7 +52,7 @@ def _gen_pat_rep_convert_formula_to_table_entry(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="Multiply x by {m}, then add {c}.",
         tier_2=f"Calculate ({m} × {x_val}) + {c}.",
-        tier_3=f"Value = {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -121,7 +121,7 @@ def _gen_pat_rep_parking_step_tariff_graph_reading(r: random.Random) -> Dict[str
         explanation=explanation,
         tier_1="Find the time bracket that contains the duration.",
         tier_2=f"{duration} falls into the bracket '{bracket}'.",
-        tier_3=f"Fee = {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=step_diag,
     )
@@ -177,7 +177,7 @@ def _gen_pat_rep_postage_courier_stepped_rate(r: random.Random) -> Dict[str, Any
         explanation=explanation,
         tier_1="Determine which mass bracket contains the parcel.",
         tier_2=f"{_fmt(parcel_mass)} kg is in '{bracket}'.",
-        tier_3=f"Fee = {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -201,9 +201,9 @@ def _gen_pat_rep_water_tiered_consumption_graph(r: random.Random) -> Dict[str, A
     ans = "The tariff rate per kilolitre remains constant within each consumption bracket (block), then abruptly jumps to a higher rate when crossing into the next bracket."
     opts = [
         "The tariff rate per kilolitre remains constant within each consumption bracket (block), then abruptly jumps to a higher rate when crossing into the next bracket.",
-        "Water meters only register water flow on Sundays.",
-        "The municipality changes prices every hour of the day.",
-        "Stepped lines indicate that water is free of bacteria.",
+        "Municipal water meters only record household consumption on Sundays, causing weekly flat plateaus between billing readings.",
+        "The local municipality changes the residential water tariff every hour of the day based on reservoir pressure levels.",
+        "Horizontal stepped lines indicate that municipal drinking water in that consumption bracket is treated and free of bacteria.",
     ]
 
     s1 = f"Understand piecewise step functions: rates are fixed within discrete interval intervals, causing discontinuous step jumps."
@@ -232,7 +232,7 @@ def _gen_pat_rep_water_tiered_consumption_graph(r: random.Random) -> Dict[str, A
         explanation=f"Step 1: {s1}\nStep 2: {s2}\nStep 3: {s3}",
         tier_1="What happens to the price per kL when you cross into a higher block?",
         tier_2="The price stays fixed in each block, then jumps up.",
-        tier_3=f"{ans}",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -270,7 +270,7 @@ def _gen_pat_rep_water_tiered_consumption_graph(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="Slope represents the cost per kilolitre.",
         tier_2="In South Africa, higher water usage blocks are charged at higher rates per kL.",
-        tier_3=f"The answer is: {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -317,8 +317,8 @@ def _gen_pat_rep_bank_account_simple_interest_linear_growth(r: random.Random) ->
         options=options,
         explanation=explanation,
         tier_1="Annual interest = Principal × rate. Multiply by years and add principal.",
-        tier_2=f"Interest per year = {_fmt_curr(annual_interest)}. For {years} years = {_fmt_curr(annual_interest * years)}. Add {_fmt_curr(principal)}.",
-        tier_3=f"Total = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Interest per year carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -364,8 +364,8 @@ def _gen_pat_rep_straight_line_depreciation_model(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Multiply annual depreciation by number of years.",
-        tier_2=f"Total depreciation = {years} × {_fmt_curr(annual_deprec)} = {_fmt_curr(total_loss)}. Subtract from {_fmt_curr(initial_cost)}.",
-        tier_3=f"Book value = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Total depreciation carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -411,8 +411,8 @@ def _gen_pat_rep_loan_repayment_balance_reduction(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Multiply monthly payment by months elapsed.",
-        tier_2=f"Total paid = {months} × {_fmt_curr(monthly_pay)} = {_fmt_curr(paid)}. Subtract from {_fmt_curr(loan)}.",
-        tier_3=f"Balance = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Total paid carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -460,6 +460,6 @@ def _gen_pat_rep_summary_representation_choice(r: random.Random) -> Dict[str, An
         explanation=explanation,
         tier_1="Consider which tool allows you to see visual crossover points at a glance.",
         tier_2="Graphs provide an immediate visual comparison of multiple options.",
-        tier_3=f"The answer is: {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )

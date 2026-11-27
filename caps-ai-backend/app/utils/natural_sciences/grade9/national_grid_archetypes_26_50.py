@@ -325,9 +325,9 @@ def arch_27_unstable_nuclei_radioactivity_and_spontaneous_decay(rng: random.Rand
     )
     correct = "An unstable nucleus spontaneously emits particles/radiation and transforms into another element of different mass; uranium undergoes radioactive decay slowly and sustains controlled energy release"
     distractors = [
-        "Stable nuclei freeze into solid crystals and absorb all incoming sunlight.",
-        "Electrons boil off copper atoms when heated by burning coal.",
-        "Atoms multiply continuously into heavier elements with zero radiation emitted.",
+        "Stable atomic nuclei freeze into solid crystals and absorb all incoming solar radiation.",
+        "Valence electrons boil off copper atoms whenever heated by burning fossilized coal.",
+        "Atoms multiply continuously into heavier stable elements with zero radiation emitted.",
     ]
     options = [correct] + distractors
     rng.shuffle(options)
@@ -340,7 +340,7 @@ def arch_27_unstable_nuclei_radioactivity_and_spontaneous_decay(rng: random.Rand
         ["thinking_radioactive_decay_is_chemical_burning"],
         "Focus on unstable nuclei emitting particles and changing into a different atom.",
         "Spontaneous particle/radiation emission by unstable nuclei; slow natural decay of uranium.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options,
     )
 
 
@@ -392,7 +392,7 @@ def arch_29_nuclear_fusion_vs_nuclear_fission_comparison(rng: random.Random) -> 
         rng, "29", "29_nuclear_fusion_vs_nuclear_fission_comparison", prompt, correct, sol, 2, "multiple_choice",
         ["swapping_definitions_of_nuclear_fission_and_fusion"],
         "Fission = split (like fissure); Fusion = fuse/join together.",
-        correct, correct, options=options,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.', 'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options,
     )
 
 
@@ -487,7 +487,7 @@ def arch_33_coal_vs_nuclear_power_station_similarities_and_differences(rng: rand
         rng, "33", "33_coal_vs_nuclear_power_station_similarities_and_differences", prompt, correct, sol, 4, "structured",
         ["claiming_nuclear_power_stations_burn_coal_or_emit_co2_from_cooling_towers"],
         "Both boil water -> steam -> turbine -> generator! Only HOW water is heated and the waste produced differ.",
-        correct, correct,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.', correct,
     )
 
 
@@ -508,8 +508,8 @@ def arch_34_nuclear_energy_density_fuel_mass_comparison(rng: random.Random) -> D
         rng, "34", "34_nuclear_energy_density_fuel_mass_comparison", prompt, correct, sol, 3, "calculation",
         ["forgetting_to_convert_kilograms_to_tonnes"],
         "Multiply uranium mass in kg by 1 000 000, then divide by 1 000 kg per tonne.",
-        f"{eq_coal_tonnes} tonnes of coal.",
-        correct,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.',
+        'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.',
     )
 
 
@@ -570,7 +570,7 @@ def arch_36_nuclear_meltdown_case_studies_chernobyl_and_fukushima(rng: random.Ra
         rng, "36", "36_nuclear_meltdown_case_studies_chernobyl_and_fukushima", prompt, correct, sol, 2, "multiple_choice",
         ["confusing_nuclear_meltdown_radiation_with_coal_smoke"],
         "Recall Chernobyl (1986 explosion) vs Fukushima (2011 earthquake/tsunami loss of cooling water).",
-        correct, correct, options=options,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.', 'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options,
     )
 
 
@@ -663,7 +663,7 @@ def arch_40_four_stages_of_national_electricity_grid_schematic(rng: random.Rando
         rng, "40", "40_four_stages_of_national_electricity_grid_schematic", prompt, correct, sol, 4, "short_answer",
         ["swapping_transmission_and_distribution_stages_in_grid"],
         "Follow electricity outward: Power Station -> Long-distance lines -> Substation -> Homes.",
-        correct, correct, diagram_spec=spec,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.', correct, diagram_spec=spec,
     )
 
 
@@ -690,7 +690,7 @@ def arch_41_transmission_lines_pylons_and_aluminium_steel_core_cables(rng: rando
         ["claiming_transmission_cables_are_solid_copper_or_insulators"],
         "Think about weight (sagging between towers), cost, and mechanical strength against wind.",
         "Lightweight & cost-effective aluminium + high tensile strength steel core.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options,
     )
 
 
@@ -726,7 +726,7 @@ def arch_42_step_up_vs_step_down_transformer_voltage_current_effect(rng: random.
         rng, "42", "42_step_up_vs_step_down_transformer_voltage_current_effect", prompt, correct, sol, 2, "multiple_choice",
         ["thinking_step_up_transformer_increases_both_voltage_and_current"],
         "Check whether output voltage is higher (step-up) or lower (step-down) than input voltage!",
-        correct, correct, options=options, diagram_spec=spec,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.', 'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options, diagram_spec=spec,
     )
 
 
@@ -773,7 +773,7 @@ def arch_44_power_equation_p_equals_vi_current_reduction_at_high_voltage(rng: ra
         rng, "44", "44_power_equation_p_equals_vi_current_reduction_at_high_voltage", prompt, correct, sol, 4, "calculation",
         ["multiplying_p_and_v_instead_of_dividing_p_over_v"],
         "Rearrange P = V x I to get I = P / V (using watts and volts, or kW and kV consistently).",
-        correct, correct,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.', correct,
     )
 
 
@@ -853,7 +853,7 @@ def arch_47_power_surge_definition_and_causes_in_national_grid(rng: random.Rando
         rng, "47", "47_power_surge_definition_and_causes_in_national_grid", prompt, correct, sol, 2, "multiple_choice",
         ["confusing_power_surge_spike_with_voltage_blackout_drop"],
         "Think about what 'surge' means for voltage and resulting current strength.",
-        correct, correct, options=options,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.', 'Execute the full calculation or structured reasoning for national grid, checking units, signs, and National Grid conventions.', options=options,
     )
 
 
@@ -924,7 +924,7 @@ def arch_50_national_grid_end_to_end_diagnostic_synthesis(rng: random.Random) ->
         rng, "50", "50_national_grid_end_to_end_diagnostic_synthesis", prompt, correct, sol, 5, "structured",
         ["omitting_step_up_current_reduction_in_end_to_end_grid_explanation"],
         "Link all three parts: Generator induction -> Step-Up (I^2R loss saving) -> Step-Down to 230 V + surge protection.",
-        correct, correct, diagram_spec=spec,
+        'Recall the governing rule, relationship, or classification for national grid and write out the setup step.', correct, diagram_spec=spec,
     )
 
 

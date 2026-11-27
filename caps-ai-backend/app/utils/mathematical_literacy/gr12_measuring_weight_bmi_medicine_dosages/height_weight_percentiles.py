@@ -68,8 +68,8 @@ def gen_subskill_17(r: random.Random) -> Dict[str, Any]:
         f"2. {height_cm} cm aligns exactly with the {perc} column."
     )
     t1 = "Find the row for the child's age, then match the measured height in centimetres."
-    t2 = f"{height_cm} cm in the {age}-year row corresponds to {perc}."
-    t3 = f"Percentile = {correct_ans}."
+    t2 = f"Locate the {age}-year row and compare {height_cm} cm across the percentile columns."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     all_percs = ["5th Percentile", "25th Percentile", "50th Percentile (Median)", "75th Percentile", "95th Percentile"]
     custom_opts = [correct_ans] + [p for p in all_percs if p != correct_ans][:3]
@@ -134,8 +134,8 @@ def gen_subskill_18(r: random.Random) -> Dict[str, Any]:
         f"2. Her height of {height_cm} cm corresponds to the {perc} column."
     )
     t1 = "Read across the row matching the girl's age to locate her height."
-    t2 = f"{height_cm} cm matches {perc} for age {age}."
-    t3 = f"Position = {correct_ans}."
+    t2 = f"Locate the {age}-year row and compare {height_cm} cm across the percentile columns."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     all_percs = ["5th Percentile", "25th Percentile", "50th Percentile (Median)", "75th Percentile", "95th Percentile"]
     custom_opts = [correct_ans] + [p for p in all_percs if p != correct_ans][:3]
@@ -181,7 +181,7 @@ def gen_subskill_19(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Compare 55,45 kg with the numbers in the table row for 16-year-olds."
     t2 = "55,45 kg is between 52,0 kg (10th) and 57,5 kg (25th)."
-    t3 = f"Bracket = {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -231,7 +231,7 @@ def gen_subskill_20(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Look at the numbers for 50th and 75th percentiles in the 12-year row."
     t2 = "46 kg is between 42,5 kg and 50,0 kg."
-    t3 = f"Position = {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -270,7 +270,7 @@ def gen_subskill_21(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Recall the definition of a percentile: the percentage of individuals below a given mark."
     t2 = "75th percentile means taller than 75% of peers."
-    t3 = f"Meaning: {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -309,7 +309,7 @@ def gen_subskill_22(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "The 50th percentile splits data exactly into two equal halves."
     t2 = "The middle value is the median."
-    t3 = f"Statistical concept: {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -349,7 +349,7 @@ def gen_subskill_23(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Recall the medical term for chronic low height-for-age."
     t2 = "Low height-for-age over time is called stunting."
-    t3 = f"Condition: {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -389,7 +389,7 @@ def gen_subskill_24(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Acute weight drop while height remains normal is called wasting."
     t2 = "Wasting reflects acute severe weight deficit."
-    t3 = f"Term: {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,

@@ -40,6 +40,10 @@ def arch_01_flow_diagram_linear_positive_slope_integer_output(rng: random.Random
             {"step": f"Multiply input by {m}: ${m} \\times {x} = {m * x}$", "marks": 1},
             {"step": f"Add {c}: ${m * x} + {c} = {y}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Multiply input by {m}: ${m} \\times {x} = {m * x}$", "marks": 1},
+            {"step": f"Add {c}: ${m * x} + {c} = {y}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y)}",
         "hints": [
             f"First calculate the intermediate output after Step 1: ${m} \\times {x}$.",
             f"Then apply Step 2 by adding ${c}$ to that result.",
@@ -71,6 +75,10 @@ def arch_02_flow_diagram_linear_negative_slope_integer_output(rng: random.Random
             {"step": f"Multiply input by {m}: $({m}) \\times {x} = {m * x}$", "marks": 1},
             {"step": f"Add {c}: ${m * x} + {c} = {y}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Multiply input by {m}: $({m}) \\times {x} = {m * x}$", "marks": 1},
+            {"step": f"Add {c}: ${m * x} + {c} = {y}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y)}",
         "hints": [
             f"Remember that multiplying a positive number by a negative number gives a negative result: $({m}) \\times {x} = {m * x}$.",
             f"Now add ${c}$: ${m * x} + {c}$.",
@@ -103,9 +111,13 @@ def arch_03_flow_diagram_two_step_bracket_operation(rng: random.Random) -> Dict[
             {"step": f"First add {a}: ${x} + {a} = {x + a}$", "marks": 1},
             {"step": f"Then multiply by {b}: ${x + a} \\times {b} = {y}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"First add {a}: ${x} + {a} = {x + a}$", "marks": 1},
+            {"step": f"Then multiply by {b}: ${x + a} \\times {b} = {y}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y)}",
         "hints": [
             f"Follow the arrows in sequence. Step 1 adds ${a}$ to the input.",
-            f"${x} + {a} = {x + a}$.",
+            'Recall the governing rule, relationship, or classification for flow diagram two step bracket operation and write out the setup step.',
             f"Step 2 multiplies this result by ${b}$: ${x + a} \\times {b} = {y}$.",
         ],
         "misconception_tags": ["flow_sequence_misunderstanding", "distributive_error"],
@@ -136,6 +148,10 @@ def arch_04_flow_diagram_fractional_operator_output(rng: random.Random) -> Dict[
             {"step": f"Divide input by {d}: ${x} \\div {d} = {x // d}$", "marks": 1},
             {"step": f"Add {c}: ${x // d} + {c} = {y}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Divide input by {d}: ${x} \\div {d} = {x // d}$", "marks": 1},
+            {"step": f"Add {c}: ${x // d} + {c} = {y}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y)}",
         "hints": [
             f"Divide ${x}$ by ${d}$ in the first step: ${x} \\div {d} = {x // d}$.",
             f"Add ${c}$ to ${x // d}$.",
@@ -167,6 +183,10 @@ def arch_05_flow_diagram_inverse_calculate_input_from_output(rng: random.Random)
             {"step": f"Inverse Step 2: subtract {c}: ${y} - {c} = {y - c}$", "marks": 1},
             {"step": f"Inverse Step 1: divide by {m}: ${y - c} \\div {m} = {x}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Inverse Step 2: subtract {c}: ${y} - {c} = {y - c}$", "marks": 1},
+            {"step": f"Inverse Step 1: divide by {m}: ${y - c} \\div {m} = {x}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x)}",
         "hints": [
             "To find the input from the output, reverse the operations in opposite order.",
             f"Step 2 added ${c}$, so first subtract ${c}$ from ${y}$: ${y} - {c} = {y - c}$.",
@@ -198,6 +218,10 @@ def arch_06_flow_diagram_determine_missing_operator(rng: random.Random) -> Dict[
             {"step": f"Evaluate Step 1: ${m} \\times {x} = {m * x}$", "marks": 1},
             {"step": f"Find difference with output: ${y} - {m * x} = {c}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Evaluate Step 1: ${m} \\times {x} = {m * x}$", "marks": 1},
+            {"step": f"Find difference with output: ${y} - {m * x} = {c}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c)}",
         "hints": [
             f"After Step 1, the value is ${m} \\times {x} = {m * x}$.",
             f"The final output is ${y}$.",
@@ -234,6 +258,10 @@ def arch_07_table_linear_positive_coefficient_find_outputs(rng: random.Random) -
             {"step": f"Substitute $x = {target_x}$ into formula: $y = {m}({target_x}) + {c}$", "marks": 1},
             {"step": f"Calculate: $y = {m * target_x} + {c} = {target_y}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute $x = {target_x}$ into formula: $y = {m}({target_x}) + {c}$", "marks": 1},
+            {"step": f"Calculate: $y = {m * target_x} + {c} = {target_y}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"Substitute $x = {target_x}$ into the rule $y = {m}x + {c}$.",
             f"${m} \\times {target_x} = {m * target_x}$.",
@@ -270,6 +298,10 @@ def arch_08_table_linear_negative_coefficient_find_outputs(rng: random.Random) -
             {"step": f"Substitute $x = {target_x}$: $y = ({m})({target_x}) + {c}$", "marks": 1},
             {"step": f"Evaluate: ${m * target_x} + {c} = {target_y}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute $x = {target_x}$: $y = ({m})({target_x}) + {c}$", "marks": 1},
+            {"step": f"Evaluate: ${m * target_x} + {c} = {target_y}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"Substitute $x = {target_x}$ into $y = {m}x + {c}$.",
             f"$({m}) \\times {target_x} = {m * target_x}$.",
@@ -307,6 +339,11 @@ def arch_09_table_linear_missing_input_values(rng: random.Random) -> Dict[str, A
             {"step": f"Subtract {c}: ${m}k = {target_y - c}$", "marks": 1},
             {"step": f"Divide by {m}: $k = {target_x}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set up equation: ${m}k + {c} = {target_y}$", "marks": 1},
+            {"step": f"Subtract {c}: ${m}k = {target_y - c}$", "marks": 1},
+            {"step": f"Divide by {m}: $k = {target_x}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_x)}",
         "hints": [
             f"Set up the equation ${m}k + {c} = {target_y}$.",
             f"Subtract ${c}$ from both sides: ${m}k = {target_y - c}$.",
@@ -343,6 +380,10 @@ def arch_10_table_mixed_missing_inputs_and_outputs(rng: random.Random) -> Dict[s
             {"step": f"Substitute $x = {target_x}$: $Y = {m}({target_x}) + {c}$", "marks": 1},
             {"step": f"Evaluate: $Y = {target_y}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute $x = {target_x}$: $Y = {m}({target_x}) + {c}$", "marks": 1},
+            {"step": f"Evaluate: $Y = {target_y}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"Use the function formula $y = {m}x + {c}$.",
             f"Substitute $x = {target_x}$: $Y = {m} \\times {target_x} + {c}$.",
@@ -374,6 +415,10 @@ def arch_11_determine_rule_y_equals_mx_plus_c_from_table(rng: random.Random) -> 
             {"step": f"Find difference between consecutive y values: ${y_vals[1]} - {y_vals[0]} = {m}$", "marks": 1},
             {"step": f"Identify gradient $m = {m}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Find difference between consecutive y values: ${y_vals[1]} - {y_vals[0]} = {m}$", "marks": 1},
+            {"step": f"Identify gradient $m = {m}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             f"Check the change in $y$ as $x$ increases by $1$.",
             f"${y_vals[1]} - {y_vals[0]} = {m}$ and ${y_vals[2]} - {y_vals[1]} = {m}$.",
@@ -404,6 +449,9 @@ def arch_12_determine_rule_with_negative_slope_from_table(rng: random.Random) ->
         "marking_schema": [
             {"step": f"Calculate $\\Delta y = {y_vals[1]} - {y_vals[0]} = {m}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate $\\Delta y = {y_vals[1]} - {y_vals[0]} = {m}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(m)}",
         "hints": [
             f"Subtract the first output from the second output: ${y_vals[1]} - {y_vals[0]}$.",
             f"Notice that the outputs are decreasing by ${abs(m)}$ each time.",
@@ -432,6 +480,10 @@ def arch_13_determine_rule_from_verbal_description(rng: random.Random) -> Dict[s
             {"step": f"Formulate algebraic rule: $y = {m}x - {c}$", "marks": 1},
             {"step": f"Substitute $x = {x_test}$: $y = {m}({x_test}) - {c} = {y_test}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Formulate algebraic rule: $y = {m}x - {c}$", "marks": 1},
+            {"step": f"Substitute $x = {x_test}$: $y = {m}({x_test}) - {c} = {y_test}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_test)}",
         "hints": [
             f"Write the rule as an algebraic formula: $y = {m}x - {c}$.",
             f"Multiply ${m} \\times {x_test} = {m * x_test}$.",
@@ -474,6 +526,10 @@ def arch_14_match_flow_diagram_to_algebraic_formula(rng: random.Random) -> Dict[
             {"step": f"Trace operations: $x \\to {m}x \\to {m}x + {c}$", "marks": 1},
             {"step": f"Select matching option {correct_letter}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Trace operations: $x \\to {m}x \\to {m}x + {c}$", "marks": 1},
+            {"step": f"Select matching option {correct_letter}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{correct_letter}",
         "hints": [
             f"Step 1 multiplies $x$ by ${m}$, giving ${m}x$.",
             f"Step 2 adds ${c}$, giving ${m}x + {c}$.",
@@ -518,6 +574,11 @@ def arch_15_match_table_of_values_to_formula(rng: random.Random) -> Dict[str, An
             {"step": f"Substitute $x=1$ to find $c$: ${m}(1) + c = {y_vals[0]} \\implies c = {c}$", "marks": 1},
             {"step": f"Select option {correct_letter}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Determine constant difference $m = {m}$", "marks": 1},
+            {"step": f"Substitute $x=1$ to find $c$: ${m}(1) + c = {y_vals[0]} \\implies c = {c}$", "marks": 1},
+            {"step": f"Select option {correct_letter}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{correct_letter}",
         "hints": [
             f"The difference between successive $y$ values is ${y_vals[1]} - {y_vals[0]} = {m}$, so the gradient is ${m}$.",
             f"Test $x = 1$: ${m}(1) + {c} = {y_vals[0]}$, which matches the table.",
@@ -552,6 +613,10 @@ def arch_16_equivalent_formulae_algebraic_expansion_check(rng: random.Random) ->
             {"step": f"Expand Learner A: ${a}({b}x + {c}) = {m_exp}x + {c_exp}$", "marks": 1},
             {"step": f"Evaluate at $x = {x_test}$: ${m_exp}({x_test}) + {c_exp} = {y_val}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Expand Learner A: ${a}({b}x + {c}) = {m_exp}x + {c_exp}$", "marks": 1},
+            {"step": f"Evaluate at $x = {x_test}$: ${m_exp}({x_test}) + {c_exp} = {y_val}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_val)}",
         "hints": [
             f"Using Learner B: substitute $x = {x_test}$ into ${m_exp}x + {c_exp}$.",
             f"${m_exp} \\times {x_test} = {m_exp * x_test}$.",
@@ -579,6 +644,10 @@ def arch_17_linear_function_evaluate_for_negative_input(rng: random.Random) -> D
             {"step": f"Substitute $x = {x_neg}$: $y = {m}({x_neg}) + ({c})$", "marks": 1},
             {"step": f"Evaluate: ${m * x_neg} + ({c}) = {y_val}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute $x = {x_neg}$: $y = {m}({x_neg}) + ({c})$", "marks": 1},
+            {"step": f"Evaluate: ${m * x_neg} + ({c}) = {y_val}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_val)}",
         "hints": [
             f"Substitute $x = {x_neg}$ into the formula.",
             f"Calculate ${m} \\times ({x_neg}) = {m * x_neg}$.",
@@ -611,6 +680,10 @@ def arch_18_linear_function_evaluate_for_fractional_input(rng: random.Random) ->
             {"step": f"Multiply $m \\times x$: ${m} \\times \\frac{{{numer}}}{{{denom}}} = {x_times_m}$", "marks": 1},
             {"step": f"Add constant: ${x_times_m} + {c} = {y_val}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Multiply $m \\times x$: ${m} \\times \\frac{{{numer}}}{{{denom}}} = {x_times_m}$", "marks": 1},
+            {"step": f"Add constant: ${x_times_m} + {c} = {y_val}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_val)}",
         "hints": [
             f"First calculate ${m} \\times \\frac{{{numer}}}{{{denom}}} = \\frac{{{m * numer}}}{{{denom}}} = {x_times_m}$.",
             f"Then add ${c}$ to ${x_times_m}$.",
@@ -644,9 +717,12 @@ def arch_19_quadratic_function_table_evaluation_y_equals_x_squared(rng: random.R
         "marking_schema": [
             {"step": f"Substitute $x = {target_x}$: $M = ({target_x})^2 = {target_y}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute $x = {target_x}$: $M = ({target_x})^2 = {target_y}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"Squaring a number means multiplying it by itself.",
-            f"$M = {target_x} \\times {target_x} = {target_y}$.",
+            'Recall the governing rule, relationship, or classification for quadratic function table evaluation y equals x squared and write out the setup step.',
         ],
         "misconception_tags": ["quadratic_table_evaluation", "confusing_square_with_multiply_by_two"],
     }
@@ -671,9 +747,14 @@ def arch_20_quadratic_function_evaluate_y_equals_ax_squared_plus_c(rng: random.R
             {"step": f"Multiply by {a}: ${a} \\times {x**2} = {a * (x**2)}$", "marks": 1},
             {"step": f"Add {c}: ${a * (x**2)} + {c} = {y_val}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Square the input: ${x}^2 = {x**2}$", "marks": 1},
+            {"step": f"Multiply by {a}: ${a} \\times {x**2} = {a * (x**2)}$", "marks": 1},
+            {"step": f"Add {c}: ${a * (x**2)} + {c} = {y_val}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_val)}",
         "hints": [
             f"Follow the order of operations: square first, then multiply, then add.",
-            f"${x}^2 = {x**2}$.",
+            'Recall the governing rule, relationship, or classification for quadratic function evaluate y equals ax squared plus c and write out the setup step.',
             f"${a} \\times {x**2} = {a * (x**2)}$, and ${a * (x**2)} + {c} = {y_val}$.",
         ],
         "misconception_tags": ["bodmas_powers_before_multiplication", "quadratic_evaluation_order"],
@@ -698,6 +779,11 @@ def arch_21_quadratic_function_find_missing_inputs(rng: random.Random) -> Dict[s
             {"step": f"Subtract {c}: $x^2 = {y - c}$", "marks": 1},
             {"step": f"Take positive square root: $x = \\sqrt{{{y - c}}} = {x_pos}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set up equation: $x^2 + {c} = {y}$", "marks": 1},
+            {"step": f"Subtract {c}: $x^2 = {y - c}$", "marks": 1},
+            {"step": f"Take positive square root: $x = \\sqrt{{{y - c}}} = {x_pos}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_pos)}",
         "hints": [
             f"Subtract ${c}$ from ${y}$: $x^2 = {y} - {c} = {y - c}$.",
             f"Take the square root of ${y - c}$.",
@@ -731,10 +817,13 @@ def arch_22_exponential_function_table_powers_of_two(rng: random.Random) -> Dict
         "marking_schema": [
             {"step": f"Calculate $2^{{{target_x}}} = {target_y}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate $2^{{{target_x}}} = {target_y}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"In an exponential function $y = 2^x$, each term doubles the previous term.",
             f"For $x = {target_x}$, $y = 2^{{{target_x}}}$.",
-            f"$2^{{{target_x}}} = {target_y}$.",
+            'Execute the full calculation or structured reasoning for exponential function table powers of two, checking units, signs, and Functions conventions.',
         ],
         "misconception_tags": ["exponential_table_growth", "confusing_2_power_x_with_2x"],
     }
@@ -758,9 +847,13 @@ def arch_23_exponential_function_evaluate_y_equals_a_times_b_to_x(rng: random.Ra
             {"step": f"Evaluate power first: $2^{{{x}}} = {b**x}$", "marks": 1},
             {"step": f"Multiply by coefficient: ${a} \\times {b**x} = {y_val}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Evaluate power first: $2^{{{x}}} = {b**x}$", "marks": 1},
+            {"step": f"Multiply by coefficient: ${a} \\times {b**x} = {y_val}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_val)}",
         "hints": [
             f"Calculate the exponential part first: $2^{{{x}}} = {b**x}$.",
-            f"Now multiply by ${a}$: ${a} \\times {b**x} = {y_val}$.",
+            'Recall the governing rule, relationship, or classification for exponential function evaluate y equals a times b to x and write out the setup step.',
         ],
         "misconception_tags": ["multiplying_base_before_exponent", "exponential_bodmas"],
     }
@@ -783,9 +876,13 @@ def arch_24_inverse_proportion_function_xy_equals_k(rng: random.Random) -> Dict[
             {"step": f"Substitute $x = {x_test}$: $y = \\frac{{{k}}}{{{x_test}}}$", "marks": 1},
             {"step": f"Evaluate: $y = {y_val}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitute $x = {x_test}$: $y = \\frac{{{k}}}{{{x_test}}}$", "marks": 1},
+            {"step": f"Evaluate: $y = {y_val}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_val)}",
         "hints": [
             f"In an inverse proportion, the product of $x$ and $y$ is constant: $x \\times y = {k}$.",
-            f"Divide ${k}$ by ${x_test}$: $y = \\frac{{{k}}}{{{x_test}}} = {y_val}$.",
+            'Recall the governing rule, relationship, or classification for inverse proportion function xy equals k and write out the setup step.',
         ],
         "misconception_tags": ["inverse_proportion_concept", "confusing_inverse_with_direct_variation"],
     }
@@ -818,6 +915,10 @@ def arch_25_inverse_proportion_table_find_missing_values(rng: random.Random) -> 
             {"step": f"Apply product rule: ${target_x} \\times H = {k}$", "marks": 1},
             {"step": f"Solve: $H = \\frac{{{k}}}{{{target_x}}} = {target_y}$", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Apply product rule: ${target_x} \\times H = {k}$", "marks": 1},
+            {"step": f"Solve: $H = \\frac{{{k}}}{{{target_x}}} = {target_y}$", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_y)}",
         "hints": [
             f"Notice that $1 \\times {k} = {k}$ and $2 \\times {k // 2} = {k}$. Every column product is ${k}$.",
             f"Therefore, ${target_x} \\times H = {k}$.",

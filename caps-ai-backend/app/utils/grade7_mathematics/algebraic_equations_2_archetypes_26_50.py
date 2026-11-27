@@ -68,7 +68,7 @@ def arch_26_word_problem_cellphone_airtime(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_26",
-        "hints": {"tier_1": f"2m = {total_cost} - {fixed_fee}.", "tier_2": f"m = {total_cost - fixed_fee} / 2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem cellphone airtime within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem cellphone airtime and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem cellphone airtime, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["dividing_total_bill_without_subtracting_fixed_fee"]
     }
 
@@ -103,7 +103,7 @@ def arch_27_word_problem_consecutive_even_numbers(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_27",
-        "hints": {"tier_1": f"2n = {tot - 2}.", "tier_2": f"n = {tot - 2} / 2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem consecutive even numbers within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem consecutive even numbers and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem consecutive even numbers, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["consecutive_even_numbers_setup_step_error"]
     }
 
@@ -136,7 +136,7 @@ def arch_28_word_problem_consecutive_odd_numbers(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_28",
-        "hints": {"tier_1": f"2n = {tot - 2}.", "tier_2": f"n = {tot - 2} / 2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem consecutive odd numbers within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem consecutive odd numbers and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem consecutive odd numbers, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["consecutive_odd_numbers_setup_error"]
     }
 
@@ -171,7 +171,7 @@ def arch_29_word_problem_perimeter_square_with_algebraic_side(rng: random.Random
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_29",
-        "hints": {"tier_1": "Divide 36 by 4 first.", "tier_2": "2x - 1 = 9, so 2x = 10.", "tier_3": ans},
+        "hints": {"tier_1": "Divide 36 by 4 first.", "tier_2": "2x - 1 = 9, so 2x = 10.", "tier_3": 'Execute the full calculation or structured reasoning for word problem perimeter square with algebraic side, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["forgetting_to_divide_perimeter_by_four"]
     }
 
@@ -207,7 +207,7 @@ def arch_30_word_problem_saving_weekly_allowance(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_30",
-        "hints": {"tier_1": f"{weekly_save}w = {target - start_amount}.", "tier_2": f"w = {target - start_amount} / {weekly_save}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem saving weekly allowance within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem saving weekly allowance and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem saving weekly allowance, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["dividing_target_savings_without_subtracting_starting_balance"]
     }
 
@@ -240,7 +240,7 @@ def arch_31_word_problem_temperature_drop_rate(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_31",
-        "hints": {"tier_1": "3t = 28 - 16.", "tier_2": "3t = 12, so t = 4.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem temperature drop rate within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem temperature drop rate and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem temperature drop rate, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["temperature_rate_equation_setup_error"]
     }
 
@@ -274,7 +274,7 @@ def arch_32_two_step_with_fractional_coefficient(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_32",
-        "hints": {"tier_1": "First subtract 4 from 10.", "tier_2": "2/3 x = 6, multiply by 3/2.", "tier_3": ans},
+        "hints": {"tier_1": "First subtract 4 from 10.", "tier_2": "2/3 x = 6, multiply by 3/2.", "tier_3": 'Execute the full calculation or structured reasoning for two step with fractional coefficient, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["multiplying_by_fraction_inverted_wrong_step"]
     }
 
@@ -306,7 +306,7 @@ def arch_33_two_step_with_fractional_coefficient_subtraction(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_33",
-        "hints": {"tier_1": "Add 2 to both sides first: 3/5 x = 9.", "tier_2": "x = 9 × 5 / 3 = 15.", "tier_3": ans},
+        "hints": {"tier_1": "Add 2 to both sides first: 3/5 x = 9.", "tier_2": 'Recall the governing rule, relationship, or classification for two step with fractional coefficient subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step with fractional coefficient subtraction, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["subtracting_instead_of_adding_in_fractional_two_step"]
     }
 
@@ -338,7 +338,7 @@ def arch_34_two_step_decimal_equation_addition(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_34",
-        "hints": {"tier_1": "3,6 - 1,2 = 2,4.", "tier_2": "2,4 / 0,4 = 6.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step decimal equation addition within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for two step decimal equation addition and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step decimal equation addition, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["decimal_division_misalignment"]
     }
 
@@ -370,7 +370,7 @@ def arch_35_two_step_decimal_equation_subtraction(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_35",
-        "hints": {"tier_1": "5,5 + 2,0 = 7,5.", "tier_2": "7,5 / 1,5 = 5.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to two step decimal equation subtraction within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for two step decimal equation subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for two step decimal equation subtraction, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["decimal_subtraction_miscalculation"]
     }
 
@@ -408,7 +408,7 @@ def arch_36_combining_like_terms_before_solving(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_36",
-        "hints": {"tier_1": f"Combine {c1}x and {c2}x first.", "tier_2": f"{c1+c2}x = {tot - k}.", "tier_3": ans},
+        "hints": {"tier_1": f"Combine {c1}x and {c2}x first.", "tier_2": 'Recall the governing rule, relationship, or classification for combining like terms before solving and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for combining like terms before solving, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["adding_coefficients_and_constant_together"]
     }
 
@@ -446,7 +446,7 @@ def arch_37_combining_like_terms_subtraction_before_solving(rng: random.Random) 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_37",
-        "hints": {"tier_1": f"Combine {c1}x - {c2}x = {c1 - c2}x.", "tier_2": f"{c1-c2}x = {tot - k}.", "tier_3": ans},
+        "hints": {"tier_1": f"Combine {c1}x - {c2}x = {c1 - c2}x.", "tier_2": 'Recall the governing rule, relationship, or classification for combining like terms subtraction before solving and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for combining like terms subtraction before solving, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["sign_error_combining_variable_terms"]
     }
 
@@ -480,7 +480,7 @@ def arch_38_combining_constants_before_solving(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_38",
-        "hints": {"tier_1": "+3 - 8 = -5.", "tier_2": "4x - 5 = 15, so 4x = 20.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to combining constants before solving within Algebraic Equations 2.', "tier_2": "4x - 5 = 15, so 4x = 20.", "tier_3": 'Execute the full calculation or structured reasoning for combining constants before solving, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["integer_constant_combination_error"]
     }
 
@@ -514,7 +514,7 @@ def arch_39_bracket_expansion_both_sides(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_eq2_39",
-        "hints": {"tier_1": "Expand 2(x + 3) to 2x + 6.", "tier_2": "2x - x = 10 - 6.", "tier_3": ans},
+        "hints": {"tier_1": "Expand 2(x + 3) to 2x + 6.", "tier_2": 'Recall the governing rule, relationship, or classification for bracket expansion both sides and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for bracket expansion both sides, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["forgetting_to_multiply_bracket_constant"]
     }
 
@@ -553,7 +553,7 @@ def arch_40_visual_balance_scale_with_brackets(rng: random.Random) -> Dict[str, 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_40",
-        "hints": {"tier_1": f"{k}(x + {c}) = {rhs}.", "tier_2": f"x + {c} = {rhs // k}, so x = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to visual balance scale with brackets within Algebraic Equations 2.', "tier_2": f"x + {c} = {rhs // k}, so x = {ans}.", "tier_3": 'Execute the full calculation or structured reasoning for visual balance scale with brackets, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["dividing_scale_total_by_bracket_terms_incorrectly"]
     }
 
@@ -592,7 +592,7 @@ def arch_41_visual_balance_scale_variables_both_sides(rng: random.Random) -> Dic
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_eq2_41",
-        "hints": {"tier_1": f"Subtract x from both sides: 2x + {c_left} = {c_right}.", "tier_2": f"2x = {c_right - c_left}, so x = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": f"Subtract x from both sides: 2x + {c_left} = {c_right}.", "tier_2": 'Recall the governing rule, relationship, or classification for visual balance scale variables both sides and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for visual balance scale variables both sides, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["balance_scale_transposition_error"]
     }
 
@@ -623,7 +623,7 @@ def arch_42_formal_verification_lhs_rhs_tabular(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_42",
-        "hints": {"tier_1": "Substitute 8 for x in 4x - 7.", "tier_2": "4(8) - 7 = 25.", "tier_3": ans},
+        "hints": {"tier_1": "Substitute 8 for x in 4x - 7.", "tier_2": 'Recall the governing rule, relationship, or classification for formal verification lhs rhs tabular and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for formal verification lhs rhs tabular, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["verification_arithmetic_error"]
     }
 
@@ -657,7 +657,7 @@ def arch_43_checking_multiple_candidate_solutions(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_43",
-        "hints": {"tier_1": "Test each candidate in 3(x - 1) + 4.", "tier_2": "3(4) + 4 = 16.", "tier_3": ans},
+        "hints": {"tier_1": "Test each candidate in 3(x - 1) + 4.", "tier_2": 'Recall the governing rule, relationship, or classification for checking multiple candidate solutions and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for checking multiple candidate solutions, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["candidate_testing_bracket_arithmetic_error"]
     }
 
@@ -690,7 +690,7 @@ def arch_44_common_misconception_dividing_before_subtraction_trap(rng: random.Ra
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_44",
-        "hints": {"tier_1": "Dividing both sides divides every term.", "tier_2": "6 / 2 = 3.", "tier_3": ans},
+        "hints": {"tier_1": "Dividing both sides divides every term.", "tier_2": 'Recall the governing rule, relationship, or classification for common misconception dividing before subtraction trap and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for common misconception dividing before subtraction trap, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["dividing_only_variable_and_rhs_terms"]
     }
 
@@ -723,7 +723,7 @@ def arch_45_common_misconception_bracket_multiplication_omission_trap(rng: rando
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_45",
-        "hints": {"tier_1": "3 × 4 = 12.", "tier_2": "3x = 15, so x = 5.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to common misconception bracket multiplication omission trap within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for common misconception bracket multiplication omission trap and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for common misconception bracket multiplication omission trap, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["bracket_distribution_constant_omission"]
     }
 
@@ -806,7 +806,7 @@ def arch_47_reversing_flow_diagram_two_step(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_47",
-        "hints": {"tier_1": f"{out} + {c} = {out + c}.", "tier_2": f"{out + c} / {m} = {ans}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to reversing flow diagram two step within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for reversing flow diagram two step and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for reversing flow diagram two step, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["flow_diagram_reversal_order_error"]
     }
 
@@ -841,7 +841,7 @@ def arch_48_speed_distance_time_algebraic_equation(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_48",
-        "hints": {"tier_1": f"15t = {tot - walk}.", "tier_2": f"t = {tot - walk} / 15.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to speed distance time algebraic equation within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for speed distance time algebraic equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for speed distance time algebraic equation, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["speed_time_distance_equation_error"]
     }
 
@@ -877,7 +877,7 @@ def arch_49_water_tank_draining_equation(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_eq2_49",
-        "hints": {"tier_1": f"20t = {init_vol - rem_vol}.", "tier_2": f"t = {init_vol - rem_vol} / 20.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to water tank draining equation within Algebraic Equations 2.', "tier_2": 'Recall the governing rule, relationship, or classification for water tank draining equation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for water tank draining equation, checking units, signs, and Algebraic Equations 2 conventions.'},
         "misconception_tags": ["draining_rate_sign_error"]
     }
 

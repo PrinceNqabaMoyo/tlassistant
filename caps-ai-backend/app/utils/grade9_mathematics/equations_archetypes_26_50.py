@@ -35,6 +35,10 @@ def arch_26_word_problem_age_relation(rng: random.Random) -> Dict[str, Any]:
             {"step": f"Set up equation: 3x + 4 = {father_age}", "marks": 1},
             {"step": f"Solve: 3x = {father_age - 4} => x = {child_age}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set up equation: 3x + 4 = {father_age}", "marks": 1},
+            {"step": f"Solve: 3x = {father_age - 4} => x = {child_age}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(child_age)}",
         "hints": [
             "Let the daughter's age be $x$.",
             f"Equation: $3x + 4 = {father_age}$.",
@@ -62,6 +66,10 @@ def arch_27_word_problem_taxi_fare_linear(rng: random.Random) -> Dict[str, Any]:
             {"step": f"Set up equation: {base} + {rate}d = {total}", "marks": 1},
             {"step": f"Solve: {rate}d = {total - base} => d = {km}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set up equation: {base} + {rate}d = {total}", "marks": 1},
+            {"step": f"Solve: {rate}d = {total - base} => d = {km}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(km)}",
         "hints": [
             f"Cost equation: ${base} + {rate}d = {total}$.",
             f"Subtract base fee: ${rate}d = {total - base}$.",
@@ -88,10 +96,14 @@ def arch_28_word_problem_perimeter_isosceles_triangle(rng: random.Random) -> Dic
             {"step": f"Set up perimeter equation: 2x + 2x + 10 = {p}", "marks": 1},
             {"step": f"Solve: 4x = {p - 10} => x = {x_val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set up perimeter equation: 2x + 2x + 10 = {p}", "marks": 1},
+            {"step": f"Solve: 4x = {p - 10} => x = {x_val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(x_val)}",
         "hints": [
             f"Perimeter is the sum of all three sides: $2x + 2x + 10 = {p}$.",
             f"$4x + 10 = {p} \\implies 4x = {p - 10}$.",
-            f"$x = {x_val}$.",
+            'Execute the full calculation or structured reasoning for word problem perimeter isosceles triangle, checking units, signs, and Equations conventions.',
         ],
     }
 
@@ -114,6 +126,10 @@ def arch_29_quadratic_equation_factorised_two_positive_roots(rng: random.Random)
             {"step": f"Apply zero product property: x - {p} = 0 or x - {q} = 0", "marks": 1},
             {"step": f"Roots are x = {p} or x = {q}; larger root is {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Apply zero product property: x - {p} = 0 or x - {q} = 0", "marks": 1},
+            {"step": f"Roots are x = {p} or x = {q}; larger root is {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Zero Product Property: If $A \\times B = 0$, then $A = 0$ or $B = 0$.",
             f"$x - {p} = 0 \\implies x = {p}$, or $x - {q} = 0 \\implies x = {q}$.",
@@ -139,9 +155,12 @@ def arch_30_quadratic_equation_factorised_mixed_roots(rng: random.Random) -> Dic
         "marking_schema": [
             {"step": f"Set x + {p} = 0 => x = -{p}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Set x + {p} = 0 => x = -{p}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Set each factor to zero: $x + {p} = 0$ or $x - {q} = 0$.",
-            f"$x = -{p}$ or $x = {q}$.",
+            'Recall the governing rule, relationship, or classification for quadratic equation factorised mixed roots and write out the setup step.',
             f"The negative root is ${ans}$.",
         ],
     }
@@ -163,6 +182,10 @@ def arch_31_quadratic_equation_common_factor(rng: random.Random) -> Dict[str, An
             {"step": f"Factorise by taking out common factor x: x(x - {k}) = 0", "marks": 1},
             {"step": f"Identify non-zero root: x = {k}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factorise by taking out common factor x: x(x - {k}) = 0", "marks": 1},
+            {"step": f"Identify non-zero root: x = {k}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(k)}",
         "hints": [
             f"Factorise: $x(x - {k}) = 0$.",
             f"This gives $x = 0$ or $x - {k} = 0 \\implies x = {k}$.",
@@ -188,6 +211,10 @@ def arch_32_quadratic_equation_difference_of_squares_positive_root(rng: random.R
             {"step": f"Factorise: (x - {k})(x + {k}) = 0", "marks": 1},
             {"step": f"Positive root is x = {k}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factorise: (x - {k})(x + {k}) = 0", "marks": 1},
+            {"step": f"Positive root is x = {k}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(k)}",
         "hints": [
             f"Factorise as a difference of squares: $(x - {k})(x + {k}) = 0$.",
             f"Solutions are $x = {k}$ or $x = -{k}$.",
@@ -212,6 +239,10 @@ def arch_33_quadratic_equation_difference_of_squares_with_coefficient(rng: rando
             {"step": "Divide by 4 or factorise: 4(x^2 - 9) = 0", "marks": 1},
             {"step": f"Solve x^2 = 9 => x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Divide by 4 or factorise: 4(x^2 - 9) = 0", "marks": 1},
+            {"step": f"Solve x^2 = 9 => x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Divide both sides by 4: $x^2 - 9 = 0$.",
             "Factorise: $(x - 3)(x + 3) = 0$.",
@@ -241,6 +272,10 @@ def arch_34_quadratic_equation_trinomial_standard_form(rng: random.Random) -> Di
             {"step": f"Factorise trinomial: (x - {p})(x - {q}) = 0", "marks": 1},
             {"step": f"State larger root: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factorise trinomial: (x - {p})(x - {q}) = 0", "marks": 1},
+            {"step": f"State larger root: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Factorise: two numbers multiplying to ${last}$ and adding to $-{mid}$ are $-{p}$ and $-{q}$.",
             f"$(x - {p})(x - {q}) = 0 \\implies x = {p}$ or $x = {q}$.",
@@ -268,6 +303,10 @@ def arch_35_quadratic_equation_trinomial_mixed_signs(rng: random.Random) -> Dict
             {"step": "Factorise: (x + 5)(x - 3) = 0", "marks": 1},
             {"step": f"Identify positive root: x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Factorise: (x + 5)(x - 3) = 0", "marks": 1},
+            {"step": f"Identify positive root: x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Factorise the trinomial: $(x + 5)(x - 3) = 0$.",
             "This gives $x = -5$ or $x = 3$.",
@@ -293,6 +332,10 @@ def arch_36_quadratic_equation_rhs_non_zero_rearrange(rng: random.Random) -> Dic
             {"step": "Rearrange to standard form: x^2 + 5x - 24 = 0", "marks": 1},
             {"step": f"Factorise (x + 8)(x - 3) = 0 to find positive root x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Rearrange to standard form: x^2 + 5x - 24 = 0", "marks": 1},
+            {"step": f"Factorise (x + 8)(x - 3) = 0 to find positive root x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Before factorising, the equation must equal zero! Subtract 24: $x^2 + 5x - 24 = 0$.",
             "Factorise: $(x + 8)(x - 3) = 0$.",
@@ -319,10 +362,14 @@ def arch_37_quadratic_equation_perfect_square(rng: random.Random) -> Dict[str, A
             {"step": f"Factorise as perfect square: (x - {k})^2 = 0", "marks": 1},
             {"step": f"State root x = {k}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factorise as perfect square: (x - {k})^2 = 0", "marks": 1},
+            {"step": f"State root x = {k}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(k)}",
         "hints": [
             f"Factorise: $(x - {k})(x - {k}) = (x - {k})^2 = 0$.",
-            f"Set $x - {k} = 0$.",
-            f"$x = {k}$.",
+            'Recall the governing rule, relationship, or classification for quadratic equation perfect square and write out the setup step.',
+            'Execute the full calculation or structured reasoning for quadratic equation perfect square, checking units, signs, and Equations conventions.',
         ],
     }
 
@@ -343,10 +390,14 @@ def arch_38_exponential_equation_base_two_integer(rng: random.Random) -> Dict[st
             {"step": f"Express {val} as power of 2: 2^{k}", "marks": 1},
             {"step": f"Equate exponents: x = {k}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Express {val} as power of 2: 2^{k}", "marks": 1},
+            {"step": f"Equate exponents: x = {k}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(k)}",
         "hints": [
             f"Express the right-hand side in base 2: ${val} = 2^{{{k}}}$.",
             f"Since the bases are equal ($2^x = 2^{{{k}}}$), equate the exponents.",
-            f"$x = {k}$.",
+            'Execute the full calculation or structured reasoning for exponential equation base two integer, checking units, signs, and Equations conventions.',
         ],
     }
 
@@ -367,8 +418,12 @@ def arch_39_exponential_equation_base_three_integer(rng: random.Random) -> Dict[
             {"step": f"Express {val} as 3^{k}", "marks": 1},
             {"step": f"Equate exponents: x = {k}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Express {val} as 3^{k}", "marks": 1},
+            {"step": f"Equate exponents: x = {k}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(k)}",
         "hints": [
-            f"${val} = 3^{{{k}}}$.",
+            'Focus on the core quantities and terms linked to exponential equation base three integer within Equations.',
             f"If $3^x = 3^{{{k}}}$, then $x = {k}$.",
         ],
     }
@@ -390,9 +445,13 @@ def arch_40_exponential_equation_base_five_integer(rng: random.Random) -> Dict[s
             {"step": f"Express {val} as 5^{k}", "marks": 1},
             {"step": f"State x = {k}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Express {val} as 5^{k}", "marks": 1},
+            {"step": f"State x = {k}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(k)}",
         "hints": [
-            f"${val} = 5^{{{k}}}$.",
-            f"$x = {k}$.",
+            'Focus on the core quantities and terms linked to exponential equation base five integer within Equations.',
+            'Recall the governing rule, relationship, or classification for exponential equation base five integer and write out the setup step.',
         ],
     }
 
@@ -414,6 +473,10 @@ def arch_41_exponential_equation_linear_exponent(rng: random.Random) -> Dict[str
             {"step": f"Rewrite RHS: 2^{{x + 1}} = 2^{k}", "marks": 1},
             {"step": f"Equate exponents: x + 1 = {k} => x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Rewrite RHS: 2^{{x + 1}} = 2^{k}", "marks": 1},
+            {"step": f"Equate exponents: x + 1 = {k} => x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Write ${val}$ as a power of 2: ${val} = 2^{{{k}}}$.",
             f"Equate exponents: $x + 1 = {k}$.",
@@ -437,9 +500,13 @@ def arch_42_exponential_equation_negative_exponent(rng: random.Random) -> Dict[s
             {"step": "Rewrite 1/9 as 1/3^2 = 3^(-2)", "marks": 1},
             {"step": f"Equate exponents: x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Rewrite 1/9 as 1/3^2 = 3^(-2)", "marks": 1},
+            {"step": f"Equate exponents: x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Use the negative exponent rule: $\\frac{1}{a^n} = a^{-n}$.",
-            "$\\frac{1}{9} = \\frac{1}{3^2} = 3^{-2}$.",
+            'Recall the governing rule, relationship, or classification for exponential equation negative exponent and write out the setup step.',
             f"Therefore, $3^x = 3^{{-2}} \\implies x = {ans}$.",
         ],
     }
@@ -460,9 +527,13 @@ def arch_43_exponential_equation_fractional_base(rng: random.Random) -> Dict[str
             {"step": "Rewrite LHS as 2^(-x) and RHS as 2^3", "marks": 1},
             {"step": f"Equate exponents: -x = 3 => x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Rewrite LHS as 2^(-x) and RHS as 2^3", "marks": 1},
+            {"step": f"Equate exponents: -x = 3 => x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "$\\frac{1}{2} = 2^{-1}$, so $\\left(\\frac{1}{2}\\right)^x = 2^{-x}$.",
-            "$8 = 2^3$.",
+            'Recall the governing rule, relationship, or classification for exponential equation fractional base and write out the setup step.',
             f"$2^{{-x}} = 2^3 \\implies -x = 3 \\implies x = {ans}$.",
         ],
     }
@@ -483,10 +554,14 @@ def arch_44_exponential_equation_base_ten_powers(rng: random.Random) -> Dict[str
             {"step": "Rewrite 10 000 as 10^4", "marks": 1},
             {"step": f"Equate exponents: 2x = 4 => x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Rewrite 10 000 as 10^4", "marks": 1},
+            {"step": f"Equate exponents: 2x = 4 => x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
-            "$10\\,000 = 10^4$.",
+            'Focus on the core quantities and terms linked to exponential equation base ten powers within Equations.',
             "Equate exponents: $2x = 4$.",
-            f"$x = {ans}$.",
+            'Execute the full calculation or structured reasoning for exponential equation base ten powers, checking units, signs, and Equations conventions.',
         ],
     }
 
@@ -508,6 +583,11 @@ def arch_45_equation_with_algebraic_fraction_cross_multiplication(rng: random.Ra
             {"step": "Expand: 2x + 4 = 3x - 3", "marks": 1},
             {"step": f"Solve: x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Cross-multiply: 2(x + 2) = 3(x - 1)", "marks": 1},
+            {"step": "Expand: 2x + 4 = 3x - 3", "marks": 1},
+            {"step": f"Solve: x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Multiply across denominators: $2(x + 2) = 3(x - 1)$.",
             "Expand brackets: $2x + 4 = 3x - 3$.",
@@ -531,6 +611,10 @@ def arch_46_equation_with_single_fraction_term(rng: random.Random) -> Dict[str, 
             {"step": "Multiply both sides by 5: 2x - 3 = 15", "marks": 1},
             {"step": f"Solve: 2x = 18 => x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Multiply both sides by 5: 2x - 3 = 15", "marks": 1},
+            {"step": f"Solve: 2x = 18 => x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Multiply both sides by 5 to clear the fraction: $2x - 3 = 3 \\times 5 = 15$.",
             "Add 3: $2x = 18$.",
@@ -557,10 +641,14 @@ def arch_47_error_analysis_diagnosing_sign_error_in_transposition(rng: random.Ra
             {"step": "Identify that +5 should become -5 when transposed: 3x = 20 - 5 = 15", "marks": 1},
             {"step": f"Calculate correct value: x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify that +5 should become -5 when transposed: 3x = 20 - 5 = 15", "marks": 1},
+            {"step": f"Calculate correct value: x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "When moving a term across the equals sign, its sign must invert: $+5$ becomes $-5$.",
             "Correct step: $3x = 20 - 5 = 15$.",
-            f"$x = {ans}$.",
+            'Execute the full calculation or structured reasoning for error analysis diagnosing sign error in transposition, checking units, signs, and Equations conventions.',
         ],
     }
 
@@ -580,6 +668,9 @@ def arch_48_error_analysis_diagnosing_division_by_zero_variable(rng: random.Rand
         "marking_schema": [
             {"step": f"Identify the lost root from dividing by variable: x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify the lost root from dividing by variable: x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "You cannot divide by a variable that could equal zero.",
             "Correct method: $x^2 - 5x = 0 \\implies x(x - 5) = 0$.",
@@ -604,6 +695,10 @@ def arch_49_geometric_application_pythagoras_equation(rng: random.Random) -> Dic
             {"step": "Evaluate squares: x^2 + 144 = 169", "marks": 1},
             {"step": f"Subtract: x^2 = 25 => x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Evaluate squares: x^2 + 144 = 169", "marks": 1},
+            {"step": f"Subtract: x^2 = 25 => x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "$x^2 + 144 = 169$.",
             "$x^2 = 169 - 144 = 25$.",
@@ -630,6 +725,11 @@ def arch_50_compound_multi_step_equation_solving_challenge(rng: random.Random) -
             {"step": "Combine like terms: 4x - 11 = 17", "marks": 1},
             {"step": f"Solve: 4x = 28 => x = {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Expand brackets: 6x - 3 - 2x - 8 = 17", "marks": 1},
+            {"step": "Combine like terms: 4x - 11 = 17", "marks": 1},
+            {"step": f"Solve: 4x = 28 => x = {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Expand both brackets carefully: $6x - 3 - 2x - 8 = 17$.",
             "Combine like terms: $4x - 11 = 17$.",

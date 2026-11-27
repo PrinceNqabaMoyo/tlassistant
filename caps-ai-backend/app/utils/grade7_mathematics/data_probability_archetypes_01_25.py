@@ -221,7 +221,7 @@ def arch_04_sample_space_listing_fair_coin(rng: random.Random) -> Dict[str, Any]
         "hints": {
             "tier_1": "A coin has only two sides: Heads or Tails.",
             "tier_2": "Favourable = 1; Total = 2.",
-            "tier_3": "1/2 or 50%."
+            "tier_3": 'Execute the full calculation or structured reasoning for sample space listing fair coin, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["coin_landing_on_edge_misconception"],
         "marking_schema": {
@@ -260,8 +260,8 @@ def arch_05_probability_coin_toss_head_tail(rng: random.Random) -> Dict[str, Any
         "learning_objective_id": "math_g7_pr_05",
         "hints": {
             "tier_1": "1 tail out of 2 sides.",
-            "tier_2": "Fraction is 1/2.",
-            "tier_3": "1/2."
+            "tier_2": 'Recall the governing rule, relationship, or classification for probability coin toss head tail and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for probability coin toss head tail, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["arithmetic_probability_fraction_error"],
         "marking_schema": {
@@ -303,7 +303,7 @@ def arch_06_probability_fair_die_single_number(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": f"How many {target_num}s are on a die? Only 1.",
             "tier_2": "How many total faces? 6.",
-            "tier_3": "1/6."
+            "tier_3": 'Execute the full calculation or structured reasoning for probability fair die single number, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["die_number_substituted_for_probability"],
         "marking_schema": {
@@ -445,7 +445,7 @@ def arch_09_probability_fair_die_greater_than_threshold(rng: random.Random) -> D
         "hints": {
             "tier_1": f"Do not include {thresh}! Strictly greater than {thresh}.",
             "tier_2": f"Favourable numbers: {favs}.",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for probability fair die greater than threshold, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["including_boundary_in_strictly_greater"],
         "marking_schema": {
@@ -486,8 +486,8 @@ def arch_10_probability_fair_die_multiples(rng: random.Random) -> Dict[str, Any]
         "learning_objective_id": "math_g7_pr_10",
         "hints": {
             "tier_1": "Which numbers on a die divide by 3 with no remainder? 3 and 6.",
-            "tier_2": "2 out of 6 numbers.",
-            "tier_3": "2/6 = 1/3."
+            "tier_2": 'Recall the governing rule, relationship, or classification for probability fair die multiples and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for probability fair die multiples, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["factor_multiple_confusion"],
         "marking_schema": {
@@ -596,7 +596,7 @@ def arch_12_probability_spinner_equal_sectors_svg(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Count how many equal sectors there are.",
             "tier_2": f"1 {target_color.lower()} sector out of 4 total equal sectors.",
-            "tier_3": "1/4 or 25%."
+            "tier_3": 'Execute the full calculation or structured reasoning for probability spinner equal sectors svg, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["spinner_sector_count_error"],
         "marking_schema": {
@@ -697,7 +697,7 @@ def arch_14_probability_spinner_composite_regions(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Add the Red sectors and Blue sectors together.",
             "tier_2": "3 + 2 = 5 favourable sectors out of 8.",
-            "tier_3": "5/8."
+            "tier_3": 'Execute the full calculation or structured reasoning for probability spinner composite regions, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["multiplying_instead_of_adding_for_or_events"],
         "marking_schema": {
@@ -793,9 +793,9 @@ def arch_16_probability_marbles_bag_simplified_fraction(rng: random.Random) -> D
         "marks": 2,
         "learning_objective_id": "math_g7_pr_16",
         "hints": {
-            "tier_1": f"Total beads = {total}.",
+            "tier_1": 'Focus on the core quantities and terms linked to probability marbles bag simplified fraction within Data Probability.',
             "tier_2": f"6 / 20. Divide top and bottom by 2.",
-            "tier_3": "3/10."
+            "tier_3": 'Execute the full calculation or structured reasoning for probability marbles bag simplified fraction, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["forgetting_to_simplify_probability_fraction"],
         "marking_schema": {
@@ -843,8 +843,8 @@ def arch_17_probability_marbles_bag_decimal_and_percentage(rng: random.Random) -
         "learning_objective_id": "math_g7_pr_17",
         "hints": {
             "tier_1": "10 out of 50 simplifies to 1 out of 5.",
-            "tier_2": "1 ÷ 5 = 0,2.",
-            "tier_3": "0,2 = 20%."
+            "tier_2": 'Recall the governing rule, relationship, or classification for probability marbles bag decimal and percentage and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for probability marbles bag decimal and percentage, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["decimal_percentage_conversion_error"],
         "marking_schema": {
@@ -890,8 +890,8 @@ def arch_18_probability_marbles_bag_or_event(rng: random.Random) -> Dict[str, An
         "learning_objective_id": "math_g7_pr_18",
         "hints": {
             "tier_1": "Add the yellow (5) and red (3) tokens together.",
-            "tier_2": "8 out of 10 tokens.",
-            "tier_3": "8/10 = 4/5."
+            "tier_2": 'Recall the governing rule, relationship, or classification for probability marbles bag or event and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for probability marbles bag or event, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["multiplying_instead_of_adding_for_or_events"],
         "marking_schema": {
@@ -938,7 +938,7 @@ def arch_19_probability_marbles_bag_complementary_not_event(rng: random.Random) 
         "hints": {
             "tier_1": "How many sweets are NOT green? 20 - 4 = 16.",
             "tier_2": "Fraction is 16/20. Simplify.",
-            "tier_3": "4/5."
+            "tier_3": 'Execute the full calculation or structured reasoning for probability marbles bag complementary not event, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["complementary_event_subtraction_error"],
         "marking_schema": {
@@ -982,8 +982,8 @@ def arch_20_probability_buttons_colored_proportions(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g7_pr_20",
         "hints": {
             "tier_1": "Total buttons = 15 + 10 + 25 = 50.",
-            "tier_2": "25 out of 50.",
-            "tier_3": "25/50 = 1/2 (50%)."
+            "tier_2": 'Recall the governing rule, relationship, or classification for probability buttons colored proportions and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for probability buttons colored proportions, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["arithmetic_addition_error"],
         "marking_schema": {
@@ -1026,7 +1026,7 @@ def arch_21_probability_cards_red_or_black_color(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Half the cards are red and half are black.",
             "tier_2": "26 red cards out of 52.",
-            "tier_3": "1/2 or 50%."
+            "tier_3": 'Execute the full calculation or structured reasoning for probability cards red or black color, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["wrong_deck_card_count"],
         "marking_schema": {
@@ -1069,7 +1069,7 @@ def arch_22_probability_cards_specific_suit(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": "There are 4 equal suits in a deck.",
             "tier_2": f"13 {suit} cards out of 52.",
-            "tier_3": "13/52 = 1/4."
+            "tier_3": 'Execute the full calculation or structured reasoning for probability cards specific suit, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["wrong_suit_card_count"],
         "marking_schema": {
@@ -1118,7 +1118,7 @@ def arch_23_probability_cards_ace_or_face_card(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": f"How many {card_type}s exist in the entire deck of 52 cards?",
             "tier_2": f"Favourable count = {count}. Divide by 52.",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for probability cards ace or face card, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["face_card_count_confusion"],
         "marking_schema": {
@@ -1214,7 +1214,7 @@ def arch_25_probability_letter_tiles_word_vowels(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Count total letters: P-R-O-B-A-B-I-L-I-T-Y = 11.",
             "tier_2": "Vowels: O, A, I, I (both Is count!).",
-            "tier_3": "4/11."
+            "tier_3": 'Execute the full calculation or structured reasoning for probability letter tiles word vowels, checking units, signs, and Data Probability conventions.'
         },
         "misconception_tags": ["counting_repeated_letter_only_once"],
         "marking_schema": {

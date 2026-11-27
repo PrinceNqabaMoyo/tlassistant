@@ -59,7 +59,7 @@ def _b26(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Use the 8% formal jobs share shown in the diagram.",
             "tier_2": f"Calculate 8% of {region_workers}.",
-            "tier_3": f"Compute (8 / 100) x {region_workers} = {agri_workers} jobs.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["uses_12_percent_agro_gdp_instead_of_8_percent_employment"],
         [
@@ -137,7 +137,7 @@ def _b28(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Subtract drought tonnage from normal tonnage first.",
             "tier_2": f"Multiply lost tonnes by {_fmt_rand(price_per_t)}/tonne.",
-            "tier_3": f"Compute ({normal_t} - {drought_t}) x {price_per_t} = {_fmt_rand(loss_r)}.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["multiplies_drought_tonnage_instead_of_lost_tonnage"],
         [
@@ -206,7 +206,7 @@ def _b30(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Think of the major infectious and chronic epidemics documented across South African communities.",
             "tier_2": "Eliminate minor temporary injuries or mild allergies.",
-            "tier_3": "Select 'HIV/Aids and Tuberculosis (TB)'.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["trivialises_major_socioeconomic_health_epidemics"],
     )
@@ -317,7 +317,7 @@ def _b33(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Compute total missed worker-shifts first (absent workers x days missed).",
             "tier_2": f"Multiply missed shifts by {units_per_shift} units/shift, then multiply by {_fmt_rand(unit_val)}.",
-            "tier_3": f"Compute {absent} x {days} x {units_per_shift} x {unit_val} = {_fmt_rand(lost_r)}.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["forgets_one_multiplier_in_chain"],
         [
@@ -390,7 +390,7 @@ def _b35(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Separate physical weather/earth emergencies from community-wide illness disruptions.",
             "tier_2": "Flooded stock & broken bridges->Natural Disaster; unstaffed shifts & clinic-bill diversions->Health Epidemic.",
-            "tier_3": "Fill in Natural Disaster Impact or Health Epidemic Impact.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["confuses_epidemic_absenteeism_with_natural_disasters"],
     )
@@ -413,7 +413,7 @@ def _b36(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Name the monthly financial contract where an insurer compensates a firm after fire, flood, or theft.",
             "tier_2": "Informal stalls typically cannot afford or qualify for this protection, whereas formal firms rely on it.",
-            "tier_3": "Select 'Commercial property and stock insurance'.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["assumes_government_automatically_replaces_every_private_shop_free"],
     )
@@ -440,7 +440,7 @@ def _b37(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Think of the three levels of formal compliance: company register, national tax authority, and local municipal permits.",
             "tier_2": "Eliminate options avoiding tax registration, accounting records, or bank accounts.",
-            "tier_3": "Select the option combining CIPC, SARS, and municipal trading/safety permits.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["thinks_social_media_page_alone_makes_a_business_formal"],
     )
@@ -519,7 +519,7 @@ def _b39(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Divide informal jobs by total jobs and multiply by 100, then explain the community case for safe stalls.",
             "tier_2": f"Compute ({informal_jobs} / {total}) x 100 and relate to hygiene, shelter, and livelihoods in {town}.",
-            "tier_3": f"State {inf_pct}% and explain poverty reduction, cleaner markets, and stepping-stone enterprise growth.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["calculates_formal_percentage_instead_of_informal_percentage"],
         [
@@ -602,7 +602,7 @@ def _b41(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Find litres burned per day first, then cost per day, then multiply by 20 days.",
             "tier_2": f"Compute {hours} x {litres_hr} x {fuel_price} x {days}.",
-            "tier_3": f"Calculate {_fmt_rand(daily_cost)} x {days} = {_fmt_rand(total_fuel_r)}.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["forgets_litres_per_hour_or_trading_days"],
         [
@@ -639,7 +639,7 @@ def _b42(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Look for VAT receipts & card machines vs broken-bulk single units & taxi-rank mobility.",
             "tier_2": "VAT/PAYE belong to Formal Supermarket; single loose items and commuter stalls belong to Informal Spaza / Hawker.",
-            "tier_3": "Fill in Formal Supermarket or Informal Spaza / Hawker.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["confuses_informal_broken_bulk_convenience_with_formal_supermarkets"],
     )
@@ -683,7 +683,7 @@ def _b43(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Read all three boxes left to right, then subtract the left box cost from the right box sales.",
             "tier_2": f"Define inputs ({_fmt_rand(raw_r)}), transformation, and outputs ({_fmt_rand(sales_r)}), plus the difference.",
-            "tier_3": f"Compute {_fmt_rand(sales_r)} - {_fmt_rand(raw_r)} = {_fmt_rand(margin)} alongside the three definitions.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["confuses_gross_sales_with_value_added"],
         [
@@ -721,7 +721,7 @@ def _b44(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Add both expenses (stock + taxi fare) before subtracting from cash sales.",
             "tier_2": f"Subtract ({_fmt_rand(stock_cost)} + {_fmt_rand(taxi_cost)}) from {_fmt_rand(gross_sales)}.",
-            "tier_3": f"Compute {_fmt_rand(gross_sales)} - {_fmt_rand(stock_cost + taxi_cost)} = {_fmt_rand(net_profit)}.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["forgets_to_deduct_taxi_transport_fare"],
         [
@@ -755,7 +755,7 @@ def _b45(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Look for legal worker protections enforced inside registered formal workplaces.",
             "tier_2": "Informal self-employed traders lack UIF and paid sick leave; registered firms must provide them.",
-            "tier_3": "Select the option mentioning UIF, minimum wages, contracts, and paid leave.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["confuses_informal_flexibility_with_statutory_uif_rights"],
     )
@@ -899,7 +899,7 @@ def _b49(rng: random.Random) -> Dict[str, Any]:
         {
             "tier_1": "Match government growth policy, climate hazard, worker disease impact, and commercial rivalry.",
             "tier_2": "BBBEE->Formal Support Policy, drought->Natural Disaster, HIV/TB->Health Epidemic, rival takeaways->Market Competition.",
-            "tier_3": "Fill in the exact four category labels cleanly.",
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         ["confuses_market_competition_with_natural_disasters"],
     )

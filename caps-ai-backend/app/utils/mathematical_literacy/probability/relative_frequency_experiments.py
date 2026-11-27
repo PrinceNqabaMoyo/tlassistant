@@ -54,7 +54,7 @@ def _gen_prob_exp_relative_frequency_calculation(r: random.Random) -> Dict[str, 
         explanation=explanation,
         tier_1="Relative frequency = Frequency ÷ Total trials.",
         tier_2=f"Calculate {occurred} ÷ {trials}.",
-        tier_3=f"Relative frequency = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -98,9 +98,9 @@ def _gen_prob_exp_compare_relative_to_theoretical(r: random.Random) -> Dict[str,
         correct_ans=correct_ans,
         options=options,
         explanation=explanation,
-        tier_1="Relative frequency comes from the experiment: {heads} out of {trials}.",
-        tier_2="Theoretical probability is always 1/2 = 50% for a fair coin.",
-        tier_3=f"Comparison: {correct_ans}.",
+        tier_1=f"Relative frequency comes from the experiment: {heads} out of {trials}.",
+        tier_2="Evaluate Theoretical probability is always 1/2 carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -146,7 +146,7 @@ def _gen_prob_exp_law_of_large_numbers(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="As you do more and more trials, random fluctuations average out.",
         tier_2="Relative frequency approaches the theoretical probability.",
-        tier_3=f"The answer is: {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -190,7 +190,7 @@ def _gen_prob_exp_expected_frequency_prediction(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="Expected frequency = Probability × Total trials.",
         tier_2=f"Calculate (1/6) × {trials}.",
-        tier_3=f"Expected frequency = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -230,7 +230,7 @@ def _gen_prob_exp_gamblers_fallacy_independent_trials(r: random.Random) -> Dict[
         explanation=explanation,
         tier_1="The coin has no memory of past flips.",
         tier_2="Each toss is completely independent.",
-        tier_3=f"Probability remains {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -275,7 +275,7 @@ def _gen_prob_exp_detecting_biased_die(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Compare each frequency with the expected frequency of 100.",
         tier_2="Number 6 appeared 320 times (abnormally high).",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -320,7 +320,7 @@ def _gen_prob_exp_pin_tack_landing_orientation(r: random.Random) -> Dict[str, An
         explanation=explanation,
         tier_1="Divide the number of times it landed point-up by the total drops.",
         tier_2=f"Calculate {point_up} ÷ {total_drops}.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -367,8 +367,8 @@ def _gen_prob_exp_batch_sampling_defect_estimate(r: random.Random) -> Dict[str, 
         options=options,
         explanation=explanation,
         tier_1="Find the defect rate: defects ÷ sample size.",
-        tier_2=f"Rate = {defects} ÷ {sample_size}. Multiply by {shipment_size}.",
-        tier_3=f"Estimated defects = {correct_ans}.",
+        tier_2="Substitute the given values into the formula and compute the result carefully.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -415,7 +415,7 @@ def _gen_prob_exp_class_survey_empirical_probability(r: random.Random) -> Dict[s
         options=options,
         explanation=explanation,
         tier_1="Divide taxi learners by the total class learners.",
-        tier_2=f"{taxi} ÷ {total_class}.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_2=f"Compute {taxi} ÷ {total_class} carefully and verify the final units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )

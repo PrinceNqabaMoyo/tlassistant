@@ -243,8 +243,8 @@ def arch_30_triangular_prism_net(rng: random.Random, seed: int) -> Dict[str, Any
         ],
         "hints": [
             "Count the shapes in the unfolded net of the triangular prism.",
-            f"There are {count_ans} {shape_part}.",
-            f"Answer: {count_ans}.",
+            'Recall the governing rule, relationship, or classification for triangular prism net and write out the setup step.',
+            'Execute the full calculation or structured reasoning for triangular prism net, checking units, signs, and Geometry 3D Objects conventions.',
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     }
@@ -546,7 +546,7 @@ def arch_37_cross_section_cube_diagonal(rng: random.Random, seed: int) -> Dict[s
         ],
         "hints": [
             f"Consider the cut: {desc}.",
-            f"{reason}",
+            'Recall the governing rule, relationship, or classification for cross section cube diagonal and write out the setup step.',
             f"The answer is {shape_ans}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -596,7 +596,7 @@ def arch_38_cross_section_cylinder(rng: random.Random, seed: int) -> Dict[str, A
         ],
         "hints": [
             "A horizontal cut through a cylinder gives a circle.",
-            "A vertical cut perpendicular to the bases gives a rectangle.",
+            'Recall the governing rule, relationship, or classification for cross section cylinder and write out the setup step.',
             f"The answer is {ans}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -646,7 +646,7 @@ def arch_39_cross_section_cone(rng: random.Random, seed: int) -> Dict[str, Any]:
         ],
         "hints": [
             "Horizontal cut parallel to base -> circle.",
-            "Vertical cut through apex -> isosceles triangle.",
+            'Recall the governing rule, relationship, or classification for cross section cone and write out the setup step.',
             f"The answer is {ans}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -695,7 +695,7 @@ def arch_40_cross_section_square_pyramid(rng: random.Random, seed: int) -> Dict[
         ],
         "hints": [
             "Slicing parallel to the base gives a smaller version of the base (square).",
-            "Slicing vertically through the apex gives an isosceles triangle.",
+            'Recall the governing rule, relationship, or classification for cross section square pyramid and write out the setup step.',
             f"The answer is {ans}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -776,7 +776,7 @@ def arch_42_right_vs_oblique_prisms(rng: random.Random, seed: int) -> Dict[str, 
         ],
         "hints": [
             "'Right' in geometry means perpendicular or right-angled.",
-            "The lateral edges meet the base at 90°.",
+            'Recall the governing rule, relationship, or classification for right vs oblique prisms and write out the setup step.',
             f"The answer is {ans}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -816,7 +816,7 @@ def arch_43_right_vs_oblique_pyramids(rng: random.Random, seed: int) -> Dict[str
         ],
         "hints": [
             "In a right pyramid, the apex is aligned centrally above the base.",
-            f"The altitude hits the {ans}.",
+            'Recall the governing rule, relationship, or classification for right vs oblique pyramids and write out the setup step.',
             f"Answer: {ans}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -858,7 +858,7 @@ def arch_44_truncated_pyramid_frustum(rng: random.Random, seed: int) -> Dict[str
         ],
         "hints": [
             "The top and bottom edges of the lateral face are parallel but unequal in length.",
-            "A quadrilateral with one pair of parallel sides is a trapezium.",
+            'Recall the governing rule, relationship, or classification for truncated pyramid frustum and write out the setup step.',
             f"The answer is {ans}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -912,7 +912,7 @@ def arch_45_truncated_cube_faces_vertices_edges(rng: random.Random, seed: int) -
         ],
         "hints": [
             "Each corner slice replaces 1 vertex with a triangle (3 vertices).",
-            f"{details}.",
+            'Recall the governing rule, relationship, or classification for truncated cube faces vertices edges and write out the setup step.',
             f"The answer is {ans}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -995,7 +995,7 @@ def arch_47_composite_solid_tent_house_components(rng: random.Random, seed: int)
         ],
         "hints": [
             "The walls of the building form a box.",
-            "A box shape is a rectangular prism.",
+            'Recall the governing rule, relationship, or classification for composite solid tent house components and write out the setup step.',
             f"The answer is {ans}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},

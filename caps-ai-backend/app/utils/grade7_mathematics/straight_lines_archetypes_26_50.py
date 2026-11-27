@@ -9,7 +9,7 @@ from typing import Dict, Any, List
 def _svg_wrap(inner: str, width: int = 400, height: int = 240) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px;">'
+        f'width="100%" style="background-color:#ffffff; max-width:{width}px;">'
         f'{inner}'
         f'</svg>'
     )
@@ -38,7 +38,7 @@ def arch_26_alternate_interior_angles_z_shape_identification(rng: random.Random)
     sol = (
         "**Step 1:** Angles between two lines on opposite sides of a transversal are **alternate interior angles**.\n\n"
         "**Step 2:** The letter **Z** (or N) forms the visual aid for alternate angles.\n\n"
-        "**Step 3:** Since the lines are parallel, alternate interior angles are **equal** [$\\text{{alt }}\\angle\\text{{s, lines parallel}}$]."
+        "**Step 3:** Since the lines are parallel, alternate interior angles are **equal** [$\\text{alt }\\angle\\text{s, lines parallel}$]."
     )
     ans = "1. Alternate interior angles; 2. Z; 3. Equal"
     return {
@@ -152,7 +152,7 @@ def arch_28_co_interior_angles_c_shape_identification(rng: random.Random) -> Dic
     sol = (
         "**Step 1:** Angles between two parallel lines on the same side of a transversal are **co-interior angles**.\n\n"
         "**Step 2:** The letter **C** (or U) represents co-interior angles.\n\n"
-        "**Step 3:** Co-interior angles between parallel lines are **supplementary** (they add up to $180^\\circ$) [$\\text{{co-int }}\\angle\\text{{s, lines parallel}}$]."
+        "**Step 3:** Co-interior angles between parallel lines are **supplementary** (they add up to $180^\\circ$) [$\\text{co-int }\\angle\\text{s, lines parallel}$]."
     )
     ans = "1. Co-interior angles; 2. C; 3. Supplementary (add to 180°)"
     return {
@@ -385,7 +385,7 @@ def arch_32_parallel_lines_algebraic_corresponding_equation(rng: random.Random) 
         "hints": {
             "tier_1": f"Equate the two expressions: {a}x + {b} = {total_ang}.",
             "tier_2": f"Subtract {b} then divide by {a}.",
-            "tier_3": f"x = {x_val}."
+            "tier_3": 'Execute the full calculation or structured reasoning for parallel lines algebraic corresponding equation, checking units, signs, and Straight Lines conventions.'
         },
         "misconception_tags": ["algebraic_corresponding_angle_error"]
     }
@@ -425,9 +425,9 @@ def arch_33_parallel_lines_algebraic_alternate_equation(rng: random.Random) -> D
         "marks": 3,
         "learning_objective_id": "math_g7_geom_lines_33",
         "hints": {
-            "tier_1": f"Equate: {a}x - {b} = {total_ang}.",
+            "tier_1": 'Focus on the core quantities and terms linked to parallel lines algebraic alternate equation within Straight Lines.',
             "tier_2": f"Add {b} to both sides: {a}x = {a * x_val}.",
-            "tier_3": f"x = {x_val}."
+            "tier_3": 'Execute the full calculation or structured reasoning for parallel lines algebraic alternate equation, checking units, signs, and Straight Lines conventions.'
         },
         "misconception_tags": ["sign_error_solving_alternate_equation"]
     }
@@ -655,8 +655,8 @@ def arch_38_parallel_lines_with_transversal_and_bisector(rng: random.Random) -> 
         "learning_objective_id": "math_g7_geom_lines_38",
         "hints": {
             "tier_1": "What does 'bisect' mean?",
-            "tier_2": f"Divide {total_angle} by 2.",
-            "tier_3": f"{half}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for parallel lines with transversal and bisector and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for parallel lines with transversal and bisector, checking units, signs, and Straight Lines conventions.'
         },
         "misconception_tags": ["angle_bisector_misunderstanding"]
     }
@@ -696,7 +696,7 @@ def arch_39_two_transversals_intersecting_between_parallels(rng: random.Random) 
         "hints": {
             "tier_1": "Look at the triangle formed by the lines.",
             "tier_2": f"Subtract ({a1} + {a2}) from 180°.",
-            "tier_3": f"{third}°."
+            "tier_3": 'Execute the full calculation or structured reasoning for two transversals intersecting between parallels, checking units, signs, and Straight Lines conventions.'
         },
         "misconception_tags": ["triangle_angle_sum_error"]
     }
@@ -724,7 +724,7 @@ def arch_40_transversal_perpendicular_to_parallel_line(rng: random.Random) -> Di
     )
     sol = (
         "**Step 1:** If a transversal is perpendicular to one of two parallel lines, it is also perpendicular to the other.\n\n"
-        "**Step 2:** Angle $x = 90^\\circ$ [$\\text{{corr }}\\angle\\text{{s, L1 // L2}}$ or $\\text{{co-int }}\\angle\\text{{s, L1 // L2}}$]."
+        "**Step 2:** Angle $x = 90^\\circ$ [$\\text{corr }\\angle\\text{s, L1 // L2}$ or $\\text{co-int }\\angle\\text{s, L1 // L2}$]."
     )
     ans = "1. 90°; 2. corr ∠s, L1 // L2 (or co-int ∠s, L1 // L2)"
     return {
@@ -751,7 +751,7 @@ def arch_40_transversal_perpendicular_to_parallel_line(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Perpendicular means 90°.",
             "tier_2": "Corresponding angles on parallel lines are equal.",
-            "tier_3": "x = 90°."
+            "tier_3": 'Execute the full calculation or structured reasoning for transversal perpendicular to parallel line, checking units, signs, and Straight Lines conventions.'
         },
         "misconception_tags": ["perpendicular_transversal_misconception"]
     }
@@ -788,7 +788,7 @@ def arch_41_straight_line_with_perpendicular_ray_and_angle(rng: random.Random) -
         "hints": {
             "tier_1": "The whole angle BOC is 90°.",
             "tier_2": f"Subtract {angle}° from 90°.",
-            "tier_3": f"{comp}°."
+            "tier_3": 'Execute the full calculation or structured reasoning for straight line with perpendicular ray and angle, checking units, signs, and Straight Lines conventions.'
         },
         "misconception_tags": ["complementary_calculation_error"]
     }
@@ -803,9 +803,9 @@ def arch_42_geometric_reasons_matching_straight_line_theorems(rng: random.Random
         "3. Angles in an F-position across parallel lines AB and CD are equal."
     )
     sol = (
-        "**1.** [$\\angle\\text{{s on a straight line}}$] or [$\\text{{adj }}\\angle\\text{{s on str line}}$]\n"
-        "**2.** [$\\text{{vert opp }}\\angle\\text{{s}}$]\n"
-        "**3.** [$\\text{{corr }}\\angle\\text{{s, AB // CD}}$]"
+        "**1.** [$\\angle\\text{s on a straight line}$] or [$\\text{adj }\\angle\\text{s on str line}$]\n"
+        "**2.** [$\\text{vert opp }\\angle\\text{s}$]\n"
+        "**3.** [$\\text{corr }\\angle\\text{s, AB // CD}$]"
     )
     ans = "1. [∠s on straight line]; 2. [vert opp ∠s]; 3. [corr ∠s, AB // CD]"
     return {
@@ -902,7 +902,7 @@ def arch_44_spot_the_error_vertically_opposite_reason(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Are opposite angles equal or supplementary?",
             "tier_2": "Opposite angles are equal.",
-            "tier_3": f"x = {angle}°."
+            "tier_3": 'Execute the full calculation or structured reasoning for spot the error vertically opposite reason, checking units, signs, and Straight Lines conventions.'
         },
         "misconception_tags": ["vertically_opposite_supplementary_fallacy"]
     }
@@ -1094,7 +1094,7 @@ def arch_49_practical_context_roof_truss_parallel_chords(rng: random.Random) -> 
         "hints": {
             "tier_1": "Angles on the same side between parallel members are co-interior.",
             "tier_2": f"Subtract {angle} from 180.",
-            "tier_3": f"{supp}°."
+            "tier_3": 'Execute the full calculation or structured reasoning for practical context roof truss parallel chords, checking units, signs, and Straight Lines conventions.'
         },
         "misconception_tags": ["roof_truss_angle_calculation_error"]
     }
@@ -1152,7 +1152,7 @@ def arch_50_comprehensive_multi_angle_proof_and_calculation(rng: random.Random) 
         "learning_objective_id": "math_g7_geom_lines_50",
         "hints": {
             "tier_1": "Find w first with the straight line, then use parallel line rules for y and z.",
-            "tier_2": f"w = {b}°, x = {a}°, y = {a}°, z = {b}°.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for comprehensive multi angle proof and calculation and write out the setup step.',
             "tier_3": ans
         },
         "misconception_tags": ["comprehensive_angle_proof_reason_omission"]

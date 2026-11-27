@@ -67,8 +67,8 @@ def _gen_area_composite_l_shape_split_rectangles(r: random.Random) -> Dict[str, 
         options=options,
         explanation=explanation,
         tier_1="Find the area of each rectangle separately: l × w.",
-        tier_2=f"Section A = {a1} m², Section B = {a2} m².",
-        tier_3=f"Total area = {a1} + {a2} = {correct_ans}.",
+        tier_2=f"Evaluate Section A = {a1} m², Section B carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -117,8 +117,8 @@ def _gen_area_composite_t_shape_layout(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the area of the top corridor and stem corridor separately.",
-        tier_2=f"Top = {top_l} × {top_w} = {a_top} m². Stem = {stem_l} × {stem_w} = {a_stem} m².",
-        tier_3=f"Total area = {a_top} + {a_stem} = {correct_ans}.",
+        tier_2=f"Evaluate Top = {top_l} × {top_w} = {a_top} m². Stem = {stem_l} × {stem_w} carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -168,8 +168,8 @@ def _gen_area_rectangle_plus_semicircle_patio(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Add the area of the rectangle and the area of the semicircle.",
-        tier_2=f"Rectangle = {rect_area} m², Semicircle = 0,5 × 3,142 × ({_fmt(radius)})² = {_fmt(semi_area)} m².",
-        tier_3=f"Total area = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Rectangle = {rect_area} m², Semicircle carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -217,8 +217,8 @@ def _gen_area_rectangle_plus_triangle_gable(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Split into a rectangle at the bottom and a triangle at the top.",
-        tier_2=f"Rectangle = {rect_a} m², Triangle = 0,5 × {width} × {roof_h} = {_fmt(tri_a)} m².",
-        tier_3=f"Total area = {correct_ans}.",
+        tier_2=f"Evaluate Rectangle = {rect_a} m², Triangle = 0,5 × {width} × {roof_h} carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -267,8 +267,8 @@ def _gen_area_cutout_lawn_minus_swimming_pool(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Subtract the pool area from the total garden area.",
-        tier_2=f"Total = {yard_area} m², Pool = {pool_area} m².",
-        tier_3=f"Lawn = {yard_area} - {pool_area} = {correct_ans}.",
+        tier_2=f"Evaluate Total = {yard_area} m², Pool carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -316,8 +316,8 @@ def _gen_area_cutout_patio_minus_circular_pond(r: random.Random) -> Dict[str, An
         options=options,
         explanation=explanation,
         tier_1="Subtract the circular pond area from the rectangular patio area.",
-        tier_2=f"Patio = {patio_area} m², Pond = 3,142 × {pond_radius}² = {_fmt(pond_area)} m².",
-        tier_3=f"Paved area = {correct_ans}.",
+        tier_2=f"Evaluate Patio = {patio_area} m², Pond = 3,142 × {pond_radius}² carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -379,8 +379,8 @@ def _gen_area_cutout_wall_minus_doors_and_windows(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Calculate gross wall area, then subtract door area and window area.",
-        tier_2=f"Gross = {_fmt(wall_gross)} m², Door = {_fmt(door_area)} m², Window = {_fmt(win_area)} m².",
-        tier_3=f"Net area = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Gross = {_fmt(wall_gross)} m², Door carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -428,8 +428,8 @@ def _gen_area_cutout_washer_ring_annulus(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract the inner circle area from the outer circle area: π(R² - r²).",
-        tier_2=f"R² - r² = {outer_r}² - {inner_r}² = {outer_r * outer_r - inner_r * inner_r}. Multiply by 3,142.",
-        tier_3=f"Ring area = {correct_ans}.",
+        tier_2=f"Evaluate R² - r² = {outer_r}² - {inner_r}² carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -476,6 +476,6 @@ def _gen_area_percentage_of_property_occupied(r: random.Random) -> Dict[str, Any
         explanation=explanation,
         tier_1="Find total property area: length × width.",
         tier_2=f"Calculate ({bldg_area} ÷ {total_prop}) × 100.",
-        tier_3=f"Percentage = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )

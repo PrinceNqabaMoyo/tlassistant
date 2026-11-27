@@ -268,7 +268,7 @@ def arch_01_business_plan_concept_and_core_purpose(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Think of a full written roadmap testing feasibility before launch.",
             "tier_2": "A business plan details goals, marketing, operations, and finances to guide growth and check viability.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["thinking_a_business_plan_is_just_an_ad_or_receipt"],
     )
@@ -302,7 +302,7 @@ def arch_02_business_plan_external_audience_investors_lenders(rng: random.Random
         hints={
             "tier_1": "Lenders want proof they will get repaid and proof the founder understands market risks.",
             "tier_2": "Mention (1) financial viability/repayment cash flow and (2) management competence & market risk check.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Verifies financial viability / cash flow to repay loan", "marks": 2, "editable": True},
@@ -316,7 +316,7 @@ def arch_03_business_plan_eleven_components_overview_svg(rng: random.Random) -> 
     sc = get_ems_scenario(rng)
     cap = rng.choice([180000, 240000, 320000])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="100%">'
         '<rect x="0" y="0" width="680" height="250" fill="#f8fafc" rx="10"/>'
         f'<text x="340" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Architecture of {_esc(sc["business"])} Business Plan (Capital: {_fmt_r(cap)})</text>'
         '<rect x="20" y="42" width="148" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>'
@@ -371,7 +371,7 @@ def arch_03_business_plan_eleven_components_overview_svg(rng: random.Random) -> 
         hints={
             "tier_1": "Notice the labels inside Box 2 ('written LAST') and the bottom box.",
             "tier_2": "Summary condenses completed sections; budgets must reflect marketing & operational promises.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Executive Summary condenses completed SWOT/Marketing/Financial findings", "marks": 2, "editable": True},
@@ -408,7 +408,7 @@ def arch_04_cover_page_and_contents_page_essentials(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Think first impression and contact details on page 1.",
             "tier_2": "Cover Page shows name, logo, title, owner contact details, and date.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["crowding_break_even_tables_onto_cover_page"],
     )
@@ -446,7 +446,7 @@ def arch_05_executive_summary_purpose_and_four_aspects(rng: random.Random) -> Di
         hints={
             "tier_1": "A busy investor reads only page 1 first: Who are you? What do you sell? Who buys it? How much profit/money?",
             "tier_2": "Include: Identity, Product/USP, Target Market/Team, Funding & Profit summary.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Business identity / legal ownership", "marks": 1, "editable": True},
@@ -483,7 +483,7 @@ def arch_06_business_description_and_location_factors(rng: random.Random) -> Dic
         hints={
             "tier_1": "Think of customers, transport, utilities, zoning, and affordable rent.",
             "tier_2": "Customer access, infrastructure, zoning compliance, and cost-effective rent.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["ignoring_zoning_and_infrastructure_in_location_decisions"],
     )
@@ -534,7 +534,7 @@ def arch_07_vision_mission_goals_and_objectives_table(rng: random.Random) -> Dic
         hints={
             "tier_1": "Vision = distant dream; Mission = daily purpose; Goal = multi-year aim; Objective = short-term measurable target.",
             "tier_2": "Use exact strings: Vision, Mission, Long-term goal, Short-term objective.",
-            "tier_3": sample,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Classifies as {pool[i][1]}", "marks": 1, "editable": True}
@@ -573,7 +573,7 @@ def arch_08_smart_objectives_formulation_exercise(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "A SMART objective has exact numbers (%) and a clear deadline (months).",
             "tier_2": "Specific, Measurable, Achievable, Realistic, Time-bound + rewrite using the exact % and months.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Expands S-M-A-R-T accurately", "marks": 2, "editable": True},
@@ -609,7 +609,7 @@ def arch_09_forms_of_ownership_and_organisational_structure_link(rng: random.Ran
         hints={
             "tier_1": "Compare personal debt liability and governance between Sole Traders and Private Companies.",
             "tier_2": "Sole Trader = simple + unlimited liability; (Pty) Ltd = limited liability + continuity + formal structure.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["believing_sole_traders_enjoy_limited_liability"],
     )
@@ -661,7 +661,7 @@ def arch_10_legal_requirements_bcea_lra_nca_and_licences_table(rng: random.Rando
         hints={
             "tier_1": "Work hours->BCEA; Credit->NCA; Telecoms->ECA; Local premises permit->Trading licence.",
             "tier_2": "Use exact labels: BCEA, NCA, ECA, Trading licence.",
-            "tier_3": sample,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Matches {laws[i][1]}", "marks": 1, "editable": True}
@@ -698,7 +698,7 @@ def arch_11_intellectual_property_patents_copyrights_trademarks(rng: random.Rand
         hints={
             "tier_1": "Separate technical inventions, creative text/software, and brand logos.",
             "tier_2": "Patent = invention; Copyright = original creative/code work; Trademark = logo/brand name.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["confusing_patents_with_trademarks_and_municipal_licences"],
     )
@@ -751,7 +751,7 @@ def arch_12_pestle_macro_environment_analysis_table(rng: random.Random) -> Dict[
         hints={
             "tier_1": "P=Political, E=Economic, S=Social, T=Technological, L=Legal, E=Environmental.",
             "tier_2": "Write exact words: Political, Economic, Social, Technological, Legal, or Environmental.",
-            "tier_3": sample,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Identifies {chosen[i][1]}", "marks": 1, "editable": True}
@@ -789,7 +789,7 @@ def arch_13_economic_and_social_macro_factors_impact(rng: random.Random) -> Dict
         hints={
             "tier_1": "Think of both business expense lines AND customer spending power.",
             "tier_2": "Higher operating/debt costs -> bigger cash buffer; lower household income -> conservative sales & value packs.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Raises operating/interest costs requiring larger cash reserves", "marks": 2, "editable": True},
@@ -844,7 +844,7 @@ def arch_14_swot_analysis_internal_vs_external_classification_table(rng: random.
         hints={
             "tier_1": "Strengths & Weaknesses are inside the business; Opportunities & Threats come from outside.",
             "tier_2": "Write exact labels: Strength, Weakness, Opportunity, Threat.",
-            "tier_3": sample,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Classifies as {items[i][1]}", "marks": 1, "editable": True}
@@ -858,7 +858,7 @@ def arch_15_swot_matrix_four_quadrants_diagram_svg(rng: random.Random) -> Dict[s
     sc = get_ems_scenario(rng)
     houses = rng.choice([350, 500, 650])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" width="100%">'
         '<rect x="0" y="0" width="640" height="245" fill="#f8fafc" rx="10"/>'
         f'<text x="320" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SWOT Matrix: {_esc(sc["business"])} ({_esc(sc["area"])})</text>'
         '<text x="195" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">HELPFUL (Positive)</text>'
@@ -909,7 +909,7 @@ def arch_15_swot_matrix_four_quadrants_diagram_svg(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Internal factors (S & W) can be changed directly; External factors (O & T) exist outside.",
             "tier_2": "Identify S & W as controllable, then combine fast service -> remote households & backup power -> outages.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Strengths and Weaknesses (internal)", "marks": 1, "editable": True},
@@ -950,7 +950,7 @@ def arch_16_converting_swot_weaknesses_and_threats_into_strategy(rng: random.Ran
         hints={
             "tier_1": "Solve internal skill gaps via training/tools; beat cheap online rivals via speed, quality, and personal service.",
             "tier_2": "Training/software for quoting + local convenience/service differentiation against online rival.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Staff training / digital quoting template fixes Weakness", "marks": 2, "editable": True},
@@ -986,7 +986,7 @@ def arch_17_market_research_target_market_segmentation(rng: random.Random) -> Di
         hints={
             "tier_1": "Should a new SME advertise randomly to everyone, or aim at buyers with matching needs and budget?",
             "tier_2": "Define demographics, income, and habits of likely buyers so 4 Ps fit demand.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["defining_target_market_as_everyone_in_south_africa"],
     )
@@ -1024,7 +1024,7 @@ def arch_18_marketing_mix_7ps_product_price_place_promotion(rng: random.Random) 
         hints={
             "tier_1": "Give one realistic example each for Product design, Price level, Place (selling points), and Promotion.",
             "tier_2": "Cover quality/packaging (Product), competitive pricing (Price), distribution spots (Place), adverts/specials (Promotion).",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Concrete Product decision (quality, packaging, features)", "marks": 1, "editable": True},
@@ -1045,9 +1045,9 @@ def arch_19_extended_service_marketing_people_process_physical_env(rng: random.R
     )
     correct = "People (friendly skilled staff), Process (smooth booking/delivery steps), and Physical Environment (clean, safe, welcoming premises)."
     distractors = [
-        "Payroll, Profit Tax, and Public Debt.",
-        "Purchasing, Patents, and Productivity Ratios.",
-        "Plastics, Paperwork, and Provincial Bylaws.",
+        "Payroll (monthly staff wages), Profit Tax (corporate income levies), and Public Debt (national government treasury bonds).",
+        "Purchasing (bulk stock buying), Patents (registered legal inventions), and Productivity Ratios (factory machine output per hour).",
+        "Plastics (disposable packaging bags), Paperwork (manual filing cabinets), and Provincial Bylaws (municipal trading hours).",
     ]
     return _build_mcq(
         rng,
@@ -1063,7 +1063,7 @@ def arch_19_extended_service_marketing_people_process_physical_env(rng: random.R
         hints={
             "tier_1": "Think of who serves clients, how queues/bookings flow, and how the shop looks and feels.",
             "tier_2": "People, Process, and Physical Environment.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["omitting_people_process_and_physical_environment_from_7ps"],
     )
@@ -1095,7 +1095,7 @@ def arch_20_five_distribution_channels_place_strategy(rng: random.Random) -> Dic
         hints={
             "tier_1": "Shortest channel has zero wholesalers, agents, or outside retailers in between.",
             "tier_2": "Producer -> Consumer (direct channel).",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["confusing_direct_channel_with_multi_tier_wholesale_chain"],
     )
@@ -1129,7 +1129,7 @@ def arch_21_promotional_mix_advertising_sales_promo_pr_direct(rng: random.Random
         hints={
             "tier_1": "Match a small R3 500–R6 000 budget to high-impact neighbourhood outreach.",
             "tier_2": "Compare massive waste/cost of TV vs targeted local flyers, social posts, and free samples/discounts.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Explains budget constraint & local target precision vs TV waste", "marks": 2, "editable": True},
@@ -1165,7 +1165,7 @@ def arch_22_competitor_analysis_and_competitive_advantage(rng: random.Random) ->
         hints={
             "tier_1": "Think of both direct rivals and indirect substitutes fighting for household spending.",
             "tier_2": "Ignoring competition shows weak research and unrealistically optimistic demand projections.",
-            "tier_3": correct,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         misconception_tags=["believing_a_new_product_faces_zero_direct_or_indirect_rivals"],
     )
@@ -1217,7 +1217,7 @@ def arch_23_seven_strategies_to_overcome_competition_table(rng: random.Random) -
         hints={
             "tier_1": "Match care->Superior service, durability->Improved quality, punch-card->Loyalty incentives, hours/site->Convenience, unique flavours->Niche innovation.",
             "tier_2": "Use exact names in Column 3.",
-            "tier_3": sample,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Matches {chosen[i][1]}", "marks": 1, "editable": True}
@@ -1258,7 +1258,7 @@ def arch_24_operational_production_plan_capacity_and_suppliers(rng: random.Rando
         hints={
             "tier_1": "How is the product actually made each day — with what machines, suppliers, and quality steps?",
             "tier_2": "Cover equipment/capacity, suppliers/inventory, and workflow/quality control.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Equipment, premises layout & capacity ({daily_cap} units/day)", "marks": 1, "editable": True},
@@ -1275,7 +1275,7 @@ def arch_25_management_plan_organogram_and_key_roles_svg(rng: random.Random) -> 
     sales_staff = rng.choice([2, 3, 4])
     total_staff = 4 + prod_staff + sales_staff
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 235" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 235" width="100%">'
         '<rect x="0" y="0" width="640" height="235" fill="#f8fafc" rx="10"/>'
         f'<text x="320" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Management Organogram: {_esc(sc["business"])} ({total_staff} Staff)</text>'
         '<rect x="220" y="38" width="200" height="44" rx="8" fill="#1e3a8a" stroke="#1d4ed8" stroke-width="2"/>'
@@ -1328,7 +1328,7 @@ def arch_25_management_plan_organogram_and_key_roles_svg(rng: random.Random) -> 
         hints={
             "tier_1": "Follow the vertical line above Sales & Marketing and the box directly underneath it.",
             "tier_2": f"Reports to {sc['entrepreneur']} (MD); manages {sales_staff} reps; proves clear authority & skills.",
-            "tier_3": expected,
+            "tier_3": "Contrast formal vs informal and trading, manufacturing, and service businesses using South African examples.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Reports to {sc['entrepreneur']} (MD)", "marks": 1, "editable": True},

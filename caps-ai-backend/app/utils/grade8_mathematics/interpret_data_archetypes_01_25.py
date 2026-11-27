@@ -46,6 +46,9 @@ def arch_01_calculating_arithmetic_mean_integer_result(rng: random.Random) -> Di
         "marking_schema": [
             f"Sum scores ({tot}) and divide by 5: {tot}/5 = {mean_val} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Sum scores ({tot}) and divide by 5: {tot}/5 = {mean_val} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(mean_val)}",
         "hints": [
             "Add all 5 scores together.",
             f"Sum = ${' + '.join(str(s) for s in scores)} = {tot}$.",
@@ -78,10 +81,13 @@ def arch_02_calculating_arithmetic_mean_decimal_rounded(rng: random.Random) -> D
         "marking_schema": [
             f"Sum = {tot}, Mean = {tot}/5 = {mean_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Sum = {tot}, Mean = {tot}/5 = {mean_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{mean_str}",
         "hints": [
-            f"Sum = ${tot}$.",
-            f"Divide by 5: $\\frac{{{tot}}}{{5}} = {mean_str}$.",
-            f"Mean = {mean_str}.",
+            'Focus on the core quantities and terms linked to calculating arithmetic mean decimal rounded within Interpret Data.',
+            'Recall the governing rule, relationship, or classification for calculating arithmetic mean decimal rounded and write out the setup step.',
+            'Execute the full calculation or structured reasoning for calculating arithmetic mean decimal rounded, checking units, signs, and Interpret Data conventions.',
         ],
         "misconception_tags": ["mean_decimal_rounding_slip"],
         "diagram_spec": None,
@@ -111,10 +117,13 @@ def arch_03_finding_median_odd_sample_size(rng: random.Random) -> Dict[str, Any]
         "marking_schema": [
             f"Sort data ({ord_str}) and identify middle (4th) score: {median_val} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Sort data ({ord_str}) and identify middle (4th) score: {median_val} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(median_val)}",
         "hints": [
             f"First sort the marks in ascending order: {ord_str}.",
             "For 7 items, the median is the 4th value: position $\\frac{7+1}{2} = 4$.",
-            f"Median = {median_val}.",
+            'Execute the full calculation or structured reasoning for finding median odd sample size, checking units, signs, and Interpret Data conventions.',
         ],
         "misconception_tags": ["median_without_sorting_error"],
         "diagram_spec": None,
@@ -147,6 +156,9 @@ def arch_04_finding_median_even_sample_size(rng: random.Random) -> Dict[str, Any
         "marking_schema": [
             f"Order scores ({ord_str}) and average 3rd ({m1}) and 4th ({m2}) values: {med_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Order scores ({ord_str}) and average 3rd ({m1}) and 4th ({m2}) values: {med_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{med_str}",
         "hints": [
             f"Sort the values in ascending order: {ord_str}.",
             f"The two middle numbers are {m1} and {m2}.",
@@ -177,6 +189,9 @@ def arch_05_finding_median_after_sorting_unordered_list(rng: random.Random) -> D
         "marking_schema": [
             f"Ordered list: {', '.join(str(v) for v in sorted_vals)} => Median = {med} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Ordered list: {', '.join(str(v) for v in sorted_vals)} => Median = {med} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(med)}",
         "hints": [
             f"Ascending order: {', '.join(str(v) for v in sorted_vals)}.",
             f"The middle (3rd) value is {med}.",
@@ -208,10 +223,13 @@ def arch_06_identifying_mode_single_most_frequent_value(rng: random.Random) -> D
         "marking_schema": [
             f"Identify most frequent mark: {mode_val} (occurs 3 times) (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify most frequent mark: {mode_val} (occurs 3 times) (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(mode_val)}",
         "hints": [
             "The mode is the number that occurs most frequently.",
             f"{mode_val} appears three times.",
-            f"Mode = {mode_val}.",
+            'Execute the full calculation or structured reasoning for identifying mode single most frequent value, checking units, signs, and Interpret Data conventions.',
         ],
         "misconception_tags": ["mode_identification_frequency_error"],
         "diagram_spec": None,
@@ -240,9 +258,12 @@ def arch_07_identifying_bimodal_distribution(rng: random.Random) -> Dict[str, An
         "marking_schema": [
             f"Identify both modes {m1} and {m2} (bimodal): 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify both modes {m1} and {m2} (bimodal): 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{m1} and {m2}"}",
         "hints": [
             f"Both {m1} and {m2} appear twice, which is more than any other number.",
-            f"This distribution is bimodal with modes {m1} and {m2}.",
+            'Recall the governing rule, relationship, or classification for identifying bimodal distribution and write out the setup step.',
         ],
         "misconception_tags": ["bimodal_single_mode_assumption"],
         "diagram_spec": None,
@@ -268,6 +289,9 @@ def arch_08_identifying_no_mode_equal_frequencies(rng: random.Random) -> Dict[st
         "marking_schema": [
             "State 'No mode' because each score appears exactly once: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "State 'No mode' because each score appears exactly once: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"No mode"}",
         "hints": [
             "A mode only exists if at least one number appears more often than others.",
             "Each value appears only once.",
@@ -302,6 +326,9 @@ def arch_09_calculating_range_of_sample(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             f"Range = {high} - {low} = {diff} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Range = {high} - {low} = {diff} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(diff)}",
         "hints": [
             "Range = Highest value - Lowest value.",
             f"Highest = {high}; Lowest = {low}.",
@@ -334,10 +361,13 @@ def arch_10_identifying_extreme_outlier_value(rng: random.Random) -> Dict[str, A
         "marking_schema": [
             f"Identify outlier: {outlier} (lies far above the cluster in the 20s) (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify outlier: {outlier} (lies far above the cluster in the 20s) (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(outlier)}",
         "hints": [
             "An outlier is a data point that differs significantly from other observations in the sample.",
             f"Most values are in the 20s, whereas {outlier} is significantly higher.",
-            f"Outlier = {outlier}.",
+            'Execute the full calculation or structured reasoning for identifying extreme outlier value, checking units, signs, and Interpret Data conventions.',
         ],
         "misconception_tags": ["outlier_recognition_failure"],
         "diagram_spec": None,
@@ -364,9 +394,12 @@ def arch_11_effect_of_adding_outlier_on_mean(rng: random.Random) -> Dict[str, An
         "marking_schema": [
             f"Sum = 120 + {outlier} = {120 + outlier}, New mean = {120 + outlier}/6 = {_fmt_sa(new_mean, 1)} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Sum = 120 + {outlier} = {120 + outlier}, New mean = {120 + outlier}/6 = {_fmt_sa(new_mean, 1)} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{_fmt_sa(new_mean, 1)}",
         "hints": [
             f"New sum = $120 + {outlier} = {120 + outlier}$.",
-            f"Divide by 6: $\\frac{{{120 + outlier}}}{{6}} = {_fmt_sa(new_mean, 1)}$.",
+            'Recall the governing rule, relationship, or classification for effect of adding outlier on mean and write out the setup step.',
             f"New mean = {_fmt_sa(new_mean, 1)}.",
         ],
         "misconception_tags": ["outlier_mean_recalculation_slip"],
@@ -392,6 +425,9 @@ def arch_12_effect_of_adding_outlier_on_median(rng: random.Random) -> Dict[str, 
         "marking_schema": [
             "Order with outlier: 20, 22, 24, 26, 28, 90 => Median = (24 + 26)/2 = 25 (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Order with outlier: 20, 22, 24, 26, 28, 90 => Median = (24 + 26)/2 = 25 (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"25"}",
         "hints": [
             "New ordered set: 20, 22, 24, 26, 28, 90.",
             "The two middle numbers are now 24 and 26.",
@@ -423,9 +459,12 @@ def arch_13_effect_of_adding_outlier_on_range(rng: random.Random) -> Dict[str, A
         "marking_schema": [
             f"New range = {outlier} - {old_min} = {new_range} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"New range = {outlier} - {old_min} = {new_range} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(new_range)}",
         "hints": [
             f"The new maximum is {outlier}, while the minimum remains {old_min}.",
-            f"$\\text{{New range}} = {outlier} - {old_min} = {new_range}$.",
+            'Recall the governing rule, relationship, or classification for effect of adding outlier on range and write out the setup step.',
         ],
         "misconception_tags": ["range_outlier_expansion_slip"],
         "diagram_spec": None,
@@ -448,6 +487,9 @@ def arch_14_choosing_mean_vs_median_for_skewed_salary_data(rng: random.Random) -
         "marking_schema": [
             "Select median with explanation that outlier distorts the mean: 2 marks",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Select median with explanation that outlier distorts the mean: 2 marks",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Median, because the mean is heavily distorted upward by the CEO's extreme salary, whereas the median reflects the typical salary of R15 000."}",
         "hints": [
             "Calculate or estimate the mean: $\\frac{9(15\\,000) + 500\\,000}{10} = \\text{R}63\\,500$.",
             "Almost everyone earns only R15 000, so R63 500 is completely misleading.",
@@ -473,6 +515,9 @@ def arch_15_choosing_mode_for_commercial_inventory(rng: random.Random) -> Dict[s
         "marking_schema": [
             "Explain that mode indicates the most popular/demanded shoe size to stock: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Explain that mode indicates the most popular/demanded shoe size to stock: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Because shoe sizes are discrete categories, and the store needs to stock the exact size that is most frequently purchased (the mode)."}",
         "hints": [
             "The mean shoe size might be a decimal like 7,34 which does not exist as a real manufactured shoe.",
             "The mode identifies the single most popular size requested by customers.",
@@ -507,6 +552,10 @@ def arch_16_finding_missing_value_given_mean_and_n_minus_one_values(rng: random.
             f"Required total = 5 * {target_mean} = {total_needed} [1M]",
             f"Fifth score = {total_needed} - {sum(known)} = {missing}% [1A]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Required total = 5 * {target_mean} = {total_needed} [1M]",
+            f"Fifth score = {total_needed} - {sum(known)} = {missing}% [1A]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{missing}%"}",
         "hints": [
             f"Total sum required = $5 \\times {target_mean} = {total_needed}$.",
             f"Sum of first 4 tests = ${sum(known)}$.",
@@ -537,6 +586,9 @@ def arch_17_finding_missing_value_given_range_and_extremes(rng: random.Random) -
         "marking_schema": [
             f"Lowest = highest - range = {high} - {rng_val} = {low}% (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Lowest = highest - range = {high} - {rng_val} = {low}% (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{low}%"}",
         "hints": [
             "Formula: $\\text{Lowest} = \\text{Highest} - \\text{Range}$.",
             f"$\\text{{Lowest}} = {high} - {rng_val} = {low}\\%$.",
@@ -567,6 +619,9 @@ def arch_18_calculating_percentage_of_population_in_provincial_sample(rng: rando
         "marking_schema": [
             f"Percentage = ({prov_count} / {tot_samp}) * 100% = {pct_str}% (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Percentage = ({prov_count} / {tot_samp}) * 100% = {pct_str}% (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{pct_str}%"}",
         "hints": [
             f"Divide Gauteng count by total sample: $\\frac{{{prov_count}}}{{{tot_samp}}}$.",
             f"Multiply by 100%: $\\frac{{{prov_count}}}{{{tot_samp}}} \\times 100\\% = {pct_str}\\%$.",
@@ -600,6 +655,9 @@ def arch_19_ranking_categories_from_tabular_summary(rng: random.Random) -> Dict[
         "marking_schema": [
             f"List in descending order: {ans} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"List in descending order: {ans} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Compare counts: 400 > 350 > 300 > 250.",
             "Ranking: KZN (400), EC (350), GP (300), WC (250).",
@@ -629,9 +687,12 @@ def arch_20_calculating_actual_quantity_from_total_and_percentage(rng: random.Ra
         "marking_schema": [
             f"Calculate {pct}% of {pop}: {pop} * ({pct}/100) = {calc_val:,} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate {pct}% of {pop}: {pop} * ({pct}/100) = {calc_val:,} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{calc_val:,}"}",
         "hints": [
             f"Multiply total by percentage fraction: ${pop} \\times \\frac{{{pct}}}{{100}}$.",
-            f"Total girls = {calc_val:,}.",
+            'Recall the governing rule, relationship, or classification for calculating actual quantity from total and percentage and write out the setup step.',
         ],
         "misconception_tags": ["percentage_multiplication_decimal_comma_error"],
         "diagram_spec": None,
@@ -658,6 +719,9 @@ def arch_21_comparing_two_classes_by_mean_score(rng: random.Random) -> Dict[str,
         "marking_schema": [
             f"Identify Class 8B and difference {diff} percentage points: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify Class 8B and difference {diff} percentage points: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"Class 8B, by {diff} percentage points"}",
         "hints": [
             f"Compare means: {m2}% > {m1}%.",
             f"Difference = ${m2} - {m1} = {diff}$ percentage points.",
@@ -686,6 +750,9 @@ def arch_22_comparing_two_athletes_by_range_consistency(rng: random.Random) -> D
         "marking_schema": [
             f"Identify Sipho because smaller range indicates greater consistency: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify Sipho because smaller range indicates greater consistency: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"Sipho, because his smaller range ({r_sipho} cm < {r_lunga} cm) indicates less variation in results."}",
         "hints": [
             "A smaller range means that measurements are clustered closely together.",
             f"Sipho's range ({r_sipho} cm) is much smaller than Lunga's ({r_lunga} cm).",
@@ -712,6 +779,9 @@ def arch_23_identifying_convenience_sampling_bias(rng: random.Random) -> Dict[st
         "marking_schema": [
             "Explain that friends share similar tastes and do not represent the whole school: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Explain that friends share similar tastes and do not represent the whole school: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Friends typically share similar tastes and backgrounds, meaning the sample is not representative of the wider, diverse school population."}",
         "hints": [
             "Convenience sampling surveys whoever is easiest to reach.",
             "Friends often share similar interests, omitting the opinions of other age groups and cultures.",
@@ -738,6 +808,9 @@ def arch_24_identifying_voluntary_response_bias(rng: random.Random) -> Dict[str,
         "marking_schema": [
             "Explain that phone-in polls attract respondents with strong/extreme views: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Explain that phone-in polls attract respondents with strong/extreme views: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"People with strong or extreme negative opinions are much more likely to make the effort to call in, overrepresenting extreme views."}",
         "hints": [
             "Call-in polls rely on self-selection.",
             "Listeners with neutral or moderate opinions rarely bother to phone in.",
@@ -764,6 +837,9 @@ def arch_25_critiquing_advertiser_sample_claim(rng: random.Random) -> Dict[str, 
         "marking_schema": [
             "Ask about sample size [1 mark] and sampling method/independence [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Ask about sample size [1 mark] and sampling method/independence [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1. How many total dentists were surveyed (sample size)? 2. How were the dentists selected (randomly or paid/sponsored)?"}",
         "hints": [
             "If only 5 dentists were asked in total, the sample is far too small.",
             "If the dentists were paid by the company, their answers may be biased.",

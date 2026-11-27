@@ -48,8 +48,8 @@ def generate_01_probability_three_forms(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide favorable outcomes by total outcomes, then convert to decimal and percentage.",
-        tier_2=f"Fraction is {fav}/{total} = {frac_str}. Divide {fav} by {total}.",
-        tier_3=f"Fraction: {frac_str}, Decimal: {_fmt(dec_val, 2)}, Percentage: {_fmt_pct(pct_val, 1)}.",
+        tier_2=f"Evaluate Fraction is {fav}/{total} carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -88,8 +88,8 @@ def generate_02_theoretical_probability_single_draw(r: random.Random) -> Dict[st
         options=options,
         explanation=explanation,
         tier_1="Add up the total number of beads to find the sample space size.",
-        tier_2=f"Total beads = {yellow} + {black} = {total}. Favourable = {yellow}.",
-        tier_3=f"Probability is {p_frac}.",
+        tier_2=f"Evaluate Total beads = {yellow} + {black} = {total}. Favourable carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -127,7 +127,7 @@ def generate_03_relative_frequency_vs_theoretical(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Relative frequency is based on actual experiment trials: outcomes divided by total flips.",
-        tier_2=f"Calculate {heads} ÷ {trials} = {_fmt(rel_freq, 2)}.",
+        tier_2=f"Evaluate Calculate {heads} ÷ {trials} carefully and check the units.",
         tier_3="Theoretical probability for a fair coin is always 0,50.",
         r=r,
     )
@@ -203,7 +203,7 @@ def generate_05_complementary_event_rule(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Subtract the given probability from 1 (or 100%).",
         tier_2=f"Calculate 100% - {p_pct}%.",
-        tier_3=f"The probability of no rain is {_fmt(comp_dec, 2)} ({comp_pct}%).",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -243,7 +243,7 @@ def generate_06_mutually_exclusive_addition_rule(r: random.Random) -> Dict[str, 
         explanation=explanation,
         tier_1="For mutually exclusive events, simply add the two probabilities together.",
         tier_2=f"Calculate {p_a_pct}% + {p_b_pct}%.",
-        tier_3=f"The probability is {_fmt(p_union_dec, 2)} ({p_union_pct}%).",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -287,7 +287,7 @@ def generate_07_general_addition_rule(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Add the two separate probabilities, then subtract the double-counted intersection.",
         tier_2=f"Calculate {_fmt(p_a, 2)} + {_fmt(p_b, 2)} - {_fmt(p_both, 2)}.",
-        tier_3=f"The result is {_fmt(p_union, 2)} ({_fmt_pct(union_pct)}).",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 

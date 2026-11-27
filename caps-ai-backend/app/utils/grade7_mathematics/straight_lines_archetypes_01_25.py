@@ -9,7 +9,7 @@ from typing import Dict, Any, List
 def _svg_wrap(inner: str, width: int = 400, height: int = 240) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px;">'
+        f'width="100%" style="background-color:#ffffff; max-width:{width}px;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'{inner}'
         f'</svg>'
     )
@@ -494,8 +494,8 @@ def arch_09_perpendicular_symbol_and_identifying_90_deg(rng: random.Random) -> D
         "learning_objective_id": "math_g7_geom_lines_09",
         "hints": {
             "tier_1": "The perpendicular symbol looks like an upside-down letter T.",
-            "tier_2": "Symbol is ⊥.",
-            "tier_3": f"Write {name1} ⊥ {name2}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for perpendicular symbol and identifying 90 deg and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perpendicular symbol and identifying 90 deg, checking units, signs, and Straight Lines conventions.'
         },
         "misconception_tags": ["confused_parallel_and_perpendicular_symbols"]
     }
@@ -855,7 +855,7 @@ def arch_16_vertically_opposite_angles_identification(rng: random.Random) -> Dic
         "**Step 1:** The angles across from each other at the intersection are vertically opposite:\n"
         "- **∠1 and ∠3** are vertically opposite.\n"
         "- **∠2 and ∠4** are vertically opposite.\n\n"
-        "**Step 2:** Vertically opposite angles are **equal** [$\\text{{vert opp }}\\angle\\text{{s are equal}}$]."
+        "**Step 2:** Vertically opposite angles are **equal** [$\\text{vert opp }\\angle\\text{s are equal}$]."
     )
     ans = "1. (∠1 and ∠3) and (∠2 and ∠4); 2. Vertically opposite angles are equal."
     return {
@@ -1177,8 +1177,8 @@ def arch_21_angles_around_a_point_revolution_algebraic(rng: random.Random) -> Di
         "learning_objective_id": "math_g7_geom_lines_21",
         "hints": {
             "tier_1": f"Combine like terms: {coeffs[0]}x + {coeffs[1]}x + {coeffs[2]}x = {sum_coeffs}x.",
-            "tier_2": f"Set {sum_coeffs}x + {const_ang} = 360.",
-            "tier_3": f"x = {x_val}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for angles around a point revolution algebraic and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for angles around a point revolution algebraic, checking units, signs, and Straight Lines conventions.'
         },
         "misconception_tags": ["angles_around_point_algebra_error"]
     }
@@ -1324,7 +1324,7 @@ def arch_24_corresponding_angles_f_shape_identification(rng: random.Random) -> D
     sol = (
         "**Step 1:** Angles in the same relative position at each intersection are **corresponding angles**.\n\n"
         "**Step 2:** The letter **F** (can be upside down or backwards) identifies corresponding angles.\n\n"
-        "**Step 3:** When the lines are parallel, corresponding angles are **equal** [$\\text{{corr }}\\angle\\text{{s, lines parallel}}$]."
+        "**Step 3:** When the lines are parallel, corresponding angles are **equal** [$\\text{corr }\\angle\\text{s, lines parallel}$]."
     )
     ans = "1. Corresponding angles; 2. F; 3. Equal"
     return {

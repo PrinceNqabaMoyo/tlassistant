@@ -57,8 +57,8 @@ def gen_subskill_47(r: random.Random) -> Dict[str, Any]:
         f"6. Waterline border cost = {_fmt(perimeter)} m × {_fmt_curr(border_cost_per_m)} = {_fmt_curr(total_border_cost)}."
     )
     t1 = "Calculate interior surface area (floor + 4 walls) and perimeter around the pool."
-    t2 = f"Interior area = {_fmt(interior_sa)} m². Perimeter = {_fmt(perimeter)} m. Cost = {_fmt(perimeter)} × {_fmt_curr(border_cost_per_m)}."
-    t3 = f"Renovation spec: {correct_ans}."
+    t2 = f"Evaluate Interior area = {_fmt(interior_sa)} m². Perimeter = {_fmt(perimeter)} m. Cost carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     custom_opts = [
         correct_ans,
@@ -118,8 +118,8 @@ def gen_subskill_48(r: random.Random) -> Dict[str, Any]:
         f"4. Kerb edging (both long sides) = 2 × {_fmt(length)} = {_fmt(edging_m)} m."
     )
     t1 = "Multiply area by 50 and add 10%. Multiply area by 0,025 for sand. Multiply length by 2 for kerbing."
-    t2 = f"Area = {_fmt(area)} m². Bricks = {total_bricks}. Sand = {_fmt(sand_vol_m3)} m³. Kerbing = {_fmt(edging_m)} m."
-    t3 = f"Requirements: {correct_ans}."
+    t2 = f"Evaluate Area = {_fmt(area)} m². Bricks = {total_bricks}. Sand = {_fmt(sand_vol_m3)} m³. Kerbing carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     custom_opts = [
         correct_ans,
@@ -186,8 +186,8 @@ def gen_subskill_49(r: random.Random) -> Dict[str, Any]:
         f"5. Skirting length = {_fmt(2 * (length + width))} − 0,8 m = {_fmt(skirting_m)} m."
     )
     t1 = "Calculate total 4-wall area, subtract door and window area. For skirting, find perimeter and subtract door width."
-    t2 = f"Net walls = {_fmt(gross_walls)} - 3,40 = {_fmt(net_walls)} m². Skirting = {_fmt(2 * (length + width))} - 0,8 = {_fmt(skirting_m)} m."
-    t3 = f"Results: {correct_ans}."
+    t2 = f"Evaluate Net walls = {_fmt(gross_walls)} - 3,40 = {_fmt(net_walls)} m². Skirting = {_fmt(2 * (length + width))} - 0,8 carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     custom_opts = [
         correct_ans,
@@ -238,7 +238,7 @@ def gen_subskill_50(r: random.Random) -> Dict[str, Any]:
     ).replace(",", " ")
     t1 = "Convert m³ to Litres by multiplying by 1 000, then divide by the daily water usage."
     t2 = f"{dam_vol_m3} × 1 000 = {dam_litres:,} L. Divide by {daily_usage_litres:,}.".replace(",", " ")
-    t3 = f"Irrigation budget: {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     custom_opts = [
         correct_ans,
@@ -291,8 +291,8 @@ def gen_subskill_51(r: random.Random) -> Dict[str, Any]:
         f"3. Storage density = ({_fmt(total_pallet_area)} ÷ {_fmt(total_floor)}) × 100% = {_fmt(density_pct, 1)}%."
     )
     t1 = "Multiply number of pallets by 1,2 m² to get pallet area. Subtract from total warehouse floor for aisles."
-    t2 = f"Pallet area = {_fmt(total_pallet_area)} m². Aisle area = {_fmt(aisle_area)} m². Density = {_fmt(density_pct, 1)}%."
-    t3 = f"Warehouse space breakdown: {correct_ans}."
+    t2 = f"Evaluate Pallet area = {_fmt(total_pallet_area)} m². Aisle area = {_fmt(aisle_area)} m². Density carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     custom_opts = [
         correct_ans,
@@ -349,8 +349,8 @@ def gen_subskill_52(r: random.Random) -> Dict[str, Any]:
         f"4. Perimeter shuttering = 2 × ({_fmt(length)} + {_fmt(width)}) = {_fmt(perimeter)} m."
     )
     t1 = "Convert thickness from mm to m, multiply L × W × thickness for volume, multiply volume by rate, and find perimeter."
-    t2 = f"Volume = {_fmt(vol_m3)} m³. Cost = {_fmt_curr(concrete_cost)}. Perimeter = {_fmt(perimeter)} m."
-    t3 = f"Quotation: {correct_ans}."
+    t2 = f"Evaluate Volume = {_fmt(vol_m3)} m³. Cost = {_fmt_curr(concrete_cost)}. Perimeter carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     custom_opts = [
         correct_ans,

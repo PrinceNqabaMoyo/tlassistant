@@ -53,7 +53,7 @@ def gen_subskill_41(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate how many boxes fit along each dimension (length, width, height) using integer division."
     t2 = f"Fit: {fit_l} along length, {fit_w} along width, {fit_h} along height. Multiply them together."
-    t3 = f"Total = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     # Misconception: dividing total volumes
     vol_div = int((carton_l * carton_w * carton_h) / (item_l * item_w * item_h))
@@ -115,7 +115,7 @@ def gen_subskill_42(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Calculate the total cartons for both Orientation A and Orientation B and choose the larger."
     t2 = f"Orientation A: {fit_a} cartons. Orientation B: {fit_b} cartons."
-    t3 = f"Optimal packing: {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     custom_opts = [
         correct_ans,
@@ -173,8 +173,8 @@ def gen_subskill_43(r: random.Random) -> Dict[str, Any]:
         f"4. Total cans = {fit_l} × {fit_w} × {fit_h} = {correct_ans}."
     )
     t1 = "Divide carton length and width by the can diameter, and carton height by the can height."
-    t2 = f"Calculation: {fit_l} × {fit_w} × {fit_h} = {total_cans}."
-    t3 = f"Maximum cans packed = {correct_ans}."
+    t2 = f"Evaluate Calculation: {fit_l} × {fit_w} × {fit_h} carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     custom_opts = [
         correct_ans,
@@ -230,7 +230,7 @@ def gen_subskill_44(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Subtract the total volume of all packed cubes from the total volume of the carton."
     t2 = f"Carton volume: {_fmt(vol_carton)} cm³. Cubes: {_fmt(vol_items)} cm³. Wasted: {_fmt(vol_carton)} - {_fmt(vol_items)}."
-    t3 = f"Wasted space = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     custom_opts = [
         correct_ans,
@@ -287,8 +287,8 @@ def gen_subskill_45(r: random.Random) -> Dict[str, Any]:
         f"4. Efficiency = ({_fmt(vol_all_cans, 2)} ÷ {_fmt(vol_carton)}) × 100% = {correct_ans}."
     )
     t1 = "Find total volume of all cans, divide by carton volume, and multiply by 100%."
-    t2 = f"Cans volume = {_fmt(vol_all_cans, 2)} cm³. Carton = {_fmt(vol_carton)} cm³."
-    t3 = f"Packing efficiency = {correct_ans}."
+    t2 = f"Evaluate Cans volume = {_fmt(vol_all_cans, 2)} cm³. Carton carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     custom_opts = [
         correct_ans,
@@ -355,8 +355,8 @@ def gen_subskill_46(r: random.Random) -> Dict[str, Any]:
         f"4. Total pallets in {fit_height} tier(s) = {standard_floor_fit} × {fit_height} = {correct_ans}."
     )
     t1 = "Divide container length and width by pallet dimensions to determine floor fit."
-    t2 = f"Floor: {fit_lengthwise} × {fit_widthwise} = {standard_floor_fit} pallets."
-    t3 = f"Total = {correct_ans}."
+    t2 = f"Evaluate Floor: {fit_lengthwise} × {fit_widthwise} carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     custom_opts = [
         correct_ans,

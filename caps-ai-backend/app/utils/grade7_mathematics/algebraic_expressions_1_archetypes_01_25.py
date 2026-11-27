@@ -38,7 +38,7 @@ def arch_01_identify_variable_in_linear_expression(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_01",
-        "hints": {"tier_1": "Which letter is used?", "tier_2": f"The variable is {var}.", "tier_3": ans},
+        "hints": {"tier_1": "Which letter is used?", "tier_2": 'Recall the governing rule, relationship, or classification for identify variable in linear expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify variable in linear expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["confusing_variable_with_coefficient"]
     }
 
@@ -68,7 +68,7 @@ def arch_02_identify_coefficient_positive_integer(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_02",
-        "hints": {"tier_1": "The number directly in front of x.", "tier_2": f"Coefficient is {coeff}.", "tier_3": ans},
+        "hints": {"tier_1": "The number directly in front of x.", "tier_2": 'Recall the governing rule, relationship, or classification for identify coefficient positive integer and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify coefficient positive integer, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["including_variable_in_coefficient"]
     }
 
@@ -98,7 +98,7 @@ def arch_03_identify_coefficient_negative_integer(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_03",
-        "hints": {"tier_1": "Remember to include the negative sign.", "tier_2": f"-{coeff}.", "tier_3": ans},
+        "hints": {"tier_1": "Remember to include the negative sign.", "tier_2": 'Recall the governing rule, relationship, or classification for identify coefficient negative integer and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify coefficient negative integer, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["dropping_negative_sign_from_coefficient"]
     }
 
@@ -130,7 +130,7 @@ def arch_04_identify_coefficient_implicit_one_and_minus_one(rng: random.Random) 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_04",
-        "hints": {"tier_1": "x means 1x; -y means -1y.", "tier_2": "1 and -1.", "tier_3": ans},
+        "hints": {"tier_1": "x means 1x; -y means -1y.", "tier_2": 'Recall the governing rule, relationship, or classification for identify coefficient implicit one and minus one and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify coefficient implicit one and minus one, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["claiming_coefficient_is_zero_when_none_written"]
     }
 
@@ -160,7 +160,7 @@ def arch_05_identify_constant_term_positive(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_05",
-        "hints": {"tier_1": "Which number has no x attached?", "tier_2": f"Constant is {const}.", "tier_3": ans},
+        "hints": {"tier_1": "Which number has no x attached?", "tier_2": 'Recall the governing rule, relationship, or classification for identify constant term positive and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify constant term positive, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["confusing_constant_with_coefficient"]
     }
 
@@ -190,7 +190,7 @@ def arch_06_identify_constant_term_negative(rng: random.Random) -> Dict[str, Any
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_06",
-        "hints": {"tier_1": "Include the negative sign.", "tier_2": f"-{const}.", "tier_3": ans},
+        "hints": {"tier_1": "Include the negative sign.", "tier_2": 'Recall the governing rule, relationship, or classification for identify constant term negative and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify constant term negative, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["omitting_negative_sign_from_constant"]
     }
 
@@ -218,7 +218,7 @@ def arch_07_identify_constant_term_implicit_zero(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_07",
-        "hints": {"tier_1": "8x + 0.", "tier_2": "Constant is 0.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to identify constant term implicit zero within Algebraic Expressions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for identify constant term implicit zero and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify constant term implicit zero, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["claiming_no_constant_exists_instead_of_zero"]
     }
 
@@ -339,7 +339,7 @@ def arch_11_algebraic_convention_multiplication_omission(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_11",
-        "hints": {"tier_1": "Omit the multiplication signs.", "tier_2": "4ab.", "tier_3": ans},
+        "hints": {"tier_1": "Omit the multiplication signs.", "tier_2": 'Recall the governing rule, relationship, or classification for algebraic convention multiplication omission and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for algebraic convention multiplication omission, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["retaining_multiplication_crosses"]
     }
 
@@ -367,7 +367,7 @@ def arch_12_algebraic_convention_division_as_fraction(rng: random.Random) -> Dic
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_12",
-        "hints": {"tier_1": "Write as a fraction with x on top.", "tier_2": "x/5.", "tier_3": ans},
+        "hints": {"tier_1": "Write as a fraction with x on top.", "tier_2": 'Recall the governing rule, relationship, or classification for algebraic convention division as fraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for algebraic convention division as fraction, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["retaining_division_obelus_sign"]
     }
 
@@ -397,7 +397,7 @@ def arch_13_translate_sum_and_more_than_to_algebraic_expression(rng: random.Rand
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_13",
-        "hints": {"tier_1": "Add 6 to n.", "tier_2": "n + 6.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to translate sum and more than to algebraic expression within Algebraic Expressions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for translate sum and more than to algebraic expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate sum and more than to algebraic expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["verbal_addition_translation_slip"]
     }
 
@@ -428,7 +428,7 @@ def arch_14_translate_difference_and_less_than_to_algebraic_expression(rng: rand
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_14",
-        "hints": {"tier_1": "Start with x and take away 8.", "tier_2": "x - 8 (not 8 - x).", "tier_3": ans},
+        "hints": {"tier_1": "Start with x and take away 8.", "tier_2": 'Recall the governing rule, relationship, or classification for translate difference and less than to algebraic expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate difference and less than to algebraic expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["subtraction_reversal_in_less_than"]
     }
 
@@ -458,7 +458,7 @@ def arch_15_translate_product_and_times_to_algebraic_expression(rng: random.Rand
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_15",
-        "hints": {"tier_1": "Multiply 9 by y.", "tier_2": "9y.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to translate product and times to algebraic expression within Algebraic Expressions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for translate product and times to algebraic expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate product and times to algebraic expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["product_definition_slip"]
     }
 
@@ -487,7 +487,7 @@ def arch_16_translate_quotient_to_algebraic_expression(rng: random.Random) -> Di
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_16",
-        "hints": {"tier_1": "Write m divided by 7 as a fraction.", "tier_2": "m/7.", "tier_3": ans},
+        "hints": {"tier_1": "Write m divided by 7 as a fraction.", "tier_2": 'Recall the governing rule, relationship, or classification for translate quotient to algebraic expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate quotient to algebraic expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["quotient_division_order_slip"]
     }
 
@@ -517,7 +517,7 @@ def arch_17_translate_two_step_multiplication_then_addition(rng: random.Random) 
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_17",
-        "hints": {"tier_1": "Multiply by 3 first, then add 5.", "tier_2": "3x + 5.", "tier_3": ans},
+        "hints": {"tier_1": "Multiply by 3 first, then add 5.", "tier_2": 'Recall the governing rule, relationship, or classification for translate two step multiplication then addition and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate two step multiplication then addition, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["two_step_operation_transposition"]
     }
 
@@ -547,7 +547,7 @@ def arch_18_translate_two_step_multiplication_then_subtraction(rng: random.Rando
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_18",
-        "hints": {"tier_1": "Double = 2y. 4 less = - 4.", "tier_2": "2y - 4.", "tier_3": ans},
+        "hints": {"tier_1": "Double = 2y. 4 less = - 4.", "tier_2": 'Recall the governing rule, relationship, or classification for translate two step multiplication then subtraction and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate two step multiplication then subtraction, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["subtraction_order_inversion_two_step"]
     }
 
@@ -578,7 +578,7 @@ def arch_19_translate_two_step_addition_then_multiplication_brackets(rng: random
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_19",
-        "hints": {"tier_1": "Brackets around (x + 7).", "tier_2": "4(x + 7).", "tier_3": ans},
+        "hints": {"tier_1": "Brackets around (x + 7).", "tier_2": 'Recall the governing rule, relationship, or classification for translate two step addition then multiplication brackets and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate two step addition then multiplication brackets, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["omitting_brackets_around_sum"]
     }
 
@@ -638,7 +638,7 @@ def arch_21_evaluate_expression_single_term_substitution(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_21",
-        "hints": {"tier_1": "Multiply 7 by 8.", "tier_2": "7 * 8 = 56.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to evaluate expression single term substitution within Algebraic Expressions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for evaluate expression single term substitution and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for evaluate expression single term substitution, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["concatenating_digits_7_and_8_as_78"]
     }
 
@@ -667,7 +667,7 @@ def arch_22_evaluate_linear_expression_positive_integer_substitution(rng: random
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_22",
-        "hints": {"tier_1": "4 * 6 = 24, then add 9.", "tier_2": "24 + 9 = 33.", "tier_3": ans},
+        "hints": {"tier_1": "4 * 6 = 24, then add 9.", "tier_2": 'Recall the governing rule, relationship, or classification for evaluate linear expression positive integer substitution and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for evaluate linear expression positive integer substitution, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["substitution_bodmas_order_error"]
     }
 
@@ -696,7 +696,7 @@ def arch_23_evaluate_linear_expression_zero_substitution(rng: random.Random) -> 
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_23",
-        "hints": {"tier_1": "5 * 0 = 0.", "tier_2": "0 - 8 = -8.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to evaluate linear expression zero substitution within Algebraic Expressions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for evaluate linear expression zero substitution and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for evaluate linear expression zero substitution, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["zero_multiplication_misconception"]
     }
 
@@ -725,7 +725,7 @@ def arch_24_evaluate_linear_expression_negative_integer_substitution(rng: random
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_24",
-        "hints": {"tier_1": "3 * (-4) = -12.", "tier_2": "-12 + 14 = 2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to evaluate linear expression negative integer substitution within Algebraic Expressions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for evaluate linear expression negative integer substitution and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for evaluate linear expression negative integer substitution, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["negative_integer_multiplication_sign_error"]
     }
 
@@ -754,6 +754,6 @@ def arch_25_evaluate_linear_expression_fractional_substitution(rng: random.Rando
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_25",
-        "hints": {"tier_1": "Half of 6 is 3.", "tier_2": "3 - 1 = 2.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to evaluate linear expression fractional substitution within Algebraic Expressions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for evaluate linear expression fractional substitution and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for evaluate linear expression fractional substitution, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["fraction_substitution_arithmetic_slip"]
     }

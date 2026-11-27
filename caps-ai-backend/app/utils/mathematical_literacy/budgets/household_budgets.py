@@ -50,7 +50,7 @@ def _gen_budg_hh_monthly_tabular_total_income(r: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Add together all the figures in the 'Monthly Amount' column.",
             "tier_2": f"{_fmt_curr(sal1)} + {_fmt_curr(sal2)} + {_fmt_curr(csg)} + {_fmt_curr(flatlet)}.",
-            "tier_3": f"Total income = {_fmt_curr(total_inc)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -102,7 +102,7 @@ def _gen_budg_hh_monthly_tabular_total_expenses(r: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Add up every budgeted item in the rightmost column.",
             "tier_2": f"{_fmt_curr(rent)} + {_fmt_curr(groceries)} + {_fmt_curr(transport)} + {_fmt_curr(electricity_water)} + {_fmt_curr(cell_data)} + {_fmt_curr(funeral_policy)}.",
-            "tier_3": f"Total expenditure = {_fmt_curr(total_exp)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -159,7 +159,7 @@ def _gen_budg_hh_monthly_surplus_deficit_verdict(r: random.Random) -> Dict[str, 
         hints={
             "tier_1": f"Subtract total expenses ({_fmt_curr(total_exp)}) from total income ({_fmt_curr(total_income)}).",
             "tier_2": f"If positive, it is a Surplus. If negative, it is a Deficit.",
-            "tier_3": f"Final outcome: {ans_str}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         options=custom_options,
         r=r
@@ -209,8 +209,8 @@ def _gen_budg_hh_balanced_budget_savings_allocation(r: random.Random) -> Dict[st
         rubric=["1 Mark: Method – income - total living expenses", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Sum all 5 living expenses ({_fmt_curr(total_living_exp)}) and subtract from net income ({_fmt_curr(total_income)}).",
-            "tier_2": f"{_fmt_curr(total_income)} - {_fmt_curr(total_living_exp)}.",
-            "tier_3": f"Emergency savings allocation = {_fmt_curr(savings_allocation)}."
+            "tier_2": f"Compute {_fmt_curr(total_income)} - {_fmt_curr(total_living_exp)} carefully and verify the final units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -248,8 +248,8 @@ def _gen_budg_hh_expense_fraction_of_income(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – (rent ÷ income) × 100", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide the rent ({_fmt_curr(rent)}) by total income ({_fmt_curr(income)}) and multiply by 100.",
-            "tier_2": f"({rent} ÷ {income}) × 100 = {calc_pct}%.",
-            "tier_3": f"Rent percentage = {ans_str}."
+            "tier_2": f"Evaluate ({rent} ÷ {income}) × 100 carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -289,8 +289,8 @@ def _gen_budg_hh_annual_inflation_adjustment(r: random.Random) -> Dict[str, Any]
         rubric=["1 Mark: Method – original × (1 + inflation_rate ÷ 100)", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Calculate {_fmt(cpi_rate)}% of {_fmt_curr(current_food)}, then add it to {_fmt_curr(current_food)}.",
-            "tier_2": f"Increase = {_fmt_curr(current_food)} × 0,{str(cpi_rate).replace('.', '')[:2]} = {_fmt_curr(inflation_increase)}. New budget = {_fmt_curr(new_food_budget)}.",
-            "tier_3": f"New grocery budget = {_fmt_curr(new_food_budget)}."
+            "tier_2": f"Evaluate Evaluate Increase = {_fmt_curr(current_food)} × 0,{str(cpi_rate).replace('.', '')[:2]} carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -333,8 +333,8 @@ def _gen_budg_hh_income_drop_rebalancing(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – original income × drop_pct ÷ 100", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Calculate {drop_pct}% of {_fmt_curr(original_income)}.",
-            "tier_2": f"{_fmt_curr(original_income)} × ({drop_pct} ÷ 100) = {_fmt_curr(lost_income)}.",
-            "tier_3": f"Required spending reduction = {_fmt_curr(lost_income)}."
+            "tier_2": f"Evaluate {_fmt_curr(original_income)} × ({drop_pct} ÷ 100) carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -379,7 +379,7 @@ def _gen_budg_hh_emergency_unforeseen_expense(r: random.Random) -> Dict[str, Any
         hints={
             "tier_1": f"The surplus pays {_fmt_curr(monthly_surplus)}. The rest ({_fmt_curr(repair_cost)} - {_fmt_curr(monthly_surplus)} = {_fmt_curr(from_fund)}) comes from savings.",
             "tier_2": f"Subtract {_fmt_curr(from_fund)} from the emergency fund of {_fmt_curr(emergency_fund)}.",
-            "tier_3": f"Remaining emergency fund = {_fmt_curr(remaining_fund)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -423,7 +423,7 @@ def _gen_budg_hh_two_earner_shared_contributions(r: random.Random) -> Dict[str, 
         hints={
             "tier_1": f"Add both incomes ({_fmt_curr(inc1)} + {_fmt_curr(inc2)} = {_fmt_curr(combined_inc)}).",
             "tier_2": f"Multiply {_fmt_curr(shared_expenses)} by ({inc1} ÷ {combined_inc}).",
-            "tier_3": f"{name1}'s contribution = {_fmt_curr(contrib1)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -469,7 +469,7 @@ def _gen_budg_hh_zero_based_budgeting(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Sum the 3 allocated items ({_fmt_curr(living_exp)} + {_fmt_curr(debt_repay)} + {_fmt_curr(retire_annuity)} = {_fmt_curr(allocated_subtotal)}).",
             "tier_2": f"Subtract that subtotal from net income ({_fmt_curr(income)}).",
-            "tier_3": f"Emergency savings assignment = {_fmt_curr(emergency_target)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )

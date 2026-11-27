@@ -166,8 +166,8 @@ def arch_29_comparing_densities_of_solids_liquids_gases(rng: random.Random) -> D
 
 def arch_30_factors_influencing_density_particle_mass_and_spacing(rng: random.Random) -> Dict[str, Any]:
     pairs = [
-        ("Gold ($19,3\\text{{ g/cm}}^3$) vs Aluminium ($2,7\\text{{ g/cm}}^3$)", "Gold atoms are much heavier (atomic mass 197 vs 27) and are packed tightly together"),
-        ("Lead ($11,3\\text{{ g/cm}}^3$) vs Wood/pine ($0,5\\text{{ g/cm}}^3$)", "Lead contains heavy atoms tightly packed; wood consists of light carbon/hydrogen/oxygen with large cellular air cavities"),
+        ("Gold ($19,3\\text{ g/cm}^3$) vs Aluminium ($2,7\\text{ g/cm}^3$)", "Gold atoms are much heavier (atomic mass 197 vs 27) and are packed tightly together"),
+        ("Lead ($11,3\\text{ g/cm}^3$) vs Wood/pine ($0,5\\text{ g/cm}^3$)", "Lead contains heavy atoms tightly packed; wood consists of light carbon/hydrogen/oxygen with large cellular air cavities"),
     ]
     pair, explanation = rng.choice(pairs)
 
@@ -597,7 +597,7 @@ def arch_40_overhead_power_lines_seasonal_sagging(rng: random.Random) -> Dict[st
 
 def arch_41_liquid_expansion_in_thermometers(rng: random.Random) -> Dict[str, Any]:
     liquids = [
-        ("red-dyed alcohol", "expands uniformly and freezes at very low temperatures ($-114^\\circ\\text{{C}}$)"),
+        ("red-dyed alcohol", "expands uniformly and freezes at very low temperatures ($-114^\\circ\\text{C}$)"),
         ("mercury metal", "silvery liquid metal with a very uniform expansion rate over a wide temperature range"),
     ]
     liq, feature = rng.choice(liquids)
@@ -799,8 +799,8 @@ def arch_45_gas_pressure_and_temperature_heating_closed_can(rng: random.Random) 
 
 def arch_46_atmospheric_pressure_and_altitude_trends(rng: random.Random) -> Dict[str, Any]:
     cities = [
-        ("Durban (sea level, $0\\text{{ m}}$)", "Johannesburg (high altitude, $1\\,753\\text{{ m}}$)"),
-        ("Cape Town (sea level, $0\\text{{ m}}$)", "Pretoria (high altitude, $1\\,339\\text{{ m}}$)"),
+        ("Durban (sea level, $0\\text{ m}$)", "Johannesburg (high altitude, $1\\,753\\text{ m}$)"),
+        ("Cape Town (sea level, $0\\text{ m}$)", "Pretoria (high altitude, $1\\,339\\text{ m}$)"),
     ]
     sea, high = rng.choice(cities)
 

@@ -25,6 +25,26 @@ SA_CITIES = [
 # CLUSTER 1: Thermometers & Temperature Contexts (01 - 08)
 # ==============================================================================
 
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def arch_01_reading_thermometer_above_zero(rng: random.Random) -> Dict[str, Any]:
     temp = rng.randint(8, 38)
     city, _, _ = rng.choice(SA_CITIES)
@@ -50,7 +70,7 @@ def arch_01_reading_thermometer_above_zero(rng: random.Random) -> Dict[str, Any]
         "marks": 2,
         "term": 1,
         "subskill": "01_reading_thermometer_above_zero",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "temp": temp, "city": city},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "temp": temp, "city": city}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Look at the level of the liquid column and compare it with the tick marks on the scale.",
             "tier_2": f"Find 0°C on the scale and count upwards in steps of 10°C.",
@@ -85,7 +105,7 @@ def arch_02_reading_thermometer_below_zero(rng: random.Random) -> Dict[str, Any]
         "marks": 2,
         "term": 1,
         "subskill": "02_reading_thermometer_below_zero",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "temp": temp, "city": city},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "temp": temp, "city": city}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Notice that the liquid column is below 0°C, so the temperature must be a negative integer.",
             "tier_2": f"Count down from 0°C to find {temp}°C. The additive inverse has the opposite sign.",
@@ -123,7 +143,7 @@ def arch_03_temperature_rise_from_negative_to_positive(rng: random.Random) -> Di
         "marks": 2,
         "term": 1,
         "subskill": "03_temperature_rise_from_negative_to_positive",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "t_start": t_start, "t_end": t_end, "t_rise": t_rise},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "t_start": t_start, "t_end": t_end, "t_rise": t_rise}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Rising by a positive temperature means you add that number to the starting temperature.",
             "tier_2": f"Start at {t_start} on the number line and jump to the right by {t_rise} units.",
@@ -161,7 +181,7 @@ def arch_04_temperature_drop_from_positive_to_negative(rng: random.Random) -> Di
         "marks": 2,
         "term": 1,
         "subskill": "04_temperature_drop_from_positive_to_negative",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "t_start": t_start, "t_drop": t_drop, "t_end": t_end},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "t_start": t_start, "t_drop": t_drop, "t_end": t_end}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Dropping means subtracting the amount of change from the initial value.",
             "tier_2": f"Since {t_drop} is greater than {t_start}, the answer must be below 0°C.",
@@ -200,7 +220,7 @@ def arch_05_temperature_difference_two_south_african_cities(rng: random.Random) 
         "marks": 2,
         "term": 1,
         "subskill": "05_temperature_difference_two_south_african_cities",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "t1": t1, "t2": t2, "diff": diff},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "t1": t1, "t2": t2, "diff": diff}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "To find the difference between two values, subtract the smaller value from the larger value.",
             "tier_2": f"Subtracting ({t1}) turns into adding {abs(t1)}.",
@@ -631,7 +651,7 @@ def arch_17_submarine_depth_and_ascent_distance(rng: random.Random) -> Dict[str,
         "marks": 2,
         "term": 1,
         "subskill": "17_submarine_depth_and_ascent_distance",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "depth": depth, "ascent": ascent, "new_depth": new_depth},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "depth": depth, "ascent": ascent, "new_depth": new_depth}, f"{new_depth} m"),
         "hints": {
             "tier_1": "Depths below sea level are represented as negative numbers.",
             "tier_2": f"Ascending means moving upwards (+{ascent} m).",
@@ -667,7 +687,7 @@ def arch_18_deep_mine_shaft_elevation_below_surface(rng: random.Random) -> Dict[
         "marks": 2,
         "term": 1,
         "subskill": "18_deep_mine_shaft_elevation_below_surface",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "surf": surf, "base_elev": base_elev},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "surf": surf, "base_elev": base_elev}, f"{base_elev} m"),
         "hints": {
             "tier_1": "Start at the surface elevation and subtract the depth of the shaft.",
             "tier_2": f"Since {shaft_depth} > {surf}, the bottom is below sea level (negative).",
@@ -911,11 +931,11 @@ def arch_25_identifying_missing_integers_on_number_line(rng: random.Random) -> D
         "marks": 2,
         "term": 1,
         "subskill": "25_identifying_missing_integers_on_number_line",
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "target": target, "step": step},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "target": target, "step": step}, f"{target}"),
         "hints": {
             "tier_1": "Locate 0 on the number line and see which side the marker A is on.",
             "tier_2": f"Marker A is to the left of 0, so it must be negative. Count the tick marks in steps of {step}.",
-            "tier_3": f"A = {target}."
+            "tier_3": 'Execute the full calculation or structured reasoning for identifying missing integers on number line, checking units, signs, and Integers conventions.'
         }
     }
 

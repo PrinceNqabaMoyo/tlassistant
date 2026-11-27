@@ -328,8 +328,8 @@ def arch_01_general_ledger_heading_and_date_rules(rng: random.Random) -> Dict[st
         explanation=f"Standard General Ledger convention: **{correct}**",
         hints={
             "tier_1": "Unlike a Trial Balance ('on <date>'), the General Ledger accumulates across months.",
-            "tier_2": f"Ledger heading = 'General Ledger of {biz}' (no date); column totals go on day {last_d}, Sundry items on their transaction date.",
-            "tier_3": correct,
+            "tier_2": f"Evaluate Ledger heading carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["putting_date_in_general_ledger_heading"],
     )
@@ -367,7 +367,7 @@ def arch_02_analysis_total_vs_sundry_individual_posting(rng: random.Random) -> D
         hints={
             "tier_1": "Check whether items in Sundry Accounts belong to the same T-account or different T-accounts.",
             "tier_2": "Each Sundry entry posts individually on its own date; the column total is strictly for cross-checking Bank.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["posting_sundry_column_total_as_one_account"],
     )
@@ -427,7 +427,7 @@ def arch_03_dead_clic_classification_trading_sole_trader_table(rng: random.Rando
         hints={
             "tier_1": "Balance Sheet = Assets, Capital, Drawings, Liabilities; Nominal = Incomes & Expenses.",
             "tier_2": "Apply DEAD (Debit increases Drawings, Expenses, Assets) and CLIC (Credit increases Capital, Liabilities, Income).",
-            "tier_3": sample,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"{acc}: {sec}, {side}", "marks": 2, "editable": True} for i, (acc, sec, side) in enumerate(chosen)],
         misconception_tags=["dead_clic_rule_inversion", "balance_sheet_vs_nominal_confusion"],
@@ -471,7 +471,7 @@ def arch_04_folio_referencing_journals_and_ledger(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Each book points to the OTHER book's page/code!",
             "tier_2": f"Ledger points back to journal ({jnl_fol}); journal points forward to ledger ({ledger_fol}).",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["reversing_journal_and_ledger_folios"],
     )
@@ -510,7 +510,7 @@ def arch_05_crj_total_receipts_to_bank_details_rule(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Notice that Bank's {_fmt_r(tot_rec)} total is the sum of BOTH Sales and Sundry accounts.",
             "tier_2": "Writing 'Sales' would wrongly imply all cash received came purely from selling merchandise.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["writing_sales_as_bank_total_detail"],
     )
@@ -550,7 +550,7 @@ def arch_06_crj_sales_contra_posting_rule(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Apply CLIC to Sales (Income) and identify the contra account where cash was debited.",
             "tier_2": f"Credit Sales on month-end ({last_d} {m_name}) -> Details: Bank -> {jnl} -> {_fmt_r(sales_tot)}.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["crj_posting_side_reversal"],
     )
@@ -589,7 +589,7 @@ def arch_07_crj_cost_of_sales_to_trading_stock_posting(rng: random.Random) -> Di
         hints={
             "tier_1": "Cost of Sales never enters Bank; think which asset leaves the shop when goods are sold.",
             "tier_2": "Expense Cost of Sales increases (Dr); Asset Trading Stock decreases (Cr).",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["posting_cost_of_sales_to_bank"],
     )
@@ -629,7 +629,7 @@ def arch_08_crj_sundry_capital_and_rent_income_posting(rng: random.Random) -> Di
         hints={
             "tier_1": "Check three things: Side (CLIC -> Credit), Date (transaction day for Sundry!), Details (contra account 'Bank').",
             "tier_2": f"Credit {acc} on {day:02d} {m_name} with Details: Bank and Fol: {jnl}.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["posting_sundry_on_month_end_date", "writing_sundry_as_ledger_detail"],
     )
@@ -707,8 +707,8 @@ def arch_09_crj_full_posting_summary_table(rng: random.Random) -> Dict[str, Any]
         marks=12,
         hints={
             "tier_1": "Post Bank Dr Total receipts, credit all cash source accounts, and pair Cost of Sales Dr with Trading Stock Cr.",
-            "tier_2": f"Month-end day = {last_d}; Capital posts on Day 03; Cost of Sales ({cos_tot}) pairs Dr Cost of Sales / Cr Trading Stock.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Month-end day carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Bank Dr Total receipts {bank_tot} on Day {last_d}", "marks": 3, "editable": True},
@@ -752,7 +752,7 @@ def arch_10_cpj_total_payments_to_bank_credit_posting(rng: random.Random) -> Dic
         hints={
             "tier_1": "Cash leaving the business bank account decreases Assets (DEAD -> Credit decreases Assets).",
             "tier_2": f"Credit Bank on {last_d} {m_name} with Details: Total payments ({jnl}).",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["debiting_cpj_bank_payments"],
     )
@@ -790,7 +790,7 @@ def arch_11_cpj_trading_stock_purchases_debit_posting(rng: random.Random) -> Dic
         hints={
             "tier_1": "Trading Stock is an Asset bought for resale; check which side increases Assets (DEAD).",
             "tier_2": f"Debit Trading Stock on {last_d} {m_name} with contra Details 'Bank' and {jnl}.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["posting_stock_purchases_to_cost_of_sales"],
     )
@@ -832,7 +832,7 @@ def arch_12_cpj_expenses_wages_stationery_packing_posting(rng: random.Random) ->
         hints={
             "tier_1": f"Remember DEAD: Expenses ({acc}) increase on the Debit side and reduce Owner's Equity.",
             "tier_2": f"Post analysis column total on {last_d} {m_name} -> Debit {acc}, Details: Bank.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["crediting_expense_accounts_on_payment"],
     )
@@ -876,7 +876,7 @@ def arch_13_cpj_sundry_drawings_and_equipment_posting(rng: random.Random) -> Dic
         hints={
             "tier_1": "Since CPJ Bank is Credited, every other account posted from the CPJ is Debited.",
             "tier_2": f"Sundry items use their transaction date ({day:02d} {m_name}) and contra account 'Bank'.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["posting_sundry_on_month_end_date", "writing_sundry_as_ledger_detail"],
     )
@@ -951,8 +951,8 @@ def arch_14_cpj_full_posting_summary_table(rng: random.Random) -> Dict[str, Any]
         marks=10,
         hints={
             "tier_1": "Credit Bank with Total payments on month-end; Debit each asset, expense, and Drawings contra account.",
-            "tier_2": f"Bank Cr = {bank_tot}; Equipment posts on Day 08, Drawings on Day 23.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Bank Cr carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"{specs[i][0]}: {specs[i][3]} {specs[i][4]}", "marks": 2, "editable": True} for i in range(5)],
         misconception_tags=["debiting_cpj_bank_payments", "posting_sundry_on_month_end_date"],
@@ -1066,8 +1066,8 @@ def arch_15_bank_t_account_balancing_favourable_debit(rng: random.Random) -> Dic
         marks=8,
         hints={
             "tier_1": "Receipts increase Debit; Payments decrease Credit; Balance c/d closes the smaller side and opens as b/d on the larger side.",
-            "tier_2": f"Dr total = {open_bal} + {crj_tot} = {tot_dr}; Closing Balance = {tot_dr} - {cpj_tot} = {close_bal}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Dr total = {open_bal} + {crj_tot} = {tot_dr}; Closing Balance carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total receipts Dr {crj_tot} & Total payments Cr {cpj_tot}", "marks": 4, "editable": True},
@@ -1112,8 +1112,8 @@ def arch_16_bank_t_account_overdraft_reversal_credit(rng: random.Random) -> Dict
         marks=3,
         hints={
             "tier_1": "When CPJ total payments exceed (Opening Debit + CRJ receipts), the larger total is on the Credit side.",
-            "tier_2": f"Overdraft = {_fmt_r(cpj_tot)} - ({_fmt_r(open_bal)} + {_fmt_r(crj_tot)}).",
-            "tier_3": f"Bank Overdraft = {expected}.",
+            "tier_2": f"Evaluate Overdraft carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Totals Debit cash = {_fmt_r(tot_dr)}", "marks": 1, "editable": True},
@@ -1156,8 +1156,8 @@ def arch_17_bank_t_account_starting_in_overdraft(rng: random.Random) -> Dict[str
         marks=3,
         hints={
             "tier_1": "An opening overdraft starts on the Credit side alongside CPJ Total payments!",
-            "tier_2": f"Favourable Closing Balance = {_fmt_r(crj_tot)} - ({_fmt_r(open_od)} + {_fmt_r(cpj_tot)}).",
-            "tier_3": f"Closing Debit balance = {expected}.",
+            "tier_2": f"Evaluate Favourable Closing Balance carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Places opening overdraft ({_fmt_r(open_od)}) on Credit side with CPJ", "marks": 1, "editable": True},
@@ -1274,8 +1274,8 @@ def arch_18_trading_stock_t_account_complete_table(rng: random.Random) -> Dict[s
         marks=8,
         hints={
             "tier_1": "Stock purchases (CPJ Bank) Debit Trading Stock; stock sold (CRJ Cost of Sales) Credits Trading Stock.",
-            "tier_2": f"Closing stock = {open_stock} + {pur_stock} - {cos} = {close_stock}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Closing stock carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Dr Bank {pur_stock} & Cr Cost of Sales {cos}", "marks": 4, "editable": True},
@@ -1339,7 +1339,7 @@ def arch_19_trading_stock_missing_purchases_or_cos_solve(rng: random.Random) -> 
         hints={
             "tier_1": "In Trading Stock (B6), Total Debits (Opening + Purchases) always equal Total Credits (Cost of Sales + Closing).",
             "tier_2": t2,
-            "tier_3": f"Answer: {expected}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correctly balances T-account sides to find {expected}", "marks": 3, "editable": True},
@@ -1425,8 +1425,8 @@ def arch_20_capital_and_drawings_t_accounts_effect_on_equity(rng: random.Random)
         marks=5,
         hints={
             "tier_1": "Capital increases on Credit; Drawings increase on Debit and reduce Net Owner's Capital.",
-            "tier_2": f"Capital = {cap_tot}; Drawings = {draw_tot}; Net = {cap_tot} - {draw_tot}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Capital = {cap_tot}; Drawings carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Capital {cap_tot} Credit", "marks": 2, "editable": True},
@@ -1470,7 +1470,7 @@ def arch_21_fixed_asset_t_account_equipment_and_vehicles(rng: random.Random) -> 
         hints={
             "tier_1": f"{acc} is an Asset (DEAD -> Debit increases).",
             "tier_2": f"Sum all Debit entries: {_fmt_r(open_b)} + {_fmt_r(add_1)} + {_fmt_r(add_2)}.",
-            "tier_3": f"Closing balance = {expected}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Sums Debit asset balance = {_fmt_r(total_b)}", "marks": 2, "editable": True},
@@ -1522,8 +1522,8 @@ def arch_22_visual_t_account_balancing_interpretation(rng: random.Random) -> Dic
         marks=3,
         hints={
             "tier_1": "Add the Debit column total, then subtract the Credit side entry.",
-            "tier_2": f"Balance c/d = ({_fmt_r(open_b)} + {_fmt_r(pur_b)}) - {_fmt_r(cos_b)}.",
-            "tier_3": f"Balance c/d = {expected}.",
+            "tier_2": f"Evaluate Balance c/d carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Derives Balance c/d = {_fmt_r(close_b)}", "marks": 3, "editable": True},
@@ -1580,7 +1580,7 @@ def arch_23_visual_crj_to_trading_stock_and_cos_diagram(rng: random.Random) -> D
         hints={
             "tier_1": "Each ledger entry writes the name of the OTHER account involved in the double entry.",
             "tier_2": "Cost of Sales <-> Trading Stock (never Bank, never Sales).",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["posting_cost_of_sales_to_bank"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -1664,8 +1664,8 @@ def arch_24_nominal_account_totaling_sales_and_cost_of_sales(rng: random.Random)
         marks=5,
         hints={
             "tier_1": "Nominal accounts simply add opening b/d plus current month CRJ entries on their active side.",
-            "tier_2": f"Sales Cr = {sales_tot}; Cost of Sales Dr = {cos_tot}; Gross Profit = {sales_tot} - {cos_tot}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Sales Cr = {sales_tot}; Cost of Sales Dr carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Sales total {sales_tot} Credit", "marks": 2, "editable": True},
@@ -1710,7 +1710,7 @@ def arch_25_nominal_expense_accounts_multi_sundry_postings(rng: random.Random) -
         hints={
             "tier_1": "Each dated Sundry CPJ expense adds onto the Debit side.",
             "tier_2": f"Sum {_fmt_r(open_b)} + {_fmt_r(p1)} + {_fmt_r(p2)}.",
-            "tier_3": f"Total = {expected}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Accurate cumulative Debit total = {_fmt_r(tot)}", "marks": 2, "editable": True},

@@ -53,10 +53,10 @@ def _build_q(
 # --------------------------------------------------------------------------- #
 def builder_26_mole_and_avogadro_constant(rng: random.Random) -> Dict[str, Any]:
     substances = [
-        {"name": "carbon dioxide", "formula": "\\text{CO}_2", "molar_mass": 44.01, "m_str": "44{{,}}01"},
-        {"name": "water", "formula": "\\text{H}_2\\text{O}", "molar_mass": 18.02, "m_str": "18{{,}}02"},
-        {"name": "methane", "formula": "\\text{CH}_4", "molar_mass": 16.04, "m_str": "16{{,}}04"},
-        {"name": "ammonia", "formula": "\\text{NH}_3", "molar_mass": 17.03, "m_str": "17{{,}}03"},
+        {"name": "carbon dioxide", "formula": "\\text{CO}_2", "molar_mass": 44.01, "m_str": "44{,}01"},
+        {"name": "water", "formula": "\\text{H}_2\\text{O}", "molar_mass": 18.02, "m_str": "18{,}02"},
+        {"name": "methane", "formula": "\\text{CH}_4", "molar_mass": 16.04, "m_str": "16{,}04"},
+        {"name": "ammonia", "formula": "\\text{NH}_3", "molar_mass": 17.03, "m_str": "17{,}03"},
     ]
     s = rng.choice(substances)
     moles = rng.choice([0.25, 0.50, 1.25, 2.00, 2.50])
@@ -111,21 +111,21 @@ def builder_27_molar_mass_compound_calculations(rng: random.Random) -> Dict[str,
             "formula": "\\text{Al}_2(\\text{SO}_4)_3",
             "breakdown": "2(26,98) + 3[32,06 + 4(16,00)] = 53,96 + 3(96,06) = 342,14",
             "molar_mass": 342.14,
-            "m_str": "342{{,}}14",
+            "m_str": "342{,}14",
         },
         {
             "name": "calcium nitrate",
             "formula": "\\text{Ca(NO}_3)_2",
             "breakdown": "40,08 + 2[14,01 + 3(16,00)] = 40,08 + 2(62,01) = 164,10",
             "molar_mass": 164.10,
-            "m_str": "164{{,}}10",
+            "m_str": "164{,}10",
         },
         {
             "name": "ammonium phosphate",
             "formula": "(\\text{NH}_4)_3\\text{PO}_4",
             "breakdown": "3[14,01 + 4(1,01)] + 30,97 + 4(16,00) = 3(18,05) + 30,97 + 64,00 = 149,12",
             "molar_mass": 149.12,
-            "m_str": "149{{,}}12",
+            "m_str": "149{,}12",
         },
     ]
     c = rng.choice(compounds)
@@ -171,10 +171,10 @@ def builder_27_molar_mass_compound_calculations(rng: random.Random) -> Dict[str,
 # --------------------------------------------------------------------------- #
 def builder_28_molar_gas_volume_stp_calculations(rng: random.Random) -> Dict[str, Any]:
     gases = [
-        {"name": "oxygen gas", "formula": "\\text{O}_2", "molar_mass": 32.0, "m_str": "32{{,}}0"},
-        {"name": "nitrogen gas", "formula": "\\text{N}_2", "molar_mass": 28.0, "m_str": "28{{,}}0"},
-        {"name": "carbon dioxide gas", "formula": "\\text{CO}_2", "molar_mass": 44.0, "m_str": "44{{,}}0"},
-        {"name": "hydrogen gas", "formula": "\\text{H}_2", "molar_mass": 2.02, "m_str": "2{{,}}02"},
+        {"name": "oxygen gas", "formula": "\\text{O}_2", "molar_mass": 32.0, "m_str": "32{,}0"},
+        {"name": "nitrogen gas", "formula": "\\text{N}_2", "molar_mass": 28.0, "m_str": "28{,}0"},
+        {"name": "carbon dioxide gas", "formula": "\\text{CO}_2", "molar_mass": 44.0, "m_str": "44{,}0"},
+        {"name": "hydrogen gas", "formula": "\\text{H}_2", "molar_mass": 2.02, "m_str": "2{,}02"},
     ]
     g = rng.choice(gases)
     vol_dm3 = rng.choice([5.6, 11.2, 33.6, 44.8, 56.0])
@@ -225,9 +225,9 @@ def builder_28_molar_gas_volume_stp_calculations(rng: random.Random) -> Dict[str
 # --------------------------------------------------------------------------- #
 def builder_29_solution_concentration_calculations(rng: random.Random) -> Dict[str, Any]:
     solutes = [
-        {"name": "sodium chloride", "formula": "\\text{NaCl}", "molar_mass": 58.44, "m_str": "58{{,}}44"},
-        {"name": "potassium chloride", "formula": "\\text{KCl}", "molar_mass": 74.55, "m_str": "74{{,}}55"},
-        {"name": "copper(II) sulphate", "formula": "\\text{CuSO}_4", "molar_mass": 159.61, "m_str": "159{{,}}61"},
+        {"name": "sodium chloride", "formula": "\\text{NaCl}", "molar_mass": 58.44, "m_str": "58{,}44"},
+        {"name": "potassium chloride", "formula": "\\text{KCl}", "molar_mass": 74.55, "m_str": "74{,}55"},
+        {"name": "copper(II) sulphate", "formula": "\\text{CuSO}_4", "molar_mass": 159.61, "m_str": "159{,}61"},
     ]
     sol = rng.choice(solutes)
     vol_cm3 = rng.choice([250.0, 500.0, 750.0])
@@ -333,7 +333,7 @@ def builder_31_percentage_composition_by_mass(rng: random.Random) -> Dict[str, A
             "c_pct": (6 * 12.011 / 180.18) * 100,
             "h_pct": (12 * 1.008 / 180.18) * 100,
             "o_pct": (6 * 15.999 / 180.18) * 100,
-            "m_str": "180{{,}}18",
+            "m_str": "180{,}18",
         },
         {
             "name": "ethanol",
@@ -342,7 +342,7 @@ def builder_31_percentage_composition_by_mass(rng: random.Random) -> Dict[str, A
             "c_pct": (2 * 12.011 / 46.07) * 100,
             "h_pct": (6 * 1.008 / 46.07) * 100,
             "o_pct": (1 * 15.999 / 46.07) * 100,
-            "m_str": "46{{,}}07",
+            "m_str": "46{,}07",
         },
         {
             "name": "methanoic acid",
@@ -351,7 +351,7 @@ def builder_31_percentage_composition_by_mass(rng: random.Random) -> Dict[str, A
             "c_pct": (1 * 12.011 / 46.03) * 100,
             "h_pct": (2 * 1.008 / 46.03) * 100,
             "o_pct": (2 * 15.999 / 46.03) * 100,
-            "m_str": "46{{,}}03",
+            "m_str": "46{,}03",
         },
     ]
     c = rng.choice(compounds)
@@ -1057,7 +1057,7 @@ def builder_41_limiting_reagent_identification(rng: random.Random) -> Dict[str, 
             {"id": "mp4", "desc": "Excess reagent identification", "marks": 1, "editable": True},
         ],
     }
-    return _build_q("41_limiting_reagent_mole_identification", prompt, ans, hints, schema, diag=None)
+    return _build_q("41_limiting_reagent_mole_identification", prompt, ans, hints, schema, diag=None, memo=memo)
 
 
 # --------------------------------------------------------------------------- #

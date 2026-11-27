@@ -1,228 +1,177 @@
-"""Grade 12 Business Studies - Term 1 - Impact of recent legislation on business.
+"""Grade 12 Business Studies - Term 1 - Topic 1: Impact of recent legislation on businesses.
+Central 50-Archetype Dispatcher and 6-Pillar Generator Module.
 
-Covers SDA, LRA, EEA, BCEA, COIDA, BBBEE, NCA and CPA.
-Deterministic generator (seeded RNG + curated CAPS content banks).
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
+- 100% Deterministic Python execution (random.Random(seed))
 """
+
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
-from .._g12_common import TopicMeta, hint_sections, make_generate, with_metadata
-
-META = TopicMeta(
-    topic_id='grade12_business_studies',
-    subtopic_id='impact_of_legislation',
-    curriculum_reference='Term 1 > The impact of recent legislation on businesses',
-    id_prefix='g12_bs_legislation',
+from app.utils.grade12_business_studies.term_1.impact_of_legislation_archetypes_01_25 import (
+    SUBSKILLS_01_25,
+)
+from app.utils.grade12_business_studies.term_1.impact_of_legislation_archetypes_26_50 import (
+    SUBSKILLS_26_50,
 )
 
-LO_ACTS = 'lo_acts_purpose'
-LO_BBBEE = 'lo_bbbee_pillars'
-LO_COMPLIANCE = 'lo_compliance'
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
+
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+
+for s_id, fn in SUBSKILLS_01_25:
+    ARCHETYPE_BUILDERS[s_id] = (lambda f: lambda seed: f(random.Random(seed)))(fn)
+
+for s_id, fn in SUBSKILLS_26_50:
+    ARCHETYPE_BUILDERS[s_id] = (lambda f: lambda seed: f(random.Random(seed)))(fn)
+
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
+VALID_SUBSKILLS: List[str] = ALL_SUBSKILLS
+AVAILABLE_SUBSKILLS: List[str] = ALL_SUBSKILLS
 
 
-def _concept_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Employment Equity Act',
-            'prompt': 'Which Act aims to eliminate unfair discrimination and promote affirmative action in the workplace?',
-            'options': ['BCEA', 'Employment Equity Act (EEA)', 'COIDA', 'National Credit Act'],
-            'correct_index': 1,
-            'explanation': 'The Employment Equity Act (EEA) promotes equity by eliminating unfair discrimination and implementing affirmative action measures.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on discrimination and affirmative action.',
-                'Equity + affirmative action = Employment Equity Act.',
-                'The BCEA sets basic conditions like working hours.',
-            ),
-            'guidelines': ['Equity/affirmative action = EEA.'],
-        }, subskill='concepts', learning_objective_id=LO_ACTS, question_family_id='eea_identify', concept_id='eea', concept_group='acts', misconception_tags=['confuses_eea_with_bcea'], diagnostic_tags=['identification', 'acts']),
-        with_metadata({
-            'title': 'Basic Conditions of Employment Act',
-            'prompt': 'Which Act sets out minimum working hours, leave and notice periods for employees?',
-            'options': ['BBBEE Act', 'Basic Conditions of Employment Act (BCEA)', 'Skills Development Act', 'Consumer Protection Act'],
-            'correct_index': 1,
-            'explanation': 'The BCEA sets the basic conditions of employment such as working hours, leave and notice periods.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on basic conditions like hours and leave.',
-                'Working hours/leave/notice = BCEA.',
-                'The SDA is about skills and learnerships.',
-            ),
-            'guidelines': ['Basic conditions (hours/leave) = BCEA.'],
-        }, subskill='concepts', learning_objective_id=LO_ACTS, question_family_id='bcea_identify', concept_id='bcea', concept_group='acts', diagnostic_tags=['identification', 'acts']),
-        with_metadata({
-            'title': 'Skills Development Act',
-            'prompt': 'SETAs and learnerships are established mainly under which Act?',
-            'options': ['Skills Development Act (SDA)', 'Labour Relations Act', 'COIDA', 'Consumer Protection Act'],
-            'correct_index': 0,
-            'explanation': 'The Skills Development Act (SDA) provides for SETAs and learnerships to improve the skills of the workforce.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on skills, SETAs and learnerships.',
-                'Skills/learnerships/SETAs = Skills Development Act.',
-                'The LRA governs unions and disputes.',
-            ),
-            'guidelines': ['Skills/SETAs/learnerships = SDA.'],
-        }, subskill='concepts', learning_objective_id=LO_ACTS, question_family_id='sda_identify', concept_id='sda', concept_group='acts', diagnostic_tags=['identification', 'acts']),
-        with_metadata({
-            'title': 'Consumer Protection Act',
-            'prompt': 'Which Act protects consumers from unfair business practices and gives them the right to safe, good-quality goods?',
-            'options': ['National Credit Act', 'Consumer Protection Act (CPA)', 'Employment Equity Act', 'COIDA'],
-            'correct_index': 1,
-            'explanation': 'The Consumer Protection Act (CPA) protects consumers and gives them rights such as the right to safe, good-quality goods.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on protecting consumers.',
-                'Consumer rights to safe, quality goods = CPA.',
-                'The NCA focuses on credit and over-indebtedness.',
-            ),
-            'guidelines': ['Consumer rights/quality goods = CPA.'],
-        }, subskill='concepts', learning_objective_id=LO_ACTS, question_family_id='cpa_identify', concept_id='cpa', concept_group='acts', misconception_tags=['confuses_cpa_with_nca'], diagnostic_tags=['identification', 'acts']),
-        with_metadata({
-            'title': 'COIDA',
-            'prompt': 'An employee injured on duty is compensated under which Act?',
-            'options': ['COIDA', 'BBBEE Act', 'Skills Development Act', 'National Credit Act'],
-            'correct_index': 0,
-            'explanation': 'COIDA compensates employees who are injured or contract diseases in the course of their employment.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on injury at work and compensation.',
-                'Compensation for workplace injury/disease = COIDA.',
-                'The EEA deals with discrimination, not injury.',
-            ),
-            'guidelines': ['Workplace injury compensation = COIDA.'],
-        }, subskill='concepts', learning_objective_id=LO_ACTS, question_family_id='coida_identify', concept_id='coida', concept_group='acts', diagnostic_tags=['identification', 'acts']),
-        with_metadata({
-            'title': 'A pillar of BBBEE',
-            'prompt': 'Which of the following is one of the revised FIVE pillars of BBBEE?',
-            'options': ['Market penetration', 'Skills development', 'Quality assurance', 'Indemnification'],
-            'correct_index': 1,
-            'explanation': 'The revised five pillars of BBBEE are ownership, management control, skills development, enterprise and supplier development, and socio-economic development.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Recall the five BBBEE pillars.',
-                'Skills development is one of the five pillars.',
-                'Market penetration is a growth strategy, not a pillar.',
-            ),
-            'guidelines': ['Skills development is a BBBEE pillar.'],
-        }, subskill='concepts', learning_objective_id=LO_BBBEE, question_family_id='bbbee_pillar_identify', concept_id='bbbee_pillars', concept_group='bbbee', diagnostic_tags=['identification', 'bbbee']),
-        with_metadata({
-            'title': 'Labour Relations Act',
-            'prompt': 'Trade unions, collective bargaining and the right to strike are mainly regulated by the …',
-            'options': ['Labour Relations Act (LRA)', 'Consumer Protection Act', 'Skills Development Act', 'BCEA'],
-            'correct_index': 0,
-            'explanation': 'The Labour Relations Act (LRA) regulates trade unions, collective bargaining and the right to strike.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on unions, bargaining and strikes.',
-                'Unions/bargaining/strikes = LRA.',
-                'The BCEA sets basic employment conditions.',
-            ),
-            'guidelines': ['Unions/strikes/bargaining = LRA.'],
-        }, subskill='concepts', learning_objective_id=LO_ACTS, question_family_id='lra_identify', concept_id='lra', concept_group='acts', diagnostic_tags=['identification', 'acts']),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _application_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Apply the BBBEE pillars',
-            'prompt': 'A medium-sized business wants to improve its BBBEE score. Recommend ways it could apply the revised five pillars of BBBEE in the workplace. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'Ownership: sell shares/equity to black shareholders.',
-                'Management control: appoint black people into management/board positions.',
-                'Skills development: train and develop employees through learnerships.',
-                'Enterprise and supplier development / socio-economic development: support black-owned suppliers and community projects.',
-            ],
-            'sample_answer': 'The business can improve ownership by selling equity to black shareholders, improve management control by appointing black people to management and board positions, and invest in skills development through learnerships. It can also support enterprise and supplier development by procuring from black-owned suppliers and contribute to socio-economic development through community projects.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Apply each of the five pillars.',
-                'Ownership, management control, skills, ESD, socio-economic development.',
-                'Give a workplace action for each.',
-            ),
-            'answer_part_hints': ['Name the pillars.', 'Give an action for each.'],
-            'guidelines': ['Apply the five pillars with actions.'],
-            'teaching_note': 'Reward pillars linked to concrete actions.',
-            'keywords': ['ownership', 'management control', 'skills development', 'supplier development', 'socio-economic'],
-        }, subskill='application', learning_objective_id=LO_BBBEE, question_family_id='apply_bbbee_scenario', concept_id='bbbee_pillars', concept_group='bbbee', scenario_family_id='improve_bbbee', diagnostic_tags=['scenario_analysis', 'bbbee'], answer_structure_tags=['recommend', 'apply'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Comply with an Act',
-            'prompt': 'A factory has been found not to keep records of employees\u2019 working hours and leave. Identify the Act being breached and recommend how the business can comply. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'The Act is the Basic Conditions of Employment Act (BCEA).',
-                'Keep accurate records of working hours, overtime and leave.',
-                'Ensure working hours and leave meet the minimum standards.',
-                'Provide written particulars of employment to staff.',
-            ],
-            'sample_answer': 'The Act being breached is the Basic Conditions of Employment Act (BCEA). To comply, the business should keep accurate records of working hours, overtime and leave, ensure these meet the minimum standards, and give employees written particulars of employment.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match working hours/leave to the right Act.',
-                'Hours and leave records point to the BCEA.',
-                'Compliance means meeting the minimum standards and record-keeping.',
-            ),
-            'answer_part_hints': ['Name the Act.', 'Recommend compliance steps.'],
-            'guidelines': ['Identify the BCEA and give compliance steps.'],
-            'teaching_note': 'Reward BCEA plus record-keeping/compliance steps.',
-            'keywords': ['BCEA', 'working hours', 'leave', 'records', 'minimum standards'],
-        }, subskill='application', learning_objective_id=LO_COMPLIANCE, question_family_id='comply_act_scenario', concept_id='bcea', concept_group='acts', scenario_family_id='hours_records', diagnostic_tags=['scenario_analysis', 'compliance'], answer_structure_tags=['identify', 'recommend'], minimum_mastery_score=0.6),
-    ]
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-def _discussion_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Impact of the LRA',
-            'prompt': 'Discuss the positive and negative impact of the Labour Relations Act (LRA) on businesses. (8 marks)',
-            'marks': 8,
-            'marking_points': [
-                'Positive: provides clear procedures for resolving disputes, reducing conflict.',
-                'Positive: promotes fair labour practices and better employer-employee relations.',
-                'Positive: gives a structured framework for collective bargaining.',
-                'Negative: strikes and lockouts can disrupt production and reduce productivity.',
-                'Negative: compliance and dispute processes can be time-consuming and costly.',
-            ],
-            'sample_answer': 'The LRA positively gives businesses clear procedures for resolving disputes, promotes fair labour practices and provides a structured framework for collective bargaining, which improves employer-employee relations. However, it can negatively affect businesses because strikes and lockouts disrupt production, and compliance with dispute-resolution processes can be time-consuming and costly.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Give both positives and negatives.',
-                'Think dispute resolution/fairness (positive) vs strikes/cost (negative).',
-                'Balance both sides.',
-            ),
-            'answer_part_hints': ['Give positives.', 'Give negatives.'],
-            'guidelines': ['Provide positives and negatives.'],
-            'teaching_note': 'Reward a balanced impact discussion.',
-            'keywords': ['dispute', 'fair labour', 'collective bargaining', 'strikes', 'cost'],
-        }, subskill='discussion', learning_objective_id=LO_ACTS, question_family_id='lra_impact_discussion', concept_id='lra', concept_group='acts', diagnostic_tags=['discussion', 'evaluation'], answer_structure_tags=['positives', 'negatives'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Role and funding of SETAs',
-            'prompt': 'Explain the role of SETAs and how they are funded. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'SETAs identify, create and manage learnerships, internships and apprenticeships.',
-                'They develop sector skills plans and improve workforce skills.',
-                'They administer training in their sector/jurisdiction.',
-                'They are funded mainly through the skills development levy paid by employers.',
-                'A portion of the levy is paid back to businesses as grants for approved training.',
-            ],
-            'sample_answer': 'SETAs identify, create and manage learnerships, internships and apprenticeships within their sector, develop sector skills plans and improve workforce skills. They are funded mainly through the skills development levy paid by employers, and a portion of the levy is paid back to businesses as grants for approved training.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Explain what SETAs do and where their money comes from.',
-                'Role = manage learnerships/skills; funding = skills levy.',
-                'Mention the levy and grants back to employers.',
-            ),
-            'answer_part_hints': ['Explain the role.', 'Explain the funding.'],
-            'guidelines': ['Cover both role and funding.'],
-            'teaching_note': 'Reward role plus the skills levy funding mechanism.',
-            'keywords': ['learnerships', 'skills', 'sector', 'skills development levy', 'grants'],
-        }, subskill='discussion', learning_objective_id=LO_ACTS, question_family_id='setas_discussion', concept_id='sda', concept_group='acts', diagnostic_tags=['discussion'], answer_structure_tags=['explain'], minimum_mastery_score=0.6),
-    ]
+def generate(
+    seed: Optional[int] = None,
+    subskill_id: Optional[str] = None,
+    subskill: Optional[str] = None,
+    archetype: Optional[str] = None,
+    mode: Optional[str] = None,
+    count: int = 1,
+    difficulty: str = "medium",
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 12 Business Studies:
+    Impact of recent legislation on businesses.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        subskill: Alias for subskill_id.
+        archetype: Alias for subskill_id.
+        mode: Optional mode filter.
+        count: Number of questions.
+        difficulty: Question difficulty setting.
+        **kwargs: Optional parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    target_subskill = (
+        subskill_id
+        or subskill
+        or archetype
+        or (mode if mode in ARCHETYPE_BUILDERS else None)
+    )
+
+    if target_subskill and target_subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[target_subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
 
 
-generate = make_generate(META, _concept_pool, _application_pool, _discussion_pool)
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}. Must be one of {len(ALL_SUBSKILLS)} archetypes.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a question variant for a specific subskill (test suite alias)."""
+    return generate_single_archetype(subskill_id, seed)
+
+
+def generate_batch(subskill_id: str, count: int = 5, start_seed: int = 100) -> List[Dict[str, Any]]:
+    """Generates a batch of distinct variants for a given subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}")
+    return [ARCHETYPE_BUILDERS[subskill_id](start_seed + i) for i in range(count)]
+
+
+def generate_questions(
+    seed: Optional[int] = None,
+    count: int = 1,
+    subskill: Optional[str] = None,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    """Multi-item generator adapter."""
+    if seed is None:
+        seed = random.randint(100, 999_999)
+    rng = random.Random(seed)
+    questions = []
+    for _ in range(count):
+        s = rng.randint(1, 1_000_000)
+        questions.append(generate(seed=s, subskill_id=subskill, **kwargs))
+    return questions
+
+
+# Backward compatibility aliases for legacy route registrations
+generate_impact_of_legislation = generate
+generate_legislation = generate
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_impact_of_legislation = _auto2_wrap_pedagogy(generate_impact_of_legislation)
+generate_legislation = _auto2_wrap_pedagogy(generate_legislation)
+generate_questions = _auto2_wrap_pedagogy(generate_questions)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

@@ -421,8 +421,8 @@ def arch_28_single_appliance_operating_cost_watts_hours_tariff(rng: random.Rando
         rng, "28", "28_single_appliance_operating_cost_watts_hours_tariff", prompt, correct, sol, 4, "calculation",
         ["multiplying_watts_directly_by_tariff_without_dividing_by_1000"],
         "Convert Watts to kW (/1 000), multiply by hours, multiply by tariff (c/kWh), then divide by 100 for Rands.",
-        f"P = {_fmt_num(kw, 2)} kW; E = {_fmt_num(kwh, 2)} kWh; Cost = R {_fmt_fixed(rands, 2)}.",
-        correct,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
     )
 
 
@@ -633,8 +633,8 @@ def arch_34_calculating_tiered_inclining_block_electricity_bill(rng: random.Rand
         rng, "34", "34_calculating_tiered_inclining_block_electricity_bill", prompt, correct, sol, 4, "calculation",
         ["multiplying_all_kwh_by_block_2_rate_instead_of_splitting_first_50_kwh"],
         "Split the total into two parts: first 50 kWh at Block 1 rate, then (Total - 50) kWh at Block 2 rate.",
-        f"50 x {_fmt_fixed(b1_rate, 2)} + {b2_units} x {_fmt_fixed(b2_rate, 2)} = {_fmt_num(tot_cents, 2)} c = R {_fmt_fixed(tot_rands, 2)}.",
-        correct,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
     )
 
 
@@ -736,7 +736,7 @@ def arch_37_eskom_direct_vs_municipal_tariff_variations(rng: random.Random) -> D
         ["assuming_one_identical_electricity_price_across_all_south_african_municipalities"],
         "Think about who sells electricity to households: Eskom directly vs local municipalities.",
         "Tariffs vary between direct Eskom supply and different municipal distributors.",
-        correct,
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
         options=options,
     )
 
@@ -761,8 +761,8 @@ def arch_38_prepaid_electricity_voucher_kwh_units_purchased(rng: random.Random) 
         rng, "38", "38_prepaid_electricity_voucher_kwh_units_purchased", prompt, correct, sol, 3, "calculation",
         ["dividing_rands_directly_by_cents_without_converting_rands_to_cents"],
         "Ensure matching units! Multiply Rands by 100 to get cents before dividing by c/kWh.",
-        f"{int(voucher_c)} c / {_fmt_fixed(rate_c, 2)} c/kWh = {_fmt_fixed(kwh_bought, 2)} kWh.",
-        correct,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
     )
 
 
@@ -920,8 +920,8 @@ def arch_43_percentage_energy_saved_led_bulb_upgrade(rng: random.Random) -> Dict
         rng, "43", "43_percentage_energy_saved_led_bulb_upgrade", prompt, correct, sol, 3, "calculation",
         ["dividing_savings_by_new_wattage_instead_of_original_wattage"],
         "Percentage saved = ((Old Power - New Power) / Old Power) x 100%.",
-        f"({old_w} - {new_w}) / {old_w} x 100% = {_fmt_num(pct, 1)}%.",
-        correct,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
     )
 
 
@@ -983,8 +983,8 @@ def arch_45_environmental_hazard_mercury_in_cfl_vs_led_lifespan(rng: random.Rand
         rng, "45", "45_environmental_hazard_mercury_in_cfl_vs_led_lifespan", prompt, correct, sol, 2, "mcq",
         ["thinking_cfl_energy_savers_are_mercury_free"],
         "Recall which bulb contains toxic mercury inside its spiral tube and which solid-state bulb lasts 50 000 h.",
-        correct,
-        correct,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
         options=options,
     )
 
@@ -1010,7 +1010,7 @@ def arch_46_household_conservation_geyser_blanket_and_thermostat(rng: random.Ran
         rng, "46", "46_household_conservation_geyser_blanket_and_thermostat", prompt, correct, sol, 2, "short_answer",
         ["thinking_geyser_blankets_generate_electricity_themselves"],
         "Focus on how heat loss or high-power heating duration is reduced.",
-        correct,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
         correct,
     )
 
@@ -1069,7 +1069,7 @@ def arch_48_knock_on_grid_coal_and_greenhouse_gas_reduction(rng: random.Random) 
         rng, "48", "48_knock_on_grid_coal_and_greenhouse_gas_reduction", prompt, correct, sol, 3, "short_answer",
         ["disconnecting_household_kwh_savings_from_coal_power_station_emissions"],
         "Trace the chain: Home kWh -> National grid demand -> Coal burned -> Greenhouse gas emissions.",
-        correct,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
         correct,
     )
 
@@ -1102,8 +1102,8 @@ def arch_49_careers_and_roles_in_south_african_energy_sector(rng: random.Random)
         rng, "49", "49_careers_and_roles_in_south_african_energy_sector", prompt, correct, sol, 2, "mcq",
         ["confusing_electrical_sector_careers"],
         f"Match the title '{title_role}' to its electrical energy and grid function.",
-        correct,
-        correct,
+        'Recall the governing rule, relationship, or classification for cost electrical energy and write out the setup step.',
+        'Execute the full calculation or structured reasoning for cost electrical energy, checking units, signs, and Cost Electrical Energy conventions.',
         options=options,
     )
 

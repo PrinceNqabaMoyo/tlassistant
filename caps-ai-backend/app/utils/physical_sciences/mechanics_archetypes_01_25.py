@@ -129,7 +129,7 @@ def _vector_svg(
             )
 
     svg_content = "".join(elements)
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" data-seed="{seed_tag}">{svg_content}</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" data-seed="{seed_tag}">{svg_content}</svg>'
 
 
 # ============================================================================

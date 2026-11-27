@@ -130,3 +130,41 @@ def generate_question(
 
 
 generate = generate_question
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['04_identify_coefficient_implicit_one_and_minus_one', '07_identify_constant_term_implicit_zero', '08_count_number_of_terms_monomial', '09_count_number_of_terms_binomial', '10_count_number_of_terms_trinomial', '11_algebraic_convention_multiplication_omission', '12_algebraic_convention_division_as_fraction', '13_translate_sum_and_more_than_to_algebraic_expression', '14_translate_difference_and_less_than_to_algebraic_expression', '15_translate_product_and_times_to_algebraic_expression', '16_translate_quotient_to_algebraic_expression', '17_translate_two_step_multiplication_then_addition', '18_translate_two_step_multiplication_then_subtraction', '19_translate_two_step_addition_then_multiplication_brackets', '20_translate_subtraction_order_critical_x_less_than_y', '21_evaluate_expression_single_term_substitution', '22_evaluate_linear_expression_positive_integer_substitution', '23_evaluate_linear_expression_zero_substitution', '24_evaluate_linear_expression_negative_integer_substitution', '25_evaluate_linear_expression_fractional_substitution', '26_evaluate_expression_with_brackets_substitution', '27_evaluate_quadratic_term_x_squared_substitution', '28_evaluate_cubic_term_x_cubed_substitution', '29_evaluate_two_variable_expression_substitution', '30_translate_consecutive_numbers_algebraic_expression', '31_translate_even_and_odd_numbers_algebraic_representation', '32_translate_age_word_problem_to_expression', '33_translate_money_rand_cents_to_expression', '34_translate_geometric_perimeter_square_to_expression', '35_translate_geometric_perimeter_triangle_to_expression', '36_translate_geometric_area_rectangle_to_expression', '37_identify_like_vs_unlike_terms_concept', '38_identify_coefficient_in_fractional_algebraic_term', '39_identify_degree_of_linear_expression', '40_identify_degree_of_quadratic_expression', '41_expression_vs_equation_fundamental_difference', '42_evaluate_expression_table_multiple_substitutions', '43_evaluate_expression_comparing_two_expressions_same_input', '44_translate_perimeter_of_compound_shape_to_expression', '45_translate_discount_and_markup_to_expression', '46_translate_speed_distance_time_to_expression', '47_identify_parts_of_algebraic_expression_complete_anatomy', '48_detecting_algebraic_syntax_errors_misconceptions', '49_reverse_evaluation_find_input_for_given_expression_value', '50_algebraic_expression_comprehensive_diagnostic_autopsy'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

@@ -120,7 +120,7 @@ def arch_30_nonmetal_oxides_litmus_and_universal_indicator_test(rng: random.Rand
         ["universal_indicator_acid_color_inversion"],
         "Do dissolved non-metal oxides create acids or bases?",
         "Non-metal oxides -> Acid -> yellow/orange/red (pH < 7).",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions nonmetals oxygen, checking units, signs, and Reactions Nonmetals Oxygen conventions.', options=options,
     )
 
 
@@ -301,7 +301,7 @@ def arch_38_agricultural_lime_soil_and_lake_remediation(rng: random.Random) -> D
         ["lime_is_an_acid_myth"],
         "Confuse 'lime' (basic calcium carbonate) with acidic citrus 'limes'? Avoid that trap!",
         "Lime (CaCO3) = base that neutralises soil/lake acid back toward pH 7.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions nonmetals oxygen, checking units, signs, and Reactions Nonmetals Oxygen conventions.', options=options,
     )
 
 
@@ -348,7 +348,7 @@ def arch_40_mass_conservation_in_carbon_combustion_open_vs_closed(rng: random.Ra
     prompt = (
         f"In a closed rigid oxygen flask, **{c_mass} g** of pure carbon reacts completely with **{o_mass} g** of oxygen gas to produce carbon dioxide.\n\n"
         "1. State the exact total mass of $CO_2$ formed inside the sealed flask [1].\n"
-        "2. Explain why burning the same **{c_mass} g** of pure charcoal on an open braai leaves virtually no solid ash behind, making it look as if mass vanished [2]."
+        f"2. Explain why burning the same **{c_mass} g** of pure charcoal on an open braai leaves virtually no solid ash behind, making it look as if mass vanished [2]."
     )
     correct = f"{tot_mass} g of CO2; In an open braai, the gaseous CO2 product escapes upward into surrounding air, whereas total mass of all reactants and products remains strictly conserved."
     sol = (
@@ -435,7 +435,7 @@ def arch_43_diatomic_nonmetal_reactants_h2_n2_o2_recognition(rng: random.Random)
         rng, "43", "43_diatomic_nonmetal_reactants_h2_n2_o2_recognition", prompt, correct, sol, 3, "structured",
         ["diatomic_nonmetal_formula_confusion"],
         "Remember: H2, N2, O2 are diatomic gases; C, S, P are monatomic in Grade 9 equations.",
-        f"Corrected balanced equation: {good}.",
+        'Recall the governing rule, relationship, or classification for reactions nonmetals oxygen and write out the setup step.',
         correct,
     )
 

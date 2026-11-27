@@ -2,17 +2,36 @@ import React, { useState, useEffect, useRef } from 'react';
 import studentStore from '../../services/studentStore';
 import { 
   ArrowRight, 
-  ChevronLeft, 
-  ChevronRight, 
   Lightbulb, 
   CheckCircle2, 
   Clock, 
   BookOpen, 
   Calculator,
-  Briefcase
+  Briefcase,
+  FlaskConical,
+  Dna,
+  Compass,
+  BarChart3,
+  Coins,
+  Leaf,
+  Plus,
+  Sparkles,
+  Check
 } from 'lucide-react';
 import { getSubjectTheme } from '../../theme/subjectPalette';
 import { ALL_FET_PHASE_SUBJECTS, ALL_SENIOR_PHASE_SUBJECTS } from '../curriculum/SubjectManagerModal';
+
+const SUBJECT_ICON_MAP = {
+  accounting: BarChart3,
+  mathematics: Calculator,
+  technical_mathematics: Compass,
+  mathematical_literacy: BookOpen,
+  physical_sciences: FlaskConical,
+  life_sciences: Dna,
+  business_studies: Briefcase,
+  ems: Coins,
+  natural_sciences: Leaf,
+};
 
 /**
  * TodaysDeskView
@@ -85,6 +104,7 @@ export default function TodaysDeskView({
   onSelectReelSubject = () => {},
   enabledSubjects = ['accounting', 'mathematics', 'technical_mathematics', 'mathematical_literacy', 'physical_sciences', 'life_sciences', 'business_studies'],
   onOpenSubject = () => {},
+  onOpenManageSubjects = null,
   onOpenJoinClassModal = () => {},
   onOpenLinkGuardian = () => {},
   onOpenOfflinePacks = () => {},
@@ -251,144 +271,182 @@ export default function TodaysDeskView({
         )}
 
         {/* ═══════════════════════════════════════════════════════════════════════ */}
-        {/* THE ROTATION REEL CAROUSEL STAGE (SEAMLESS CLEAN STAGE — NO INNER BOXES) */}
+        {/* SCANNABLE HIGH-SCHOOL SUBJECT HUB GRID (All Enrolled Subjects at Once) */}
         {/* ═══════════════════════════════════════════════════════════════════════ */}
-        <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col items-center justify-center relative min-h-[340px]">
-          
-          {/* Left Rotation Arrow */}
-          <button
-            type="button"
-            onClick={() => stepReel(-1)}
-            className="absolute left-3 sm:left-6 top-[44%] -translate-y-1/2 w-10 h-10 rounded-full bg-slate-50 shadow-md border border-slate-200 flex items-center justify-center text-slate-700 hover:text-slate-950 hover:bg-white hover:scale-105 active:scale-95 transition cursor-pointer z-30 font-bold text-sm"
-            title="Previous Subject"
-            aria-label="Previous Subject"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-
-          {/* Right Rotation Arrow */}
-          <button
-            type="button"
-            onClick={() => stepReel(1)}
-            className="absolute right-3 sm:right-6 top-[44%] -translate-y-1/2 w-10 h-10 rounded-full bg-slate-50 shadow-md border border-slate-200 flex items-center justify-center text-slate-700 hover:text-slate-950 hover:bg-white hover:scale-105 active:scale-95 transition cursor-pointer z-30 font-bold text-sm"
-            title="Next Subject"
-            aria-label="Next Subject"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-
-          {/* ───────────────────────────────────────────────────────────────── */}
-          {/* CENTERED HERO SUBJECT CARD (WITH RADIANT NEON HALO & GENIE EFFECT) */}
-          {/* ───────────────────────────────────────────────────────────────── */}
-          <div 
-            ref={cardRef}
-            key={currentSubjItem.id}
-            className={`w-full max-w-md bg-white rounded-2xl border border-slate-200/90 p-6 space-y-4 z-20 transition-all ${
-              animatingCard ? 'genie-card-animate' : 'animate-fadeIn'
-            }`}
-            style={{ 
-              borderTopWidth: '6px',
-              borderTopColor: currentTheme.base,
-              boxShadow: currentTheme.glowLg,
-            }}
-          >
-            {/* Header: Dot, Subject Name & BKT Index */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span 
-                  className="w-3.5 h-3.5 rounded-full shrink-0"
-                  style={{ 
-                    backgroundColor: currentTheme.base,
-                    boxShadow: currentTheme.glowSm 
-                  }}
-                />
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 font-display tracking-tight">
-                    {currentSubjItem.name}
-                  </h3>
-                  <span className="text-xs text-slate-500">
-                    {currentSubjItem.domain}
-                  </span>
-                </div>
-              </div>
-
-              <div className="text-right">
-                <span 
-                  className="text-2xl font-black font-display"
-                  style={{ color: currentTheme.base }}
-                >
-                  {isDiagnostic ? 'New' : `${masteryScore}%`}
-                </span>
-                <span className="block text-[9px] text-slate-400 font-mono tracking-wider">
-                  MASTERY INDEX
-                </span>
-              </div>
-            </div>
-
-            {/* Topic Details Block */}
-            <div className="bg-slate-50/90 p-3.5 rounded-xl border border-slate-100 text-xs space-y-1.5">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-800 text-xs">
-                  {currentDetails.topic}
-                </span>
-                <span className="text-[10px] bg-white border border-slate-200 px-2 py-0.5 rounded font-bold text-slate-700">
-                  {isDiagnostic ? 'Stage 0: Diagnostic' : currentDetails.stage}
-                </span>
-              </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {currentDetails.desc}
+        <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div>
+              <h4 className="text-base sm:text-lg font-bold text-slate-900 font-display tracking-tight">
+                Select a Subject
+              </h4>
+              <p className="text-xs text-slate-500">
+                Grade {grade} {isSeniorPhase ? 'Senior Phase' : 'FET Phase'} • {enrolledList.length} of {fullPhaseList.length} school subjects active • 100% Aligned with South African National Curriculum Standards
               </p>
             </div>
-
-            {/* Radiant CTA Button with Authentic Human Copy */}
-            <div className="pt-1">
+            {onOpenManageSubjects && (
               <button
                 type="button"
-                data-testid="btn-open-subject-session"
-                onClick={() => onOpenSubject(currentSubjItem.id, currentDetails.topic)}
-                className="w-full min-h-[44px] py-3 text-white text-sm font-bold rounded-xl transition hover:opacity-95 active:scale-98 cursor-pointer flex items-center justify-center gap-2"
-                style={{ 
-                  background: currentTheme.gradient,
-                  boxShadow: currentTheme.glow 
-                }}
+                onClick={onOpenManageSubjects}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-[#13519C]/40 text-xs font-bold text-[#13519C] transition cursor-pointer"
               >
-                <span>{ctaButtonText} in {currentSubjItem.short}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <Plus className="w-3.5 h-3.5" />
+                <span>Manage Subjects</span>
               </button>
-            </div>
-
+            )}
           </div>
 
-          {/* ───────────────────────────────────────────────────────────────── */}
-          {/* SINGLE-ROW SOLID COLOR SUBJECT PILLS (NO INNER BOX, NO SCROLLBAR) */}
-          {/* ───────────────────────────────────────────────────────────────── */}
-          <div className="w-full flex items-center justify-center gap-2.5 sm:gap-3 mt-6 select-none flex-nowrap">
-            {enrolledList.map((s) => {
-              const theme = getSubjectTheme(s.id);
-              const isSelected = (s.id === currentSubjItem.id);
+          <div
+            data-testid="subject-hub-grid"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"
+          >
+            {enrolledList.map((subj) => {
+              const theme = getSubjectTheme(subj.id);
+              const IconComp = SUBJECT_ICON_MAP[subj.id] || BookOpen;
+              const subData = studentStore.getSubject(subj.id);
+              const subMastery = subData?.formativeMastery || 0;
+              const subSessionTopic = (storeState?.activeSession?.subjectId === subj.id && storeState?.activeSession?.topic)
+                ? storeState.activeSession.topic
+                : null;
+              const baseDetails = SUBJECT_DETAILS[subj.id] || {
+                topic: 'Foundational Drill',
+                stage: 'Stage 2: Practice',
+                desc: 'Core procedural calculations and conceptual practice.',
+              };
+              const subTopic = subSessionTopic || baseDetails.topic;
+              const subHasHistory = (subData?.questionsAttempted || 0) > 0 || Boolean(subSessionTopic);
+              const subIsDiag = (subData?.status === 'diagnostic_required' || subMastery === 0) && !subHasHistory;
+              const isSelected = subj.id === currentSubjItem.id;
+
+              const stagePill = subIsDiag
+                ? { label: 'Diagnostic', cls: 'bg-amber-50 text-amber-800 border-amber-200' }
+                : subMastery >= 80
+                ? { label: 'Exam Ready', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
+                : subMastery >= 60
+                ? { label: 'Practice', cls: 'bg-blue-50 text-[#13519C] border-blue-200' }
+                : { label: 'Scaffold', cls: 'bg-indigo-50 text-indigo-800 border-indigo-200' };
 
               return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => triggerGenieAnimation(s.id)}
-                  className={`min-h-[36px] px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold text-white transition-all duration-200 shrink-0 cursor-pointer ${
+                <div
+                  key={subj.id}
+                  data-testid={`card-subject-${subj.id}`}
+                  onClick={() => onSelectReelSubject(subj.id)}
+                  className={`group rounded-2xl border p-4 flex flex-col justify-between gap-3 transition-all cursor-pointer relative ${
                     isSelected
-                      ? 'ring-2 ring-slate-900 ring-offset-2 scale-105 opacity-100'
-                      : 'opacity-80 hover:opacity-100 hover:scale-102 shadow-2xs'
+                      ? 'bg-white border-[#FF9100] ring-2 ring-[#FF9100]/25 shadow-md'
+                      : 'bg-white border-slate-200/90 hover:border-[#13519C]/50 hover:shadow-sm'
                   }`}
-                  style={{
-                    background: isSelected ? theme.gradient : theme.base,
-                    boxShadow: isSelected ? theme.glow : 'none'
-                  }}
-                  title={`Select ${s.name}`}
                 >
-                  <span>{s.short}</span>
-                </button>
+                  {isSelected && (
+                    <span
+                      className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FF9100] text-white flex items-center justify-center shadow-xs"
+                      aria-label="Selected subject"
+                    >
+                      <Check className="w-3 h-3 stroke-[3]" />
+                    </span>
+                  )}
+
+                  {/* Top Row: Subject Icon + Name + Stage Badge */}
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border shadow-2xs transition-transform group-hover:scale-105"
+                        style={{
+                          backgroundColor: theme.soft,
+                          borderColor: theme.border,
+                          color: theme.base,
+                        }}
+                      >
+                        <IconComp className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <h5 className="text-sm font-bold text-slate-900 font-display truncate">
+                          {subj.name}
+                        </h5>
+                        <span className="text-[11px] text-slate-500 block truncate">
+                          {subj.domain}
+                        </span>
+                      </div>
+                    </div>
+
+                    <span className={`shrink-0 px-2 py-0.5 rounded-full border text-[10px] font-bold ${stagePill.cls}`}>
+                      {stagePill.label}
+                    </span>
+                  </div>
+
+                  {/* Active Topic & Mastery Bar */}
+                  <div className="space-y-2">
+                    <div className="bg-slate-50/90 rounded-xl px-3 py-2 border border-slate-100">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Current Topic
+                      </span>
+                      <span className="text-xs font-semibold text-slate-800 line-clamp-1" title={subTopic}>
+                        {subTopic}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="text-slate-500 font-medium">Topic Mastery</span>
+                        <span className="font-mono font-bold" style={{ color: theme.base }}>
+                          {subIsDiag ? 'Baseline' : `${subMastery}%`}
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all duration-300"
+                          style={{
+                            width: `${subIsDiag ? 8 : Math.max(8, Math.min(100, subMastery))}%`,
+                            background: theme.gradient,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 1-Click Launch CTA */}
+                  <button
+                    type="button"
+                    data-testid={isSelected ? 'btn-open-subject-session' : `btn-open-subject-${subj.id}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectReelSubject(subj.id);
+                      onOpenSubject(subj.id, subTopic);
+                    }}
+                    className={`w-full min-h-[38px] py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 ${
+                      isSelected
+                        ? 'bg-[#FF9100] hover:bg-amber-500 text-[#0B2545] shadow-xs'
+                        : 'bg-[#13519C] hover:bg-[#0F4280] text-white shadow-2xs'
+                    }`}
+                  >
+                    <span>{subIsDiag ? 'Start Diagnostic' : 'Continue Session'}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               );
             })}
-          </div>
 
+            {/* Final Tile: Browse / Manage Full School Subject List */}
+            {onOpenManageSubjects && (
+              <button
+                type="button"
+                data-testid="btn-manage-subjects-grid"
+                onClick={onOpenManageSubjects}
+                className="rounded-2xl border-2 border-dashed border-slate-200 hover:border-[#13519C]/50 bg-slate-50/70 hover:bg-blue-50/40 p-5 flex flex-col items-center justify-center text-center gap-2 transition cursor-pointer min-h-[190px] group"
+              >
+                <div className="w-11 h-11 rounded-2xl bg-white border border-slate-200 group-hover:border-[#13519C]/40 flex items-center justify-center text-[#13519C] shadow-2xs transition-transform group-hover:scale-105">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div className="space-y-0.5">
+                  <span className="block text-sm font-bold text-slate-800 font-display">
+                    Manage School Subjects
+                  </span>
+                  <span className="block text-xs text-slate-500 max-w-[200px]">
+                    Add or customize your Grade {grade} timetable ({enrolledList.length}/{fullPhaseList.length} active)
+                  </span>
+                </div>
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Targeted 5-Minute Pitstop Banner (Shown strictly when an authentic diagnostic/exam gap exists) */}

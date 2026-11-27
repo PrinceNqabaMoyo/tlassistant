@@ -1047,8 +1047,8 @@ def arch_23_conservation_of_mass_calculations_finding_unknown_mass(rng: random.R
         "misconception_tags": ["conservation_of_mass_numerical_calculation"],
         "hints": {
             "tier_1": "Total mass on the left must equal total mass on the right.",
-            "tier_2": f"Mass = {m_unknown} g.",
-            "tier_3": f"{total_r} g; {m_unknown} g; Law of Conservation of Mass."
+            "tier_2": 'Recall the governing rule, relationship, or classification for conservation of mass calculations finding unknown mass and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for conservation of mass calculations finding unknown mass, checking units, signs, and Chemical Reactions conventions.'
         }
     }
 

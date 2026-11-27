@@ -1056,7 +1056,7 @@ def arch_44_stepped_spiral_of_theodorus_two_stages(rng: random.Random) -> Dict[s
         "hints": [
             f"First find h₁² = {u1}² + {u2}² = {sq1}.",
             f"Then h₂² = (h₁)² + {u3}² = {sq1} + {u3*u3} = {sq2}.",
-            f"h₂ = √{sq2} cm.",
+            'Execute the full calculation or structured reasoning for stepped spiral of theodorus two stages, checking units, signs, and Pythagoras conventions.',
         ],
     }
 

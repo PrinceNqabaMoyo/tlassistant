@@ -62,8 +62,8 @@ def arch_26_area_acute_triangle_interior_perpendicular_height(rng: random.Random
         "learning_objective_id": "math_g8_area_acute_tri",
         "hints": {
             "tier_1": "Area is 1/2 × base × height.",
-            "tier_2": f"(1/2) × {b} × {h}.",
-            "tier_3": f"A = {a} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area acute triangle interior perpendicular height and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area acute triangle interior perpendicular height, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["using_slant_height_instead_of_perpendicular_height"],
         "diagram_spec": {
@@ -112,8 +112,8 @@ def arch_27_area_obtuse_triangle_exterior_perpendicular_height(rng: random.Rando
         "learning_objective_id": "math_g8_area_obtuse_tri",
         "hints": {
             "tier_1": "Only use the base of the triangle, not the extended distance.",
-            "tier_2": f"(1/2) × {b} × {h}.",
-            "tier_3": f"A = {a} m².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area obtuse triangle exterior perpendicular height and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area obtuse triangle exterior perpendicular height, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["adding_extension_length_to_triangle_base"],
         "diagram_spec": {
@@ -164,7 +164,7 @@ def arch_28_area_triangle_inverse_find_height(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Double the area first, then divide by the base: h = 2A / b.",
             "tier_2": f"2 × {a} = {2 * a}. Divide by {b}.",
-            "tier_3": f"h = {h} cm.",
+            "tier_3": 'Execute the full calculation or structured reasoning for area triangle inverse find height, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["forgetting_to_double_the_area_before_dividing"],
         "diagram_spec": {
@@ -210,9 +210,9 @@ def arch_29_area_triangle_inverse_find_base(rng: random.Random) -> Dict[str, Any
         "subskill": "29_area_triangle_inverse_find_base",
         "learning_objective_id": "math_g8_area_tri_inv_b",
         "hints": {
-            "tier_1": "b = 2A / h.",
+            "tier_1": 'Focus on the core quantities and terms linked to area triangle inverse find base within Perimeter Area 2D.',
             "tier_2": f"2 × {a} = {2 * a}. Divide by {h}.",
-            "tier_3": f"b = {b} m.",
+            "tier_3": 'Execute the full calculation or structured reasoning for area triangle inverse find base, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["dividing_area_directly_by_height"],
         "diagram_spec": {
@@ -264,8 +264,8 @@ def arch_30_area_parallelogram_base_times_perpendicular_height(rng: random.Rando
         "learning_objective_id": "math_g8_area_parm_direct",
         "hints": {
             "tier_1": "Area is base × perpendicular height. Do NOT use the slant side.",
-            "tier_2": f"{b} × {h}.",
-            "tier_3": f"A = {a} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area parallelogram base times perpendicular height and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area parallelogram base times perpendicular height, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["multiplying_base_by_slant_height"],
         "diagram_spec": {
@@ -311,9 +311,9 @@ def arch_31_area_parallelogram_inverse_find_base_or_height(rng: random.Random) -
         "subskill": "31_area_parallelogram_inverse_find_base_or_height",
         "learning_objective_id": "math_g8_area_parm_inv",
         "hints": {
-            "tier_1": "h = Area ÷ Base.",
-            "tier_2": f"{a} ÷ {b}.",
-            "tier_3": f"h = {h} m.",
+            "tier_1": 'Focus on the core quantities and terms linked to area parallelogram inverse find base or height within Perimeter Area 2D.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for area parallelogram inverse find base or height and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area parallelogram inverse find base or height, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["halving_parallelogram_area_as_if_it_were_a_triangle"],
         "diagram_spec": {
@@ -360,8 +360,8 @@ def arch_32_area_rhombus_using_diagonals(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_area_rhomb_diag",
         "hints": {
             "tier_1": "Area is half the product of the diagonals.",
-            "tier_2": f"(1/2) × {d1} × {d2}.",
-            "tier_3": f"A = {a} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area rhombus using diagonals and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area rhombus using diagonals, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["forgetting_to_halve_the_product_of_diagonals"],
         "diagram_spec": None,
@@ -404,8 +404,8 @@ def arch_33_area_kite_using_diagonals(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_area_kite_diag",
         "hints": {
             "tier_1": "Like a rhombus, kite area is 1/2 × d1 × d2.",
-            "tier_2": f"(1/2) × {d1} × {d2}.",
-            "tier_3": f"A = {a} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area kite using diagonals and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area kite using diagonals, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["multiplying_adjacent_sides_instead_of_diagonals"],
         "diagram_spec": None,
@@ -453,7 +453,7 @@ def arch_34_area_trapezium_half_sum_parallel_sides_times_height(rng: random.Rand
         "hints": {
             "tier_1": "Add parallel sides first: (a + b), divide by 2, then multiply by height.",
             "tier_2": f"({top} + {bot}) / 2 = {(top + bot)/2}. Multiply by {h}.",
-            "tier_3": f"A = {a} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for area trapezium half sum parallel sides times height, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["multiplying_parallel_sides_instead_of_adding"],
         "diagram_spec": {
@@ -502,9 +502,9 @@ def arch_35_area_trapezium_inverse_find_height(rng: random.Random) -> Dict[str, 
         "subskill": "35_area_trapezium_inverse_find_height",
         "learning_objective_id": "math_g8_area_trap_inv_h",
         "hints": {
-            "tier_1": "h = 2A / (a + b).",
+            "tier_1": 'Focus on the core quantities and terms linked to area trapezium inverse find height within Perimeter Area 2D.',
             "tier_2": f"2 × {a} = {2 * a}. Divide by ({top} + {bot}) = {sum_ab}.",
-            "tier_3": f"h = {h} m.",
+            "tier_3": 'Execute the full calculation or structured reasoning for area trapezium inverse find height, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["dividing_area_by_sum_of_bases_without_doubling"],
         "diagram_spec": {
@@ -549,9 +549,9 @@ def arch_36_area_circle_given_radius(rng: random.Random) -> Dict[str, Any]:
         "subskill": "36_area_circle_given_radius",
         "learning_objective_id": "math_g8_area_circ_rad",
         "hints": {
-            "tier_1": "Formula is A = πr².",
+            "tier_1": 'Focus on the core quantities and terms linked to area circle given radius within Perimeter Area 2D.',
             "tier_2": f"(22/7) × {r}² = (22/7) × {r * r}.",
-            "tier_3": f"A = {a} m².",
+            "tier_3": 'Execute the full calculation or structured reasoning for area circle given radius, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["using_circumference_formula_2_pi_r_instead_of_pi_r_squared"],
         "diagram_spec": None,
@@ -595,7 +595,7 @@ def arch_37_area_circle_given_diameter(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Divide diameter by 2 first to get the radius.",
             "tier_2": f"r = {r} cm, then A = (22/7) × {r}².",
-            "tier_3": f"A = {a} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for area circle given diameter, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["squaring_the_diameter_directly"],
         "diagram_spec": None,
@@ -639,7 +639,7 @@ def arch_38_area_circle_inverse_find_radius(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": "r² = A ÷ π, then take square root.",
             "tier_2": f"r² = ({a} × 7) / 22 = {r * r}.",
-            "tier_3": f"r = {r} m.",
+            "tier_3": 'Execute the full calculation or structured reasoning for area circle inverse find radius, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["forgetting_to_take_square_root_after_dividing_by_pi"],
         "diagram_spec": None,
@@ -683,7 +683,7 @@ def arch_39_area_semicircle_half_pi_r_squared(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Calculate the full circle area, then divide by 2.",
             "tier_2": f"Full area = {full_a} cm². Divide by 2.",
-            "tier_3": f"A = {semi_a} cm².",
+            "tier_3": 'Execute the full calculation or structured reasoning for area semicircle half pi r squared, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["dividing_radius_by_2_instead_of_halving_area"],
         "diagram_spec": None,
@@ -723,8 +723,8 @@ def arch_40_area_quadrant_quarter_pi_r_squared(rng: random.Random) -> Dict[str, 
         "learning_objective_id": "math_g8_area_quadrant",
         "hints": {
             "tier_1": "Divide full circle area by 4.",
-            "tier_2": f"{full_a} ÷ 4.",
-            "tier_3": f"A = {quad_a} m².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area quadrant quarter pi r squared and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area quadrant quarter pi r squared, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["multiplying_by_4_instead_of_dividing"],
         "diagram_spec": None,
@@ -810,8 +810,8 @@ def arch_42_unit_conversion_area_cm2_to_mm2(rng: random.Random) -> Dict[str, Any
         "learning_objective_id": "math_g8_conv_cm2_mm2",
         "hints": {
             "tier_1": "Multiply by 10² = 100.",
-            "tier_2": f"{cm2} × 100.",
-            "tier_3": f"{mm2} mm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for unit conversion area cm2 to mm2 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for unit conversion area cm2 to mm2, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["multiplying_by_10_instead_of_100_for_area"],
         "diagram_spec": None,
@@ -852,8 +852,8 @@ def arch_43_unit_conversion_area_m2_to_cm2(rng: random.Random) -> Dict[str, Any]
         "learning_objective_id": "math_g8_conv_m2_cm2",
         "hints": {
             "tier_1": "Multiply by 100² = 10 000.",
-            "tier_2": f"{m2} × 10 000.",
-            "tier_3": f"{cm2} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for unit conversion area m2 to cm2 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for unit conversion area m2 to cm2, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["multiplying_by_100_instead_of_10000"],
         "diagram_spec": None,
@@ -893,8 +893,8 @@ def arch_44_unit_conversion_area_hectares_to_m2(rng: random.Random) -> Dict[str,
         "learning_objective_id": "math_g8_conv_ha_m2",
         "hints": {
             "tier_1": "1 hectare = 10 000 m².",
-            "tier_2": f"{ha} × 10 000.",
-            "tier_3": f"{m2} m².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for unit conversion area hectares to m2 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for unit conversion area hectares to m2, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["using_1000_instead_of_10000_for_hectares"],
         "diagram_spec": None,
@@ -1014,8 +1014,8 @@ def arch_46_composite_area_rectangle_plus_triangle_gable_end(rng: random.Random)
         "learning_objective_id": "math_g8_area_gable",
         "hints": {
             "tier_1": "Add area of rectangle (w × h_wall) to area of triangle (1/2 × w × h_roof).",
-            "tier_2": f"{a_rect} + {a_tri}.",
-            "tier_3": f"Total area = {tot_a} m².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for composite area rectangle plus triangle gable end and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for composite area rectangle plus triangle gable end, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["forgetting_to_halve_the_triangular_section_area"],
         "diagram_spec": None,
@@ -1225,8 +1225,8 @@ def arch_50_area_word_problem_flooring_tiling_cost_calculation(rng: random.Rando
         "learning_objective_id": "math_g8_area_tiling_cost",
         "hints": {
             "tier_1": "Find the floor area first: l × b.",
-            "tier_2": f"Area = {floor_a} m².",
-            "tier_3": f"Cost = {floor_a} × R{rate} = R{tot_cost}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area word problem flooring tiling cost calculation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area word problem flooring tiling cost calculation, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["using_perimeter_instead_of_area_for_tiling_cost"],
         "diagram_spec": None,

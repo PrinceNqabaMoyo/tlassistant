@@ -250,8 +250,8 @@ def arch_07_latin_origin_symbols_sodium_potassium(rng: random.Random) -> Dict[st
         "misconception_tags": ["sodium_potassium_symbols"],
         "hints": {
             "tier_1": "Sodium is Na (Natrium), Potassium is K (Kalium).",
-            "tier_2": f"{name} is {symbol} from {latin}.",
-            "tier_3": f"{latin}; {other_sym}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for latin origin symbols sodium potassium and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for latin origin symbols sodium potassium, checking units, signs, and Periodic Table conventions.'
         }
     }
 
@@ -286,8 +286,8 @@ def arch_08_latin_origin_symbols_gold_silver_lead(rng: random.Random) -> Dict[st
         "misconception_tags": ["gold_silver_lead_symbols"],
         "hints": {
             "tier_1": "Gold = Au, Silver = Ag, Lead = Pb.",
-            "tier_2": f"{name} is {symbol}.",
-            "tier_3": f"{symbol}; {latin.split()[0]}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for latin origin symbols gold silver lead and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for latin origin symbols gold silver lead, checking units, signs, and Periodic Table conventions.'
         }
     }
 
@@ -469,7 +469,7 @@ def arch_13_identifying_element_from_atomic_number(rng: random.Random) -> Dict[s
     z, name, sym, cat, mass = rng.choice(candidates)
 
     svg = (
-        f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+        f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="25" y="25" width="150" height="150" fill="#f8fafc" stroke="#334155" stroke-width="3" rx="8"/>'
         f'<text x="40" y="55" font-family="sans-serif" font-size="16" font-weight="bold" fill="#64748b">{z}</text>'
         f'<text x="100" y="115" font-family="sans-serif" font-size="44" font-weight="bold" fill="#0f172a" text-anchor="middle">{sym}</text>'

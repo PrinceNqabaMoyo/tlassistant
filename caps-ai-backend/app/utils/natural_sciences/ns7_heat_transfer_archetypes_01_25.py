@@ -101,7 +101,7 @@ def arch_02_measuring_temperature_degrees_celsius(rng: random.Random) -> Dict[st
         "question_family_id": "02_measuring_temperature_degrees_celsius",
         "hints": {
             "tier_1": "Consider standard reference temperatures on the Celsius scale.",
-            "tier_2": "Water boils at 100 °C and freezes at 0 °C.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for measuring temperature degrees celsius and write out the setup step.',
             "tier_3": f"The temperature of {item} is {correct_val} °C."
         },
         "misconception_tags": ["inaccurate_temperature_benchmarks"]
@@ -150,7 +150,7 @@ def arch_03_thermal_energy_and_particle_kinetic_energy(rng: random.Random) -> Di
         "hints": {
             "tier_1": "What does heating do to particle vibration or motion?",
             "tier_2": "Higher thermal energy means higher particle kinetic energy.",
-            "tier_3": f"Particles {behavior}."
+            "tier_3": 'Execute the full calculation or structured reasoning for thermal energy and particle kinetic energy, checking units, signs, and Heat Transfer conventions.'
         },
         "misconception_tags": ["particles_expand_fallacy"]
     }
@@ -198,7 +198,7 @@ def arch_04_direction_of_heat_transfer_gradient(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Does heat travel from hot to cold or cold to hot?",
             "tier_2": "Thermal energy always moves from higher temperature to lower temperature.",
-            "tier_3": f"Heat transfers {correct_dir}."
+            "tier_3": 'Execute the full calculation or structured reasoning for direction of heat transfer gradient, checking units, signs, and Heat Transfer conventions.'
         },
         "misconception_tags": ["cold_flow_fallacy"]
     }
@@ -523,7 +523,7 @@ def arch_11_practical_design_of_cooking_pots_and_handles(rng: random.Random) -> 
         "hints": {
             "tier_1": "What do we want the base to do vs what do we want the handle to do?",
             "tier_2": "Base should conduct heat to food; handle should insulate hands.",
-            "tier_3": f"The {explanation}."
+            "tier_3": 'Execute the full calculation or structured reasoning for practical design of cooking pots and handles, checking units, signs, and Heat Transfer conventions.'
         },
         "misconception_tags": ["uniform_material_usage"]
     }

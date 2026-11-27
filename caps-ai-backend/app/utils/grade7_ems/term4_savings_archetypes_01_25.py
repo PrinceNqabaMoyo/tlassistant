@@ -360,7 +360,7 @@ def arch_01_personal_savings_definition(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think of the formula linking Income, Expenses, and Savings.",
             "tier_2": "Savings represent unspent income preserved for future needs or emergencies.",
-            "tier_3": "Select 'Income left over after subtracting expenses, set aside safely for future needs, goals, or emergencies'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_definition",
         concept_id="personal_savings_def",
@@ -397,7 +397,7 @@ def arch_02_personal_savings_monthly_calculation(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Step 1: Find Monthly Savings = Income - Expenses.",
             "tier_2": f"Step 2: Multiply that monthly surplus by {months} months.",
-            "tier_3": f"Monthly = {_fmt_zar(monthly_sav)}; Total = {_fmt_zar(monthly_sav)} x {months} = {_fmt_zar(total_sav)}.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_monthly_calc",
         concept_id="monthly_savings_calc",
@@ -478,7 +478,7 @@ def arch_03_personal_savings_budget_ledger_table(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "First group the two income rows and two expense rows separately.",
             "tier_2": "Monthly Savings Surplus = Total Income - Total Expenses.",
-            "tier_3": f"Total Income={_fmt_zar(tot_inc)}; Total Expenses={_fmt_zar(tot_exp)}; Savings={_fmt_zar(savings)}.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_budget_ledger",
         concept_id="savings_budget_table",
@@ -517,7 +517,7 @@ def arch_04_purpose_saving_avoiding_high_interest_credit(rng: random.Random) -> 
         hints={
             "tier_1": "Compare earning interest in a savings account against paying 22% interest on store credit.",
             "tier_2": "Saving beforehand turns interest from an expense into a reward.",
-            "tier_3": "Select 'You avoid expensive store-card interest fees and keep more money while earning interest on your savings'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_avoid_debt",
         concept_id="avoiding_high_interest_credit",
@@ -558,7 +558,7 @@ def arch_05_cash_vs_credit_purchase_cost_bar_graph(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Find the difference between the red Store Credit bar and the green Saved Cash bar.",
             "tier_2": f"Subtract {_fmt_zar(cash_price)} from {_fmt_zar(credit_total)}.",
-            "tier_3": f"{_fmt_zar(credit_total)} - {_fmt_zar(cash_price)} = {_fmt_zar(extra_paid)}.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_cash_vs_credit_graph",
         concept_id="cash_vs_credit_bar_graph",
@@ -608,7 +608,7 @@ def arch_06_purpose_saving_short_medium_long_term_goals(rng: random.Random) -> D
         hints={
             "tier_1": "Check how many months or years are required to reach the goal.",
             "tier_2": "Under 1 year = short-term; 1–5 years = medium-term; 5+ years = long-term.",
-            "tier_3": f"Select '{correct}'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_goal_horizons",
         concept_id="savings_goal_horizons",
@@ -679,7 +679,7 @@ def arch_08_purpose_saving_inflation_and_purchasing_power(rng: random.Random) ->
         hints={
             "tier_1": "What happens to the buying power of R100 hidden under a mattress when prices rise?",
             "tier_2": "0% return loses value to inflation; earning interest defends real purchasing power.",
-            "tier_3": "Select the option explaining hidden cash earns 0% and loses purchasing power while interest helps offset inflation.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_inflation_protection",
         concept_id="inflation_purchasing_power",
@@ -757,7 +757,7 @@ def arch_10_savings_growth_over_time_bar_graph(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Locate the final green Year 4 bar and the first light-blue Year 1 bar.",
             "tier_2": f"Subtract {_fmt_zar(y1)} from {_fmt_zar(y4)}.",
-            "tier_3": f"{_fmt_zar(y4)} - {_fmt_zar(y1)} = {_fmt_zar(gain)}.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_growth_bar_graph",
         concept_id="savings_growth_graph",
@@ -797,7 +797,7 @@ def arch_11_history_of_money_and_earliest_temple_banks(rng: random.Random) -> Di
         hints={
             "tier_1": "Think of the most heavily guarded, trusted buildings in ancient towns around 2000 BCE.",
             "tier_2": "Long before electronic banking or wooden benches in Italy, priests guarded grain and gold in temples.",
-            "tier_3": "Select 'Ancient temples, where priests safeguarded grain and precious metals and issued early loans'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_history_temples",
         concept_id="history_of_banking_temples",
@@ -867,7 +867,7 @@ def arch_13_role_of_banks_safe_storage_and_security(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Think about what can physically happen to paper notes in a house.",
             "tier_2": "Banks guard deposits in secure vaults/records and pay interest instead of leaving cash exposed.",
-            "tier_3": "Select 'Theft, physical damage (fire/flood), and losing value from temptation to spend cash impulsively with 0% interest'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_safe_storage",
         concept_id="bank_safe_storage",
@@ -901,7 +901,7 @@ def arch_14_role_of_banks_interest_paid_vs_charged(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Banks charge borrowers a higher interest rate than they pay savers.",
             "tier_2": f"Subtract {_fmt_comma(sav_rate, 1)}% from {_fmt_comma(loan_rate, 1)}%.",
-            "tier_3": f"{_fmt_comma(loan_rate, 1)}% - {_fmt_comma(sav_rate, 1)}% = {_fmt_comma(spread, 1)} percentage points.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_interest_spread",
         concept_id="bank_interest_spread",
@@ -989,7 +989,7 @@ def arch_16_banks_capital_investment_and_gdp_growth(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Think of what a factory buys with a business expansion loan.",
             "tier_2": "New machinery + expanded production + new staff directly raise GDP.",
-            "tier_3": "Select 'It enables businesses to buy new capital machinery, expand output, and create sustainable employment and wages'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_capital_gdp",
         concept_id="bank_capital_investment",
@@ -1059,7 +1059,7 @@ def arch_18_bank_accounts_savings_vs_cheque_comparison(rng: random.Random) -> Di
         hints={
             "tier_1": "Which account is built for daily transactional flow + overdraft vs safely growing positive savings?",
             "tier_2": "Savings accounts do NOT normally provide overdraft debt.",
-            "tier_3": "Select the option contrasting savings (interest on positive funds, lower fees, no overdraft) vs cheque (frequent payments/overdraft).",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_savings_vs_cheque",
         concept_id="savings_vs_cheque_account",
@@ -1129,7 +1129,7 @@ def arch_20_bank_loans_home_short_term_credit_cards(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Think of the 20-year loan specifically secured by a house or land.",
             "tier_2": "Unlike short-term personal loans or credit cards, property loans are mortgage bonds.",
-            "tier_3": "Select 'A home loan (mortgage bond)'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_bank_loan_types",
         concept_id="home_loans_vs_short_term",
@@ -1164,7 +1164,7 @@ def arch_21_modern_banking_channels_atm_eft_cellphone_internet(rng: random.Rando
         hints={
             "tier_1": "Match the letters E-F-T to moving money digitally between accounts.",
             "tier_2": "Cellphone and internet banking execute Electronic Funds Transfers (EFTs).",
-            "tier_3": "Select 'Electronic Funds Transfer (EFT)'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_digital_banking",
         concept_id="eft_modern_banking",
@@ -1199,7 +1199,7 @@ def arch_22_sa_major_commercial_banks_and_post_office(rng: random.Random) -> Dic
         hints={
             "tier_1": "Identify regulated South African banks plus the national Post Office savings network.",
             "tier_2": "Exclude unregistered lenders and foreign banks that do not take retail Rand deposits.",
-            "tier_3": "Select 'Capitec, Standard Bank, Nedbank, Absa, First National Bank (FNB), and the South African Post Office (Postbank)'.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_sa_banks_list",
         concept_id="sa_commercial_banks",
@@ -1269,7 +1269,7 @@ def arch_24_opening_under16_savings_account_requirements(rng: random.Random) -> 
         hints={
             "tier_1": "Learners under 16 cannot sign bank contracts alone without adult/FICA verification.",
             "tier_2": "Think of Guardian ID + Proof of Address + Child's Birth Certificate + R10 minimum deposit.",
-            "tier_3": "Select the option listing guardian presence/ID, proof of address, child's birth certificate, and small minimum deposit.",
+            "tier_3": "Compare formal bank savings, stokvels, and investment options on interest, liquidity, and risk.",
         },
         learning_objective_id="lo_sav_under16_account",
         concept_id="opening_savings_account_under16",

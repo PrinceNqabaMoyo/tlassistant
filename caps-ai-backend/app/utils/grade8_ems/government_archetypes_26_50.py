@@ -65,7 +65,7 @@ def arch_26_smme_support_skills_and_startup_finance(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Think of money help (finance) and knowledge help (skills/advice).",
             "tier_2": "State two types of support for start-ups and why growing SMMEs helps the country.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Start-up finance / grants / affordable loans", "marks": 1, "editable": True},
@@ -82,7 +82,7 @@ def arch_27_government_tenders_and_procurement_from_businesses(rng: random.Rando
     item = rng.choice(["school desks and textbooks", "clinic surgical gloves and uniforms", "road resurfacing materials", "municipal solar streetlamps"])
     tender_val = rng.choice([240000, 380000, 520000, 680000])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="100%">'
         '<rect x="0" y="0" width="640" height="210" fill="#f8fafc" rx="10"/>'
         f'<text x="320" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Public Procurement Flow: {area}</text>'
         '<rect x="30" y="55" width="180" height="90" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>'
@@ -128,7 +128,7 @@ def arch_27_government_tenders_and_procurement_from_businesses(rng: random.Rando
         hints={
             "tier_1": "Look at which party pays money and receives goods/services in the diagram.",
             "tier_2": "Buying goods from private suppliers makes Government a consumer in that transaction.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["thinking_government_only_produces_never_consumes"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -164,7 +164,7 @@ def arch_28_physical_infrastructure_roads_ports_railways(rng: random.Random) -> 
         hints={
             "tier_1": "Roads, bridges, railways, and ports belong to one of three infrastructure groups.",
             "tier_2": "Physical infrastructure (not utility or service infrastructure) moves goods.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Identifies Physical infrastructure", "marks": 1, "editable": True},
@@ -202,7 +202,7 @@ def arch_29_service_infrastructure_police_fire_health(rng: random.Random) -> Dic
         hints={
             "tier_1": "Police, fire stations, hospitals, and schools form part of public services.",
             "tier_2": "Distinguish between Physical (roads), Utility (water/power), and Service (police/health) infrastructure.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confusing_service_and_utility_infrastructure"],
     )
@@ -234,7 +234,7 @@ def arch_30_utility_infrastructure_electricity_water_sewerage(rng: random.Random
         hints={
             "tier_1": "Power, water, and sanitation are basic utilities.",
             "tier_2": "State the category name (Utility infrastructure) plus two specific utility services.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Utility infrastructure", "marks": 1, "editable": True},
@@ -271,7 +271,7 @@ def arch_31_natural_resource_protection_and_sustainability(rng: random.Random) -
         hints={
             "tier_1": "What happens to businesses and communities tomorrow if water, forests, or fish are exhausted today?",
             "tier_2": "Regulation ensures sustainable use rather than depletion or pollution.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["ignoring_environmental_role_of_government"],
     )
@@ -330,7 +330,7 @@ def arch_32_business_legislation_classification_table(rng: random.Random) -> Dic
         hints={
             "tier_1": "Match worker disputes -> Labour; price-fixing -> Competition; registration/MOI -> Companies.",
             "tier_2": "Use exact names: Labour Relations Act, Competition Act, Companies Act.",
-            "tier_3": sample,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Correct Act for row {i+1}: {acts[i][0]}", "marks": 1, "editable": True}
@@ -370,7 +370,7 @@ def arch_33_labour_relations_act_worker_employer_balance(rng: random.Random) -> 
         hints={
             "tier_1": "Which Act deals with employers, workers, dismissals, and trade unions?",
             "tier_2": "Name the Labour Relations Act and give two workplace protections it provides.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Identifies Labour Relations Act", "marks": 1, "editable": True},
@@ -411,7 +411,7 @@ def arch_34_competition_act_preventing_monopolies_and_price_fixing(rng: random.R
         hints={
             "tier_1": "What happens to households and small rivals when big firms secretly fix prices together?",
             "tier_2": "Price-fixing and monopolistic exclusion are illegal under the Competition Act.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["believing_price_fixing_is_legal_competition"],
     )
@@ -447,7 +447,7 @@ def arch_35_tax_revenue_collection_to_public_service_cycle(rng: random.Random) -
         hints={
             "tier_1": "Follow the Rand from taxpayer -> Treasury/spheres -> community services.",
             "tier_2": "Include collection, allocation across spheres, and delivery of services/grants.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Taxes collected from households and businesses", "marks": 1, "editable": True},
@@ -464,7 +464,7 @@ def arch_36_circular_flow_with_government_role_diagram(rng: random.Random) -> Di
     tax_hh = rng.choice([450000, 620000, 810000])
     tender_amt = rng.choice([300000, 480000, 560000])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="100%">'
         '<rect x="0" y="0" width="680" height="250" fill="#f8fafc" rx="10"/>'
         f'<text x="340" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Three-Participant Economic Flow: {area}</text>'
         '<rect x="20" y="135" width="175" height="80" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>'
@@ -510,7 +510,7 @@ def arch_36_circular_flow_with_government_role_diagram(rng: random.Random) -> Di
         hints={
             "tier_1": "Look at the arrow between Households and Government, then Government and Businesses.",
             "tier_2": "Include taxes + labour going IN to Government, and public goods/tenders/grants coming OUT.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Taxes from households", "marks": 1, "editable": True},
@@ -568,7 +568,7 @@ def arch_37_sphere_responsibility_five_scenario_table(rng: random.Random) -> Dic
         hints={
             "tier_1": "Defence & national laws = National; schools & hospitals = Provincial; water, refuse, streetlights = Local.",
             "tier_2": "Type exactly: National, Provincial, or Local.",
-            "tier_3": sample,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{chosen[i][0]} -> {chosen[i][1]}", "marks": 1, "editable": True}
@@ -617,7 +617,7 @@ def arch_38_municipal_utility_rate_and_budget_calculation(rng: random.Random) ->
         hints={
             "tier_1": "Add all three municipal income streams first (rates + tariffs + national transfer).",
             "tier_2": "Subtract salaries/maintenance from total revenue to find the upgrade balance.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correct addition of revenue streams = {_fmt_r(total_rev)}", "marks": 2, "editable": True},
@@ -677,7 +677,7 @@ def arch_39_economic_flow_producer_vs_consumer_summary_table(rng: random.Random)
         hints={
             "tier_1": "Every participant plays BOTH roles: supplier (producer) and user (consumer).",
             "tier_2": "Households supply labour; Businesses supply goods/services; Government supplies infrastructure/public goods.",
-            "tier_3": sample,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Household producer and consumer roles", "marks": 2, "editable": True},
@@ -718,7 +718,7 @@ def arch_40_direct_vs_indirect_government_economic_intervention(rng: random.Rand
         hints={
             "tier_1": "Paying grants/subsidies or running an SOE puts public money/goods directly into hands; laws and roads create the environment.",
             "tier_2": "Action 1 = Direct; Action 2 = Indirect.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["confusing_direct_subsidies_with_regulatory_environment"],
     )
@@ -753,7 +753,7 @@ def arch_41_export_support_trade_and_business_competitiveness(rng: random.Random
         hints={
             "tier_1": f"Think about how goods physically reach {port} and what knowledge/funding exporters need.",
             "tier_2": "Combine port/transport infrastructure with trade advice/finance.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Port, rail, and road infrastructure reducing logistics cost/delay", "marks": 2, "editable": True},
@@ -792,7 +792,7 @@ def arch_42_service_delivery_failure_economic_consequences(rng: random.Random) -
         hints={
             "tier_1": "Separate the harm to families at home from the financial/operational harm to firms.",
             "tier_2": "Consider health/cost for households, and lost sales/spoiled stock/jobs for businesses.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Valid consequence for households (health, cost, lost wages)", "marks": 1, "editable": True},
@@ -830,7 +830,7 @@ def arch_43_rural_vs_urban_infrastructure_equity(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Think of the unequal access between wealthy urban suburbs and poorer rural municipalities.",
             "tier_2": "Redistributing funding promotes basic constitutional rights and rural job growth.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["assuming_municipalities_keep_all_national_taxes"],
     )
@@ -865,7 +865,7 @@ def arch_44_intergovernmental_disaster_and_crisis_coordination(rng: random.Rando
         hints={
             "tier_1": "Give one distinct crisis duty for Local, one for Provincial, and one for National.",
             "tier_2": "Local = immediate water/rescue; Provincial = hospitals/regional roads; National = emergency money & SANDF.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Local sphere immediate rescue/utilities", "marks": 1, "editable": True},
@@ -906,7 +906,7 @@ def arch_45_separation_of_powers_checks_and_balances(rng: random.Random) -> Dict
         hints={
             "tier_1": "Think about why Parliament, Cabinet, and the Courts are kept independent of each other.",
             "tier_2": "Each branch limits excess power by the other two branches.",
-            "tier_3": correct,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         misconception_tags=["thinking_executive_controls_courts"],
     )
@@ -941,7 +941,7 @@ def arch_46_public_goods_vs_private_goods_comparison(rng: random.Random) -> Dict
         hints={
             "tier_1": "Can a shop owner sell one streetlight beam only to people who swipe a bank card on the pavement?",
             "tier_2": "Mention that private companies seek profit and cannot easily charge per individual user for public goods.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Explains difficulty charging individual users / low commercial profit incentive", "marks": 2, "editable": True},
@@ -999,7 +999,7 @@ def arch_47_government_tender_multiplier_and_employment_calc(rng: random.Random)
         hints={
             "tier_1": f"Start by taking {mat_pct}% of {_fmt_r(tender_val)} for bricks and cement.",
             "tier_2": f"Subtract materials from {_fmt_r(tender_val)} to get total wages, then divide by {workers}.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Materials = {_fmt_r(material_spend)}", "marks": 1, "editable": True},
@@ -1040,7 +1040,7 @@ def arch_48_civic_tax_compliance_and_municipal_rates_duty(rng: random.Random) ->
         hints={
             "tier_1": "Where does a municipality get the money to buy bulk electricity/water and fix roads?",
             "tier_2": "Connect unpaid rates -> budget shortfall -> broken utilities -> harm to local families and businesses.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Loss of municipal revenue for bulk utilities", "marks": 1, "editable": True},
@@ -1093,7 +1093,7 @@ def arch_49_sphere_and_branch_misallocation_audit(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Check whether the task belongs to Parliament, Premier/MECs, Local Municipality, or SAPS/Executive.",
             "tier_2": "Match lawmaking -> Parliament; hospitals -> Provincial; refuse -> Local Municipality.",
-            "tier_3": sample,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Corrected authority row {i+1}: {chosen[i][1]}", "marks": 1, "editable": True}
@@ -1147,7 +1147,7 @@ def arch_50_holistic_sa_government_economic_ecosystem_synthesis(rng: random.Rand
         hints={
             "tier_1": "Work carefully through the 3 numbered prompts using exact EMS categories.",
             "tier_2": "Pair roads (physical) + water/clinic (utility/service); cite two spheres; show Producer + Consumer roles.",
-            "tier_3": expected,
+            "tier_3": "Identify national, provincial, and local government roles, public goods, and fiscal revenue from SARS taxes.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Identifies two valid infrastructure types from case", "marks": 2, "editable": True},

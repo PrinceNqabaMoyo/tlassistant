@@ -26,7 +26,7 @@ def arch_01_classify_triangle_by_sides(rng: random.Random) -> Dict[str, Any]:
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<polygon points="40,130 180,130 110,35" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>'
             f'<text x="110" y="148" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">{c} cm</text>'
             f'<text x="65" y="80" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="end">{a} cm</text>'
@@ -120,9 +120,9 @@ def arch_03_equilateral_triangle_angle_property(rng: random.Random) -> Dict[str,
         "term": 1,
         "subskill": "03_equilateral_triangle_angle_property",
         "hints": {
-            "tier_1": "Divide 180° by 3.",
-            "tier_2": "180 / 3 = 60°.",
-            "tier_3": "Each angle is 60°."
+            "tier_1": 'Focus on the core quantities and terms linked to equilateral triangle angle property within Geometry 2D.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for equilateral triangle angle property and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for equilateral triangle angle property, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -192,8 +192,8 @@ def arch_05_right_angled_isosceles_angles(rng: random.Random) -> Dict[str, Any]:
         "subskill": "05_right_angled_isosceles_angles",
         "hints": {
             "tier_1": "The two equal angles must add up to 90°.",
-            "tier_2": "90 / 2 = 45°.",
-            "tier_3": "45° each."
+            "tier_2": 'Recall the governing rule, relationship, or classification for right angled isosceles angles and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for right angled isosceles angles, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -256,7 +256,7 @@ def arch_08_adjacent_vs_opposite_sides(rng: random.Random) -> Dict[str, Any]:
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<polygon points="40,120 180,120 {180+dx},40 {40+dx},40" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>'
             f'<text x="{30+dx}" y="32" font-size="12" font-weight="bold">A</text>'
             f'<text x="{185+dx}" y="32" font-size="12" font-weight="bold">B</text>'
@@ -307,7 +307,7 @@ def arch_09_missing_angle_scalene_triangle(rng: random.Random) -> Dict[str, Any]
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<polygon points="30,130 190,130 130,35" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>'
             f'<text x="50" y="122" font-size="12" font-weight="bold" fill="#2563eb">{a1}°</text>'
             f'<text x="160" y="122" font-size="12" font-weight="bold" fill="#2563eb">{a2}°</text>'
@@ -338,8 +338,8 @@ def arch_09_missing_angle_scalene_triangle(rng: random.Random) -> Dict[str, Any]
         "subskill": "09_missing_angle_scalene_triangle",
         "hints": {
             "tier_1": f"Add {a1}° and {a2}°, then subtract from 180°.",
-            "tier_2": f"180 - ({a1} + {a2}) = {a3}.",
-            "tier_3": f"{a3}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing angle scalene triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing angle scalene triangle, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -351,7 +351,7 @@ def arch_10_missing_acute_angle_right_triangle(rng: random.Random) -> Dict[str, 
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<polygon points="40,130 170,130 40,30" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>'
             f'<rect x="40" y="115" width="15" height="15" fill="none" stroke="#ef4444" stroke-width="2"/>'
             f'<text x="140" y="122" font-size="12" font-weight="bold" fill="#2563eb">{a1}°</text>'
@@ -382,8 +382,8 @@ def arch_10_missing_acute_angle_right_triangle(rng: random.Random) -> Dict[str, 
         "subskill": "10_missing_acute_angle_right_triangle",
         "hints": {
             "tier_1": f"Subtract {a1}° from 90°.",
-            "tier_2": f"90 - {a1} = {a2}.",
-            "tier_3": f"{a2}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing acute angle right triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing acute angle right triangle, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -395,7 +395,7 @@ def arch_11_base_angles_isosceles_triangle(rng: random.Random) -> Dict[str, Any]
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<polygon points="40,130 160,130 100,30" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>'
             f'<text x="100" y="50" font-size="12" font-weight="bold" fill="#2563eb" text-anchor="middle">{vertex_angle}°</text>'
             f'<text x="50" y="122" font-size="12" font-weight="bold" fill="#ef4444">x</text>'
@@ -426,8 +426,8 @@ def arch_11_base_angles_isosceles_triangle(rng: random.Random) -> Dict[str, Any]
         "subskill": "11_base_angles_isosceles_triangle",
         "hints": {
             "tier_1": f"Subtract {vertex_angle}° from 180°, then divide by 2.",
-            "tier_2": f"({180 - vertex_angle}) / 2 = {base_angle}.",
-            "tier_3": f"{base_angle}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for base angles isosceles triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for base angles isosceles triangle, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -455,8 +455,8 @@ def arch_12_vertex_angle_isosceles_from_base(rng: random.Random) -> Dict[str, An
         "subskill": "12_vertex_angle_isosceles_from_base",
         "hints": {
             "tier_1": f"Double {base_angle}° and subtract from 180°.",
-            "tier_2": f"180 - (2 * {base_angle}) = {vertex_angle}.",
-            "tier_3": f"{vertex_angle}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for vertex angle isosceles from base and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for vertex angle isosceles from base, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -469,7 +469,7 @@ def arch_13_exterior_angle_of_triangle(rng: random.Random) -> Dict[str, Any]:
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<polygon points="40,110 160,110 110,30" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>'
             f'<line x1="160" y1="110" x2="220" y2="110" stroke="#1e293b" stroke-width="2.5"/>'
             f'<text x="55" y="102" font-size="12" font-weight="bold" fill="#2563eb">{a1}°</text>'
@@ -502,8 +502,8 @@ def arch_13_exterior_angle_of_triangle(rng: random.Random) -> Dict[str, Any]:
         "subskill": "13_exterior_angle_of_triangle",
         "hints": {
             "tier_1": f"Add the two interior opposite angles: {a1}° + {a2}°.",
-            "tier_2": f"{a1} + {a2} = {ext}.",
-            "tier_3": f"{ext}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for exterior angle of triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for exterior angle of triangle, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -531,8 +531,8 @@ def arch_14_equilateral_triangle_solve_variable(rng: random.Random) -> Dict[str,
         "subskill": "14_equilateral_triangle_solve_variable",
         "hints": {
             "tier_1": f"Set {mult}x equal to 60°.",
-            "tier_2": f"60 / {mult} = {ans_x}.",
-            "tier_3": f"x = {ans_x}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for equilateral triangle solve variable and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for equilateral triangle solve variable, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -592,7 +592,7 @@ def arch_16_overlapping_composite_triangles(rng: random.Random) -> Dict[str, Any
         "hints": {
             "tier_1": "Look only inside triangle ABD.",
             "tier_2": "180 - (50 + 60) = 70.",
-            "tier_3": f"{ans}°."
+            "tier_3": 'Execute the full calculation or structured reasoning for overlapping composite triangles, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -833,7 +833,7 @@ def arch_25_quadrilateral_hierarchy_true_false(rng: random.Random) -> Dict[str, 
         "subskill": "25_quadrilateral_hierarchy_true_false",
         "hints": {
             "tier_1": "Consider the definitions of both shapes.",
-            "tier_2": f"It is {ans}.",
-            "tier_3": f"{ans} because {reason}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for quadrilateral hierarchy true false and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for quadrilateral hierarchy true false, checking units, signs, and Geometry 2D conventions.'
         }
     }

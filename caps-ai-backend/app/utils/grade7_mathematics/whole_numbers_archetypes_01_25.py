@@ -380,7 +380,7 @@ def arch_10_lowest_common_multiple_two_numbers(rng: random.Random) -> Dict[str, 
         "subskill": "10_lowest_common_multiple_two_numbers",
         "hints": {
             "tier_1": f"List the multiples of {a} and {b} until you find the first match.",
-            "tier_2": f"Common multiples include {lcm_val}, {lcm_val*2}...",
+            "tier_2": 'Recall the governing rule, relationship, or classification for lowest common multiple two numbers and write out the setup step.',
             "tier_3": f"LCM({a}, {b}) = {lcm_val}."
         }
     }
@@ -409,7 +409,7 @@ def arch_11_lowest_common_multiple_three_numbers(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Find the smallest number that all three numbers divide into evenly.",
             "tier_2": f"Multiples of {c} that are also divisible by {a} and {b}.",
-            "tier_3": f"LCM = {lcm_val}."
+            "tier_3": 'Execute the full calculation or structured reasoning for lowest common multiple three numbers, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -465,7 +465,7 @@ def arch_13_highest_common_factor_two_numbers(rng: random.Random) -> Dict[str, A
         "subskill": "13_highest_common_factor_two_numbers",
         "hints": {
             "tier_1": "Find the largest number that divides both without a remainder.",
-            "tier_2": f"Both numbers are divisible by {hcf_val}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for highest common factor two numbers and write out the setup step.',
             "tier_3": f"HCF({a}, {b}) = {hcf_val}."
         }
     }
@@ -493,7 +493,7 @@ def arch_14_highest_common_factor_three_numbers(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Find common divisors of all three numbers.",
             "tier_2": f"The largest factor shared by {a}, {b}, and {c} is {hcf_val}.",
-            "tier_3": f"HCF = {hcf_val}."
+            "tier_3": 'Execute the full calculation or structured reasoning for highest common factor three numbers, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -748,8 +748,8 @@ def arch_22_hcf_from_prime_factorisations(rng: random.Random) -> Dict[str, Any]:
         "subskill": "22_hcf_from_prime_factorisations",
         "hints": {
             "tier_1": "For HCF, take the smallest power of each shared prime factor.",
-            "tier_2": "2^2 × 3^2 = 4 × 9.",
-            "tier_3": f"HCF = {hcf_val}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for hcf from prime factorisations and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for hcf from prime factorisations, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -782,8 +782,8 @@ def arch_23_lcm_from_prime_factorisations(rng: random.Random) -> Dict[str, Any]:
         "subskill": "23_lcm_from_prime_factorisations",
         "hints": {
             "tier_1": "For LCM, take the largest power of each prime factor.",
-            "tier_2": "2^3 × 3^2 = 8 × 9.",
-            "tier_3": f"LCM = {lcm_val}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for lcm from prime factorisations and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for lcm from prime factorisations, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -848,7 +848,7 @@ def arch_25_column_addition_five_digit_numbers(rng: random.Random) -> Dict[str, 
         "subskill": "25_column_addition_five_digit_numbers",
         "hints": {
             "tier_1": "Add units first, then tens, carrying forward tens as needed.",
-            "tier_2": f"{s1} + {s2}.",
-            "tier_3": f"Sum = {tot_s}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for column addition five digit numbers and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for column addition five digit numbers, checking units, signs, and Whole Numbers conventions.'
         }
     }

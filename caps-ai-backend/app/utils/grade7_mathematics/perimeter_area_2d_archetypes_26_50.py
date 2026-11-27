@@ -100,8 +100,8 @@ def arch_27_area_of_triangle_find_base_from_area(rng: random.Random) -> Dict[str
         "learning_objective_id": "math_g7_pa_27",
         "hints": {
             "tier_1": f"Double {area} and divide by height {h}.",
-            "tier_2": f"{2 * area} ÷ {h} = {b}.",
-            "tier_3": f"Base = {b} m."
+            "tier_2": 'Recall the governing rule, relationship, or classification for area of triangle find base from area and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area of triangle find base from area, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["forgetting_to_double_area_when_finding_base"],
         "marking_schema": {
@@ -199,8 +199,8 @@ def arch_29_area_of_composite_l_shaped_polygon(rng: random.Random) -> Dict[str, 
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
         "hints": {
             "tier_1": f"Split the L-shape: Rect A = {w1} × {h1}, Rect B = {w2} × {h2}.",
-            "tier_2": f"{w1 * h1} + {w2 * h2} = {area}.",
-            "tier_3": f"Total area = {area} m²."
+            "tier_2": 'Recall the governing rule, relationship, or classification for area of composite l shaped polygon and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area of composite l shaped polygon, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["multiplying_outer_dimensions_for_composite_area"],
         "marking_schema": {
@@ -252,8 +252,8 @@ def arch_30_area_of_composite_t_shaped_polygon(rng: random.Random) -> Dict[str, 
         "learning_objective_id": "math_g7_pa_30",
         "hints": {
             "tier_1": f"Add the area of the top bar ({top_w} × {top_h}) and the stem ({stem_w} × {stem_h}).",
-            "tier_2": f"{top_w * top_h} + {stem_w * stem_h} = {total_area}.",
-            "tier_3": f"Total area = {total_area} cm²."
+            "tier_2": 'Recall the governing rule, relationship, or classification for area of composite t shaped polygon and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area of composite t shaped polygon, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["composite_subtraction_addition_confusion"],
         "marking_schema": {
@@ -521,8 +521,8 @@ def arch_35_area_unit_conversion_cm2_to_mm2(rng: random.Random) -> Dict[str, Any
         "learning_objective_id": "math_g7_pa_35",
         "hints": {
             "tier_1": "1 cm² = 10 mm × 10 mm = 100 mm² (multiply by 100, not 10!).",
-            "tier_2": f"{cm2} × 100 = {mm2}.",
-            "tier_3": f"{mm2} mm²."
+            "tier_2": 'Recall the governing rule, relationship, or classification for area unit conversion cm2 to mm2 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area unit conversion cm2 to mm2, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["multiplying_by_10_instead_of_100_for_area"],
         "marking_schema": {
@@ -564,9 +564,9 @@ def arch_36_area_unit_conversion_mm2_to_cm2(rng: random.Random) -> Dict[str, Any
         "marks": 2,
         "learning_objective_id": "math_g7_pa_36",
         "hints": {
-            "tier_1": "Divide by 100.",
-            "tier_2": f"{mm2} ÷ 100 = {cm2_str}.",
-            "tier_3": f"{cm2_str} cm²."
+            "tier_1": 'Focus on the core quantities and terms linked to area unit conversion mm2 to cm2 within Perimeter Area 2D.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for area unit conversion mm2 to cm2 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area unit conversion mm2 to cm2, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["dividing_by_10_instead_of_100_for_area"],
         "marking_schema": {
@@ -612,7 +612,7 @@ def arch_37_area_unit_conversion_m2_to_cm2(rng: random.Random) -> Dict[str, Any]
         "hints": {
             "tier_1": "1 m² = 10 000 cm² (not 100!).",
             "tier_2": f"Multiply {m2} by 10 000.",
-            "tier_3": f"{cm2} cm²."
+            "tier_3": 'Execute the full calculation or structured reasoning for area unit conversion m2 to cm2, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["multiplying_by_100_instead_of_10000_for_m2"],
         "marking_schema": {
@@ -653,9 +653,9 @@ def arch_38_area_unit_conversion_cm2_to_m2(rng: random.Random) -> Dict[str, Any]
         "marks": 2,
         "learning_objective_id": "math_g7_pa_38",
         "hints": {
-            "tier_1": "Divide by 10 000.",
-            "tier_2": f"{cm2} ÷ 10 000 = {m2_str}.",
-            "tier_3": f"{m2_str} m²."
+            "tier_1": 'Focus on the core quantities and terms linked to area unit conversion cm2 to m2 within Perimeter Area 2D.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for area unit conversion cm2 to m2 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area unit conversion cm2 to m2, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["dividing_by_100_instead_of_10000_for_m2"],
         "marking_schema": {
@@ -701,7 +701,7 @@ def arch_39_area_unit_conversion_km2_to_m2(rng: random.Random) -> Dict[str, Any]
         "hints": {
             "tier_1": "1 km² = 1 000 000 m².",
             "tier_2": f"Multiply {km2} by 1 000 000.",
-            "tier_3": f"{m2} m²."
+            "tier_3": 'Execute the full calculation or structured reasoning for area unit conversion km2 to m2, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["multiplying_by_1000_instead_of_1000000_for_km2"],
         "marking_schema": {
@@ -757,7 +757,7 @@ def arch_40_word_problem_tiling_floor_number_of_tiles(rng: random.Random) -> Dic
         "hints": {
             "tier_1": f"Convert metres to cm: {fl_l * 100} cm by {fl_w * 100} cm.",
             "tier_2": f"Floor area = {floor_cm2} cm²; Tile area = {tile_cm2} cm².",
-            "tier_3": f"{num_tiles} tiles."
+            "tier_3": 'Execute the full calculation or structured reasoning for word problem tiling floor number of tiles, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["dividing_m2_by_cm2_without_conversion"],
         "marking_schema": {
@@ -805,8 +805,8 @@ def arch_41_word_problem_carpeting_room_cost(rng: random.Random) -> Dict[str, An
         "learning_objective_id": "math_g7_pa_41",
         "hints": {
             "tier_1": f"Area = {l} × {w} = {area} m².",
-            "tier_2": f"Multiply {area} by R{rate}.",
-            "tier_3": f"Cost = R{cost}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for word problem carpeting room cost and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for word problem carpeting room cost, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["using_perimeter_for_carpeting_cost"],
         "marking_schema": {
@@ -853,8 +853,8 @@ def arch_42_word_problem_fertilizing_lawn_area(rng: random.Random) -> Dict[str, 
         "learning_objective_id": "math_g7_pa_42",
         "hints": {
             "tier_1": f"Area = {l} × {w} = {area} m².",
-            "tier_2": f"Divide {area} by {coverage_per_bag}.",
-            "tier_3": f"{bags} bags."
+            "tier_2": 'Recall the governing rule, relationship, or classification for word problem fertilizing lawn area and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for word problem fertilizing lawn area, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["division_error_in_coverage"],
         "marking_schema": {
@@ -901,8 +901,8 @@ def arch_43_word_problem_painting_wall_area_litres(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g7_pa_43",
         "hints": {
             "tier_1": f"Area = {l} × {h} = {area} m².",
-            "tier_2": f"Divide {area} by {coverage}.",
-            "tier_3": f"{litres} litres."
+            "tier_2": 'Recall the governing rule, relationship, or classification for word problem painting wall area litres and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for word problem painting wall area litres, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["rate_division_error"],
         "marking_schema": {
@@ -992,7 +992,7 @@ def arch_45_scaling_effect_doubling_dimensions_on_area(rng: random.Random) -> Di
         "learning_objective_id": "math_g7_pa_45",
         "hints": {
             "tier_1": "Area has two dimensions. If length doubles AND width doubles, what is 2 × 2?",
-            "tier_2": "(2s)² = 4s².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for scaling effect doubling dimensions on area and write out the setup step.',
             "tier_3": "The area quadruples (multiplied by 4)."
         },
         "misconception_tags": ["assuming_area_doubles_when_dimensions_double"],
@@ -1036,8 +1036,8 @@ def arch_46_scaling_effect_tripling_dimensions_on_area(rng: random.Random) -> Di
         "learning_objective_id": "math_g7_pa_46",
         "hints": {
             "tier_1": "Multiply factor by itself: 3 × 3.",
-            "tier_2": "k² = 3² = 9.",
-            "tier_3": "9 times larger."
+            "tier_2": 'Recall the governing rule, relationship, or classification for scaling effect tripling dimensions on area and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for scaling effect tripling dimensions on area, checking units, signs, and Perimeter Area 2D conventions.'
         },
         "misconception_tags": ["assuming_area_triples_when_dimensions_triple"],
         "marking_schema": {

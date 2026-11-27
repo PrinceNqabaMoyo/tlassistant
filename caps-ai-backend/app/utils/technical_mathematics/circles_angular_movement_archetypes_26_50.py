@@ -214,7 +214,7 @@ def build_26_rotational_frequency_rpm_to_rps_conversion(r: random.Random) -> Dic
         r, "26_rotational_frequency_rpm_to_rps_conversion", 26, prompt, ans, sol, 2,
         ["multiplied_by_60_instead_of_dividing_for_rps"],
         [{"step": 1, "criterion": "Formula n = rpm / 60", "marks": 1}, {"step": 2, "criterion": f"n = {_fmt(rps)} r/s", "marks": 1}],
-        {"tier_1": "Divide revolutions per minute by 60 to obtain revolutions per second.", "tier_2": f"{rpm} / 60.", "tier_3": ans},
+        {"tier_1": "Divide revolutions per minute by 60 to obtain revolutions per second.", "tier_2": f"Substitute {rpm} rpm into n = rpm / 60.", "tier_3": "Evaluate rpm / 60 and express rotational frequency in revolutions per second (r/s)."},
     )
 
 
@@ -309,7 +309,7 @@ def build_30_time_taken_for_specified_number_of_revolutions(r: random.Random) ->
         r, "30_time_taken_for_specified_number_of_revolutions", 30, prompt, ans, sol, 2,
         ["multiplied_frequency_by_revolutions_instead_of_dividing"],
         [{"step": 1, "criterion": f"n = {rpm} / 60 = {rps} r/s", "marks": 1}, {"step": 2, "criterion": f"t = {n_revs} / {rps} = {_fmt(t_sec)} s", "marks": 1}],
-        {"tier_1": "Convert rpm to rps, then time t = number of revolutions / rps.", "tier_2": f"t = {n_revs} / {rps}.", "tier_3": ans},
+        {"tier_1": "Convert rpm to rps, then time t = number of revolutions / rps.", "tier_2": f"Substitute n = {rps} r/s and N = {n_revs} revolutions into t = N / n.", "tier_3": "Evaluate N / n and express the elapsed time in seconds (s)."},
     )
 
 
@@ -518,7 +518,7 @@ def build_37_belt_drive_calculate_required_driver_pulley_diameter_svg(r: random.
         r, "37_belt_drive_calculate_required_driver_pulley_diameter_svg", 37, prompt, ans, sol, 3,
         ["inverted_motor_and_driven_speed_ratio"],
         [{"step": 1, "criterion": "Formula D1 = (D2 * n2) / n1", "marks": 1}, {"step": 2, "criterion": f"D1 = {_fmt(d1, 3)} m", "marks": 1}, {"step": 3, "criterion": f"D1 = {d1_mm} mm", "marks": 1}],
-        {"tier_1": "Since the motor runs faster than the compressor, the motor pulley must be smaller: D1 = (D2 * n2) / n1.", "tier_2": f"D1 = ({_fmt(d2)} * {rpm_driven}) / {rpm_motor}.", "tier_3": ans},
+        {"tier_1": "Since the motor runs faster than the compressor, the motor pulley must be smaller: D1 = (D2 * n2) / n1.", "tier_2": f"D1 = ({_fmt(d2)} * {rpm_driven}) / {rpm_motor}.", "tier_3": "Evaluate (D2 * n2) / n1 in metres and multiply by 1000 to express the pulley diameter in mm."},
         svg=svg,
     )
 

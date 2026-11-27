@@ -28,7 +28,8 @@ def draw_factorisation_area_model_svg(
     total_h = 280
 
     elements = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {total_h}" width="100%" height="auto" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {total_h}" width="100%" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        '<rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#334155" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#475569" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#475569" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#475569" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#475569" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#334155" stroke-width="1"/>',
         entropy,
         # Top dimension labels
         f'<text x="{x0 + w1 // 2}" y="{y0 - 15}" font-size="16" font-weight="700" fill="#38bdf8" text-anchor="middle">{dim_top_1}</text>',
@@ -66,7 +67,8 @@ def draw_factorisation_rectangle_svg(
     total_w, total_h = 500, 260
 
     elements = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {total_h}" width="100%" height="auto" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {total_h}" width="100%" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        '<rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#334155" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#475569" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#475569" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#475569" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#475569" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#334155" stroke-width="1"/>',
         entropy,
         # Rectangle outline
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#0f172a" stroke="#818cf8" stroke-width="2.5"/>',

@@ -76,9 +76,9 @@ def _b01_galvanic_cell_definition_energy_conversion(r: random.Random) -> Dict[st
     )
 
     ans_latex = (
-        rf"1.\; \text{{A cell in which chemical energy is converted to electrical energy as a result of self-sustaining (spontaneous) chemical reactions.}}\n"
-        rf"2.\; \text{{Chemical energy is converted into electrical energy.}}\n"
-        rf"3.\; \text{{Spontaneous (self-sustaining).}}\n"
+        rf"1.\; \text{{A cell in which chemical energy is converted to electrical energy as a result of self-sustaining (spontaneous) chemical reactions.}}" "\n"
+        rf"2.\; \text{{Chemical energy is converted into electrical energy.}}" "\n"
+        rf"3.\; \text{{Spontaneous (self-sustaining).}}" "\n"
         rf"4.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = {_fmt_sa(e0_c)} - ({_fmt_sa(e0_a)}) = {_fmt_sa(ecell)}\text{{ V}}"
     )
 
@@ -147,10 +147,10 @@ def _b02_standard_conditions_galvanic_cells(r: random.Random) -> Dict[str, Any]:
     )
 
     ans_latex = (
-        rf"1.\; \text{{(i) Temperature of }} 25^\circ\text{{C}} \; (298\text{{ K}}).\n"
-        rf"\quad \text{{(ii) Solute concentration of }} 1{{,}}0\text{{ mol}}\cdot\text{{dm}}^{{-3}} \; (1\text{{ M}}).\n"
-        rf"\quad \text{{(iii) Pressure of gases at }} 101{{,}}3\text{{ kPa}} \; (1\text{{ atm}}).\n"
-        rf"2.\; {std_check_text}\n"
+        rf"1.\; \text{{(i) Temperature of }} 25^\circ\text{{C}} \; (298\text{{ K}})." "\n"
+        rf"\quad \text{{(ii) Solute concentration of }} 1{{,}}0\text{{ mol}}\cdot\text{{dm}}^{{-3}} \; (1\text{{ M}})." "\n"
+        rf"\quad \text{{(iii) Pressure of gases at }} 101{{,}}3\text{{ kPa}} \; (1\text{{ atm}})." "\n"
+        rf"2.\; {std_check_text}" "\n"
         rf"3.\; \text{{The standard degree symbol (}}^\circ\text{{) as in }} E^\circ."
     )
 
@@ -217,10 +217,10 @@ def _b03_standard_hydrogen_electrode_she_reference(r: random.Random) -> Dict[str
     role_text = "cathode" if m_e0 > 0 else "anode"
 
     ans_latex = (
-        rf"1.\; 2\text{{H}}^+(aq) + 2e^- \rightleftharpoons \text{{H}}_2(g)\n"
-        rf"2.\; E^\circ = 0{{,}}00\text{{ V}}\n"
-        rf"3.\; \text{{(i) Provides an inert electrical conductor to transfer electrons without reacting.}}\n"
-        rf"\quad \text{{(ii) Serves as a catalytic surface for the adsorption and dissociation of }} \text{{H}}_2(g).\n"
+        rf"1.\; 2\text{{H}}^+(aq) + 2e^- \rightleftharpoons \text{{H}}_2(g)" "\n"
+        rf"2.\; E^\circ = 0{{,}}00\text{{ V}}" "\n"
+        rf"3.\; \text{{(i) Provides an inert electrical conductor to transfer electrons without reacting.}}" "\n"
+        rf"\quad \text{{(ii) Serves as a catalytic surface for the adsorption and dissociation of }} \text{{H}}_2(g)." "\n"
         rf"4.\; \text{{Since }} E^\circ({m_data['symbol']}) = {_fmt_sa(m_e0)}\text{{ V}}, \text{{ the {m_name} electrode acts as the }} \mathbf{{{role_text}}}."
     )
 
@@ -281,9 +281,9 @@ def _b04_anode_and_cathode_definitions_redox(r: random.Random) -> Dict[str, Any]
     )
 
     ans_latex = (
-        rf"1.\; \text{{The anode is the electrode where oxidation takes place (loss of electrons).}}\n"
-        rf"2.\; \text{{The cathode is the electrode where reduction takes place (gain of electrons).}}\n"
-        rf"3.\; \text{{In a galvanic cell: Anode is negative (-); Cathode is positive (+).}}\n"
+        rf"1.\; \text{{The anode is the electrode where oxidation takes place (loss of electrons).}}" "\n"
+        rf"2.\; \text{{The cathode is the electrode where reduction takes place (gain of electrons).}}" "\n"
+        rf"3.\; \text{{In a galvanic cell: Anode is negative (-); Cathode is positive (+).}}" "\n"
         rf"4.\; \text{{Anode: }} \text{{{anode_sym}}} \; (E^\circ = {_fmt_sa(anode_data['e0'])}\text{{ V}});\quad \text{{Cathode: }} \text{{{cath_sym}}} \; (E^\circ = {_fmt_sa(cath_data['e0'])}\text{{ V}})."
     )
 
@@ -346,9 +346,9 @@ def _b05_electron_flow_direction_external_circuit(r: random.Random) -> Dict[str,
     )
 
     ans_latex = (
-        rf"1.\; \text{{Electrons flow from the }} \text{{{anode_sym}}} \text{{ (anode) electrode to the }} \text{{{cath_sym}}} \text{{ (cathode) electrode.}}\n"
-        rf"2.\; \text{{Oxidation occurs at the }} \text{{{anode_sym}}} \text{{ anode, liberating electrons. Reduction at the }} \text{{{cath_sym}}} \text{{ cathode consumes electrons, creating a potential difference that drives electrons from anode to cathode.}}\n"
-        rf"3.\; \text{{Conventional current flows in the opposite direction: from cathode (positive) to anode (negative).}}\n"
+        rf"1.\; \text{{Electrons flow from the }} \text{{{anode_sym}}} \text{{ (anode) electrode to the }} \text{{{cath_sym}}} \text{{ (cathode) electrode.}}" "\n"
+        rf"2.\; \text{{Oxidation occurs at the }} \text{{{anode_sym}}} \text{{ anode, liberating electrons. Reduction at the }} \text{{{cath_sym}}} \text{{ cathode consumes electrons, creating a potential difference that drives electrons from anode to cathode.}}" "\n"
+        rf"3.\; \text{{Conventional current flows in the opposite direction: from cathode (positive) to anode (negative).}}" "\n"
         rf"4.\; \text{{No, electrons do not travel through electrolytes or salt bridges; charge in solutions is carried exclusively by ions.}}"
     )
 
@@ -413,8 +413,8 @@ def _b06_table_of_standard_reduction_potentials_table_4a_4b(r: random.Random) ->
     )
 
     ans_latex = (
-        rf"1.\; \text{{Strongest oxidizing agent: }} \mathbf{{{strongest_ox}}} \text{{ (has the most positive }} E^\circ = {_fmt_sa(STANDARD_REDUCTION_DATA[strongest_ox]['e0'])}\text{{ V}}).\n"
-        rf"2.\; \text{{Strongest reducing agent: }} \mathbf{{{weakest_ox}}} \text{{ (has the most negative }} E^\circ = {_fmt_sa(STANDARD_REDUCTION_DATA[weakest_ox]['e0'])}\text{{ V}}).\n"
+        rf"1.\; \text{{Strongest oxidizing agent: }} \mathbf{{{strongest_ox}}} \text{{ (has the most positive }} E^\circ = {_fmt_sa(STANDARD_REDUCTION_DATA[strongest_ox]['e0'])}\text{{ V}})." "\n"
+        rf"2.\; \text{{Strongest reducing agent: }} \mathbf{{{weakest_ox}}} \text{{ (has the most negative }} E^\circ = {_fmt_sa(STANDARD_REDUCTION_DATA[weakest_ox]['e0'])}\text{{ V}})." "\n"
         rf"3.\; \text{{A more positive }} E^\circ \text{{ value indicates a greater tendency to be reduced (gain electrons), making the reactant a stronger oxidizing agent. A more negative }} E^\circ \text{{ indicates greater tendency to be oxidized (lose electrons).}}"
     )
 
@@ -487,8 +487,8 @@ def _b07_predicting_spontaneity_from_reduction_potentials(r: random.Random) -> D
     )
 
     ans_latex = (
-        rf"1.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{reduction}}}} - E^\circ_{{\text{{oxidation}}}} = {_fmt_sa(calculated_e0)}\text{{ V}}\n"
-        rf"2.\; \text{{The reaction is }} \mathbf{{{('spontaneous' if spontaneous else 'non-spontaneous')}}}.\n"
+        rf"1.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{reduction}}}} - E^\circ_{{\text{{oxidation}}}} = {_fmt_sa(calculated_e0)}\text{{ V}}" "\n"
+        rf"2.\; \text{{The reaction is }} \mathbf{{{('spontaneous' if spontaneous else 'non-spontaneous')}}}." "\n"
         rf"3.\; \text{{A reaction is spontaneous under standard conditions if and only if }} E^\circ_{{\text{{cell}}}} > 0\text{{ (positive). If }} E^\circ_{{\text{{cell}}}} < 0\text{{, it is non-spontaneous.}}"
     )
 
@@ -550,10 +550,10 @@ def _b08_daniell_cell_zn_cu_reactions_and_observations(r: random.Random) -> Dict
     )
 
     ans_latex = (
-        rf"1.\; \text{{Oxidation (anode): }} \text{{Zn}}(s) \to \text{{Zn}}^{{2+}}(aq) + 2e^-\n"
-        rf"2.\; \text{{Reduction (cathode): }} \text{{Cu}}^{{2+}}(aq) + 2e^- \to \text{{Cu}}(s)\n"
-        rf"3.\; \text{{Overall cell reaction: }} \text{{Zn}}(s) + \text{{Cu}}^{{2+}}(aq) \to \text{{Zn}}^{{2+}}(aq) + \text{{Cu}}(s)\n"
-        rf"4.\; \text{{The zinc electrode decreases in mass from its initial }}{_fmt_sa(initial_zn_mass)}\text{{ g because solid zinc is oxidized into aqueous }}\text{{Zn}}^{{2+}}\text{{ ions. (The copper cathode increases in mass as }}\text{{Cu}}^{{2+}}\text{{ precipitates as copper metal).}}\n"
+        rf"1.\; \text{{Oxidation (anode): }} \text{{Zn}}(s) \to \text{{Zn}}^{{2+}}(aq) + 2e^-" "\n"
+        rf"2.\; \text{{Reduction (cathode): }} \text{{Cu}}^{{2+}}(aq) + 2e^- \to \text{{Cu}}(s)" "\n"
+        rf"3.\; \text{{Overall cell reaction: }} \text{{Zn}}(s) + \text{{Cu}}^{{2+}}(aq) \to \text{{Zn}}^{{2+}}(aq) + \text{{Cu}}(s)" "\n"
+        rf"4.\; \text{{The zinc electrode decreases in mass from its initial }}{_fmt_sa(initial_zn_mass)}\text{{ g because solid zinc is oxidized into aqueous }}\text{{Zn}}^{{2+}}\text{{ ions. (The copper cathode increases in mass as }}\text{{Cu}}^{{2+}}\text{{ precipitates as copper metal).}}" "\n"
         rf"5.\; \text{{The blue colour fades (becomes lighter) because }} \text{{Cu}}^{{2+}}(aq) \text{{ ions are consumed.}}"
     )
 
@@ -620,10 +620,10 @@ def _b09_mg_cu_galvanic_cell_high_potential_pair(r: random.Random) -> Dict[str, 
     )
 
     ans_latex = (
-        rf"1.\; \text{{Reducing agent: }} \text{{Mg}}(s)\n"
-        rf"2.\; \text{{Mg}}(s) + \text{{Cu}}^{{2+}}(aq) \to \text{{Mg}}^{{2+}}(aq) + \text{{Cu}}(s)\n"
-        rf"3.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = 0{{,}}34 - (-2{{,}}37) = {_fmt_sa(ecell)}\text{{ V}}\n"
-        rf"4.\; \text{{Magnesium has a much more negative standard reduction potential (}}-2{{,}}37\text{{ V) than zinc (}}-0{{,}}76\text{{ V), meaning magnesium is a far stronger reducing agent, resulting in a larger difference in electrode potentials.}}\n"
+        rf"1.\; \text{{Reducing agent: }} \text{{Mg}}(s)" "\n"
+        rf"2.\; \text{{Mg}}(s) + \text{{Cu}}^{{2+}}(aq) \to \text{{Mg}}^{{2+}}(aq) + \text{{Cu}}(s)" "\n"
+        rf"3.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = 0{{,}}34 - (-2{{,}}37) = {_fmt_sa(ecell)}\text{{ V}}" "\n"
+        rf"4.\; \text{{Magnesium has a much more negative standard reduction potential (}}-2{{,}}37\text{{ V) than zinc (}}-0{{,}}76\text{{ V), meaning magnesium is a far stronger reducing agent, resulting in a larger difference in electrode potentials.}}" "\n"
         rf"5.\; n(\text{{Mg}}) = \frac{{{_fmt_sa(mg_mass)}}}{{24{{,}}3}} = {_fmt_sa(moles_mg)}\text{{ mol}} \implies n(e^-) = 2 \times {_fmt_sa(moles_mg)} = {_fmt_sa(round(moles_mg * 2, 3))}\text{{ mol}}"
     )
 
@@ -689,11 +689,11 @@ def _b10_al_cu_galvanic_cell_electron_balancing(r: random.Random) -> Dict[str, A
     )
 
     ans_latex = (
-        rf"1.\; \text{{Oxidation: }} \text{{Al}}(s) \to \text{{Al}}^{{3+}}(aq) + 3e^-\n"
-        rf"2.\; \text{{Reduction: }} \text{{Cu}}^{{2+}}(aq) + 2e^- \to \text{{Cu}}(s)\n"
-        rf"3.\; \text{{Lowest common multiple of 2 and 3 is 6 electrons transferred (}}6e^-\text{{).}}\n"
-        rf"4.\; 2\text{{Al}}(s) + 3\text{{Cu}}^{{2+}}(aq) \to 2\text{{Al}}^{{3+}}(aq) + 3\text{{Cu}}(s)\n"
-        rf"5.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = 0{{,}}34 - (-1{{,}}66) = {_fmt_sa(ecell)}\text{{ V}}\n"
+        rf"1.\; \text{{Oxidation: }} \text{{Al}}(s) \to \text{{Al}}^{{3+}}(aq) + 3e^-" "\n"
+        rf"2.\; \text{{Reduction: }} \text{{Cu}}^{{2+}}(aq) + 2e^- \to \text{{Cu}}(s)" "\n"
+        rf"3.\; \text{{Lowest common multiple of 2 and 3 is 6 electrons transferred (}}6e^-\text{{).}}" "\n"
+        rf"4.\; 2\text{{Al}}(s) + 3\text{{Cu}}^{{2+}}(aq) \to 2\text{{Al}}^{{3+}}(aq) + 3\text{{Cu}}(s)" "\n"
+        rf"5.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = 0{{,}}34 - (-1{{,}}66) = {_fmt_sa(ecell)}\text{{ V}}" "\n"
         rf"6.\; n(\text{{Cu}}) = \frac{{3}}{{2}} n(\text{{Al}}) = 1{{,}}5 \times {_fmt_sa(al_moles)} = {_fmt_sa(cu_moles)}\text{{ mol}}"
     )
 
@@ -759,11 +759,11 @@ def _b11_ni_ag_galvanic_cell_stoichiometry(r: random.Random) -> Dict[str, Any]:
     )
 
     ans_latex = (
-        rf"1.\; \text{{Anode: Nickel (}}\text{{Ni}}\text{{), because it has the more negative reduction potential (}}-0{{,}}27\text{{ V}}).\n"
-        rf"2.\; \text{{Oxidation: }} \text{{Ni}}(s) \to \text{{Ni}}^{{2+}}(aq) + 2e^-\n"
-        rf"\quad \text{{Reduction: }} \text{{Ag}}^+(aq) + e^- \to \text{{Ag}}(s)\n"
-        rf"3.\; \text{{Overall: }} \text{{Ni}}(s) + 2\text{{Ag}}^+(aq) \to \text{{Ni}}^{{2+}}(aq) + 2\text{{Ag}}(s)\n"
-        rf"4.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = 0{{,}}80 - (-0{{,}}27) = {_fmt_sa(ecell)}\text{{ V}}\n"
+        rf"1.\; \text{{Anode: Nickel (}}\text{{Ni}}\text{{), because it has the more negative reduction potential (}}-0{{,}}27\text{{ V}})." "\n"
+        rf"2.\; \text{{Oxidation: }} \text{{Ni}}(s) \to \text{{Ni}}^{{2+}}(aq) + 2e^-" "\n"
+        rf"\quad \text{{Reduction: }} \text{{Ag}}^+(aq) + e^- \to \text{{Ag}}(s)" "\n"
+        rf"3.\; \text{{Overall: }} \text{{Ni}}(s) + 2\text{{Ag}}^+(aq) \to \text{{Ni}}^{{2+}}(aq) + 2\text{{Ag}}(s)" "\n"
+        rf"4.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = 0{{,}}80 - (-0{{,}}27) = {_fmt_sa(ecell)}\text{{ V}}" "\n"
         rf"5.\; n(\text{{Ag}}) = 2 \times n(\text{{Ni}}) = 2 \times {_fmt_sa(ni_moles)} = {_fmt_sa(ag_moles)}\text{{ mol}}"
     )
 
@@ -828,9 +828,9 @@ def _b12_pb_ag_galvanic_cell_stoichiometry(r: random.Random) -> Dict[str, Any]:
     )
 
     ans_latex = (
-        rf"1.\; \text{{Pb}}(s) + 2\text{{Ag}}^+(aq) \to \text{{Pb}}^{{2+}}(aq) + 2\text{{Ag}}(s)\n"
-        rf"2.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = 0{{,}}80 - (-0{{,}}13) = {_fmt_sa(ecell)}\text{{ V}}\n"
-        rf"3.\; \text{{The silver (}}\text{{Ag}}\text{{) cathode gains mass as metallic silver precipitates onto the electrode.}}\n"
+        rf"1.\; \text{{Pb}}(s) + 2\text{{Ag}}^+(aq) \to \text{{Pb}}^{{2+}}(aq) + 2\text{{Ag}}(s)" "\n"
+        rf"2.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = 0{{,}}80 - (-0{{,}}13) = {_fmt_sa(ecell)}\text{{ V}}" "\n"
+        rf"3.\; \text{{The silver (}}\text{{Ag}}\text{{) cathode gains mass as metallic silver precipitates onto the electrode.}}" "\n"
         rf"4.\; n(\text{{Pb}}) = \frac{{{_fmt_sa(pb_mass)}}}{{207{{,}}2}} = {_fmt_sa(round(pb_mass/207.2, 3))}\text{{ mol}} \implies m(\text{{Ag}}) = 2 \times n(\text{{Pb}}) \times 107{{,}}9 = {_fmt_sa(ag_mass)}\text{{ g}}"
     )
 
@@ -890,9 +890,9 @@ def _b13_fe_cu_galvanic_cell_corrosion_protection(r: random.Random) -> Dict[str,
     )
 
     ans_latex = (
-        rf"1.\; \text{{Iron has a more negative reduction potential (}}-0{{,}}44\text{{ V) than copper (}}+0{{,}}34\text{{ V). A galvanic cell is set up where iron acts as the anode and is preferentially oxidized (corrodes).}}\n"
-        rf"2.\; \text{{Fe}}(s) \to \text{{Fe}}^{{2+}}(aq) + 2e^-\n"
-        rf"3.\; E^\circ_{{\text{{cell}}}} = 0{{,}}34 - (-0{{,}}44) = {_fmt_sa(ecell)}\text{{ V}}\n"
+        rf"1.\; \text{{Iron has a more negative reduction potential (}}-0{{,}}44\text{{ V) than copper (}}+0{{,}}34\text{{ V). A galvanic cell is set up where iron acts as the anode and is preferentially oxidized (corrodes).}}" "\n"
+        rf"2.\; \text{{Fe}}(s) \to \text{{Fe}}^{{2+}}(aq) + 2e^-" "\n"
+        rf"3.\; E^\circ_{{\text{{cell}}}} = 0{{,}}34 - (-0{{,}}44) = {_fmt_sa(ecell)}\text{{ V}}" "\n"
         rf"4.\; \text{{Connect zinc (or magnesium) blocks to the iron pipe. Because zinc has a more negative reduction potential (}}-0{{,}}76\text{{ V) than iron (}}-0{{,}}44\text{{ V), zinc is more readily oxidized and acts as the sacrificial anode, protecting the iron pipe (cathodic protection).}}"
     )
 
@@ -961,9 +961,9 @@ def _b14_standard_cell_notation_solid_electrodes(r: random.Random) -> Dict[str, 
     )
 
     ans_latex = (
-        rf"1.\; {notation}\n"
-        rf"2.\; \text{{A single vertical line (}}\mid\text{{) represents a phase boundary (e.g. between solid electrode and aqueous solution).}}\n"
-        rf"3.\; \text{{A double vertical line (}}\parallel\text{{) represents the salt bridge (or liquid junction).}}\n"
+        rf"1.\; {notation}" "\n"
+        rf"2.\; \text{{A single vertical line (}}\mid\text{{) represents a phase boundary (e.g. between solid electrode and aqueous solution).}}" "\n"
+        rf"3.\; \text{{A double vertical line (}}\parallel\text{{) represents the salt bridge (or liquid junction).}}" "\n"
         rf"4.\; \text{{By IUPAC convention, the anode (oxidation half-cell) is always written on the left.}}"
     )
 
@@ -1038,8 +1038,8 @@ def _b15_standard_cell_notation_inert_platinum_electrodes(r: random.Random) -> D
     )
 
     ans_latex = (
-        rf"1.\; \text{{Hydrogen is a gas and }} \text{{H}}^+ \text{{ is an ion in solution; neither is a solid electrical conductor. An inert, non-reactive conductor (platinum) is required to conduct electrons into or out of the half-cell.}}\n"
-        rf"2.\; {notation}\n"
+        rf"1.\; \text{{Hydrogen is a gas and }} \text{{H}}^+ \text{{ is an ion in solution; neither is a solid electrical conductor. An inert, non-reactive conductor (platinum) is required to conduct electrons into or out of the half-cell.}}" "\n"
+        rf"2.\; {notation}" "\n"
         rf"3.\; \text{{Anode: }} {anode_desc};\quad \text{{Cathode: }} {cath_desc}."
     )
 
@@ -1105,8 +1105,8 @@ def _b16_cell_potential_formula_ecell_ecathode_minus_eanode(r: random.Random) ->
     )
 
     ans_latex = (
-        rf"1.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} \quad \text{{(or }} E^\circ_{{\text{{oxidizing agent}}}} - E^\circ_{{\text{{reducing agent}}}}\text{{)}}\n"
-        rf"2.\; E^\circ_{{\text{{cell}}}} = {_fmt_sa(e0_c)} - ({_fmt_sa(e0_a)}) = {_fmt_sa(ecell)}\text{{ V}}\n"
+        rf"1.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} \quad \text{{(or }} E^\circ_{{\text{{oxidizing agent}}}} - E^\circ_{{\text{{reducing agent}}}}\text{{)}}" "\n"
+        rf"2.\; E^\circ_{{\text{{cell}}}} = {_fmt_sa(e0_c)} - ({_fmt_sa(e0_a)}) = {_fmt_sa(ecell)}\text{{ V}}" "\n"
         rf"3.\; \text{{Because tabulated standard reduction potentials are defined for the reduction half-reaction. At the anode, oxidation occurs (the reverse reaction), so subtracting the reduction potential accounts for reversing the half-reaction without changing the table value.}}"
     )
 
@@ -1173,10 +1173,10 @@ def _b17_determining_unknown_electrode_potential_from_ecell(r: random.Random) ->
     )
 
     ans_latex = (
-        rf"1.\; \text{{Copper gains mass, which means reduction occurs at the copper electrode: Copper is the cathode.}}\n"
-        rf"2.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}}\n"
-        rf"\quad {_fmt_sa(measured_emf)} = 0{{,}}34 - E^\circ_{{\text{{X}}}}\n"
-        rf"\quad E^\circ_{{\text{{X}}}} = 0{{,}}34 - {_fmt_sa(measured_emf)} = {_fmt_sa(e0_u)}\text{{ V}}\n"
+        rf"1.\; \text{{Copper gains mass, which means reduction occurs at the copper electrode: Copper is the cathode.}}" "\n"
+        rf"2.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}}" "\n"
+        rf"\quad {_fmt_sa(measured_emf)} = 0{{,}}34 - E^\circ_{{\text{{X}}}}" "\n"
+        rf"\quad E^\circ_{{\text{{X}}}} = 0{{,}}34 - {_fmt_sa(measured_emf)} = {_fmt_sa(e0_u)}\text{{ V}}" "\n"
         rf"3.\; \text{{From Table 4A/4B, the metal with }} E^\circ = {_fmt_sa(e0_u)}\text{{ V}} \text{{ is }} \mathbf{{{u_data['name']} ({unknown_metal})}}."
     )
 
@@ -1257,7 +1257,7 @@ def _b18_effect_of_concentration_changes_on_cell_potential(r: random.Random) -> 
     )
 
     ans_latex = (
-        rf"1.\; \text{{The cell potential }} \mathbf{{{effect}}}.\n"
+        rf"1.\; \text{{The cell potential }} \mathbf{{{effect}}}." "\n"
         rf"2.\; \text{{According to Le Chatelier's Principle, {reason}. The equilibrium shifts {shift}, causing the cell potential to {effect}.}}"
     )
 
@@ -1316,9 +1316,9 @@ def _b19_effect_of_electrode_surface_area_on_potential_and_current(r: random.Ran
     )
 
     ans_latex = (
-        rf"1.\; \text{{The standard electromotive force }} E^\circ_{{\text{{cell}}}} \mathbf{{\text{{remains unchanged (1,10 V)}}}}.\n"
-        rf"2.\; \text{{Electrode potential is an intensive property; it depends on the chemical nature of the substances and concentrations, not on the physical size or surface area of the electrodes.}}\n"
-        rf"3.\; \text{{The maximum current }} I_{{\max}} \mathbf{{\text{{increases}}}}.\n"
+        rf"1.\; \text{{The standard electromotive force }} E^\circ_{{\text{{cell}}}} \mathbf{{\text{{remains unchanged (1,10 V)}}}}." "\n"
+        rf"2.\; \text{{Electrode potential is an intensive property; it depends on the chemical nature of the substances and concentrations, not on the physical size or surface area of the electrodes.}}" "\n"
+        rf"3.\; \text{{The maximum current }} I_{{\max}} \mathbf{{\text{{increases}}}}." "\n"
         rf"4.\; \text{{Larger surface area provides more reaction sites for simultaneous electron transfer and lowers the internal resistance of the cell, allowing a higher rate of charge flow (current).}}"
     )
 
@@ -1375,9 +1375,9 @@ def _b20_cell_potential_drop_to_zero_at_chemical_equilibrium(r: random.Random) -
     )
 
     ans_latex = (
-        rf"1.\; \text{{Voltmeter reading: }} \mathbf{{0{{,}}00\text{{ V}}}}.\n"
-        rf"2.\; \text{{As the cell discharges, reactants (}}\text{{Cu}}^{{2+}}\text{{) are consumed and products (}}\text{{Zn}}^{{2+}}\text{{) accumulate until the reaction reaches dynamic chemical equilibrium. At equilibrium, the driving force (cell potential) is zero.}}\n"
-        rf"3.\; \text{{The rate of the forward reaction equals the rate of the reverse reaction: }} \text{{rate}}_{{\text{{forward}}}} = \text{{rate}}_{{\text{{reverse}}}}.\n"
+        rf"1.\; \text{{Voltmeter reading: }} \mathbf{{0{{,}}00\text{{ V}}}}." "\n"
+        rf"2.\; \text{{As the cell discharges, reactants (}}\text{{Cu}}^{{2+}}\text{{) are consumed and products (}}\text{{Zn}}^{{2+}}\text{{) accumulate until the reaction reaches dynamic chemical equilibrium. At equilibrium, the driving force (cell potential) is zero.}}" "\n"
+        rf"3.\; \text{{The rate of the forward reaction equals the rate of the reverse reaction: }} \text{{rate}}_{{\text{{forward}}}} = \text{{rate}}_{{\text{{reverse}}}}." "\n"
         rf"4.\; \text{{Chemical species have NOT run out completely; rather, the concentrations have reached the equilibrium constant ratio (}}Q = K_c\text{{), where no net chemical change or electron flow occurs.}}"
     )
 
@@ -1442,9 +1442,9 @@ def _b21_mass_changes_of_electrodes_quantitative_stoichiometry(r: random.Random)
     )
 
     ans_latex = (
-        rf"1.\; n_{{\text{{Zn}}}} = \frac{{\Delta m_{{\text{{Zn}}}}}}{{M_{{\text{{Zn}}}}}} = \frac{{{_fmt_sa(mass_lost_zn)}}}{{65{{,}}38}} = {_fmt_sa(moles_zn, 4)}\text{{ mol}}\n"
-        rf"2.\; \text{{From the 1:1 mole ratio, }} n_{{\text{{Cu}}}} = n_{{\text{{Zn}}}} = {_fmt_sa(moles_cu, 4)}\text{{ mol}}\n"
-        rf"3.\; \Delta m_{{\text{{Cu}}}} = n_{{\text{{Cu}}}} \times M_{{\text{{Cu}}}} = ({_fmt_sa(moles_cu, 4)})(63{{,}}55) = {_fmt_sa(mass_gained_cu, 2)}\text{{ g}}\n"
+        rf"1.\; n_{{\text{{Zn}}}} = \frac{{\Delta m_{{\text{{Zn}}}}}}{{M_{{\text{{Zn}}}}}} = \frac{{{_fmt_sa(mass_lost_zn)}}}{{65{{,}}38}} = {_fmt_sa(moles_zn, 4)}\text{{ mol}}" "\n"
+        rf"2.\; \text{{From the 1:1 mole ratio, }} n_{{\text{{Cu}}}} = n_{{\text{{Zn}}}} = {_fmt_sa(moles_cu, 4)}\text{{ mol}}" "\n"
+        rf"3.\; \Delta m_{{\text{{Cu}}}} = n_{{\text{{Cu}}}} \times M_{{\text{{Cu}}}} = ({_fmt_sa(moles_cu, 4)})(63{{,}}55) = {_fmt_sa(mass_gained_cu, 2)}\text{{ g}}" "\n"
         rf"4.\; \text{{Zinc and copper have different molar masses (}}65{{,}}38\text{{ g/mol vs }} 63{{,}}55\text{{ g/mol). Mole ratios are conserved (1:1), but mass depends on molar mass.}}"
     )
 
@@ -1510,9 +1510,9 @@ def _b22_faraday_charge_and_electron_moles_in_galvanic_cell(r: random.Random) ->
     )
 
     ans_latex = (
-        rf"1.\; Q = I \Delta t = ({_fmt_sa(current_a)})\text{{ A}} \times ({time_min} \times 60\text{{ s}}) = {_fmt_sa(total_charge_c)}\text{{ C}}\n"
-        rf"2.\; n(e^-) = \frac{{Q}}{{F}} = \frac{{{_fmt_sa(total_charge_c)}}}{{96500}} = {_fmt_sa(moles_e, 4)}\text{{ mol e}}^-\n"
-        rf"3.\; n_{{\text{{Cu}}}} = \frac{{n(e^-)}}{{2}} = \frac{{{_fmt_sa(moles_e, 4)}}}{{2}} = {_fmt_sa(moles_cu, 4)}\text{{ mol}}\n"
+        rf"1.\; Q = I \Delta t = ({_fmt_sa(current_a)})\text{{ A}} \times ({time_min} \times 60\text{{ s}}) = {_fmt_sa(total_charge_c)}\text{{ C}}" "\n"
+        rf"2.\; n(e^-) = \frac{{Q}}{{F}} = \frac{{{_fmt_sa(total_charge_c)}}}{{96500}} = {_fmt_sa(moles_e, 4)}\text{{ mol e}}^-" "\n"
+        rf"3.\; n_{{\text{{Cu}}}} = \frac{{n(e^-)}}{{2}} = \frac{{{_fmt_sa(moles_e, 4)}}}{{2}} = {_fmt_sa(moles_cu, 4)}\text{{ mol}}" "\n"
         rf"\quad m_{{\text{{Cu}}}} = n_{{\text{{Cu}}}} \times M_{{\text{{Cu}}}} = ({_fmt_sa(moles_cu, 4)})(63{{,}}55) = {_fmt_sa(mass_cu, 3)}\text{{ g}}"
     )
 
@@ -1580,9 +1580,9 @@ def _b23_halide_half_cells_chlorine_bromine_iodine_potentials(r: random.Random) 
     )
 
     ans_latex = (
-        rf"1.\; \text{{{stronger_ox}}} \text{{ is the stronger oxidizing agent because it has the more positive }} E^\circ = {_fmt_sa(e0_strong)}\text{{ V}}.\n"
-        rf"2.\; \text{{Yes, }} \text{{Cl}}_2 \text{{ will spontaneously oxidize }} \text{{Br}}^- \text{{ because }} E^\circ(\text{{Cl}}_2) = 1{{,}}36\text{{ V}} > E^\circ(\text{{Br}}_2) = 1{{,}}07\text{{ V}} \implies E^\circ_{{\text{{cell}}}} = 1{{,}}36 - 1{{,}}07 = +0{{,}}29\text{{ V}} > 0.\n"
-        rf"3.\; \text{{{stronger_ox}}} + 2\text{{{weaker_ox[0]}}}^-(aq) \to 2\text{{{stronger_ox[0]}}}^-(aq) + \text{{{weaker_ox}}}\n"
+        rf"1.\; \text{{{stronger_ox}}} \text{{ is the stronger oxidizing agent because it has the more positive }} E^\circ = {_fmt_sa(e0_strong)}\text{{ V}}." "\n"
+        rf"2.\; \text{{Yes, }} \text{{Cl}}_2 \text{{ will spontaneously oxidize }} \text{{Br}}^- \text{{ because }} E^\circ(\text{{Cl}}_2) = 1{{,}}36\text{{ V}} > E^\circ(\text{{Br}}_2) = 1{{,}}07\text{{ V}} \implies E^\circ_{{\text{{cell}}}} = 1{{,}}36 - 1{{,}}07 = +0{{,}}29\text{{ V}} > 0." "\n"
+        rf"3.\; \text{{{stronger_ox}}} + 2\text{{{weaker_ox[0]}}}^-(aq) \to 2\text{{{stronger_ox[0]}}}^-(aq) + \text{{{weaker_ox}}}" "\n"
         rf"4.\; \text{{The solution changes from }} {colour_desc}."
     )
 
@@ -1679,10 +1679,10 @@ def _b24_galvanic_cell_with_seed_varied_inline_diagram(r: random.Random) -> Dict
     )
 
     ans_latex = (
-        rf"1.\; \text{{Anode: Electrode A (}}\text{{{anode_sym}}}\text{{); Cathode: Electrode B (}}\text{{{cath_sym}}}\text{{).}}\n"
-        rf"2.\; \text{{Positive terminal: Electrode B (}}\text{{{cath_sym}}}\text{{, cathode).}}\n"
-        rf"3.\; \text{{{anode_sym}}}(s) \to \text{{{anode_sym}}}^{{2+}}(aq) + 2e^-\n"
-        rf"4.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = {_fmt_sa(cath_data['e0'])} - ({_fmt_sa(anode_data['e0'])}) = {_fmt_sa(ecell)}\text{{ V}}\n"
+        rf"1.\; \text{{Anode: Electrode A (}}\text{{{anode_sym}}}\text{{); Cathode: Electrode B (}}\text{{{cath_sym}}}\text{{).}}" "\n"
+        rf"2.\; \text{{Positive terminal: Electrode B (}}\text{{{cath_sym}}}\text{{, cathode).}}" "\n"
+        rf"3.\; \text{{{anode_sym}}}(s) \to \text{{{anode_sym}}}^{{2+}}(aq) + 2e^-" "\n"
+        rf"4.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = {_fmt_sa(cath_data['e0'])} - ({_fmt_sa(anode_data['e0'])}) = {_fmt_sa(ecell)}\text{{ V}}" "\n"
         rf"5.\; \text{{Potassium ions (}}\text{{K}}^+\text{{, cations) migrate toward the cathode half-cell (Beaker B containing }} \text{{{cath_sym}}}^{{2+}}\text{{) to replenish positive charge consumed by reduction.}}"
     )
 
@@ -1750,10 +1750,10 @@ def _b25_galvanic_cell_comprehensive_5_part_rider(r: random.Random) -> Dict[str,
     )
 
     ans_latex = (
-        rf"1.\; \text{{Chemical energy is converted into electrical energy.}}\n"
-        rf"2.\; \text{{{anode_sym}}}(s) \mid \text{{{anode_sym}}}^{{2+}}(aq, 1\\text{{ mol}}\\cdot\\text{{dm}}^{{-3}}) \\parallel \text{{{cath_sym}}}^+(aq, 1\\text{{ mol}}\\cdot\\text{{dm}}^{{-3}}) \mid \text{{{cath_sym}}}(s)\n"
-        rf"3.\; \text{{{anode_sym}}}(s) + 2\text{{{cath_sym}}}^+(aq) \to \text{{{anode_sym}}}^{{2+}}(aq) + 2\text{{{cath_sym}}}(s)\n"
-        rf"4.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = {_fmt_sa(e0_c)} - ({_fmt_sa(e0_a)}) = {_fmt_sa(ecell)}\text{{ V}}\n"
+        rf"1.\; \text{{Chemical energy is converted into electrical energy.}}" "\n"
+        rf"2.\; \text{{{anode_sym}}}(s) \mid \text{{{anode_sym}}}^{{2+}}(aq, 1\\text{{ mol}}\\cdot\\text{{dm}}^{{-3}}) \\parallel \text{{{cath_sym}}}^+(aq, 1\\text{{ mol}}\\cdot\\text{{dm}}^{{-3}}) \mid \text{{{cath_sym}}}(s)" "\n"
+        rf"3.\; \text{{{anode_sym}}}(s) + 2\text{{{cath_sym}}}^+(aq) \to \text{{{anode_sym}}}^{{2+}}(aq) + 2\text{{{cath_sym}}}(s)" "\n"
+        rf"4.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = {_fmt_sa(e0_c)} - ({_fmt_sa(e0_a)}) = {_fmt_sa(ecell)}\text{{ V}}" "\n"
         rf"5.\; \mathbf{{0{{,}}00\text{{ V}}}} \text{{ (at chemical equilibrium, the rate of forward and reverse reactions are equal and the driving force is zero).}}"
     )
 

@@ -60,7 +60,7 @@ def _gen_tax_bracket_identification(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Locate the range that contains the given salary.",
         tier_2=f"{_fmt_curr(income)} lies between {_fmt_curr(min_i)} and {_fmt_curr(max_i)}.",
-        tier_3=f"Bracket = {correct_ans}.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -96,8 +96,8 @@ def _gen_tax_bracket_1_direct_percentage(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply taxable income by 18% (0,18).",
-        tier_2=f"{_fmt_curr(income)} × 0,18 = {correct_ans}.",
-        tier_3=f"Tax = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(income)} × 0,18 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -140,8 +140,8 @@ def _gen_tax_bracket_2_threshold_excess(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract R 237 100 from income, multiply by 0,26, then add R 42 678.",
-        tier_2=f"Excess = {_fmt_curr(excess)}. Tax = R 42 678 + ({_fmt_curr(excess)} × 0,26).",
-        tier_3=f"Tax = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Excess carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -184,8 +184,8 @@ def _gen_tax_bracket_3_threshold_excess(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract R 370 500 from income, multiply by 0,31, then add R 77 362.",
-        tier_2=f"Excess = {_fmt_curr(excess)}. Tax = R 77 362 + ({_fmt_curr(excess)} × 0,31).",
-        tier_3=f"Tax = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Excess carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -228,8 +228,8 @@ def _gen_tax_bracket_4_threshold_excess(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract R 512 800 from income, multiply by 0,36, then add R 121 475.",
-        tier_2=f"Excess = {_fmt_curr(excess)}. Tax = R 121 475 + ({_fmt_curr(excess)} × 0,36).",
-        tier_3=f"Tax = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Excess carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -266,8 +266,8 @@ def _gen_annual_salary_from_monthly_taxable(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the monthly salary by 12.",
-        tier_2=f"{_fmt_curr(monthly)} × 12 = {correct_ans}.",
-        tier_3=f"Annual income = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(monthly)} × 12 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -318,7 +318,7 @@ def _gen_tax_threshold_exemption_check(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Compare the annual income to R 95 750.",
         tier_2=f"Income is {_fmt_curr(annual_inc)}. Threshold is R 95 750.",
-        tier_3=f"Status: {correct_ans}.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -358,8 +358,8 @@ def _gen_marginal_tax_rate_identification(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1=f"Look up the percentage for Bracket {bracket_idx} in the tax table.",
-        tier_2=f"Bracket {bracket_idx} has a rate of {rate_pct}%.",
-        tier_3=f"Marginal rate = {correct_ans}.",
+        tier_2=f"Read the marginal tax percentage for Bracket {bracket_idx} from the SARS table.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -398,7 +398,7 @@ def _gen_tax_liability_before_rebates(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract R 237 100 from income, multiply by 0,26, then add R 42 678.",
-        tier_2=f"Excess = {_fmt_curr(excess)}. Tax = R 42 678 + ({_fmt_curr(excess)} × 0,26).",
-        tier_3=f"Gross tax = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Excess carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )

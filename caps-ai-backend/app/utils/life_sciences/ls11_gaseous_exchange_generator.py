@@ -1,15 +1,11 @@
-"""Life Sciences Grade 11 Term 3: Gaseous Exchange Topic Generator.
+"""Grade 11 Life Sciences: Gaseous Exchange Question Generator.
 
-Fully grounded in:
-- curriculum_docs_auto/LifeSciences_Gr11/Term 3/01. Gaseous exchange.md
-- curriculum_docs/LifeSciences_Gr11/Term 3/Gaseous_exchange.md
-
-Subskills:
-1. alveolus_gas_exchange_anatomy: Microscopic pulmonary alveolus and capillary diffusion (diagram questions).
-2. exchange_surface_requirements: Fick's Law, surface area, thinness, moisture, transport vascularization.
-3. breathing_ventilation_mechanics: Inhalation vs exhalation, diaphragm, intercostal muscles, pressure changes.
-4. gas_transport_mechanisms: Oxyhemoglobin, carbaminohemoglobin, bicarbonate ions (HCO3-).
-5. homeostatic_co2_control: Medulla oblongata, carotid body chemoreceptors, negative feedback.
+Fully aligned with South African National Curriculum Standards:
+- Grade 11 Term 3 Topic: Gaseous exchange
+- 50 discrete semantic subskills (01-25 in archetypes_01_25.py, 26-50 in archetypes_26_50.py)
+- Vector 2D / Graph diagram specs (inline SVG diagrams with seed variation) and curated plates.
+- Zero LLM calls, 100% deterministic SymPy/Python logic.
+- Complies with 6-Pillar Generator Contract.
 """
 
 from __future__ import annotations
@@ -17,16 +13,69 @@ from __future__ import annotations
 import random
 from typing import Any, Dict, List, Optional
 
-from app.utils.life_sciences.organ_diagram_builders import build_alveolus_question
+from app.utils.life_sciences.ls11_gaseous_exchange_archetypes_01_25 import BUILDERS_01_25
+from app.utils.life_sciences.ls11_gaseous_exchange_archetypes_26_50 import BUILDERS_26_50
+
+BUILDERS: Dict[str, Any] = {**BUILDERS_01_25, **BUILDERS_26_50}
+
+SUBSKILLS: List[str] = list(BUILDERS.keys())
+ORDERED_SUBSKILLS: List[str] = list(BUILDERS.keys())
+AVAILABLE_SUBSKILLS: List[str] = list(BUILDERS.keys())
+ARCHETYPES: List[str] = list(BUILDERS.keys())
+
+LEGACY_ALIASES: Dict[str, str] = {
+    # Legacy 5 subskills
+    "alveolus_gas_exchange_anatomy": "16_alveolus_microscopic_anatomy_curated_plate_identification",
+    "exchange_surface_requirements": "02_requirements_efficient_gas_exchange_surface_ficks_law",
+    "breathing_ventilation_mechanics": "19_inhalation_mechanics_diaphragm_flattening_intercostal_contraction",
+    "gas_transport_mechanisms": "27_oxygen_transport_in_blood_oxyhaemoglobin_reversible_binding",
+    "homeostatic_co2_control": "32_homeostatic_control_of_breathing_chemoreceptors_medulla_oblongata",
+    # Additional common aliases
+    "alveolus": "16_alveolus_microscopic_anatomy_curated_plate_identification",
+    "alveolus_anatomy": "16_alveolus_microscopic_anatomy_curated_plate_identification",
+    "alveolus_gas_exchange": "16_alveolus_microscopic_anatomy_curated_plate_identification",
+    "ventilation": "19_inhalation_mechanics_diaphragm_flattening_intercostal_contraction",
+    "ventilation_mechanics": "19_inhalation_mechanics_diaphragm_flattening_intercostal_contraction",
+    "bell_jar": "22_bell_jar_breathing_model_mechanics_and_structural_analogues",
+    "bell_jar_model": "22_bell_jar_breathing_model_mechanics_and_structural_analogues",
+    "limewater": "25_two_flask_limewater_apparatus_investigation_co2_enrichment",
+    "limewater_test": "25_two_flask_limewater_apparatus_investigation_co2_enrichment",
+    "gas_transport": "27_oxygen_transport_in_blood_oxyhaemoglobin_reversible_binding",
+    "oxygen_transport": "27_oxygen_transport_in_blood_oxyhaemoglobin_reversible_binding",
+    "carbon_dioxide_transport": "29_carbon_dioxide_transport_bicarbonate_ions_carbonic_anhydrase",
+    "homeostasis": "32_homeostatic_control_of_breathing_chemoreceptors_medulla_oblongata",
+    "breathing_homeostasis": "32_homeostatic_control_of_breathing_chemoreceptors_medulla_oblongata",
+    "spirometry": "38_spirometer_trace_analysis_tidal_volume_vital_capacity",
+    "lung_volumes": "38_spirometer_trace_analysis_tidal_volume_vital_capacity",
+    "emphysema": "41_emphysema_pathology_alveolar_septa_destruction_surface_area_loss",
+}
 
 
-SUBSKILLS = [
-    "alveolus_gas_exchange_anatomy",
-    "exchange_surface_requirements",
-    "breathing_ventilation_mechanics",
-    "gas_transport_mechanisms",
-    "homeostatic_co2_control",
-]
+def _resolve_subskill(subskill: Optional[str], seed: int) -> str:
+    if not subskill or subskill in ("mixed", "auto", "compound", "all"):
+        return ORDERED_SUBSKILLS[seed % len(ORDERED_SUBSKILLS)]
+
+    if subskill in BUILDERS:
+        return subskill
+
+    if subskill in LEGACY_ALIASES:
+        return LEGACY_ALIASES[subskill]
+
+    s_clean = subskill.strip().lower()
+    for k in ORDERED_SUBSKILLS:
+        if s_clean == k.lower():
+            return k
+    for k in ORDERED_SUBSKILLS:
+        if s_clean in k.lower():
+            return k
+
+    # Numerical matching (e.g. "1" or "01")
+    if s_clean.isdigit():
+        num = int(s_clean)
+        if 1 <= num <= len(ORDERED_SUBSKILLS):
+            return ORDERED_SUBSKILLS[num - 1]
+
+    return ORDERED_SUBSKILLS[seed % len(ORDERED_SUBSKILLS)]
 
 
 def generate(
@@ -36,189 +85,62 @@ def generate(
     seed: Optional[int] = None,
     **kwargs: Any,
 ) -> Dict[str, Any]:
+    """Central entry point complying with the 6-pillar contract."""
     r = random.Random(seed)
     actual_seed = seed if seed is not None else r.randint(1, 1_000_000_000)
 
-    if subskill in ("mixed", "auto", "", None):
-        chosen_subskill = SUBSKILLS[actual_seed % len(SUBSKILLS)]
-    else:
-        chosen_subskill = subskill
+    chosen_subskill = _resolve_subskill(subskill, actual_seed)
+    builder_fn = BUILDERS[chosen_subskill]
 
-    if chosen_subskill in ("alveolus_gas_exchange_anatomy", "alveolus_gas_exchange", "diagram", "alveolus", "anatomy"):
-        return build_alveolus_question(actual_seed, grade=11, mode=mode, subskill=chosen_subskill)
+    question = builder_fn(actual_seed, mode=mode)
+    question["difficulty"] = difficulty
+    return question
 
-    subskills_pool = [
-        "exchange_surface_requirements",
-        "breathing_ventilation_mechanics",
-        "gas_transport_mechanisms",
-        "homeostatic_co2_control",
+
+def generate_batch(
+    count: int = 10,
+    subskill: str = "mixed",
+    difficulty: str = "medium",
+    mode: str = "compound",
+    seed: Optional[int] = None,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    r = random.Random(seed)
+    base_seed = seed if seed is not None else r.randint(1, 1_000_000_000)
+    return [
+        generate(subskill=subskill, difficulty=difficulty, mode=mode, seed=base_seed + i, **kwargs)
+        for i in range(count)
     ]
-    if chosen_subskill not in subskills_pool:
-        chosen_subskill = subskills_pool[actual_seed % len(subskills_pool)]
 
-    if chosen_subskill == "exchange_surface_requirements":
-        scenarios = [
-            (
-                "According to Fick's Law of Diffusion, which combination of structural adaptations maximizes the rate of gaseous exchange across human alveoli?",
-                "Large total surface area, single-cell thin diffusion barrier, moist lining, and extensive capillary perfusion",
-                [
-                    "Thick keratinized stratified epithelium, dry surface, and sparse capillary loops",
-                    "Narrow surface area, thick cartilage rings, and high hydrostatic blood pressure",
-                    "Ciliated columnar cells, dry mucous plugs, and muscular sphincters",
-                ],
-                "Efficient gas exchange surfaces require a large surface area (millions of alveoli), extremely thin barrier (squamous cells), moisture to dissolve gases, and high concentration gradients maintained by blood flow.",
-            ),
-            (
-                "Why must the internal surface of the alveoli be lined with a microscopic film of **pulmonary surfactant** (phospholipids)?",
-                "It reduces surface tension in alveolar fluid, preventing alveoli from collapsing during exhalation",
-                [
-                    "It oxidizes carbon dioxide into solid carbonate crystals",
-                    "It acts as a digestive enzyme hydrolyzing airborne pathogens",
-                    "It actively pumps oxygen against its partial pressure gradient",
-                ],
-                "Pulmonary surfactant synthesized by Type II alveolar cells lowers surface tension to prevent alveolar atelectasis (collapse) during expiration.",
-            ),
-        ]
-        q = r.choice(scenarios)
-        return _format_mcq(
-            actual_seed,
-            "ls11_gas_exchange_requirements",
-            q[0],
-            q[1],
-            q[2],
-            q[3],
-            "surfactant_function_misconception",
-        )
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
 
-    elif chosen_subskill == "breathing_ventilation_mechanics":
-        scenarios = [
-            (
-                "During active **inhalation (inspiration)** in humans, what sequence of muscular actions and pressure changes occurs?",
-                "Diaphragm contracts and flattens; external intercostal muscles contract lifting ribs up and out; thoracic volume increases; intrathoracic pressure drops below atmospheric pressure, drawing air in",
-                [
-                    "Diaphragm relaxes into dome shape; internal intercostals contract; thoracic volume decreases; pressure rises, forcing air out",
-                    "Abdominal muscles contract; ribs move down and in; thoracic pressure equalizes with blood pressure",
-                    "Lungs actively expand via intrinsic muscular fibers; diaphragm remains completely static",
-                ],
-                "Inhalation is an active process: muscular contraction increases thoracic volume, which reduces internal air pressure below atmospheric pressure, causing air to rush in (Boyle's law).",
-            ),
-            (
-                "During quiet, resting **exhalation (expiration)**, why is the process considered primarily **passive**?",
-                "The diaphragm and external intercostal muscles relax, allowing the elastic recoil of the lungs and thoracic cage to compress air out",
-                [
-                    "Active ATP hydrolysis is required to compress the pleural cavity",
-                    "Smooth muscles lining bronchioles contract violently to eject air",
-                    "Atmospheric air pressure actively forces its way down the trachea",
-                ],
-                "Quiet expiration requires no active muscular contraction; elastic recoil of stretched alveolar tissues naturally decreases thoracic volume, elevating pressure.",
-            ),
-        ]
-        q = r.choice(scenarios)
-        return _format_mcq(
-            actual_seed,
-            "ls11_gas_exchange_ventilation",
-            q[0],
-            q[1],
-            q[2],
-            q[3],
-            "inhalation_exhalation_pressure_inversion",
-        )
-
-    elif chosen_subskill == "gas_transport_mechanisms":
-        scenarios = [
-            (
-                "In what primary form is the majority (~70%) of **carbon dioxide** transported in human blood from respiring tissues to the lungs?",
-                "As soluble bicarbonate ions (HCO3-) dissolved in blood plasma",
-                [
-                    "As gaseous bubbles of CO2 dissolved under pressure in arterial blood",
-                    "Bound irreversibly to the heme iron of hemoglobin as carboxyhemoglobin",
-                    "As solid urea granules inside white blood cells",
-                ],
-                "CO2 enters RBCs, where carbonic anhydrase catalyzes its conversion into carbonic acid, which dissociates into H+ and bicarbonate ions (HCO3-) that diffuse into plasma via the chloride shift.",
-            ),
-            (
-                "How is **oxygen** transported in human blood from alveolar capillary beds to systemic tissue cells?",
-                "~98,5% reversibly bound to the iron (Fe2+) atoms in hemoglobin molecules as oxyhemoglobin (HbO8)",
-                [
-                    "~98,5% dissolved as free gas bubbles directly in blood plasma",
-                    "Bound to albumin proteins in the lymphatic fluid",
-                    "Chemically converted into water by catalase enzymes in platelets",
-                ],
-                "Oxygen has very low solubility in water; almost all oxygen is transported bound to the four iron-containing heme groups of each hemoglobin molecule.",
-            ),
-        ]
-        q = r.choice(scenarios)
-        return _format_mcq(
-            actual_seed,
-            "ls11_gas_exchange_transport",
-            q[0],
-            q[1],
-            q[2],
-            q[3],
-            "co2_bicarbonate_vs_carbaminohemoglobin_confusion",
-        )
-
-    else:  # homeostatic_co2_control
-        scenarios = [
-            (
-                "During intense exercise, cellular respiration in muscle cells produces large quantities of CO2. How does the body sense and correct this hypercapnia?",
-                "Elevated blood CO2 lowers blood pH; chemoreceptors in the carotid artery and aorta send nerve impulses to the medulla oblongata, which stimulates faster, deeper breathing to exhale CO2",
-                [
-                    "Elevated CO2 stimulates the pancreas to secrete glucagon, neutralizing blood acid",
-                    "Stretch receptors in the bronchioles immediately shut off blood flow to muscles",
-                    "The kidneys instantly excrete gaseous CO2 directly into the urinary bladder",
-                ],
-                "Carbon dioxide is the primary chemical driver of breathing rate; decreased pH (acidosis) is detected by central and peripheral chemoreceptors, triggering medullary respiratory acceleration.",
-            ),
-            (
-                "What dangerous physiological condition occurs if high blood CO2 levels cause blood pH to drop significantly below the normal homeostatic range (7,35 - 7,45)?",
-                "Acidosis, which risks denaturing vital metabolic enzymes and impairing neural transmission",
-                [
-                    "Alkalosis, which causes excess glycogen crystallization in liver cells",
-                    "Hypothermia, due to rapid cooling of pulmonary capillaries",
-                    "Anemia, caused by spontaneous rupture of erythrocyte membranes",
-                ],
-                "Respiratory acidosis occurs when inadequate ventilation causes CO2 accumulation, forming excess carbonic acid (H2CO3) and lowering systemic blood pH.",
-            ),
-        ]
-        q = r.choice(scenarios)
-        return _format_mcq(
-            actual_seed,
-            "ls11_gas_exchange_co2_homeostasis",
-            q[0],
-            q[1],
-            q[2],
-            q[3],
-            "co2_primary_breathing_driver_misconception",
-        )
-
-
-def _format_mcq(
-    seed: int,
-    lo_id: str,
-    prompt: str,
-    correct: str,
-    distractors: List[str],
-    explanation: str,
-    misconception: str,
-) -> Dict[str, Any]:
-    options = [correct] + distractors
-    random.Random(seed).shuffle(options)
-    return {
-        "id": f"{lo_id}_{seed}",
-        "term": 3,
-        "caps_weight_percent": 14,
-        "suggested_duration_mins": 3,
-        "learning_objective_id": lo_id,
-        "misconception_tags": [misconception],
-        "question_type": "mcq",
-        "prompt": prompt,
-        "options": options,
-        "correct_answer": correct,
-        "hints": [
-            "Consider the physiological principles governing human Gaseous Exchange and ventilation.",
-            f"Key concept: {explanation[:80]}...",
-            f"The correct biological answer is: {correct}.",
-        ],
-        "worked_solution": f"Correct Answer: {correct}. Explanation: {explanation}",
-    }
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)

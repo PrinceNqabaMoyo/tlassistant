@@ -31,7 +31,7 @@ def _fmt(val: float | int, decimals: int = 2) -> str:
     if abs(rounded - round(rounded)) < 1e-9:
         return str(int(round(rounded)))
     s = f"{rounded:.{decimals}f}".rstrip("0").rstrip(".")
-    return s.replace(".", "{{,}}")
+    return s.replace(".", "{,}")
 
 
 def _fmt_plain(val: float | int, decimals: int = 2) -> str:
@@ -307,7 +307,7 @@ def _build_29_ohmic_resistor_gradient_calculation(r: random.Random, difficulty: 
             {"id": "mp5", "desc": "Reciprocal 1/R for I vs V graph", "marks": 1, "editable": True},
         ],
         {
-            "tier_1": "On a $V\\text{{ vs }}I$ graph, $\\text{{slope}} = \\frac{{\\Delta V}}{{\\Delta I}} = R$.",
+            "tier_1": "On a $V\\text{ vs }I$ graph, $\\text{slope} = \\frac{\\Delta V}{\\Delta I} = R$.",
             "tier_2": f"$\\Delta V = {_fmt(v2)} - {_fmt(v1)}$; $\\Delta I = {_fmt(i2)} - {_fmt(i1)}$.",
             "tier_3": f"Slope = {_fmt(r_val)}; $R = {_fmt(r_val)}\\ \\Omega$.",
         },
@@ -400,8 +400,8 @@ def _build_31_series_equivalent_resistance_two_resistors(r: random.Random, diffi
         ],
         {
             "tier_1": "In series, simply add the resistances: $R_s = R_1 + R_2$.",
-            "tier_2": f"Add {r1} + {r2}.",
-            "tier_3": f"Rs = {rs} Ohm.",
+            "tier_2": f"Add the two series resistances: R_s = {r1} + {r2}.",
+            "tier_3": "Sum both resistor values and express the total series resistance in Ohms.",
         },
         weight=10, duration=3,
     )
@@ -699,8 +699,8 @@ def _build_37_parallel_equivalent_resistance_two_identical(r: random.Random, dif
         ],
         {
             "tier_1": "For two identical resistors in parallel, simply divide by 2: $R_p = \\frac{R}{2}$.",
-            "tier_2": f"Rp = {r_val} / 2.",
-            "tier_3": f"Rp = {_fmt(rp)} Ohm. Parallel branches add pathways.",
+            "tier_2": f"Divide the single resistor value {r_val} Ohm by 2 for two identical parallel branches.",
+            "tier_3": "Compute R / 2 and state the equivalent parallel resistance in Ohms.",
         },
         weight=12, duration=4,
     )
@@ -965,7 +965,7 @@ def _build_42_parallel_current_divider_calculation(r: random.Random, difficulty:
             {"id": "mp4", "desc": f"Current ratio I1 : I2 = {ratio_str}", "marks": 1, "editable": True},
         ],
         {
-            "tier_1": "Each branch gets the full {v_batt} V! $I_1 = V / R_1$ and $I_2 = V / R_2$.",
+            "tier_1": f"Each branch gets the full {v_batt} V! $I_1 = V / R_1$ and $I_2 = V / R_2$.",
             "tier_2": f"I1 = {v_batt} / {r1}; I2 = {v_batt} / {r2}.",
             "tier_3": f"I1 = {_fmt(i1)} A, I2 = {_fmt(i2)} A, I_tot = {_fmt(i_tot)} A.",
         },
@@ -1235,7 +1235,7 @@ def _build_47_ammeter_incorrectly_in_parallel_or_voltmeter_in_series(r: random.R
     )
     sol = (
         f"1. Connection rule: **{'Ammeters must always be connected in series' if is_ammeter_par else 'Voltmeters must always be connected in parallel'}** [1M].\n"
-        f"2. Physical consequence: **{'A short circuit occurs across the resistor. A dangerous current surge flows through the ammeter, likely blowing the internal fuse or destroying the meter coil' if is_ammeter_par else 'The high resistance of the voltmeter virtually halts all charge flow. Circuit current drops to zero ($I \\approx 0\\text{{ A}}$), so the resistor receives no current, while the voltmeter reads the entire battery EMF'}** [1M].\n"
+        f"2. Physical consequence: **{'A short circuit occurs across the resistor. A dangerous current surge flows through the ammeter, likely blowing the internal fuse or destroying the meter coil' if is_ammeter_par else 'The high resistance of the voltmeter virtually halts all charge flow. Circuit current drops to zero ($I \\approx 0\\text{ A}$), so the resistor receives no current, while the voltmeter reads the entire battery EMF'}** [1M].\n"
         f"3. Resistance explanation: {'An ammeter has extremely low internal resistance ($R_a \\approx 0\\ \\Omega$). When placed in parallel, it bypasses the load entirely.' if is_ammeter_par else 'A voltmeter has extremely high internal resistance ($R_v \\approx 10^6\\ \\Omega$). When placed in series, its enormous resistance dominates the loop, reducing current to microamperes.'} [2M]."
     )
     return _make_q(

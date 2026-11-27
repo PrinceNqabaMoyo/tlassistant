@@ -399,7 +399,7 @@ def _build_classification_support(rows: List[List[str]], correct_map: Dict[str, 
 
         cell_hints[cell_key] = f"Ask whether {item} is a zero-rated basic item, an exempt service, or an ordinary taxable supply."
         cell_teaching_map[cell_key] = {
-            "what_to_enter": f"Select '{label}'.",
+            "what_to_enter": "Use 15/115 to extract VAT from a VAT-inclusive amount and 15/100 to add VAT to a VAT-exclusive amount.",
             "where_to_look": where_to_look,
             "method_or_formula": "Classify the item by VAT category: zero-rated, exempt, or taxable at the standard rate.",
             "record_link": record_link,
@@ -430,7 +430,7 @@ def _build_flow_table_support(
         label = str(teaching.get("label") or code or "Correct category").strip()
         cell_hints[cell_key] = f"Decide whether '{item}' gives rise to input VAT, output VAT, or no VAT claim/charge."
         cell_teaching_map[cell_key] = {
-            "what_to_enter": f"Select '{label}'.",
+            "what_to_enter": "Use 15/115 to extract VAT from a VAT-inclusive amount and 15/100 to add VAT to a VAT-exclusive amount.",
             "where_to_look": str(teaching.get("where_to_look") or "Use the transaction wording to decide whether the business bought or sold taxable goods/services.").strip(),
             "method_or_formula": str(teaching.get("method_or_formula") or "Purchases usually create input VAT; sales usually create output VAT; non-VAT items have no VAT claim/charge.").strip(),
             "record_link": str(teaching.get("record_link") or "Only taxable purchases and taxable sales affect VAT input/output. Non-VAT items like salaries do not create VAT.").strip(),
@@ -1062,7 +1062,7 @@ def _gen_classification(r: random.Random) -> List[Dict[str, Any]]:
         rows=rows,
         word_bank=word_bank_items,
         correct_map=correct_map,
-        guidelines=["Select the correct VAT classification for each item."],
+        guidelines=["Use 15/115 to extract VAT from a VAT-inclusive amount and 15/100 to add VAT to a VAT-exclusive amount."],
         cell_hints=classification_support["cell_hints"],
         cell_teaching_map=classification_support["cell_teaching_map"],
         derivation_map=classification_support["derivation_map"],

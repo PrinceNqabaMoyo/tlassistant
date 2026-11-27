@@ -486,8 +486,8 @@ def arch_12_three_states_state_identification_temp(rng: random.Random) -> Dict[s
         "misconception_tags": ["phase_changes_temperature_ranges"],
         "hints": {
             "tier_1": f"Solid below mp ({mp} °C), liquid between mp and bp, gas above bp ({bp} °C).",
-            "tier_2": f"Where does {chosen_t} °C fall relative to {mp} °C and {bp} °C?",
-            "tier_3": f"It is a {correct_state}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for three states state identification temp and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for three states state identification temp, checking units, signs, and Properties Of Materials conventions.'
         }
     }
 

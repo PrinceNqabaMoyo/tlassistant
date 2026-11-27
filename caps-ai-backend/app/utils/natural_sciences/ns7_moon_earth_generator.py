@@ -121,6 +121,26 @@ ARCHETYPE_BUILDERS: Dict[str, Callable[[random.Random], Dict[str, Any]]] = {
 SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
 
 
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def generate(
     subskill: Optional[str] = None,
     count: int = 1,
@@ -157,3 +177,33 @@ def generate_question(
 ) -> Dict[str, Any]:
     """Single question generation entry point."""
     return generate(subskill=subskill, count=1, seed=seed, **kwargs)[0]
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['04_moon_distance_and_elliptical_orbit', '08_lunar_phases_cause_geometry', '11_lunar_phase_first_quarter', '12_lunar_phase_waxing_gibbous', '13_lunar_phase_full_moon', '14_lunar_phase_waning_gibbous', '15_lunar_phase_third_quarter', '16_lunar_phase_waning_crescent', '17_lunar_phase_full_cycle_sequence', '18_lunar_illumination_reflected_sunlight', '20_solar_eclipse_alignment_order', '23_total_vs_partial_solar_eclipse_zones', '26_lunar_eclipse_alignment_order', '28_lunar_eclipse_red_blood_moon_refraction', '29_lunar_eclipse_night_hemisphere_visibility', '31_gravity_definition_non_contact_attraction', '32_gravity_factors_mass_and_distance', '33_gravity_keeps_moon_in_orbit', '35_weight_concept_gravitational_force_newtons', '38_weight_comparison_earth_vs_moon_ratio', '39_bathroom_scale_vs_beam_balance_physics', '40_astronaut_motion_reduced_gravity', '41_ocean_tides_gravitational_pull_cause', '43_tidal_cycle_period_24_hours_50_minutes', '45_spring_tides_maximum_tidal_range', '47_neap_tides_minimum_tidal_range'])
+_AUTO1_DOMAIN = 'Natural Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

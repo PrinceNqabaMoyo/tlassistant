@@ -55,7 +55,7 @@ def _gen_subskill_45(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Equate the two expressions: (Rate A × k) = Fixed Fee + (Rate B × k).",
         tier_2=f"The difference in per-kWh rate is {_fmt_curr(rate_diff)}. Divide the fixed charge of {_fmt_curr(fixed_postpaid)} by {_fmt_curr(rate_diff)}.",
-        tier_3=f"{_fmt_curr(fixed_postpaid)} ÷ {_fmt_curr(rate_diff)} = {_fmt(kwh_equal)} kWh.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -100,7 +100,7 @@ def _gen_subskill_46(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Find the distance where Daily Fee + (Low Rate × km) = High Rate × km.",
         tier_2=f"The difference in per-km rate is {_fmt_curr(diff_km)}. Divide the flat fee of {_fmt_curr(fixed_daily)} by {_fmt_curr(diff_km)}.",
-        tier_3=f"{_fmt_curr(fixed_daily)} ÷ {_fmt_curr(diff_km)} = {_fmt(km_equal)} km.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -146,8 +146,8 @@ def _gen_subskill_47(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find the break-even minutes first, then determine when the contract with lower per-minute rate becomes more economical.",
-        tier_2=f"The break-even point is {_fmt_curr(sub_fee)} ÷ {_fmt_curr(diff_rate)} = {_fmt(minutes_equal)} minutes.",
-        tier_3=f"For calls exceeding {_fmt(minutes_equal)} minutes, Plan Alpha is cheaper: {correct_ans}.",
+        tier_2=f"Evaluate The break-even point is {_fmt_curr(sub_fee)} ÷ {_fmt_curr(diff_rate)} carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -210,7 +210,7 @@ def _gen_subskill_48(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Determine the head start distance, divide by the difference in speeds, and multiply by the faster driver's speed.",
         tier_2=f"Lead distance is {_fmt(lead_distance)} km. The speed difference is {_fmt(diff_speed)} km/h, taking {_fmt(t_catch)} hours to close.",
-        tier_3=f"Catch-up occurs after {_fmt(t_catch)} hours at {_fmt(speed_b)} × {_fmt(t_catch)} = {_fmt(dist_catch)} km.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -257,8 +257,8 @@ def _gen_subskill_49(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find the break-even number of visits, then add 1 to determine when the membership option becomes strictly cheaper.",
-        tier_2=f"Break-even visits = {_fmt_curr(monthly_fee)} ÷ {_fmt_curr(diff_visit)} = {_fmt(visits_equal)} visits.",
-        tier_3=f"At {_fmt(visits_equal)} visits costs are equal; at {_fmt(min_visits)} visits or more Option 1 is cheaper.",
+        tier_2=f"Evaluate Evaluate Break-even visits carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -301,8 +301,8 @@ def _gen_subskill_50(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Set up Fixed Cost + (Variable Cost × d) = Courier Rate × d.",
-        tier_2=f"Difference per delivery is {_fmt_curr(courier_flat)} - {_fmt_curr(inhouse_var)} = {_fmt_curr(diff_cost)}. Divide {_fmt_curr(fixed_inhouse)} by {_fmt_curr(diff_cost)}.",
-        tier_3=f"{_fmt_curr(fixed_inhouse)} ÷ {_fmt_curr(diff_cost)} = {_fmt(deliveries_equal)} deliveries.",
+        tier_2=f"Evaluate Difference per delivery is {_fmt_curr(courier_flat)} - {_fmt_curr(inhouse_var)} carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )
 
@@ -370,8 +370,8 @@ def _gen_subskill_51(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The cheaper provider is represented by the line that lies lower (closer to the horizontal axis) at that usage level.",
-        tier_2=f"Find x = {_fmt(test_higher)} on the horizontal axis and see which line has a lower y-value.",
-        tier_3=f"At {_fmt(test_higher)} units, Provider A (blue line) is below Provider B, so Provider A is cheaper.",
+        tier_2=f"Evaluate Find x carefully and check the units.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -440,6 +440,6 @@ def _gen_subskill_52(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Calculate the full 12-month total for both options and compare the sums.",
         tier_2=f"Option A total is {_fmt_curr(total_a)}; Option B total is {_fmt_curr(total_b)}.",
-        tier_3=f"{cheaper} is cheaper by {_fmt_curr(diff)}: {correct_ans}.",
+        tier_3="Identify the fixed cost, rate of change, or break-even intersection on the graph or table.",
         r=r,
     )

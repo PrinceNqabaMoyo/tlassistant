@@ -258,8 +258,8 @@ def build_28_exponential_domain_and_range(r: random.Random) -> Dict[str, Any]:
     prompt = f"Write down the domain and the range of the exponential function ${eq_latex}$."
     ans_latex = rf"\text{{Domain: }} x \in \mathbb{{R}}, \; \text{{Range: }} {range_str}"
     sample = (
-        rf"\text{{Domain: }} x \in \mathbb{{R}}\\"
-        rf"\text{{Since }}{b}^x > 0 \text{{ for all }} x:\\"
+        rf"\text{{Domain: }} x \in \mathbb{{R}}\\" "\n"
+        rf"\text{{Since }}{b}^x > 0 \text{{ for all }} x:\\" "\n"
         rf"\text{{Range: }} {range_str}"
     )
 
@@ -784,10 +784,10 @@ def build_38_trig_graph_range_sine_cosine(r: random.Random) -> Dict[str, Any]:
     prompt = f"Determine the range of the trigonometric function ${eq_latex}$."
     ans_latex = rf"y \in [{min_val}; {max_val}]"
     sample = (
-        rf"\text{{Since }} -1 \le \sin x \le 1:\\"
-        rf"-{a} \le {a}\sin x \le {a}\\"
-        rf"-{a} {q_str} \le {a}\sin x {q_str} \le {a} {q_str}\\"
-        rf"{min_val} \le y \le {max_val}\\"
+        rf"\text{{Since }} -1 \le \sin x \le 1:\\" "\n"
+        rf"-{a} \le {a}\sin x \le {a}\\" "\n"
+        rf"-{a} {q_str} \le {a}\sin x {q_str} \le {a} {q_str}\\" "\n"
+        rf"{min_val} \le y \le {max_val}\\" "\n"
         rf"\therefore \text{{Range: }} y \in [{min_val}; {max_val}]"
     )
 
@@ -1003,7 +1003,7 @@ def build_42_trig_graph_phase_shift_horizontal(r: random.Random) -> Dict[str, An
     )
     ans_latex = rf"\text{{Shifted }} {p_deg}^\circ \text{{ to the {dir_str}}}"
     sample = (
-        rf"\text{{The argument }} (x {sign} {p_deg}^\circ) \text{{ indicates a horizontal phase shift of }}\\"
+        rf"\text{{The argument }} (x {sign} {p_deg}^\circ) \text{{ indicates a horizontal phase shift of }}\\" "\n"
         rf"{p_deg}^\circ \text{{ to the {dir_str}.}}"
     )
 

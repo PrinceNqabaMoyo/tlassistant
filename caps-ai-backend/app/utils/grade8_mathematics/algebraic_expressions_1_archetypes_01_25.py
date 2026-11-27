@@ -31,6 +31,10 @@ def arch_01_translating_word_phrase_sum_product_to_expression(rng: random.Random
             f"Multiply by {a}: {a}x [1 mark]",
             f"Add {b}: + {b} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply by {a}: {a}x [1 mark]",
+            f"Add {b}: + {b} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{a}x + {b}"}",
         "hints": [
             f"Let the unknown number be $x$.",
             f"Multiplying $x$ by {a} is written as {a}x.",
@@ -60,6 +64,10 @@ def arch_02_translating_word_phrase_difference_quotient_to_expression(rng: rando
             f"Quotient of $x$ and {a}: x/{a} [1 mark]",
             f"{b} less than quotient: - {b} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Quotient of $x$ and {a}: x/{a} [1 mark]",
+            f"{b} less than quotient: - {b} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"\\frac{{x}}{{{a}}} - {b}"}",
         "hints": [
             f"The quotient of a number $x$ and {a} is $\\frac{{x}}{{{a}}}$.",
             f"'{b} less than' means subtracting {b} from the quotient.",
@@ -102,6 +110,10 @@ def arch_03_translating_flow_diagram_to_expression(rng: random.Random) -> Dict[s
             f"First operation {a}x [1 mark]",
             f"Second operation + {b} yielding y = {a}x + {b} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"First operation {a}x [1 mark]",
+            f"Second operation + {b} yielding y = {a}x + {b} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"y = {a}x + {b}"}",
         "hints": [
             f"Follow the arrows from left to right.",
             f"After Step 1, the intermediate value is {a}x.",
@@ -137,6 +149,9 @@ def arch_04_identifying_number_of_terms_in_expression(rng: random.Random) -> Dic
         "marking_schema": [
             f"Correctly identify {n} terms separated by + or - signs [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Correctly identify {n} terms separated by + or - signs [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(n)}",
         "hints": [
             "Terms are separated by addition (+) and subtraction (-) signs.",
             "Count each distinct block separated by a plus or minus.",
@@ -169,6 +184,9 @@ def arch_05_classifying_monomial_binomial_trinomial_polynomial(rng: random.Rando
         "marking_schema": [
             f"Classify correctly as {correct_type} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Classify correctly as {correct_type} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{correct_type}",
         "hints": [
             "Monomial = 1 term, Binomial = 2 terms, Trinomial = 3 terms.",
             "Count the number of terms separated by + and - signs.",
@@ -202,6 +220,9 @@ def arch_06_identifying_variable_and_constant_term(rng: random.Random) -> Dict[s
         "marking_schema": [
             f"Identify constant term with correct sign: {const_val} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify constant term with correct sign: {const_val} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(const_val)}",
         "hints": [
             "A constant term does not contain any variables.",
             "Always include the sign in front of the constant.",
@@ -238,6 +259,9 @@ def arch_07_identifying_coefficient_of_linear_term(rng: random.Random) -> Dict[s
         "marking_schema": [
             f"Identify coefficient of $x$ with sign: {c_x} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify coefficient of $x$ with sign: {c_x} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c_x)}",
         "hints": [
             "The coefficient is the numerical factor multiplying the variable $x$.",
             "Remember to include the negative sign if there is a minus in front.",
@@ -270,6 +294,9 @@ def arch_08_identifying_coefficient_of_squared_term(rng: random.Random) -> Dict[
         "marking_schema": [
             f"Identify coefficient of $x^2$: {c_sq} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify coefficient of $x^2$: {c_sq} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c_sq)}",
         "hints": [
             "Look at the term containing $x^2$.",
             "If the term is just $-x^2$, the coefficient is $-1$.",
@@ -306,6 +333,9 @@ def arch_09_determining_degree_of_univariate_polynomial(rng: random.Random) -> D
         "marking_schema": [
             f"Identify highest exponent of variable as degree {deg} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify highest exponent of variable as degree {deg} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(deg)}",
         "hints": [
             "The degree of a polynomial is the highest exponent of the variable in the expression.",
             "Look for the term with the largest power of $x$.",
@@ -344,6 +374,9 @@ def arch_10_identifying_like_terms_from_list(rng: random.Random) -> Dict[str, An
         "marking_schema": [
             f"Identify pair of like terms: {term1} and {term2} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify pair of like terms: {term1} and {term2} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{term1} and {term2}"}",
         "hints": [
             "Like terms must have identical variables raised to the exact same exponents.",
             f"Look for the two terms that both have ${v}^2$.",
@@ -373,6 +406,10 @@ def arch_11_distinguishing_like_from_unlike_terms_powers(rng: random.Random) -> 
             "State that exponents/powers are different (2 vs 3) [1 mark]",
             "Explain that like terms require both identical variables and identical powers [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "State that exponents/powers are different (2 vs 3) [1 mark]",
+            "Explain that like terms require both identical variables and identical powers [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"They are unlike terms because although they share the same variable (x), they have different exponents (powers 2 and 3)."}",
         "hints": [
             "Look at the exponent on $x$ in each term.",
             "Can you add apples to oranges, or $x^2$ to $x^3$?",
@@ -401,6 +438,10 @@ def arch_12_distinguishing_like_from_unlike_terms_variables(rng: random.Random) 
             "Point out that the exponent of $a$ differs ($a^1$ vs $a^2$) [1 mark]",
             "Conclude that terms are unlike [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Point out that the exponent of $a$ differs ($a^1$ vs $a^2$) [1 mark]",
+            "Conclude that terms are unlike [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"In the term a^2b, the variable a is raised to the power of 2, whereas in ab, the variable a is raised to the power of 1. Therefore, their variable factors are not identical."}",
         "hints": [
             "Compare the exponent of $a$ in $ab$ ($a^1$) with the exponent of $a$ in $a^2b$ ($a^2$).",
             "Since the powers on variable $a$ are not equal, they are unlike terms.",
@@ -431,10 +472,14 @@ def arch_13_combining_linear_like_terms_positive_coefficients(rng: random.Random
             f"Add coefficients: {c1} + {c2} + {c3} = {tot} [1 mark]",
             f"Correct simplified term: {tot}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add coefficients: {c1} + {c2} + {c3} = {tot} [1 mark]",
+            f"Correct simplified term: {tot}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot}x"}",
         "hints": [
             "Since all terms have the exact same variable $x$, add their coefficients together.",
-            f"{c1} + {c2} + {c3} = {tot}.",
-            f"Result = {tot}x.",
+            'Recall the governing rule, relationship, or classification for combining linear like terms positive coefficients and write out the setup step.',
+            'Execute the full calculation or structured reasoning for combining linear like terms positive coefficients, checking units, signs, and Algebraic Expressions 1 conventions.',
         ],
         "misconception_tags": ["variable_power_addition_error"],
         "diagram_spec": None,
@@ -463,6 +508,10 @@ def arch_14_combining_linear_like_terms_with_negatives(rng: random.Random) -> Di
             f"Perform integer operations: {c1} - {c2} + {c3} - {c4} = {tot} [1 mark]",
             f"Final answer: {tot}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Perform integer operations: {c1} - {c2} + {c3} - {c4} = {tot} [1 mark]",
+            f"Final answer: {tot}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot}x"}",
         "hints": [
             f"Group positive terms: ({c1} + {c3})x = {c1 + c3}x.",
             f"Group negative terms: (-{c2} - {c4})x = -{c2 + c4}x.",
@@ -499,6 +548,10 @@ def arch_15_combining_quadratic_and_linear_like_terms(rng: random.Random) -> Dic
             f"Combine $x^2$ terms: {a1} + {a2} = {tot_sq}x^2 [1 mark]",
             f"Combine $x$ terms: {b1} - {b2} = {tot_lin}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Combine $x^2$ terms: {a1} + {a2} = {tot_sq}x^2 [1 mark]",
+            f"Combine $x$ terms: {b1} - {b2} = {tot_lin}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot_sq}x^2 {sign} {abs_lin}x"}",
         "hints": [
             f"Group like terms: ({a1}x^2 + {a2}x^2) + ({b1}x - {b2}x).",
             f"Simplify $x^2$ terms: {tot_sq}x^2.",
@@ -530,6 +583,10 @@ def arch_16_combining_multivariable_like_terms(rng: random.Random) -> Dict[str, 
             f"Combine coefficients ({c1} + {c2} - {c3}) = {tot} [1 mark]",
             f"Result: {tot}xy [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Combine coefficients ({c1} + {c2} - {c3}) = {tot} [1 mark]",
+            f"Result: {tot}xy [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot}xy"}",
         "hints": [
             "All terms have the exact same variable factor $xy$.",
             f"Calculate {c1} + {c2} - {c3} = {tot}.",
@@ -569,6 +626,11 @@ def arch_17_rearranging_and_simplifying_trinomial_terms(rng: random.Random) -> D
             f"Combine $x$ terms: ({b1} + {b2})x = {tot_b}x [1 mark]",
             f"Combine constant terms: {c1} - {c2} = {tot_c} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Combine $x^2$ terms: ({a1} - {a2})x^2 = {tot_a}x^2 [1 mark]",
+            f"Combine $x$ terms: ({b1} + {b2})x = {tot_b}x [1 mark]",
+            f"Combine constant terms: {c1} - {c2} = {tot_c} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot_a}x^2 + {tot_b}x + {tot_c}"}",
         "hints": [
             f"Group like terms: ({a1}x^2 - {a2}x^2) + ({b1}x + {b2}x) + ({c1} - {c2}).",
             f"Combine each group separately.",
@@ -600,6 +662,10 @@ def arch_18_evaluating_linear_expression_positive_integer(rng: random.Random) ->
             f"Substitute $x = {x_val}$: {a}({x_val}) + {b} = {a * x_val} + {b} [1 mark]",
             f"Final numerical answer: {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute $x = {x_val}$: {a}({x_val}) + {b} = {a * x_val} + {b} [1 mark]",
+            f"Final numerical answer: {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Replace $x$ with ({x_val}): {a} x ({x_val}) + {b}.",
             f"Calculate multiplication first: {a * x_val}.",
@@ -631,6 +697,10 @@ def arch_19_evaluating_linear_expression_negative_integer(rng: random.Random) ->
             f"Substitute $x = {x_val}$: {a}({x_val}) - {b} = {a * x_val} - {b} [1 mark]",
             f"Result: {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute $x = {x_val}$: {a}({x_val}) - {b} = {a * x_val} - {b} [1 mark]",
+            f"Result: {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Substitute ({x_val}) into the expression: {a}({x_val}) - {b}.",
             f"Multiply positive by negative: {a} x ({x_val}) = {a * x_val}.",
@@ -667,6 +737,10 @@ def arch_20_evaluating_quadratic_expression_positive_integer(rng: random.Random)
             f"Evaluate powers: ({x_val})^2 = {x_val**2} and {a}({x_val**2}) = {sq_part} [1 mark]",
             f"Substitute and simplify: {sq_part} + {lin_part} - {c} = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Evaluate powers: ({x_val})^2 = {x_val**2} and {a}({x_val**2}) = {sq_part} [1 mark]",
+            f"Substitute and simplify: {sq_part} + {lin_part} - {c} = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"First calculate $x^2$: ({x_val})^2 = {x_val**2}.",
             f"Multiply by {a}: {a} x {x_val**2} = {sq_part}.",
@@ -701,10 +775,14 @@ def arch_21_evaluating_quadratic_expression_negative_integer(rng: random.Random)
             f"Squaring negative integer: ({x_val})^2 = {x_val**2} [1 mark]",
             f"Full substitution: {a}({x_val**2}) + {b}({x_val}) + {c} = {sq_part} + ({lin_part}) + {c} = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Squaring negative integer: ({x_val})^2 = {x_val**2} [1 mark]",
+            f"Full substitution: {a}({x_val**2}) + {b}({x_val}) + {c} = {sq_part} + ({lin_part}) + {c} = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Remember that a negative number squared becomes positive: ({x_val})^2 = +{x_val**2}.",
-            f"{a}({x_val**2}) = {sq_part}.",
-            f"{b}({x_val}) = {lin_part}.",
+            'Recall the governing rule, relationship, or classification for evaluating quadratic expression negative integer and write out the setup step.',
+            'Execute the full calculation or structured reasoning for evaluating quadratic expression negative integer, checking units, signs, and Algebraic Expressions 1 conventions.',
             f"Add all parts: {sq_part} + ({lin_part}) + {c} = {ans}.",
         ],
         "misconception_tags": ["negative_squared_becomes_negative_misconception"],
@@ -736,6 +814,10 @@ def arch_22_evaluating_expression_with_fractional_input(rng: random.Random) -> D
             f"Divide $x$ by {denom}: {x_val}/{denom} = {k} [1 mark]",
             f"Add {b}: {k} + {b} = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide $x$ by {denom}: {x_val}/{denom} = {k} [1 mark]",
+            f"Add {b}: {k} + {b} = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Substitute {x_val} into the numerator: \\frac{{{x_val}}}{{{denom}}}.",
             f"Simplify the fraction: {x_val} ÷ {denom} = {k}.",
@@ -771,6 +853,10 @@ def arch_23_evaluating_expression_with_zero(rng: random.Random) -> Dict[str, Any
             f"Recognize that all variable terms evaluate to 0 [1 mark]",
             f"State remaining constant term: {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Recognize that all variable terms evaluate to 0 [1 mark]",
+            f"State remaining constant term: {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Any number multiplied by 0 equals 0.",
             f"{a}(0)^3 - {b}(0)^2 + {c}(0) = 0 - 0 + 0 = 0.",
@@ -808,6 +894,11 @@ def arch_24_verifying_equivalent_expressions_substitution(rng: random.Random) ->
             f"Correct substitution at x={v2} (both equal {res2}) [1 mark]",
             "Conclude that expressions are equivalent [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Correct substitution at x={v1} (both equal {res1}) [1 mark]",
+            f"Correct substitution at x={v2} (both equal {res2}) [1 mark]",
+            "Conclude that expressions are equivalent [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"1. Both equal {res1}. 2. Both equal {res2}. 3. Yes, they are equivalent expressions."}",
         "hints": [
             f"For x={v1}: Expression A is {a}({v1} + {b}) = {res1}; Expression B is {a}({v1}) + {a*b} = {res1}.",
             f"For x={v2}: calculate both values.",

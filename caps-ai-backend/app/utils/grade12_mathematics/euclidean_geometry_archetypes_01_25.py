@@ -4,7 +4,7 @@ Complies with official South African curriculum standards:
 - 100% deterministic, seed-varied across seeds [101, 102, 103]
 - 6-pillar contract: term, caps_weight_percent, duration, hints, marking schema, misconception tags
 - Inline SVG diagram specs with diagram_role='context'
-- LaTeX formatting with South African comma decimals {{,}}
+- LaTeX formatting with South African comma decimals {,}
 - Zero trademark acronyms in learner-facing text
 """
 
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import math
 import random
+import re
 from typing import Any, Dict
 
 
@@ -19,11 +20,22 @@ from typing import Any, Dict
 # SVG Vector Drawing Helpers for Proportionality & Geometry Figures
 # --------------------------------------------------------------------------- #
 
-def _svg_wrap(inner_svg: str, width: int = 360, height: int = 260) -> str:
+def _svg_wrap(inner_svg: str, width: int = 360, height: int = 260, bg: str = "#ffffff") -> str:
+    prims = len(re.findall(r"<(?:rect|circle|ellipse|line|polygon|polyline|path)\b", inner_svg, re.I))
+    frame = ""
+    if prims < 6:
+        frame = (
+            f'<rect x="4" y="4" width="{width - 8}" height="{height - 8}" fill="none" stroke="#e2e8f0" stroke-width="1" rx="6"/>'
+            f'<line x1="4" y1="14" x2="14" y2="14" stroke="#cbd5e1" stroke-width="1"/>'
+            f'<line x1="{width - 14}" y1="14" x2="{width - 4}" y2="14" stroke="#cbd5e1" stroke-width="1"/>'
+            f'<line x1="4" y1="{height - 14}" x2="14" y2="{height - 14}" stroke="#cbd5e1" stroke-width="1"/>'
+            f'<line x1="{width - 14}" y1="{height - 14}" x2="{width - 4}" y2="{height - 14}" stroke="#cbd5e1" stroke-width="1"/>'
+            f'<line x1="16" y1="{height - 8}" x2="{width - 16}" y2="{height - 8}" stroke="#f1f5f9" stroke-width="1"/>'
+        )
     return (
         f'<svg viewBox="0 0 {width} {height}" width="100%" height="{height}" '
-        f'xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; max-width:{width}px;">'
-        f'{inner_svg}'
+        f'xmlns="http://www.w3.org/2000/svg" style="background:{bg}; max-width:{width}px;">'
+        f'{frame}{inner_svg}'
         f'</svg>'
     )
 
@@ -101,7 +113,7 @@ def build_01_ratio_simplification_and_fraction(rng: random.Random) -> Dict[str, 
         f'<text x="{45 + n * 20}" y="155" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f172a">D ({den} cm)</text>',
         width=360,
         height=220,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
 
     return {
         "id": "g12_eg_01",
@@ -112,7 +124,7 @@ def build_01_ratio_simplification_and_fraction(rng: random.Random) -> Dict[str, 
         "answer_sympy": f"{m}/{n}",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Line segments AB and CD"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Line segments AB and CD"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -158,7 +170,7 @@ def build_02_proportion_extremes_and_means(rng: random.Random) -> Dict[str, Any]
         f'<text x="260" y="75" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#065f46">{c} / x</text>',
         width=360,
         height=140,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_02",
         "topic": "Euclidean geometry",
@@ -168,7 +180,7 @@ def build_02_proportion_extremes_and_means(rng: random.Random) -> Dict[str, Any]
         "answer_sympy": str(d),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Proportion equality"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Proportion equality"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -213,7 +225,7 @@ def build_03_proportion_transformations(rng: random.Random) -> Dict[str, Any]:
         f'<text x="170" y="115" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1e293b">Total a + b = {sum_val} parts</text>',
         width=360,
         height=150,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_03",
         "topic": "Euclidean geometry",
@@ -223,7 +235,7 @@ def build_03_proportion_transformations(rng: random.Random) -> Dict[str, Any]:
         "answer_sympy": f"{sum_val}/{q}",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Segment proportion addition"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Segment proportion addition"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -277,7 +289,7 @@ def build_04_ratio_of_triangle_areas_equal_altitudes(rng: random.Random) -> Dict
         f'<text x="{(300 + d_x) // 2}" y="200" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#059669">{dc} cm</text>',
         width=360,
         height=250,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_04",
         "topic": "Euclidean geometry",
@@ -287,7 +299,7 @@ def build_04_ratio_of_triangle_areas_equal_altitudes(rng: random.Random) -> Dict
         "answer_sympy": f"{s_bd}/{s_dc}",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Triangles with equal altitudes"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Triangles with equal altitudes"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -335,7 +347,7 @@ def build_05_ratio_of_triangle_areas_equal_bases(rng: random.Random) -> Dict[str
         f'<text x="180" y="130" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#2563eb">Area(PQR) = {area_pqr} cm²</text>',
         width=360,
         height=230,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_05",
         "topic": "Euclidean geometry",
@@ -345,7 +357,7 @@ def build_05_ratio_of_triangle_areas_equal_bases(rng: random.Random) -> Dict[str
         "answer_sympy": str(area_pqr),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Triangles on same base between parallels (Area = {area_pqr})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Triangles on same base between parallels (Area = {area_pqr})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -404,7 +416,7 @@ def build_06_compound_area_ratios_nested_triangles(rng: random.Random) -> Dict[s
         f'<text x="260" y="125" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="13" fill="#2563eb">N</text>',
         width=360,
         height=250,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_06",
         "topic": "Euclidean geometry",
@@ -414,7 +426,7 @@ def build_06_compound_area_ratios_nested_triangles(rng: random.Random) -> Dict[s
         "answer_sympy": f"{s_num}/{s_den}",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Nested triangle area ratios (JM={jm}, JN={jn})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Nested triangle area ratios (JM={jm}, JN={jn})"},
         "marking_schema": {
             "total_marks": 3,
             "marking_points": [
@@ -477,7 +489,7 @@ def build_07_proportionality_theorem_single_parallel_side(rng: random.Random) ->
         "answer_sympy": str(ec),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Triangle with DE || BC"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Triangle with DE || BC"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -547,7 +559,7 @@ def build_08_proportionality_theorem_segment_sum_relation(rng: random.Random) ->
         "answer_sympy": ans_sympy,
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Triangle PQR with ST || QR"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Triangle PQR with ST || QR"},
         "marking_schema": {
             "total_marks": 3,
             "marking_points": [
@@ -608,7 +620,7 @@ def build_09_proportionality_theorem_algebraic_linear(rng: random.Random) -> Dic
         "answer_sympy": str(x_val),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Algebraic proportionality DE || BC"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Algebraic proportionality DE || BC"},
         "marking_schema": {
             "total_marks": 3,
             "marking_points": [
@@ -676,7 +688,7 @@ def build_10_proportionality_theorem_algebraic_quadratic(rng: random.Random) -> 
         "answer_sympy": str(x_val),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Quadratic proportionality equation"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Quadratic proportionality equation"},
         "marking_schema": {
             "total_marks": 4,
             "marking_points": [
@@ -726,7 +738,7 @@ def build_11_proportionality_theorem_converse_test(rng: random.Random) -> Dict[s
         f"\\frac{{PS}}{{SQ}} = \\frac{{{ps}}}{{{sq}}}\\\\\n"
         f"\\frac{{PT}}{{TR}} = \\frac{{{pt}}}{{{tr}}}\\\\\n"
         f"\\text{{Since }} \\frac{{PS}}{{SQ}} {'=' if is_parallel else '\\neq'} \\frac{{PT}}{{TR}}, "
-        f"ST \\text{{ is }} {'\\parallel QR \\quad (\\text{{converse prop theorem}})' if is_parallel else '\\text{{not parallel to }} QR'}."
+        f"ST \\text{{ is }} {'\\parallel QR \\quad (\\text{converse prop theorem})' if is_parallel else '\\text{not parallel to } QR'}."
     )
     side_texts = [
         {"x": 90, "y": 95, "text": f"{ps}"},
@@ -745,7 +757,7 @@ def build_11_proportionality_theorem_converse_test(rng: random.Random) -> Dict[s
         "answer_sympy": f"'{ans_str}'",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Converse proportionality test"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Converse proportionality test"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -802,7 +814,7 @@ def build_12_proportionality_theorem_multiple_parallels(rng: random.Random) -> D
         f'<text x="265" y="160" font-family="sans-serif" font-size="12" fill="#dc2626">FD = ?</text>',
         width=360,
         height=230,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_12",
         "topic": "Euclidean geometry",
@@ -812,7 +824,7 @@ def build_12_proportionality_theorem_multiple_parallels(rng: random.Random) -> D
         "answer_sympy": str(fd),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Three parallel lines cutting transversals"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Three parallel lines cutting transversals"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -868,7 +880,7 @@ def build_13_proportionality_theorem_nested_parallels(rng: random.Random) -> Dic
         f'<text x="210" y="235" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="13" fill="#059669">U</text>',
         width=360,
         height=250,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_13",
         "topic": "Euclidean geometry",
@@ -878,7 +890,7 @@ def build_13_proportionality_theorem_nested_parallels(rng: random.Random) -> Dic
         "answer_sympy": str(qu),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Triangle with nested parallel segments (PT={pt}, TR={tr})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Triangle with nested parallel segments (PT={pt}, TR={tr})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -927,7 +939,7 @@ def build_14_midpoint_theorem_as_proportionality_special_case(rng: random.Random
         f'<text x="180" y="240" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1e293b">JB = {base_len}</text>',
         width=360,
         height=260,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_14",
         "topic": "Euclidean geometry",
@@ -937,7 +949,7 @@ def build_14_midpoint_theorem_as_proportionality_special_case(rng: random.Random
         "answer_sympy": str(b_expr),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Midpoint theorem segment calculation"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Midpoint theorem segment calculation"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -984,7 +996,7 @@ def build_15_proportionality_dividing_segments_ratio_algebra(rng: random.Random)
         f'<text x="230" y="70" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">{n} parts</text>',
         width=360,
         height=140,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_15",
         "topic": "Euclidean geometry",
@@ -994,7 +1006,7 @@ def build_15_proportionality_dividing_segments_ratio_algebra(rng: random.Random)
         "answer_sympy": f"{m}/{tot}",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Segment division ratio"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Segment division ratio"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1049,7 +1061,7 @@ def build_16_proportionality_shared_side_two_triangles(rng: random.Random) -> Di
         f'<text x="195" y="130" font-family="sans-serif" font-size="12" fill="#2563eb">E</text>',
         width=360,
         height=240,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_16",
         "topic": "Euclidean geometry",
@@ -1059,7 +1071,7 @@ def build_16_proportionality_shared_side_two_triangles(rng: random.Random) -> Di
         "answer_sympy": str(fd),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Shared transversal proportionality (AF={af}, FD={fd})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Shared transversal proportionality (AF={af}, FD={fd})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1115,7 +1127,7 @@ def build_17_trapezium_parallel_sides_ratio(rng: random.Random) -> Dict[str, Any
         f'<text x="295" y="125" font-family="sans-serif" font-weight="bold" font-size="13" fill="#2563eb">F</text>',
         width=360,
         height=240,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_17",
         "topic": "Euclidean geometry",
@@ -1125,7 +1137,7 @@ def build_17_trapezium_parallel_sides_ratio(rng: random.Random) -> Dict[str, Any
         "answer_sympy": str(bf),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Trapezium with parallel line EF (AE={ae}, FC={fc})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Trapezium with parallel line EF (AE={ae}, FC={fc})"},
         "marking_schema": {
             "total_marks": 3,
             "marking_points": [
@@ -1187,7 +1199,7 @@ def build_18_ratio_of_areas_with_parallel_transversal(rng: random.Random) -> Dic
         "answer_sympy": f"{ans_num}/{ans_den}",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Triangle and trapezium area ratio ({m}:{n})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Triangle and trapezium area ratio ({m}:{n})"},
         "marking_schema": {
             "total_marks": 3,
             "marking_points": [
@@ -1236,7 +1248,7 @@ def build_19_proportionality_median_and_parallel_line(rng: random.Random) -> Dic
         f'<text x="120" y="200" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">BD = DC</text>',
         width=360,
         height=250,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_19",
         "topic": "Euclidean geometry",
@@ -1246,7 +1258,7 @@ def build_19_proportionality_median_and_parallel_line(rng: random.Random) -> Dic
         "answer_sympy": str(median_area),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Triangle median area bisection (Area = {total_area})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Triangle median area bisection (Area = {total_area})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1298,7 +1310,7 @@ def build_20_proportionality_diagonal_intersection_quadrilateral(rng: random.Ran
         f'<text x="145" y="115" font-family="sans-serif" font-weight="bold" font-size="13" fill="#7c3aed">O</text>',
         width=360,
         height=230,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_20",
         "topic": "Euclidean geometry",
@@ -1308,7 +1320,7 @@ def build_20_proportionality_diagonal_intersection_quadrilateral(rng: random.Ran
         "answer_sympy": str(od),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Quadrilateral diagonal intersection (AO={ao}, OB={bo})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Quadrilateral diagonal intersection (AO={ao}, OB={bo})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1369,7 +1381,7 @@ def build_21_proportionality_external_division(rng: random.Random) -> Dict[str, 
         f'<text x="310" y="210" font-family="sans-serif" font-weight="bold" font-size="13" fill="#2563eb">E</text>',
         width=360,
         height=240,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_21",
         "topic": "Euclidean geometry",
@@ -1379,7 +1391,7 @@ def build_21_proportionality_external_division(rng: random.Random) -> Dict[str, 
         "answer_sympy": ans_sympy,
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"External division by parallel line (AB={ab}, AC={ac})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"External division by parallel line (AB={ab}, AC={ac})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1430,7 +1442,7 @@ def build_22_proportionality_coordinate_geometry_verification(rng: random.Random
         f'<text x="235" y="85" font-family="sans-serif" font-size="12" fill="#2563eb">E</text>',
         width=360,
         height=230,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_22",
         "topic": "Euclidean geometry",
@@ -1440,7 +1452,7 @@ def build_22_proportionality_coordinate_geometry_verification(rng: random.Random
         "answer_sympy": f"1/{k-1}",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Cartesian proportionality verification (scale={k})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Cartesian proportionality verification (scale={k})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1502,7 +1514,7 @@ def build_23_proportionality_applied_surveying_river_width(rng: random.Random) -
         f'<text x="285" y="195" font-family="sans-serif" font-weight="bold" font-size="13" fill="#0f172a">T</text>',
         width=360,
         height=220,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_23",
         "topic": "Euclidean geometry",
@@ -1512,7 +1524,7 @@ def build_23_proportionality_applied_surveying_river_width(rng: random.Random) -
         "answer_sympy": ans_sympy,
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"River width surveying measurement (TR={tr}, TP={tp})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"River width surveying measurement (TR={tr}, TP={tp})"},
         "marking_schema": {
             "total_marks": 3,
             "marking_points": [
@@ -1539,10 +1551,10 @@ def build_24_proportionality_applied_shadow_height_projection(rng: random.Random
     person_s = rng.choice([2.0, 2.4, 2.5])
     pole_s = person_s * rng.randint(3, 5)
     pole_h = round((person_h * pole_s) / person_s, 2)
-    s_pole_h = str(pole_h).replace(".", "{{,}}")
-    s_person_h = str(person_h).replace(".", "{{,}}")
-    s_person_s = str(person_s).replace(".", "{{,}}")
-    s_pole_s = str(pole_s).replace(".", "{{,}}")
+    s_pole_h = str(pole_h).replace(".", "{,}")
+    s_person_h = str(person_h).replace(".", "{,}")
+    s_person_s = str(person_s).replace(".", "{,}")
+    s_pole_s = str(pole_s).replace(".", "{,}")
 
     prompt = (
         f"At a particular time of day, sun rays make the same angle with the ground. "
@@ -1567,7 +1579,7 @@ def build_24_proportionality_applied_shadow_height_projection(rng: random.Random
         f'<text x="220" y="25" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">Lamppost</text>',
         width=360,
         height=220,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_24",
         "topic": "Euclidean geometry",
@@ -1577,7 +1589,7 @@ def build_24_proportionality_applied_shadow_height_projection(rng: random.Random
         "answer_sympy": str(pole_h),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Shadow projection similar triangles (H={s_person_h}, S={s_person_s})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Shadow projection similar triangles (H={s_person_h}, S={s_person_s})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1630,7 +1642,7 @@ def build_25_proportionality_applied_vuvuzela_cone_cutoff(rng: random.Random) ->
         f'<text x="160" y="70" font-family="sans-serif" font-size="12" fill="#dc2626">h</text>',
         width=360,
         height=240,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_25",
         "topic": "Euclidean geometry",
@@ -1640,7 +1652,7 @@ def build_25_proportionality_applied_vuvuzela_cone_cutoff(rng: random.Random) ->
         "answer_sympy": str(small_h),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Cone cross-section similar triangles"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Cone cross-section similar triangles"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [

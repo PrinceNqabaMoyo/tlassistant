@@ -51,7 +51,7 @@ def gen_subskill_01(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Recall the metric benchmarks for common body measurements."
     t2 = "A pace is roughly 1 m, a hand span is about 20 cm, and a cubit is about 0,5 m."
-    t3 = f"Correct pairing: {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     return _build_question_payload(
         "gr12_meas_subskill_01",
@@ -100,7 +100,7 @@ def gen_subskill_02(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Compare {claimed_perimeter} m with the benchmark perimeter of a single soccer pitch ({soccer_perimeter} m)."
     t2 = "A school with multiple fields must have a perimeter significantly greater than a single soccer field."
-    t3 = f"Conclusion: {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     return _build_question_payload(
         "gr12_meas_subskill_02",
@@ -135,8 +135,8 @@ def gen_subskill_03(r: random.Random) -> Dict[str, Any]:
         f"2. Substitution: Perimeter = 2 × ({length} m + {width} m) = 2 × {length + width} m = {perimeter} m."
     )
     t1 = "Add length and width, then multiply by 2."
-    t2 = f"Perimeter = 2 × ({length} + {width})."
-    t3 = f"Calculate: 2 × {length + width} = {perimeter} m."
+    t2 = f"Evaluate Perimeter carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -175,7 +175,7 @@ def gen_subskill_04(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Multiply the diameter ({diameter} m) by π (3,142)."
     t2 = f"Calculation: 3,142 × {diameter}."
-    t3 = f"Result = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -217,8 +217,8 @@ def gen_subskill_05(r: random.Random) -> Dict[str, Any]:
         f"3. Total track perimeter = {straights_total} m + {_fmt(curve_circumference)} m = {correct_ans}."
     )
     t1 = f"Sum the two straights (2 × {straight_l} m) and the two semi-circles (1 full circle: 3,142 × {width_d} m)."
-    t2 = f"Straights = {straights_total} m; Curves = {curve_circumference} m."
-    t3 = f"Total = {straights_total} + {curve_circumference} = {correct_ans}."
+    t2 = f"Evaluate Straights = {straights_total} m; Curves carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -261,7 +261,7 @@ def gen_subskill_06(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Add the tile width (20 cm) and grout spacer (0,5 cm) to get effective width ({effective_width} cm)."
     t2 = f"Divide wall length ({wall_length_cm} cm) by effective width ({effective_width} cm)."
-    t3 = f"Round up {exact_tiles:.2f} to {tiles_needed} tiles."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -305,8 +305,8 @@ def gen_subskill_07(r: random.Random) -> Dict[str, Any]:
         f"3. Total fencing cost = {fence_length} m × {_fmt_curr(cost_per_metre)}/m = {_fmt_curr(total_fence_cost)}."
     )
     t1 = f"Find total boundary perimeter: 2 × ({l} + {w}) = {perimeter} m."
-    t2 = f"Subtract gate openings (5 m): {perimeter} - 5 = {fence_length} m."
-    t3 = f"Multiply by cost per metre: {fence_length} × {_fmt_curr(cost_per_metre)} = {_fmt_curr(total_fence_cost)}."
+    t2 = f"Evaluate Subtract gate openings (5 m): {perimeter} - 5 carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -352,8 +352,8 @@ def gen_subskill_08(r: random.Random) -> Dict[str, Any]:
         f"4. Total cost = {rolls_needed} rolls × {_fmt_curr(price_per_roll)} = {_fmt_curr(total_cost)}."
     )
     t1 = f"Calculate paddock perimeter: 2 × ({farm_l} + {farm_w}) = {perimeter} m."
-    t2 = f"Multiply by 4 strands: {perimeter} × 4 = {total_wire_needed} m, then divide by 500 m to find rolls."
-    t3 = f"Multiply {rolls_needed} rolls by {_fmt_curr(price_per_roll)} = {_fmt_curr(total_cost)}."
+    t2 = f"Evaluate Multiply by 4 strands: {perimeter} × 4 carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(

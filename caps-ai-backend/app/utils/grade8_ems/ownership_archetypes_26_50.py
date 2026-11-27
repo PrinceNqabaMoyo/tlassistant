@@ -45,7 +45,7 @@ def arch_26_smme_definition_and_ownership_types(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Expand S - M - M - E carefully and identify small starter ownership structures.",
             "tier_2": "Small, Medium and Micro Enterprises -> mainly sole traders and partnerships initially.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["confusing_smme_with_state_owned_enterprise"],
     )
@@ -85,7 +85,7 @@ def arch_27_smme_role_in_sustainable_job_creation(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Multiply SMMEs by workers per firm first.",
             "tier_2": "Connect SMMEs to entry-level employment, hands-on training, and long-term business scaling.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total jobs = {tot_jobs}", "marks": 1, "editable": True},
@@ -124,7 +124,7 @@ def arch_28_smme_skills_transfer_and_youth_employment(rng: random.Random) -> Dic
         hints={
             "tier_1": "Notice the apprentices gain real practical experience on the job.",
             "tier_2": "SMMEs train semi-skilled workers and build future entrepreneurs.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["ignoring_informal_and_smme_training_value"],
     )
@@ -159,7 +159,7 @@ def arch_29_business_growth_progression_sole_to_company(rng: random.Random) -> D
         hints={
             "tier_1": "Compare money available and personal risk as a firm expands from kitchen to national factory.",
             "tier_2": "Mention raising larger capital AND gaining limited liability / continuity.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Ability to raise larger capital from private or public shareholders", "marks": 1.5, "editable": True},
@@ -197,7 +197,7 @@ def arch_30_tax_implications_sole_trader_vs_company(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Link separate legal entity status directly to who SARS taxes.",
             "tier_2": "Sole trader -> personal income tax; Company -> separate corporate tax entity.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["assuming_companies_pay_tax_under_personal_id_numbers"],
     )
@@ -241,7 +241,7 @@ def arch_31_profit_distribution_across_ownership_forms_table(rng: random.Random)
         hints={
             "tier_1": "Sole trader takes all; partners follow an agreement; company shareholders receive dividends.",
             "tier_2": "Mention partnership agreement, member interest, or dividends per share.",
-            "tier_3": sample,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{chosen[i][0]}: {chosen[i][1]}", "marks": 1, "editable": True}
@@ -292,7 +292,7 @@ def arch_32_raising_capital_ability_ranking_table(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Personal savings = smallest; JSE public issue = largest.",
             "tier_2": "Use exact names provided in the prompt.",
-            "tier_3": sample,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{chosen[i][1]} -> {chosen[i][0]}", "marks": 1, "editable": True}
@@ -330,7 +330,7 @@ def arch_33_decision_making_speed_vs_corporate_governance(rng: random.Random) ->
         hints={
             "tier_1": "Compare consulting 1 person against multi-tier corporate governance.",
             "tier_2": "Explain instant solo authority vs slower board/committee governance.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Sole trader decides fast without consulting partners/boards", "marks": 1.5, "editable": True},
@@ -367,7 +367,7 @@ def arch_34_sustainable_use_of_renewable_resources(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Renewable resources can run out if overused or polluted faster than they replenish.",
             "tier_2": "Use at a rate allowing natural regeneration for future business and households.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["assuming_renewable_resources_never_need_conservation"],
     )
@@ -401,7 +401,7 @@ def arch_35_non_renewable_resources_and_alternative_innovation(rng: random.Rando
         hints={
             "tier_1": "Once coal, oil, or finite minerals run out, what two things keep a firm operating sustainably?",
             "tier_2": "Combine efficiency/waste reduction with developing renewable alternatives.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Conserves scarce non-renewable inputs / reduces waste", "marks": 1.5, "editable": True},
@@ -439,7 +439,7 @@ def arch_36_large_company_ecological_footprint_vs_smme(rng: random.Random) -> Di
         hints={
             "tier_1": "Think of BOTH factory consumption volume AND access to green-investment capital.",
             "tier_2": "Large firms consume far more resources but have greater capital to adopt cleaner alternatives.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Large companies consume far greater resource quantities", "marks": 1.5, "editable": True},
@@ -476,7 +476,7 @@ def arch_37_public_sector_soe_vs_public_company_distinction(rng: random.Random) 
         hints={
             "tier_1": "Careful: 'Public Company' does NOT mean 'owned by Government'!",
             "tier_2": "Public Company = shares open to public investors on JSE; SOE = owned by Government.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["thinking_public_company_means_government_owned"],
     )
@@ -512,7 +512,7 @@ def arch_38_sole_trader_income_statement_to_owner_drawings_calc(rng: random.Rand
         hints={
             "tier_1": "Net profit INCREASES owner's capital; personal drawings DECREASE owner's capital.",
             "tier_2": f"Compute {_fmt_r(open_cap)} + {_fmt_r(net_profit)} - {_fmt_r(drawings)}.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Adds Net Profit to Opening Capital", "marks": 1, "editable": True},
@@ -558,7 +558,7 @@ def arch_39_private_company_shareholder_voting_percentage_calc(rng: random.Rando
         hints={
             "tier_1": f"Divide {held_shares:,} by {tot_shares:,} and multiply by 100 for the percentage.",
             "tier_2": f"Apply that exact percentage to {_fmt_r(div_pool)} total dividends.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Percentage stake = {pct}%", "marks": 2, "editable": True},
@@ -598,7 +598,7 @@ def arch_40_converting_partnership_to_pty_ltd_scenario(rng: random.Random) -> Di
         hints={
             "tier_1": "Think of TWO critical risks of partnerships when signing huge multi-million Rand loans: liability and continuity.",
             "tier_2": "Explain separate legal entity / limited liability protecting homes + continuity of existence.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Limited liability & separate legal entity protect personal homes", "marks": 2, "editable": True},
@@ -634,7 +634,7 @@ def arch_41_cipc_compliance_and_annual_audit_requirement(rng: random.Random) -> 
         hints={
             "tier_1": "If creditors cannot touch owners' personal houses, what assurance do lenders and outside shareholders need?",
             "tier_2": "Audited statements verify transparent financial truth and deter fraud.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["viewing_audits_as_unnecessary_red_tape_with_no_creditor_protection"],
     )
@@ -669,7 +669,7 @@ def arch_42_economic_growth_exports_and_smme_competitiveness(rng: random.Random)
         hints={
             "tier_1": "Think of jobs, foreign export income, skills, and taxes.",
             "tier_2": "Give two distinct national economic benefits of globally competitive local firms.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Higher turnover/exports fund sustainable employment", "marks": 1.5, "editable": True},
@@ -720,7 +720,7 @@ def arch_43_choosing_best_ownership_form_case_studies_table(rng: random.Random) 
         hints={
             "tier_1": "Check owner count, need for limited liability, and whether JSE public money is required.",
             "tier_2": "Use exact names provided in the prompt.",
-            "tier_3": sample,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{chosen[i][0]} -> {chosen[i][1]}", "marks": 1, "editable": True}
@@ -757,7 +757,7 @@ def arch_44_close_corporation_legacy_status_and_conversion_option(rng: random.Ra
         hints={
             "tier_1": "Existing CCs did not vanish, even though CIPC stopped registering brand-new CCs.",
             "tier_2": "Existing CCs keep trading (with option to convert to `(Pty) Ltd`); no new CCs can be formed.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["assuming_existing_ccs_lost_legal_validity"],
     )
@@ -769,7 +769,7 @@ def arch_45_capital_to_liability_break_even_risk_diagram(rng: random.Random) -> 
     debt_left = invested + rng.choice([300000, 400000, 500000])
     personal_risk = debt_left - invested
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 200" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 200" width="100%">'
         '<rect x="0" y="0" width="650" height="200" fill="#f8fafc" rx="10"/>'
         f'<text x="325" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">{owner}: Debt Impact After Business Failure (Debt {_fmt_r(debt_left)})</text>'
         '<rect x="30" y="50" width="275" height="115" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>'
@@ -808,7 +808,7 @@ def arch_45_capital_to_liability_break_even_risk_diagram(rng: random.Random) -> 
         hints={
             "tier_1": "Read the bottom line of each box in the risk comparison diagram.",
             "tier_2": f"Scenario A loses {_fmt_r(personal_risk)} personally; Scenario B stops at {_fmt_r(invested)} due to limited liability.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Personal wealth seized = {_fmt_r(personal_risk)}", "marks": 1, "editable": True},
@@ -846,7 +846,7 @@ def arch_46_franchise_vs_independent_ownership_entity_note(rng: random.Random) -
         hints={
             "tier_1": "Notice that a franchise still needs a CIPC company, CC, partnership, or sole owner behind the counter.",
             "tier_2": "Franchise = business model/licence, not a separate ownership type.",
-            "tier_3": correct,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         misconception_tags=["treating_franchise_as_a_sixth_statutory_ownership_form"],
     )
@@ -888,7 +888,7 @@ def arch_47_corporate_social_and_environmental_sustainability_calc(rng: random.R
         hints={
             "tier_1": "Divide installation cost by annual electricity savings.",
             "tier_2": "Give both a non-renewable conservation benefit and a business cost-saving benefit.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Payback = {payback_yrs} years", "marks": 2, "editable": True},
@@ -931,7 +931,7 @@ def arch_48_partnership_dispute_without_written_agreement(rng: random.Random) ->
         hints={
             "tier_1": "Look at the uneven money and work hours in the prompt.",
             "tier_2": "Identify two conflict areas (profit split, duties/exit) and explain how a written contract clarifies rules upfront.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Profit/loss sharing dispute", "marks": 1, "editable": True},
@@ -980,7 +980,7 @@ def arch_49_ownership_misconception_error_audit_table(rng: random.Random) -> Dic
         hints={
             "tier_1": "Check `(Pty) Ltd` vs `Ltd`, Public Company vs SOE, liability, and continuity.",
             "tier_2": "Write concise factual corrections.",
-            "tier_3": sample,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Corrects myth {i+1}: {chosen[i][1]}", "marks": 1, "editable": True}
@@ -1031,7 +1031,7 @@ def arch_50_holistic_entrepreneurship_ownership_and_sustainability_synthesis(rng
         hints={
             "tier_1": "Break your answer into 3 parts: (1) Legal Form/Capital/Liability, (2) SMME Jobs & Skills, (3) Renewable & Non-Renewable Resources.",
             "tier_2": "Highlight `(Pty) Ltd` (or `Ltd` for JSE), hands-on skills transfer, and clean resource alternatives.",
-            "tier_3": expected,
+            "tier_3": "Compare sole traders, partnerships, close corporations, and private/public companies on liability and continuity.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Recommends suitable corporate form with 2 legal/capital reasons", "marks": 2, "editable": True},

@@ -167,8 +167,8 @@ def arch_29_multiplying_by_multiples_of_10_100_1000(rng: random.Random) -> Dict[
         "subskill": "29_multiplying_by_multiples_of_10_100_1000",
         "hints": {
             "tier_1": f"Multiply {n} by {base_d}, then multiply by {p10:,}.",
-            "tier_2": f"{n} × {base_d} = {step1}.",
-            "tier_3": f"{step1} × {p10:,} = {ans:,}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for multiplying by multiples of 10 100 1000 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplying by multiples of 10 100 1000, checking units, signs, and Whole Numbers conventions.'
         },
         "misconception_tags": ["trailing_zeros_omission_error"]
     }
@@ -211,7 +211,7 @@ def arch_30_multiplying_3_digit_by_2_digit_column_method(rng: random.Random) -> 
         "hints": {
             "tier_1": f"Multiply {n1} by {u}, then multiply {n1} by {t}.",
             "tier_2": f"Partial products: {p_u:,} and {p_t:,}.",
-            "tier_3": f"Sum is {prod:,}."
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplying 3 digit by 2 digit column method, checking units, signs, and Whole Numbers conventions.'
         },
         "misconception_tags": ["column_multiplication_placeholder_zero_forgotten"]
     }
@@ -356,7 +356,7 @@ def arch_34_long_division_4_digit_by_2_digit_exact(rng: random.Random) -> Dict[s
         "subskill": "34_long_division_4_digit_by_2_digit_exact",
         "hints": {
             "tier_1": "Divide into the first two or three digits, multiply, subtract, and bring down.",
-            "tier_2": f"{divisor} goes into {dividend:,} exactly {quot} times.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for long division 4 digit by 2 digit exact and write out the setup step.',
             "tier_3": f"Quotient is {quot}."
         },
         "misconception_tags": ["long_division_bringing_down_error"]
@@ -603,7 +603,7 @@ def arch_40_equivalent_ratios_finding_unknown_term(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": f"Find the multiplier from {a} to {c}.",
             "tier_2": f"{c} ÷ {a} = {k}. Multiply {b} by {k}.",
-            "tier_3": f"x = {d}."
+            "tier_3": 'Execute the full calculation or structured reasoning for equivalent ratios finding unknown term, checking units, signs, and Whole Numbers conventions.'
         },
         "misconception_tags": ["ratio_cross_multiplication_inversion"]
     }

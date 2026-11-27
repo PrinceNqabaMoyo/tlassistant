@@ -51,7 +51,7 @@ def generate_01_stratified_sampling_proportions(r: random.Random) -> Dict[str, A
         explanation=explanation,
         tier_1="Identify the proportion of the target province relative to the national population.",
         tier_2=f"Divide the provincial learners ({_fmt(stratum_pop)}) by the total population ({_fmt(total_population)}).",
-        tier_3=f"Multiply that fraction by the overall sample size ({sample_size}) to find the provincial quota: {expected_sample}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -89,7 +89,7 @@ def generate_02_systematic_sampling_interval(r: random.Random) -> Dict[str, Any]
         explanation=explanation,
         tier_1="Recall the systematic sampling formula: k = Population size (N) / Sample size (n).",
         tier_2=f"Divide {_fmt(n_pop)} by {n_sample}.",
-        tier_3=f"{_fmt(n_pop)} ÷ {n_sample} = {k}, so select every {k}th person/box.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -135,7 +135,7 @@ def generate_03_convenience_sampling_bias(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Consider whether all members of the South African population have an equal chance of being surveyed at that specific place and time.",
         tier_2="Identify which demographic groups are systematically excluded from that venue during regular working hours.",
-        tier_3="Selecting people purely because they are nearby creates convenience/selection bias and invalidates generalisation.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -220,7 +220,7 @@ def generate_05_sample_size_margin_of_error(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Think about how representative a tiny group of 15–20 learners can be of a large cohort.",
         tier_2="Larger samples capture the full diversity of the population and minimize the impact of individual anomalies.",
-        tier_3="Increasing sample size reduces sampling variability and narrows the margin of error.",
+        tier_3="Relate larger sample size to lower sampling variability and narrower confidence intervals.",
         r=r,
     )
 
@@ -261,7 +261,7 @@ def generate_06_variable_classification(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Distinguish between measured quantities (continuous), counted quantities (discrete), and descriptions/categories.",
         tier_2="Counts (like number of cars or people) are discrete; measurements (time, weight, money) are continuous.",
-        tier_3=f"Therefore, {var_text} is {correct_type}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -300,7 +300,7 @@ def generate_07_non_response_bias(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Find the percentage of people who did not return the questionnaire.",
         tier_2=f"Divide the unreturned forms ({_fmt(sent - returned)}) by the total sent ({_fmt(sent)}) and multiply by 100%.",
-        tier_3=f"Non-response rate is {_fmt(non_return_rate, 1)}%, which leads to voluntary response bias.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 

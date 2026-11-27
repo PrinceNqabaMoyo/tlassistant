@@ -52,7 +52,7 @@ def generate_subskill_10(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Add up all the numbers in the frequency column to find the total sample size.",
         tier_2=f"Sum: {' + '.join(str(c) for c in counts)}.",
-        tier_3=f"Total = {total_n} learners.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -93,8 +93,8 @@ def generate_subskill_11(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The lower limit is the starting value; the upper limit is the ending value. The midpoint is their average.",
-        tier_2=f"Lower = {low}, Upper = {high}. Midpoint = ({low} + {high}) ÷ 2 = {_fmt(midpoint)}.",
-        tier_3=f"Result: {correct_ans}.",
+        tier_2=f"Evaluate Lower = {low}, Upper = {high}. Midpoint = ({low} + {high}) ÷ 2 carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -137,7 +137,7 @@ def generate_subskill_12(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="The modal class is the interval that has the highest frequency count.",
         tier_2=f"The highest frequency is {max_freq}, which belongs to the interval {modal_interval}.",
-        tier_3=f"Modal class: {modal_interval}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -193,8 +193,8 @@ def generate_subskill_13(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply each midpoint by its frequency, sum those products, and divide by the total frequency.",
-        tier_2=f"Σ(f × m) = {total_fm}; Σf = {total_f}.",
-        tier_3=f"{total_fm} ÷ {total_f} = {_fmt(mean_est, 1)} minutes.",
+        tier_2=f"Evaluate Σ(f × m) = {total_fm}; Σf carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -238,7 +238,7 @@ def generate_subskill_14(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Relative Frequency = Frequency ÷ Total.",
         tier_2=f"Divide {category_f} by {total_n}.",
-        tier_3=f"{category_f} ÷ {total_n} = {_fmt(rel_freq)}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -275,7 +275,7 @@ def generate_subskill_15(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Percentage Frequency = (Frequency ÷ Total) × 100%.",
         tier_2=f"Divide {cat_f} by {total_n} and multiply by 100.",
-        tier_3=f"Result = {_fmt(pct, 1)}%.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -325,7 +325,7 @@ def generate_subskill_16(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Add the frequencies of all intervals that are strictly less than 60%.",
         tier_2=f"Sum: {f1} + {f2} + {f3}.",
-        tier_3=f"Total = {ans_count} learners.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -377,8 +377,8 @@ def generate_subskill_17(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract the known value in the row from the row total: Total Boys - Boys playing soccer.",
-        tier_2=f"{total_boys} - {b_soccer} = {b_netball}.",
-        tier_3=f"X = {b_netball}.",
+        tier_2=f"Evaluate {total_boys} - {b_soccer} carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -434,6 +434,6 @@ def generate_subskill_18(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Make sure you use the Total Girls as the denominator, not the grand total.",
         tier_2=f"Divide Girls who passed ({g_pass}) by Total Girls ({total_girls}) and multiply by 100.",
-        tier_3=f"Percentage = {_fmt(pct_girls_passed, 1)}%.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )

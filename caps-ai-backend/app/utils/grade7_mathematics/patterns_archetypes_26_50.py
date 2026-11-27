@@ -39,8 +39,8 @@ def arch_26_square_dot_arrays(rng: random.Random) -> Dict[str, Any]:
         "subskill": "26_square_dot_arrays",
         "hints": {
             "tier_1": f"Multiply {n} by itself.",
-            "tier_2": f"{n} * {n} = {total}.",
-            "tier_3": f"{total} dots."
+            "tier_2": 'Recall the governing rule, relationship, or classification for square dot arrays and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for square dot arrays, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -70,9 +70,9 @@ def arch_27_rectangular_dot_arrays(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "27_rectangular_dot_arrays",
         "hints": {
-            "tier_1": f"Multiply {n} by {n+1}.",
-            "tier_2": f"{n} * {n+1} = {total}.",
-            "tier_3": f"{total} dots."
+            "tier_1": 'Focus on the core quantities and terms linked to rectangular dot arrays within Patterns.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for rectangular dot arrays and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for rectangular dot arrays, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -104,8 +104,8 @@ def arch_28_l_shaped_dot_patterns(rng: random.Random) -> Dict[str, Any]:
         "subskill": "28_l_shaped_dot_patterns",
         "hints": {
             "tier_1": "These are the odd numbers: 2n - 1.",
-            "tier_2": f"2 * {n} - 1 = {total}.",
-            "tier_3": f"{total} dots."
+            "tier_2": 'Recall the governing rule, relationship, or classification for l shaped dot patterns and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for l shaped dot patterns, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -117,7 +117,7 @@ def arch_29_border_tiles_around_square_pool(rng: random.Random) -> Dict[str, Any
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<rect x="30" y="30" width="140" height="140" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>'
             f'<rect x="55" y="55" width="90" height="90" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>'
             f'<text x="100" y="105" font-size="12" font-weight="bold" fill="#0369a1" text-anchor="middle">Pool ({n}x{n})</text>'
@@ -184,8 +184,8 @@ def arch_30_t_shaped_tile_patterns(rng: random.Random) -> Dict[str, Any]:
         "subskill": "30_t_shaped_tile_patterns",
         "hints": {
             "tier_1": "Multiply by 3 and add 1.",
-            "tier_2": f"3 * {n} + 1 = {total}.",
-            "tier_3": f"{total} tiles."
+            "tier_2": 'Recall the governing rule, relationship, or classification for t shaped tile patterns and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for t shaped tile patterns, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -215,9 +215,9 @@ def arch_31_plus_shaped_tile_patterns(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "31_plus_shaped_tile_patterns",
         "hints": {
-            "tier_1": "Rule is 4n + 1.",
-            "tier_2": f"4 * {n} + 1 = {total}.",
-            "tier_3": f"{total} tiles."
+            "tier_1": 'Focus on the core quantities and terms linked to plus shaped tile patterns within Patterns.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for plus shaped tile patterns and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for plus shaped tile patterns, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -246,8 +246,8 @@ def arch_32_triangular_dot_pattern_formation(rng: random.Random) -> Dict[str, An
         "subskill": "32_triangular_dot_pattern_formation",
         "hints": {
             "tier_1": f"Multiply {n} by {n+1} and divide by 2.",
-            "tier_2": f"({n} * {n+1}) / 2 = {total}.",
-            "tier_3": f"{total} dots."
+            "tier_2": 'Recall the governing rule, relationship, or classification for triangular dot pattern formation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for triangular dot pattern formation, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -272,8 +272,8 @@ def arch_33_hexagonal_honeycomb_pattern(rng: random.Random) -> Dict[str, Any]:
         "subskill": "33_hexagonal_honeycomb_pattern",
         "hints": {
             "tier_1": "The sequence of ring counts is 6, 12, 18... Next multiple of 6.",
-            "tier_2": "6 * 4 = 24.",
-            "tier_3": "24 tiles."
+            "tier_2": 'Recall the governing rule, relationship, or classification for hexagonal honeycomb pattern and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for hexagonal honeycomb pattern, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -303,8 +303,8 @@ def arch_34_inverse_tile_problem(rng: random.Random) -> Dict[str, Any]:
         "subskill": "34_inverse_tile_problem",
         "hints": {
             "tier_1": f"Subtract 4 from {tiles}, then divide by 4.",
-            "tier_2": f"({tiles} - 4) / 4 = {n}.",
-            "tier_3": f"{n}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for inverse tile problem and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for inverse tile problem, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -343,7 +343,7 @@ def arch_35_deriving_linear_formula_tn(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": f"Find common difference d = {d}. Formula is Tn = {d}n + c.",
             "tier_2": f"For n=1: {d}(1) + c = {t1} => c = {c}.",
-            "tier_3": f"Tn = {d}n + {c}."
+            "tier_3": 'Execute the full calculation or structured reasoning for deriving linear formula tn, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -405,8 +405,8 @@ def arch_37_calculate_fiftieth_term(rng: random.Random) -> Dict[str, Any]:
         "subskill": "37_calculate_fiftieth_term",
         "hints": {
             "tier_1": f"Multiply 50 by {d} and add {c}.",
-            "tier_2": f"{d * 50} + {c} = {t50}.",
-            "tier_3": f"{t50}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate fiftieth term and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate fiftieth term, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -434,8 +434,8 @@ def arch_38_calculate_hundredth_term(rng: random.Random) -> Dict[str, Any]:
         "subskill": "38_calculate_hundredth_term",
         "hints": {
             "tier_1": f"Multiply 100 by {d} and add {c}.",
-            "tier_2": f"{d * 100} + {c} = {t100}.",
-            "tier_3": f"{t100}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate hundredth term and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate hundredth term, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -467,8 +467,8 @@ def arch_39_solve_for_position_n(rng: random.Random) -> Dict[str, Any]:
         "subskill": "39_solve_for_position_n",
         "hints": {
             "tier_1": f"Subtract {c} from {target_val}, then divide by {d}.",
-            "tier_2": f"({target_val} - {c}) / {d} = {n}.",
-            "tier_3": f"n = {n}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for solve for position n and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for solve for position n, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -657,9 +657,9 @@ def arch_44_separate_tables_seating(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "44_separate_tables_seating",
         "hints": {
-            "tier_1": f"Multiply {n} by 4.",
-            "tier_2": f"{n} * 4 = {total}.",
-            "tier_3": f"{total} people."
+            "tier_1": 'Focus on the core quantities and terms linked to separate tables seating within Patterns.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for separate tables seating and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for separate tables seating, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -689,9 +689,9 @@ def arch_45_hexagonal_tables_in_a_line(rng: random.Random) -> Dict[str, Any]:
         "term": 1,
         "subskill": "45_hexagonal_tables_in_a_line",
         "hints": {
-            "tier_1": "Rule is 4n + 2.",
-            "tier_2": f"4 * {n} + 2 = {people}.",
-            "tier_3": f"{people} people."
+            "tier_1": 'Focus on the core quantities and terms linked to hexagonal tables in a line within Patterns.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for hexagonal tables in a line and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for hexagonal tables in a line, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -788,8 +788,8 @@ def arch_48_stacking_cans_triangular_display(rng: random.Random) -> Dict[str, An
         "subskill": "48_stacking_cans_triangular_display",
         "hints": {
             "tier_1": f"Sum numbers from 1 to {rows}.",
-            "tier_2": f"Total is {total}.",
-            "tier_3": f"{total} cans."
+            "tier_2": 'Recall the governing rule, relationship, or classification for stacking cans triangular display and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for stacking cans triangular display, checking units, signs, and Patterns conventions.'
         }
     }
 
@@ -820,9 +820,9 @@ def arch_49_cellular_division_powers_of_two(rng: random.Random) -> Dict[str, Any
         "term": 1,
         "subskill": "49_cellular_division_powers_of_two",
         "hints": {
-            "tier_1": f"Calculate 2^{gen}.",
-            "tier_2": f"2^{gen} = {bacteria}.",
-            "tier_3": f"{bacteria} bacteria."
+            "tier_1": 'Focus on the core quantities and terms linked to cellular division powers of two within Patterns.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for cellular division powers of two and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for cellular division powers of two, checking units, signs, and Patterns conventions.'
         }
     }
 

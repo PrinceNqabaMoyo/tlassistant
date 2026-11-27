@@ -49,7 +49,7 @@ def arch_26_general_ledger_creditors_control_t_account_structure(rng: random.Ran
         hints={
             "tier_1": "Creditors Control is a Current Liability: which side holds the opening balance and increases?",
             "tier_2": "Credit side increases liabilities (`Balance b/d` + `Sundry purchases CJ`); Debit side decreases (`Bank CPJ`).",
-            "tier_3": "Select 'Balance b/d (opening total owed) and Sundry purchases CJ (total credit invoices)'.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_gl_control_structure",
         concept_id="creditors_control_t_account",
@@ -87,7 +87,7 @@ def arch_27_calculating_closing_creditors_control_balance(rng: random.Random) ->
         hints={
             "tier_1": "Sum the two Credit-side amounts first (Balance b/d + Sundry purchases CJ).",
             "tier_2": f"Subtract total CPJ payments ({_fmt_zar(cpj_tot)}) to find closing Balance c/d.",
-            "tier_3": f"({_fmt_zar(open_bal)} + {_fmt_zar(cj_tot)}) - {_fmt_zar(cpj_tot)} = {_fmt_zar(close_bal)}.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_closing_control_calc",
         concept_id="creditors_control_closing_balance",
@@ -170,7 +170,7 @@ def arch_28_general_ledger_creditors_control_2d_table(rng: random.Random) -> Dic
         hints={
             "tier_1": "First add the two Credit amounts to establish the larger side total.",
             "tier_2": "Subtract Dr Bank CPJ from that total to get Balance c/d, then bring it down to Aug 01 Credit b/d.",
-            "tier_3": f"Total={_fmt_zar(tot_cr)}; Balance c/d and Aug 01 b/d={_fmt_zar(close_bal)}.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_gl_control_t_table",
         concept_id="general_ledger_creditors_control_table",
@@ -242,7 +242,7 @@ def arch_30_creditors_list_purpose_internal_control(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Why compare the sum of all individual supplier accounts against one control account?",
             "tier_2": "Matching individual details to the summary total detects bookkeeping mistakes.",
-            "tier_3": "Select 'Internal control — verifying that individual Creditors Ledger postings agree mathematically with the summary Creditors Control account'.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_creditors_list_control",
         concept_id="creditors_list_internal_control",
@@ -293,7 +293,7 @@ def arch_31_compiling_creditors_list_2d_table(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "Enter each creditor's closing balance in its matching row.",
             "tier_2": "Sum all four supplier balances to get the Total Creditors Control line.",
-            "tier_3": f"Total Creditors Control = {_fmt_zar(total)}.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_creditors_list_table",
         concept_id="creditors_list_schedule",
@@ -328,7 +328,7 @@ def arch_32_reconciling_creditors_list_with_control_discrepancy(rng: random.Rand
         hints={
             "tier_1": "Compare the General Ledger control balance with the Creditors List total.",
             "tier_2": f"Subtract {_fmt_zar(list_bal)} from {_fmt_zar(ctrl_bal)}.",
-            "tier_3": f"{_fmt_zar(ctrl_bal)} - {_fmt_zar(list_bal)} = {_fmt_zar(omitted_inv)}.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_reconcile_discrepancy",
         concept_id="creditors_reconciliation_discrepancy",
@@ -374,8 +374,8 @@ def arch_33_multi_supplier_ledger_to_control_synthesis(rng: random.Random) -> Di
         ],
         hints={
             "tier_1": "Either compute each supplier's closing balance and sum them, OR sum Opening + CJ - CPJ.",
-            "tier_2": f"Opening={_fmt_zar(tot_open)}, CJ={_fmt_zar(tot_cj)}, CPJ={_fmt_zar(tot_cpj)}.",
-            "tier_3": f"{_fmt_zar(tot_open)} + {_fmt_zar(tot_cj)} - {_fmt_zar(tot_cpj)} = {_fmt_zar(closing)}.",
+            "tier_2": f"Evaluate Evaluate Opening={_fmt_zar(tot_open)}, CJ carefully and verify the Rand amount.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_multi_supplier_synthesis",
         concept_id="multi_supplier_control_total",
@@ -422,7 +422,7 @@ def arch_34_creditors_payment_to_purchase_ratio_bar_graph(rng: random.Random) ->
         hints={
             "tier_1": "Opening b/d + CJ Purchases increases what is owed; CPJ Payments decreases what is owed.",
             "tier_2": f"Evaluate {_fmt_zar(open_bal)} + {_fmt_zar(cj)} - {_fmt_zar(cpj)}.",
-            "tier_3": f"{_fmt_zar(open_bal)} + {_fmt_zar(cj)} - {_fmt_zar(cpj)} = {_fmt_zar(close)}.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_activity_bar_graph",
         concept_id="creditors_activity_graph",
@@ -502,7 +502,7 @@ def arch_36_statement_reconciliation_timing_differences(rng: random.Random) -> D
         hints={
             "tier_1": "Was our CPJ payment entry on 30 September wrong, or simply later than the statement cut-off date?",
             "tier_2": "Never reverse a valid payment or pay twice because of a statement cut-off date.",
-            "tier_3": "Select 'Note it on the Creditors Reconciliation Statement as an in-transit payment already recorded correctly in our books — do NOT delete our CPJ entry'.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_timing_differences",
         concept_id="reconciliation_timing_difference",
@@ -538,7 +538,7 @@ def arch_37_invoice_vs_creditors_journal_sundry_allocation(rng: random.Random) -
         hints={
             "tier_1": "Does CJ have an Equipment column here? No!",
             "tier_2": "Items without their own dedicated column go into Sundry accounts.",
-            "tier_3": "Select 'Sundry accounts (Amount, Fol., and Details written as Equipment)'.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_cj_sundry_allocation",
         concept_id="cj_sundry_accounts",
@@ -576,7 +576,7 @@ def arch_38_debit_note_caj_effect_on_creditor_balance(rng: random.Random) -> Dic
         hints={
             "tier_1": "When you return faulty stock you bought on credit, do you owe the supplier MORE or LESS?",
             "tier_2": "Less liability = Debit (-) side in both General Ledger Control and Creditors Ledger.",
-            "tier_3": f"Select 'Debits Creditors control in General Ledger and posts {_fmt_zar(ret_amt)} to the Debit (-) column of {supplier}'s Creditors Ledger'.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_caj_debit_note_effect",
         concept_id="debit_note_caj_posting",
@@ -612,7 +612,7 @@ def arch_39_partial_settlement_vs_full_settlement_calculation(rng: random.Random
         hints={
             "tier_1": f"First compute {pct_paid}% of the opening balance ({_fmt_zar(open_bal)}).",
             "tier_2": f"Next add new credit invoice ({_fmt_zar(new_inv)}) and subtract that partial payment.",
-            "tier_3": f"Payment={_fmt_zar(part_pay)}; Remaining balance={_fmt_zar(rem_bal)}.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_partial_settlement_calc",
         concept_id="partial_creditor_settlement",
@@ -650,7 +650,7 @@ def arch_40_settling_previous_month_account_on_first_day(rng: random.Random) -> 
         hints={
             "tier_1": "Track the running balance sequentially: 1 April opening -> 1 April payment -> 12 April purchase.",
             "tier_2": "Paying the previous month's balance clears the card to R0 before 12 April.",
-            "tier_3": f"R{_fmt_comma(0, 0)} + {_fmt_zar(new_apr_inv)} = {_fmt_zar(rem_after_1st)}." if False else f"After clearing {_fmt_zar(prev_bal)} to R0, 12 April leaves {_fmt_zar(rem_after_1st)}.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger." if False else f"After clearing {_fmt_zar(prev_bal)} to R0, 12 April leaves {_fmt_zar(rem_after_1st)}.",
         },
         learning_objective_id="lo_c2_settle_first_day",
         concept_id="settling_previous_month_on_1st",
@@ -690,7 +690,7 @@ def arch_41_creditors_control_journal_folios_verification(rng: random.Random) ->
         hints={
             "tier_1": "Expand each abbreviation: b/d, c/d, CJ, CPJ.",
             "tier_2": "Remember CJ = Creditors Journal, CPJ = Cash Payments Journal.",
-            "tier_3": "Select '`b/d` means 'brought down' (opening balance at the start of the month), while `c/d` means 'carried down' (closing balance)'.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_folio_meanings",
         concept_id="accounting_folios_creditors",
@@ -782,7 +782,7 @@ def arch_43_missing_cj_total_from_control_account(rng: random.Random) -> Dict[st
         hints={
             "tier_1": "Notice that BOTH Debit items (`Bank CPJ` and `Balance c/d`) are given!",
             "tier_2": "Debit total equals Credit total (`Balance b/d + Sundry purchases CJ`).",
-            "tier_3": f"({_fmt_zar(cpj_pay)} + {_fmt_zar(close_bal)}) - {_fmt_zar(open_bal)} = {_fmt_zar(missing_cj)}.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_missing_cj_calc",
         concept_id="missing_cj_purchases",
@@ -823,7 +823,7 @@ def arch_44_missing_cpj_payments_from_control_account(rng: random.Random) -> Dic
         hints={
             "tier_1": "Add Opening b/d and CJ Purchases to get the full Credit total.",
             "tier_2": "Subtract Closing Balance c/d from the Credit total to reveal Bank CPJ.",
-            "tier_3": f"({_fmt_zar(open_bal)} + {_fmt_zar(cj_tot)}) - {_fmt_zar(close_bal)} = {_fmt_zar(missing_cpj)}.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_missing_cpj_calc",
         concept_id="missing_cpj_payments",
@@ -896,7 +896,7 @@ def arch_46_supplier_credit_limit_monitoring_calculation(rng: random.Random) -> 
         hints={
             "tier_1": "First add the new order onto the current balance owed.",
             "tier_2": f"Subtract that new total from the {_fmt_zar(limit)} limit.",
-            "tier_3": f"{_fmt_zar(limit)} - ({_fmt_zar(curr_bal)} + {_fmt_zar(new_order)}) = {_fmt_zar(headroom)}.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_credit_limit_check",
         concept_id="supplier_credit_limit",
@@ -945,7 +945,7 @@ def arch_47_creditors_age_analysis_bar_graph(rng: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Add ONLY the orange (60 Days) and red (90+ Days) bars.",
             "tier_2": f"Calculate {_fmt_zar(d60)} + {_fmt_zar(d90)}.",
-            "tier_3": f"{_fmt_zar(d60)} + {_fmt_zar(d90)} = {_fmt_zar(overdue)}.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_age_analysis_graph",
         concept_id="creditors_age_analysis",
@@ -1059,7 +1059,7 @@ def arch_49_combined_cj_cpj_equation_multi_transaction_table(rng: random.Random)
         hints={
             "tier_1": "Check each step independently: A = OE + L must always balance.",
             "tier_2": "Remember Packing material is an expense (OE -), whereas Trading stock is an Asset (A + / - on return).",
-            "tier_3": f"Row 1: +{inv_stock}; Row 2: OE=-{inv_pack}, L=+{inv_pack}; Row 3: -{ret_amt}/-{ret_amt}; Row 4: -{pay_amt}/-{pay_amt}.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_full_cycle_eq_table",
         concept_id="combined_creditor_equation_table",
@@ -1102,7 +1102,7 @@ def arch_50_integrated_creditors_cycle_mastery_synthesis(rng: random.Random) -> 
         hints={
             "tier_1": "Walk cleanly through all 4 checkpoints in chronological accounting order.",
             "tier_2": "Include exact source docs, Debit/Credit signs, daily C1 vs monthly GL Control, and Creditors List control proof.",
-            "tier_3": f"Cover CJ/CPJ docs -> C1 Cr {_fmt_zar(inv)} / Dr {_fmt_zar(pay)} = {_fmt_zar(rem)} -> GL Control totals -> Creditors List match.",
+            "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
         },
         learning_objective_id="lo_c2_integrated_synthesis",
         concept_id="integrated_creditors_cycle_synthesis",

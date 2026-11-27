@@ -42,7 +42,7 @@ def _gen_num_rat_simplify_two_term_ratio(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Find the common factor that divides both {raw_a} and {raw_b}.",
             "tier_2": f"Both numbers divide by {common_factor}: {raw_a} ÷ {common_factor} and {raw_b} ÷ {common_factor}.",
-            "tier_3": f"Simplified ratio = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -86,7 +86,7 @@ def _gen_num_rat_simplify_mixed_units_ratio(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Convert {val2} {unit2} into {unit1} ({val2_converted} {unit1}) before simplifying.",
             "tier_2": f"Simplify {val1} : {val2_converted}.",
-            "tier_3": f"Simplified ratio = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -128,8 +128,8 @@ def _gen_num_rat_divide_quantity_two_parts(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – total ÷ total_parts × share_parts", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Add the ratio parts: {p1} + {p2} = {total_parts} parts.",
-            "tier_2": f"Find 1 part: {_fmt_curr(total_amount)} ÷ {total_parts} = {_fmt_curr(part_value)}. Multiply by {p1}.",
-            "tier_3": f"{name1}'s share = {_fmt_curr(share1)}."
+            "tier_2": f"Evaluate Find 1 part: {_fmt_curr(total_amount)} ÷ {total_parts} carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -167,8 +167,8 @@ def _gen_num_rat_divide_quantity_three_parts(r: random.Random) -> Dict[str, Any]
         rubric=["1 Mark: Method – total ÷ 10 × 5", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Sum all parts: {p1} + {p2} + {p3} = {total_parts} total parts.",
-            "tier_2": f"Divide {_fmt_curr(total_amount)} by {total_parts} = {_fmt_curr(part_value)}. Multiply by {p3}.",
-            "tier_3": f"Largest share = {_fmt_curr(largest_share)}."
+            "tier_2": f"Evaluate Divide {_fmt_curr(total_amount)} by {total_parts} carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -208,7 +208,7 @@ def _gen_num_rat_find_missing_term_proportion(r: random.Random) -> Dict[str, Any
         hints={
             "tier_1": f"Find the price of 1 notebook: {_fmt_curr(cost_known)} ÷ {items_known} = {_fmt_curr(unit_cost)}.",
             "tier_2": f"Multiply {_fmt_curr(unit_cost)} by {target_items}.",
-            "tier_3": f"Total cost = {_fmt_curr(target_cost)}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -245,8 +245,8 @@ def _gen_num_rat_mixing_ratio_recipe_or_fertilizer(r: random.Random) -> Dict[str
         rubric=["1 Mark: Method – water ÷ ratio_parts", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide the water volume ({total_water_litres} L) by the dilution ratio parts ({ratio_parts_water}).",
-            "tier_2": f"{total_water_litres} ÷ {ratio_parts_water} = {concentrate_litres}.",
-            "tier_3": f"Concentrate volume = {ans_str}."
+            "tier_2": f"Evaluate {total_water_litres} ÷ {ratio_parts_water} carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -305,7 +305,7 @@ def _gen_num_rat_unit_rate_best_value_comparison(r: random.Random) -> Dict[str, 
         hints={
             "tier_1": f"Option 1: {_fmt_curr(cost_a)} ÷ 2,5 kg = {_fmt_curr(rate_a)}/kg. Option 2: {_fmt_curr(cost_b)} ÷ 10 kg = {_fmt_curr(rate_b)}/kg.",
             "tier_2": f"Subtract the cheaper unit rate from the more expensive one: {_fmt_curr(diff)}/kg.",
-            "tier_3": f"Best value = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r
@@ -343,8 +343,8 @@ def _gen_num_rat_consumption_rate_fuel_economy(r: random.Random) -> Dict[str, An
         rubric=["1 Mark: Method – (litres ÷ distance) × 100", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide fuel consumed ({_fmt(fuel_litres, 1)} L) by distance ({distance_km} km), then multiply by 100.",
-            "tier_2": f"({fuel_litres} ÷ {distance_km}) × 100 = {litres_per_100km}.",
-            "tier_3": f"Consumption rate = {ans_str}."
+            "tier_2": f"Evaluate ({fuel_litres} ÷ {distance_km}) × 100 carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -391,7 +391,7 @@ def _gen_num_rat_inverse_proportion_workers_time(r: random.Random) -> Dict[str, 
         hints={
             "tier_1": f"Find total worker-days: {w1} × {d1} = {total_man_days}.",
             "tier_2": f"Divide {total_man_days} by {w2} workers.",
-            "tier_3": f"Days needed = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r
@@ -427,8 +427,8 @@ def _gen_num_rat_speed_distance_time_rate(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – speed × time", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Multiply speed ({speed_kmh} km/h) by time ({_fmt(hours, 1)} hours).",
-            "tier_2": f"{speed_kmh} × {hours} = {distance}.",
-            "tier_3": f"Distance = {ans_str}."
+            "tier_2": f"Evaluate {speed_kmh} × {hours} carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )

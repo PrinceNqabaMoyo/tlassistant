@@ -50,7 +50,7 @@ def _gen_prob_app_weather_forecast_precipitation_percentage(r: random.Random) ->
         explanation=explanation,
         tier_1="Find the day with the highest percentage of rain.",
         tier_2="Thursday has 80%, which is higher than all other days.",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -99,9 +99,9 @@ def _gen_prob_app_weather_veld_fire_danger_index(r: random.Random) -> Dict[str, 
         correct_ans=correct_ans,
         options=options,
         explanation=explanation,
-        tier_1="Match {fdi} to the FDI bracket.",
+        tier_1=f"Match {fdi} to the FDI bracket.",
         tier_2=f"{fdi} is in the 76–100 range.",
-        tier_3=f"Warning level = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -144,9 +144,9 @@ def _gen_prob_app_manufacturing_quality_control_pass_rate(r: random.Random) -> D
         correct_ans=correct_ans,
         options=options,
         explanation=explanation,
-        tier_1="Find the number that passed: {tested} - {defect} = {passed}.",
+        tier_1=f"Find the number that passed: {tested} - {defect} = {passed}.",
         tier_2=f"Divide {passed} by {tested}.",
-        tier_3=f"Pass probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -186,8 +186,8 @@ def _gen_prob_app_medical_screening_test_accuracy(r: random.Random) -> Dict[str,
         options=options,
         explanation=explanation,
         tier_1="Subtract the accuracy rate from 100%.",
-        tier_2=f"100% - {accuracy_pct}% = {false_pct}%.",
-        tier_3=f"Error probability = {correct_ans}.",
+        tier_2=f"Evaluate 100% - {accuracy_pct}% carefully and check the units.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -232,7 +232,7 @@ def _gen_prob_app_national_lottery_sample_space_odds(r: random.Random) -> Dict[s
         explanation=explanation,
         tier_1="1 in 14 million is very close to zero.",
         tier_2="It is extremely unlikely (almost 0).",
-        tier_3=f"The answer is {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -277,7 +277,7 @@ def _gen_prob_app_motor_vehicle_insurance_risk_tier(r: random.Random) -> Dict[st
         explanation=explanation,
         tier_1="Insurance premiums depend on the probability of an accident.",
         tier_2="Higher risk probability leads to higher premiums.",
-        tier_3=f"The answer is: {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -322,7 +322,7 @@ def _gen_prob_app_blood_type_donor_compatibility(r: random.Random) -> Dict[str, 
         explanation=explanation,
         tier_1="Read the frequency percentage for Blood Group O.",
         tier_2="Group O frequency is 45%.",
-        tier_3=f"Probability = {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )
 
@@ -368,8 +368,8 @@ def _gen_prob_app_decision_making_under_uncertainty(r: random.Random) -> Dict[st
         correct_ans=correct_ans,
         options=options,
         explanation=explanation,
-        tier_1="An {rain_prob}% rain probability means rain is very likely.",
+        tier_1=f"An {rain_prob}% rain probability means rain is very likely.",
         tier_2="Risking an outdoor wedding in 80%+ rain is unwise.",
-        tier_3=f"The best decision is: {correct_ans}.",
+        tier_3="Divide favourable outcomes by total possible outcomes and simplify the fraction or percentage.",
         r=r,
     )

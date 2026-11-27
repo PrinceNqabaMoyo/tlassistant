@@ -33,10 +33,14 @@ def arch_01_distributive_law_positive_monomial_binomial_sum(rng: random.Random) 
             f"Multiply {a} by {b}x: {prod_x}x [1 mark]",
             f"Multiply {a} by {c}: {prod_c} yielding {prod_x}x + {prod_c} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply {a} by {b}x: {prod_x}x [1 mark]",
+            f"Multiply {a} by {c}: {prod_c} yielding {prod_x}x + {prod_c} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{prod_x}x + {prod_c}"}",
         "hints": [
             f"Multiply the term outside the bracket ({a}) by each term inside.",
-            f"{a} x {b}x = {prod_x}x.",
-            f"{a} x {c} = {prod_c}.",
+            'Recall the governing rule, relationship, or classification for distributive law positive monomial binomial sum and write out the setup step.',
+            'Execute the full calculation or structured reasoning for distributive law positive monomial binomial sum, checking units, signs, and Algebraic Expressions 2 conventions.',
         ],
         "misconception_tags": ["distributive_single_term_omission"],
         "diagram_spec": None,
@@ -66,10 +70,14 @@ def arch_02_distributive_law_positive_monomial_binomial_difference(rng: random.R
             f"Multiply {a} by {b}x: {prod_x}x [1 mark]",
             f"Multiply {a} by -{c}: -{prod_c} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply {a} by {b}x: {prod_x}x [1 mark]",
+            f"Multiply {a} by -{c}: -{prod_c} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{prod_x}x - {prod_c}"}",
         "hints": [
             f"Distribute {a} across both terms inside the bracket.",
-            f"{a} x {b}x = {prod_x}x.",
-            f"{a} x (-{c}) = -{prod_c}.",
+            'Recall the governing rule, relationship, or classification for distributive law positive monomial binomial difference and write out the setup step.',
+            'Execute the full calculation or structured reasoning for distributive law positive monomial binomial difference, checking units, signs, and Algebraic Expressions 2 conventions.',
         ],
         "misconception_tags": ["subtraction_sign_distribution_error"],
         "diagram_spec": None,
@@ -99,6 +107,10 @@ def arch_03_distributive_law_negative_monomial_binomial_sum(rng: random.Random) 
             f"Multiply -{a} by {b}x: {prod_x}x [1 mark]",
             f"Multiply -{a} by +{c}: {prod_c} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply -{a} by {b}x: {prod_x}x [1 mark]",
+            f"Multiply -{a} by +{c}: {prod_c} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{prod_x}x - {abs(prod_c)}"}",
         "hints": [
             f"Multiply both terms inside by -{a}.",
             f"(-{a}) x ({b}x) = {prod_x}x.",
@@ -132,6 +144,10 @@ def arch_04_distributive_law_negative_monomial_binomial_difference(rng: random.R
             f"Multiply -{a} by {b}x: {prod_x}x [1 mark]",
             f"Multiply -{a} by -{c}: +{prod_c} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply -{a} by {b}x: {prod_x}x [1 mark]",
+            f"Multiply -{a} by -{c}: +{prod_c} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{prod_x}x + {prod_c}"}",
         "hints": [
             f"Remember: a negative multiplied by a negative gives a positive.",
             f"(-{a}) x ({b}x) = {prod_x}x.",
@@ -162,6 +178,10 @@ def arch_05_distributive_law_variable_multiplier(rng: random.Random) -> Dict[str
             f"Multiply $x$ by {a}x: {a}x^2 [1 mark]",
             f"Multiply $x$ by {b}: {b}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply $x$ by {a}x: {a}x^2 [1 mark]",
+            f"Multiply $x$ by {b}: {b}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{a}x^2 + {b}x"}",
         "hints": [
             f"$x \\times x = x^2$.",
             f"$x \\times {a}x = {a}x^2$.",
@@ -192,6 +212,10 @@ def arch_06_distributive_law_variable_multiplier_with_negative(rng: random.Rando
             f"Multiply -x by {a}x: -{a}x^2 [1 mark]",
             f"Multiply -x by -{b}: +{b}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply -x by {a}x: -{a}x^2 [1 mark]",
+            f"Multiply -x by -{b}: +{b}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"-{a}x^2 + {b}x"}",
         "hints": [
             f"(-x) x ({a}x) = -{a}x^2.",
             f"(-x) x (-{b}) = +{b}x.",
@@ -225,6 +249,10 @@ def arch_07_distributive_law_monomial_with_variable_and_coefficient(rng: random.
             f"Multiply {a}x by {b}x: {prod_sq}x^2 [1 mark]",
             f"Multiply {a}x by {c}: {prod_lin}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply {a}x by {b}x: {prod_sq}x^2 [1 mark]",
+            f"Multiply {a}x by {c}: {prod_lin}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{prod_sq}x^2 + {prod_lin}x"}",
         "hints": [
             f"Multiply coefficients: {a} x {b} = {prod_sq}.",
             f"Multiply variables: $x \\times x = x^2$.",
@@ -258,6 +286,10 @@ def arch_08_distributive_law_monomial_with_variable_and_negative_coefficient(rng
             f"Multiply -{a}x by {b}x: {prod_sq}x^2 [1 mark]",
             f"Multiply -{a}x by -{c}: +{prod_lin}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply -{a}x by {b}x: {prod_sq}x^2 [1 mark]",
+            f"Multiply -{a}x by -{c}: +{prod_lin}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{prod_sq}x^2 + {prod_lin}x"}",
         "hints": [
             f"(-{a}x) x ({b}x) = {prod_sq}x^2.",
             f"(-{a}x) x (-{c}) = +{prod_lin}x.",
@@ -293,6 +325,9 @@ def arch_09_distributive_law_monomial_times_trinomial(rng: random.Random) -> Dic
         "marking_schema": [
             f"Expand all 3 terms: {t1}x^2 + {t2}x - {t3} [2 marks]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand all 3 terms: {t1}x^2 + {t2}x - {t3} [2 marks]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{t1}x^2 + {t2}x - {t3}"}",
         "hints": [
             f"Multiply {a} by {b}x^2 = {t1}x^2.",
             f"Multiply {a} by {c}x = {t2}x.",
@@ -328,6 +363,9 @@ def arch_10_distributive_law_negative_monomial_times_trinomial(rng: random.Rando
         "marking_schema": [
             f"Expand with careful signs: {t1}x^2 + {t2}x - {abs(t3)} [2 marks]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand with careful signs: {t1}x^2 + {t2}x - {abs(t3)} [2 marks]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{t1}x^2 + {t2}x - {abs(t3)}"}",
         "hints": [
             f"(-{a}) x ({b}x^2) = {t1}x^2.",
             f"(-{a}) x (-{c}x) = +{t2}x.",
@@ -363,6 +401,10 @@ def arch_11_expanding_and_simplifying_sum_of_two_distributed_brackets(rng: rando
             f"Expand both brackets: {a}x + {a * b} + {c}x + {c * d} [1 mark]",
             f"Combine like terms: {tot_x}x + {tot_const} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand both brackets: {a}x + {a * b} + {c}x + {c * d} [1 mark]",
+            f"Combine like terms: {tot_x}x + {tot_const} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot_x}x + {tot_const}"}",
         "hints": [
             f"Expand the first bracket: {a}(x + {b}) = {a}x + {a * b}.",
             f"Expand the second bracket: {c}(x + {d}) = {c}x + {c * d}.",
@@ -398,6 +440,10 @@ def arch_12_expanding_and_simplifying_difference_of_two_distributed_brackets(rng
             f"Expand with correct signs: {a}x + {a * b} - {c}x + {c * d} [1 mark]",
             f"Combine like terms: {tot_x}x + {tot_const} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand with correct signs: {a}x + {a * b} - {c}x + {c * d} [1 mark]",
+            f"Combine like terms: {tot_x}x + {tot_const} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot_x}x + {tot_const}"}",
         "hints": [
             f"First bracket: {a}x + {a * b}.",
             f"Second bracket: -{c}(x - {d}) = -{c}x + {c * d}.",
@@ -433,6 +479,10 @@ def arch_13_expanding_and_simplifying_variable_brackets_with_like_terms(rng: ran
             f"Expand brackets: x^2 + {a}x + 2x^2 - {2 * b}x [1 mark]",
             f"Combine like terms: {tot_sq}x^2 {sign} {abs_lin}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand brackets: x^2 + {a}x + 2x^2 - {2 * b}x [1 mark]",
+            f"Combine like terms: {tot_sq}x^2 {sign} {abs_lin}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{tot_sq}x^2 {sign} {abs_lin}x" if abs_lin != 0 else f"{tot_sq}x^2"}",
         "hints": [
             f"$x(x + {a}) = x^2 + {a}x$.",
             f"$2x(x - {b}) = 2x^2 - {2 * b}x$.",
@@ -465,6 +515,10 @@ def arch_14_expanding_binomial_product_positive_terms(rng: random.Random) -> Dic
             f"Apply FOIL: x^2 + {b}x + {a}x + {prod_ab} [1 mark]",
             f"Combine middle terms: x^2 + {sum_ab}x + {prod_ab} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Apply FOIL: x^2 + {b}x + {a}x + {prod_ab} [1 mark]",
+            f"Combine middle terms: x^2 + {sum_ab}x + {prod_ab} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"x^2 + {sum_ab}x + {prod_ab}"}",
         "hints": [
             "Use FOIL (First, Outer, Inner, Last).",
             f"First: $x \\times x = x^2$.",
@@ -500,8 +554,12 @@ def arch_15_expanding_binomial_product_mixed_signs(rng: random.Random) -> Dict[s
             f"FOIL expansion: x^2 - {b}x + {a}x - {prod_ab} [1 mark]",
             f"Combine like terms: x^2 {sign} {abs_diff}x - {prod_ab} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"FOIL expansion: x^2 - {b}x + {a}x - {prod_ab} [1 mark]",
+            f"Combine like terms: x^2 {sign} {abs_diff}x - {prod_ab} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"x^2 {sign} {abs_diff}x - {prod_ab}"}",
         "hints": [
-            f"First: $x^2$.",
+            'Focus on the core quantities and terms linked to expanding binomial product mixed signs within Algebraic Expressions 2.',
             f"Outer + Inner: -{b}x + {a}x = {diff_ab}x.",
             f"Last: (+{a}) x (-{b}) = -{prod_ab}.",
         ],
@@ -532,8 +590,12 @@ def arch_16_expanding_binomial_product_both_negative(rng: random.Random) -> Dict
             f"FOIL expansion: x^2 - {b}x - {a}x + {prod_ab} [1 mark]",
             f"Combine middle terms: x^2 - {sum_ab}x + {prod_ab} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"FOIL expansion: x^2 - {b}x - {a}x + {prod_ab} [1 mark]",
+            f"Combine middle terms: x^2 - {sum_ab}x + {prod_ab} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"x^2 - {sum_ab}x + {prod_ab}"}",
         "hints": [
-            f"First: $x^2$.",
+            'Focus on the core quantities and terms linked to expanding binomial product both negative within Algebraic Expressions 2.',
             f"Outer + Inner: -{b}x - {a}x = -{sum_ab}x.",
             f"Last: (-{a}) x (-{b}) = +{prod_ab}.",
         ],
@@ -563,6 +625,10 @@ def arch_17_squaring_binomial_sum(rng: random.Random) -> Dict[str, Any]:
             f"Rewrite as (x + {a})(x + {a}) and expand: x^2 + {a}x + {a}x + {sq} [1 mark]",
             f"Final trinomial: x^2 + {mid}x + {sq} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Rewrite as (x + {a})(x + {a}) and expand: x^2 + {a}x + {a}x + {sq} [1 mark]",
+            f"Final trinomial: x^2 + {mid}x + {sq} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"x^2 + {mid}x + {sq}"}",
         "hints": [
             f"$(x + {a})^2 = (x + {a})(x + {a})$.",
             f"Middle term is $2 \\times a \\times x = {mid}x$.",
@@ -594,6 +660,10 @@ def arch_18_squaring_binomial_difference(rng: random.Random) -> Dict[str, Any]:
             f"Rewrite as (x - {a})(x - {a}) [1 mark]",
             f"Trinomial result: x^2 - {mid}x + {sq} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Rewrite as (x - {a})(x - {a}) [1 mark]",
+            f"Trinomial result: x^2 - {mid}x + {sq} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"x^2 - {mid}x + {sq}"}",
         "hints": [
             f"$(x - {a})^2 = (x - {a})(x - {a})$.",
             f"Middle term is $-2 \\times a \\times x = -{mid}x$.",
@@ -652,6 +722,10 @@ def arch_20_product_of_sum_and_difference(rng: random.Random) -> Dict[str, Any]:
             f"Show outer and inner terms cancel: +{a}x - {a}x = 0 [1 mark]",
             f"Final difference of squares: x^2 - {sq} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Show outer and inner terms cancel: +{a}x - {a}x = 0 [1 mark]",
+            f"Final difference of squares: x^2 - {sq} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"x^2 - {sq}"}",
         "hints": [
             f"Notice that the two binomials are conjugates (identical terms with opposite signs).",
             f"Outer term = -{a}x; Inner term = +{a}x.",
@@ -685,10 +759,14 @@ def arch_21_dividing_binomial_by_numerical_monomial(rng: random.Random) -> Dict[
             f"Divide first term: ({a}x)/{c} = {m}x [1 mark]",
             f"Divide second term: {b}/{c} = {n} yielding {m}x + {n} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide first term: ({a}x)/{c} = {m}x [1 mark]",
+            f"Divide second term: {b}/{c} = {n} yielding {m}x + {n} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{m}x + {n}"}",
         "hints": [
             f"Split into two fractions: $\\frac{{{a}x}}{{{c}}} + \\frac{{{b}}}{{{c}}}$.",
-            f"{a} ÷ {c} = {m}.",
-            f"{b} ÷ {c} = {n}.",
+            'Recall the governing rule, relationship, or classification for dividing binomial by numerical monomial and write out the setup step.',
+            'Execute the full calculation or structured reasoning for dividing binomial by numerical monomial, checking units, signs, and Algebraic Expressions 2 conventions.',
         ],
         "misconception_tags": ["partial_fraction_division_error"],
         "diagram_spec": None,
@@ -715,10 +793,14 @@ def arch_22_dividing_binomial_by_variable_monomial(rng: random.Random) -> Dict[s
             f"Divide {a}x^2 by x: {a}x [1 mark]",
             f"Divide {b}x by x: {b} yielding {a}x + {b} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide {a}x^2 by x: {a}x [1 mark]",
+            f"Divide {b}x by x: {b} yielding {a}x + {b} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{a}x + {b}"}",
         "hints": [
             f"Split the numerator: $\\frac{{{a}x^2}}{{x}} + \\frac{{{b}x}}{{x}}$.",
-            f"$x^2 ÷ x = x$.",
-            f"$x ÷ x = 1$.",
+            'Recall the governing rule, relationship, or classification for dividing binomial by variable monomial and write out the setup step.',
+            'Execute the full calculation or structured reasoning for dividing binomial by variable monomial, checking units, signs, and Algebraic Expressions 2 conventions.',
         ],
         "misconception_tags": ["variable_cancellation_remainder_error"],
         "diagram_spec": None,
@@ -745,6 +827,9 @@ def arch_23_dividing_trinomial_by_variable_monomial(rng: random.Random) -> Dict[
         "marking_schema": [
             f"Divide each term by x: {a}x^2 + {b}x - {c} [2 marks]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide each term by x: {a}x^2 + {b}x - {c} [2 marks]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{a}x^2 + {b}x - {c}"}",
         "hints": [
             f"Divide each term in the numerator by $x$.",
             f"${a}x^3 ÷ x = {a}x^2$.",
@@ -776,6 +861,10 @@ def arch_24_dividing_polynomial_by_signed_monomial(rng: random.Random) -> Dict[s
             f"Divide {a}x^2 by -x: -{a}x [1 mark]",
             f"Divide -{b}x by -x: +{b} yielding -{a}x + {b} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide {a}x^2 by -x: -{a}x [1 mark]",
+            f"Divide -{b}x by -x: +{b} yielding -{a}x + {b} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"-{a}x + {b}"}",
         "hints": [
             f"Divide each term by -x.",
             f"Positive divided by negative is negative: ${a}x^2 ÷ (-x) = -{a}x$.",
@@ -809,6 +898,10 @@ def arch_25_dividing_polynomial_by_monomial_with_coefficient(rng: random.Random)
             f"Divide coefficients and powers: ({a}x^2)/({c}x) = {m}x [1 mark]",
             f"Divide second term: ({b}x)/({c}x) = {n} yielding {m}x + {n} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide coefficients and powers: ({a}x^2)/({c}x) = {m}x [1 mark]",
+            f"Divide second term: ({b}x)/({c}x) = {n} yielding {m}x + {n} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{m}x + {n}"}",
         "hints": [
             f"Split the fraction: $\\frac{{{a}x^2}}{{{c}x}} + \\frac{{{b}x}}{{{c}x}}$.",
             f"{a} ÷ {c} = {m} and $x^2 ÷ x = x$.",

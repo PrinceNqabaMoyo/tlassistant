@@ -46,7 +46,7 @@ def gen_subskill_33(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "For a single main member with no dependants, only the principal member rate applies."
     t2 = "The rate is R 230,00 per month."
-    t3 = f"Credit = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_33", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -83,7 +83,7 @@ def gen_subskill_34(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Add the main member credit and the first dependant credit."
     t2 = "R 230,00 + R 230,00."
-    t3 = f"Credit = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_34", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -116,7 +116,7 @@ def gen_subskill_35(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Main member = R 230, First dependant = R 230, and each child = R 154."
     t2 = f"(2 × R 230) + ({children} × R 154)."
-    t3 = f"Total = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_35", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -143,8 +143,8 @@ def gen_subskill_36(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: Annual Medical Tax Credit = {correct_ans}"
     )
     t1 = "Multiply the monthly medical tax credit by 12 months."
-    t2 = f"{_fmt_curr(monthly_mtc)} × 12."
-    t3 = f"Annual credit = {correct_ans}."
+    t2 = f"Compute {_fmt_curr(monthly_mtc)} × 12 carefully and verify the final units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_36", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -174,8 +174,8 @@ def gen_subskill_37(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: Final net annual tax = {correct_ans}"
     )
     t1 = "Subtract the annual medical tax credit directly from the annual tax liability."
-    t2 = f"{_fmt_curr(tax_after_rebates)} - {_fmt_curr(annual_mtc)}."
-    t3 = f"Net tax = {correct_ans}."
+    t2 = f"Compute {_fmt_curr(tax_after_rebates)} - {_fmt_curr(annual_mtc)} carefully and verify the final units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_37", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -204,8 +204,8 @@ def gen_subskill_38(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: Net monthly PAYE = {correct_ans}"
     )
     t1 = "Subtract the monthly medical tax credit from the preliminary monthly PAYE."
-    t2 = f"{_fmt_curr(paye_before_mtc)} - {_fmt_curr(monthly_mtc)}."
-    t3 = f"Actual PAYE deducted = {correct_ans}."
+    t2 = f"Compute {_fmt_curr(paye_before_mtc)} - {_fmt_curr(monthly_mtc)} carefully and verify the final units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_38", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -239,7 +239,7 @@ def gen_subskill_39(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Medical aid contribution is what you pay the medical scheme; medical tax credit is a tax relief given by SARS."
     t2 = "Contribution reduces take-home pay; tax credit reduces tax owed."
-    t3 = f"Correct explanation: {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_39", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -276,7 +276,7 @@ def gen_subskill_40(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Subtract the primary rebate, then subtract the annual medical tax credit."
     t2 = f"{_fmt_curr(tax_before)} - R 11 440 - {_fmt_curr(annual_mtc)}."
-    t3 = f"Final tax = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_40", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"

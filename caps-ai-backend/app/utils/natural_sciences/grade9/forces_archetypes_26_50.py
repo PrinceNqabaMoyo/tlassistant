@@ -288,7 +288,7 @@ def arch_31_broken_bar_magnet_always_forms_new_north_south_dipoles(rng: random.R
         ["magnetic_monopole_isolation_myth"],
         "Remember each tiny magnetic domain inside iron acts as a mini N–S magnet.",
         "Every broken fragment has BOTH an N pole and an S pole.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for forces, checking units, signs, and Forces conventions.', options=options,
     )
 
 
@@ -490,7 +490,7 @@ def arch_40_protons_fixed_in_nucleus_vs_mobile_outer_electrons_rule(rng: random.
         ["positive_charge_means_gaining_protons_myth"],
         "Positive object = deficit of electrons (electrons moved away!), NOT extra protons gained!",
         f"{truth}; protons stay locked in nucleus.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for forces, checking units, signs, and Forces conventions.', options=options,
     )
 
 
@@ -637,7 +637,7 @@ def arch_46_earthing_grounding_path_neutralising_excess_static_charge(rng: rando
         rng, "46", "46_earthing_grounding_path_neutralising_excess_static_charge", prompt, correct, sol, 2, "short_answer",
         ["thinking_earthing_destroys_electric_charge_myth"],
         "Earth accepts or supplies electrons seamlessly to make any conductor electrically neutral.",
-        exp,
+        'Recall the governing rule, relationship, or classification for forces and write out the setup step.',
         correct,
     )
 

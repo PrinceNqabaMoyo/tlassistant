@@ -485,7 +485,7 @@ def _gen_interest_adjustments(r: random.Random) -> List[Dict[str, Any]]:
                     rule_or_principle="Amounts owed to the business are shown in an accrued-income asset account until cash is received.",
                     method_or_formula="Debit Accrued income and credit Interest income with the same amount.",
                     record_link="This account must match the debit side of the corresponding journal entry and the asset carry-through in the Balance Sheet.",
-                    how_to_derive="Choose Accrued income because the business is still owed this money.",
+                    how_to_derive="Apply South African Accounting principles, DEAD CLIC rules, and year-end adjustment conventions to verify your answer.",
                     transfer_tip="In analysis tables, ask first whether the business owes money or is owed money to decide between accrued expenses and accrued income.",
                 ),
                 "int-inc-a-cr": _teaching_hint(

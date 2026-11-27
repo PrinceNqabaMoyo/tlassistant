@@ -155,7 +155,7 @@ def build_29_business_net_profit_or_loss_budget_calc(rng: random.Random) -> Dict
         rng, "29_business_net_profit_or_loss_budget_calc", "Budgeted Net Profit (A - B)", prompt,
         np, "Net Profit = Total Income (A) - Total Expenditure (B)", sol,
         "Add both income lines to get A, add all three expenditure lines to get B, then compute A - B.",
-        f"A = {tot_a}; B = {tot_b}; A - B = {np}.",
+        f"Evaluate A = {tot_a}; B = {tot_b}; A - B step by step to find the Rand amount.",
         ["ems_business_budget_net_profit_error"], marks=4,
     )
 
@@ -227,7 +227,7 @@ def build_32_unfavourable_expense_overspend_variance_calc(rng: random.Random) ->
         rng, "32_unfavourable_expense_overspend_variance_calc", "Unfavourable Expense Variance Calculation", prompt,
         var, "Expense Variance = Budgeted Expense - Actual Expense", sol,
         "For an expense, spending MORE than budgeted is negative (unfavourable).",
-        f"{bud} - {act} = {var}.",
+        f"Evaluate {bud} - {act} step by step to find the Rand amount.",
         ["ems_treats_overspend_as_positive_variance"], marks=3,
     )
 
@@ -246,7 +246,7 @@ def build_33_favourable_expense_underspend_variance_calc(rng: random.Random) -> 
         rng, "33_favourable_expense_underspend_variance_calc", "Favourable Expense Underspend Calculation", prompt,
         saved, "Expense Variance = Budget - Actual", sol,
         "Spending LESS than budgeted on an expense leaves cash saved (favourable positive variance).",
-        f"{bud} - {act} = {saved}.",
+        f"Evaluate {bud} - {act} step by step to find the Rand amount.",
         ["ems_expense_underspend_polarity_error"], marks=3,
     )
 
@@ -266,7 +266,7 @@ def build_34_revenue_variance_favourable_vs_unfavourable_calc(rng: random.Random
         rng, "34_revenue_variance_favourable_vs_unfavourable_calc", "Favourable Sales Variance Calculation", prompt,
         bonus, "Income Variance = Actual Income - Budgeted Income", sol,
         "Higher-than-budgeted income improves profit, so Actual - Budget gives a positive favourable variance.",
-        f"{act_sales} - {bud_sales} = {bonus}.",
+        f"Evaluate {act_sales} - {bud_sales} step by step to find the Rand amount.",
         ["ems_inverts_income_variance_polarity"], marks=3,
     )
 
@@ -312,7 +312,7 @@ def build_36_actual_vs_budget_variance_bars_visual(rng: random.Random) -> Dict[s
         rng, "36_actual_vs_budget_variance_bars_visual", "Budget vs Actual Comparison Bar Visual", prompt,
         var, "Expense Variance = Budget - Actual", sol,
         "Notice the red Actual bar rises higher than the blue Budget bar — an unfavourable overspend.",
-        f"{budget} - {actual} = {var}.",
+        f"Evaluate {budget} - {actual} step by step to find the Rand amount.",
         ["ems_variance_bar_sign_error"], marks=3,
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     )
@@ -373,7 +373,7 @@ def build_37_startup_one_column_business_budget_table(rng: random.Random) -> Dic
         rng, "37_startup_one_column_business_budget_table", "Startup Operating Budget Table",
         prompt, headers, rows, cmap, chints, md_memo,
         "Calculate Total Income (A) and Total Expenditure (B), then subtract A - B.",
-        f"A = {tot_a}; B = {tot_b}; Net Profit = {np}.",
+        f"Evaluate A = {tot_a}; B = {tot_b}; Net Profit step by step to find the Rand amount.",
         ["ems_startup_budget_table_error"], marks=6,
     )
 
@@ -432,7 +432,7 @@ def build_38_celebrate_catering_three_column_variance_table(rng: random.Random) 
         rng, "38_celebrate_catering_three_column_variance_table", "3-Column Budget Variance Schedule",
         prompt, headers, rows, cmap, chints, md_memo,
         "Remember: Income Variance = Actual - Budget; Expense Variance = Budget - Actual.",
-        f"Variances: Sales = {v_sal}, Ingredients = {v_ing}, Transport = {v_tr}, Net Profit = {v_np}.",
+        f"Evaluate Variances: Sales = {v_sal}, Ingredients = {v_ing}, Transport = {v_tr}, Net Profit step by step to find the Rand amount.",
         ["ems_3col_variance_sign_error"], marks=8,
     )
 
@@ -452,7 +452,7 @@ def build_39_missing_budget_line_item_reverse_calc(rng: random.Random) -> Dict[s
         rng, "39_missing_budget_line_item_reverse_calc", "Missing Expenditure Line Item", prompt,
         stock, "Missing Line Item = Total Budgeted Expenditure - Known Expenses", sol,
         "Subtract the known expenses from Total Expenditure (B).",
-        f"{tot_b} - ({rent} + {wages}) = {stock}.",
+        f"Evaluate {tot_b} - ({rent} + {wages}) step by step to find the Rand amount.",
         ["ems_reverse_budget_line_error"], marks=3,
     )
 
@@ -496,7 +496,7 @@ def build_41_percentage_budget_variance_calc(rng: random.Random) -> Dict[str, An
         rng, "41_percentage_budget_variance_calc", "Percentage Budget Variance", prompt,
         pct, "% Variance = ((Actual - Budget) / Budget) × 100", sol,
         "Always divide the Rand variance by the original BUDGET figure, never by Actual.",
-        f"{act - bud} / {bud} × 100 = {pct}%.",
+        f"Evaluate {act - bud} / {bud} × 100 step by step to find the Rand amount.",
         ["ems_divides_by_actual_instead_of_budget"], marks=4, unit="%",
     )
 
@@ -546,7 +546,7 @@ def build_42_multi_revenue_stream_business_budget_table(rng: random.Random) -> D
         rng, "42_multi_revenue_stream_business_budget_table", "Multi-Stream Business Budget Table",
         prompt, headers, rows, cmap, chints, md_memo,
         "Sum all three revenue streams into Total Income (A) before subtracting Total Expenditure (B).",
-        f"Total A = {tot_a}; Net Profit = {np}.",
+        f"Evaluate Total A = {tot_a}; Net Profit step by step to find the Rand amount.",
         ["ems_misses_ancillary_business_income"], marks=6,
     )
 
@@ -603,7 +603,7 @@ def build_44_net_profit_variance_reconciliation_calc(rng: random.Random) -> Dict
         rng, "44_net_profit_variance_reconciliation_calc", "Net Profit Variance Reconciliation", prompt,
         np_var, "Net Profit Variance = Favourable Sales Variance - Expense Overspend", sol,
         "Stronger sales boost profit, while overspending reduces profit.",
-        f"{inc_var} - {abs(exp_var)} = {np_var}.",
+        f"Evaluate {inc_var} - {abs(exp_var)} step by step to find the Rand amount.",
         ["ems_adds_overspend_to_profit_variance"], marks=3,
     )
 
@@ -629,7 +629,7 @@ def build_45_fixed_vs_variable_business_overhead_budget(rng: random.Random) -> D
         rng, "45_fixed_vs_variable_business_overhead_budget", "Flexible Fixed + Variable Cost Budget", prompt,
         tot_new, "Total Cost = Fixed Rent + (Variable Cost per Unit × New Units)", sol,
         "Remember Fixed Rent does NOT double when unit volume rises, only Variable Unit Costs scale!",
-        f"{fixed_rent} + ({unit_c} × {q_new}) = {tot_new}.",
+        f"Evaluate {fixed_rent} + ({unit_c} × {q_new}) step by step to find the Rand amount.",
         ["ems_scales_fixed_rent_with_sales_volume"], marks=4,
     )
 
@@ -648,7 +648,7 @@ def build_46_minimum_units_sold_to_balance_budget_calc(rng: random.Random) -> Di
         rng, "46_minimum_units_sold_to_balance_budget_calc", "Units Needed to Balance Budget", prompt,
         units, "Units = Total Budgeted Expenditure ÷ Selling Price per Unit", sol,
         "Divide Total Expenditure (B) by the Rand selling price per box.",
-        f"{tot_b} ÷ {price} = {units}.",
+        f"Evaluate {tot_b} ÷ {price} step by step to find the Rand amount.",
         ["ems_multiplies_price_and_expenditure"], marks=3, unit="units",
     )
 
@@ -702,7 +702,7 @@ def build_47_two_month_projected_operating_budget_table(rng: random.Random) -> D
         rng, "47_two_month_projected_operating_budget_table", "2-Month Projected Operating Budget",
         prompt, headers, rows, cmap, chints, md_memo,
         "Cross-check horizontally (Month 1 + Month 2 = Total) and vertically (Income - Expenditure = Net Profit).",
-        f"M1 NP = {m1_p}, M2 NP = {m2_p}, Combined NP = {tot_p}.",
+        f"Evaluate M1 NP = {m1_p}, M2 NP = {m2_p}, Combined NP step by step to find the Rand amount.",
         ["ems_2month_crossfoot_budget_error"], marks=8,
     )
 
@@ -723,7 +723,7 @@ def build_48_profit_reinvestment_allocation_visual(rng: random.Random) -> Dict[s
         rng, "48_profit_reinvestment_allocation_visual", "Profit Reinvestment & Reserve Allocation", prompt,
         draw, "Drawings = Net Profit - (Reinvested Stock + Cash Reserve)", sol,
         "Subtract both reinvested stock and emergency business reserves from Total Net Profit.",
-        f"{np} - ({reinv} + {reserve}) = {draw}.",
+        "Use Drawings = Net Profit - (Reinvested Stock + Cash Reserve) and check each subtraction step.",
         ["ems_reinvestment_subtraction_error"], marks=3,
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     )
@@ -825,7 +825,7 @@ def build_50_capstone_business_three_column_budget_variance_table(rng: random.Ra
         rng, "50_capstone_business_three_column_budget_variance_table", "Capstone 3-Column Business Budget Table",
         prompt, headers, rows, cmap, chints, md_memo,
         "Compute column totals B first, then Net Profit (A - B), then reconcile variances.",
-        f"Actual NP = {a_np}; Budget NP = {b_np}; Net Profit Variance = {v_np}.",
+        f"Evaluate Actual NP = {a_np}; Budget NP = {b_np}; Net Profit Variance step by step to find the Rand amount.",
         ["ems_capstone_budget_variance_error"], marks=10,
     )
 

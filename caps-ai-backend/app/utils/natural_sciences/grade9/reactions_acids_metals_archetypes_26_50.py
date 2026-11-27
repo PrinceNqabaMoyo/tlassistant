@@ -147,7 +147,7 @@ def arch_26_zinc_plus_hydrochloric_acid_balanced_equation(rng: random.Random) ->
     prompt = (
         f"A small sample of **{form}** ($\\text{{Zn}}$) is placed into dilute hydrochloric acid ($\\text{{HCl}}$) inside a gas syringe generator.\n\n"
         "1. Write the **word equation** [1].\n"
-        "2. Write the **balanced chemical equation** ($\\text{{Zn}}$ forms $Zn^{2+}$ ions) [2]."
+        "2. Write the **balanced chemical equation** ($\\text{Zn}$ forms $Zn^{2+}$ ions) [2]."
     )
     correct = "Zinc + Hydrochloric acid -> Zinc chloride + Hydrogen gas; Zn + 2HCl -> ZnCl2 + H2"
     sol = (
@@ -179,7 +179,7 @@ def arch_27_iron_plus_hydrochloric_acid_balanced_equation(rng: random.Random) ->
         rng, "27", "27_iron_plus_hydrochloric_acid_balanced_equation", prompt, correct, sol, 3, "short_answer",
         ["iron_hcl_omits_2_coefficient_error"],
         "Iron(II) chloride is explicitly FeCl2, so 2 HCl molecules are needed.",
-        "Fe + 2HCl -> FeCl2 + H2.",
+        'Recall the governing rule, relationship, or classification for reactions acids metals and write out the setup step.',
         correct,
     )
 
@@ -227,7 +227,7 @@ def arch_29_sodium_or_potassium_explosive_hazard_with_acids(rng: random.Random) 
         ["group1_metals_safe_in_school_acid_experiments_myth"],
         "Recall Group 1 alkali metals react violently even with pure water!",
         "Explosive exothermic H2 release splatters corrosive acid.",
-        correct, options=options,
+        'Execute the full calculation or structured reasoning for reactions acids metals, checking units, signs, and Reactions Acids Metals conventions.', options=options,
     )
 
 
@@ -275,7 +275,7 @@ def arch_31_zinc_plus_sulfuric_acid_balanced_equation(rng: random.Random) -> Dic
         rng, "31", "31_zinc_plus_sulfuric_acid_balanced_equation", prompt, correct, sol, 2, "multiple_choice",
         ["zinc_sulfate_makes_water_error"],
         "Pure metal + acid NEVER creates water (H2O); it makes H2 gas!",
-        "Zn + H2SO4 -> ZnSO4 + H2.",
+        'Recall the governing rule, relationship, or classification for reactions acids metals and write out the setup step.',
         correct, options=options,
     )
 
@@ -355,7 +355,7 @@ def arch_35_ranking_metal_reactivity_from_bubble_rate_observations(rng: random.R
     labels, rates, ranking = order_pairs
     spec = _svg_reactivity_tubes(rng, labels, rates)
     prompt = (
-        "Equal-sized strips of **Mg, Zn, Fe, and Cu** are dropped simultaneously into identical test tubes containing $1\\text{{ M}}$ HCl at $25\\,^\\circ\\text{{C}}$, shown in the diagram.\n\n"
+        "Equal-sized strips of **Mg, Zn, Fe, and Cu** are dropped simultaneously into identical test tubes containing $1\\text{ M}$ HCl at $25\\,^\\circ\\text{C}$, shown in the diagram.\n\n"
         "1. Rank the four metals from **most reactive to least reactive** using the hydrogen bubble rates visible [2].\n"
         "2. Identify which tube produces ZERO bubbles [1]."
     )
@@ -675,8 +675,8 @@ def arch_49_identifying_unknown_gas_pop_test_vs_glowing_splint_vs_limewater(rng:
         rng, "49", "49_identifying_unknown_gas_pop_test_vs_glowing_splint_vs_limewater", prompt, correct, sol, 2, "short_answer",
         ["mixing_glowing_splint_o2_test_with_burning_splint_h2_pop_test"],
         "Carefully distinguish GLOWING splint (relights O2) vs BURNING/LIT splint (pop for H2) vs LIMEWATER (CO2).",
-        f"{g_lbl} -> {ans}.",
-        correct,
+        'Recall the governing rule, relationship, or classification for reactions acids metals and write out the setup step.',
+        'Execute the full calculation or structured reasoning for reactions acids metals, checking units, signs, and Reactions Acids Metals conventions.',
     )
 
 

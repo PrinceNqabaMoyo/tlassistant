@@ -155,7 +155,7 @@ def _gen_vat_inclusive_calc(r: random.Random):
                 f"Calculate the VAT amount."
             ),
             correct_answer=vat_amt, unit="R",
-            working_formula=f"{_money(inclusive)} × 15/115 = {_money(vat_amt)}",
+            working_formula="Apply 15/115 to extract VAT from a VAT-inclusive amount, or multiply VAT by 115/15 for the inclusive total.",
         )
     else:
         return _make_calc(
@@ -235,7 +235,7 @@ def _gen_vat_on_bad_debts(r: random.Random):
             f"claimed back from SARS."
         ),
         correct_answer=vat, unit="R",
-        working_formula=f"{_money(bad_debts_incl)} × 15/115 = {_money(vat)}",
+        working_formula="Apply 15/115 to extract VAT from a VAT-inclusive amount, or multiply VAT by 115/15 for the inclusive total.",
     )
 
 
@@ -259,7 +259,7 @@ def _gen_vat_on_discount(r: random.Random):
         ),
         correct_answer=vat, unit="R",
         working_formula=(
-            f"{_money(total_discount)} × 15/115 = {_money(vat)}. "
+            "Apply 15/115 to extract VAT from a VAT-inclusive amount, or multiply VAT by 115/15 for the inclusive total."
             f"Effect: {effect}"
         ),
     )
@@ -302,7 +302,7 @@ def _gen_transaction_effect(r: random.Random):
     scenarios = [
         {
             "desc": f"Received discount of {_money(17250.0)} when settling a supplier's account",
-            "calc": f"{_money(17250.0)} × 15/115 = {_money(2250.0)}",
+            "calc": "Apply 15/115 to extract VAT from a VAT-inclusive amount, or multiply VAT by 115/15 for the inclusive total.",
             "amount": 2250.0,
             "effect": "Increase (cancels input VAT previously claimed)",
         },

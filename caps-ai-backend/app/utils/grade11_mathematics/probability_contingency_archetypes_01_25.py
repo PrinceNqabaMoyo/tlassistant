@@ -4,7 +4,7 @@ Part 1 of 2: Grounded in official South African curriculum standards:
 - The addition rule for any two events: P(A or B) = P(A) + P(B) - P(A and B).
 - Two-set Venn diagrams with counts, probabilities, and algebraic unknowns (x in intersection).
 - Independent vs dependent events: mathematical proof using P(A and B) = P(A) * P(B).
-Zero-LLM: 100% deterministic Python & SymPy calculations with South African comma decimals ({{,}}).
+Zero-LLM: 100% deterministic Python & SymPy calculations with South African comma decimals ({,}).
 """
 
 from __future__ import annotations

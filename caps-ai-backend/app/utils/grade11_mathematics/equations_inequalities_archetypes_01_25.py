@@ -1370,7 +1370,7 @@ def build_25_quadratic_equation_with_unknown_coefficient(r: random.Random) -> Di
         sample_answer=ans_latex,
         canonical_solution=sol,
         marking_schema={"total_marks": 3, "steps": [{"desc": f"Substitute x = {r1}", "marks": 1}, {"desc": f"Solve k = {b}", "marks": 1}, {"desc": f"Find second root x = {r2}", "marks": 1}]},
-        hints={"nudge": f"Substitute x = {r1} directly into the equation to solve for k.", "concept": "Since x = r1 is a root, replacing x with {r1} makes the equation true.", "breakdown": f"({r1})² + k({r1}) + {c} = 0 \\implies k = {b}. Then factorise x² + {b}x + {c} = 0 to find the second root x = {r2}."},
+        hints={"nudge": f"Substitute x = {r1} directly into the equation to solve for k.", "concept": f"Since x = r1 is a root, replacing x with {r1} makes the equation true.", "breakdown": f"({r1})² + k({r1}) + {c} = 0 \\implies k = {b}. Then factorise x² + {b}x + {c} = 0 to find the second root x = {r2}."},
         misconception_tags=["failing_to_substitute_given_root_into_equation"],
         term=1,
         caps_weight_percent=20,

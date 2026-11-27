@@ -44,7 +44,7 @@ def gen_subskill_33(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Convert the depth from millimetres to metres (divide by 1 000) first."
     t2 = f"Calculation: {length} × {width} × {depth_m}."
-    t3 = f"Volume of gravel = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -85,8 +85,8 @@ def gen_subskill_34(r: random.Random) -> Dict[str, Any]:
         f"3. Total cost = {bags_needed} × {_fmt_curr(bag_price)} = {_fmt_curr(total_cost)}."
     )
     t1 = "Divide total volume needed by 0,5 and round up to the next whole number."
-    t2 = f"Number of bags = {bags_needed}. Multiply by {_fmt_curr(bag_price)}."
-    t3 = f"Purchase: {correct_ans}."
+    t2 = f"Evaluate Number of bags carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     # Custom options
     cand_under = f"{bags_needed - 1} bags ({_fmt_curr((bags_needed - 1) * bag_price)})"
@@ -140,8 +140,8 @@ def gen_subskill_35(r: random.Random) -> Dict[str, Any]:
         f"2. Total volume for {num_beds} boxes = {num_beds} × {_fmt(vol_one, 3)} m³ = {correct_ans}."
     )
     t1 = "Calculate the volume of a single rectangular planter box, then multiply by the number of boxes."
-    t2 = f"Single box: {length} × {width} × {depth} = {_fmt(vol_one, 3)} m³. Multiply by {num_beds}."
-    t3 = f"Total volume = {correct_ans}."
+    t2 = f"Evaluate Single box: {length} × {width} × {depth} carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -189,8 +189,8 @@ def gen_subskill_36(r: random.Random) -> Dict[str, Any]:
         f"4. Round up to whole bags: {correct_ans}."
     )
     t1 = "Find volume in m³ (Area × depth in metres), multiply by 1 000 to get dm³, then divide by 30."
-    t2 = f"Volume = {_fmt(vol_dm3, 1)} dm³. Bags = {_fmt(vol_dm3 / bag_size_dm3, 2)} -> round up."
-    t3 = f"Number of bags = {correct_ans}."
+    t2 = f"Evaluate Volume = {_fmt(vol_dm3, 1)} dm³. Bags carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     # Custom options
     cand_down = f"{max(1, bags_needed - 3)} bags"
@@ -242,7 +242,7 @@ def gen_subskill_37(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Convert both the trench width and depth from millimetres to metres before multiplying."
     t2 = f"Calculation: {length} × {width_m} × {depth_m}."
-    t3 = f"Excavation volume = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -287,7 +287,7 @@ def gen_subskill_38(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Multiply roof area by rainfall depth, then multiply by the collection efficiency percentage."
     t2 = f"Calculation: {roof_area} × {rainfall_mm} × {efficiency}."
-    t3 = f"Harvested volume = {correct_ans}."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     # Custom options
     no_eff = f"{_fmt(roof_area * rainfall_mm, 1)} L"
@@ -332,8 +332,8 @@ def gen_subskill_39(r: random.Random) -> Dict[str, Any]:
         f"2. Convert to kL: {water_present_ml} ML × 1 000 kL/ML = {_fmt(water_present_kl, 1)} kL."
     )
     t1 = "Calculate percentage of the full capacity in ML, then multiply by 1 000 to get kL."
-    t2 = f"{capacity_ml} × {pct_full}% = {_fmt(water_present_ml, 1)} ML. Multiply by 1 000 for kL."
-    t3 = f"Current water storage = {correct_ans}."
+    t2 = f"Evaluate {capacity_ml} × {pct_full}% carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     # Custom options
     opt_deficit_ml = round(capacity_ml * (1 - pct_full / 100.0), 1)
@@ -392,8 +392,8 @@ def gen_subskill_40(r: random.Random) -> Dict[str, Any]:
         f"4. Volume in Litres = {_fmt(evap_vol_m3)} × 1 000 = {_fmt(evap_litres)} L."
     )
     t1 = "Surface area = Length × Width. Convert evaporation depth from mm to m, then multiply Area × depth."
-    t2 = f"Area = {_fmt(surface_area)} m². Depth = {_fmt(evap_m, 3)} m. Volume = {_fmt(evap_vol_m3)} m³."
-    t3 = f"Evaporation loss = {correct_ans}."
+    t2 = f"Evaluate Area = {_fmt(surface_area)} m². Depth = {_fmt(evap_m, 3)} m. Volume carefully and check the units."
+    t3 = "Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas."
 
     # Custom options
     opt_no_mm_conv = f"{_fmt(surface_area * evap_mm)} m³ ({_fmt(surface_area * evap_mm * 1000)} L)"

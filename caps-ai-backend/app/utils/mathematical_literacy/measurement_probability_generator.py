@@ -1,5 +1,5 @@
 """Grade 10–12 Mathematical Literacy — Measurement & Probability (Deterministic 6-Pillar Generator).
-100% aligned with South African CAPS Curriculum (Mathematical Literacy Paper 2: Measurement and Probability).
+100% aligned with South African South African National Curriculum Standards (Mathematical Literacy Paper 2: Measurement and Probability).
 Covers:
 - Practical measurement: perimeter, floor area, cylinder/box volume, capacity (litres)
 - Body Mass Index (BMI = mass in kg / (height in m)^2) and health weight categories

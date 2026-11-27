@@ -1,216 +1,172 @@
-"""Grade 11 Business Studies - Term 2 - Topic 12: Professionalism and ethics.
+"""Grade 11 Business Studies Term 2 Topic 10: Ethics and professionalism.
+Central 50-Archetype Dispatcher & Generator Module.
 
-Deterministic generator (seeded RNG + curated CAPS content banks).
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
 """
+
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
-from .._g11_common import TopicMeta, hint_sections, make_generate, with_metadata
-
-META = TopicMeta(
-    topic_id='grade11_business_studies',
-    subtopic_id='professionalism_and_ethics',
-    curriculum_reference='Term 2 > Professionalism and ethics',
-    id_prefix='g11_bs_ethics',
+from app.utils.grade11_business_studies.term_2.professionalism_and_ethics_archetypes_01_25 import (
+    BUILDERS_01_25,
+)
+from app.utils.grade11_business_studies.term_2.professionalism_and_ethics_archetypes_26_50 import (
+    BUILDERS_26_50,
+)
+from app.utils.grade11_business_studies.term_2.professionalism_and_ethics_legacy_generator import (
+    generate as generate_legacy,
 )
 
-LO_CONCEPTS = 'lo_professionalism_ethics_concepts'
-LO_THEORIES = 'lo_theories_of_ethics'
-LO_PRACTICE = 'lo_ethical_business_practice'
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
+
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+ARCHETYPE_BUILDERS.update(BUILDERS_01_25)
+ARCHETYPE_BUILDERS.update(BUILDERS_26_50)
+
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
 
 
-def _concept_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Ethics',
-            'prompt': 'The moral principles that govern a person\'s behaviour when conducting an activity are called …',
-            'options': ['professionalism', 'ethics', 'legislation', 'culture'],
-            'correct_index': 1,
-            'explanation': 'Ethics refers to the moral principles that govern a person\'s behaviour, or the moral principles applied when conducting an activity.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify the moral principles.',
-                'Ethics = moral principles of right and wrong.',
-                'Professionalism is about applying skills/knowledge in a job.',
-            ),
-            'guidelines': ['Link "moral principles" to ethics.'],
-        }, subskill='concepts', learning_objective_id=LO_CONCEPTS, question_family_id='ethics_definition', concept_id='ethics', concept_group='concepts', misconception_tags=['confuses_ethics_with_professionalism'], diagnostic_tags=['definition', 'ethics']),
-        with_metadata({
-            'title': 'Professionalism',
-            'prompt': 'When people with specific skills and abilities use their knowledge in a specific job or profession, this is called …',
-            'options': ['ethics', 'professionalism', 'morality', 'corruption'],
-            'correct_index': 1,
-            'explanation': 'Professionalism is when people with specific skills and abilities use their knowledge in a specific job or profession.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify applying skills in a job.',
-                'Professionalism = using skills/knowledge in a profession.',
-                'Ethics is about moral right and wrong.',
-            ),
-            'guidelines': ['Link "skills/knowledge in a job" to professionalism.'],
-        }, subskill='concepts', learning_objective_id=LO_CONCEPTS, question_family_id='professionalism_definition', concept_id='professionalism', concept_group='concepts', misconception_tags=['confuses_professionalism_with_ethics'], diagnostic_tags=['definition', 'professionalism']),
-        with_metadata({
-            'title': 'Consequential theory',
-            'prompt': 'An ethical theory that judges whether an action is right based on its outcomes/consequences is the …',
-            'options': ['rights approach', 'consequential theory', 'common good approach', 'virtue theory'],
-            'correct_index': 1,
-            'explanation': 'The consequential theory judges whether an action is right or wrong based on its outcomes/consequences.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on what the theory looks at.',
-                'Consequential theory judges by outcomes/consequences.',
-                'The rights approach focuses on protecting rights instead.',
-            ),
-            'guidelines': ['Judging by outcomes = consequential theory.'],
-        }, subskill='concepts', learning_objective_id=LO_THEORIES, question_family_id='consequential_theory_definition', concept_id='consequential_theory', concept_group='theories', misconception_tags=['confuses_consequential_with_rights'], diagnostic_tags=['definition', 'theories']),
-        with_metadata({
-            'title': 'Common good approach',
-            'prompt': 'An ethical approach that judges actions by how well they serve the welfare of the whole community is the …',
-            'options': ['rights approach', 'consequential theory', 'common good approach', 'self-interest theory'],
-            'correct_index': 2,
-            'explanation': 'The common good approach judges actions by how well they serve the welfare/interests of the whole community.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on whose interests matter.',
-                'Common good = welfare of the whole community.',
-                'The rights approach focuses on individual rights.',
-            ),
-            'guidelines': ['Welfare of the community = common good approach.'],
-        }, subskill='concepts', learning_objective_id=LO_THEORIES, question_family_id='common_good_definition', concept_id='common_good_approach', concept_group='theories', misconception_tags=['confuses_common_good_with_rights'], diagnostic_tags=['definition', 'theories']),
-        with_metadata({
-            'title': 'Rights approach',
-            'prompt': 'An ethical approach that judges actions by whether they respect and protect the rights of those affected is the …',
-            'options': ['rights approach', 'consequential theory', 'common good approach', 'profit approach'],
-            'correct_index': 0,
-            'explanation': 'The rights approach judges actions by whether they respect and protect the moral rights of those affected.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on what is protected.',
-                'Rights approach = protecting people\'s rights.',
-                'Consequential theory focuses on outcomes.',
-            ),
-            'guidelines': ['Protecting rights = rights approach.'],
-        }, subskill='concepts', learning_objective_id=LO_THEORIES, question_family_id='rights_approach_definition', concept_id='rights_approach', concept_group='theories', misconception_tags=['confuses_rights_with_consequential'], diagnostic_tags=['definition', 'theories']),
-        with_metadata({
-            'title': 'Ethical business practice',
-            'prompt': 'Which of the following is an example of ethical business practice?',
-            'options': [
-                'Paying workers below the minimum wage',
-                'Paying fair wages and providing quality goods',
-                'Selling counterfeit goods',
-                'Misleading customers in adverts',
-            ],
-            'correct_index': 1,
-            'explanation': 'Ethical business practices include paying fair wages, providing quality goods and services, and not building a business at someone else\'s expense.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify the morally right practice.',
-                'Fair wages and quality goods are ethical.',
-                'Counterfeits and misleading adverts are unethical.',
-            ),
-            'guidelines': ['Look for fair, honest treatment of stakeholders.'],
-        }, subskill='concepts', learning_objective_id=LO_PRACTICE, question_family_id='ethical_practice_identification', concept_id='ethical_practice', concept_group='practice', misconception_tags=['confuses_ethical_with_unethical'], diagnostic_tags=['identification', 'practice']),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _application_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Apply an ethical theory',
-            'prompt': 'A factory considers dumping waste in a river to save money. Using the common good approach, explain whether this decision is ethical. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'The common good approach considers the welfare of the whole community.',
-                'Dumping waste harms the community (health, water, environment).',
-                'It serves the business\'s interest at the community\'s expense.',
-                'Therefore the decision is unethical under the common good approach.',
-            ],
-            'sample_answer': 'Under the common good approach, an action is ethical if it serves the welfare of the whole community. Dumping waste in the river harms the community\'s health, water and environment for the business\'s own gain, so the decision is unethical.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Apply the named theory to the case.',
-                'Common good = community welfare comes first.',
-                'Weigh community harm against business gain.',
-            ),
-            'answer_part_hints': ['State what the theory looks at.', 'Apply it to the decision.'],
-            'guidelines': ['Apply the theory, do not just define it.'],
-            'teaching_note': 'Reward applying the common good approach to reach a judgement.',
-            'keywords': ['common good', 'community', 'welfare', 'harm', 'unethical', 'environment'],
-        }, subskill='application', learning_objective_id=LO_THEORIES, question_family_id='apply_theory_scenario', concept_id='common_good_approach', concept_group='theories', scenario_family_id='factory_waste', diagnostic_tags=['scenario_analysis', 'theories'], answer_structure_tags=['apply', 'judge'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Good vs bad decision',
-            'prompt': 'A manager discovers a product defect but ships the goods anyway to meet a deadline. Identify whether this is a good or bad ethical decision and recommend the ethical action. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'This is a bad (unethical) decision.',
-                'It puts profit/deadlines above customer safety and honesty.',
-                'Ethical action: hold the goods and fix the defect / inform customers.',
-                'Provide quality goods and act honestly with stakeholders.',
-            ],
-            'sample_answer': 'This is a bad, unethical decision because it puts the deadline and profit above customer safety and honesty. The ethical action is to hold the defective goods, fix the defect and provide quality products, being honest with customers rather than shipping faulty goods.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Judge the decision, then recommend.',
-                'Shipping known defects harms customers = unethical.',
-                'Ethical action provides quality goods honestly.',
-            ),
-            'answer_part_hints': ['Classify the decision.', 'Recommend the ethical action.'],
-            'guidelines': ['Justify and recommend.'],
-            'teaching_note': 'Reward correct judgement plus an ethical recommendation.',
-            'keywords': ['unethical', 'defect', 'honesty', 'quality', 'customers', 'safety'],
-        }, subskill='application', learning_objective_id=LO_PRACTICE, question_family_id='good_bad_decision_scenario', concept_id='ethical_practice', concept_group='practice', scenario_family_id='defect_shipment', diagnostic_tags=['scenario_analysis', 'practice'], answer_structure_tags=['identify', 'recommend'], minimum_mastery_score=0.6),
-    ]
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-def _discussion_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Theories of ethics',
-            'prompt': 'Briefly explain the consequential theory, the common good approach and the rights approach as theories of ethics that apply to the workplace. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'Consequential theory: judges actions by their outcomes/consequences.',
-                'Common good approach: judges actions by the welfare of the whole community.',
-                'Rights approach: judges actions by whether they respect/protect rights.',
-                'Each theory is explained distinctly.',
-            ],
-            'sample_answer': 'The consequential theory judges whether an action is right based on its outcomes or consequences. The common good approach judges actions by how well they serve the welfare of the whole community. The rights approach judges actions by whether they respect and protect the rights of those affected.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Explain each theory distinctly.',
-                'Consequences, community welfare, rights - one each.',
-                'Keep the three theories clearly separate.',
-            ),
-            'answer_part_hints': ['Explain each theory.', 'Keep them distinct.'],
-            'guidelines': ['Cover all three theories.'],
-            'teaching_note': 'Reward distinct, accurate explanations of all three theories.',
-            'keywords': ['consequential', 'outcomes', 'common good', 'community', 'rights', 'protect'],
-        }, subskill='discussion', learning_objective_id=LO_THEORIES, question_family_id='theories_of_ethics_discussion', concept_id='theories', concept_group='theories', diagnostic_tags=['discussion', 'theories'], answer_structure_tags=['explain', 'distinguish'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Benefits of ethical business ventures',
-            'prompt': 'Discuss the advantages/benefits of ethical business ventures. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'Builds a good reputation and customer trust/loyalty.',
-                'Attracts and retains good employees and investors.',
-                'Reduces legal risk and the cost of misconduct.',
-                'Supports long-term sustainability and community goodwill.',
-            ],
-            'sample_answer': 'Ethical business ventures build a good reputation and earn customer trust and loyalty, which increases sales. They attract and retain good employees and investors, reduce the legal risk and cost of misconduct, and support long-term sustainability and community goodwill.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'List benefits of acting ethically.',
-                'Think reputation, trust, talent and risk.',
-                'Ethics also supports long-term sustainability.',
-            ),
-            'answer_part_hints': ['Give several benefits.', 'Explain each.'],
-            'guidelines': ['Provide at least three benefits.'],
-            'teaching_note': 'Reward distinct, business-linked benefits of ethics.',
-            'keywords': ['ethical', 'reputation', 'trust', 'loyalty', 'employees', 'sustainability'],
-        }, subskill='discussion', learning_objective_id=LO_PRACTICE, question_family_id='benefits_of_ethics_discussion', concept_id='ethical_practice', concept_group='practice', diagnostic_tags=['discussion', 'practice'], answer_structure_tags=['list', 'explain'], minimum_mastery_score=0.6),
-    ]
+def generate(seed: Optional[int] = None, subskill_id: Optional[str] = None, **kwargs: Any) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 11 Ethics & Professionalism.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        **kwargs: Optional legacy parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    # Legacy subskill parameter forwarding
+    subskill = subskill_id or kwargs.get("subskill")
+    if subskill and subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
 
 
-generate = make_generate(META, _concept_pool, _application_pool, _discussion_pool)
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise KeyError(f"Archetype subskill '{subskill_id}' not found in registry.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(seed: int = 101, **kwargs: Any) -> Dict[str, Any]:
+    """Variant dispatcher compatible with backend query params."""
+    subskill_id = kwargs.get("subskill") or kwargs.get("subskill_id")
+    return generate(seed=seed, subskill_id=subskill_id, **kwargs)
+
+
+def generate_batch(seeds: List[int], subskill_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Generates a batch of questions across multiple seeds."""
+    return [generate(seed=s, subskill_id=subskill_id) for s in seeds]
+
+
+def generate_questions(seed: int = 101, count: int = 1) -> List[Dict[str, Any]]:
+    """Legacy question list interface."""
+    return [generate(seed=seed + i) for i in range(count)]
+
+
+# Legacy router aliases
+generate_ethics = generate
+generate_professionalism = generate
+generate_professionalism_and_ethics = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['02_meaning_of_ethical_behaviour', '03_differences_between_professionalism_and_ethics', '04_principles_of_ethics_competency', '05_principles_of_ethics_integrity_and_honesty', '06_principles_of_ethics_respect_and_dignity', '07_principles_of_ethics_objectivity_and_fairness', '08_principles_of_ethics_confidentiality_and_popia', '09_principles_of_ethics_transparency_and_full_disclosure', '10_principles_of_ethics_conflict_of_interest_avoidance', '11_principles_of_ethics_caring_and_social_responsibility', '12_principles_of_ethics_environmental_sustainability', '13_theories_of_ethics_consequentialist_theory', '14_theories_of_ethics_common_good_approach', '15_theories_of_ethics_rights_approach', '17_decision_making_good_vs_bad_decisions_distinction', '18_good_business_decisions_characteristics_and_examples', '19_bad_business_decisions_characteristics_and_consequences', '20_professional_business_practice_fair_wages_and_bcea', '21_professional_business_practice_overtime_and_leave', '22_professional_business_practice_safe_dignified_environment', '23_professional_business_practice_quality_goods_and_standards', '24_professional_business_practice_intellectual_property_respect', '25_professional_business_practice_equal_opportunity_access', '27_advantages_of_ethical_business_ventures_customer_loyalty', '28_advantages_of_ethical_business_ventures_staff_morale_retention', '29_advantages_of_ethical_business_ventures_legal_compliance', '30_unethical_practice_unfair_advertising_and_deception', '31_unethical_practice_rural_price_gouging_and_monopoly', '32_unethical_practice_tax_evasion_vs_tax_avoidance', '33_unethical_practice_insider_trading_and_securities_fraud', '34_unethical_practice_nepotism_and_unfair_patronage', '35_unethical_practice_bribery_corruption_and_kickbacks', '36_unethical_practice_environmental_pollution_dumping', '37_code_of_ethics_meaning_and_statutory_role', '38_code_of_ethics_core_components_and_design', '39_code_of_ethics_evaluation_and_audit_framework', '40_code_of_ethics_implementation_and_whistleblower_protection', '41_corporate_governance_king_iv_transparency', '42_corporate_governance_king_iv_accountability', '43_corporate_governance_king_iv_responsibility', '44_corporate_governance_king_iv_fairness', '45_ethical_perspectives_individual_moral_compass', '46_ethical_perspectives_cultural_and_religious_diversity', '49_strategic_alignment_ethics_sustainability_profitability', '50_master_ethics_professionalism_and_governance_synthesis'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_questions = _auto1_wrap_gen(generate_questions)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_ethics = _auto2_wrap_pedagogy(generate_ethics)
+generate_professionalism = _auto2_wrap_pedagogy(generate_professionalism)
+generate_professionalism_and_ethics = _auto2_wrap_pedagogy(generate_professionalism_and_ethics)
+generate_questions = _auto2_wrap_pedagogy(generate_questions)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

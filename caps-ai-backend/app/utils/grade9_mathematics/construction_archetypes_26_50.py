@@ -72,6 +72,10 @@ def arch_26_construct_triangle_sas_two_sides_included_angle(rng: random.Random) 
             {"step": f"Apply Pythagoras for right-angled triangle at A: BC^2 = AB^2 + AC^2 = {c}^2 + {b}^2", "marks": 1},
             {"step": f"Calculate: BC = √({c**2} + {b**2}) = √({a**2}) = {a} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Apply Pythagoras for right-angled triangle at A: BC^2 = AB^2 + AC^2 = {c}^2 + {b}^2", "marks": 1},
+            {"step": f"Calculate: BC = √({c**2} + {b**2}) = √({a**2}) = {a} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(a)}",
         "hints": [
             "Because the included angle is $90^\\circ$, this is a right-angled triangle.",
             f"Use Pythagoras: $BC = \\sqrt{{{c}^2 + {b}^2}}$.",
@@ -110,6 +114,10 @@ def arch_27_construct_triangle_asa_two_angles_one_side(rng: random.Random) -> Di
             {"step": "State that the interior angles of a triangle sum to 180°", "marks": 1},
             {"step": f"Calculate: ∠C = 180° - ({a1}° + {a2}°) = 180° - {a1 + a2}° = {a3}°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that the interior angles of a triangle sum to 180°", "marks": 1},
+            {"step": f"Calculate: ∠C = 180° - ({a1}° + {a2}°) = 180° - {a1 + a2}° = {a3}°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(a3)}",
         "hints": [
             "The sum of interior angles in any triangle is always $180^\\circ$.",
             f"$\\angle C = 180^\\circ - ({a1}^\\circ + {a2}^\\circ)$.",
@@ -141,6 +149,10 @@ def arch_28_construct_right_angled_triangle_rhs(rng: random.Random) -> Dict[str,
             {"step": "State Pythagoras theorem: leg^2 = hyp^2 - given_leg^2", "marks": 1},
             {"step": f"Calculate: leg = √({hyp}^2 - {leg}^2) = √({hyp**2 - leg**2}) = {other_leg} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State Pythagoras theorem: leg^2 = hyp^2 - given_leg^2", "marks": 1},
+            {"step": f"Calculate: leg = √({hyp}^2 - {leg}^2) = √({hyp**2 - leg**2}) = {other_leg} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(other_leg)}",
         "hints": [
             "In a right-angled triangle, $a^2 + b^2 = c^2$.",
             f"Second leg $= \\sqrt{{{hyp}^2 - {leg}^2}} = \\sqrt{{{hyp**2} - {leg**2}}}$.",
@@ -175,7 +187,7 @@ def arch_29_construct_equilateral_triangle_given_side(rng: random.Random) -> Dic
         ],
         "hints": [
             "An equilateral triangle has three sides of equal length.",
-            f"Multiply side length by $3$: $3 \\times {s} = {perimeter}\\text{{ cm}}$.",
+            'Recall the governing rule, relationship, or classification for construct equilateral triangle given side and write out the setup step.',
             f"Perimeter $= {perimeter}\\text{{ cm}}$.",
         ],
         "misconception_tags": ["equilateral_triangle_properties", "equilateral_perimeter_calculation"],
@@ -204,9 +216,13 @@ def arch_30_construct_square_given_side_length(rng: random.Random) -> Dict[str, 
             {"step": "State area formula for a square: Area = side^2", "marks": 1},
             {"step": f"Calculate: {s}^2 = {area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State area formula for a square: Area = side^2", "marks": 1},
+            {"step": f"Calculate: {s}^2 = {area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "The area of a square is given by $\\text{side} \\times \\text{side}$.",
-            f"Calculate ${s}^2 = {area}$.",
+            'Recall the governing rule, relationship, or classification for construct square given side length and write out the setup step.',
             f"Area $= {area}\\text{{ cm}}^2$.",
         ],
         "misconception_tags": ["square_area_vs_perimeter_confusion", "squaring_calculation_error"],
@@ -234,6 +250,10 @@ def arch_31_construct_rectangle_given_length_and_breadth(rng: random.Random) -> 
             {"step": "Recall that adjacent sides of a rectangle meet at 90°, forming right-angled triangles with the diagonal", "marks": 1},
             {"step": f"Apply Pythagoras: diagonal = √({l}^2 + {b}^2) = √({l**2 + b**2}) = {d} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Recall that adjacent sides of a rectangle meet at 90°, forming right-angled triangles with the diagonal", "marks": 1},
+            {"step": f"Apply Pythagoras: diagonal = √({l}^2 + {b}^2) = √({l**2 + b**2}) = {d} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(d)}",
         "hints": [
             "The diagonal splits the rectangle into two congruent right-angled triangles.",
             f"Diagonal $= \\sqrt{{{l}^2 + {b}^2}} = \\sqrt{{{l**2 + b**2}}}$.",
@@ -266,6 +286,10 @@ def arch_32_construct_parallelogram_given_two_sides_and_angle(rng: random.Random
             {"step": "State that consecutive adjacent angles in a parallelogram are supplementary (sum to 180°)", "marks": 1},
             {"step": f"Calculate: 180° - {acute_deg}° = {obtuse_deg}°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that consecutive adjacent angles in a parallelogram are supplementary (sum to 180°)", "marks": 1},
+            {"step": f"Calculate: 180° - {acute_deg}° = {obtuse_deg}°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(obtuse_deg)}",
         "hints": [
             "Adjacent angles between parallel sides sum to $180^\\circ$ (co-interior angles).",
             f"Subtract ${acute_deg}^\\circ$ from $180^\\circ$.",
@@ -306,6 +330,11 @@ def arch_33_construct_rhombus_given_side_and_diagonal(rng: random.Random) -> Dic
             {"step": f"Apply Pythagoras to right triangle: (d2 / 2)^2 = {side}^2 - {d1 // 2}^2 = {side**2 - (d1//2)**2}", "marks": 1},
             {"step": f"Calculate full diagonal: d2 = 2 * {d2 // 2} = {d2} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify half-diagonal: d1 / 2 = {d1 // 2} cm", "marks": 1},
+            {"step": f"Apply Pythagoras to right triangle: (d2 / 2)^2 = {side}^2 - {d1 // 2}^2 = {side**2 - (d1//2)**2}", "marks": 1},
+            {"step": f"Calculate full diagonal: d2 = 2 * {d2 // 2} = {d2} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(d2)}",
         "hints": [
             "The diagonals of a rhombus bisect each other perpendicularly at $90^\\circ$.",
             f"Each quadrant is a right-angled triangle with hypotenuse ${side}$ and one leg ${d1 // 2}$.",
@@ -338,9 +367,13 @@ def arch_34_construct_regular_hexagon_inscribed_in_circle(rng: random.Random) ->
             {"step": f"Recognize that each side of an inscribed regular hexagon equals the circle radius (s = r = {r} cm)", "marks": 1},
             {"step": f"Calculate perimeter: 6 * {r} = {perimeter} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Recognize that each side of an inscribed regular hexagon equals the circle radius (s = r = {r} cm)", "marks": 1},
+            {"step": f"Calculate perimeter: 6 * {r} = {perimeter} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(perimeter)}",
         "hints": [
             f"A regular hexagon is composed of $6$ equilateral triangles meeting at the center, so side length $= r = {r}\\text{{ cm}}$.",
-            f"Perimeter $= 6 \\times {r} = {perimeter}\\text{{ cm}}$.",
+            'Recall the governing rule, relationship, or classification for construct regular hexagon inscribed in circle and write out the setup step.',
             f"Answer: **{perimeter}**.",
         ],
         "misconception_tags": ["regular_hexagon_radius_equality", "hexagon_perimeter_formula"],
@@ -370,6 +403,10 @@ def arch_35_circumcentre_and_circumscribed_circle(rng: random.Random) -> Dict[st
             {"step": "State that the circumcentre is the intersection point of the perpendicular bisectors of the 3 sides", "marks": 1},
             {"step": "Recall that this point is equidistant from all three vertices (OA = OB = OC = R)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that the circumcentre is the intersection point of the perpendicular bisectors of the 3 sides", "marks": 1},
+            {"step": "Recall that this point is equidistant from all three vertices (OA = OB = OC = R)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"perpendicular bisectors of the sides"}",
         "hints": [
             "The circumcircle passes through all three vertices of the triangle.",
             "Its center (circumcentre) is equidistant from the vertices.",
@@ -402,6 +439,10 @@ def arch_36_incentre_and_inscribed_circle(rng: random.Random) -> Dict[str, Any]:
             {"step": "State that the incentre is the intersection point of the three interior angle bisectors", "marks": 1},
             {"step": "Recall that the incentre is equidistant from the three sides (radius r to all sides)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that the incentre is the intersection point of the three interior angle bisectors", "marks": 1},
+            {"step": "Recall that the incentre is equidistant from the three sides (radius r to all sides)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"angle bisectors"}",
         "hints": [
             "The incircle lies entirely inside the triangle and touches all three sides.",
             "Its center is found by bisecting the three interior angles.",
@@ -438,6 +479,10 @@ def arch_37_centroid_intersection_of_medians(rng: random.Random) -> Dict[str, An
             {"step": "State that the centroid divides a median in a 2:1 ratio (vertex distance = 2/3 of total length)", "marks": 1},
             {"step": f"Calculate AG = (2/3) * {m_total} = {dist_vertex_to_centroid} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that the centroid divides a median in a 2:1 ratio (vertex distance = 2/3 of total length)", "marks": 1},
+            {"step": f"Calculate AG = (2/3) * {m_total} = {dist_vertex_to_centroid} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(dist_vertex_to_centroid)}",
         "hints": [
             "The centroid divides the median into 3 equal units: 2 units from the vertex and 1 unit to the base.",
             f"One unit $= {m_total} \\div 3 = {k}\\text{{ cm}}$.",
@@ -468,6 +513,10 @@ def arch_38_orthocentre_intersection_of_altitudes(rng: random.Random) -> Dict[st
             {"step": "Identify that the two legs of a right-angled triangle serve as altitudes to each other", "marks": 1},
             {"step": "Conclude that all three altitudes meet at the vertex containing the 90° right angle", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify that the two legs of a right-angled triangle serve as altitudes to each other", "marks": 1},
+            {"step": "Conclude that all three altitudes meet at the vertex containing the 90° right angle", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"at the right-angle vertex"}",
         "hints": [
             "The two legs of a right triangle are already perpendicular to each other, so they are altitudes.",
             "They meet at the right angle vertex.",
@@ -504,6 +553,9 @@ def arch_39_circumcentre_location_acute_right_obtuse(rng: random.Random) -> Dict
         "marking_schema": [
             {"step": f"Recall geometric theorem: for a {t_type} triangle, the circumcentre lies {location}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Recall geometric theorem: for a {t_type} triangle, the circumcentre lies {location}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{location}",
         "hints": [
             "Acute triangles have the circumcentre inside.",
             "Right-angled triangles have the circumcentre on the midpoint of the hypotenuse.",
@@ -615,6 +667,10 @@ def arch_42_common_chord_of_two_intersecting_circles(rng: random.Random) -> Dict
             {"step": f"Apply Pythagoras to find half-chord: y = √({r}^2 - {d}^2) = {half_chord} cm", "marks": 1},
             {"step": f"Double to get full common chord: 2 * {half_chord} = {full_chord} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Apply Pythagoras to find half-chord: y = √({r}^2 - {d}^2) = {half_chord} cm", "marks": 1},
+            {"step": f"Double to get full common chord: 2 * {half_chord} = {full_chord} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(full_chord)}",
         "hints": [
             f"The line of centers bisects the common chord perpendicularly.",
             f"Half-chord $= \\sqrt{{{r}^2 - {d}^2}} = {half_chord}\\text{{ cm}}$.",
@@ -649,6 +705,10 @@ def arch_43_scale_drawing_triangle_actual_distance(rng: random.Random) -> Dict[s
             {"step": f"Apply scale ratio: actual length = paper length * scale factor", "marks": 1},
             {"step": f"Calculate: {paper_cm} cm * {scale_factor} m/cm = {real_metres} metres", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Apply scale ratio: actual length = paper length * scale factor", "marks": 1},
+            {"step": f"Calculate: {paper_cm} cm * {scale_factor} m/cm = {real_metres} metres", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(real_metres)}",
         "hints": [
             f"Every $1\\text{{ cm}}$ on paper equals ${scale_factor}\\text{{ metres}}$ in real life.",
             f"Multiply: ${paper_cm} \\times {scale_factor}$.",
@@ -682,9 +742,13 @@ def arch_44_three_figure_bearing_construction(rng: random.Random) -> Dict[str, A
             {"step": "State back bearing rule: if bearing < 180°, back bearing = bearing + 180°", "marks": 1},
             {"step": f"Calculate: {forward_deg}° + 180° = {back_bearing}°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State back bearing rule: if bearing < 180°, back bearing = bearing + 180°", "marks": 1},
+            {"step": f"Calculate: {forward_deg}° + 180° = {back_bearing}°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(back_bearing)}",
         "hints": [
             "The back bearing is in the exact opposite direction ($180^\\circ$ reverse).",
-            f"Add $180^\\circ$: ${forward_deg}^\\circ + 180^\\circ = {back_bearing}^\\circ$.",
+            'Recall the governing rule, relationship, or classification for three figure bearing construction and write out the setup step.',
             f"Back bearing is **{back_str}**.",
         ],
         "misconception_tags": ["three_figure_bearing_convention", "back_bearing_calculation_error"],
@@ -718,6 +782,10 @@ def arch_45_compass_radius_error_non_intersecting_arcs(rng: random.Random) -> Di
             {"step": f"Diagnose error: compass radius {small_r} cm is less than half the segment length ({half_len} cm)", "marks": 1},
             {"step": f"State condition: r must be strictly greater than AB / 2 (r > {half_len} cm)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Diagnose error: compass radius {small_r} cm is less than half the segment length ({half_len} cm)", "marks": 1},
+            {"step": f"State condition: r must be strictly greater than AB / 2 (r > {half_len} cm)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"r > {half_len} cm"}",
         "hints": [
             f"Half of segment $AB$ is ${half_len}\\text{{ cm}}$.",
             f"If radius is ${small_r}\\text{{ cm}}$, the two arcs cannot reach each other across the gap.",
@@ -750,6 +818,10 @@ def arch_46_error_analysis_protractor_inner_vs_outer_scale(rng: random.Random) -
             {"step": "Diagnose error: learner read the wrong scale (inner acute scale instead of outer obtuse scale)", "marks": 1},
             {"step": f"Calculate correct angle: 180° - {acute_read}° = {correct_obtuse}°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Diagnose error: learner read the wrong scale (inner acute scale instead of outer obtuse scale)", "marks": 1},
+            {"step": f"Calculate correct angle: 180° - {acute_read}° = {correct_obtuse}°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(correct_obtuse)}",
         "hints": [
             "An obtuse angle must be strictly greater than $90^\\circ$.",
             f"The learner read ${acute_read}^\\circ$ on the complementary scale.",
@@ -779,6 +851,10 @@ def arch_47_error_analysis_ambiguous_triangle_ssa_not_congruent(rng: random.Rand
             {"step": "Explain that swinging the opposite side with a compass can intersect the base in two different locations", "marks": 1},
             {"step": "Conclude that two non-congruent triangles (one acute, one obtuse) can share the same SSA data", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Explain that swinging the opposite side with a compass can intersect the base in two different locations", "marks": 1},
+            {"step": "Conclude that two non-congruent triangles (one acute, one obtuse) can share the same SSA data", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"it can form two different triangles (ambiguous case)"}",
         "hints": [
             "When the angle is not included between the sides, the swinging side can create two different triangles.",
             "This is known as the ambiguous case.",
@@ -812,10 +888,14 @@ def arch_48_dividing_line_segment_into_n_equal_parts(rng: random.Random) -> Dict
             {"step": f"Apply equal subdivision: length of each part = total length / n", "marks": 1},
             {"step": f"Calculate: {total_len} cm / {n} = {each_part} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Apply equal subdivision: length of each part = total length / n", "marks": 1},
+            {"step": f"Calculate: {total_len} cm / {n} = {each_part} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(each_part)}",
         "hints": [
             f"The segment of length ${total_len}\\text{{ cm}}$ is divided into ${n}$ equal pieces.",
             f"Divide: ${total_len} \\div {n} = {each_part}\\text{{ cm}}$.",
-            f"Answer: **{each_part}**.",
+            'Execute the full calculation or structured reasoning for dividing line segment into n equal parts, checking units, signs, and Construction conventions.',
         ],
         "misconception_tags": ["segment_subdivision_arithmetic_error", "parallel_ray_division_properties"],
     }
@@ -840,6 +920,9 @@ def arch_49_geometric_locus_equidistant_from_two_intersecting_lines(rng: random.
         "marking_schema": [
             {"step": "State locus definition: points equidistant from two intersecting lines lie along the bisectors of the angles between them", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State locus definition: points equidistant from two intersecting lines lie along the bisectors of the angles between them", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"the angle bisectors"}",
         "hints": [
             "Any point on an angle bisector is the exact same distance from both arms.",
             "For two intersecting lines, there are two perpendicular bisector lines (bisecting the acute and obtuse angles).",
@@ -878,6 +961,10 @@ def arch_50_compound_multi_step_geometric_construction_synthesis(rng: random.Ran
             {"step": "Recall that for a right-angled triangle, the hypotenuse is the diameter of the circumcircle", "marks": 1},
             {"step": f"Calculate circumradius: R = hypotenuse / 2 = {c} / 2 = {ans_str} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Recall that for a right-angled triangle, the hypotenuse is the diameter of the circumcircle", "marks": 1},
+            {"step": f"Calculate circumradius: R = hypotenuse / 2 = {c} / 2 = {ans_str} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "In any right-angled triangle, the circumcentre lies exactly at the midpoint of the hypotenuse.",
             "The hypotenuse is the diameter of the circumscribed circle.",

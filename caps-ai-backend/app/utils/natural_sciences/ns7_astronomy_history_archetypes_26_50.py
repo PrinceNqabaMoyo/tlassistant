@@ -46,7 +46,7 @@ def arch_26_sunspots_observation_solar_rotation(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "What causes the spots to move across the Sun's face?",
             "tier_2": "The Sun rotates on its own axis.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sunspots observation solar rotation, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["sunspot_nature_and_rotation_error"]
     }
@@ -88,7 +88,7 @@ def arch_27_saturns_rings_early_telescopic_puzzles(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Which planet is famous for its majestic system of rings?",
             "tier_2": "Saturn's rings appeared as 'ears' in early telescopes.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for saturns rings early telescopic puzzles, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["saturn_rings_discovery_chronology"]
     }
@@ -131,7 +131,7 @@ def arch_28_galileos_conflict_with_inquisition_house_arrest(rng: random.Random) 
         "hints": {
             "tier_1": "Did religious authorities of the 1600s welcome heliocentrism?",
             "tier_2": "Galileo was forced to recant and placed under house arrest.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for galileos conflict with inquisition house arrest, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["galileo_trial_outcome_error"]
     }
@@ -173,7 +173,7 @@ def arch_29_isaac_newton_law_of_universal_gravitation(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Does the same gravity that drops an apple also hold the Moon in orbit?",
             "tier_2": "Universal gravitation unites terrestrial and celestial physics.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for isaac newton law of universal gravitation, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["universal_gravitation_unification_error"]
     }
@@ -214,7 +214,7 @@ def arch_30_newton_explaining_keplers_elliptical_orbits(rng: random.Random) -> D
         "hints": {
             "tier_1": "Kepler described the motion; Newton provided the physical gravitational cause.",
             "tier_2": "Gravity accounts for Kepler's elliptical orbits.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for newton explaining keplers elliptical orbits, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["kepler_vs_newton_scientific_contribution"]
     }
@@ -264,7 +264,7 @@ def arch_31_invention_of_reflecting_telescope_newton_mirrors(rng: random.Random)
         "hints": {
             "tier_1": "What reflects light instead of refracting it?",
             "tier_2": "A curved mirror (reflecting telescope).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for invention of reflecting telescope newton mirrors, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["reflecting_telescope_component_error"]
     }
@@ -305,7 +305,7 @@ def arch_32_refracting_telescopes_lenses_chromatic_aberration(rng: random.Random
         "hints": {
             "tier_1": "Why do prisms split light into rainbows? Different colors bend differently.",
             "tier_2": "Different colors focus at different points through lenses.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for refracting telescopes lenses chromatic aberration, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["chromatic_aberration_cause_confusion"]
     }
@@ -347,7 +347,7 @@ def arch_33_reflecting_telescopes_concave_mirrors_advantages(rng: random.Random)
         "hints": {
             "tier_1": "Can giant mirrors be supported from the back? Do they suffer from rainbow halos?",
             "tier_2": "Zero chromatic aberration and full structural support from behind.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for reflecting telescopes concave mirrors advantages, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["mirror_vs_lens_telescope_advantages"]
     }
@@ -389,7 +389,7 @@ def arch_34_optical_vs_radio_telescopes_comparison(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Do radio telescopes look at visible light or listen to/detect radio waves?",
             "tier_2": "Metal dishes detecting invisible radio wavelengths.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for optical vs radio telescopes comparison, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["radio_telescope_audio_broadcast_fallacy"]
     }
@@ -432,7 +432,7 @@ def arch_35_radio_astronomy_history_karl_jansky(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Where did the mysterious radio hiss come from? Space.",
             "tier_2": "From the center of the Milky Way galaxy.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for radio astronomy history karl jansky, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["birth_of_radio_astronomy_error"]
     }
@@ -474,7 +474,7 @@ def arch_36_radio_waves_penetrating_interstellar_dust(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Are radio wavelengths much longer than visible light?",
             "tier_2": "Long wavelengths pass easily through microscopic dust particles.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for radio waves penetrating interstellar dust, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["radio_wave_dust_penetration_mechanism"]
     }
@@ -517,7 +517,7 @@ def arch_37_south_african_astronomy_heritage_royal_observatory(rng: random.Rando
         "hints": {
             "tier_1": "What did sailing ships need in 1820 to navigate around the Cape?",
             "tier_2": "Accurate southern star charts and maritime time signals.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for south african astronomy heritage royal observatory, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["sa_astronomy_heritage_purpose"]
     }
@@ -560,7 +560,7 @@ def arch_38_sutherland_karoo_ideal_astronomical_site(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "What ruins astronomical observations? City lights, clouds, and humidity.",
             "tier_2": "Sutherland has dark skies, high altitude, and dry clear weather.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for sutherland karoo ideal astronomical site, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["observatory_site_selection_criteria"]
     }
@@ -603,7 +603,7 @@ def arch_39_south_african_large_telescope_salt_specifications(rng: random.Random
         "hints": {
             "tier_1": "An 11-metre mirror gathers vast amounts of light.",
             "tier_2": "Detects objects nearly a billion times fainter than the human eye.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for south african large telescope salt specifications, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["salt_light_gathering_power_error"]
     }
@@ -634,7 +634,7 @@ def arch_40_salt_hexagonal_primary_mirror_technology(rng: random.Random) -> Dict
     sw_hex = rng.choice([2, 2.5, 3])
     spec = {
         "kind": "inline_svg",
-        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="100%" height="130"><polygon points="120,20 160,40 160,90 120,110 80,90 80,40" fill="none" stroke="{stroke_hex}" stroke-width="{sw_hex}"/><polygon points="120,40 145,55 145,85 120,100 95,85 95,55" fill="#f8fafc" stroke="#64748b"/><text x="120" y="75" text-anchor="middle" font-size="9" fill="#0f172a">91 Segments</text><text x="120" y="140" text-anchor="middle" font-size="10" fill="#0284c7">Honeycomb Mirror Array (SALT)</text></svg>',
+        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="100%" height="130"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><polygon points="120,20 160,40 160,90 120,110 80,90 80,40" fill="none" stroke="{stroke_hex}" stroke-width="{sw_hex}"/><polygon points="120,40 145,55 145,85 120,100 95,85 95,55" fill="#f8fafc" stroke="#64748b"/><text x="120" y="75" text-anchor="middle" font-size="9" fill="#0f172a">91 Segments</text><text x="120" y="140" text-anchor="middle" font-size="10" fill="#0284c7">Honeycomb Mirror Array (SALT)</text></svg>',
         "diagram_role": "context"
     }
     return {
@@ -654,7 +654,7 @@ def arch_40_salt_hexagonal_primary_mirror_technology(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Can humans turn bolts fast enough to keep 91 mirrors aligned?",
             "tier_2": "Computer-controlled robotic actuators and sensors.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for salt hexagonal primary mirror technology, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["active_optics_actuator_misunderstanding"]
     }
@@ -696,7 +696,7 @@ def arch_41_hartraao_hartbeeshoek_radio_astronomy(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "HartRAO does radio astronomy and geodesy (measuring Earth's plates).",
             "tier_2": "VLBI continental drift measurements and pulsar tracking.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hartraao hartbeeshoek radio astronomy, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["hartraao_mission_profile_error"]
     }
@@ -740,7 +740,7 @@ def arch_42_meerkat_radio_telescope_karoo_precursor(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "What process links multiple antennas together mathematically?",
             "tier_2": "Interferometry combining signals with supercomputers.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for meerkat radio telescope karoo precursor, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["interferometry_operation_misconception"]
     }
@@ -782,7 +782,7 @@ def arch_43_square_kilometre_array_ska_global_scientific_collaboration(rng: rand
         "hints": {
             "tier_1": "What does total collecting area add up to?",
             "tier_2": "One square kilometre of total collecting area.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for square kilometre array ska global scientific collaboration, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["ska_naming_origin_error"]
     }
@@ -829,7 +829,7 @@ def arch_44_ska_scientific_goals_cosmic_origins_dark_ages(rng: random.Random) ->
         "hints": {
             "tier_1": "What disrupts sensitive radio dishes? Radio noise from phones and towers.",
             "tier_2": "The Karoo is a legally protected radio-quiet zone.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ska scientific goals cosmic origins dark ages, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["radio_quiet_zone_importance"]
     }
@@ -871,7 +871,7 @@ def arch_45_space_telescopes_hubble_avoiding_atmospheric_distortion(rng: random.
         "hints": {
             "tier_1": "What blurs starlight when viewing from Earth's ground?",
             "tier_2": "The atmosphere (air turbulence and clouds).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for space telescopes hubble avoiding atmospheric distortion, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["space_telescope_proximity_fallacy"]
     }
@@ -914,7 +914,7 @@ def arch_46_james_webb_space_telescope_infrared_astronomy(rng: random.Random) ->
         "hints": {
             "tier_1": "What happens to light from the distant universe as space expands? It shifts into infrared.",
             "tier_2": "Infrared reveals redshifted ancient galaxies and pierces dust.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for james webb space telescope infrared astronomy, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["jwst_infrared_specialization_reason"]
     }
@@ -956,7 +956,7 @@ def arch_47_ground_vs_space_based_observatories_tradeoffs(rng: random.Random) ->
         "hints": {
             "tier_1": "Can you easily fix a broken instrument on a space satellite?",
             "tier_2": "Ground telescopes are far cheaper, can be much larger, and are easy to upgrade.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ground vs space based observatories tradeoffs, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["ground_vs_space_observatory_economics"]
     }
@@ -1000,7 +1000,7 @@ def arch_48_multispectral_astronomy_visible_radio_xray(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Do hot gases and cold dust emit the same type of light?",
             "tier_2": "Different wavelengths reveal different temperatures and physical structures.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for multispectral astronomy visible radio xray, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["multispectral_astronomy_utility_error"]
     }
@@ -1048,7 +1048,7 @@ def arch_49_astronomy_careers_and_stem_skills_south_africa(rng: random.Random) -
         "hints": {
             "tier_1": "Which subjects are essential for science and engineering?",
             "tier_2": "Mathematics and Physical Sciences.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for astronomy careers and stem skills south africa, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["stem_subject_foundation_error"]
     }
@@ -1093,7 +1093,7 @@ def arch_50_astronomy_history_comprehensive_diagnostic_autopsy(rng: random.Rando
         "hints": {
             "tier_1": "Pinpoint the historical misconception in the student's statement.",
             "tier_2": "Contrast who invented vs who used, or sound vs electromagnetic waves.",
-            "tier_3": f"Correct option is: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for astronomy history comprehensive diagnostic autopsy, checking units, signs, and Astronomy History conventions.'
         },
         "misconception_tags": ["historical_astronomy_diagnostic_error"]
     }

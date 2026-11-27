@@ -4,7 +4,7 @@ Part 2 of 2: Grounded in official South African curriculum standards:
 - Two-way contingency tables: completing missing cells, calculating joint/marginal probabilities, and formal independence testing P(A and B) = P(A) * P(B).
 - Tree diagrams for multi-stage experiments: independent (with replacement) vs dependent (without replacement).
 - Comprehensive exam capstones synthesizing Venn diagrams, contingency tables, and algebraic proofs.
-Zero-LLM: 100% deterministic Python & SymPy calculations with South African comma decimals ({{,}}).
+Zero-LLM: 100% deterministic Python & SymPy calculations with South African comma decimals ({,}).
 """
 
 from __future__ import annotations

@@ -173,7 +173,7 @@ def _build_question_payload(
     if not tier_2_hint:
         tier_2_hint = f"Apply the appropriate statistical formula: e.g. sum of data divided by count, range, median position, or percentage."
     if not tier_3_hint:
-        tier_3_hint = f"Perform the exact calculation to obtain {correct_ans}."
+        tier_3_hint = "Verify the ordered data values, total count, and statistical units before selecting the final result."
 
     payload = {
         "question_id": f"mathlit_data_{subskill}_{uuid.uuid4().hex[:8]}",

@@ -48,7 +48,7 @@ def arch_26_uranus_extreme_axial_tilt_and_seasons(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Uranus rotates almost on its side.",
             "tier_2": "With an 84-year orbit, half the orbit is 42 years of sunlight or darkness at the poles.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for uranus extreme axial tilt and seasons, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["uranus_axial_tilt_seasonality"]
     }
@@ -90,7 +90,7 @@ def arch_27_uranus_ice_giant_composition_and_methane(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "What color wavelength does methane absorb?",
             "tier_2": "It absorbs red light and reflects blue-green light.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for uranus ice giant composition and methane, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["ice_giant_color_methane_absorption"]
     }
@@ -132,7 +132,7 @@ def arch_28_neptune_supersonic_winds_and_great_dark_spot(rng: random.Random) -> 
         "hints": {
             "tier_1": "Think of the giant dark storm observed by Voyager 2.",
             "tier_2": "It is named the Great Dark Spot.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for neptune supersonic winds and great dark spot, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["neptune_atmospheric_dynamics_storm"]
     }
@@ -174,7 +174,7 @@ def arch_29_neptune_moon_triton_retrograde_orbit_geysers(rng: random.Random) -> 
         "hints": {
             "tier_1": "Why would a moon orbit backward around its host planet?",
             "tier_2": "It was captured from elsewhere (the Kuiper Belt).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for neptune moon triton retrograde orbit geysers, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["triton_retrograde_capture_origin"]
     }
@@ -216,7 +216,7 @@ def arch_30_kuiper_belt_location_and_icy_composition(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "In the deep freeze beyond Neptune, what do volatiles like water and methane form?",
             "tier_2": "They form frozen volatile ices.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for kuiper belt location and icy composition, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["kuiper_belt_icy_composition"]
     }
@@ -260,7 +260,7 @@ def arch_31_pluto_dwarf_planet_reclassification_criteria(rng: random.Random) -> 
         "hints": {
             "tier_1": "Did Pluto clear its orbital pathway of other objects?",
             "tier_2": "No, it shares its neighborhood with many Kuiper Belt objects.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for pluto dwarf planet reclassification criteria, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["pluto_reclassification_cleared_neighborhood"]
     }
@@ -309,7 +309,7 @@ def arch_32_iau_planet_definition_three_conditions(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Recall the official IAU planetary criteria.",
             "tier_2": "The 3 conditions involve orbiting the Sun, spherical shape, and clearing the orbital path.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for iau planet definition three conditions, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["iau_planet_definition_criteria"]
     }
@@ -356,7 +356,7 @@ def arch_33_dwarf_planets_examples_ceres_erisa_makemake(rng: random.Random) -> D
         "hints": {
             "tier_1": f"Where does {name} orbit?",
             "tier_2": f"Consider {loc}.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for dwarf planets examples ceres erisa makemake, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["dwarf_planets_locations_and_examples"]
     }
@@ -398,7 +398,7 @@ def arch_34_oort_cloud_spherical_reservoir_long_period_comets(rng: random.Random
         "hints": {
             "tier_1": "Is the Oort Cloud the source of short-period or long-period comets?",
             "tier_2": "Long-period comets with orbital periods of thousands to millions of years.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for oort cloud spherical reservoir long period comets, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["oort_cloud_long_period_comet_origin"]
     }
@@ -444,7 +444,7 @@ def arch_35_comet_anatomy_nucleus_coma_and_tails(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": f"What is the physical structure of a comet's {part}?",
             "tier_2": f"Review the anatomy: {defn[:40]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for comet anatomy nucleus coma and tails, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["comet_anatomy_parts_definition"]
     }
@@ -491,7 +491,7 @@ def arch_36_comet_ion_tail_vs_dust_tail_physics(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": f"Is the {tail_type} pushed by solar wind (straight) or radiation pressure (curved)?",
             "tier_2": "Ion tail is straight and blue; dust tail is curved and white/yellow.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for comet ion tail vs dust tail physics, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["comet_ion_tail_vs_dust_tail_physics"]
     }
@@ -552,7 +552,7 @@ def arch_37_comet_tail_orientation_away_from_sun(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Do comet tails follow behind the comet like smoke behind a car?",
             "tier_2": "No, solar wind blows them outward away from the Sun.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for comet tail orientation away from sun, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["comet_tail_orientation_solar_wind_direction"]
     }
@@ -594,7 +594,7 @@ def arch_38_halley_comet_periodic_orbit_76_years(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "What law of physics did Halley use to calculate the comet's return?",
             "tier_2": "Newton's laws of universal gravitation.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for halley comet periodic orbit 76 years, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["halley_comet_periodic_orbit_physics"]
     }
@@ -636,7 +636,7 @@ def arch_39_circumstellar_habitable_zone_goldilocks_concept(rng: random.Random) 
         "hints": {
             "tier_1": "What physical substance is the Goldilocks zone based upon?",
             "tier_2": "Liquid water on a planet's surface.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for circumstellar habitable zone goldilocks concept, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["habitable_zone_liquid_water_criterion"]
     }
@@ -682,7 +682,7 @@ def arch_40_liquid_water_as_essential_solvent_for_life(rng: random.Random) -> Di
         "hints": {
             "tier_1": "What does this special property of water do?",
             "tier_2": f"It provides {desc[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for liquid water as essential solvent for life, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["water_properties_supporting_life"]
     }
@@ -730,7 +730,7 @@ def arch_41_earth_atmosphere_composition_oxygen_nitrogen(rng: random.Random) -> 
         "hints": {
             "tier_1": f"Recall the abundance of {gas} in Earth's air (78% vs 21%).",
             "tier_2": f"{gas} makes up {pct} of the atmosphere.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earth atmosphere composition oxygen nitrogen, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["earth_atmospheric_gas_ratios"]
     }
@@ -772,7 +772,7 @@ def arch_42_earth_greenhouse_effect_regulating_temperature(rng: random.Random) -
         "hints": {
             "tier_1": "What type of radiation do greenhouse gases trap?",
             "tier_2": "Infrared (heat) radiation emitted by Earth's surface.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earth greenhouse effect regulating temperature, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["natural_greenhouse_effect_mechanism"]
     }
@@ -814,7 +814,7 @@ def arch_43_earth_magnetosphere_shielding_solar_wind(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "What dangerous stream from the Sun does the magnetic field deflect?",
             "tier_2": "The solar wind (charged particles).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for earth magnetosphere shielding solar wind, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["earth_magnetosphere_solar_wind_shield"]
     }
@@ -856,7 +856,7 @@ def arch_44_ozone_layer_filtering_harmful_ultraviolet(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "What dangerous solar rays does ozone absorb?",
             "tier_2": "Ultraviolet (UV) radiation.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ozone layer filtering harmful ultraviolet, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["ozone_layer_uv_filtering"]
     }
@@ -905,7 +905,7 @@ def arch_45_planetary_orbital_periods_keplerian_distance_trend(rng: random.Rando
         "hints": {
             "tier_1": "Think about both orbital distance and orbital velocity.",
             "tier_2": "Longer orbital distance + slower speed = longer year.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for planetary orbital periods keplerian distance trend, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["kepler_third_law_orbital_period_trend"]
     }
@@ -949,7 +949,7 @@ def arch_46_planetary_temperatures_inverse_square_solar_flux(rng: random.Random)
         "hints": {
             "tier_1": "Use the inverse-square formula: 1 / d².",
             "tier_2": f"If d is multiplied by {dist_factor}, d² is {flux_drop}.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for planetary temperatures inverse square solar flux, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["inverse_square_law_solar_radiation"]
     }
@@ -995,7 +995,7 @@ def arch_47_planetary_mass_and_surface_gravity_comparison(rng: random.Random) ->
         "hints": {
             "tier_1": "Does mass ever change when moving between planets?",
             "tier_2": "Mass stays constant; only weight changes with gravity.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for planetary mass and surface gravity comparison, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["mass_vs_weight_surface_gravity"]
     }
@@ -1042,7 +1042,7 @@ def arch_48_space_exploration_probes_voyager_curiosity_new_horizons(rng: random.
         "hints": {
             "tier_1": f"What target did {probe_name} explore?",
             "tier_2": f"Review the key accomplishment: {mission[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for space exploration probes voyager curiosity new horizons, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["space_exploration_probes_milestones"]
     }
@@ -1087,7 +1087,7 @@ def arch_49_exoplanets_detection_habitable_zones_other_stars(rng: random.Random)
         "hints": {
             "tier_1": f"How does {method} observe the star?",
             "tier_2": f"It relies on {desc[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for exoplanets detection habitable zones other stars, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["exoplanet_detection_methods"]
     }
@@ -1135,7 +1135,7 @@ def arch_50_solar_system_comprehensive_diagnostic_autopsy(rng: random.Random) ->
         "hints": {
             "tier_1": f"What causes {trait} on {body}?",
             "tier_2": f"The cause is {fact[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar system comprehensive diagnostic autopsy, checking units, signs, and Solar System Seasons conventions.'
         },
         "misconception_tags": ["solar_system_diagnostic_autopsy"]
     }

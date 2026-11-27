@@ -46,7 +46,7 @@ def arch_26_good_manager_punctuality_and_organisation(rng: random.Random) -> Dic
         hints={
             "tier_1": "Think of how a punctual, organised boss shapes team habits and customer reliability.",
             "tier_2": "Sets an example for staff + keeps schedules reliable for clients.",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["assuming_punctuality_applies_only_to_junior_staff"],
     )
@@ -81,7 +81,7 @@ def arch_27_good_manager_qualified_and_industry_knowledge(rng: random.Random) ->
         hints={
             "tier_1": f"Think about technical problem-solving and guiding trainees in {sector}.",
             "tier_2": "Mention smarter quality/budget decisions AND earning respect to train staff.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Enables sound planning, quality/safety checks, and problem-solving", "marks": 1.5, "editable": True},
@@ -120,7 +120,7 @@ def arch_28_good_manager_positive_attitude_and_extra_effort(rng: random.Random) 
         hints={
             "tier_1": "Compare a calm, hardworking leader against a panicking boss during rush periods.",
             "tier_2": "Cover reduced stress/focus AND staff willingness to pull together.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Keeps team calm and focused under deadline pressure", "marks": 1.5, "editable": True},
@@ -136,7 +136,7 @@ def arch_29_chain_of_command_and_communication_flow_diagram(rng: random.Random) 
     sup = rng.choice([n for n in PERSON_NAMES if n not in (ceo, mid)])
     biz = rng.choice(BUSINESS_NAMES)
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" width="100%">'
         '<rect x="0" y="0" width="640" height="245" fill="#f8fafc" rx="10"/>'
         f'<text x="320" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Chain of Command &amp; Two-Way Flow: {biz}</text>'
         '<rect x="190" y="38" width="260" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>'
@@ -181,7 +181,7 @@ def arch_29_chain_of_command_and_communication_flow_diagram(rng: random.Random) 
         hints={
             "tier_1": "Read the downward blue arrows (left) and upward red arrows (right).",
             "tier_2": "Goals/policies go down; actual floor results/problems go up for Controlling.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Downward carries goals, policies, budgets, and instructions", "marks": 2, "editable": True},
@@ -220,7 +220,7 @@ def arch_30_delegation_vs_abdication_of_responsibility(rng: random.Random) -> Di
         hints={
             "tier_1": "Does delegating a task mean a manager stops checking or owning the outcome?",
             "tier_2": "Authority/task is delegated, but ultimate accountability stays with the manager.",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["believing_delegation_removes_manager_accountability"],
     )
@@ -270,7 +270,7 @@ def arch_31_comparing_time_horizons_and_scope_table(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Top looks furthest ahead across the entire firm; Lower runs daily frontline work.",
             "tier_2": "Match Top->Long-term/Whole firm, Middle->Medium-term/Department, Lower->Short-term/Frontline shift.",
-            "tier_3": sample,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{pool[i][0]}: {pool[i][1]} & {pool[i][2]}", "marks": 2, "editable": True}
@@ -310,7 +310,7 @@ def arch_32_managing_across_business_functions_overview(rng: random.Random) -> D
         hints={
             "tier_1": "Marketing, Finance, HR, and Production heads each run one department.",
             "tier_2": "Departmental heads = Middle Management coordinating specialised functions.",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["treating_departmental_managers_as_non_managers"],
     )
@@ -349,7 +349,7 @@ def arch_33_marketing_manager_polc_application(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Write one crisp action starting with Goals (P), Teams/Budget (O), Motivating Reps (L), and Checking Sales (C).",
             "tier_2": "Cover all 4 POLC letters specifically in the marketing context.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Valid Marketing Planning action", "marks": 1, "editable": True},
@@ -398,7 +398,7 @@ def arch_34_production_manager_quality_and_safety_control(rng: random.Random) ->
         hints={
             "tier_1": f"Compute {max_defect_pct}% of {total_units:,} first.",
             "tier_2": f"Compare actual ({actual_defects}) to limit ({max_allowed}) and prescribe corrective action.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Max allowed defects = {max_allowed}", "marks": 2, "editable": True},
@@ -452,7 +452,7 @@ def arch_35_finance_manager_cash_budget_and_controlling(rng: random.Random) -> D
         hints={
             "tier_1": "Profit = Sales minus Expenses for each column separately.",
             "tier_2": "Subtract Actual Profit from Budgeted Profit to get the shortfall.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Budgeted profit = {_fmt_r(bud_profit)}", "marks": 1, "editable": True},
@@ -492,7 +492,7 @@ def arch_36_hr_manager_training_and_staff_retention(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Think of why new hires quit (poor training & low support) and solve both.",
             "tier_2": "Pair structured training/onboarding with supportive people-focused leadership.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Structured induction / skills training / mentorship", "marks": 1.5, "editable": True},
@@ -537,7 +537,7 @@ def arch_37_departmental_staffing_and_shift_scheduling_calc(rng: random.Random) 
         hints={
             "tier_1": f"Multiply {shifts_per_day} shifts x {staff_per_shift} workers for total shifts.",
             "tier_2": f"Multiply daily worker-shifts x {hours_per_shift} hours x {_fmt_r(hourly_wage)}.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Daily worker-shifts = {daily_staff_shifts}", "marks": 1, "editable": True},
@@ -592,7 +592,7 @@ def arch_38_comparing_autocratic_democratic_permissive_table(rng: random.Random)
         hints={
             "tier_1": "Autocratic = manager decides alone; Democratic = team input; Permissive = expert autonomy.",
             "tier_2": "Fill participation level and ideal context concisely per row.",
-            "tier_3": sample,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{styles[i][0]}: {styles[i][1]} & {styles[i][2]}", "marks": 2, "editable": True}
@@ -633,7 +633,7 @@ def arch_39_blended_adaptive_leadership_by_situation(rng: random.Random) -> Dict
         hints={
             "tier_1": "Identify which style fits Monday, Wednesday, and Friday respectively.",
             "tier_2": "Explain why matching style to risk/skill proves strong adaptive leadership.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Concludes adaptive leadership skill", "marks": 1, "editable": True},
@@ -672,7 +672,7 @@ def arch_40_ethical_conduct_and_setting_good_example(rng: random.Random) -> Dict
         hints={
             "tier_1": "Ask: What happens to trust, ethics, and reputation when a boss models dishonesty?",
             "tier_2": "Violates trustworthiness and setting a good example.",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["equating_short_term_deception_with_clever_controlling"],
     )
@@ -707,7 +707,7 @@ def arch_41_conflict_resolution_and_people_skills_case(rng: random.Random) -> Di
         hints={
             "tier_1": "Separate how you calm the two people now from how you prevent unfair rosters next week.",
             "tier_2": "Combine private unbiased listening with a transparent rotating roster system.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Private, calm, unbiased listening to both workers", "marks": 1.5, "editable": True},
@@ -755,8 +755,8 @@ def arch_42_productivity_efficiency_output_per_worker_calc(rng: random.Random) -
         marks=4,
         hints={
             "tier_1": f"Divide total output before and after by {workers} workers.",
-            "tier_2": "Percentage increase = (New - Old) / Old x 100%.",
-            "tier_3": expected,
+            "tier_2": "Evaluate Percentage increase carefully and verify the Rand amount.",
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Before = {old_per}, After = {new_per}", "marks": 2, "editable": True},
@@ -801,7 +801,7 @@ def arch_43_overtime_cost_control_and_planning_calc(rng: random.Random) -> Dict[
         hints={
             "tier_1": f"Multiply {ot_hours} hours by the overtime rate ({_fmt_r(ot_rate)}).",
             "tier_2": "Subtract normal-rate pay for those same hours to isolate the extra penalty.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total overtime bill = {_fmt_r(extra_ot_cost)}", "marks": 1.5, "editable": True},
@@ -839,7 +839,7 @@ def arch_44_feedback_loop_bottom_up_to_top_management(rng: random.Random) -> Dic
         hints={
             "tier_1": "Who hears customer complaints and sees malfunctioning tools first each morning?",
             "tier_2": "Upward information connects shopfloor reality to executive fixes.",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["thinking_top_executives_never_need_frontline_input"],
     )
@@ -889,7 +889,7 @@ def arch_45_management_level_and_polc_matrix_table(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Match scope/person (CEO/HR/Foreman) to Level, and activity (goals/dividing resources/inspecting errors) to POLC.",
             "tier_2": "Keep both columns concise using exact labels.",
-            "tier_3": sample,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{items[i][0]} -> {items[i][1]} / {items[i][2]}", "marks": 2, "editable": True}
@@ -927,7 +927,7 @@ def arch_46_poor_management_warning_signs_and_fixes(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Link each business symptom back to either Planning/Organising/Controlling or Leading/People skills.",
             "tier_2": "Give two root causes paired with concrete corrective remedies.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Diagnosis 1 + fix targeting Planning/Organising/Controlling", "marks": 2, "editable": True},
@@ -966,7 +966,7 @@ def arch_47_entrepreneur_transitioning_from_doing_to_managing(rng: random.Random
         hints={
             "tier_1": "Why are staff standing idle while the founder tries to do every physical chore alone?",
             "tier_2": "Effective scaling requires delegation (Organising) and active management (POLC).",
-            "tier_3": correct,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         misconception_tags=["thinking_great_founders_never_delegate_technical_work"],
     )
@@ -1014,7 +1014,7 @@ def arch_48_team_incentive_bonus_and_leading_motivation_calc(rng: random.Random)
         hints={
             "tier_1": "First subtract target from actual units to find ONLY the surplus units.",
             "tier_2": f"Multiply surplus units by {_fmt_r(bonus_per_unit)}, then divide equally by {workers}.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Extra packs = {extra}", "marks": 1, "editable": True},
@@ -1064,7 +1064,7 @@ def arch_49_management_misconception_error_audit_table(rng: random.Random) -> Di
         hints={
             "tier_1": "Check levels (Top/Middle/Lower), styles (Democratic/Permissive), and POLC (Controlling).",
             "tier_2": "Write concise factual corrections.",
-            "tier_3": sample,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Correction row {i+1}: {chosen[i][1]}", "marks": 1, "editable": True}
@@ -1120,7 +1120,7 @@ def arch_50_comprehensive_management_pyramid_polc_and_style_synthesis(rng: rando
         hints={
             "tier_1": "Work through the 3 parts systematically: (1) Levels, (2) POLC fixes, (3) Democratic style + 2 traits.",
             "tier_2": f"Map {ceo}/{prod_mgr}/{sup} cleanly, pair Controlling + Leading/Organising, and show why participation solves hidden defects.",
-            "tier_3": expected,
+            "tier_3": "Recall the four core management tasks represented by the acronym P-O-L-C.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "All 3 managers mapped to Top, Middle, and Lower levels", "marks": 2, "editable": True},

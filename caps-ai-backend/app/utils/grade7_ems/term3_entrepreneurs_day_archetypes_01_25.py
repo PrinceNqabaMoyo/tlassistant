@@ -149,7 +149,7 @@ def _rubric_q(
 
 def _svg_spec(svg_body: str, width: int = 580, height: int = 240) -> Dict[str, Any]:
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" '
         f'style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;font-family:sans-serif">'
         f"{svg_body}</svg>"
     )
@@ -209,7 +209,7 @@ def arch_02_preparation_step_order_sequence(rng: random.Random) -> Dict[str, Any
         "Preparation Steps Sequence", prompt, correct, distractors, sol,
         {"tier_1": "Which financial document can only be finalised AFTER all sales end?",
          "tier_2": "You must select your product and costings before decorating or selling, and draw up your statement last.",
-         "tier_3": f"Correct sequence: {correct}"},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["wrong_preparation_chronology"]
     )
 
@@ -269,7 +269,7 @@ def arch_04_low_cost_high_demand_product_choice(rng: random.Random) -> Dict[str,
         "Low-Cost High-Demand Selection", prompt, correct, distractors, sol,
         {"tier_1": "Think about both cost to produce and willingness of fellow learners to buy.",
          "tier_2": "Small capital requires low production cost combined with steady school demand.",
-         "tier_3": "Choose affordable-to-make goods that learners strongly desire."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["high_capital_product_mismatch"]
     )
 
@@ -337,7 +337,7 @@ def arch_06_creative_stall_naming_branding(rng: random.Random) -> Dict[str, Any]
         "Creative Stall Naming", prompt, correct, distractors, sol,
         {"tier_1": "A great shop name tells buyers what you sell and stays in memory.",
          "tier_2": f"Avoid generic labels; match the vibe of {goods}.",
-         "tier_3": f"'{good_name}' best matches the stall offering."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["generic_branding_choice"]
     )
 
@@ -371,7 +371,7 @@ def arch_07_school_safety_and_hygiene_rules(rng: random.Random) -> Dict[str, Any
         "School Safety and Hygiene Compliance", prompt, correct, distractors, sol,
         {"tier_1": "Identify what safety or cleanliness hazard exists for learners at school.",
          "tier_2": "Schools enforce rules preventing fires, glass injuries, and unhygienic food handling.",
-         "tier_3": fix},
+         "tier_3": "Eliminate choices that ignore hygiene barriers, fire safety, or adult supervision."},
         ["neglects_school_safety_compliance"]
     )
 
@@ -403,7 +403,7 @@ def arch_08_team_role_allocation_by_strengths(rng: random.Random) -> Dict[str, A
         "Group Strength Allocation", prompt, correct, distractors, sol,
         {"tier_1": "Pair each member with tasks matching their natural strengths.",
          "tier_2": "Writing fits introverted scriptwriters; live pitches suit confident speakers; numbers suit cashiers.",
-         "tier_3": f"Assign copywriting to {n1}, live promotion to {n2}, and finances to {n3}."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_team_skill_fit"]
     )
 
@@ -434,7 +434,7 @@ def arch_09_sourcing_startup_loan_options(rng: random.Random) -> Dict[str, Any]:
         "Entrepreneur's Day Start-up Loan Sources", prompt, sample, pts, sol,
         {"tier_1": "Think about realistic people near a Grade 7 learner (family and local community).",
          "tier_2": "Mention family, extended relatives, community organisations or local shops, plus repayment terms.",
-         "tier_3": f"Examples: parents/caregivers, grandparents, local spaza/shop owner, with repayment of R{need_amt} agreed."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["unrealistic_corporate_bank_loan"]
     )
 
@@ -465,7 +465,7 @@ def arch_10_repaying_startup_loans_with_interest(rng: random.Random) -> Dict[str
         "Repaying Seed Loan and Profit Split", prompt, ans, sol,
         {"tier_1": f"First add the {fee_pct}% return to the borrowed R{loan}.",
          "tier_2": f"Repayment is R{loan} + R{interest}. Subtract that total from R{sales}.",
-         "tier_3": f"R{sales} - R{repay} = R{net_keep}."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["forgets_loan_principal_repayment"]
     )
 
@@ -526,8 +526,8 @@ def arch_12_supplier_price_comparison_shopping(rng: random.Random) -> Dict[str, 
         rng, f"g7_ed_12_{rng.randint(100000, 999999)}", "12_supplier_price_comparison_shopping",
         "Comparing Supplier Costs Including Delivery", prompt, ans, sol,
         {"tier_1": "Compare the total cost (pack price * packs + any delivery fee) at both suppliers.",
-         "tier_2": f"{sup1}: R{total1}. {sup2}: {packs}*R{p2} + R{transport_extra} = R{total2}.",
-         "tier_3": f"Difference = R{diff}."},
+         "tier_2": f"Evaluate {sup1}: R{total1}. {sup2}: {packs}*R{p2} + R{transport_extra} carefully and verify the Rand amount.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_transport_cost_in_comparison"]
     )
 
@@ -586,7 +586,7 @@ def arch_14_perishable_goods_production_scheduling(rng: random.Random) -> Dict[s
         "Scheduling Perishable Goods Production", prompt, correct, distractors, sol,
         {"tier_1": "Fresh foods spoil if stored too long, so consider splitting dry prep from fresh cooking.",
          "tier_2": "Pack boxes and posters early; cook/assemble perishables right before selling.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["poor_perishable_scheduling"]
     )
 
@@ -631,7 +631,7 @@ def arch_15_division_of_labour_production_line(rng: random.Random) -> Dict[str, 
         "Team Manufacturing System", prompt, correct, distractors, sol,
         {"tier_1": "Look at how Prep, Assemble, and Package divide work across three learners.",
          "tier_2": "Repeating one focused task improves speed and consistency.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["fails_to_recognise_division_of_labour"],
         diagram_spec=_svg_spec(svg_body, 580, 200),
     )
@@ -659,8 +659,8 @@ def arch_16_recycled_materials_cost_and_eco_benefits(rng: random.Random) -> Dict
         rng, f"g7_ed_16_{rng.randint(100000, 999999)}", "16_recycled_materials_cost_and_eco_benefits",
         "Recycled Packaging Savings", prompt, ans, sol,
         {"tier_1": "Multiply the number of jars by the avoided cost per new pot.",
-         "tier_2": f"Money saved = {qty} * R{new_jar_cost}; plus think about landfill reduction.",
-         "tier_3": f"R{saved} saved and less waste goes to landfill."},
+         "tier_2": f"Evaluate Money saved carefully and verify the Rand amount.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_zero_cost_recycled_benefit"], marks=3,
     )
 
@@ -689,7 +689,7 @@ def arch_17_marketing_mix_product_quality_packaging(rng: random.Random) -> Dict[
         "Marketing Mix: Product", prompt, correct, distractors, sol,
         {"tier_1": "Separate decisions about location, adverts, and price from the item itself.",
          "tier_2": "Product decisions govern quality, hygiene, portion size, and packaging.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["confuses_product_with_promotion_or_place"]
     )
 
@@ -735,7 +735,7 @@ def arch_18_marketing_mix_place_foot_traffic_svg(rng: random.Random) -> Dict[str
         "Marketing Mix: Place & Visibility", prompt, correct, distractors, sol,
         {"tier_1": "Look at foot traffic numbers and stall rules in each zone.",
          "tier_2": f"Compare {spot_a_buyers} learners/hr in shade vs {spot_c_buyers} in direct sun or library restrictions.",
-         "tier_3": f"Zone A wins with {spot_a_buyers} learners/hr and proper access."},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["ignores_foot_traffic_placement"],
         diagram_spec=_svg_spec(svg_body, 580, 190),
     )
@@ -768,7 +768,7 @@ def arch_19_marketing_mix_price_pocket_money_fit(rng: random.Random) -> Dict[str
         "Marketing Mix: Price Calibration", prompt, correct, distractors, sol,
         {"tier_1": "Price must cover production cost AND match what buyers carry.",
          "tier_2": f"Compare options against R{unit_cost} cost and R{avg_pocket} average pocket money.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["prices_above_market_willingness"]
     )
 
@@ -796,7 +796,7 @@ def arch_20_marketing_mix_creative_school_promotion(rng: random.Random) -> Dict[
         "Creative School Promotion", prompt, correct, distractors, sol,
         {"tier_1": "Ask whether city ads or direct school engagement reaches learners cheaply.",
          "tier_2": "Targeted creative promotion creates hype among classmates without draining funds.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["overspends_on_mass_media"]
     )
 
@@ -838,7 +838,7 @@ def arch_21_poster_design_five_principles_svg(rng: random.Random) -> Dict[str, A
         "Effective Poster Design Rules", prompt, correct, distractors, sol,
         {"tier_1": "Check distance readability, clutter, stand info, and colour consistency.",
          "tier_2": "Compare Poster A's missing location/clutter against Poster B.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["cluttered_uninformative_poster"],
         diagram_spec=_svg_spec(svg_body, 580, 230),
     )
@@ -870,7 +870,7 @@ def arch_22_colour_identity_consistency(rng: random.Random) -> Dict[str, Any]:
         "Colour Identity Across Stand and Posters", prompt, correct, distractors, sol,
         {"tier_1": "How does colour help customers connect posters in hallways to your stand?",
          "tier_2": "Consistent colours link advertisements visually to your booth.",
-         "tier_3": correct},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["breaks_brand_colour_unity"]
     )
 
@@ -946,8 +946,8 @@ def arch_24_special_offer_bundle_revenue_impact(rng: random.Random) -> Dict[str,
         rng, f"g7_ed_24_{rng.randint(100000, 999999)}", "24_special_offer_bundle_revenue_impact",
         "Special Offer Promotional Profit", prompt, ans, sol,
         {"tier_1": "Careful: you still pay production cost for the free third bracelet!",
-         "tier_2": f"Bundle income = R{rev_per_bundle}; cost of 3 items = R{cost_per_bundle}. Multiply profit by {bundle_count}.",
-         "tier_3": f"R{total_profit}"},
+         "tier_2": f"Evaluate Evaluate Bundle income carefully and verify the Rand amount.",
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["forgets_cost_of_free_bonus_item"]
     )
 
@@ -978,7 +978,7 @@ def arch_25_budget_discipline_overspending_impact(rng: random.Random) -> Dict[st
         "Impact of Overspending Budget on Profit", prompt, ans, sol,
         {"tier_1": "Extra unbudgeted spending directly lowers net profit.",
          "tier_2": f"Subtract the extra R{impulse_extra} from the planned profit of R{planned_profit}.",
-         "tier_3": f"R{actual_profit}"},
+         "tier_3": "Evaluate entrepreneurial traits, risk-taking, profit calculation, and business start-up planning steps."},
         ["adds_overspend_to_profit"]
     )
 

@@ -78,8 +78,8 @@ def arch_26_rotation_triangle_origin_180(rng: random.Random, seed: int) -> Dict[
         ],
         "hints": [
             "A 180° rotation about the origin negates both coordinates: (x; y) -> (-x; -y).",
-            f"A' = (-{x1}; -{y1}).",
-            f"Full answer: {ans_str}.",
+            'Recall the governing rule, relationship, or classification for rotation triangle origin 180 and write out the setup step.',
+            'Execute the full calculation or structured reasoning for rotation triangle origin 180, checking units, signs, and Transformation Geometry conventions.',
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     }
@@ -685,7 +685,7 @@ def arch_36_enlargement_area_factor_k_squared(rng: random.Random, seed: int) -> 
         ],
         "hints": [
             "Linear dimensions scale by k; two-dimensional areas scale by k².",
-            f"Compute ({k})².",
+            'Recall the governing rule, relationship, or classification for enlargement area factor k squared and write out the setup step.',
             f"The area increases by a factor of {k_sq}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -738,7 +738,7 @@ def arch_37_enlargement_find_area_given_original(rng: random.Random, seed: int) 
         ],
         "hints": [
             "Multiply the original area by k².",
-            f"k² = ({k})² = {k*k}.",
+            'Recall the governing rule, relationship, or classification for enlargement find area given original and write out the setup step.',
             f"Area' = {k*k} * {a_orig} = {a_img} cm².",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -790,7 +790,7 @@ def arch_38_enlargement_find_original_area(rng: random.Random, seed: int) -> Dic
         ],
         "hints": [
             "Divide the enlarged area by k².",
-            f"k² = ({k})² = {k*k}.",
+            'Recall the governing rule, relationship, or classification for enlargement find original area and write out the setup step.',
             f"Original Area = {a_img} / {k*k} = {a_orig} cm².",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -903,8 +903,8 @@ def arch_40_enlargement_ratio_of_areas(rng: random.Random, seed: int) -> Dict[st
         ],
         "hints": [
             "The area ratio is the square of the linear scale factor.",
-            f"k² = ({k})² = {k_sq}.",
-            f"Ratio: {ratio_str}.",
+            'Recall the governing rule, relationship, or classification for enlargement ratio of areas and write out the setup step.',
+            'Execute the full calculation or structured reasoning for enlargement ratio of areas, checking units, signs, and Transformation Geometry conventions.',
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     }
@@ -959,7 +959,7 @@ def arch_41_enlargement_angle_invariance(rng: random.Random, seed: int) -> Dict[
         "hints": [
             "Enlargements change side lengths and area, but interior angles NEVER change!",
             f"The image triangle is similar to the original, so angle A' = angle A.",
-            f"Answer: {angle_val}°.",
+            'Execute the full calculation or structured reasoning for enlargement angle invariance, checking units, signs, and Transformation Geometry conventions.',
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     }
@@ -1168,7 +1168,7 @@ def arch_44_composite_double_reflection_parallel_axes(rng: random.Random, seed: 
         "hints": [
             f"Step 1: P' is ({-x}; {y}).",
             f"Step 2: x'' = 2*{c} - ({-x}) = {xp}.",
-            f"P'' is {ans_str}.",
+            'Execute the full calculation or structured reasoning for composite double reflection parallel axes, checking units, signs, and Transformation Geometry conventions.',
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
     }
@@ -1225,7 +1225,7 @@ def arch_45_composite_double_reflection_perpendicular_axes(rng: random.Random, s
         ],
         "hints": [
             "Reflecting in the x-axis negates y; reflecting in the y-axis negates x.",
-            f"Both signs flip: ({x}; {y}) -> ({-x}; {-y}).",
+            'Recall the governing rule, relationship, or classification for composite double reflection perpendicular axes and write out the setup step.',
             f"Answer: {ans_str}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -1515,7 +1515,7 @@ def arch_50_coordinate_mapping_notation_algebraic_rule(rng: random.Random, seed:
         ],
         "hints": [
             f"Recall the general coordinate formula for a {name}.",
-            f"The image coordinates in terms of x and y are {rule_rhs}.",
+            'Recall the governing rule, relationship, or classification for coordinate mapping notation algebraic rule and write out the setup step.',
             f"The rule is (x; y) -> {rule_rhs}.",
         ],
         "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},

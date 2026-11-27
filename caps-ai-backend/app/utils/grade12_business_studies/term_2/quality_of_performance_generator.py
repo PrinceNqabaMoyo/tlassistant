@@ -1,213 +1,218 @@
-"""Grade 12 Business Studies - Term 2 - Quality of performance.
+"""Grade 12 Business Studies - Term 2 - Topic 10: Quality of performance.
+Central 50-Archetype Dispatcher and 6-Pillar Generator Module.
 
-Deterministic generator (seeded RNG + curated CAPS content banks).
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
+- 100% Deterministic Python execution (random.Random(seed))
 """
+
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
-from .._g12_common import TopicMeta, hint_sections, make_generate, with_metadata
-
-META = TopicMeta(
-    topic_id='grade12_business_studies',
-    subtopic_id='quality_of_performance',
-    curriculum_reference='Term 2 > Quality of performance',
-    id_prefix='g12_bs_quality',
+from app.utils.grade12_business_studies.term_2.quality_of_performance_archetypes_01_25 import (
+    SUBSKILLS_01_25,
+)
+from app.utils.grade12_business_studies.term_2.quality_of_performance_archetypes_26_50 import (
+    SUBSKILLS_26_50,
 )
 
-LO_CONCEPTS = 'lo_quality_concepts'
-LO_TQM = 'lo_tqm_elements'
-LO_FUNCTIONS = 'lo_quality_functions'
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
+
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+
+for s_id, fn in SUBSKILLS_01_25:
+    ARCHETYPE_BUILDERS[s_id] = (lambda f: lambda seed: f(random.Random(seed)))(fn)
+
+for s_id, fn in SUBSKILLS_26_50:
+    ARCHETYPE_BUILDERS[s_id] = (lambda f: lambda seed: f(random.Random(seed)))(fn)
+
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
+VALID_SUBSKILLS: List[str] = ALL_SUBSKILLS
+AVAILABLE_SUBSKILLS: List[str] = ALL_SUBSKILLS
 
 
-def _concept_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Quality control',
-            'prompt': 'Inspecting the final product to ensure it meets the required standards is …',
-            'options': ['quality assurance', 'quality control', 'quality management', 'TQM'],
-            'correct_index': 1,
-            'explanation': 'Quality control ensures the desired quality is met by inspecting the final product against the required standards.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on inspecting the final product.',
-                'Checking the finished product = quality control.',
-                'Checks during the process = quality assurance.',
-            ),
-            'guidelines': ['Inspecting the final product = quality control.'],
-        }, subskill='concepts', learning_objective_id=LO_CONCEPTS, question_family_id='quality_control_definition', concept_id='quality_control', concept_group='concepts', misconception_tags=['confuses_control_with_assurance'], diagnostic_tags=['definition']),
-        with_metadata({
-            'title': 'Quality assurance',
-            'prompt': 'Checks carried out during and after the production process to prevent defects describe …',
-            'options': ['quality control', 'quality assurance', 'quality performance', 'quality circle'],
-            'correct_index': 1,
-            'explanation': 'Quality assurance refers to checks carried out during and after the production process to prevent defects.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on preventing defects during production.',
-                'Checks during the process = quality assurance.',
-                'Inspecting the final product = quality control.',
-            ),
-            'guidelines': ['Checks during production = quality assurance.'],
-        }, subskill='concepts', learning_objective_id=LO_CONCEPTS, question_family_id='quality_assurance_definition', concept_id='quality_assurance', concept_group='concepts', misconception_tags=['confuses_assurance_with_control'], diagnostic_tags=['definition']),
-        with_metadata({
-            'title': 'Total Quality Management',
-            'prompt': 'An integrated, organisation-wide approach to consistently deliver quality products and services is …',
-            'options': ['quality control', 'Total Quality Management (TQM)', 'a quality circle', 'benchmarking'],
-            'correct_index': 1,
-            'explanation': 'TQM is an integrated system applied throughout the organisation to design, produce and provide quality products and services to customers.',
-            'difficulties': ['easy', 'medium'],
-            'hint_sections': hint_sections(
-                'Focus on the whole organisation.',
-                'Organisation-wide quality approach = TQM.',
-                'Quality control is just final inspection.',
-            ),
-            'guidelines': ['Organisation-wide quality system = TQM.'],
-        }, subskill='concepts', learning_objective_id=LO_TQM, question_family_id='tqm_definition', concept_id='tqm', concept_group='tqm', diagnostic_tags=['definition']),
-        with_metadata({
-            'title': 'TQM element',
-            'prompt': 'Which of the following is a key element of TQM?',
-            'options': ['Total client/customer satisfaction', 'Vertical integration', 'Market penetration', 'Affirmative action'],
-            'correct_index': 0,
-            'explanation': 'Total client/customer satisfaction is a key TQM element, along with continuous improvement, training, adequate financing and monitoring.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Recall the TQM elements.',
-                'Customer satisfaction is central to TQM.',
-                'Integration/penetration are growth strategies.',
-            ),
-            'guidelines': ['Customer satisfaction = a TQM element.'],
-        }, subskill='concepts', learning_objective_id=LO_TQM, question_family_id='tqm_element_identify', concept_id='tqm_elements', concept_group='tqm', diagnostic_tags=['identification']),
-        with_metadata({
-            'title': 'Quality circle',
-            'prompt': 'A small group of employees who meet regularly to identify and solve quality problems is a …',
-            'options': ['quality circle', 'bargaining council', 'board of directors', 'focus group'],
-            'correct_index': 0,
-            'explanation': 'A quality circle is a small group of employees who meet regularly to identify and solve quality-related problems as part of continuous improvement.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on employees solving quality problems together.',
-                'Group solving quality problems = quality circle.',
-                'A bargaining council deals with labour disputes.',
-            ),
-            'guidelines': ['Employee quality problem-solving group = quality circle.'],
-        }, subskill='concepts', learning_objective_id=LO_TQM, question_family_id='quality_circle_definition', concept_id='quality_circle', concept_group='tqm', diagnostic_tags=['definition']),
-        with_metadata({
-            'title': 'Quality management',
-            'prompt': 'The process of managing all activities needed to ensure consistently high standards is …',
-            'options': ['quality performance', 'quality management', 'quality control', 'quality circle'],
-            'correct_index': 1,
-            'explanation': 'Quality management is the process of managing all activities needed to ensure a business produces products/services of consistently high standards.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on managing all quality activities.',
-                'Managing all activities for high standards = quality management.',
-                'Quality performance is measured output vs standards.',
-            ),
-            'guidelines': ['Managing all quality activities = quality management.'],
-        }, subskill='concepts', learning_objective_id=LO_CONCEPTS, question_family_id='quality_management_definition', concept_id='quality_management', concept_group='concepts', misconception_tags=['confuses_management_with_performance'], diagnostic_tags=['definition']),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _application_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Apply TQM elements',
-            'prompt': 'A large manufacturer keeps losing customers because of defective products. Recommend how it could apply TQM elements to improve quality. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'Continuous skills development: train employees to reduce errors.',
-                'Total client/customer satisfaction: focus on meeting customer needs.',
-                'Continuous improvement to processes and systems: refine production methods.',
-                'Monitoring and evaluation: regularly check quality and adequate financing/capacity.',
-            ],
-            'sample_answer': 'The manufacturer should apply TQM by investing in continuous skills development to reduce errors, focusing on total customer satisfaction, continuously improving its processes and systems, and ensuring adequate financing and capacity while monitoring and evaluating quality regularly.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Apply the TQM elements to defects.',
-                'Training, customer focus, continuous improvement, monitoring.',
-                'Tie each to reducing defects.',
-            ),
-            'answer_part_hints': ['Name the elements.', 'Apply each to the scenario.'],
-            'guidelines': ['Apply TQM elements with actions.'],
-            'teaching_note': 'Reward TQM elements applied to the defect problem.',
-            'keywords': ['skills development', 'customer satisfaction', 'continuous improvement', 'monitoring', 'financing'],
-        }, subskill='application', learning_objective_id=LO_TQM, question_family_id='apply_tqm_scenario', concept_id='tqm_elements', concept_group='tqm', scenario_family_id='defective_products', diagnostic_tags=['scenario_analysis', 'tqm'], answer_structure_tags=['recommend', 'apply'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Quality indicators for a function',
-            'prompt': 'Explain how good quality in the marketing function could contribute to the success of a business. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'Effective market research identifies customer needs accurately.',
-                'Good advertising and promotion build a strong brand image.',
-                'Reliable distribution gets products to customers on time.',
-                'Strong after-sales service increases customer loyalty and repeat sales.',
-            ],
-            'sample_answer': 'Good quality in marketing means effective market research that identifies customer needs, advertising and promotion that build a strong brand image, reliable distribution that delivers on time, and strong after-sales service. Together these increase customer satisfaction, loyalty and repeat sales, contributing to business success.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on quality in marketing activities.',
-                'Research, promotion, distribution, after-sales service.',
-                'Link to customer satisfaction and success.',
-            ),
-            'answer_part_hints': ['Give quality indicators.', 'Link to success.'],
-            'guidelines': ['Link marketing quality to success.'],
-            'teaching_note': 'Reward marketing quality indicators linked to success.',
-            'keywords': ['market research', 'advertising', 'distribution', 'after-sales', 'loyalty'],
-        }, subskill='application', learning_objective_id=LO_FUNCTIONS, question_family_id='quality_function_scenario', concept_id='quality_performance', concept_group='functions', scenario_family_id='marketing_quality', diagnostic_tags=['scenario_analysis'], answer_structure_tags=['explain'], minimum_mastery_score=0.6),
-    ]
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-def _discussion_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Benefits of a good quality management system',
-            'prompt': 'Discuss the advantages of a good quality management system for a business. (8 marks)',
-            'marks': 8,
-            'marking_points': [
-                'Improves product/service quality and customer satisfaction.',
-                'Reduces waste, defects and the cost of quality.',
-                'Builds a strong reputation and competitive advantage.',
-                'Increases productivity and employee involvement.',
-                'Leads to greater profitability and long-term sustainability.',
-            ],
-            'sample_answer': 'A good quality management system improves product and service quality and customer satisfaction, reduces waste, defects and the cost of quality, and builds a strong reputation and competitive advantage. It also increases productivity and employee involvement, leading to greater profitability and long-term sustainability.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'List the benefits.',
-                'Think quality, cost, reputation, productivity, profit.',
-                'Explain each briefly.',
-            ),
-            'answer_part_hints': ['List benefits.', 'Explain each.'],
-            'guidelines': ['Provide several advantages.'],
-            'teaching_note': 'Reward a range of advantages.',
-            'keywords': ['customer satisfaction', 'reduce waste', 'reputation', 'productivity', 'profitability'],
-        }, subskill='discussion', learning_objective_id=LO_CONCEPTS, question_family_id='qms_benefits_discussion', concept_id='quality_management', concept_group='concepts', diagnostic_tags=['discussion'], answer_structure_tags=['list', 'advantages'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Reduce the cost of quality',
-            'prompt': 'Recommend ways in which a business can reduce the cost of quality. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'Get things right the first time to avoid rework and waste.',
-                'Train employees so they produce fewer defects.',
-                'Use quality assurance to prevent defects during production.',
-                'Maintain machinery to avoid breakdowns and defective output.',
-                'Use quality circles and continuous improvement to refine processes.',
-            ],
-            'sample_answer': 'A business can reduce the cost of quality by getting things right the first time to avoid rework and waste, training employees to reduce defects, and using quality assurance to prevent defects during production. Maintaining machinery and using quality circles and continuous improvement to refine processes also lowers the overall cost of quality.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on prevention over correction.',
-                'Right first time, training, assurance, maintenance.',
-                'Prevention reduces the cost of quality.',
-            ),
-            'answer_part_hints': ['Give recommendations.', 'Explain each.'],
-            'guidelines': ['Provide several ways to reduce cost of quality.'],
-            'teaching_note': 'Reward prevention-focused recommendations.',
-            'keywords': ['right first time', 'training', 'assurance', 'maintenance', 'continuous improvement'],
-        }, subskill='discussion', learning_objective_id=LO_TQM, question_family_id='cost_of_quality_discussion', concept_id='tqm', concept_group='tqm', diagnostic_tags=['discussion', 'recommendation'], answer_structure_tags=['recommend', 'list'], minimum_mastery_score=0.6),
-    ]
+def generate(
+    seed: Optional[int] = None,
+    subskill_id: Optional[str] = None,
+    subskill: Optional[str] = None,
+    archetype: Optional[str] = None,
+    mode: Optional[str] = None,
+    count: int = 1,
+    difficulty: str = "medium",
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 12 Business Studies:
+    Quality of performance.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        subskill: Alias for subskill_id.
+        archetype: Alias for subskill_id.
+        mode: Optional mode filter.
+        count: Number of questions.
+        difficulty: Question difficulty setting.
+        **kwargs: Optional parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    target_subskill = (
+        subskill_id
+        or subskill
+        or archetype
+        or (mode if mode in ARCHETYPE_BUILDERS else None)
+    )
+
+    if target_subskill and target_subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[target_subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
 
 
-generate = make_generate(META, _concept_pool, _application_pool, _discussion_pool)
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}. Must be one of {len(ALL_SUBSKILLS)} archetypes.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a question variant for a specific subskill (test suite alias)."""
+    return generate_single_archetype(subskill_id, seed)
+
+
+def generate_batch(subskill_id: str, count: int = 5, start_seed: int = 100) -> List[Dict[str, Any]]:
+    """Generates a batch of distinct variants for a given subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}")
+    return [ARCHETYPE_BUILDERS[subskill_id](start_seed + i) for i in range(count)]
+
+
+def generate_questions(
+    seed: Optional[int] = None,
+    count: int = 1,
+    subskill: Optional[str] = None,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    """Multi-item generator adapter."""
+    if seed is None:
+        seed = random.randint(100, 999_999)
+    rng = random.Random(seed)
+    questions = []
+    for _ in range(count):
+        s = rng.randint(1, 1_000_000)
+        questions.append(generate(seed=s, subskill_id=subskill, **kwargs))
+    return questions
+
+
+# Backward compatibility aliases for legacy route registrations
+generate_quality_of_performance = generate
+generate_quality_performance = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['15_tqm_continuous_skills_development_negatives', '17_tqm_total_client_satisfaction_negatives', '19_tqm_continuous_improvement_processes_systems_negatives', '21_tqm_adequate_financing_and_capacity_negatives', '23_tqm_monitoring_and_evaluation_negatives', '24_pdca_cycle_plan_step_application', '25_pdca_cycle_do_step_small_scale_trial', '30_impact_of_poorly_implemented_tqm_high_staff_turnover', '32_impact_of_poorly_implemented_tqm_loss_of_market_share', '33_impact_of_poorly_implemented_tqm_investor_disinvestment', '35_ways_tqm_reduces_cost_of_quality_supplier_collaboration', '38_cost_of_quality_internal_failure_vs_external_failure_costs', '41_scenario_diagnosis_qc_vs_qa_in_food_processing', '42_scenario_diagnosis_resolving_customer_complaints_via_pdca', '43_comparative_evaluation_tqm_in_large_vs_small_enterprises', '48_managing_quality_in_service_oriented_enterprises'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_batch = _auto1_wrap_gen(generate_batch)
+generate_questions = _auto1_wrap_gen(generate_questions)
+generate_single_archetype = _auto1_wrap_gen(generate_single_archetype)
+generate_variant = _auto1_wrap_gen(generate_variant)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_quality_of_performance = _auto2_wrap_pedagogy(generate_quality_of_performance)
+generate_quality_performance = _auto2_wrap_pedagogy(generate_quality_performance)
+generate_questions = _auto2_wrap_pedagogy(generate_questions)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

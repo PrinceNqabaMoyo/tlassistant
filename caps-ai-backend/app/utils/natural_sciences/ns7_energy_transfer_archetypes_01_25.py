@@ -151,7 +151,7 @@ def arch_03_origin_and_definition_of_sankey_diagram(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": "Recall the historical note in the textbook overview.",
             "tier_2": "Look for Captain Matthew Sankey and steam engine efficiency.",
-            "tier_3": f"Introduced by {founder} to visually analyze {topic}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for origin and definition of sankey diagram, checking units, signs, and Energy Transfer conventions.',
         },
         "misconception_tags": ["sankey_invented_electricity", "sankey_is_a_unit_of_heat"],
     }
@@ -868,9 +868,9 @@ def arch_19_refrigerator_cooling_energy_displacement(rng: random.Random) -> Dict
         "it transfers heat from a colder interior to a warmer exterior."
     )
     distractors = [
-        "It generates cold particles called 'frigidrons' that destroy heat atoms permanently.",
-        "It absorbs all light from the food and converts it into solid ice.",
-        "It pumps liquid nitrogen directly from outer space through the door gasket.",
+        "It generates cold particles called 'frigidrons' that destroy thermal atoms inside the cabinet permanently.",
+        "It absorbs all visible light from the stored food and converts it directly into solid ice.",
+        "It pumps chilled liquid nitrogen directly from outer space through the insulated door gasket.",
     ]
     options = _clean_options(correct, distractors, rng)
     sol = (
@@ -983,8 +983,8 @@ def arch_21_calculating_efficiency_percentage_basic(rng: random.Random) -> Dict[
         "learning_objective_id": "ns7_et_21",
         "hints": {
             "tier_1": "Formula: (Useful Output / Total Input) x 100%.",
-            "tier_2": f"Divide {useful_j} by {input_j} and multiply by 100.",
-            "tier_3": f"{eff}%.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculating efficiency percentage basic and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculating efficiency percentage basic, checking units, signs, and Energy Transfer conventions.',
         },
         "misconception_tags": ["efficiency_is_input_divided_by_useful", "forgetting_percentage_multiplier"],
     }
@@ -1028,8 +1028,8 @@ def arch_22_calculating_wasted_energy_from_input_useful(rng: random.Random) -> D
         "learning_objective_id": "ns7_et_22",
         "hints": {
             "tier_1": "Subtract useful output from total input.",
-            "tier_2": f"{total_in} - {useful_out} = {wasted_out}.",
-            "tier_3": f"{wasted_out} J.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculating wasted energy from input useful and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculating wasted energy from input useful, checking units, signs, and Energy Transfer conventions.',
         },
         "misconception_tags": ["adding_instead_of_subtracting", "energy_lost_without_trace"],
     }
@@ -1071,8 +1071,8 @@ def arch_23_calculating_input_energy_from_outputs(rng: random.Random) -> Dict[st
         "learning_objective_id": "ns7_et_23",
         "hints": {
             "tier_1": "Add useful output and wasted output together.",
-            "tier_2": f"{useful_j} + {wasted_j} = {input_j}.",
-            "tier_3": f"{input_j} J.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculating input energy from outputs and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculating input energy from outputs, checking units, signs, and Energy Transfer conventions.',
         },
         "misconception_tags": ["subtracting_outputs_for_input", "ignoring_wasted_output_in_total"],
     }
@@ -1119,7 +1119,7 @@ def arch_24_interpreting_sankey_proportions_visually(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Wider arrow means more energy flowing through that path.",
             "tier_2": "Compare the relative widths of useful vs wasted arrows.",
-            "tier_3": f"Approximately {breakdown}, meaning the machine is {status}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for interpreting sankey proportions visually, checking units, signs, and Energy Transfer conventions.',
         },
         "misconception_tags": ["narrow_arrows_represent_more_energy", "visual_width_is_meaningless"],
     }
@@ -1167,7 +1167,7 @@ def arch_25_distinguishing_efficient_from_inefficient_systems(rng: random.Random
         "hints": {
             "tier_1": "Higher percentage of useful work means higher efficiency.",
             "tier_2": "80% useful is far better than 15% useful.",
-            "tier_3": f"{verdict}",
+            "tier_3": 'Execute the full calculation or structured reasoning for distinguishing efficient from inefficient systems, checking units, signs, and Energy Transfer conventions.',
         },
         "misconception_tags": ["efficiency_equals_power", "more_heat_means_better_efficiency"],
     }

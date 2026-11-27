@@ -184,7 +184,7 @@ def generate_50_3d_pictogram_volume_distortion(r: random.Random) -> Dict[str, An
         options=options,
         explanation=explanation,
         tier_1="Think about how visual volume scales when height, width, and depth are all doubled.",
-        tier_2="Volume scales by k³ = 2³ = 8.",
+        tier_2="Evaluate Volume scales by k³ = 2³ carefully and check the units.",
         tier_3="The viewer perceives an 8-fold increase instead of a doubling.",
         r=r,
     )
@@ -221,7 +221,7 @@ def generate_51_evaluating_opposing_viewpoints_census(r: random.Random) -> Dict[
         explanation=explanation,
         tier_1="Look at how one party can emphasize the percentage rate while the other emphasizes absolute numbers.",
         tier_2="Percentage pass improved, but the absolute number of unemployed youths also increased.",
-        tier_3="Selective emphasis on rates versus absolute headcounts produces opposing valid claims.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 

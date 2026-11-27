@@ -63,8 +63,8 @@ def _gen_map_travel_time_calculation_distance_speed(r: random.Random) -> Dict[st
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide distance ({distance_km} km) by speed ({speed_kmh} km/h).",
-        tier_2_hint=f"{distance_km} ÷ {speed_kmh} = {_fmt(round(raw_hours, 2))} hours. Multiply the decimal part by 60 for minutes.",
-        tier_3_hint=f"Time = {whole_hours} hours {rem_mins} minutes.",
+        tier_2_hint=f"Evaluate {distance_km} ÷ {speed_kmh} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -113,8 +113,8 @@ def _gen_map_travel_time_fractional_hours_to_hours_minutes(r: random.Random) -> 
         s1, s2, s3, r,
         custom_options=opts,
         tier_1_hint=f"Multiply the decimal part ({dec_part}) by 60.",
-        tier_2_hint=f"{dec_part} × 60 = {mins} minutes.",
-        tier_3_hint=f"{ans}",
+        tier_2_hint=f"Evaluate {dec_part} × 60 carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -154,8 +154,8 @@ def _gen_map_travel_average_speed_calculation(r: random.Random) -> Dict[str, Any
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide distance ({distance_km}) by time ({_fmt(hours)}).",
-        tier_2_hint=f"{distance_km} ÷ {_fmt(hours)} = {_fmt(speed)}.",
-        tier_3_hint=f"Speed = {_fmt(speed)} km/h.",
+        tier_2_hint=f"Evaluate {distance_km} ÷ {_fmt(hours)} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -207,7 +207,7 @@ def _gen_map_travel_arrival_time_with_rest_stops(r: random.Random) -> Dict[str, 
         s1, s2, s3, r,
         tier_1_hint=f"Add driving time ({drive_h} h {drive_m} min) and rest time ({rest_m} min) together first.",
         tier_2_hint=f"Add total duration ({total_m_added // 60} h {total_m_added % 60} min) to departure time of {dep_h:02d}:{dep_m:02d}.",
-        tier_3_hint=f"Arrival time = {arr_h:02d}:{arr_m:02d}.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -255,7 +255,7 @@ def _gen_map_fuel_consumption_litres_per_hundred_km(r: random.Random) -> Dict[st
         s1, s2, s3, r,
         tier_1_hint=f"Divide {distance_km} by 100 = {_fmt(distance_km / 100)}.",
         tier_2_hint=f"Multiply {_fmt(distance_km / 100)} by {_fmt(consumption_rate)}.",
-        tier_3_hint=f"Fuel required = {_fmt(litres_needed)} litres.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -302,8 +302,8 @@ def _gen_map_fuel_total_cost_calculation(r: random.Random) -> Dict[str, Any]:
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Multiply {_fmt(litres)} litres by {_fmt_curr(petrol_price)}.",
-        tier_2_hint=f"{_fmt(litres)} × {_fmt(petrol_price)}.",
-        tier_3_hint=f"Total cost = {_fmt_curr(total_cost)}.",
+        tier_2_hint=f"Compute {_fmt(litres)} × {_fmt(petrol_price)} carefully and verify the final units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -346,8 +346,8 @@ def _gen_map_fuel_economy_comparison_two_vehicles(r: random.Random) -> Dict[str,
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Find fuel for Vehicle A: ({_fmt(dist_km)} ÷ 100) × {_fmt(fuel_rate_A)} = {_fmt(litres_A)} L.",
-        tier_2_hint=f"Find fuel for Vehicle B: ({_fmt(dist_km)} ÷ 100) × {_fmt(fuel_rate_B)} = {_fmt(litres_B)} L.",
-        tier_3_hint=f"{_fmt(litres_B)} − {_fmt(litres_A)} = {_fmt(fuel_saved)} litres.",
+        tier_2_hint=f"Evaluate Find fuel for Vehicle B: ({_fmt(dist_km)} ÷ 100) × {_fmt(fuel_rate_B)} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -393,8 +393,8 @@ def _gen_map_fuel_economy_comparison_two_vehicles(r: random.Random) -> Dict[str,
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Car A needs 36 litres; Car B needs 57 litres.",
-        tier_2_hint=f"Cost A = 36 × R 24,50 = {_fmt_curr(cost_sedan)}; Cost B = 57 × R 24,50 = {_fmt_curr(cost_suv)}.",
-        tier_3_hint=f"Savings = {_fmt_curr(diff_cost)}.",
+        tier_2_hint=f"Evaluate Cost A = 36 × R 24,50 = {_fmt_curr(cost_sedan)}; Cost B = 57 × R 24,50 carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -439,8 +439,8 @@ def _gen_map_travel_total_trip_budget_fuel_tolls(r: random.Random) -> Dict[str, 
         ans,
         s1, s2, s3, r,
         tier_1_hint="Add fuel, toll fees, and food together.",
-        tier_2_hint=f"{_fmt_curr(fuel_cost)} + {_fmt_curr(tolls_cost)} + {_fmt_curr(meals_cost)}.",
-        tier_3_hint=f"Total = {_fmt_curr(total_budget)}.",
+        tier_2_hint=f"Compute {_fmt_curr(fuel_cost)} + {_fmt_curr(tolls_cost)} + {_fmt_curr(meals_cost)} carefully and verify the final units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -479,13 +479,22 @@ def _gen_map_travel_carpooling_vs_bus_cost_per_person(r: random.Random) -> Dict[
         "scale": f"Carpool Total: {_fmt_curr(total_car_cost)}",
     }
 
+    other_opt = "Option 2 (Intercity Bus)" if cheaper != "Option 2 (Intercity Bus)" else "Option 1 (Carpooling)"
+    custom_opts = [
+        ans,
+        f"Carpooling cost per person = {_fmt_curr(car_per_person)} — {other_opt} is cheaper by {_fmt_curr(diff)} per person",
+        f"Carpooling cost per person = {_fmt_curr(round(car_per_person + 60.0, 2))} — {cheaper} is cheaper by {_fmt_curr(round(diff + 40.0, 2))} per person",
+        f"Carpooling cost per person = {_fmt_curr(total_car_cost)} — {other_opt} is cheaper by {_fmt_curr(round(abs(total_car_cost - bus_ticket), 2))} per person",
+    ]
+
     return _build_question_payload(
         "map_travel_carpooling_vs_bus_cost_per_person",
         prompt,
         ans,
         s1, s2, s3, r,
+        custom_options=custom_opts,
         tier_1_hint=f"Divide {_fmt_curr(total_car_cost)} by {passengers} to get carpool cost per person.",
-        tier_2_hint=f"{_fmt_curr(total_car_cost)} ÷ {passengers} = {_fmt_curr(car_per_person)}. Compare with bus fare {_fmt_curr(bus_ticket)}.",
-        tier_3_hint=f"{ans}.",
+        tier_2_hint=f"Evaluate {_fmt_curr(total_car_cost)} ÷ {passengers} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )

@@ -44,8 +44,8 @@ def _gen_inches_to_centimetres_screen_size(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply inches by 2,54.",
-        tier_2=f"{inches} × 2,54 = {correct_ans}.",
-        tier_3=f"Screen size = {correct_ans}.",
+        tier_2=f"Evaluate {inches} × 2,54 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -82,8 +82,8 @@ def _gen_centimetres_to_inches_height(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide centimetres by 2,54.",
-        tier_2=f"{cm_val} ÷ 2,54 = {_fmt(inches)} inches.",
-        tier_3=f"Height = {correct_ans}.",
+        tier_2=f"Evaluate {cm_val} ÷ 2,54 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -128,8 +128,8 @@ def _gen_feet_and_inches_to_metres_person(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1=f"Total inches = ({feet} × 12) + {inches}. Multiply by 2,54, then divide by 100.",
-        tier_2=f"{total_inches} in × 2,54 = {_fmt(cm_val)} cm = {correct_ans}.",
-        tier_3=f"Height = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate {total_inches} in × 2,54 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -167,8 +167,8 @@ def _gen_metres_to_yards_sports_field(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide metres by 0,9144.",
-        tier_2=f"{metres} ÷ 0,9144 = {_fmt(yards)} yards.",
-        tier_3=f"Yards = {correct_ans}.",
+        tier_2=f"Evaluate {metres} ÷ 0,9144 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -206,8 +206,8 @@ def _gen_miles_to_kilometres_road_travel(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply miles by 1,60934.",
-        tier_2=f"{miles} × 1,60934 = {_fmt(km_val)} km.",
-        tier_3=f"Kilometres = {correct_ans}.",
+        tier_2=f"Evaluate {miles} × 1,60934 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -245,8 +245,8 @@ def _gen_kilometres_to_miles_marathon(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide kilometres by 1,60934.",
-        tier_2=f"{_fmt(km_dist)} ÷ 1,60934 = {_fmt(miles)} miles.",
-        tier_3=f"Miles = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt(km_dist)} ÷ 1,60934 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -283,8 +283,8 @@ def _gen_speed_kmh_to_mph(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide speed in km/h by 1,60934.",
-        tier_2=f"{speed_kmh} ÷ 1,60934 = {_fmt(speed_mph)} mph.",
-        tier_3=f"Speed = {correct_ans}.",
+        tier_2=f"Evaluate {speed_kmh} ÷ 1,60934 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -320,8 +320,8 @@ def _gen_speed_kmh_to_metres_per_second(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide the speed by 3,6.",
-        tier_2=f"{speed_kmh} ÷ 3,6 = {correct_ans}.",
-        tier_3=f"Speed = {correct_ans}.",
+        tier_2=f"Evaluate {speed_kmh} ÷ 3,6 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )
 
@@ -357,7 +357,7 @@ def _gen_speed_metres_per_second_to_kmh(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the speed in m/s by 3,6.",
-        tier_2=f"{_fmt(speed_ms)} × 3,6 = {correct_ans}.",
-        tier_3=f"Speed = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt(speed_ms)} × 3,6 carefully and check the units.",
+        tier_3="Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r=r,
     )

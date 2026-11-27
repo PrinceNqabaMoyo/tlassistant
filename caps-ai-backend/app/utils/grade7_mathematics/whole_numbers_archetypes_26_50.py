@@ -226,8 +226,8 @@ def arch_31_missing_digit_in_column_addition(rng: random.Random) -> Dict[str, An
         "subskill": "31_missing_digit_in_column_addition",
         "hints": {
             "tier_1": f"Subtract {n2} from {total} to find the first number.",
-            "tier_2": f"{total} - {n2} = {n1}.",
-            "tier_3": f"A = {a_digit}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing digit in column addition and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing digit in column addition, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -258,8 +258,8 @@ def arch_32_missing_digit_in_column_subtraction(rng: random.Random) -> Dict[str,
         "subskill": "32_missing_digit_in_column_subtraction",
         "hints": {
             "tier_1": f"Add {diff} + {n2} to find the top number.",
-            "tier_2": f"{diff} + {n2} = {n1}.",
-            "tier_3": f"B = {b_digit}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing digit in column subtraction and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing digit in column subtraction, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -395,7 +395,7 @@ def arch_36_long_division_with_remainder(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Calculate the whole number quotient first.",
             "tier_2": f"Multiply {divisor} × {quotient} and subtract from {dividend}.",
-            "tier_3": f"{ans_str}."
+            "tier_3": 'Execute the full calculation or structured reasoning for long division with remainder, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -455,8 +455,8 @@ def arch_38_multiplying_by_multiples_of_10_100_1000(rng: random.Random) -> Dict[
         "subskill": "38_multiplying_by_multiples_of_10_100_1000",
         "hints": {
             "tier_1": f"Multiply {a} by {mult // 100}, then add two zeros.",
-            "tier_2": f"{a} × {mult // 100} = {a * (mult // 100)}.",
-            "tier_3": f"Product = {prod_s}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for multiplying by multiples of 10 100 1000 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for multiplying by multiples of 10 100 1000, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -482,8 +482,8 @@ def arch_39_dividing_by_multiples_of_10_100(rng: random.Random) -> Dict[str, Any
         "subskill": "39_dividing_by_multiples_of_10_100",
         "hints": {
             "tier_1": "Divide both numbers by 10 first.",
-            "tier_2": f"{dividend // 10} ÷ {divisor // 10}.",
-            "tier_3": f"Quotient = {quotient}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for dividing by multiples of 10 100 and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for dividing by multiples of 10 100, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -514,7 +514,7 @@ def arch_40_multiplication_estimation_by_rounding(rng: random.Random) -> Dict[st
         "subskill": "40_multiplication_estimation_by_rounding",
         "hints": {
             "tier_1": "Round both numbers to nearest ten first.",
-            "tier_2": f"{r1} × {r2}.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for multiplication estimation by rounding and write out the setup step.',
             "tier_3": f"Estimated product = {est:,}.".replace(",", " ")
         }
     }
@@ -544,8 +544,8 @@ def arch_41_rate_and_unit_price_calculation(rng: random.Random) -> Dict[str, Any
         "subskill": "41_rate_and_unit_price_calculation",
         "hints": {
             "tier_1": "Divide total cost by total kilograms.",
-            "tier_2": f"{total} ÷ {kg}.",
-            "tier_3": f"Unit price = R{unit_cost}/kg."
+            "tier_2": 'Recall the governing rule, relationship, or classification for rate and unit price calculation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for rate and unit price calculation, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -576,8 +576,8 @@ def arch_42_inverse_operation_division_check(rng: random.Random) -> Dict[str, An
         "subskill": "42_inverse_operation_division_check",
         "hints": {
             "tier_1": "Multiply divisor by quotient and add remainder.",
-            "tier_2": f"({d} × {q}) + {r}.",
-            "tier_3": f"= {dividend}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for inverse operation division check and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for inverse operation division check, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -609,8 +609,8 @@ def arch_43_commutative_property_addition_and_multiplication(rng: random.Random)
         "subskill": "43_commutative_property_addition_and_multiplication",
         "hints": {
             "tier_1": "Order does not matter in addition or multiplication.",
-            "tier_2": f"{a} + {b} = {b} + {a}.",
-            "tier_3": f"Sum = {a + b}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for commutative property addition and multiplication and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for commutative property addition and multiplication, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -640,8 +640,8 @@ def arch_44_associative_property_grouping_strategy(rng: random.Random) -> Dict[s
         "subskill": "44_associative_property_grouping_strategy",
         "hints": {
             "tier_1": f"Group {a} and {c} first to make {a + c}.",
-            "tier_2": f"{a + c} + {b}.",
-            "tier_3": f"Sum = {tot}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for associative property grouping strategy and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for associative property grouping strategy, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -671,8 +671,8 @@ def arch_45_distributive_property_multiplication_over_addition(rng: random.Rando
         "subskill": "45_distributive_property_multiplication_over_addition",
         "hints": {
             "tier_1": "Multiply the outside number by each number inside the brackets.",
-            "tier_2": f"({a} × {b}) + ({a} × {c}).",
-            "tier_3": f"Total = {total}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for distributive property multiplication over addition and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for distributive property multiplication over addition, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -701,9 +701,9 @@ def arch_46_distributive_property_multiplication_over_subtraction(rng: random.Ra
         "term": 1,
         "subskill": "46_distributive_property_multiplication_over_subtraction",
         "hints": {
-            "tier_1": f"({a} × {b}) - ({a} × {c}).",
-            "tier_2": f"{a*b} - {a*c}.",
-            "tier_3": f"Result = {total}."
+            "tier_1": 'Focus on the core quantities and terms linked to distributive property multiplication over subtraction within Whole Numbers.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for distributive property multiplication over subtraction and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for distributive property multiplication over subtraction, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -763,7 +763,7 @@ def arch_48_bodmas_order_of_operations_whole_numbers(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "BODMAS: Brackets, Orders, Division/Multiplication, Addition/Subtraction.",
             "tier_2": f"First do ({c} + {d}) = {inner}, then multiply by {b}, then add {a}.",
-            "tier_3": f"Answer = {ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for bodmas order of operations whole numbers, checking units, signs, and Whole Numbers conventions.'
         }
     }
 
@@ -796,7 +796,7 @@ def arch_49_financial_profit_bulk_resale_word_problem(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "Calculate total revenue by multiplying cans by unit price.",
             "tier_2": f"Revenue = R{rev}. Subtract crate cost R{crate_cost}.",
-            "tier_3": f"Profit = R{profit}."
+            "tier_3": 'Execute the full calculation or structured reasoning for financial profit bulk resale word problem, checking units, signs, and Whole Numbers conventions.'
         }
     }
 

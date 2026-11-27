@@ -100,6 +100,25 @@ def get_subskills() -> List[str]:
     return list(SUBSKILLS)
 
 
+import re as _re
+
+
+def _clean_matter_latex(q: Dict[str, Any]) -> Dict[str, Any]:
+    """Convert bare \\textbf{...} and \\text{...} prompt wrappers into clean Markdown/KaTeX."""
+    if not isinstance(q, dict):
+        return q
+    for k in ("prompt", "question", "question_text"):
+        val = q.get(k)
+        if isinstance(val, str) and ("\\textbf{" in val or "\\text{" in val):
+            s = _re.sub(r"\\textbf\{([^}]*)\}", r"**\1**", val)
+            s = _re.sub(r"\\text\{([^}]*)\}", r"\1", s)
+            # Wrap bare subscripted formulas like H_2O or N_2O_4 inside $...$ when not already in math mode
+            if "$" not in s:
+                s = _re.sub(r"(?<!\$)\b([A-Z][a-z]?(?:_\d+|[A-Z][a-z]?_\d+)+)\b(?!\$)", r"$\1$", s)
+            q[k] = s
+    return q
+
+
 def generate_question(
     subskill: Optional[str] = None,
     seed: Optional[int] = None,
@@ -119,6 +138,7 @@ def generate_question(
     except TypeError:
         q = builder(r, difficulty=difficulty)
 
+    q = _clean_matter_latex(q)
     if seed is not None:
         q["seed"] = seed
     return q
@@ -155,9 +175,43 @@ def generate(
         except TypeError:
             q = builder(r, difficulty=difficulty)
 
+        q = _clean_matter_latex(q)
         q["seed"] = curr_seed
         questions.append(q)
 
     return {"questions": questions}
 
 # diagram_role: context (declarative physical sciences context visualization)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_question = _auto2_wrap_pedagogy(generate_question)

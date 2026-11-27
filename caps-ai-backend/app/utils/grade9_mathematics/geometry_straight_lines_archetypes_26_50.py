@@ -93,8 +93,8 @@ def arch_27_prove_lines_parallel_alternate_angles_converse(rng: random.Random) -
         ],
         "hints": [
             f"Lines $AB$ and $CD$ will be parallel if their alternate interior angles are equal: $2x + {b} = x + {d}$.",
-            f"Subtract $x$ and subtract ${b}$: $x = {d} - {b} = {x_val}$.",
-            f"$x = {x_val}$.",
+            'Recall the governing rule, relationship, or classification for prove lines parallel alternate angles converse and write out the setup step.',
+            'Execute the full calculation or structured reasoning for prove lines parallel alternate angles converse, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -127,8 +127,8 @@ def arch_28_prove_lines_parallel_corresponding_angles_converse(rng: random.Rando
         ],
         "hints": [
             f"If corresponding angles are equal, the lines are parallel: $2x + {b} = x + {d}$.",
-            f"$x = {d} - {b} = {x_val}$.",
-            f"$x = {x_val}$.",
+            'Recall the governing rule, relationship, or classification for prove lines parallel corresponding angles converse and write out the setup step.',
+            'Execute the full calculation or structured reasoning for prove lines parallel corresponding angles converse, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -163,7 +163,7 @@ def arch_29_prove_lines_parallel_cointerior_angles_converse(rng: random.Random) 
         "hints": [
             f"Lines are parallel if co-interior angles add up to $180^\\circ$: $(2x + {b}) + (3x + {d}) = 180$.",
             f"$5x + {b + d} = 180 \\implies 5x = {180 - (b + d)}$.",
-            f"$x = {x_val}$.",
+            'Execute the full calculation or structured reasoning for prove lines parallel cointerior angles converse, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -267,8 +267,8 @@ def arch_32_parallel_lines_zigzag_auxiliary_line_algebraic(rng: random.Random) -
         ],
         "hints": [
             f"Angle at $P$ equals the sum of the two alternate angles: $2x + 10 = {alpha} + {beta} = {total}$.",
-            f"$2x = {total} - 10 = {total - 10}$.",
-            f"$x = {x_val}$.",
+            'Recall the governing rule, relationship, or classification for parallel lines zigzag auxiliary line algebraic and write out the setup step.',
+            'Execute the full calculation or structured reasoning for parallel lines zigzag auxiliary line algebraic, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -364,7 +364,7 @@ def arch_35_bisector_of_vertically_opposite_angles(rng: random.Random) -> Dict[s
         ],
         "hints": [
             f"An angle bisector divides an angle of ${theta}^\\circ$ into two equal angles.",
-            f"${theta}^\\circ \\div 2 = {ans}^\\circ$.",
+            'Recall the governing rule, relationship, or classification for bisector of vertically opposite angles and write out the setup step.',
             f"The size is ${ans}^\\circ$.",
         ],
     }
@@ -494,8 +494,8 @@ def arch_39_three_parallel_lines_two_transversals_algebraic(rng: random.Random) 
         ],
         "hints": [
             f"Corresponding angles are equal: $3x - {b} = x + {d}$.",
-            f"$2x = {d + b}$.",
-            f"$x = {x_val}$.",
+            'Recall the governing rule, relationship, or classification for three parallel lines two transversals algebraic and write out the setup step.',
+            'Execute the full calculation or structured reasoning for three parallel lines two transversals algebraic, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -558,7 +558,7 @@ def arch_41_adjacent_angles_straight_line_ratio(rng: random.Random) -> Dict[str,
         ],
         "hints": [
             "Angles on a straight line sum to $180^\\circ$: $k + 3k = 180^\\circ$.",
-            "$4k = 180^\\circ \\implies k = 45^\\circ$.",
+            'Recall the governing rule, relationship, or classification for adjacent angles straight line ratio and write out the setup step.',
             f"The smaller angle is ${ans}^\\circ$.",
         ],
     }
@@ -591,8 +591,8 @@ def arch_42_algebraic_system_two_variables_transversal(rng: random.Random) -> Di
         ],
         "hints": [
             f"Set alternate angles equal: $2x + 10 = {angle_val}$.",
-            f"$2x = {angle_val - 10}$.",
-            f"$x = {x_val}$.",
+            'Recall the governing rule, relationship, or classification for algebraic system two variables transversal and write out the setup step.',
+            'Execute the full calculation or structured reasoning for algebraic system two variables transversal, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -751,7 +751,7 @@ def arch_47_parallel_lines_cointerior_fractions(rng: random.Random) -> Dict[str,
         "hints": [
             "Co-interior angles sum to $180^\\circ$: $(\\frac{x}{2} + 15) + (\\frac{x}{4} + 45) = 180$.",
             "Multiply every term by $4$: $2x + 60 + x + 180 = 720 \\implies 3x = 480$.",
-            f"$x = {x_val}$.",
+            'Execute the full calculation or structured reasoning for parallel lines cointerior fractions, checking units, signs, and Geometry Straight Lines conventions.',
         ],
     }
 
@@ -783,7 +783,7 @@ def arch_48_real_world_context_railway_track_transversal(rng: random.Random) -> 
         ],
         "hints": [
             f"Because the two rails are parallel, the angles on the same side of the road between the rails are co-interior: ${theta}^\\circ + x = 180^\\circ$.",
-            f"$x = 180^\\circ - {theta}^\\circ = {ans}^\\circ$.",
+            'Recall the governing rule, relationship, or classification for real world context railway track transversal and write out the setup step.',
         ],
     }
 

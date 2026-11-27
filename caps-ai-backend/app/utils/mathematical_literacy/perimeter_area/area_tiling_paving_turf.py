@@ -59,8 +59,8 @@ def _gen_area_tiling_floor_tile_count(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Convert tile measurements from cm to metres first: divide by 100.",
-        tier_2=f"Room area = {room_area} m², Tile area = {_fmt(tile_area, 4)} m².",
-        tier_3=f"Number of tiles = {room_area} ÷ {_fmt(tile_area, 4)} = {correct_ans}.",
+        tier_2=f"Evaluate Room area = {room_area} m², Tile area carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -110,7 +110,7 @@ def _gen_area_tiling_boxes_with_wastage(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Add 10% to the area: multiply by 1,10.",
         tier_2=f"Divide {_fmt(total_area_with_waste)} m² by {_fmt(box_coverage)} m² per box.",
-        tier_3=f"Always round UP to the next whole box: {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -159,8 +159,8 @@ def _gen_area_tiling_total_cost_calculation(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the quantities by their unit prices and add the results.",
-        tier_2=f"Tiles = {_fmt_curr(tile_total)}, Adhesive = {_fmt_curr(adhesive_total)}.",
-        tier_3=f"Total cost = {correct_ans}.",
+        tier_2=f"Evaluate Evaluate Tiles carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -214,7 +214,7 @@ def _gen_area_paving_cobblestones_count(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Driveway Area = length × width.",
         tier_2=f"Multiply driveway area ({patio_area} m²) by {per_m2} pavers/m².",
-        tier_3=f"Total pavers = {correct_ans}.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -261,8 +261,8 @@ def _gen_area_paving_batches_and_cost(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Determine how many pallets are needed by rounding up.",
-        tier_2=f"{pavers_needed} ÷ {batch_size} = {_fmt(pavers_needed / batch_size, 2)} → {batches} pallets.",
-        tier_3=f"Total cost = {batches} × {_fmt_curr(price_per_batch)} = {correct_ans}.",
+        tier_2=f"Evaluate {pavers_needed} ÷ {batch_size} carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -312,8 +312,8 @@ def _gen_area_turf_grass_rolls_and_wastage(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the lawn area, then divide by 0,5 m² per roll.",
-        tier_2=f"Lawn area = {lawn_area} m² → {int(raw_rolls)} rolls. Multiply by 1,05 for 5% waste.",
-        tier_3=f"Round up to whole rolls: {correct_ans}.",
+        tier_2=f"Evaluate Lawn area carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -361,8 +361,8 @@ def _gen_area_carpet_roll_and_underlay_budget(r: random.Random) -> Dict[str, Any
         options=options,
         explanation=explanation,
         tier_1="Multiply room area by the combined rate (carpet + underlay).",
-        tier_2=f"Area = {area} m², combined rate = {_fmt_curr(combined_rate)}/m².",
-        tier_3=f"Total cost = {area} × {_fmt_curr(combined_rate)} = {correct_ans}.",
+        tier_2=f"Evaluate Area = {area} m², combined rate carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )
 
@@ -411,7 +411,7 @@ def _gen_area_swimming_pool_cover_with_overlap(r: random.Random) -> Dict[str, An
         options=options,
         explanation=explanation,
         tier_1="Add 2 × 0,5 m = 1 m to both the length and width.",
-        tier_2=f"Cover length = {cover_l} m, cover width = {cover_w} m.",
-        tier_3=f"Cover area = {cover_l} × {cover_w} = {correct_ans}.",
+        tier_2=f"Evaluate Cover length = {cover_l} m, cover width carefully and check the units.",
+        tier_3="Verify that all dimensions share the same unit before applying perimeter, area, or volume formulas.",
         r=r,
     )

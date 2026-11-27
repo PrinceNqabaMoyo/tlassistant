@@ -64,8 +64,8 @@ def generate_subskill_37(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Count the number and shapes of faces in the net to determine which 3D solid they create.",
-        tier_2=f"The description ({net_desc}) matches a {solid_name}.",
-        tier_3=f"Answer: {solid_name}.",
+        tier_2="Count the flat polygonal faces and curved surfaces described in the unfolded net.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -126,7 +126,7 @@ def generate_subskill_38(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="In a strip of squares on a cube net, faces separated by one square fold up to become opposite faces.",
         tier_2=f"Find the face separated from {face_1} by one square or on the opposite wing.",
-        tier_3=f"Face {face_1} is directly opposite Face {face_2}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -164,7 +164,7 @@ def generate_subskill_39(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="When side flaps fold up at 90°, their adjacent vertical edges come together to form corners.",
         tier_2="The edge of the North flap meets the edge of the adjacent East/West flap.",
-        tier_3=f"Correct join: {correct_ans}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -210,8 +210,8 @@ def generate_subskill_40(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the surface area of the 6 faces 2(LW + LH + WH) then add the flap percentage.",
-        tier_2=f"Net face area = {_fmt(sa_faces)} cm². Add {flap_percentage}%: multiply by {1 + flap_percentage / 100}.",
-        tier_3=f"Total cardboard required = {_fmt(total_cardboard)} cm².",
+        tier_2=f"Evaluate Net face area carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -245,7 +245,7 @@ def generate_subskill_41(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="A valid cube net can never contain a solid 2 × 2 block of four squares.",
         tier_2="A 2 × 3 grid contains 2 × 2 blocks which cause faces to overlap when folded.",
-        tier_3=f"The invalid net is: {correct_ans}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -300,8 +300,8 @@ def generate_subskill_42(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The length of the rectangle must equal the circumference of the circular base: 2πr.",
-        tier_2=f"Calculate 2 × 3,1416 × {_fmt(cyl_radius)} cm = {_fmt(circ)} cm. The width equals the cylinder height ({_fmt(cyl_h)} cm).",
-        tier_3=f"Dimensions: {_fmt(circ)} cm by {_fmt(cyl_h)} cm.",
+        tier_2=f"Evaluate Calculate 2 × 3,1416 × {_fmt(cyl_radius)} cm carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -347,8 +347,8 @@ def generate_subskill_43(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Because a corner is cut from both sides, subtract 2 × cut size from each dimension.",
-        tier_2=f"Length = {_fmt(sheet_l)} - 2({corner_cut}) = {_fmt(base_l)} cm; Width = {_fmt(sheet_w)} - 2({corner_cut}) = {_fmt(base_w)} cm.",
-        tier_3=f"Base area = {_fmt(base_l)} × {_fmt(base_w)} = {_fmt(base_area)} cm².",
+        tier_2=f"Evaluate Evaluate Length = {_fmt(sheet_l)} - 2({corner_cut}) = {_fmt(base_l)} cm; Width carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -391,7 +391,7 @@ def generate_subskill_44(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Volume = L × W × H. Divide cm³ by 1 000 to convert to litres.",
-        tier_2=f"{_fmt(l_cm)} × {_fmt(w_cm)} × {_fmt(h_cm)} = {_fmt(vol_cm3)} cm³.",
-        tier_3=f"{_fmt(vol_cm3)} ÷ 1 000 = {_fmt(vol_litres)} litres.",
+        tier_2=f"Evaluate {_fmt(l_cm)} × {_fmt(w_cm)} × {_fmt(h_cm)} carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )

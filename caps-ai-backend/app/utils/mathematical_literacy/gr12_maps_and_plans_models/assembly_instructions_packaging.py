@@ -30,7 +30,7 @@ def gen_subskill_33(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Consider structural stability: you cannot nail a backing board before the perimeter frame exists."
     t2 = "The perimeter frame (base, sides, top) must be built first, followed by the backing to hold it rigid and square."
-    t3 = "The correct sequence is: base and sides, then top panel, then square with backing board, and finally movable internal shelves."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Identify structural sequence: rigid outer perimeter frame must be erected first [1 Mark: Method].",
@@ -87,8 +87,8 @@ def gen_subskill_34(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Remember that cam locks consist of both the stud (8) and the cam bolt (8), totaling 16 pieces."
-    t2 = f"Add 8 wooden dowels: 16 + 8 = 24. Then add {shelves_count} shelves × 4 pins = {shelf_pins_required} pins."
-    t3 = f"Total = 16 + 8 + {shelf_pins_required} = {total_count} hardware pieces."
+    t2 = f"Evaluate Add 8 wooden dowels: 16 + 8 = 24. Then add {shelves_count} shelves × 4 pins carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Frame cam fittings = 8 studs + 8 cam bolts = 16 pieces [1 Mark: Method].",
@@ -130,7 +130,7 @@ def gen_subskill_35(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Consider where hardware (hinges, shelf pins) must be mounted on cabinetry."
     t2 = "Hardware must be on the interior face, and the finished edge banding faces the forward opening."
-    t3 = "The correct distinguishing feature is that pre-drilled holes are on the interior face with the finished edge facing the front."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Understand cabinet construction standards: shelf pin and hinge drillings face inward [1 Mark: Method].",
@@ -186,7 +186,7 @@ def gen_subskill_36(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Multiply length × width × height in millimetres to get volume in mm³."
     t2 = "Divide the volume in mm³ by 1 000 000 000 (10⁹) to convert to cubic metres."
-    t3 = f"Volume in mm³ = {box_l_mm} × {box_w_mm} × {box_h_mm} = {box_l_mm * box_w_mm * box_h_mm} mm³. In m³ = {box_l_mm * box_w_mm * box_h_mm} ÷ 10⁹ = {_fmt(vol_m3, 4)} m³."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate volume in mm³: V = L × W × H = {box_l_mm} × {box_w_mm} × {box_h_mm} = {_fmt(box_l_mm * box_w_mm * box_h_mm, 0)} mm³ [1 Mark: Method].",
@@ -250,8 +250,8 @@ def gen_subskill_37(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Deduct TWO wall thicknesses (2 × {_fmt(wall_thickness_mm, 1)} mm = {_fmt(2 * wall_thickness_mm, 1)} mm) from each external dimension."
-    t2 = f"Internal length = {ext_l_mm} - {_fmt(2 * wall_thickness_mm, 1)} mm."
-    t3 = f"Length = {ext_l_mm} - {_fmt(2 * wall_thickness_mm, 1)} = {_fmt(net_l_mm, 1)} mm; Width = {ext_w_mm} - {_fmt(2 * wall_thickness_mm, 1)} = {_fmt(net_w_mm, 1)} mm; Height = {ext_h_mm} - {_fmt(2 * wall_thickness_mm, 1)} = {_fmt(net_h_mm, 1)} mm."
+    t2 = f"Evaluate Internal length carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Total wall deduction per axis = 2 × {_fmt(wall_thickness_mm, 1)} mm = {_fmt(2 * wall_thickness_mm, 1)} mm [1 Mark: Method].",
@@ -303,8 +303,8 @@ def gen_subskill_38(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = "Gross mass = Net product mass + All packaging tare masses."
-    t2 = f"Sum the tare masses: {_fmt(box_tare_kg, 1)} + {_fmt(styrofoam_tare_kg, 1)} + {_fmt(hardware_tare_kg, 1)} = {_fmt(total_tare_kg, 1)} kg."
-    t3 = f"Gross mass = {_fmt(product_mass_kg, 1)} + {_fmt(total_tare_kg, 1)} = {_fmt(gross_mass_kg, 1)} kg."
+    t2 = f"Evaluate Sum the tare masses: {_fmt(box_tare_kg, 1)} + {_fmt(styrofoam_tare_kg, 1)} + {_fmt(hardware_tare_kg, 1)} carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate total packaging tare mass: {_fmt(box_tare_kg, 1)} + {_fmt(styrofoam_tare_kg, 1)} + {_fmt(hardware_tare_kg, 1)} = {_fmt(total_tare_kg, 1)} kg [1 Mark: Method].",
@@ -345,7 +345,7 @@ def gen_subskill_39(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Think about pressure: Pressure = Force ÷ Area."
     t2 = "A broad flat surface distributes load evenly and prevents concentrated edge shear."
-    t3 = "The correct engineering justification is uniform weight distribution preventing bowing, warping, and edge breakage."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Evaluate mechanical forces acting on stacked timber boards [1 Mark: Method].",
@@ -393,7 +393,7 @@ def gen_subskill_40(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Read the literal visual elements in the symbol description."
     t2 = "Consider consumer product safety and assembly precautions."
-    t3 = f"The correct meaning is: {item['meaning']}."
+    t3 = f"Match the visual warning icon to the safe tool-handling instruction."
 
     explanation = [
         f"Step 1: Identify the graphic elements described in the symbol [1 Mark: Method].",

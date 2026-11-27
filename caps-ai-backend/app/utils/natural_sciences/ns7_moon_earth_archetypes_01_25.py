@@ -9,6 +9,26 @@ import random
 from typing import Any, Dict, List, Optional
 
 
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def arch_01_moon_revolution_period(rng: random.Random) -> Dict[str, Any]:
     intros = [
         "The Moon orbits Earth along a nearly circular, slightly elliptical path held by gravity.",
@@ -50,7 +70,7 @@ def arch_01_moon_revolution_period(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Think about the word 'month', which originates from the word 'moon'.",
             "tier_2": "The Moon's orbit takes about four weeks.",
-            "tier_3": f"Choose {correct}."
+            "tier_3": 'Execute the full calculation or structured reasoning for moon revolution period, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["confusing_rotation_with_revolution", "lunar_orbital_period_error"]
     }
@@ -97,7 +117,7 @@ def arch_02_moon_synchronous_rotation(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Does the Moon rotate in the same amount of time that it orbits?",
             "tier_2": "Equal rotation and revolution periods cause synchronous rotation.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for moon synchronous rotation, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["moon_does_not_rotate_fallacy", "dark_side_of_moon_myth"]
     }
@@ -144,7 +164,7 @@ def arch_03_near_side_vs_far_side_observation(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Think about whether the far side has smooth dark plains or rugged craters.",
             "tier_2": "The far side is heavily cratered with very few maria.",
-            "tier_3": f"Correct option is: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for near side vs far side observation, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["far_side_is_permanently_dark", "moon_surface_uniformity_error"]
     }
@@ -186,7 +206,7 @@ def arch_04_moon_distance_and_elliptical_orbit(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "Does an ellipse have varying distances?",
             "tier_2": "Recall the terms perigee (near) and apogee (far).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for moon distance and elliptical orbit, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["circular_orbit_assumption", "fixed_lunar_distance_error"]
     }
@@ -228,7 +248,7 @@ def arch_05_moon_surface_regolith_and_craters(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": "Are there plants or decomposing matter on the Moon?",
             "tier_2": "Without life or water, there is no organic humus.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for moon surface regolith and craters, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["lunar_soil_organic_matter_confusion"]
     }
@@ -275,7 +295,7 @@ def arch_06_moon_absence_of_atmosphere(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Consider what Earth has that traps air and creates weather.",
             "tier_2": "The Moon lacks an atmosphere.",
-            "tier_3": f"Correct answer is: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for moon absence of atmosphere, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["moon_atmosphere_assumption", "weather_on_the_moon_fallacy"]
     }
@@ -318,7 +338,7 @@ def arch_07_moon_temperature_extremes(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "What protects Earth from extreme hot days and freezing nights?",
             "tier_2": "Earth's atmosphere regulates temperature; the Moon has none.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for moon temperature extremes, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["atmosphere_insulation_misunderstanding"]
     }
@@ -359,7 +379,7 @@ def arch_08_lunar_phases_cause_geometry(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Remember: Earth's shadow causes eclipses, NOT monthly phases.",
             "tier_2": "Phases depend on how much of the lit side we can see as the Moon circles Earth.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lunar phases cause geometry, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["phases_caused_by_earth_shadow_fallacy"]
     }
@@ -385,7 +405,7 @@ def arch_09_lunar_phase_new_moon(rng: random.Random) -> Dict[str, Any]:
     stroke_c = rng.choice(["#64748b", "#94a3b8", "#475569"])
     spec = {
         "kind": "inline_svg",
-        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b" stroke="{stroke_c}" stroke-width="3"/><text x="100" y="105" text-anchor="middle" fill="#94a3b8" font-size="14" font-family="sans-serif">Unlit (Dark)</text></svg>',
+        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b" stroke="{stroke_c}" stroke-width="3"/><text x="100" y="105" text-anchor="middle" fill="#94a3b8" font-size="14" font-family="sans-serif">Unlit (Dark)</text></svg>',
         "diagram_role": "context"
     }
     return {
@@ -401,7 +421,7 @@ def arch_09_lunar_phase_new_moon(rng: random.Random) -> Dict[str, Any]:
         "explanation": sol,
         "canonical_solution": sol,
         "marks": 2,
-        "diagram_spec": spec,
+        "diagram_spec": _mask_svg_target_value(spec, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "When the unlit side faces us, we see no lit Moon in the sky.",
             "tier_2": "The Moon between Earth and Sun is the start of the lunar cycle.",
@@ -431,7 +451,7 @@ def arch_10_lunar_phase_waxing_crescent(rng: random.Random) -> Dict[str, Any]:
     col = rng.choice(["#f8fafc", "#f1f5f9", "#e2e8f0"])
     spec = {
         "kind": "inline_svg",
-        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b"/><path d="M 100 30 A 70 70 0 0 1 100 170 A 45 70 0 0 0 100 30" fill="{col}"/><text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12" font-family="sans-serif">Waxing Crescent</text></svg>',
+        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b"/><path d="M 100 30 A 70 70 0 0 1 100 170 A 45 70 0 0 0 100 30" fill="{col}"/><text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12" font-family="sans-serif">Identify This Lunar Phase</text></svg>',
         "diagram_role": "context"
     }
     return {
@@ -447,7 +467,7 @@ def arch_10_lunar_phase_waxing_crescent(rng: random.Random) -> Dict[str, Any]:
         "explanation": sol,
         "canonical_solution": sol,
         "marks": 2,
-        "diagram_spec": spec,
+        "diagram_spec": _mask_svg_target_value(spec, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Waxing means growing; waning means shrinking.",
             "tier_2": "Less than half illuminated is a crescent.",
@@ -476,7 +496,7 @@ def arch_11_lunar_phase_first_quarter(rng: random.Random) -> Dict[str, Any]:
     col = rng.choice(["#f8fafc", "#f1f5f9", "#e2e8f0"])
     spec = {
         "kind": "inline_svg",
-        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b"/><path d="M 100 30 A 70 70 0 0 1 100 170 Z" fill="{col}"/><text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12" font-family="sans-serif">First Quarter (Half Lit)</text></svg>',
+        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b"/><path d="M 100 30 A 70 70 0 0 1 100 170 Z" fill="{col}"/><text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12" font-family="sans-serif">Identify This Lunar Phase</text></svg>',
         "diagram_role": "context"
     }
     return {
@@ -492,7 +512,7 @@ def arch_11_lunar_phase_first_quarter(rng: random.Random) -> Dict[str, Any]:
         "explanation": sol,
         "canonical_solution": sol,
         "marks": 2,
-        "diagram_spec": spec,
+        "diagram_spec": _mask_svg_target_value(spec, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "It occurs one week after New Moon.",
             "tier_2": "One quarter through the cycle with half the disc lit.",
@@ -521,7 +541,7 @@ def arch_12_lunar_phase_waxing_gibbous(rng: random.Random) -> Dict[str, Any]:
     col = rng.choice(["#f8fafc", "#f1f5f9", "#e2e8f0"])
     spec = {
         "kind": "inline_svg",
-        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b"/><path d="M 100 30 A 70 70 0 0 1 100 170 A 30 70 0 0 1 100 30" fill="{col}"/><text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12" font-family="sans-serif">Waxing Gibbous</text></svg>',
+        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b"/><path d="M 100 30 A 70 70 0 0 1 100 170 A 30 70 0 0 1 100 30" fill="{col}"/><text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12" font-family="sans-serif">Identify This Lunar Phase</text></svg>',
         "diagram_role": "context"
     }
     return {
@@ -537,7 +557,7 @@ def arch_12_lunar_phase_waxing_gibbous(rng: random.Random) -> Dict[str, Any]:
         "explanation": sol,
         "canonical_solution": sol,
         "marks": 2,
-        "diagram_spec": spec,
+        "diagram_spec": _mask_svg_target_value(spec, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "More than half lit is gibbous.",
             "tier_2": "Growing towards full means waxing.",
@@ -571,7 +591,7 @@ def arch_13_lunar_phase_full_moon(rng: random.Random) -> Dict[str, Any]:
     col = rng.choice(["#f8fafc", "#f1f5f9", "#fef08a"])
     spec = {
         "kind": "inline_svg",
-        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><circle cx="100" cy="100" r="{r_moon}" fill="{col}" stroke="#e2e8f0" stroke-width="2"/><text x="100" y="105" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="14" font-family="sans-serif">Full Disc Lit</text></svg>',
+        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><circle cx="100" cy="100" r="{r_moon}" fill="{col}" stroke="#e2e8f0" stroke-width="2"/><text x="100" y="105" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="14" font-family="sans-serif">Full Disc Lit</text></svg>',
         "diagram_role": "context"
     }
     return {
@@ -587,11 +607,11 @@ def arch_13_lunar_phase_full_moon(rng: random.Random) -> Dict[str, Any]:
         "explanation": sol,
         "canonical_solution": sol,
         "marks": 2,
-        "diagram_spec": spec,
+        "diagram_spec": _mask_svg_target_value(spec, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "When the entire disc shines bright all night, what phase is it?",
             "tier_2": "Full Moon rises when the Sun sets.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lunar phase full moon, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["full_moon_timing_misconception"]
     }
@@ -616,7 +636,7 @@ def arch_14_lunar_phase_waning_gibbous(rng: random.Random) -> Dict[str, Any]:
     col = rng.choice(["#f8fafc", "#f1f5f9", "#e2e8f0"])
     spec = {
         "kind": "inline_svg",
-        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b"/><path d="M 100 30 A 70 70 0 0 0 100 170 A 30 70 0 0 0 100 30" fill="{col}"/><text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12" font-family="sans-serif">Waning Gibbous</text></svg>',
+        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b"/><path d="M 100 30 A 70 70 0 0 0 100 170 A 30 70 0 0 0 100 30" fill="{col}"/><text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12" font-family="sans-serif">Identify This Lunar Phase</text></svg>',
         "diagram_role": "context"
     }
     return {
@@ -632,7 +652,7 @@ def arch_14_lunar_phase_waning_gibbous(rng: random.Random) -> Dict[str, Any]:
         "explanation": sol,
         "canonical_solution": sol,
         "marks": 2,
-        "diagram_spec": spec,
+        "diagram_spec": _mask_svg_target_value(spec, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Decreasing lit area means waning.",
             "tier_2": "More than half lit is gibbous.",
@@ -661,7 +681,7 @@ def arch_15_lunar_phase_third_quarter(rng: random.Random) -> Dict[str, Any]:
     col = rng.choice(["#f8fafc", "#f1f5f9", "#e2e8f0"])
     spec = {
         "kind": "inline_svg",
-        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b"/><path d="M 100 30 A 70 70 0 0 0 100 170 Z" fill="{col}"/><text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12" font-family="sans-serif">Third Quarter</text></svg>',
+        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b"/><path d="M 100 30 A 70 70 0 0 0 100 170 Z" fill="{col}"/><text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12" font-family="sans-serif">Identify This Lunar Phase</text></svg>',
         "diagram_role": "context"
     }
     return {
@@ -677,7 +697,7 @@ def arch_15_lunar_phase_third_quarter(rng: random.Random) -> Dict[str, Any]:
         "explanation": sol,
         "canonical_solution": sol,
         "marks": 2,
-        "diagram_spec": spec,
+        "diagram_spec": _mask_svg_target_value(spec, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Three weeks after New Moon is the 3rd quarter of the cycle.",
             "tier_2": "Half the disc is lit before fading to crescent.",
@@ -706,7 +726,7 @@ def arch_16_lunar_phase_waning_crescent(rng: random.Random) -> Dict[str, Any]:
     col = rng.choice(["#f8fafc", "#f1f5f9", "#e2e8f0"])
     spec = {
         "kind": "inline_svg",
-        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b"/><path d="M 100 30 A 70 70 0 0 0 100 170 A 45 70 0 0 1 100 30" fill="{col}"/><text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12" font-family="sans-serif">Waning Crescent</text></svg>',
+        "svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="160"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/><circle cx="100" cy="100" r="{r_moon}" fill="#1e293b"/><path d="M 100 30 A 70 70 0 0 0 100 170 A 45 70 0 0 1 100 30" fill="{col}"/><text x="100" y="195" text-anchor="middle" fill="#64748b" font-size="12" font-family="sans-serif">Identify This Lunar Phase</text></svg>',
         "diagram_role": "context"
     }
     return {
@@ -722,7 +742,7 @@ def arch_16_lunar_phase_waning_crescent(rng: random.Random) -> Dict[str, Any]:
         "explanation": sol,
         "canonical_solution": sol,
         "marks": 2,
-        "diagram_spec": spec,
+        "diagram_spec": _mask_svg_target_value(spec, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Shrinking sliver visible before dawn.",
             "tier_2": "Waning means decreasing; crescent is thin curve.",
@@ -812,7 +832,7 @@ def arch_18_lunar_illumination_reflected_sunlight(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Does a rock in space burn nuclear fuel?",
             "tier_2": "The Moon reflects sunlight.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lunar illumination reflected sunlight, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["moon_generates_its_own_light_fallacy"]
     }
@@ -898,11 +918,11 @@ def arch_20_solar_eclipse_alignment_order(rng: random.Random) -> Dict[str, Any]:
         "explanation": sol,
         "canonical_solution": sol,
         "marks": 2,
-        "diagram_spec": spec,
+        "diagram_spec": _mask_svg_target_value(spec, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
         "hints": {
             "tier_1": "Which object blocks the Sun from our view on Earth?",
             "tier_2": "The Moon must be in the middle.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar eclipse alignment order, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["solar_vs_lunar_eclipse_alignment_swap"]
     }
@@ -987,7 +1007,7 @@ def arch_22_solar_eclipse_angular_size_ratio(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "Think about how distant objects appear smaller.",
             "tier_2": "The Sun is 400 times wider but also 400 times farther.",
-            "tier_3": f"Choose: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar eclipse angular size ratio, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["angular_size_vs_physical_size_confusion"]
     }
@@ -1029,7 +1049,7 @@ def arch_23_total_vs_partial_solar_eclipse_zones(rng: random.Random) -> Dict[str
         "hints": {
             "tier_1": "Recall the two parts of the shadow: umbra and penumbra.",
             "tier_2": "Total eclipse is inside the umbra; partial is in the penumbra.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for total vs partial solar eclipse zones, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["eclipse_visibility_uniformity_fallacy"]
     }
@@ -1071,7 +1091,7 @@ def arch_24_solar_eclipse_path_of_totality(rng: random.Random) -> Dict[str, Any]
         "hints": {
             "tier_1": "Path of totality is the track of the dark umbra.",
             "tier_2": "Totality is brief: only a few minutes.",
-            "tier_3": f"Correct option is: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar eclipse path of totality, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["eclipse_duration_overestimation"]
     }
@@ -1118,7 +1138,7 @@ def arch_25_solar_eclipse_safety_and_pinhole_projection(rng: random.Random) -> D
         "hints": {
             "tier_1": "Can the retina feel pain when burned?",
             "tier_2": "Retinal burns cause permanent blindness; standard sunglasses are unsafe.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for solar eclipse safety and pinhole projection, checking units, signs, and Moon Earth conventions.'
         },
         "misconception_tags": ["sunglasses_safe_for_solar_eclipse_myth"]
     }

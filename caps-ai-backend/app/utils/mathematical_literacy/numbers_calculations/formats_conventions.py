@@ -51,7 +51,7 @@ def _gen_num_fmt_sa_decimal_comma_space_grouping(r: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Replace the dollar sign with R, use spaces between groups of three digits, and replace the point with a comma.",
             "tier_2": f"{raw_str} has integer part {int_val} and cents {cents}. Format as R [spaces],[cents].",
-            "tier_3": f"Correct format: {sa_answer}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r
@@ -94,7 +94,7 @@ def _gen_num_fmt_counting_vs_order_vs_code(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Ask: Does this number count items, show rank, measure a quantity, or label something?",
             "tier_2": f"Analyze: Can you perform arithmetic on {item} meaningfully?",
-            "tier_3": f"Classification: {correct_type}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=opts,
         r=r
@@ -136,8 +136,8 @@ def _gen_num_fmt_calculable_vs_non_calculable(r: random.Random) -> Dict[str, Any
         rubric=["1 Mark: Method – calculability criteria", f"1 Mark: Accuracy – {verdict}"],
         hints={
             "tier_1": "Ask: Does performing arithmetic on these numbers produce a useful, real-world value?",
-            "tier_2": f"{explanation}.",
-            "tier_3": f"Classification: {verdict}."
+            "tier_2": f"Compute the step {explanation} carefully and verify units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=opts,
         r=r
@@ -175,8 +175,8 @@ def _gen_num_fmt_negative_numbers_context(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – max - min with negative number", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Subtract the minimum ({min_temp} °C) from the maximum ({max_temp} °C): {max_temp} - ({min_temp}).",
-            "tier_2": f"Subtracting a negative is adding: {max_temp} + {abs(min_temp)} = {temp_diff}.",
-            "tier_3": f"Temperature range = {ans_str}."
+            "tier_2": f"Evaluate Subtracting a negative is adding: {max_temp} + {abs(min_temp)} carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -217,8 +217,8 @@ def _gen_num_fmt_scientific_large_numbers_words(r: random.Random) -> Dict[str, A
         rubric=["1 Mark: Method – multiply by 1 000 000 with spaces", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Multiply {_fmt(millions, 1)} by 1 000 000.",
-            "tier_2": f"{millions} × 1 000 000 = {actual_val}. Separate thousands with spaces.",
-            "tier_3": f"Formatted number = {ans_str}."
+            "tier_2": f"Evaluate {millions} × 1 000 000 carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r
@@ -265,7 +265,7 @@ def _gen_num_fmt_fraction_decimal_percentage_equivalence(r: random.Random) -> Di
         hints={
             "tier_1": f"Divide {num} by {den}, then multiply the decimal result by 100.",
             "tier_2": f"{num} ÷ {den} = {dec_str.replace(',', '.')}. Multiply by 100.",
-            "tier_3": f"Equivalent percentage = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -315,7 +315,7 @@ def _gen_num_fmt_significant_figures_estimation(r: random.Random) -> Dict[str, A
         hints={
             "tier_1": f"Look at the first two digits ({s[:2]}) and the third digit ({third}).",
             "tier_2": f"Since the third digit is {third}, round {'up' if third >= 5 else 'down'}.",
-            "tier_3": f"Rounded figure: {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r
@@ -364,8 +364,8 @@ def _gen_num_fmt_calculator_display_translation(r: random.Random) -> Dict[str, A
         rubric=["1 Mark: Method – calculator display to currency format", f"1 Mark: Accuracy – {sa_formatted}"],
         hints={
             "tier_1": "Add the 'R' prefix, change the decimal point to a comma, and ensure there are exactly two digits for cents.",
-            "tier_2": f"{calc_display} means {val} Rands. Two decimal digits for cents gives {sa_formatted}.",
-            "tier_3": f"Correct format: {sa_formatted}."
+            "tier_2": "Replace the decimal point with a comma, add the R prefix, and pad to two cent digits.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r

@@ -29,7 +29,7 @@ LO_PREFIX = "math12_probability"
 def _venn_2_sets_svg(only_a: str, inter: str, only_b: str, outside: str, total_label: str) -> Dict[str, Any]:
     w, h = 420, 220
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">'
         f'<rect x="10" y="10" width="400" height="200" fill="#ffffff" stroke="#334155" stroke-width="2" rx="6"/>'
         f'<text x="25" y="32" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e293b">S ({total_label})</text>'
         f'<circle cx="165" cy="115" r="68" fill="#bae6fd" fill-opacity="0.45" stroke="#0284c7" stroke-width="2"/>'
@@ -58,7 +58,7 @@ def _venn_3_sets_svg(
 ) -> Dict[str, Any]:
     w, h = 440, 260
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">'
         f'<rect x="8" y="8" width="424" height="244" fill="#ffffff" stroke="#334155" stroke-width="2" rx="6"/>'
         f'<text x="22" y="28" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e293b">{title}</text>'
         f'<circle cx="175" cy="105" r="62" fill="#bae6fd" fill-opacity="0.4" stroke="#0284c7" stroke-width="2"/>'
@@ -83,7 +83,7 @@ def _venn_3_sets_svg(
 def _tree_2_stage_svg(p1_top: str, p1_bot: str, p2_tt: str, p2_tb: str, p2_bt: str, p2_bb: str, title: str) -> Dict[str, Any]:
     w, h = 440, 230
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">'
         f'<rect width="{w}" height="{h}" fill="#ffffff" rx="6"/>'
         f'<text x="220" y="20" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e293b">{title}</text>'
         f'<line x1="40" y1="120" x2="170" y2="65" stroke="#0284c7" stroke-width="2"/>'

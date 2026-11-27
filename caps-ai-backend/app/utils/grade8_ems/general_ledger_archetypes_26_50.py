@@ -76,8 +76,8 @@ def arch_26_crj_to_bank_and_current_income_t_accounts(rng: random.Random) -> Dic
         marks=12,
         hints={
             "tier_1": "CRJ Bank total equals Current Income + Sundry items; Debit Bank and Credit each source account.",
-            "tier_2": f"Bank Dr = {bank_tot}; Credit accounts sum to {cur_inc} + {cap} + {rent} = {bank_tot}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Bank Dr carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"Posting for {postings[i][0]}", "marks": 3, "editable": True} for i in range(4)],
         misconception_tags=["crj_posting_side_reversal"],
@@ -145,8 +145,8 @@ def arch_27_cpj_to_bank_and_expense_t_accounts(rng: random.Random) -> Dict[str, 
         marks=15,
         hints={
             "tier_1": "CPJ Bank total is Credited; Wages, Stationery, Equipment, and Drawings are Debited.",
-            "tier_2": f"Check double entry: {wages} + {stat} + {equip} + {draw} = {bank_tot}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Check double entry: {wages} + {stat} + {equip} + {draw} carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"Posting for {postings[i][0]}", "marks": 3, "editable": True} for i in range(5)],
         misconception_tags=["cpj_debit_bank_error"],
@@ -208,7 +208,7 @@ def arch_28_mixed_crj_cpj_posting_table(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Income increases Credit; Expenses and Vehicles increase Debit.",
             "tier_2": "Special columns use End of month; Sundry accounts use Transaction date.",
-            "tier_3": sample,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"Side and timing for {entries[i][1]}", "marks": 2, "editable": True} for i in range(4)],
         misconception_tags=["posting_sundry_column_total_error"],
@@ -307,8 +307,8 @@ def arch_29_balancing_bank_t_account_debit_balance(rng: random.Random) -> Dict[s
         marks=8,
         hints={
             "tier_1": "Compare total debits vs total credits; insert Balance c/d on the smaller side.",
-            "tier_2": f"Debit total = {total_debit}. Balance c/d = {total_debit} - {cpj_total} = {closing_bal}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Evaluate Debit total carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correct Balance c/d ({closing_bal}) on Credit side", "marks": 3, "editable": True},
@@ -409,8 +409,8 @@ def arch_30_balancing_capital_or_income_credit_t_account(rng: random.Random) -> 
         marks=8,
         hints={
             "tier_1": "Credit side is larger, so Balance c/d goes on the Debit side and Balance b/d drops to Credit.",
-            "tier_2": f"Total Capital = {open_cap} + {add_cap} = {total_cap}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Total Capital carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Debit Balance c/d ({total_cap})", "marks": 3, "editable": True},
@@ -452,7 +452,7 @@ def arch_31_identifying_balance_cd_and_bd_sides(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "'c/d' fills the shortfall on the smaller side; 'b/d' lands on the opposite true side.",
             "tier_2": f"Since {acc} normally has a {normal} balance, b/d belongs on {bd_side}.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["inverted_cd_bd_sides"],
     )
@@ -484,7 +484,7 @@ def arch_32_carrying_over_non_current_asset_balances(rng: random.Random) -> Dict
         hints={
             "tier_1": "Think of the difference between permanent Balance Sheet assets and temporary Nominal accounts.",
             "tier_2": "A vehicle owned in Month 1 is still owned in Month 2.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["resetting_asset_balances_monthly"],
     )
@@ -523,8 +523,8 @@ def arch_33_multi_month_closing_to_opening_balance_calc(rng: random.Random) -> D
         marks=4,
         hints={
             "tier_1": "First calculate September 1 Balance b/d from August figures.",
-            "tier_2": f"Sep 1 Balance = {bal_sep1}. Now add Sep CRJ ({crj_sep}) and subtract Sep CPJ ({cpj_sep}).",
-            "tier_3": f"Oct 1 Balance b/d = {ans}.",
+            "tier_2": f"Evaluate Sep 1 Balance carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Sep 1 closing/opening balance: {_fmt_r(bal_sep1)}", "marks": 2, "editable": True},
@@ -583,7 +583,7 @@ def arch_34_calculating_missing_cpj_or_crj_from_ledger(rng: random.Random) -> Di
         hints={
             "tier_1": "In a balanced T-account, the Debit side total must equal the Credit side total.",
             "tier_2": "Find the complete side's sum first, then subtract the known item on the incomplete side.",
-            "tier_3": f"Missing journal figure = {ans}.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Finds full side total", "marks": 1, "editable": True},
@@ -625,7 +625,7 @@ def arch_35_totaling_nominal_income_and_expense_accounts(rng: random.Random) -> 
         hints={
             "tier_1": "Add all three amounts recorded on the same side of the account.",
             "tier_2": f"{m1} + {m2} + {m3}",
-            "tier_3": ans,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correct cumulative total {ans}", "marks": 2, "editable": True},
@@ -672,8 +672,8 @@ def arch_36_calculating_net_profit_from_nominal_accounts(rng: random.Random) -> 
         marks=4,
         hints={
             "tier_1": "Group all Income accounts together and all Expense accounts together.",
-            "tier_2": f"Total Income = {tot_inc}; Total Expenses = {tot_exp}.",
-            "tier_3": f"Net Profit = {ans}.",
+            "tier_2": f"Evaluate Evaluate Total Income carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total Income = {_fmt_r(tot_inc)}", "marks": 1, "editable": True},
@@ -710,7 +710,7 @@ def arch_37_trial_balance_purpose_mathematical_check(rng: random.Random) -> Dict
         hints={
             "tier_1": "Does the Trial Balance record new transactions or check ledger arithmetic?",
             "tier_2": "It verifies Total Debits = Total Credits before drawing up the Income Statement and Balance Sheet.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["trial_balance_guarantees_zero_errors"],
     )
@@ -740,7 +740,7 @@ def arch_38_trial_balance_standard_account_ordering(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Which main section comes at the top of the Trial Balance: Balance Sheet or Nominal?",
             "tier_2": "Balance Sheet Section (B: Capital, Drawings, Fixed Assets, Bank) always precedes Nominal Section (N: Income, Expenses).",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["trial_balance_ordering_error"],
     )
@@ -793,7 +793,7 @@ def arch_39_trial_balance_debit_vs_credit_column_sorting(rng: random.Random) -> 
         hints={
             "tier_1": "DEAD = Debit balances; CLIC = Credit balances.",
             "tier_2": "Assets, Drawings, Expenses -> Debit; Capital, Liabilities, Income -> Credit.",
-            "tier_3": sample,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"{selected[i][0]} -> {selected[i][2]}", "marks": 1, "editable": True} for i in range(5)],
         misconception_tags=["trial_balance_debit_credit_inversion"],
@@ -878,7 +878,7 @@ def arch_40_full_trial_balance_preparation_table(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Assign DEAD accounts to Debit and CLIC accounts to Credit.",
             "tier_2": f"Both columns balance at {total_bal}.",
-            "tier_3": sample,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "All 8 accounts in correct Dr/Cr columns", "marks": 8, "editable": True},
@@ -924,8 +924,8 @@ def arch_41_solving_missing_trial_balance_figure(rng: random.Random) -> Dict[str
         marks=3,
         hints={
             "tier_1": "Total Debits must equal Total Credits.",
-            "tier_2": f"Total Credits = {credit_tot}; subtract the sum of known debits ({known_dr}).",
-            "tier_3": f"Missing Bank balance = {ans}.",
+            "tier_2": f"Evaluate Total Credits carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total Credits = {_fmt_r(credit_tot)}", "marks": 1, "editable": True},
@@ -974,7 +974,7 @@ def arch_42_trial_balance_imbalance_diagnostic_calculation(rng: random.Random) -
         hints={
             "tier_1": f"Subtract the smaller column total ({min(dr_tot, cr_tot)}) from the larger ({max(dr_tot, cr_tot)}).",
             "tier_2": f"Difference is {_fmt_r(omitted_amt)} lacking on the {missing_side} side.",
-            "tier_3": ans,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correct discrepancy {_fmt_r(omitted_amt)}", "marks": 1, "editable": True},
@@ -1016,7 +1016,7 @@ def arch_43_halving_rule_reversed_posting_error_detection(rng: random.Random) ->
         hints={
             "tier_1": "Entering an item on the wrong side doubles the gap between columns (2 × amount).",
             "tier_2": f"Divide the gap {_fmt_r(diff)} by 2 -> {_fmt_r(bal)}.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["not_halving_wrong_side_error"],
     )
@@ -1048,7 +1048,7 @@ def arch_44_ledger_posting_errors_not_revealed_by_tb(rng: random.Random) -> Dict
         hints={
             "tier_1": "Check whether Debits still equal Credits when one Debit account replaces another Debit account.",
             "tier_2": "A Trial Balance checks mathematical equality, not whether the right Nominal expense name was picked.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["trial_balance_guarantees_zero_errors"],
     )
@@ -1103,7 +1103,7 @@ def arch_45_trial_balance_sections_classification_b_vs_n(rng: random.Random) -> 
         hints={
             "tier_1": "Income and Expenses belong to the Nominal Section used for the Income Statement.",
             "tier_2": "Assets, Capital, Drawings, and Liabilities belong to the Balance Sheet Section.",
-            "tier_3": sample,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"Section & Statement for {chosen[i][0]}", "marks": 2, "editable": True} for i in range(4)],
         misconception_tags=["nominal_vs_balance_sheet_confusion"],
@@ -1142,7 +1142,7 @@ def arch_46_crj_capital_and_services_bank_total_reconciliation(rng: random.Rando
         hints={
             "tier_1": "In a balanced CRJ, Bank Total = Current Income Total + Sundry Accounts Total.",
             "tier_2": f"Add {s1 + s2} + {c1} + {rent}.",
-            "tier_3": ans,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Applies Bank = Current Income + Sundry", "marks": 1, "editable": True},
@@ -1184,7 +1184,7 @@ def arch_47_cpj_expenses_and_drawings_bank_total_reconciliation(rng: random.Rand
         hints={
             "tier_1": "Add all CPJ special analysis columns plus every Sundry payment.",
             "tier_2": f"Sum {wages} + {consum} + {draw} + {equip}.",
-            "tier_3": ans,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Correct CPJ Bank Credit total {ans}", "marks": 3, "editable": True},
@@ -1226,7 +1226,7 @@ def arch_48_posting_folio_cross_reference_audit(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Check whether the account has a dedicated journal column or goes through Sundry Accounts.",
             "tier_2": "Dedicated columns -> below total; Sundry items -> in the Sundry Fol column.",
-            "tier_3": correct,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["folio_prefix_confusion"],
     )
@@ -1262,8 +1262,8 @@ def arch_49_bank_overdraft_credit_balance_recognition(rng: random.Random) -> Dic
         explanation=f"Credit side ({_fmt_r(cpj)}) exceeds Debit side ({_fmt_r(open_dr + crj)}) by **{_fmt_r(extra_spend)}**. `Balance c/d` sits on the Debit side and `Balance b/d` lands on the **Credit** side, representing a **Bank Overdraft**.",
         hints={
             "tier_1": "Which side of Bank is larger: Credits (payments) or Debits (receipts)?",
-            "tier_2": f"Credit exceeds Debit by {cpj} - {open_dr + crj} = {extra_spend}.",
-            "tier_3": correct,
+            "tier_2": f"Evaluate Credit exceeds Debit by {cpj} - {open_dr + crj} carefully and verify the Rand amount.",
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         misconception_tags=["assuming_bank_always_debit_balance"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -1309,7 +1309,7 @@ def arch_50_end_to_end_service_business_ledger_to_profit_synthesis(rng: random.R
         hints={
             "tier_1": "Compute Bank from CRJ - CPJ, Profit from Income - Expenses (excluding Equipment/Drawings), and Equity from Capital + Profit - Drawings.",
             "tier_2": f"Remember Equipment ({_fmt_r(equip)}) is an Asset, not an Expense in profit.",
-            "tier_3": expected,
+            "tier_3": "Determine debit and credit entries using DEAD CLIC (Debit Expenses, Assets, Drawings; Credit Liabilities, Income, Capital).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"(a) Closing Bank = {_fmt_r(bank_bal)}", "marks": 2, "editable": True},

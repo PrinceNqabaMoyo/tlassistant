@@ -81,7 +81,7 @@ def arch_02_expanded_factor_form_to_exponential(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": f"Count how many times {var} is multiplied by itself.",
             "tier_2": f"There are {count} factors of {var}.",
-            "tier_3": f"{ans_expr}."
+            "tier_3": 'Execute the full calculation or structured reasoning for expanded factor form to exponential, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["multiplication_represented_as_coefficient"]
     }
@@ -146,7 +146,7 @@ def arch_04_numerical_evaluation_small_powers(rng: random.Random) -> Dict[str, A
         "hints": {
             "tier_1": f"Multiply {base} by itself {exp} times.",
             "tier_2": f"Do not multiply base by exponent ({base} × {exp} = {base * exp} is incorrect).",
-            "tier_3": f"{base}^{exp} = {ans:,}."
+            "tier_3": 'Execute the full calculation or structured reasoning for numerical evaluation small powers, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["base_times_exponent_error"]
     }
@@ -179,7 +179,7 @@ def arch_05_zero_exponent_law_numerical(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Any non-zero number to the power of 0 equals 1.",
             "tier_2": "Recall quotient law: a^n / a^n = a^(n-n) = a^0 = 1.",
-            "tier_3": f"{n}^0 = 1."
+            "tier_3": 'Execute the full calculation or structured reasoning for zero exponent law numerical, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["zero_exponent_equals_zero_error"]
     }
@@ -279,7 +279,7 @@ def arch_08_powers_of_ten_evaluation(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "10^n has 1 followed by n zeros.",
             "tier_2": f"Write 1 followed by {exp} zeros.",
-            "tier_3": f"10^{exp} = {ans:,}."
+            "tier_3": 'Execute the full calculation or structured reasoning for powers of ten evaluation, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["power_of_ten_zero_counting_error"]
     }
@@ -321,7 +321,7 @@ def arch_09_product_of_powers_same_base_numerical(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "When multiplying powers with the same base, keep the base and add the exponents.",
             "tier_2": f"Exponents: {e1} + {e2} = {total_exp}.",
-            "tier_3": f"{base}^{total_exp} = {val:,}."
+            "tier_3": 'Execute the full calculation or structured reasoning for product of powers same base numerical, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["multiplying_bases_instead_of_adding_exponents"]
     }
@@ -356,7 +356,7 @@ def arch_10_product_of_powers_same_base_algebraic(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Law 1: a^m × a^n = a^(m+n).",
             "tier_2": f"Add exponents {e1} + {e2}.",
-            "tier_3": f"{var}^{tot}."
+            "tier_3": 'Execute the full calculation or structured reasoning for product of powers same base algebraic, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["multiplying_exponents_product_rule_error"]
     }
@@ -391,8 +391,8 @@ def arch_11_product_of_powers_three_terms(rng: random.Random) -> Dict[str, Any]:
         "subskill": "11_product_of_powers_three_terms",
         "hints": {
             "tier_1": "Add all three exponents together.",
-            "tier_2": f"{e1} + {e2} + {e3} = {tot}.",
-            "tier_3": f"{var}^{tot}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for product of powers three terms and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for product of powers three terms, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["three_term_exponent_addition_slip"]
     }
@@ -430,7 +430,7 @@ def arch_12_product_with_coefficients(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Multiply coefficients together, and add exponents of like variables.",
             "tier_2": f"{c1} × {c2} = {c_prod}, and {e1} + {e2} = {e_tot}.",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for product with coefficients, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["adding_coefficients_instead_of_multiplying"]
     }
@@ -467,8 +467,8 @@ def arch_13_quotient_of_powers_same_base_numerical(rng: random.Random) -> Dict[s
         "subskill": "13_quotient_of_powers_same_base_numerical",
         "hints": {
             "tier_1": "When dividing powers with the same base, subtract the exponents.",
-            "tier_2": f"{e1} - {e2} = {diff}.",
-            "tier_3": f"{base}^{diff} = {val}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for quotient of powers same base numerical and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for quotient of powers same base numerical, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["dividing_bases_quotient_rule_error"]
     }
@@ -503,7 +503,7 @@ def arch_14_quotient_of_powers_same_base_algebraic(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "Law 2: a^m / a^n = a^(m-n).",
             "tier_2": f"Subtract exponents: {e1} - {e2} = {diff}.",
-            "tier_3": f"{var}^{diff}."
+            "tier_3": 'Execute the full calculation or structured reasoning for quotient of powers same base algebraic, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["quotient_rule_adding_exponents_error"]
     }
@@ -577,7 +577,7 @@ def arch_16_mixed_product_and_quotient_single_variable(rng: random.Random) -> Di
         "hints": {
             "tier_1": "Add the exponents in the numerator first, then subtract the denominator exponent.",
             "tier_2": f"Numerator is x^{tot_num}. Subtract {e3}.",
-            "tier_3": f"x^{ans_exp}."
+            "tier_3": 'Execute the full calculation or structured reasoning for mixed product and quotient single variable, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["mixed_exponent_operations_order_error"]
     }
@@ -616,7 +616,7 @@ def arch_17_mixed_product_and_quotient_two_variables(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Simplify coefficients and each variable base independently.",
             "tier_2": f"For a: {xa} - {xb} = {x_diff}; for b: {ya} - {yb} = {y_diff}.",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for mixed product and quotient two variables, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["subtracting_exponents_across_different_bases"]
     }
@@ -657,8 +657,8 @@ def arch_18_rational_cancellation_with_coefficients(rng: random.Random) -> Dict[
         "subskill": "18_rational_cancellation_with_coefficients",
         "hints": {
             "tier_1": "Reduce the numerical fraction and subtract exponents of x.",
-            "tier_2": f"{c1}/{c2} reduces to {n_top}/{n_bot}.",
-            "tier_3": f"({n_top}x^{e_diff})/{n_bot}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for rational cancellation with coefficients and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for rational cancellation with coefficients, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["fraction_coefficient_reduction_error"]
     }
@@ -699,8 +699,8 @@ def arch_19_power_of_a_power_numerical(rng: random.Random) -> Dict[str, Any]:
         "subskill": "19_power_of_a_power_numerical",
         "hints": {
             "tier_1": "Multiply the inner exponent by the outer exponent.",
-            "tier_2": f"{m} × {n} = {prod}.",
-            "tier_3": f"{base}^{prod} = {val}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for power of a power numerical and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for power of a power numerical, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["adding_exponents_in_power_of_power"]
     }
@@ -735,7 +735,7 @@ def arch_20_power_of_a_power_algebraic(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Law 3: (a^m)^n = a^(mn).",
             "tier_2": f"Multiply exponents: {m} × {n} = {prod}.",
-            "tier_3": f"{var}^{prod}."
+            "tier_3": 'Execute the full calculation or structured reasoning for power of a power algebraic, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["power_of_power_addition_error"]
     }
@@ -809,7 +809,7 @@ def arch_22_power_of_a_product_algebraic(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Distribute the outer exponent to both variables inside.",
             "tier_2": f"Both {v1} and {v2} receive power {exp}.",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for power of a product algebraic, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["power_applied_only_to_second_variable"]
     }
@@ -848,7 +848,7 @@ def arch_23_power_of_a_product_with_coefficients_and_powers(rng: random.Random) 
         "hints": {
             "tier_1": f"Remember to raise the number {c} to power {outer} as well.",
             "tier_2": f"{c}^{outer} = {c_pow}; multiply variable exponents by {outer}.",
-            "tier_3": f"{ans}."
+            "tier_3": 'Execute the full calculation or structured reasoning for power of a product with coefficients and powers, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["forgetting_to_raise_coefficient_to_power"]
     }
@@ -884,8 +884,8 @@ def arch_24_power_of_a_quotient_numerical(rng: random.Random) -> Dict[str, Any]:
         "subskill": "24_power_of_a_quotient_numerical",
         "hints": {
             "tier_1": "Raise both the top and bottom of the fraction to the power.",
-            "tier_2": f"{num}^{exp} / {den}^{exp}.",
-            "tier_3": f"{p_num}/{p_den}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for power of a quotient numerical and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for power of a quotient numerical, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["raising_only_numerator_to_power"]
     }
@@ -918,7 +918,7 @@ def arch_25_power_of_a_quotient_algebraic(rng: random.Random) -> Dict[str, Any]:
         "hints": {
             "tier_1": "Law 5: (a/b)^n = a^n / b^n.",
             "tier_2": f"Apply power {exp} to {v1} and {v2}.",
-            "tier_3": f"({v1}^{exp})/({v2}^{exp})."
+            "tier_3": 'Execute the full calculation or structured reasoning for power of a quotient algebraic, checking units, signs, and Exponents conventions.'
         },
         "misconception_tags": ["power_of_quotient_single_distribution_error"]
     }

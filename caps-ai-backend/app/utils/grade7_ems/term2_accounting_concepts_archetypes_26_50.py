@@ -101,7 +101,7 @@ def arch_26_financial_transaction_exchange_event(rng: random.Random) -> Dict[str
         ["Credit note", "Capital budget", "Cash float"],
         f"Whenever buyers and sellers exchange assets, goods, or services for money ({_fmt_r(amt)}), a **{correct}** occurs.",
         "Identify the actual economic exchange action between buyer and seller.",
-        "The event itself is a financial transaction; the receipt proves it happened.",
+        "Distinguish the underlying economic exchange event from the written proof document.",
         ["confuses_transaction_with_record"], marks=2,
     )
 
@@ -119,7 +119,7 @@ def arch_27_financial_records_documentation_examples(rng: random.Random) -> Dict
         ["Fixed assets", "Long-term liabilities", "Drawings"],
         f"Till slips, deposit slips, payslips, payrolls, credit notes, and bank EFT notifications are examples of **{correct}**.",
         "Think about the paper or digital proof kept after a transaction happens.",
-        "Documents that record financial events are financial records.",
+        "Identify the collective term for source documents and books that record business events.",
         ["unfamiliar_with_source_document_examples"], marks=2,
     )
 
@@ -370,7 +370,7 @@ def arch_36_seven_golden_rules_for_saving(rng: random.Random) -> Dict[str, Any]:
     return _make_typed(
         rng, "36_seven_golden_rules_for_saving", "Guidelines for Wise Saving", prompt,
         pts, ["earn", "needs", "wants", "debt", "emergency", "long term"], sample,
-        "Check what {name} did wrong: overspending, buying wants first, using credit, and holding no emergency cash.",
+        f"Check what {name} did wrong: overspending, buying wants first, using credit, and holding no emergency cash.",
         "State four clear saving habits from financial literacy guidelines.",
         ["ignores_emergency_fund_and_needs_priority"], marks=4,
     )

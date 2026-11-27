@@ -46,7 +46,7 @@ def generate_subskill_19(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Multiply the number of UK gallons by 4,546 to find the volume in litres.",
         f"Calculate {gallons} × 4,546.",
-        f"{gallons} × 4,546 = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -85,7 +85,7 @@ def generate_subskill_20(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Multiply the number of US gallons by 3,785.",
         f"Calculate {us_gal} × 3,785.",
-        f"{us_gal} × 3,785 = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -125,7 +125,7 @@ def generate_subskill_21(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Divide the number of litres by 4,546.",
         f"Calculate {litres} ÷ 4,546.",
-        f"{litres} ÷ 4,546 = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -164,7 +164,7 @@ def generate_subskill_22(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Multiply the number of fluid ounces by 29,57.",
         f"Calculate {floz} × 29,57.",
-        f"{floz} × 29,57 = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -210,7 +210,7 @@ def generate_subskill_23(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Multiply cups by 250, tbsp by 15, and tsp by 5, then sum them up.",
         f"Sum: ({cups} × 250) + ({tbsp} × 15) + ({tsp} × 5).",
-        f"Total volume = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -249,7 +249,7 @@ def generate_subskill_24(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Divide the millilitres by 250.",
         f"Calculate {ml} ÷ 250.",
-        f"{ml} ÷ 250 = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -303,8 +303,8 @@ def generate_subskill_25(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Find the scale factor, multiply the ingredients by it, convert to mL and sum.",
-        f"Scale factor = {scale_factor}. Milk = {target_milk_ml} mL, Oil = {target_oil_ml} mL.",
-        f"Total volume = {ans_str}.",
+        f"Evaluate Scale factor = {scale_factor}. Milk = {target_milk_ml} mL, Oil carefully and check the units.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -344,7 +344,7 @@ def generate_subskill_26(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Multiply the number of cubic metres by 1 000.",
         f"Calculate {_fmt(m3)} × 1 000.",
-        f"{_fmt(m3)} × 1 000 = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )
 
@@ -384,6 +384,6 @@ def generate_subskill_27(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Divide the number of litres by 1 000.",
         f"Calculate {_fmt(litres)} ÷ 1 000.",
-        f"{_fmt(litres)} ÷ 1 000 = {ans_str}.",
+        "Verify unit conversion factors (metric/imperial or 12h/24h time) and check the final unit.",
         r,
     )

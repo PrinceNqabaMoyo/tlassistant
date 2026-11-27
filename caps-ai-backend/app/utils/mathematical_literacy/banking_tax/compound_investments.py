@@ -54,7 +54,7 @@ def _gen_bank_int_compound_annual_growth_formula(r: random.Random) -> Dict[str, 
     hints = {
         "tier_1": f"Calculate (1 + {rate/100}) = {1 + rate/100:.2f}.",
         "tier_2": f"Raise {1 + rate/100:.2f} to the power of {years}, then multiply by {_fmt_curr(principal)}.",
-        "tier_3": f"{principal} × ({1 + rate/100})^{years} = {acc_val:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_compound_annual_growth_formula", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -101,7 +101,7 @@ def _gen_bank_int_compound_year_by_year_stepwise_table(r: random.Random) -> Dict
     hints = {
         "tier_1": f"Do not use {_fmt_curr(p0)} for Year 2! In compound interest, use the new balance of {_fmt_curr(p1)}.",
         "tier_2": f"Find {_fmt(rate)}% of {_fmt_curr(p1)}, then add it to {_fmt_curr(p1)}.",
-        "tier_3": f"{p1:.2f} + ({p1:.2f} × {rate/100}) = {p2:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_compound_year_by_year_stepwise_table", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -150,8 +150,8 @@ def _gen_bank_int_simple_vs_compound_numeric_comparison(r: random.Random) -> Dic
     ]
     hints = {
         "tier_1": f"Simple total = {principal} × (1 + {rate/100} × 3) = {_fmt_curr(simple_tot)}.",
-        "tier_2": f"Compound total = {principal} × (1 + {rate/100})^3 = {_fmt_curr(compound_tot)}.",
-        "tier_3": f"{compound_tot:.2f} - {simple_tot:.2f} = {diff:.2f}, giving {ans_str}."
+        "tier_2": f"Evaluate Compound total = {principal} × (1 + {rate/100})^3 carefully and check the units.",
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_simple_vs_compound_numeric_comparison", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -191,7 +191,7 @@ def _gen_bank_int_compound_interest_earned_subtraction(r: random.Random) -> Dict
     hints = {
         "tier_1": f"Subtract the money originally deposited ({_fmt_curr(principal)}) from the final amount ({_fmt_curr(acc_val)}).",
         "tier_2": f"Calculate: {acc_val:.2f} - {principal:.2f}.",
-        "tier_3": f"{acc_val:.2f} - {principal:.2f} = {interest_only:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_compound_interest_earned_subtraction", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -246,7 +246,7 @@ def _gen_bank_int_fixed_deposit_tier_rate_selection(r: random.Random) -> Dict[st
     hints = {
         "tier_1": f"Look at the table to find which row contains {_fmt_curr(deposit)}.",
         "tier_2": f"The rate is {_fmt(rate)}%. Multiply {_fmt_curr(deposit)} by {rate / 100}.",
-        "tier_3": f"{deposit} × {rate/100:.4f} = {interest_1yr:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_fixed_deposit_tier_rate_selection", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -286,7 +286,7 @@ def _gen_bank_int_inflation_purchasing_power_erosion(r: random.Random) -> Dict[s
     hints = {
         "tier_1": "Subtract the inflation percentage from the investment interest rate.",
         "tier_2": f"Calculate: {_fmt(nominal_rate)} - {_fmt(cpi_inflation)}.",
-        "tier_3": f"{nominal_rate:.2f} - {cpi_inflation:.2f} = {real_rate:.2f}%, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_inflation_purchasing_power_erosion", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -323,7 +323,7 @@ def _gen_bank_int_rule_of_72_doubling_time(r: random.Random) -> Dict[str, Any]:
     hints = {
         "tier_1": "In the Rule of 72, divide 72 by the interest rate number directly (without converting to decimal).",
         "tier_2": f"Calculate: 72 ÷ {rate}.",
-        "tier_3": f"72 ÷ {rate} = {doubling_years}, so the answer is {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_rule_of_72_doubling_time", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -367,8 +367,8 @@ def _gen_bank_int_compound_semi_annual_compounding(r: random.Random) -> Dict[str
     ]
     hints = {
         "tier_1": f"Divide the annual rate by 2: {annual_rate}% / 2 = {annual_rate / 2}%.",
-        "tier_2": f"Multiply the years by 2: {years} × 2 = {periods} periods.",
-        "tier_3": f"{principal} × (1 + {rate_per_period})^{periods} = {future_val:.2f}, giving {ans_str}."
+        "tier_2": f"Evaluate Multiply the years by 2: {years} × 2 carefully and check the units.",
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_compound_semi_annual_compounding", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -409,6 +409,6 @@ def _gen_bank_int_endowment_policy_maturity_lump_sum(r: random.Random) -> Dict[s
     hints = {
         "tier_1": f"First find {_fmt(growth_pct)}% of {_fmt_curr(total_premiums)}.",
         "tier_2": f"Add the premiums ({_fmt_curr(total_premiums)}), the growth bonus, and the {_fmt_curr(terminal_bonus)} bonus together.",
-        "tier_3": f"{total_premiums} + {guaranteed_growth:.2f} + {terminal_bonus} = {payout:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_int_endowment_policy_maturity_lump_sum", prompt, ans_str, sol, rubric, hints, 2, r=r)

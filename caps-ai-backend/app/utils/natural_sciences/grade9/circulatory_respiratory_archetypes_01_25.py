@@ -104,7 +104,7 @@ def _make_plate_question(
         "hints": {
             "tier_1": f"Observe the position of Pin {target_pin} on the {system_label} diagram.",
             "tier_2": f"This structure is known for: {target['description'][:60]}...",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for make plate question, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": [f"circulatory_respiratory_anatomy_{target_key}_misconception"],
     }
@@ -229,7 +229,7 @@ def arch_15_circulatory_system_double_circulation_pulmonary_vs_systemic_circuit(
         "hints": {
             "tier_1": f"Does {name} go to the lungs (pulmonary) or to the rest of the body (systemic)?",
             "tier_2": "Pulmonary: Right ventricle -> lungs -> Left atrium. Systemic: Left ventricle -> body -> Right atrium.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for circulatory system double circulation pulmonary vs systemic circuit, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["double_circulation_pulmonary_vs_systemic_misconception"],
     }
@@ -282,7 +282,7 @@ def arch_16_cardiac_cycle_atrial_systole_ventricular_systole_general_diastole(rn
         "hints": {
             "tier_1": f"What happens to atria, ventricles, and valves during {phase_name.split()[0]}?",
             "tier_2": "Atrial systole: atria contract, AV open; Ventricular systole: ventricles contract, AV close (lubb), semilunar open; Diastole: whole heart relaxes, semilunar close (dubb).",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for cardiac cycle atrial systole ventricular systole general diastole, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["cardiac_cycle_systole_diastole_valve_timing_misconception"],
     }
@@ -347,7 +347,7 @@ def arch_17_heart_valves_tricuspid_bicuspid_semilunar_preventing_backflow(rng: r
         "hints": {
             "tier_1": f"Where is the {v_name} situated in the heart?",
             "tier_2": "Tricuspid = right AV; Bicuspid = left AV; Semilunar = bases of pulmonary artery and aorta.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for heart valves tricuspid bicuspid semilunar preventing backflow, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["heart_valves_anatomical_position_and_function_misconception"],
     }
@@ -399,7 +399,7 @@ def arch_18_blood_vessels_structural_comparison_artery_vein_capillary_wall_thick
         "hints": {
             "tier_1": f"Think about wall thickness, lumen size, and pressure in {name}.",
             "tier_2": "Arteries: thick elastic walls, narrow lumen, high pressure; Veins: thin walls, wide lumen, valves; Capillaries: 1 cell thick.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for blood vessels structural comparison artery vein capillary wall thickness, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["blood_vessel_histological_comparison_misconception"],
     }
@@ -452,7 +452,7 @@ def arch_19_blood_vessel_mechanics_blood_pressure_pulse_and_valves_in_veins(rng:
         "hints": {
             "tier_1": f"Consider how blood pressure, pulse, or venous return works: {concept}.",
             "tier_2": "Pressure drops from aorta to veins; pulse is arterial elastic recoil; skeletal muscle pump drives venous return past valves.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for blood vessel mechanics blood pressure pulse and valves in veins, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["hemodynamic_pressure_gradient_and_venous_return_misconception"],
     }
@@ -508,7 +508,7 @@ def arch_20_blood_components_plasma_erythrocytes_leukocytes_platelets(rng: rando
         "hints": {
             "tier_1": f"Recall the role of {name}: transport, oxygen delivery, pathogen defense, or clotting?",
             "tier_2": "Plasma = transport fluid; RBCs = oxygen; WBCs = immunity; Platelets = blood clotting.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for blood components plasma erythrocytes leukocytes platelets, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["blood_components_cellular_fractions_and_plasma_misconception"],
     }
@@ -564,7 +564,7 @@ def arch_21_respiratory_system_tract_nasal_cavity_pharynx_larynx_trachea_bronchi
         "hints": {
             "tier_1": f"Recall the structural adaptation of the {name}.",
             "tier_2": "Nasal cavity warms/filters; epiglottis covers trachea when swallowing; C-shaped cartilage keeps trachea open.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for respiratory system tract nasal cavity pharynx larynx trachea bronchi, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["respiratory_tract_conducting_zone_anatomy_misconception"],
     }
@@ -617,7 +617,7 @@ def arch_22_ciliated_epithelial_mucociliary_escalator_and_goblet_cells(rng: rand
         "hints": {
             "tier_1": f"Think about how mucus and cilia work together: {name}.",
             "tier_2": "Goblet cells trap dirt in mucus; cilia sweep mucus up and out of the lungs; smoking paralyzes cilia.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for ciliated epithelial mucociliary escalator and goblet cells, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["mucociliary_escalator_goblet_cells_cilia_action_misconception"],
     }
@@ -668,7 +668,7 @@ def arch_23_ventilation_mechanics_inhalation_diaphragm_intercostals_thoracic_vol
         "hints": {
             "tier_1": "Does the diaphragm contract (flatten) or relax (dome up) during inhalation?",
             "tier_2": "Inhalation: diaphragm contracts and flattens, ribs move up/out, volume increases, pressure drops, air enters.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for ventilation mechanics inhalation diaphragm intercostals thoracic volume, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["inhalation_ventilation_mechanics_pressure_volume_misconception"],
     }
@@ -719,7 +719,7 @@ def arch_24_ventilation_mechanics_exhalation_elastic_recoil_and_pressure_gradien
         "hints": {
             "tier_1": "Recall: Exhalation is passive at rest. Muscles relax and lung volume decreases.",
             "tier_2": "Diaphragm relaxes (domes up), ribs move down/in, volume decreases, pressure rises, air exits.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for ventilation mechanics exhalation elastic recoil and pressure gradients, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["exhalation_ventilation_mechanics_pressure_volume_misconception"],
     }
@@ -771,7 +771,7 @@ def arch_25_alveolar_gas_exchange_partial_pressures_oxygen_carbon_dioxide_diffus
         "hints": {
             "tier_1": f"Which direction does {name.split()[0]} move between alveolar air and capillary blood?",
             "tier_2": "O2 moves from high alveolar air into low capillary blood; CO2 moves from high blood into alveolar air to be exhaled.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for alveolar gas exchange partial pressures oxygen carbon dioxide diffusion, checking units, signs, and Circulatory Respiratory conventions.',
         },
         "misconception_tags": ["alveolar_gas_exchange_partial_pressure_diffusion_gradients_misconception"],
     }

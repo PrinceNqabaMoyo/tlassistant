@@ -47,7 +47,7 @@ def _gen_budg_event_birthday_party_catering(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"First find total catering: {_fmt_curr(catering_per_guest)} × {num_guests} = {_fmt_curr(total_catering)}.",
             "tier_2": f"Add the hall ({_fmt_curr(hall_hire)}), DJ ({_fmt_curr(dj_sound)}), decorations ({_fmt_curr(decorations)}), and catering ({_fmt_curr(total_catering)}).",
-            "tier_3": f"Total event cost = {_fmt_curr(total_event_cost)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -98,7 +98,7 @@ def _gen_budg_event_ticket_cover_charge_break_even(r: random.Random) -> Dict[str
         hints={
             "tier_1": f"Sum fixed expenses: {_fmt_curr(sound_lights)} + {_fmt_curr(security_guards)} + {_fmt_curr(venue_cost)} = {_fmt_curr(total_fixed_cost)}.",
             "tier_2": f"Divide {_fmt_curr(total_fixed_cost)} by {_fmt_curr(ticket_price)} per ticket.",
-            "tier_3": f"Minimum tickets needed = {ans_str}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         options=custom_opts,
         r=r
@@ -142,7 +142,7 @@ def _gen_budg_event_attendance_sensitivity_surplus(r: random.Random) -> Dict[str
         hints={
             "tier_1": f"Calculate ticket revenue: {_fmt_curr(ticket_price)} × {attendees} = {_fmt_curr(total_revenue)}.",
             "tier_2": f"Subtract total expenses ({_fmt_curr(total_costs)}) from revenue ({_fmt_curr(total_revenue)}).",
-            "tier_3": f"Net surplus = {_fmt_curr(net_surplus)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -203,7 +203,7 @@ def _gen_budg_proj_travel_bus_trip_comparison(r: random.Random) -> Dict[str, Any
         hints={
             "tier_1": f"Option 1 = {_fmt_curr(charter_fee)} + {_fmt_curr(toll_gates)} = {_fmt_curr(option_a_total)}. Option 2 = {_fmt_curr(bus_ticket_return)} × {team_members} = {_fmt_curr(option_b_total)}.",
             "tier_2": f"Subtract the smaller total from the larger total.",
-            "tier_3": f"Result: {ans_str}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         options=custom_opts,
         r=r
@@ -259,7 +259,7 @@ def _gen_budg_proj_holiday_drakensberg_hike(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Chalet = {_fmt_curr(chalet_per_night)} × {nights} = {_fmt_curr(total_chalet)}. Conservation = {_fmt_curr(conservation_per_person_per_day)} × {people} × {nights} = {_fmt_curr(total_conservation)}.",
             "tier_2": f"Sum all costs ({_fmt_curr(grand_total)}) and divide by {people} people.",
-            "tier_3": f"Cost per person = {_fmt_curr(cost_per_person)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -305,7 +305,7 @@ def _gen_budg_proj_matric_dance_total_cost(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Add up all 6 expenses in the list.",
             "tier_2": f"{_fmt_curr(ticket)} + {_fmt_curr(attire_hire)} + {_fmt_curr(shoes_accessories)} + {_fmt_curr(hair_styling)} + {_fmt_curr(photography)} + {_fmt_curr(car_hire_share)}.",
-            "tier_3": f"Total budget = {_fmt_curr(total_cost)}."
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -360,8 +360,8 @@ def _gen_budg_proj_home_improvement_painting(r: random.Random) -> Dict[str, Any]
         rubric=["1 Mark: Method – (tins × price) + accessories + labour", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Total area = {wall_area_m2} × {coats} = {wall_area_m2 * coats} m². Litres needed = {total_paint_litres} L. 5 L tins = {tins_5l} tins.",
-            "tier_2": f"Paint cost = {tins_5l} × {_fmt_curr(cost_per_tin)} = {_fmt_curr(total_paint_cost)}. Add {_fmt_curr(accessories)} + {_fmt_curr(labour_cost)}.",
-            "tier_3": f"Total budget = {_fmt_curr(total_project_cost)}."
+            "tier_2": f"Evaluate Evaluate Paint cost carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )
@@ -407,8 +407,8 @@ def _gen_budg_proj_school_sports_tour_fundraiser(r: random.Random) -> Dict[str, 
         rubric=["1 Mark: Method – (tour cost - funds raised) ÷ months", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Funds raised = {_fmt_curr(sponsorship)} + {_fmt_curr(bake_sale)} = {_fmt_curr(total_raised)}.",
-            "tier_2": f"Remaining balance = {_fmt_curr(total_tour_cost)} - {_fmt_curr(total_raised)} = {_fmt_curr(shortfall)}. Divide by {months}.",
-            "tier_3": f"Monthly payment = {_fmt_curr(monthly_payment)}."
+            "tier_2": f"Evaluate Evaluate Remaining balance carefully and check the units.",
+            "tier_3": "Compare total income against total expenses and verify percentage or inflation adjustments."
         },
         r=r
     )

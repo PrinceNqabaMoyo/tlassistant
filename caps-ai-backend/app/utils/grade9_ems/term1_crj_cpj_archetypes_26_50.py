@@ -141,8 +141,8 @@ def arch_26_crj_capital_contribution_and_cash_sales_entry(rng: random.Random) ->
         marks=8,
         hints={
             "tier_1": "Direct EFT skips Analysis of Receipts; cash sales from the till go through Analysis -> Bank -> Sales & Cost of Sales.",
-            "tier_2": f"Cost of Sales = {cos_amt}; Bank total excludes Cost of Sales ({bank_tot}).",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Cost of Sales carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Direct Capital EFT in Bank & Sundry (Capital)", "marks": 3, "editable": True},
@@ -239,8 +239,8 @@ def arch_27_crj_daily_banking_two_receipts_same_day(rng: random.Random) -> Dict[
         marks=7,
         hints={
             "tier_1": "Keep Bank blank on the first receipt of the day and place the combined sum in Bank on the last receipt of that same day.",
-            "tier_2": f"Bank on line 2 = {sales_amt} + {rent_amt} = {day_bank}; Cost of Sales = {cos}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Bank on line 2 = {sales_amt} + {rent_amt} carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Line 1 Analysis, Sales, and Cost of Sales (Bank blank)", "marks": 3, "editable": True},
@@ -334,7 +334,7 @@ def arch_28_crj_direct_deposit_plus_till_cash_same_month(rng: random.Random) -> 
         hints={
             "tier_1": "Direct EFT deposits bypass Analysis of Receipts; cash collected at the counter enters Analysis first.",
             "tier_2": f"Line 1: Bank {eft_amt}, Sundry {eft_acc}; Line 2: Analysis/Bank/Sales {till_sales}, COS {till_cos}.",
-            "tier_3": sample,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Direct EFT skips Analysis; Bank {eft_amt} and Sundry {eft_acc}", "marks": 3, "editable": True},
@@ -466,8 +466,8 @@ def arch_29_crj_full_multi_transaction_journal_completion(rng: random.Random) ->
         marks=12,
         hints={
             "tier_1": "Enter direct Capital straight in Bank + Sundry; till sales in Analysis/Bank/Sales/COS; tenant rent in Analysis/Bank/Sundry.",
-            "tier_2": f"COS = {cos1}; CRJ Bank total ({bank_tot}) = Sales ({sp1}) + Sundry ({sundry_tot}).",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate COS carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Day 01 Capital direct Bank & details", "marks": 2, "editable": True},
@@ -571,8 +571,8 @@ def arch_30_crj_cash_sales_with_varied_markup_and_totals(rng: random.Random) -> 
         marks=8,
         hints={
             "tier_1": "Day 08 reverses from Selling Price to Cost Price; Day 22 calculates forward from Cost Price to Selling Price.",
-            "tier_2": f"Day 08 COS = {cos1}; Day 22 SP = {sp2}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Day 08 COS carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Day 08 Sales {sp1} and COS {cos1}", "marks": 2, "editable": True},
@@ -623,7 +623,7 @@ def arch_31_cpj_column_structure_and_source_docs(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Think of how the CPJ tracks sequential cash outflows and organises frequent vs occasional payments.",
             "tier_2": "Bank tracks every payment out; frequent payments get dedicated analysis columns; once-off items use Sundry Accounts.",
-            "tier_3": correct,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["cpj_column_classification_error"],
     )
@@ -660,7 +660,7 @@ def arch_32_cpj_cash_payee_for_wages_and_cash_float(rng: random.Random) -> Dict[
         hints={
             "tier_1": "When withdrawing banknotes from the bank for wages or a till float, who is the cheque made payable to?",
             "tier_2": "The Name of Payee column records 'Cash' — ledger account names belong in analysis or Sundry Details.",
-            "tier_3": correct,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["writing_account_name_in_payee_column"],
     )
@@ -726,8 +726,8 @@ def arch_33_cpj_split_cheque_trading_stock_and_stationery(rng: random.Random) ->
         marks=4,
         hints={
             "tier_1": "Enter the full cheque total in Bank, then split it across Trading Stock and Sundry Accounts (Stationery).",
-            "tier_2": f"Bank = {total_bank}, Trading Stock = {stock_amt}, Sundry = {stat_amt} Stationery.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Bank = {total_bank}, Trading Stock carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Bank total = {total_bank}", "marks": 1, "editable": True},
@@ -814,8 +814,8 @@ def arch_34_cpj_split_cheque_business_and_owner_drawings(rng: random.Random) -> 
         marks=5,
         hints={
             "tier_1": "When two Sundry items share one EFT, enter the full Bank amount once on the first line and split Sundry across two lines.",
-            "tier_2": f"Bank = {tot_chq}; Line 1 Sundry = {bus_amt} ({bus_acc}); Line 2 Sundry = {draw_amt} (Drawings).",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Bank = {tot_chq}; Line 1 Sundry carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Bank {tot_chq} entered once on line 1", "marks": 1, "editable": True},
@@ -903,7 +903,7 @@ def arch_35_cpj_fixed_asset_purchase_equipment_or_vehicles(rng: random.Random) -
         hints={
             "tier_1": "Fixed assets kept for long-term use go to Sundry Accounts (Equipment/Vehicles); only items bought to resell go to Trading Stock.",
             "tier_2": f"Day 05 -> Bank {asset_amt} & Sundry {asset_acc}; Day 11 -> Bank {stock_amt} & Trading Stock.",
-            "tier_3": sample,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Allocates {item_desc} to Sundry: {asset_acc}", "marks": 3, "editable": True},
@@ -945,7 +945,7 @@ def arch_36_cpj_trading_stock_and_carriage_on_purchases(rng: random.Random) -> D
         hints={
             "tier_1": "Transport costs paid to bring trading stock into the shop form part of the cost of Trading Stock.",
             "tier_2": f"Add invoice price ({_fmt_r(stock_amt)}) and carriage on purchases ({_fmt_r(carriage)}).",
-            "tier_3": f"Total Trading Stock = {expected}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Includes carriage on purchases in Trading Stock cost", "marks": 1, "editable": True},
@@ -986,8 +986,8 @@ def arch_37_cpj_wages_increase_calculation_and_entry(rng: random.Random) -> Dict
         marks=2,
         hints={
             "tier_1": "Multiply previous wages by (100 + increase%) / 100.",
-            "tier_2": f"New wages = {_fmt_r(old_wage)} × {100 + inc_pct} / 100.",
-            "tier_3": f"CPJ Wages = {expected}.",
+            "tier_2": f"Evaluate New wages carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Calculates {_fmt_r(old_wage)} + {inc_pct}% = {_fmt_r(new_wage)}", "marks": 2, "editable": True},
@@ -1106,8 +1106,8 @@ def arch_38_cpj_full_multi_transaction_journal_completion(rng: random.Random) ->
         marks=11,
         hints={
             "tier_1": "Remember 'Cash' as Payee for cashed wages, 'Drawings' in Sundry for owner withdrawal, and verify Bank = Stock + Wages + Sundry.",
-            "tier_2": f"Bank total = {stock_amt} + {wages_amt} + {draw_amt} = {bank_tot}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate Bank total carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"CHQ 101 Stock ({stock_amt})", "marks": 2, "editable": True},
@@ -1171,8 +1171,8 @@ def arch_39_cpj_cross_check_missing_analysis_column_table(rng: random.Random) ->
         marks=3,
         hints={
             "tier_1": "The CPJ Bank total must equal the sum of all analysis columns plus Sundry Accounts.",
-            "tier_2": f"Wages = {bank} - ({stock} + {stat} + {sundry}).",
-            "tier_3": sample,
+            "tier_2": "Combine the given amounts carefully and verify the final Rand value.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Derives missing Wages = {_fmt_r(wages)}", "marks": 3, "editable": True},
@@ -1214,8 +1214,8 @@ def arch_40_bank_balance_effect_crj_vs_cpj_net_cashflow(rng: random.Random) -> D
         marks=3,
         hints={
             "tier_1": "CRJ increases Bank; CPJ decreases Bank.",
-            "tier_2": f"Closing Bank = {_fmt_r(open_bal)} + {_fmt_r(crj_bank)} - {_fmt_r(cpj_bank)}.",
-            "tier_3": f"Closing Bank = {expected}.",
+            "tier_2": f"Evaluate Closing Bank carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Adds CRJ Bank receipts and subtracts CPJ Bank payments", "marks": 2, "editable": True},
@@ -1273,7 +1273,7 @@ def arch_41_visual_cheque_counterfoil_to_cpj_mapping(rng: random.Random) -> Dict
         hints={
             "tier_1": "Cheque counterfoils always belong in the CPJ; check 'For' to pick the allocation column.",
             "tier_2": f"Purpose '{purpose}' belongs in {target_col}, with Bank credited {_fmt_r(amt)}.",
-            "tier_3": correct,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["cpj_column_classification_error"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -1315,8 +1315,8 @@ def arch_42_diagnose_crj_bank_includes_cost_of_sales_error(rng: random.Random) -
         marks=3,
         hints={
             "tier_1": "Remember Cost of Sales is a non-cash memo column and never adds to Bank.",
-            "tier_2": f"True Bank = Sales ({_fmt_r(sales)}) + Sundry ({_fmt_r(sundry)}).",
-            "tier_3": f"Corrected Bank = {expected}.",
+            "tier_2": f"Evaluate True Bank carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Excludes Cost of Sales from Bank total", "marks": 1, "editable": True},
@@ -1371,7 +1371,7 @@ def arch_43_diagnose_analysis_of_receipts_double_banking_error(rng: random.Rando
         hints={
             "tier_1": "Consider how Analysis of Receipts feeds into Bank without duplicating money.",
             "tier_2": "Till cash flows Analysis -> combined daily Bank; direct EFT skips Analysis completely.",
-            "tier_3": correct,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["entering_direct_eft_in_analysis_of_receipts", "banking_each_till_receipt_separately"],
     )
@@ -1429,7 +1429,7 @@ def arch_44_classifying_sundry_vs_analysis_column_accounts_table(rng: random.Ran
         hints={
             "tier_1": "Inflows -> CRJ, Outflows -> CPJ; occasional accounts go to Sundry Accounts.",
             "tier_2": "Use 'Sales & Cost of Sales', 'Trading Stock', 'Wages', or 'Sundry Accounts'.",
-            "tier_3": sample,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[{"id": f"mp_{i}", "desc": f"{desc}: {jnl} ({col})", "marks": 2, "editable": True} for i, (desc, jnl, col) in enumerate(chosen)],
         misconception_tags=["cpj_column_classification_error"],
@@ -1466,7 +1466,7 @@ def arch_45_cash_float_establishment_and_increase_cpj(rng: random.Random) -> Dic
         hints={
             "tier_1": "Cash moves out of the business Bank account into the physical shop till (Cash Float).",
             "tier_2": "Both Bank and Cash Float are Assets, so total Assets stay balanced (0 net change).",
-            "tier_3": correct,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["treating_cash_float_as_expense"],
     )
@@ -1502,7 +1502,7 @@ def arch_46_crj_and_cpj_owner_drawings_cash_vs_goods(rng: random.Random) -> Dict
         hints={
             "tier_1": "Recall the accounting entity principle separating the owner's private life from business operations.",
             "tier_2": "Owner withdrawals reduce cash (CPJ) and Equity via Drawings in Sundry Accounts.",
-            "tier_3": correct,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["classifying_drawings_as_wages"],
     )
@@ -1541,8 +1541,8 @@ def arch_47_trade_discount_vs_cash_discount_at_purchase(rng: random.Random) -> D
         marks=3,
         hints={
             "tier_1": "Apply the trade discount first, then take the cash discount on the reduced invoice total (do NOT add the percentages!).",
-            "tier_2": f"After {trade_disc}% = {_fmt_r(after_trade)}; then less {cash_disc}% = {_fmt_r(after_trade)} × {100 - cash_disc}/100.",
-            "tier_3": f"Net CPJ entry = {expected}.",
+            "tier_2": f"Evaluate Evaluate After {trade_disc}% carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Invoice after {trade_disc}% trade discount = {_fmt_r(after_trade)}", "marks": 1, "editable": True},
@@ -1624,7 +1624,7 @@ def arch_48_accounting_equation_loan_receipt_and_repayment(rng: random.Random) -
         hints={
             "tier_1": "Loan inflows enter CRJ (+A, +L); loan repayments enter CPJ (-A, -L); neither alters Owner's Equity.",
             "tier_2": f"Line 1: CRJ, Bank, +{loan_amt}; Line 2: CPJ, Bank, -{repay_amt}.",
-            "tier_3": sample,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Loan receipt CRJ, Bank, +{loan_amt}", "marks": 3, "editable": True},
@@ -1688,8 +1688,8 @@ def arch_49_visual_trading_cash_cycle_flow(rng: random.Random) -> Dict[str, Any]
         marks=3,
         hints={
             "tier_1": "Gross Profit equals CRJ Cash Sales minus the Cost of Sales of the stock actually sold.",
-            "tier_2": f"Sales = {_fmt_r(cash_sales)}, Cost of Sales = {_fmt_r(half_cost)}.",
-            "tier_3": f"Gross Profit = {expected}.",
+            "tier_2": f"Evaluate Evaluate Sales carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Subtracts {_fmt_r(half_cost)} from {_fmt_r(cash_sales)} = {_fmt_r(gross_profit)}", "marks": 3, "editable": True},
@@ -1767,8 +1767,8 @@ def arch_50_comprehensive_crj_cpj_reconciliation_audit(rng: random.Random) -> Di
         marks=8,
         hints={
             "tier_1": "Work top-to-bottom: Cost of Sales -> CRJ Bank (excluding COS) -> CPJ Bank -> Closing Bank.",
-            "tier_2": f"COS = {crj_cos}; CRJ Bank = {crj_bank}; CPJ Bank = {cpj_bank}.",
-            "tier_3": sample,
+            "tier_2": f"Evaluate Evaluate COS = {crj_cos}; CRJ Bank carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"CRJ Cost of Sales = {crj_cos}", "marks": 2, "editable": True},

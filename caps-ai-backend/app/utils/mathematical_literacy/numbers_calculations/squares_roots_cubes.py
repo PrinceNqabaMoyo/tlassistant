@@ -36,8 +36,8 @@ def _gen_num_pwr_square_area_calculation(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – side squared", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Multiply the side length by itself: {_fmt(side_m, 1)} × {_fmt(side_m, 1)}.",
-            "tier_2": f"{side_m}² = {area}.",
-            "tier_3": f"Surface area = {ans_str}."
+            "tier_2": f"Evaluate {side_m}² carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -72,8 +72,8 @@ def _gen_num_pwr_square_root_side_from_area(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – square root of area", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Find what number multiplied by itself equals {area}.",
-            "tier_2": f"√{area} = {side_m}.",
-            "tier_3": f"Side length = {ans_str}."
+            "tier_2": f"Evaluate √{area} carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -108,8 +108,8 @@ def _gen_num_pwr_cube_volume_calculation(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – side cubed", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Multiply {_fmt(side_m, 1)} by itself three times: {_fmt(side_m, 1)} × {_fmt(side_m, 1)} × {_fmt(side_m, 1)}.",
-            "tier_2": f"{side_m}³ = {vol}.",
-            "tier_3": f"Volume = {ans_str}."
+            "tier_2": f"Evaluate {side_m}³ carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -143,8 +143,8 @@ def _gen_num_pwr_cube_root_dimension_from_volume(r: random.Random) -> Dict[str, 
         rubric=["1 Mark: Method – cube root of volume", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Find what number multiplied by itself three times equals {vol}.",
-            "tier_2": f"∛{vol} = {dim_m}.",
-            "tier_3": f"Edge dimension = {ans_str}."
+            "tier_2": f"Evaluate ∛{vol} carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -185,7 +185,7 @@ def _gen_num_pwr_square_difference_border(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Outer area = {outer_side}² = {outer_area}. Inner area = {inner_side}² = {inner_area}.",
             "tier_2": f"Subtract inner area from outer area: {outer_area} - {inner_area}.",
-            "tier_3": f"Border area = {ans_str}."
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -226,8 +226,8 @@ def _gen_num_pwr_pythagoras_hypotenuse_simple(r: random.Random) -> Dict[str, Any
         rubric=["1 Mark: Method – √(a² + b²)", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Square both sides: {a}² = {a**2} and {b}² = {b**2}.",
-            "tier_2": f"Add them: {a**2} + {b**2} = {c**2}. Take the square root: √{c**2}.",
-            "tier_3": f"Diagonal = {ans_str}."
+            "tier_2": f"Evaluate Add them: {a**2} + {b**2} carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -275,8 +275,8 @@ def _gen_num_pwr_square_scale_factor_area(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – k² × orig_area", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"The new side is {orig_side} × {scale_factor} = {orig_side * scale_factor} m.",
-            "tier_2": f"Square the new side: {orig_side * scale_factor}² = {new_area}.",
-            "tier_3": f"New area = {ans_str}."
+            "tier_2": f"Evaluate Square the new side: {orig_side * scale_factor}² carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         r=r
     )
@@ -326,8 +326,8 @@ def _gen_num_pwr_cube_scale_factor_volume(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – k³ volume scaling", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": "Volume scales by the cube of the scale factor: k³.",
-            "tier_2": "Calculate 2³ = 2 × 2 × 2 = 8.",
-            "tier_3": f"Volume increase = {ans_str}."
+            "tier_2": "Evaluate Calculate 2³ = 2 × 2 × 2 carefully and check the units.",
+            "tier_3": "Check place value, percentage/ratio order, and South African comma-decimal formatting."
         },
         options=custom_opts,
         r=r

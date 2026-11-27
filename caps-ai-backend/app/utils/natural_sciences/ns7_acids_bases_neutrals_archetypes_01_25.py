@@ -23,17 +23,18 @@ def arch_01_tongue_taste_buds_and_papillae(rng: random.Random) -> Dict[str, Any]
 
     prompt = (
         f"The human tongue is the primary sensory organ for detecting flavours in foods and beverages.\n\n"
-        f"1. Name the small raised bumps on the surface of the tongue that contain taste buds: **{name}**.\n"
+        f"1. Name the biological structure described as: *{role}*.\n"
         f"2. Explain why food molecules must first dissolve in saliva before we can experience any taste sensation."
     )
     sol = (
-        f"**Step 1:** The raised bumps are called **{name}** ({role}) [1 Mark: Anatomy].\n\n"
-        f"**Step 2:** Taste receptors are chemoreceptors that can only detect chemical molecules in liquid solution; saliva dissolves food particles so molecules can enter taste pores and stimulate receptor hairs [1 Mark: Physiology]."
+        f"**Step 1 [1M]:** The structure is **{name}** ({role}).\n\n"
+        f"**Step 2 [1A]:** Taste receptors are chemoreceptors that can only detect chemical molecules in liquid solution; saliva dissolves food particles so molecules can enter taste pores and stimulate receptor hairs."
     )
     return {
         "id": f"ns7_ab_01_{rng.randint(10000, 99999)}",
         "question_text": prompt,
         "correct_answer": f"{name}; food molecules must dissolve in saliva to enter taste pores and stimulate chemoreceptors",
+        "worked_solution": sol,
         "canonical_solution": sol,
         "explanation": sol,
         "marks": 2,
@@ -41,9 +42,9 @@ def arch_01_tongue_taste_buds_and_papillae(rng: random.Random) -> Dict[str, Any]
         "subskill": "01_tongue_taste_buds_and_papillae",
         "misconception_tags": ["taste_bud_structure"],
         "hints": {
-            "tier_1": "Taste buds sit in bumps called papillae.",
-            "tier_2": "Chemicals must dissolve in saliva to reach receptor hairs.",
-            "tier_3": f"{name}; must dissolve in saliva to stimulate receptors."
+            "tier_1": "Think about the microscopic sensory anatomy covering the upper surface of the human tongue.",
+            "tier_2": "Recall how dissolved food molecules enter taste pores to trigger nerve signals.",
+            "tier_3": "Identify the anatomical structure matching the description and link saliva to dissolving tastant molecules for receptor cells."
         }
     }
 
@@ -207,7 +208,7 @@ def arch_06_everyday_household_acids_examples(rng: random.Random) -> Dict[str, A
     prompt = (
         f"Many common foods and household products contain weak, safe acids.\n\n"
         f"Consider: **{item}**.\n\n"
-        f"1. Name the specific scientific acid present in this product: **{acid_type}**.\n"
+        f"1. Name the specific scientific acid present in this household product.\n"
         f"2. Explain why it is safe to ingest this household acid, whereas laboratory hydrochloric acid must never be consumed."
     )
     sol = (
@@ -241,10 +242,11 @@ def arch_07_laboratory_acids_identification_formulas(rng: random.Random) -> Dict
     name, formula, use = rng.choice(lab_acids)
 
     prompt = (
-        f"In school science laboratories and industrial chemistry, three mineral acids are standard reagents.\n\n"
-        f"1. Name the acid: **{name}**.\n"
-        f"2. State its chemical formula: **{formula}**.\n"
-        f"3. Identify ONE major real-world or biological occurrence: {use}."
+        f"In school science laboratories and industrial chemistry, three mineral acids are standard reagents.\n"
+        f"Consider the laboratory acid commonly found in **{use}**.\n\n"
+        f"1. Name this laboratory mineral acid.\n"
+        f"2. State its standard chemical formula.\n"
+        f"3. State one key safety precaution required when handling this acid in the lab."
     )
     sol = (
         f"**Step 1:** Acid name: **{name}** [1 Mark: Name].\n\n"
@@ -415,10 +417,11 @@ def arch_12_laboratory_bases_identification_formulas(rng: random.Random) -> Dict
     name, formula, use = rng.choice(bases)
 
     prompt = (
-        f"In school science laboratories, several common alkalis are studied.\n\n"
-        f"1. Name the alkali: **{name}**.\n"
-        f"2. State its chemical formula: **{formula}**.\n"
-        f"3. Name the common real-world application: {use}."
+        f"In school science laboratories, several common alkalis are studied.\n"
+        f"Consider the laboratory alkali commonly used in **{use}**.\n\n"
+        f"1. Name this laboratory alkali.\n"
+        f"2. State its chemical formula.\n"
+        f"3. State one sensory or safety property characteristic of strong alkalis."
     )
     sol = (
         f"**Step 1:** Name: **{name}** [1 Mark: Name].\n\n"
@@ -703,7 +706,7 @@ def arch_20_red_cabbage_indicator_colour_changes(rng: random.Random) -> Dict[str
     sub, expected_col, col_code, category = rng.choice(substances)
 
     svg = (
-        f'<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+        f'<svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
         f'<rect x="150" y="20" width="60" height="120" fill="none" stroke="#334155" stroke-width="2" rx="30"/>'
         f'<path d="M 152,80 L 208,80 L 208,110 Q 180,140 152,110 Z" fill="{col_code}" opacity="0.8"/>'
         f'<text x="180" y="160" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">{sub}</text>'

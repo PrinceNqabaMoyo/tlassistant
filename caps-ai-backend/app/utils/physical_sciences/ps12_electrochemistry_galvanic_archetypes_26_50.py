@@ -73,9 +73,9 @@ def _b26_salt_bridge_functions_and_mechanics(r: random.Random) -> Dict[str, Any]
     )
 
     ans_latex = (
-        rf"1.\; \text{{(i) Completes the electrical circuit by providing an internal conduction path for mobile ions.}}\n"
-        rf"\quad \text{{(ii) Maintains electrical neutrality in both half-cell solutions by allowing the migration of cations and anions.}}\n"
-        rf"2.\; \text{{The salt bridge ions must not react or form insoluble precipitates with the ions present in the half-cells, which would reduce ion concentrations and increase internal resistance.}}\n"
+        rf"1.\; \text{{(i) Completes the electrical circuit by providing an internal conduction path for mobile ions.}}" "\n"
+        rf"\quad \text{{(ii) Maintains electrical neutrality in both half-cell solutions by allowing the migration of cations and anions.}}" "\n"
+        rf"2.\; \text{{The salt bridge ions must not react or form insoluble precipitates with the ions present in the half-cells, which would reduce ion concentrations and increase internal resistance.}}" "\n"
         rf"3.\; \text{{The voltmeter reading drops immediately to }} \mathbf{{0{{,}}00\text{{ V}}}} \text{{ (the circuit is broken).}}"
     )
 
@@ -137,9 +137,9 @@ def _b27_salt_bridge_ion_migration_anion_cation(r: random.Random) -> Dict[str, A
     )
 
     ans_latex = (
-        rf"1.\; \text{{Anions (}}\text{{NO}}_3^-\text{{) migrate toward the }} \mathbf{{{anode_sym}\text{{ (anode) half-cell}}}}.\n"
-        rf"2.\; \text{{At the anode, oxidation generates positive }} \text{{{anode_sym}}}^{{2+}}\text{{ ions, creating an excess of positive charge. Anions migrate in to neutralize this positive charge buildup.}}\n"
-        rf"3.\; \text{{Cations (}}\text{{K}}^+\text{{) migrate toward the }} \mathbf{{{cath_sym}\text{{ (cathode) half-cell}}}}.\n"
+        rf"1.\; \text{{Anions (}}\text{{NO}}_3^-\text{{) migrate toward the }} \mathbf{{{anode_sym}\text{{ (anode) half-cell}}}}." "\n"
+        rf"2.\; \text{{At the anode, oxidation generates positive }} \text{{{anode_sym}}}^{{2+}}\text{{ ions, creating an excess of positive charge. Anions migrate in to neutralize this positive charge buildup.}}" "\n"
+        rf"3.\; \text{{Cations (}}\text{{K}}^+\text{{) migrate toward the }} \mathbf{{{cath_sym}\text{{ (cathode) half-cell}}}}." "\n"
         rf"4.\; \text{{At the cathode, reduction consumes positive }} \text{{{cath_sym}}}^{{2+}}\text{{ ions to form neutral metal, leaving an excess of negative spectator anions. Cations migrate in to replace the lost positive charge and maintain neutrality.}}"
     )
 
@@ -200,8 +200,8 @@ def _b28_salt_bridge_removal_effect_on_current(r: random.Random) -> Dict[str, An
     )
 
     ans_latex = (
-        rf"1.\; \text{{The electric current drops immediately to }} \mathbf{{0\text{{ A}}}}.\n"
-        rf"2.\; \text{{The voltmeter reading drops immediately to }} \mathbf{{0{{,}}00\text{{ V}}}}.\n"
+        rf"1.\; \text{{The electric current drops immediately to }} \mathbf{{0\text{{ A}}}}." "\n"
+        rf"2.\; \text{{The voltmeter reading drops immediately to }} \mathbf{{0{{,}}00\text{{ V}}}}." "\n"
         rf"3.\; \text{{Removing the salt bridge breaks the internal electrical circuit. Without ion migration, any initial oxidation would create unneutralized positive charge in the anode beaker and unneutralized negative charge in the cathode beaker, instantly establishing an opposing electric field that halts further electron transfer.}}"
     )
 
@@ -262,8 +262,8 @@ def _b29_salt_bridge_electrolyte_precipitation_incompatibility(r: random.Random)
     )
 
     ans_latex = (
-        rf"1.\; \text{{Chloride ions (}}\text{{Cl}}^-\text{{) from }} \text{{KCl}} \text{{ react with }} {cell_ion} \text{{ ions to form an insoluble precipitate, removing active ions from solution and clogging the salt bridge pores.}}\n"
-        rf"2.\; \text{{Formula: }} \mathbf{{\text{{{precip_formula}}}(s)}}; \quad \text{{Appearance: }} {precip_color}.\n"
+        rf"1.\; \text{{Chloride ions (}}\text{{Cl}}^-\text{{) from }} \text{{KCl}} \text{{ react with }} {cell_ion} \text{{ ions to form an insoluble precipitate, removing active ions from solution and clogging the salt bridge pores.}}" "\n"
+        rf"2.\; \text{{Formula: }} \mathbf{{\text{{{precip_formula}}}(s)}}; \quad \text{{Appearance: }} {precip_color}." "\n"
         rf"3.\; \text{{Precipitation drastically reduces }}[{cell_ion}]\text{{, which shifts the equilibrium reverse according to Le Chatelier's Principle, reducing the cell potential (}}E_{{\text{{cell}}}}\text{{). Furthermore, the solid precipitate blocks ion migration in the salt bridge, substantially increasing internal resistance.}}"
     )
 
@@ -329,9 +329,9 @@ def _b30_internal_resistance_of_galvanic_cell(r: random.Random) -> Dict[str, Any
     )
 
     ans_latex = (
-        rf"1.\; \text{{The opposition to the flow of charge (ions) within the electrolyte solutions and salt bridge inside the cell itself.}}\n"
-        rf"2.\; V_{{\text{{load}}}} = I R = ({_fmt_sa(i_current, 3)})({_fmt_sa(r_load)}) = {_fmt_sa(v_load, 2)}\text{{ V}}\n"
-        rf"3.\; V_{{\text{{lost}}}} = \\mathcal{{E}} - V_{{\text{{load}}}} = {_fmt_sa(emf)} - {_fmt_sa(v_load, 2)} = {_fmt_sa(v_lost, 2)}\text{{ V}}\n"
+        rf"1.\; \text{{The opposition to the flow of charge (ions) within the electrolyte solutions and salt bridge inside the cell itself.}}" "\n"
+        rf"2.\; V_{{\text{{load}}}} = I R = ({_fmt_sa(i_current, 3)})({_fmt_sa(r_load)}) = {_fmt_sa(v_load, 2)}\text{{ V}}" "\n"
+        rf"3.\; V_{{\text{{lost}}}} = \\mathcal{{E}} - V_{{\text{{load}}}} = {_fmt_sa(emf)} - {_fmt_sa(v_load, 2)} = {_fmt_sa(v_lost, 2)}\text{{ V}}" "\n"
         rf"4.\; r = \frac{{V_{{\text{{lost}}}}}}{{I}} = \frac{{{_fmt_sa(v_lost, 2)}}}{{{_fmt_sa(i_current, 3)}}} = {_fmt_sa(r_int, 2)}\\ \\Omega"
     )
 
@@ -387,9 +387,9 @@ def _b31_electrolytic_cell_definition_and_energy_conversion(r: random.Random) ->
     )
 
     ans_latex = (
-        rf"1.\; \text{{A cell in which electrical energy is converted into chemical energy through a non-spontaneous redox reaction driven by an external power source.}}\n"
-        rf"2.\; \text{{Electrical energy is converted into chemical energy.}}\n"
-        rf"3.\; \text{{Non-spontaneous (forced by an external DC supply).}}\n"
+        rf"1.\; \text{{A cell in which electrical energy is converted into chemical energy through a non-spontaneous redox reaction driven by an external power source.}}" "\n"
+        rf"2.\; \text{{Electrical energy is converted into chemical energy.}}" "\n"
+        rf"3.\; \text{{Non-spontaneous (forced by an external DC supply).}}" "\n"
         rf"4.\; \text{{Negative (}}E^\circ_{{\text{{cell}}}} < 0\text{{).}}"
     )
 
@@ -444,18 +444,18 @@ def _b32_galvanic_vs_electrolytic_cell_structural_comparison(r: random.Random) -
     )
 
     ans_latex = (
-        rf"\begin{{array}}{{|l|l|l|}}\n"
-        rf"\hline\n"
-        rf"\textbf{{Criterion}} & \textbf{{Galvanic Cell}} & \textbf{{Electrolytic Cell}} \\\\\n"
-        rf"\hline\n"
-        rf"\text{{1. Energy conversion}} & \text{{Chemical }}\\to\\text{{ Electrical}} & \text{{Electrical }}\\to\\text{{ Chemical}} \\\\\n"
-        rf"\hline\n"
-        rf"\text{{2. Spontaneity}} & \text{{Spontaneous (}}E^\circ > 0\text{{)}} & \text{{Non-spontaneous (}}E^\circ < 0\text{{)}} \\\\\n"
-        rf"\hline\n"
-        rf"\text{{3. Electrode polarities}} & \text{{Anode: (-); Cathode: (+)}} & \text{{Anode: (+); Cathode: (-)}} \\\\\n"
-        rf"\hline\n"
-        rf"\text{{4. Salt bridge}} & \text{{Essential (separate beakers)}} & \text{{Not needed (single container)}} \\\\\n"
-        rf"\hline\n"
+        rf"\begin{{array}}{{|l|l|l|}}" "\n"
+        rf"\hline" "\n"
+        rf"\textbf{{Criterion}} & \textbf{{Galvanic Cell}} & \textbf{{Electrolytic Cell}} \\\\" "\n"
+        rf"\hline" "\n"
+        rf"\text{{1. Energy conversion}} & \text{{Chemical }}\\to\\text{{ Electrical}} & \text{{Electrical }}\\to\\text{{ Chemical}} \\\\" "\n"
+        rf"\hline" "\n"
+        rf"\text{{2. Spontaneity}} & \text{{Spontaneous (}}E^\circ > 0\text{{)}} & \text{{Non-spontaneous (}}E^\circ < 0\text{{)}} \\\\" "\n"
+        rf"\hline" "\n"
+        rf"\text{{3. Electrode polarities}} & \text{{Anode: (-); Cathode: (+)}} & \text{{Anode: (+); Cathode: (-)}} \\\\" "\n"
+        rf"\hline" "\n"
+        rf"\text{{4. Salt bridge}} & \text{{Essential (separate beakers)}} & \text{{Not needed (single container)}} \\\\" "\n"
+        rf"\hline" "\n"
         rf"\end{{array}}"
     )
 
@@ -511,9 +511,9 @@ def _b33_electrolytic_cell_anode_and_cathode_polarities(r: random.Random) -> Dic
     )
 
     ans_latex = (
-        rf"1.\; \text{{The anode is connected to the }} \mathbf{{\text{{positive terminal}}}} \text{{ of the battery.}}\n"
-        rf"2.\; \text{{The cathode is connected to the }} \mathbf{{\text{{negative terminal}}}} \text{{ of the battery.}}\n"
-        rf"3.\; \text{{The positive terminal of the power supply pulls electrons away from the anode, forcing anions in the solution to lose electrons (oxidation) at this electrode.}}\n"
+        rf"1.\; \text{{The anode is connected to the }} \mathbf{{\text{{positive terminal}}}} \text{{ of the battery.}}" "\n"
+        rf"2.\; \text{{The cathode is connected to the }} \mathbf{{\text{{negative terminal}}}} \text{{ of the battery.}}" "\n"
+        rf"3.\; \text{{The positive terminal of the power supply pulls electrons away from the anode, forcing anions in the solution to lose electrons (oxidation) at this electrode.}}" "\n"
         rf"4.\; \text{{'An Ox' and 'Red Cat': Oxidation }} \mathbf{{\text{{always}}}} \text{{ occurs at the anode, and reduction }} \mathbf{{\text{{always}}}} \text{{ occurs at the cathode, in every type of cell.}}"
     )
 
@@ -571,10 +571,10 @@ def _b34_electrolysis_of_molten_sodium_chloride_downs_cell(r: random.Random) -> 
     )
 
     ans_latex = (
-        rf"1.\; \text{{Cathode (reduction): }} \text{{Na}}^+(l) + e^- \to \text{{Na}}(l)\n"
-        rf"2.\; \text{{Anode (oxidation): }} 2\text{{Cl}}^-(l) \to \text{{Cl}}_2(g) + 2e^-\n"
-        rf"3.\; \text{{Overall reaction: }} 2\text{{NaCl}}(l) \to 2\text{{Na}}(l) + \text{{Cl}}_2(g)\n"
-        rf"4.\; \text{{Cathode product: liquid sodium metal (}}\text{{Na}}(l)\text{{); Anode product: chlorine gas (}}\text{{Cl}}_2(g)\text{{).}}\n"
+        rf"1.\; \text{{Cathode (reduction): }} \text{{Na}}^+(l) + e^- \to \text{{Na}}(l)" "\n"
+        rf"2.\; \text{{Anode (oxidation): }} 2\text{{Cl}}^-(l) \to \text{{Cl}}_2(g) + 2e^-" "\n"
+        rf"3.\; \text{{Overall reaction: }} 2\text{{NaCl}}(l) \to 2\text{{Na}}(l) + \text{{Cl}}_2(g)" "\n"
+        rf"4.\; \text{{Cathode product: liquid sodium metal (}}\text{{Na}}(l)\text{{); Anode product: chlorine gas (}}\text{{Cl}}_2(g)\text{{).}}" "\n"
         rf"5.\; \text{{In the solid state, ions are locked in fixed positions in the crystal lattice and cannot conduct electricity. Melting frees the ions (}}\text{{Na}}^+ \text{{ and }} \text{{Cl}}^-\text{{) so they are mobile and can migrate to the electrodes.}}"
     )
 
@@ -633,10 +633,10 @@ def _b35_electrolysis_of_aqueous_copper_chloride(r: random.Random) -> Dict[str, 
     )
 
     ans_latex = (
-        rf"1.\; \text{{Cathode (reduction): }} \text{{Cu}}^{{2+}}(aq) + 2e^- \to \text{{Cu}}(s)\n"
-        rf"2.\; \text{{Anode (oxidation): }} 2\text{{Cl}}^-(aq) \to \text{{Cl}}_2(g) + 2e^-\n"
-        rf"3.\; \text{{Cathode observation: A reddish-brown (pinkish-brown) metallic deposit forms on the carbon rod.}}\n"
-        rf"4.\; \text{{Anode observation: Bubbles of a pale yellow-green gas with a pungent, choking smell (chlorine) are released; the gas bleaches damp blue litmus paper.}}\n"
+        rf"1.\; \text{{Cathode (reduction): }} \text{{Cu}}^{{2+}}(aq) + 2e^- \to \text{{Cu}}(s)" "\n"
+        rf"2.\; \text{{Anode (oxidation): }} 2\text{{Cl}}^-(aq) \to \text{{Cl}}_2(g) + 2e^-" "\n"
+        rf"3.\; \text{{Cathode observation: A reddish-brown (pinkish-brown) metallic deposit forms on the carbon rod.}}" "\n"
+        rf"4.\; \text{{Anode observation: Bubbles of a pale yellow-green gas with a pungent, choking smell (chlorine) are released; the gas bleaches damp blue litmus paper.}}" "\n"
         rf"5.\; \text{{The blue colour fades (becomes lighter/colourless) because hydrated copper(II) ions (}}\text{{Cu}}^{{2+}}(aq)\text{{) are continuously removed from solution as metallic copper.}}"
     )
 
@@ -698,9 +698,9 @@ def _b36_electrolysis_competing_reactions_water_vs_halide(r: random.Random) -> D
     )
 
     ans_latex = (
-        rf"1.\; \text{{Hydrogen gas (}}\text{{H}}_2\text{{) is produced. Water has a far less negative reduction potential (}}-0{{,}}83\text{{ V) than sodium ions (}}-2{{,}}71\text{{ V), meaning water is a much stronger oxidizing agent and is preferentially reduced.}}\n"
-        rf"2.\; 2\text{{H}}_2\text{{O}}(l) + 2e^- \to \text{{H}}_2(g) + 2\text{{OH}}^-(aq)\n"
-        rf"3.\; 2\text{{Cl}}^-(aq) \to \text{{Cl}}_2(g) + 2e^-\n"
+        rf"1.\; \text{{Hydrogen gas (}}\text{{H}}_2\text{{) is produced. Water has a far less negative reduction potential (}}-0{{,}}83\text{{ V) than sodium ions (}}-2{{,}}71\text{{ V), meaning water is a much stronger oxidizing agent and is preferentially reduced.}}" "\n"
+        rf"2.\; 2\text{{H}}_2\text{{O}}(l) + 2e^- \to \text{{H}}_2(g) + 2\text{{OH}}^-(aq)" "\n"
+        rf"3.\; 2\text{{Cl}}^-(aq) \to \text{{Cl}}_2(g) + 2e^-" "\n"
         rf"4.\; \text{{Sodium hydroxide (}}\text{{NaOH}}\text{{) (caustic soda).}}"
     )
 
@@ -760,10 +760,10 @@ def _b37_electroplating_principles_and_setup(r: random.Random) -> Dict[str, Any]
     )
 
     ans_latex = (
-        rf"1.\; \text{{The process of using electrolysis to coat a conductive object with a thin layer of metal.}}\n"
-        rf"2.\; \text{{(i) To prevent corrosion (rusting/oxidation); (ii) To improve aesthetic appearance (decorative shine).}}\n"
-        rf"3.\; \text{{The {plated_obj} must be connected as the }} \mathbf{{\text{{cathode}}}} \text{{ (negative terminal).}}\n"
-        rf"4.\; \text{{The anode must be composed of a pure bar of }} \mathbf{{{coating_metal}}} \text{{ (the coating metal).}}\n"
+        rf"1.\; \text{{The process of using electrolysis to coat a conductive object with a thin layer of metal.}}" "\n"
+        rf"2.\; \text{{(i) To prevent corrosion (rusting/oxidation); (ii) To improve aesthetic appearance (decorative shine).}}" "\n"
+        rf"3.\; \text{{The {plated_obj} must be connected as the }} \mathbf{{\text{{cathode}}}} \text{{ (negative terminal).}}" "\n"
+        rf"4.\; \text{{The anode must be composed of a pure bar of }} \mathbf{{{coating_metal}}} \text{{ (the coating metal).}}" "\n"
         rf"5.\; \text{{An aqueous solution containing soluble ions of the coating metal (e.g. }} \text{{{coating_metal}}} \text{{ nitrate or sulfate).}}"
     )
 
@@ -821,9 +821,9 @@ def _b38_electroplating_silver_onto_cutlery(r: random.Random) -> Dict[str, Any]:
     )
 
     ans_latex = (
-        rf"1.\; \text{{Cathode (teapot): }} \text{{Ag}}^+(aq) + e^- \to \text{{Ag}}(s)\n"
-        rf"2.\; \text{{Anode (silver bar): }} \text{{Ag}}(s) \to \text{{Ag}}^+(aq) + e^-\n"
-        rf"3.\; \text{{The concentration }} [\text{{Ag}}^+] \mathbf{{\text{{remains constant}}}}, \text{{ because the rate of silver oxidation at the anode equals the rate of silver reduction and deposition at the cathode.}}\n"
+        rf"1.\; \text{{Cathode (teapot): }} \text{{Ag}}^+(aq) + e^- \to \text{{Ag}}(s)" "\n"
+        rf"2.\; \text{{Anode (silver bar): }} \text{{Ag}}(s) \to \text{{Ag}}^+(aq) + e^-" "\n"
+        rf"3.\; \text{{The concentration }} [\text{{Ag}}^+] \mathbf{{\text{{remains constant}}}}, \text{{ because the rate of silver oxidation at the anode equals the rate of silver reduction and deposition at the cathode.}}" "\n"
         rf"4.\; \text{{Alternating current periodically reverses polarity (e.g. 50 times per second), meaning the teapot would alternately plate and unplate, preventing a permanent, coherent layer from depositing. A direct current (DC) source is essential.}}"
     )
 
@@ -885,10 +885,10 @@ def _b39_electroplating_nickel_onto_iron(r: random.Random) -> Dict[str, Any]:
     )
 
     ans_latex = (
-        rf"1.\; \text{{Cathode (bracket): }} \text{{Ni}}^{{2+}}(aq) + 2e^- \to \text{{Ni}}(s)\n"
-        rf"2.\; \text{{Anode (nickel plate): }} \text{{Ni}}(s) \to \text{{Ni}}^{{2+}}(aq) + 2e^-\n"
-        rf"3.\; n_{{\text{{Ni}}}} = \frac{{\Delta m}}{{M}} = \frac{{{_fmt_sa(mass_g)}}}{{58{{,}}69}} = {_fmt_sa(moles_ni, 4)}\text{{ mol}}\n"
-        rf"\quad \text{{Each mole of Ni requires 2 moles of electrons: }} n(e^-) = 2 \times n_{{\text{{Ni}}}} = {_fmt_sa(moles_e, 4)}\text{{ mol e}}^-\n"
+        rf"1.\; \text{{Cathode (bracket): }} \text{{Ni}}^{{2+}}(aq) + 2e^- \to \text{{Ni}}(s)" "\n"
+        rf"2.\; \text{{Anode (nickel plate): }} \text{{Ni}}(s) \to \text{{Ni}}^{{2+}}(aq) + 2e^-" "\n"
+        rf"3.\; n_{{\text{{Ni}}}} = \frac{{\Delta m}}{{M}} = \frac{{{_fmt_sa(mass_g)}}}{{58{{,}}69}} = {_fmt_sa(moles_ni, 4)}\text{{ mol}}" "\n"
+        rf"\quad \text{{Each mole of Ni requires 2 moles of electrons: }} n(e^-) = 2 \times n_{{\text{{Ni}}}} = {_fmt_sa(moles_e, 4)}\text{{ mol e}}^-" "\n"
         rf"\quad Q = n(e^-) \times F = ({_fmt_sa(moles_e, 4)})(96500) = {_fmt_sa(charge_c, 1)}\text{{ C}}"
     )
 
@@ -960,10 +960,10 @@ def _b40_quantitative_electroplating_faraday_law_mass_deposited(r: random.Random
     )
 
     ans_latex = (
-        rf"1.\; \text{{{metal}}}^{{{val}+}}(aq) + {val}e^- \to \text{{{metal}}}(s)\n"
-        rf"2.\; Q = I \Delta t = ({_fmt_sa(current_a)})\text{{ A}} \times ({time_min} \times 60\text{{ s}}) = {_fmt_sa(charge_c)}\text{{ C}}\n"
-        rf"3.\; n(e^-) = \frac{{Q}}{{F}} = \frac{{{_fmt_sa(charge_c)}}}{{96500}} = {_fmt_sa(moles_e, 4)}\text{{ mol e}}^-\n"
-        rf"4.\; n_{{\text{{{metal}}}}} = \frac{{n(e^-)}}{{{val}}} = \frac{{{_fmt_sa(moles_e, 4)}}}{{{val}}} = {_fmt_sa(moles_m, 4)}\text{{ mol}}\n"
+        rf"1.\; \text{{{metal}}}^{{{val}+}}(aq) + {val}e^- \to \text{{{metal}}}(s)" "\n"
+        rf"2.\; Q = I \Delta t = ({_fmt_sa(current_a)})\text{{ A}} \times ({time_min} \times 60\text{{ s}}) = {_fmt_sa(charge_c)}\text{{ C}}" "\n"
+        rf"3.\; n(e^-) = \frac{{Q}}{{F}} = \frac{{{_fmt_sa(charge_c)}}}{{96500}} = {_fmt_sa(moles_e, 4)}\text{{ mol e}}^-" "\n"
+        rf"4.\; n_{{\text{{{metal}}}}} = \frac{{n(e^-)}}{{{val}}} = \frac{{{_fmt_sa(moles_e, 4)}}}{{{val}}} = {_fmt_sa(moles_m, 4)}\text{{ mol}}" "\n"
         rf"\quad m_{{\text{{{metal}}}}} = n_{{\text{{{metal}}}}} \times M = ({_fmt_sa(moles_m, 4)})({_fmt_sa(molar_m)}) = {_fmt_sa(mass_g, 2)}\text{{ g}}"
     )
 
@@ -1021,11 +1021,11 @@ def _b41_electrorefining_of_copper_impure_blister_copper(r: random.Random) -> Di
     )
 
     ans_latex = (
-        rf"1.\; \text{{Electrorefining (electrolytic refining).}}\n"
-        rf"2.\; \text{{Anode: A thick slab of }} \mathbf{{\text{{impure blister copper}}}}.\n"
-        rf"3.\; \text{{Cathode: A thin sheet of }} \mathbf{{\text{{pure copper}}}}.\n"
-        rf"4.\; \text{{Electrolyte: Acidified copper(II) sulfate solution (}}\text{{CuSO}}_4(aq) + \text{{H}}_2\text{{SO}}_4(aq)\text{{).}}\n"
-        rf"5.\; \text{{Anode: }} \text{{Cu}}(s, \text{{impure}}) \to \text{{Cu}}^{{2+}}(aq) + 2e^-\n"
+        rf"1.\; \text{{Electrorefining (electrolytic refining).}}" "\n"
+        rf"2.\; \text{{Anode: A thick slab of }} \mathbf{{\text{{impure blister copper}}}}." "\n"
+        rf"3.\; \text{{Cathode: A thin sheet of }} \mathbf{{\text{{pure copper}}}}." "\n"
+        rf"4.\; \text{{Electrolyte: Acidified copper(II) sulfate solution (}}\text{{CuSO}}_4(aq) + \text{{H}}_2\text{{SO}}_4(aq)\text{{).}}" "\n"
+        rf"5.\; \text{{Anode: }} \text{{Cu}}(s, \text{{impure}}) \to \text{{Cu}}^{{2+}}(aq) + 2e^-" "\n"
         rf"\quad \text{{Cathode: }} \text{{Cu}}^{{2+}}(aq) + 2e^- \to \text{{Cu}}(s, \text{{pure}})"
     )
 
@@ -1089,9 +1089,9 @@ def _b42_anode_sludge_recovery_in_copper_electrorefining(r: random.Random) -> Di
     )
 
     ans_latex = (
-        rf"1.\; \text{{Zinc and iron have more negative reduction potentials (}}-0{{,}}76\text{{ V and }}-0{{,}}44\text{{ V) than copper (}}+0{{,}}34\text{{ V). They are more easily oxidized than copper, so they dissolve into the electrolyte as }} \text{{Zn}}^{{2+}} \text{{ and }} \text{{Fe}}^{{2+}} \text{{ ions.}}\n"
-        rf"2.\; \text{{Silver and gold have much more positive reduction potentials (}}+0{{,}}80\text{{ V and }}+1{{,}}50\text{{ V) than copper. Under the operating cell voltage (calibrated to oxidize copper), they cannot be oxidized, so as the copper dissolves away around them, they fall to the floor as unreacted metallic particles (anode sludge).}}\n"
-        rf"3.\; \text{{Copper ions have a much more positive reduction potential (}}+0{{,}}34\text{{ V) than }} \text{{Zn}}^{{2+}} \text{{ and }} \text{{Fe}}^{{2+}}\text{{. Therefore, }} \text{{Cu}}^{{2+}} \text{{ is far more readily reduced, so only pure copper deposits onto the cathode.}}\n"
+        rf"1.\; \text{{Zinc and iron have more negative reduction potentials (}}-0{{,}}76\text{{ V and }}-0{{,}}44\text{{ V) than copper (}}+0{{,}}34\text{{ V). They are more easily oxidized than copper, so they dissolve into the electrolyte as }} \text{{Zn}}^{{2+}} \text{{ and }} \text{{Fe}}^{{2+}} \text{{ ions.}}" "\n"
+        rf"2.\; \text{{Silver and gold have much more positive reduction potentials (}}+0{{,}}80\text{{ V and }}+1{{,}}50\text{{ V) than copper. Under the operating cell voltage (calibrated to oxidize copper), they cannot be oxidized, so as the copper dissolves away around them, they fall to the floor as unreacted metallic particles (anode sludge).}}" "\n"
+        rf"3.\; \text{{Copper ions have a much more positive reduction potential (}}+0{{,}}34\text{{ V) than }} \text{{Zn}}^{{2+}} \text{{ and }} \text{{Fe}}^{{2+}}\text{{. Therefore, }} \text{{Cu}}^{{2+}} \text{{ is far more readily reduced, so only pure copper deposits onto the cathode.}}" "\n"
         rf"4.\; \text{{The anode sludge contains valuable precious metals (silver, gold, platinum) that can be recovered and sold, often offsetting the electricity cost of the refining process.}}"
     )
 
@@ -1148,9 +1148,9 @@ def _b43_hall_heroult_aluminium_extraction_principles(r: random.Random) -> Dict[
     )
 
     ans_latex = (
-        rf"1.\; \text{{Pure alumina has a very high melting point (> 2000}}^\circ\text{{C). Dissolving alumina in molten cryolite lowers the operating temperature to approximately 950}}^\circ\text{{C, dramatically reducing energy costs and improving electrical conductivity.}}\n"
-        rf"2.\; \text{{Cathode: }} \text{{Al}}^{{3+}}(l) + 3e^- \to \text{{Al}}(l)\n"
-        rf"3.\; \text{{Anode: }} 2\text{{O}}^{{2-}}(l) \to \text{{O}}_2(g) + 4e^-\n"
+        rf"1.\; \text{{Pure alumina has a very high melting point (> 2000}}^\circ\text{{C). Dissolving alumina in molten cryolite lowers the operating temperature to approximately 950}}^\circ\text{{C, dramatically reducing energy costs and improving electrical conductivity.}}" "\n"
+        rf"2.\; \text{{Cathode: }} \text{{Al}}^{{3+}}(l) + 3e^- \to \text{{Al}}(l)" "\n"
+        rf"3.\; \text{{Anode: }} 2\text{{O}}^{{2-}}(l) \to \text{{O}}_2(g) + 4e^-" "\n"
         rf"4.\; \text{{Liquid state (}}\text{{Al}}(l)\text{{). Liquid aluminium is denser than the molten cryolite electrolyte, so it sinks to the bottom where it is periodically tapped off.}}"
     )
 
@@ -1206,9 +1206,9 @@ def _b44_carbon_anode_consumption_in_aluminium_smelting(r: random.Random) -> Dic
     )
 
     ans_latex = (
-        rf"1.\; \text{{At the high operating temperature (950}}^\circ\text{{C), the oxygen gas (}}\text{{O}}_2\text{{) produced at the anodes reacts with the hot carbon blocks to form carbon dioxide (}}\text{{CO}}_2\text{{) gas, steadily burning away the electrodes.}}\n"
-        rf"2.\; \text{{C}}(s) + \text{{O}}_2(g) \to \text{{CO}}_2(g) \quad \text{{(or }} 2\text{{Al}}_2\text{{O}}_3 + 3\text{{C}} \to 4\text{{Al}} + 3\text{{CO}}_2\text{{)}}\n"
-        rf"3.\; \text{{Emission of carbon dioxide (}}\text{{CO}}_2\text{{), a major greenhouse gas contributing to global warming and climate change.}}\n"
+        rf"1.\; \text{{At the high operating temperature (950}}^\circ\text{{C), the oxygen gas (}}\text{{O}}_2\text{{) produced at the anodes reacts with the hot carbon blocks to form carbon dioxide (}}\text{{CO}}_2\text{{) gas, steadily burning away the electrodes.}}" "\n"
+        rf"2.\; \text{{C}}(s) + \text{{O}}_2(g) \to \text{{CO}}_2(g) \quad \text{{(or }} 2\text{{Al}}_2\text{{O}}_3 + 3\text{{C}} \to 4\text{{Al}} + 3\text{{CO}}_2\text{{)}}" "\n"
+        rf"3.\; \text{{Emission of carbon dioxide (}}\text{{CO}}_2\text{{), a major greenhouse gas contributing to global warming and climate change.}}" "\n"
         rf"4.\; \text{{Aluminium has a high charge-to-mass ratio (3 moles of electrons per mole of Al), and continuous electrical heating is necessary to maintain the cryolite bath in its molten liquid state (massive current demand, often hundreds of thousands of amperes).}}"
     )
 
@@ -1264,9 +1264,9 @@ def _b45_membrane_cell_chloralkali_industry_overview(r: random.Random) -> Dict[s
     )
 
     ans_latex = (
-        rf"1.\; \text{{(i) Chlorine gas (}}\text{{Cl}}_2\text{{); (ii) Hydrogen gas (}}\text{{H}}_2\text{{); (iii) Sodium hydroxide (}}\text{{NaOH}}\text{{, caustic soda).}}\n"
-        rf"2.\; \text{{The cation-permeable membrane allows only positive sodium ions (}}\text{{Na}}^+\text{{) to cross into the cathode chamber while preventing chloride (}}\text{{Cl}}^-\text{{) and hydroxide (}}\text{{OH}}^-\text{{) ions from mixing.}}\n"
-        rf"3.\; \text{{Sodium ions (}}\mathbf{{\text{{Na}}^+}}\text{{).}}\n"
+        rf"1.\; \text{{(i) Chlorine gas (}}\text{{Cl}}_2\text{{); (ii) Hydrogen gas (}}\text{{H}}_2\text{{); (iii) Sodium hydroxide (}}\text{{NaOH}}\text{{, caustic soda).}}" "\n"
+        rf"2.\; \text{{The cation-permeable membrane allows only positive sodium ions (}}\text{{Na}}^+\text{{) to cross into the cathode chamber while preventing chloride (}}\text{{Cl}}^-\text{{) and hydroxide (}}\text{{OH}}^-\text{{) ions from mixing.}}" "\n"
+        rf"3.\; \text{{Sodium ions (}}\mathbf{{\text{{Na}}^+}}\text{{).}}" "\n"
         rf"4.\; \text{{If chlorine gas contacts hydroxide ions, they react chemically to form hypochlorite (bleach, }}\text{{ClO}}^-\text{{) and chloride ions (}}\text{{Cl}}_2 + 2\text{{OH}}^- \to \text{{ClO}}^- + \text{{Cl}}^- + \text{{H}}_2\text{{O}}\text{{), contaminating the sodium hydroxide product and reducing chlorine yield.}}"
     )
 
@@ -1323,9 +1323,9 @@ def _b46_chloralkali_membrane_cell_half_reactions(r: random.Random) -> Dict[str,
     )
 
     ans_latex = (
-        rf"1.\; \text{{Anode: }} 2\text{{Cl}}^-(aq) \to \text{{Cl}}_2(g) + 2e^-\n"
-        rf"2.\; \text{{Cathode: }} 2\text{{H}}_2\text{{O}}(l) + 2e^- \to \text{{H}}_2(g) + 2\text{{OH}}^-(aq)\n"
-        rf"3.\; \text{{Overall reaction: }} 2\text{{NaCl}}(aq) + 2\text{{H}}_2\text{{O}}(l) \to \text{{Cl}}_2(g) + \text{{H}}_2(g) + 2\text{{NaOH}}(aq)\n"
+        rf"1.\; \text{{Anode: }} 2\text{{Cl}}^-(aq) \to \text{{Cl}}_2(g) + 2e^-" "\n"
+        rf"2.\; \text{{Cathode: }} 2\text{{H}}_2\text{{O}}(l) + 2e^- \to \text{{H}}_2(g) + 2\text{{OH}}^-(aq)" "\n"
+        rf"3.\; \text{{Overall reaction: }} 2\text{{NaCl}}(aq) + 2\text{{H}}_2\text{{O}}(l) \to \text{{Cl}}_2(g) + \text{{H}}_2(g) + 2\text{{NaOH}}(aq)" "\n"
         rf"4.\; \text{{Titanium resists chemical attack by wet chlorine gas, has superior mechanical durability, and operates at lower electrical overpotential without degrading.}}"
     )
 
@@ -1421,9 +1421,9 @@ def _b47_electrochemical_cells_with_inline_svg_diagram(r: random.Random) -> Dict
     )
 
     ans_latex = (
-        rf"1.\; \text{{Electrode P is connected to the positive terminal: }} \mathbf{{\text{{Anode}}}};\quad \text{{Electrode Q is connected to the negative terminal: }} \mathbf{{\text{{Cathode}}}}.\n"
-        rf"2.\; \text{{Cathode (Q): }} \text{{Cu}}^{{2+}}(aq) + 2e^- \to \text{{Cu}}(s)\n"
-        rf"3.\; \text{{Chloride ions (}}\text{{Cl}}^-\text{{) lose electrons at the positive anode P to form chlorine gas (}}\text{{Cl}}_2\text{{), which evolves as gas bubbles.}}\n"
+        rf"1.\; \text{{Electrode P is connected to the positive terminal: }} \mathbf{{\text{{Anode}}}};\quad \text{{Electrode Q is connected to the negative terminal: }} \mathbf{{\text{{Cathode}}}}." "\n"
+        rf"2.\; \text{{Cathode (Q): }} \text{{Cu}}^{{2+}}(aq) + 2e^- \to \text{{Cu}}(s)" "\n"
+        rf"3.\; \text{{Chloride ions (}}\text{{Cl}}^-\text{{) lose electrons at the positive anode P to form chlorine gas (}}\text{{Cl}}_2\text{{), which evolves as gas bubbles.}}" "\n"
         rf"4.\; \text{{Positive copper ions (}}\text{{Cu}}^{{2+}}\text{{) migrate toward }} \mathbf{{\text{{Electrode Q}}}} \text{{ (the negative cathode) due to electrostatic attraction.}}"
     )
 
@@ -1493,9 +1493,9 @@ def _b48_galvanic_cell_powering_electrolytic_cell_composite_rider(r: random.Rand
     )
 
     ans_latex = (
-        rf"1.\; \text{{A galvanic cell generates a spontaneous direct current (DC) potential difference as it converts chemical energy to electrical energy. This DC voltage can be applied across the electrodes of an electrolytic cell to force non-spontaneous reactions.}}\n"
-        rf"2.\; E^\circ_{{\text{{galvanic}}}} > |E^\circ_{{\text{{electrolytic}}}}| \text{{ (the galvanic EMF must exceed the decomposition potential of the electrolytic cell).}}\n"
-        rf"3.\; \text{{{'Yes' if is_sufficient else 'No'}}}, \text{{ because }} E^\circ_{{\text{{galvanic}}}} = {_fmt_sa(e_galv)}\text{{ V}} {('>' if is_sufficient else '<')} 1{{,}}02\text{{ V}}.\n"
+        rf"1.\; \text{{A galvanic cell generates a spontaneous direct current (DC) potential difference as it converts chemical energy to electrical energy. This DC voltage can be applied across the electrodes of an electrolytic cell to force non-spontaneous reactions.}}" "\n"
+        rf"2.\; E^\circ_{{\text{{galvanic}}}} > |E^\circ_{{\text{{electrolytic}}}}| \text{{ (the galvanic EMF must exceed the decomposition potential of the electrolytic cell).}}" "\n"
+        rf"3.\; \text{{{'Yes' if is_sufficient else 'No'}}}, \text{{ because }} E^\circ_{{\text{{galvanic}}}} = {_fmt_sa(e_galv)}\text{{ V}} {('>' if is_sufficient else '<')} 1{{,}}02\text{{ V}}." "\n"
         rf"4.\; \text{{The negative terminal of the galvanic cell (the }} \mathbf{{{galv_anode}\text{{ anode}}}} \text{{) supplies electrons and must be connected to the cathode of the electrolytic cell.}}"
     )
 
@@ -1562,10 +1562,10 @@ def _b49_electrochemistry_capstone_synthesis_rider(r: random.Random) -> Dict[str
     )
 
     ans_latex = (
-        rf"1.\; \text{{Chemical energy is converted into electrical energy.}}\n"
-        rf"2.\; \text{{{anode_sym}}}(s) + \text{{{cath_sym}}}^{{2+}}(aq) \to \text{{{anode_sym}}}^{{2+}}(aq) + \text{{{cath_sym}}}(s)\n"
-        rf"3.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = {_fmt_sa(e0_c)} - ({_fmt_sa(e0_a)}) = {_fmt_sa(ecell)}\text{{ V}}\n"
-        rf"4.\; \text{{(a) A voltage strictly greater than the cell's standard EMF: }} V_{{\text{{applied}}}} > {_fmt_sa(ecell)}\text{{ V}}.\n"
+        rf"1.\; \text{{Chemical energy is converted into electrical energy.}}" "\n"
+        rf"2.\; \text{{{anode_sym}}}(s) + \text{{{cath_sym}}}^{{2+}}(aq) \to \text{{{anode_sym}}}^{{2+}}(aq) + \text{{{cath_sym}}}(s)" "\n"
+        rf"3.\; E^\circ_{{\text{{cell}}}} = E^\circ_{{\text{{cathode}}}} - E^\circ_{{\text{{anode}}}} = {_fmt_sa(e0_c)} - ({_fmt_sa(e0_a)}) = {_fmt_sa(ecell)}\text{{ V}}" "\n"
+        rf"4.\; \text{{(a) A voltage strictly greater than the cell's standard EMF: }} V_{{\text{{applied}}}} > {_fmt_sa(ecell)}\text{{ V}}." "\n"
         rf"\quad \text{{(b) In reverse mode, }} \text{{{anode_sym}}} \text{{ becomes the cathode (site of reduction): }} \text{{{anode_sym}}}^{{2+}}(aq) + 2e^- \to \text{{{anode_sym}}}(s)."
     )
 
@@ -1625,8 +1625,8 @@ def _b50_electrochemistry_diagnostic_autopsy(r: random.Random) -> Dict[str, Any]
     )
 
     ans_latex = (
-        rf"1.\; \textbf{{Correction for Error A:}} \text{{Oxidation (loss of electrons) }} \mathbf{{\text{{always}}}} \text{{ occurs at the anode (An Ox). In a galvanic cell, oxidation releases electrons at the anode, giving the electrode a negative charge (it acts as the electron source). Negative polarity does not mean reduction.}}\n\n"
-        rf"2.\; \textbf{{Correction for Error B:}} \text{{Electrons cannot exist or travel freely through aqueous solutions or salt bridges. Charge in electrolyte solutions and the salt bridge is conducted exclusively by the movement of mobile ions (anions and cations).}}\n\n"
+        rf"1.\; \textbf{{Correction for Error A:}} \text{{Oxidation (loss of electrons) }} \mathbf{{\text{{always}}}} \text{{ occurs at the anode (An Ox). In a galvanic cell, oxidation releases electrons at the anode, giving the electrode a negative charge (it acts as the electron source). Negative polarity does not mean reduction.}}\n" "\n"
+        rf"2.\; \textbf{{Correction for Error B:}} \text{{Electrons cannot exist or travel freely through aqueous solutions or salt bridges. Charge in electrolyte solutions and the salt bridge is conducted exclusively by the movement of mobile ions (anions and cations).}}\n" "\n"
         rf"3.\; \textbf{{Correction for Error C:}} \text{{Standard reduction potential (}}E^\circ\text{{) is an }} \mathbf{{\text{{intensive property}}}} \text{{ (measured in volts = Joules per coulomb of charge). It represents the intrinsic electrical potential difference, not the total energy. It does not depend on the quantity of material or the stoichiometric balancing coefficients.}}"
     )
 

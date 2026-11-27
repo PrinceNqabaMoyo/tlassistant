@@ -51,7 +51,7 @@ def draw_right_triangle_svg(
     lbl_ac = side_labels.get("AC", side_labels.get("b", side_labels.get("hyp", "")))
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" class="pythagoras-triangle-svg">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" class="pythagoras-triangle-svg">',
         seed_tag,
         '  <defs>',
         '    <filter id="pyth-shadow" x="-5%" y="-5%" width="115%" height="115%">',
@@ -114,7 +114,7 @@ def draw_pythagorean_squares_svg(
     sq_path = f"M {bx},{by - sq_size} L {bx + sq_size},{by - sq_size} L {bx + sq_size},{by}"
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" class="pythagoras-squares-svg">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" class="pythagoras-squares-svg">',
         seed_tag,
         f'  <rect width="{width}" height="{height}" fill="#f8fafc" rx="8" />',
         # Square on AB (left)
@@ -159,7 +159,7 @@ def draw_ladder_wall_svg(
     lbl_ladder = f"{ladder_len:g} m" if (ladder_len and unknown != "ladder") else "L = ?"
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" class="pythagoras-ladder-svg">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" class="pythagoras-ladder-svg">',
         seed_tag,
         f'  <rect width="{width}" height="{height}" fill="#f8fafc" rx="8" />',
         # Ground line (extended)
@@ -201,7 +201,7 @@ def draw_composite_right_triangles_svg(
     dy = 70
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" class="pythagoras-composite-svg">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" class="pythagoras-composite-svg">',
         seed_tag,
         f'  <rect width="{width}" height="{height}" fill="#f8fafc" rx="8" />',
         # Triangle 1 (ABC)

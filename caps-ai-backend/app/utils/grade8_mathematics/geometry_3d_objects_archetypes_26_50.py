@@ -148,9 +148,9 @@ def arch_26_eulers_formula_find_vertices_given_faces_and_edges(rng: random.Rando
         "subskill": "26_eulers_formula_find_vertices_given_faces_and_edges",
         "learning_objective_id": "math_g8_3d_find_v",
         "hints": {
-            "tier_1": "V = E - F + 2.",
-            "tier_2": f"V = {e} - {f} + 2.",
-            "tier_3": f"V = {v}.",
+            "tier_1": 'Focus on the core quantities and terms linked to eulers formula find vertices given faces and edges within Geometry 3D Objects.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for eulers formula find vertices given faces and edges and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for eulers formula find vertices given faces and edges, checking units, signs, and Geometry 3D Objects conventions.',
         },
         "misconception_tags": ["subtracting_e_instead_of_f_when_rearranging"],
     }
@@ -197,9 +197,9 @@ def arch_27_eulers_formula_find_edges_given_faces_and_vertices(rng: random.Rando
         "subskill": "27_eulers_formula_find_edges_given_faces_and_vertices",
         "learning_objective_id": "math_g8_3d_find_e",
         "hints": {
-            "tier_1": "E = F + V - 2.",
-            "tier_2": f"E = {f} + {v} - 2.",
-            "tier_3": f"E = {e}.",
+            "tier_1": 'Focus on the core quantities and terms linked to eulers formula find edges given faces and vertices within Geometry 3D Objects.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for eulers formula find edges given faces and vertices and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for eulers formula find edges given faces and vertices, checking units, signs, and Geometry 3D Objects conventions.',
         },
         "misconception_tags": ["adding_2_instead_of_subtracting_2_for_edges"],
     }
@@ -778,8 +778,8 @@ def arch_41_valid_cube_net_latin_cross_svg(rng: random.Random) -> Dict[str, Any]
         "learning_objective_id": "math_g8_3d_net_latin",
         "hints": {
             "tier_1": "A cube has 6 identical square faces.",
-            "tier_2": f"Area = 6 * ({side}²).",
-            "tier_3": f"{area} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for valid cube net latin cross svg and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for valid cube net latin cross svg, checking units, signs, and Geometry 3D Objects conventions.',
         },
         "misconception_tags": ["multiplying_by_4_instead_of_6_for_cube_surface_area"],
         "diagram_spec": {
@@ -826,7 +826,7 @@ def arch_42_valid_cube_net_t_cross_pattern_svg(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "There are 11 mathematically distinct nets for a cube.",
             "tier_2": f"Perimeter of 1 square face is 4 * {side}.",
-            "tier_3": f"11; {p_face} cm.",
+            "tier_3": 'Execute the full calculation or structured reasoning for valid cube net t cross pattern svg, checking units, signs, and Geometry 3D Objects conventions.',
         },
         "misconception_tags": ["thinking_only_one_or_two_cube_nets_exist"],
         "diagram_spec": {
@@ -1173,8 +1173,8 @@ def arch_50_3d_spatial_reasoning_packaging_box_construction(rng: random.Random) 
         "learning_objective_id": "math_g8_3d_box_pkg",
         "hints": {
             "tier_1": "Surface area = 2(lw + lh + wh).",
-            "tier_2": f"2({l_val * w_val} + {l_val * h_val} + {w_val * h_val}).",
-            "tier_3": f"{area} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for 3d spatial reasoning packaging box construction and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for 3d spatial reasoning packaging box construction, checking units, signs, and Geometry 3D Objects conventions.',
         },
         "misconception_tags": ["forgetting_to_multiply_by_2_for_each_pair_of_faces"],
     }

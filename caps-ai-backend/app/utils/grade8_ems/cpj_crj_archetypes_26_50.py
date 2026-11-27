@@ -166,7 +166,7 @@ def build_26_cpj_two_transaction_starter_journal(rng: random.Random) -> Dict[str
         hints={
             "tier_1": "Use Payee 'Cash' for wages, supplier name for stationery, and sum each money column at the bottom.",
             "tier_2": "Leave Sundry columns blank because both payments have dedicated columns.",
-            "tier_3": f"Bank Total = {_fmt_r(tot)}, Wages = {_fmt_r(w_amt)}, Stationery = {_fmt_r(s_amt)}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["cpj_totals_imbalance", "wages_written_as_payee"],
     )
@@ -205,7 +205,7 @@ def build_27_cpj_three_transaction_wages_equipment_drawings(rng: random.Random) 
         hints={
             "tier_1": "Equipment and Drawings lack dedicated columns here, so both enter Sundry Accounts.",
             "tier_2": "Wages uses Payee 'Cash' and enters the Wages column.",
-            "tier_3": f"Bank = {_fmt_r(tot_b)}, Wages = {_fmt_r(w_amt)}, Sundry = {_fmt_r(tot_sun)}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["drawings_classified_as_wages", "cpj_totals_imbalance"],
     )
@@ -248,8 +248,8 @@ def build_28_cpj_four_transaction_with_split_cheque(rng: random.Random) -> Dict[
         ),
         hints={
             "tier_1": "Pay attention to Row 3 (one EFT split across Stationery and Sundry Equipment) and Row 4 (Bank charges on BS).",
-            "tier_2": f"EFT2 Bank = {_fmt_r(split_tot)}; Rent is 'Rent expense'; BS charges are 'Bank charges'.",
-            "tier_3": f"Totals: Bank = {_fmt_r(tot_b)}, Wages = {_fmt_r(w_amt)}, Stationery = {_fmt_r(s_part)}, Sundry = {_fmt_r(tot_sun)}.",
+            "tier_2": f"Evaluate EFT2 Bank carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["split_cheque_duplicated_in_bank", "bank_charges_missing_or_in_crj"],
     )
@@ -295,7 +295,7 @@ def build_29_cpj_five_transaction_comprehensive_journal(rng: random.Random) -> D
         hints={
             "tier_1": "Sort Wages and Stationery into their own columns, and group Equipment, utilities, and Drawings into Sundry.",
             "tier_2": "Remember Payee 'Cash' on Day 03 and 'Drawings' on Day 26.",
-            "tier_3": f"Bank Total = {_fmt_r(tot_b)}, Wages = {_fmt_r(w1)}, Stationery = {_fmt_r(st)}, Sundry = {_fmt_r(tot_sun)}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["comprehensive_cpj_errors", "cpj_totals_imbalance"],
     )
@@ -330,7 +330,7 @@ def build_30_cpj_cheque_counterfoil_to_journal_transcription(rng: random.Random)
         hints={
             "tier_1": "Read Cheque No, Day, To (Payee), Reason, and Amount from the stub.",
             "tier_2": "Stationery has its own dedicated analysis column.",
-            "tier_3": f"Doc={c_no}, Day={day}, Payee={ctx['supplier']}, Bank={amt_s}, Stationery={amt_s}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["cpj_transcription_error"],
         diagram_spec={"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
@@ -371,7 +371,7 @@ def build_31_cpj_cross_checking_horizontal_balancing_rule(rng: random.Random) ->
         hints={
             "tier_1": "In a balanced CPJ, Total Bank equals the sum of all analysis and Sundry totals.",
             "tier_2": "Use Total Bank = Wages + Stationery + Sundry Accounts.",
-            "tier_3": worked,
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Applies CPJ horizontal balancing identity", "marks": 1, "editable": True},
@@ -411,8 +411,8 @@ def build_32_cpj_missing_sundry_or_wages_entry_deduction(rng: random.Random) -> 
         worked_solution=worked,
         hints={
             "tier_1": "Find Total Sundry first by subtracting Wages and Stationery from Total Bank.",
-            "tier_2": f"Total Sundry = {_fmt_r(rent + miss_equip)}.",
-            "tier_3": f"Subtract Rent ({_fmt_r(rent)}) to get {ans}.",
+            "tier_2": f"Evaluate Total Sundry carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Finds Total Sundry = {_fmt_r(rent + miss_equip)}", "marks": 1, "editable": True},
@@ -445,7 +445,7 @@ def build_33_cpj_spot_error_split_cheque_entered_twice_in_bank(rng: random.Rando
         hints={
             "tier_1": "Check how many entries the bank statement will show for a single cheque.",
             "tier_2": "One cheque = one row and one combined Bank amount.",
-            "tier_3": f"Combine into one row showing {_fmt_r(a1 + a2)} in Bank.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["split_cheque_duplicated_in_bank"],
     )
@@ -472,7 +472,7 @@ def build_34_cpj_spot_error_drawings_recorded_as_wages(rng: random.Random) -> Di
         hints={
             "tier_1": "How much personal spending accidentally entered the Wages expense column?",
             "tier_2": "Every Rand of private Drawings placed in Wages inflates Wages by that exact amount.",
-            "tier_3": f"Wages is overstated by {_fmt_r(amt)}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"States {_fmt_r(amt)} overstatement in Wages", "marks": 2, "editable": True},
@@ -496,7 +496,7 @@ def build_35_cpj_accounting_equation_expense_payment(rng: random.Random) -> Dict
         hints={
             "tier_1": "Paying cash reduces Bank (Asset), and operating expenses reduce Owner's Equity.",
             "tier_2": "Liabilities remain unchanged (0).",
-            "tier_3": f"Assets: -{amt}, Owner's Equity: -{amt}, Liabilities: 0.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["expense_increases_equity_error"],
     )
@@ -538,7 +538,7 @@ def build_37_cpj_accounting_equation_owner_drawings(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Cash leaves Bank (Asset -), and the owner's stake in the business shrinks (Owner's Equity -).",
             "tier_2": "Liabilities stay 0.",
-            "tier_3": f"Assets: -{amt}, Owner's Equity: -{amt}, Liabilities: 0.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["drawings_effects_misunderstood"],
     )
@@ -558,7 +558,7 @@ def build_38_cpj_accounting_equation_loan_repayment(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Repaying a bank loan reduces cash in the bank and shrinks what the business owes.",
             "tier_2": "Loan repayment is NOT an expense — Owner's Equity stays 0.",
-            "tier_3": f"Assets: -{amt}, Owner's Equity: 0, Liabilities: -{amt}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["loan_repayment_classified_as_expense"],
     )
@@ -770,7 +770,7 @@ def build_42_combined_crj_cpj_zippy_traders_worked_audit(rng: random.Random) -> 
         hints={
             "tier_1": "Day 29 sums Services + Rent into one deposit; Capital + Rent make up Sundry.",
             "tier_2": "Verify that Current Income Total + Sundry Total equals Total Bank.",
-            "tier_3": f"Day 29 Bank = {_fmt_r(day_same_bank)}; Bank = {_fmt_r(tot_bank)}; CI = {_fmt_r(tot_ci)}; Sundry = {_fmt_r(tot_sun)}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=mps,
         misconception_tags=["crj_totals_imbalance"],
@@ -802,7 +802,7 @@ def build_43_combined_crj_cpj_bank_column_effect_classification(rng: random.Rand
         hints={
             "tier_1": "Apply DEAD CLIC to Bank (an Asset account).",
             "tier_2": "CRJ brings money in (+ Debit); CPJ sends money out (- Credit).",
-            "tier_3": f"Debit Bank {_fmt_r(crj_tot)}; Credit Bank {_fmt_r(cpj_tot)}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["cpj_bank_debited_instead_of_credited"],
     )
@@ -838,7 +838,7 @@ def build_44_combined_crj_cpj_net_cash_flow_surplus_or_deficit(rng: random.Rando
         hints={
             "tier_1": "Compare total cash inflows (CRJ) against total cash outflows (CPJ).",
             "tier_2": "If CRJ > CPJ, the business achieved a cash surplus; if CPJ > CRJ, a cash shortfall.",
-            "tier_3": f"Compute |{_fmt_r(crj_tot)} - {_fmt_r(cpj_tot)}| and state '{kind}'.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Finds difference {_fmt_r(diff)}", "marks": 2, "editable": True},
@@ -873,8 +873,8 @@ def build_45_combined_crj_cpj_closing_bank_balance(rng: random.Random) -> Dict[s
         ),
         hints={
             "tier_1": "Start with the opening Bank balance, add cash inflows (CRJ), and subtract cash outflows (CPJ).",
-            "tier_2": f"First add {_fmt_r(open_b)} + {_fmt_r(crj_tot)} = {_fmt_r(open_b + crj_tot)}.",
-            "tier_3": f"Subtract CPJ ({_fmt_r(cpj_tot)}) -> {ans}.",
+            "tier_2": f"Evaluate First add {_fmt_r(open_b)} + {_fmt_r(crj_tot)} carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total cash available = {_fmt_r(open_b + crj_tot)}", "marks": 1, "editable": True},
@@ -909,8 +909,8 @@ def build_46_combined_opening_bank_plus_crj_minus_cpj(rng: random.Random) -> Dic
         ),
         hints={
             "tier_1": "In a T-account, add the larger (Debit) side and subtract the Credit total to find Balance c/d.",
-            "tier_2": f"Debit side total = {_fmt_r(open_b + crj_tot)}.",
-            "tier_3": f"{_fmt_r(open_b + crj_tot)} - {_fmt_r(cpj_tot)} = {ans}.",
+            "tier_2": f"Evaluate Debit side total carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Debit total = {_fmt_r(open_b + crj_tot)}", "marks": 1, "editable": True},
@@ -946,7 +946,7 @@ def build_47_combined_missing_cpj_total_from_bank_reconciliation(rng: random.Ran
         hints={
             "tier_1": "Compare how much total cash was available with how much remained at month-end.",
             "tier_2": "CPJ Payments = (Opening Bank + CRJ Receipts) - Closing Bank.",
-            "tier_3": f"{_fmt_r(open_b + crj_tot)} - {_fmt_r(close_b)} = {ans}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Cash available = {_fmt_r(open_b + crj_tot)}", "marks": 1, "editable": True},
@@ -980,8 +980,8 @@ def build_48_combined_bank_overdraft_warning_threshold(rng: random.Random) -> Di
         ),
         hints={
             "tier_1": "Add Opening Bank and CRJ Receipts first, then compare against CPJ Payments.",
-            "tier_2": f"Available cash = {_fmt_r(open_b + crj_tot)}, which is less than CPJ ({_fmt_r(cpj_tot)}).",
-            "tier_3": f"{_fmt_r(cpj_tot)} - {_fmt_r(open_b + crj_tot)} = {ans}.",
+            "tier_2": f"Evaluate Available cash carefully and verify the Rand amount.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Cash available = {_fmt_r(open_b + crj_tot)}", "marks": 1, "editable": True},
@@ -1044,7 +1044,7 @@ def build_49_combined_crj_cpj_dual_mini_journal_completion(rng: random.Random) -
         hints={
             "tier_1": "First add CRJ columns for Total Receipts, and CPJ columns for Total Payments.",
             "tier_2": "Total Cash Available = Opening Bank + Total CRJ Receipts.",
-            "tier_3": f"CRJ = {_fmt_r(crj_tot)}, Avail = {_fmt_r(avail)}, CPJ = {_fmt_r(cpj_tot)}, Closing = {_fmt_r(close_b)}.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         marking_points=mps,
         misconception_tags=["cash_control_summary_error"],
@@ -1084,7 +1084,7 @@ def build_50_combined_crj_cpj_full_accounting_equation_synthesis(rng: random.Ran
         hints={
             "tier_1": "Equipment bought for cash swaps one Asset for another (overall 0); Wages decrease both Assets and Equity.",
             "tier_2": "Sum each column vertically: Capital + Services - Wages.",
-            "tier_3": f"Combined Assets = +{_fmt_r(net_a)}, Combined Equity = +{_fmt_r(net_oe)}, Liabilities = 0.",
+            "tier_3": "Classify cash receipts into the Cash Receipts Journal (CRJ) and cash payments into the Cash Payments Journal (CPJ).",
         },
         misconception_tags=["equipment_treated_as_expense", "equation_imbalance"],
     )

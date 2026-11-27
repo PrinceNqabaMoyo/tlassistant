@@ -91,3 +91,32 @@ def generate(
         questions.append(_normalize_res(q))
 
     return questions
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['01_plant_cell_wall_cellulose_identification', '02_plant_cell_membrane_permeability_identification', '03_plant_cell_chloroplast_photosynthesis_identification', '04_plant_cell_large_central_vacuole_identification', '05_plant_cell_nucleus_genetic_control_identification', '06_plant_cell_mitochondrion_cellular_respiration_identification', '07_animal_cell_plasma_membrane_boundary_identification', '08_animal_cell_nucleus_chromatin_identification', '09_animal_cell_mitochondria_atp_synthesis_identification', '10_animal_cell_endoplasmic_reticulum_transport_identification', '11_animal_cell_golgi_apparatus_secretion_identification', '12_animal_cell_lysosome_hydrolytic_digestion_identification', '13_cell_theory_postulates_and_microscopic_nature_of_life', '14_robert_hooke_and_discovery_of_cork_cells_in_1665', '38_specialized_cells_differentiation_and_division_of_labour', '39_root_hair_cells_elongated_surface_area_water_absorption', '40_palisade_mesophyll_cells_chloroplast_density_photosynthesis', '41_guard_cells_stomata_regulation_transpiration_and_gas_exchange', '42_red_blood_cells_biconcave_anucleate_hemoglobin_adaptation', '44_muscle_cells_fibres_contractile_proteins_and_movement', '47_egg_cells_ovum_nutrient_yolk_and_protective_coat_adaptations'])
+_AUTO1_DOMAIN = 'Natural Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)

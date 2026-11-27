@@ -51,9 +51,13 @@ def arch_26_volume_of_cube_integer_edge(r: random.Random) -> Dict[str, Any]:
             {"step": "Formula: V = s³", "marks": 1},
             {"step": f"Answer: {vol}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: V = s³", "marks": 1},
+            {"step": f"Answer: {vol}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Volume of a cube is the edge length cubed: $V = s^3$.",
-            f"Calculate ${s} \\times {s} \\times {s} = {vol}$.",
+            'Recall the governing rule, relationship, or classification for volume of cube integer edge and write out the setup step.',
         ],
         "misconception_tags": ["cube_volume_multiplied_by_six_instead_of_cubing"],
     }
@@ -88,6 +92,10 @@ def arch_27_volume_of_cube_decimal_edge(r: random.Random) -> Dict[str, Any]:
             {"step": "Formula: V = s³", "marks": 1},
             {"step": f"Answer: {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: V = s³", "marks": 1},
+            {"step": f"Answer: {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Cube the side length: $({_fmt(s, 1)})^3 = {_fmt(vol, 2)}$.",
         ],
@@ -125,6 +133,10 @@ def arch_28_find_cube_edge_given_volume(r: random.Random) -> Dict[str, Any]:
             {"step": f"Cube root of volume: cbrt({vol})", "marks": 1},
             {"step": f"Answer: {s}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Cube root of volume: cbrt({vol})", "marks": 1},
+            {"step": f"Answer: {s}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "To find the side of a cube from its volume, take the cube root ($\\sqrt[3]{V}$).",
             f"$\\sqrt[3]{{{vol}}} = {s}\\text{{ cm}}$.",
@@ -165,9 +177,13 @@ def arch_29_volume_of_rectangular_prism_integer_dims(r: random.Random) -> Dict[s
             {"step": "Formula: V = l × b × h", "marks": 1},
             {"step": f"Answer: {vol}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: V = l × b × h", "marks": 1},
+            {"step": f"Answer: {vol}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Multiply length by breadth by height.",
-            f"${l} \\times {b} \\times {h} = {vol}\\text{{ {unit}}}^3$.",
+            'Recall the governing rule, relationship, or classification for volume of rectangular prism integer dims and write out the setup step.',
         ],
         "misconception_tags": ["prism_volume_formula_error"],
     }
@@ -206,9 +222,13 @@ def arch_30_volume_of_rectangular_prism_decimal_dims(r: random.Random) -> Dict[s
             {"step": "Formula: V = l × b × h", "marks": 1},
             {"step": f"Answer: {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: V = l × b × h", "marks": 1},
+            {"step": f"Answer: {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Multiply the three dimensions: ${_fmt(l, 1)} \\times {_fmt(b, 1)} \\times {_fmt(h, 1)}$.",
-            f"The volume is {_fmt(vol, 2)} m³.",
+            'Recall the governing rule, relationship, or classification for volume of rectangular prism decimal dims and write out the setup step.',
         ],
         "misconception_tags": ["decimal_multiplication_error"],
     }
@@ -246,6 +266,10 @@ def arch_31_find_rectangular_prism_missing_dimension_given_volume(r: random.Rand
             {"step": f"Base area: {l} × {b} = {l*b}", "marks": 1},
             {"step": f"Height: {vol} / {l*b} = {h}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Base area: {l} × {b} = {l*b}", "marks": 1},
+            {"step": f"Height: {vol} / {l*b} = {h}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Divide volume by the base area ($l \\times b = {l*b}$).",
             f"${vol} \\div {l*b} = {h}\\text{{ cm}}$.",
@@ -289,6 +313,10 @@ def arch_32_volume_of_right_triangular_prism(r: random.Random) -> Dict[str, Any]
             {"step": f"Base area: 1/2 × {a} × {b} = {int(base_area)}", "marks": 1},
             {"step": f"Volume: {int(base_area)} × {l_prism} = {vol}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Base area: 1/2 × {a} × {b} = {int(base_area)}", "marks": 1},
+            {"step": f"Volume: {int(base_area)} × {l_prism} = {vol}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Formula for triangular prism: $V = \\text{Area of triangular base} \\times \\text{Length}$.",
             f"Triangular base area: $\\frac{{1}}{{2}} \\times {a} \\times {b} = {int(base_area)}$.",
@@ -332,9 +360,13 @@ def arch_33_volume_of_isosceles_triangular_prism(r: random.Random) -> Dict[str, 
             {"step": f"Base area: {int(base_area)}", "marks": 1},
             {"step": f"Volume: {vol}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Base area: {int(base_area)}", "marks": 1},
+            {"step": f"Volume: {vol}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Triangular base area: $\\frac{{1}}{{2}} \\times {b} \\times {h_tri} = {int(base_area)}$.",
-            f"Multiply by length: ${int(base_area)} \\times {l_prism} = {vol}\\text{{ cm}}^3$.",
+            'Recall the governing rule, relationship, or classification for volume of isosceles triangular prism and write out the setup step.',
         ],
         "misconception_tags": ["triangular_prism_volume_error"],
     }
@@ -374,9 +406,13 @@ def arch_34_find_triangular_prism_length_given_volume_and_base_area(r: random.Ra
             {"step": f"Base area: 1/2 × 8 × 6 = {base_area}", "marks": 1},
             {"step": f"Length: {vol} / {base_area} = {l_prism}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Base area: 1/2 × 8 × 6 = {base_area}", "marks": 1},
+            {"step": f"Length: {vol} / {base_area} = {l_prism}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Find the base area: $\\frac{{1}}{{2}} \\times 8 \\times 6 = {base_area}$.",
-            f"Divide volume by base area: ${vol} \\div {base_area} = {l_prism}\\text{{ cm}}$.",
+            'Recall the governing rule, relationship, or classification for find triangular prism length given volume and base area and write out the setup step.',
         ],
         "misconception_tags": ["triangular_prism_length_rearrangement_error"],
     }
@@ -415,6 +451,11 @@ def arch_35_volume_of_cylinder_given_radius_and_height(r: random.Random) -> Dict
             {"step": f"Substitution: π({radius})²({h})", "marks": 1},
             {"step": f"Answer: {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: V = πr²h", "marks": 1},
+            {"step": f"Substitution: π({radius})²({h})", "marks": 1},
+            {"step": f"Answer: {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Formula for cylinder volume: $V = \\pi r^2 h$.",
             f"Base area: $\\pi \\times {radius}^2 = {radius**2}\\pi$.",
@@ -460,6 +501,11 @@ def arch_36_volume_of_cylinder_given_diameter_and_height(r: random.Random) -> Di
             {"step": "Formula: V = πr²h", "marks": 1},
             {"step": f"Answer: {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Radius: r = {diam}/2 = {int(radius)}", "marks": 1},
+            {"step": "Formula: V = πr²h", "marks": 1},
+            {"step": f"Answer: {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Halve diameter first: $r = {diam} \\div 2 = {int(radius)}$.",
             f"Use $V = \\pi r^2 h = \\pi \\times {int(radius)}^2 \\times {h}$.",
@@ -499,9 +545,13 @@ def arch_37_find_cylinder_height_given_volume_and_radius(r: random.Random) -> Di
             {"step": f"Base area: π × {radius}² = {radius**2}π", "marks": 1},
             {"step": f"Height: {vol} / ({radius**2}π) = {h}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Base area: π × {radius}² = {radius**2}π", "marks": 1},
+            {"step": f"Height: {vol} / ({radius**2}π) = {h}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Base area = $\\pi \\times {radius}^2 = {radius**2}\\pi \\approx {_fmt(math.pi * radius**2, 2)}$.",
-            f"Divide volume by base area: ${vol} \\div {_fmt(math.pi * radius**2, 2)} \\approx {h}$.",
+            'Recall the governing rule, relationship, or classification for find cylinder height given volume and radius and write out the setup step.',
         ],
         "misconception_tags": ["cylinder_height_rearrangement_error"],
     }
@@ -539,6 +589,10 @@ def arch_38_find_cylinder_radius_given_volume_and_height(r: random.Random) -> Di
             {"step": f"Divide volume by πh: {vol} / ({h}π) = {radius**2}", "marks": 1},
             {"step": f"Take square root: sqrt({radius**2}) = {radius}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Divide volume by πh: {vol} / ({h}π) = {radius**2}", "marks": 1},
+            {"step": f"Take square root: sqrt({radius**2}) = {radius}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Divide volume by $(\\pi \\times {h})$ to find $r^2$.",
             f"Take the square root of $r^2$ to find $r = {radius}\\text{{ cm}}$.",
@@ -575,6 +629,10 @@ def arch_39_capacity_conversion_cm3_to_millilitres(r: random.Random) -> Dict[str
             {"step": "State 1 cm³ = 1 ml", "marks": 1},
             {"step": f"Answer: {ml} ml", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State 1 cm³ = 1 ml", "marks": 1},
+            {"step": f"Answer: {ml} ml", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Remember the fundamental conversion: $1\\text{ cm}^3 = 1\\text{ ml}$.",
             f"So ${cm3}\\text{{ cm}}^3 = {ml}\\text{{ ml}}$.",
@@ -610,6 +668,10 @@ def arch_40_capacity_conversion_cm3_to_litres(r: random.Random) -> Dict[str, Any
             {"step": f"Divide by 1000: {cm3} / 1000", "marks": 1},
             {"step": f"Answer: {ans_str} L", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Divide by 1000: {cm3} / 1000", "marks": 1},
+            {"step": f"Answer: {ans_str} L", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "$1\\text{ litre} = 1\\,000\\text{ cm}^3$.",
             f"Divide by 1000: ${cm3} \\div 1\\,000 = {_fmt(litres, 1)}\\text{{ L}}$.",
@@ -645,9 +707,13 @@ def arch_41_capacity_conversion_m3_to_kilolitres(r: random.Random) -> Dict[str, 
             {"step": "State 1 m³ = 1000 L", "marks": 1},
             {"step": f"Multiply by 1000: {m3} × 1000 = {litres}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State 1 m³ = 1000 L", "marks": 1},
+            {"step": f"Multiply by 1000: {m3} × 1000 = {litres}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Remember: $1\\text{ cubic metre} = 1\\,000\\text{ litres}$.",
-            f"Multiply by 1000: ${m3} \\times 1\\,000 = {litres}\\text{{ L}}$.",
+            'Recall the governing rule, relationship, or classification for capacity conversion m3 to kilolitres and write out the setup step.',
         ],
         "misconception_tags": ["m3_to_litres_conversion_confusion"],
     }
@@ -680,6 +746,10 @@ def arch_42_capacity_conversion_litres_to_m3(r: random.Random) -> Dict[str, Any]
             {"step": f"Divide by 1000: {litres} / 1000", "marks": 1},
             {"step": f"Answer: {ans_str} m³", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Divide by 1000: {litres} / 1000", "marks": 1},
+            {"step": f"Answer: {ans_str} m³", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "To convert litres to cubic metres, divide by 1000.",
             f"${litres} \\div 1\\,000 = {_fmt(m3, 1)}\\text{{ m}}^3$.",
@@ -725,6 +795,10 @@ def arch_43_liquid_volume_in_partially_filled_rectangular_tank(r: random.Random)
             {"step": f"Water volume in m³: {l} × {b} × {h_water} = {vol_m3}", "marks": 1},
             {"step": f"Convert to litres: {vol_m3} × 1000 = {litres}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Water volume in m³: {l} × {b} × {h_water} = {vol_m3}", "marks": 1},
+            {"step": f"Convert to litres: {vol_m3} × 1000 = {litres}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Use the depth of the water (not the total height of the tank) to calculate water volume.",
             f"Volume in $\\text{{m}}^3$: ${l} \\times {b} \\times {_fmt(h_water, 1)} = {_fmt(vol_m3, 1)}\\text{{ m}}^3$.",
@@ -768,9 +842,14 @@ def arch_44_liquid_volume_in_partially_filled_cylindrical_jojo_tank(r: random.Ra
             {"step": "Multiply by 1000 for litres", "marks": 1},
             {"step": f"Answer: {litres} L", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Formula: V = πr²h (in m³)", "marks": 1},
+            {"step": "Multiply by 1000 for litres", "marks": 1},
+            {"step": f"Answer: {litres} L", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Volume in $\\text{{m}}^3$: $\\pi \\times 1^2 \\times {_fmt(depth, 1)} \\approx {_fmt(vol_m3, 3)}\\text{{ m}}^3$.",
-            f"Multiply by 1000 to convert to litres: ${litres}\\text{{ L}}$.",
+            'Recall the governing rule, relationship, or classification for liquid volume in partially filled cylindrical jojo tank and write out the setup step.',
         ],
         "misconception_tags": ["jojo_tank_capacity_conversion_error"],
     }
@@ -804,9 +883,13 @@ def arch_45_rate_of_flow_time_to_fill_rectangular_or_cylindrical_tank(r: random.
             {"step": f"Divide total litres by flow rate: {total_litres} / {flow_rate}", "marks": 1},
             {"step": f"Answer: {time_min} minutes", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Divide total litres by flow rate: {total_litres} / {flow_rate}", "marks": 1},
+            {"step": f"Answer: {time_min} minutes", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Time = Total Volume ÷ Rate of Flow.",
-            f"${total_litres} \\div {flow_rate} = {time_min}\\text{{ minutes}}$.",
+            'Recall the governing rule, relationship, or classification for rate of flow time to fill rectangular or cylindrical tank and write out the setup step.',
         ],
         "misconception_tags": ["rate_of_flow_inversion_error"],
     }
@@ -842,9 +925,13 @@ def arch_46_volume_scaling_effect_doubling_all_dimensions(r: random.Random) -> D
             {"step": "State scaling factor for volume is k³ = 2³ = 8", "marks": 1},
             {"step": f"Calculate: 8 × {orig_v} = {new_v}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State scaling factor for volume is k³ = 2³ = 8", "marks": 1},
+            {"step": f"Calculate: 8 × {orig_v} = {new_v}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "When linear dimensions are doubled ($k = 2$), volume is multiplied by $2^3 = 8$.",
-            f"Multiply: $8 \\times {orig_v} = {new_v}\\text{{ cm}}^3$.",
+            'Recall the governing rule, relationship, or classification for volume scaling effect doubling all dimensions and write out the setup step.',
         ],
         "misconception_tags": ["scaled_volume_by_2_or_4_instead_of_8"],
     }
@@ -880,9 +967,13 @@ def arch_47_volume_scaling_effect_tripling_or_factor_k(r: random.Random) -> Dict
             {"step": f"Volume scale factor k³ = {k}³ = {k_cubed}", "marks": 1},
             {"step": f"Answer: {new_v}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Volume scale factor k³ = {k}³ = {k_cubed}", "marks": 1},
+            {"step": f"Answer: {new_v}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Cube the scale factor: ${k}^3 = {k_cubed}$.",
-            f"Multiply original volume by ${k_cubed}$: ${orig_v} \\times {k_cubed} = {new_v}\\text{{ cm}}^3$.",
+            'Recall the governing rule, relationship, or classification for volume scaling effect tripling or factor k and write out the setup step.',
         ],
         "misconception_tags": ["scaled_volume_by_k_squared_instead_of_cubed"],
     }
@@ -925,6 +1016,10 @@ def arch_48_volume_of_composite_l_shaped_prism(r: random.Random) -> Dict[str, An
             {"step": f"Cross-sectional area: 32 + 18 = {base_area}", "marks": 1},
             {"step": f"Volume: {base_area} × {length} = {vol}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Cross-sectional area: 32 + 18 = {base_area}", "marks": 1},
+            {"step": f"Volume: {base_area} × {length} = {vol}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Split the L-shaped face into two rectangles: $4 \\times 8 = 32$ and $6 \\times 3 = 18$.",
             f"Total base area: $32 + 18 = {base_area}\\text{{ cm}}^2$.",
@@ -971,6 +1066,10 @@ def arch_49_volume_of_hollow_cylindrical_pipe(r: random.Random) -> Dict[str, Any
             {"step": f"Area of annulus: π(R² - r²) = {diff_sq}π", "marks": 1},
             {"step": f"Volume: {diff_sq * length}π ≈ {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Area of annulus: π(R² - r²) = {diff_sq}π", "marks": 1},
+            {"step": f"Volume: {diff_sq * length}π ≈ {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Subtract the inner cylinder volume from the outer cylinder volume.",
             f"Formula: $V = \\pi (R^2 - r^2) \\times L = \\pi ({r_outer**2} - {r_inner**2}) \\times {length}$.",
@@ -1030,6 +1129,11 @@ def arch_50_compound_multi_stage_3d_mensuration_costing_and_capacity_synthesis(r
             {"step": f"Interior surface area (floor + 4 walls): {interior_sa} m²", "marks": 1},
             {"step": f"Total cost: {interior_sa} × R{cost_per_m2} = R{total_cost}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate capacity: {vol_m3} m³ = {capacity_litres} L", "marks": 1},
+            {"step": f"Interior surface area (floor + 4 walls): {interior_sa} m²", "marks": 1},
+            {"step": f"Total cost: {interior_sa} × R{cost_per_m2} = R{total_cost}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Volume in cubic metres: ${l} \\times {b} \\times {h} = {vol_m3}\\text{{ m}}^3$ ({capacity_litres} litres).",
             f"Interior area to seal (floor + 4 walls): ${interior_sa}\\text{{ m}}^2$.",

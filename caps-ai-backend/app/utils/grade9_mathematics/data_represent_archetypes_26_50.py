@@ -56,6 +56,9 @@ def arch_26_scatter_plot_independent_vs_dependent_variable(r: random.Random) -> 
         "marking_schema": [
             {"step": f"Identify {ask_for} variable: {target_ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify {ask_for} variable: {target_ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "The independent variable is on the horizontal x-axis.",
             "The dependent variable is on the vertical y-axis.",
@@ -90,6 +93,9 @@ def arch_27_scatter_plot_positive_correlation(r: random.Random) -> Dict[str, Any
         "marking_schema": [
             {"step": "Identify positive correlation", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify positive correlation", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "When both variables increase together, the correlation is positive.",
         ],
@@ -122,6 +128,9 @@ def arch_28_scatter_plot_negative_correlation(r: random.Random) -> Dict[str, Any
         "marking_schema": [
             {"step": "Identify negative correlation", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify negative correlation", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "When one variable goes up while the other goes down, the correlation is negative.",
         ],
@@ -154,6 +163,9 @@ def arch_29_scatter_plot_no_correlation(r: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             {"step": "Identify zero/no correlation", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify zero/no correlation", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Randomly scattered points without a pattern indicate no correlation.",
         ],
@@ -186,9 +198,12 @@ def arch_30_scatter_plot_line_of_best_fit_purpose(r: random.Random) -> Dict[str,
         "marking_schema": [
             {"step": "State 'Line of best fit' or 'Trend line'", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State 'Line of best fit' or 'Trend line'", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "It is the straight line drawn through the middle of the scatter plot points.",
-            "It is called the line of best fit.",
+            'Recall the governing rule, relationship, or classification for scatter plot line of best fit purpose and write out the setup step.',
         ],
         "misconception_tags": ["line_of_best_fit_terminology_error"],
     }
@@ -223,6 +238,10 @@ def arch_31_scatter_plot_prediction_using_line_of_best_fit(r: random.Random) -> 
             {"step": f"Substitution: 30 + 10 × {hours}", "marks": 1},
             {"step": f"Answer: {predicted_mark}%", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Substitution: 30 + 10 × {hours}", "marks": 1},
+            {"step": f"Answer: {predicted_mark}%", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Multiply {hours} by 10 and add 30: $30 + {10 * hours} = {predicted_mark}$.",
         ],
@@ -263,9 +282,12 @@ def arch_32_interpolation_vs_extrapolation(r: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             {"step": f"Identify {term}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify {term}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "'Inter' means inside/within; 'Extra' means beyond/outside.",
-            f"The answer is {term}.",
+            'Recall the governing rule, relationship, or classification for interpolation vs extrapolation and write out the setup step.',
         ],
         "misconception_tags": ["interpolation_extrapolation_confusion"],
     }
@@ -296,6 +318,9 @@ def arch_33_frequency_polygon_concept(r: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             {"step": "State class midpoint", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State class midpoint", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Midpoint (class midpoint)"}",
         "hints": [
             "The points in a frequency polygon are centered on each interval (at the midpoint).",
         ],
@@ -331,9 +356,13 @@ def arch_34_calculate_midpoint_of_class_interval(r: random.Random) -> Dict[str, 
             {"step": f"Formula: ({lower} + {upper}) / 2", "marks": 1},
             {"step": f"Answer: {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Formula: ({lower} + {upper}) / 2", "marks": 1},
+            {"step": f"Answer: {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Add the lower and upper limits and divide by 2.",
-            f"$({lower} + {upper}) \\div 2 = {ans_str}$.",
+            'Recall the governing rule, relationship, or classification for calculate midpoint of class interval and write out the setup step.',
         ],
         "misconception_tags": ["midpoint_formula_error"],
     }
@@ -368,9 +397,12 @@ def arch_35_cumulative_frequency_calculation(r: random.Random) -> Dict[str, Any]
         "marking_schema": [
             {"step": f"Sum first three frequencies: 5 + 8 + 12 = {cum_f[2]}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Sum first three frequencies: 5 + 8 + 12 = {cum_f[2]}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Add all frequencies up to and including the third interval: $5 + 8 + 12$.",
-            f"The cumulative frequency is {cum_f[2]}.",
+            'Recall the governing rule, relationship, or classification for cumulative frequency calculation and write out the setup step.',
         ],
         "misconception_tags": ["cumulative_frequency_summation_error"],
     }
@@ -403,6 +435,9 @@ def arch_36_double_bar_graph_combined_total(r: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             {"step": f"Add {b} + {g} = {total}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Add {b} + {g} = {total}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Add the counts together: ${b} + {g} = {total}$.",
         ],
@@ -441,9 +476,13 @@ def arch_37_pie_chart_unknown_slice_degrees(r: random.Random) -> Dict[str, Any]:
             {"step": f"Sum known angles: {a1+a2+a3}°", "marks": 1},
             {"step": f"Subtract from 360: {a4}°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Sum known angles: {a1+a2+a3}°", "marks": 1},
+            {"step": f"Subtract from 360: {a4}°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "The sum of all angles in a pie chart is $360^\\circ$.",
-            f"Subtract the known angles from $360^\\circ$: $360 - {a1+a2+a3} = {a4}^\\circ$.",
+            'Recall the governing rule, relationship, or classification for pie chart unknown slice degrees and write out the setup step.',
         ],
         "misconception_tags": ["circle_angles_sum_to_180_confusion"],
     }
@@ -479,6 +518,9 @@ def arch_38_pie_chart_unknown_slice_percentage(r: random.Random) -> Dict[str, An
         "marking_schema": [
             {"step": f"Subtract from 100%: 100 - 75 = {p4}%", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Subtract from 100%: 100 - 75 = {p4}%", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "All percentages in a complete pie chart must sum to $100\\%$.",
             f"$100 - 75 = {p4}\\%$.",
@@ -508,6 +550,9 @@ def arch_39_interpreting_slope_of_broken_line_graph(r: random.Random) -> Dict[st
         "marking_schema": [
             {"step": "State profit remained constant / zero change", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State profit remained constant / zero change", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Profit remained constant / unchanged (no change)"}",
         "hints": [
             "A horizontal line has a slope of 0.",
             "This means the value did not increase or decrease.",
@@ -543,6 +588,9 @@ def arch_40_steepest_increase_on_broken_line_graph(r: random.Random) -> Dict[str
         "marking_schema": [
             {"step": "Identify Day 2 to 3 as steepest slope", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify Day 2 to 3 as steepest slope", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "The fastest rate of change corresponds to the largest increase in the same time period.",
             "Day 2 to 3 had a rise of 35 cm.",
@@ -577,6 +625,9 @@ def arch_41_identifying_outliers_on_scatter_plot(r: random.Random) -> Dict[str, 
         "marking_schema": [
             {"step": "State 'Outlier'", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State 'Outlier'", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "An isolated point far from the cluster is called an outlier.",
         ],
@@ -608,6 +659,9 @@ def arch_42_effect_of_outliers_on_mean_vs_median(r: random.Random) -> Dict[str, 
         "marking_schema": [
             {"step": "Identify Mean as sensitive to outliers", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify Mean as sensitive to outliers", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "The mean is calculated from the numerical sum of all items.",
             "An extreme value changes the sum drastically, increasing the mean.",
@@ -642,6 +696,9 @@ def arch_43_pictogram_misleading_representation(r: random.Random) -> Dict[str, A
         "marking_schema": [
             {"step": "Area scale factor = 2 × 2 = 4", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Area scale factor = 2 × 2 = 4", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Doubling both linear dimensions multiplies area by $2^2 = 4$.",
         ],
@@ -674,6 +731,9 @@ def arch_44_histogram_total_count_from_intervals(r: random.Random) -> Dict[str, 
         "marking_schema": [
             {"step": f"Sum bin counts: {total}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Sum bin counts: {total}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Add all 5 frequencies: $8 + 14 + 22 + 16 + 10 = {total}$.",
         ],
@@ -711,6 +771,9 @@ def arch_45_converting_table_to_pie_chart_fraction(r: random.Random) -> Dict[str
         "marking_schema": [
             {"step": f"Simplify {freq}/{total} to {num}/{den}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Simplify {freq}/{total} to {num}/{den}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Write $\\frac{{{freq}}}{{{total}}}$ and divide both numerator and denominator by {gcd}.",
         ],
@@ -752,9 +815,13 @@ def arch_46_estimating_mean_from_grouped_frequency_histogram(r: random.Random) -
             {"step": f"Calculate sum(f × m): 60 + 150 = 210", "marks": 1},
             {"step": f"Divide by total frequency: 210 / 10 = {ans_str}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate sum(f × m): 60 + 150 = 210", "marks": 1},
+            {"step": f"Divide by total frequency: 210 / 10 = {ans_str}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Multiply each midpoint by its frequency, sum them, and divide by total frequency.",
-            f"$(4 \\times 15 + 6 \\times 25) \\div 10 = 21$.",
+            'Recall the governing rule, relationship, or classification for estimating mean from grouped frequency histogram and write out the setup step.',
         ],
         "misconception_tags": ["estimated_mean_midpoint_calculation_error"],
     }
@@ -783,9 +850,12 @@ def arch_47_reading_interval_with_highest_frequency(r: random.Random) -> Dict[st
         "marking_schema": [
             {"step": "Identify 10–19", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify 10–19", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Find the largest number among the frequencies: 18.",
-            "The corresponding interval is 10–19.",
+            'Recall the governing rule, relationship, or classification for reading interval with highest frequency and write out the setup step.',
         ],
         "misconception_tags": ["highest_frequency_interval_error"],
     }
@@ -813,6 +883,9 @@ def arch_48_identifying_cluster_of_data_on_scatter_plot(r: random.Random) -> Dic
         "marking_schema": [
             {"step": "State 'Cluster'", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State 'Cluster'", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "A tight grouping of points is called a cluster.",
         ],
@@ -855,6 +928,11 @@ def arch_49_comparing_two_datasets_using_double_bar_graph_totals(r: random.Rando
             {"step": f"Team B sum: {tot_b}", "marks": 1},
             {"step": f"Difference: {diff}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Team A sum: {tot_a}", "marks": 1},
+            {"step": f"Team B sum: {tot_b}", "marks": 1},
+            {"step": f"Difference: {diff}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Team A: $10 + 15 + 20 = {tot_a}$.",
             f"Team B: $12 + 14 + 18 = {tot_b}$.",
@@ -899,9 +977,13 @@ def arch_50_compound_multi_stage_data_representation_synthesis(r: random.Random)
             {"step": f"Identify mode: {modal_cat}", "marks": 1},
             {"step": f"Calculate angle: (25/100) × 360° = {angle_c}°", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify mode: {modal_cat}", "marks": 1},
+            {"step": f"Calculate angle: (25/100) × 360° = {angle_c}°", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(angle_c)}",
         "hints": [
             "Modal subject is the one with the highest count (Science).",
-            f"Angle for English: $\\frac{{25}}{{100}} \\times 360^\\circ = {angle_c}^\\circ$.",
+            'Recall the governing rule, relationship, or classification for compound multi stage data representation synthesis and write out the setup step.',
         ],
         "misconception_tags": ["multi_stage_representation_error"],
     }

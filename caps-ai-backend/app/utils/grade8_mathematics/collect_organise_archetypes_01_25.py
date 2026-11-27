@@ -40,6 +40,9 @@ def arch_01_population_vs_sample_identification(rng: random.Random) -> Dict[str,
         "marking_schema": [
             f"Identify {target}: '{ans}' (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify {target}: '{ans}' (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "The population is the entire group being studied.",
             "The sample is the smaller subset chosen from the population to provide data.",
@@ -69,6 +72,9 @@ def arch_02_identifying_sample_size_adequacy(rng: random.Random) -> Dict[str, An
         "marking_schema": [
             "State that sample size is too small to be representative: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "State that sample size is too small to be representative: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"The sample size is too small to reflect the diverse opinions and characteristics of the entire population."}",
         "hints": [
             f"Consider the ratio of {samp_size} to {pop_size:,}.",
             "A sample that is too small cannot capture the varied views across different ages, grades, and backgrounds.",
@@ -106,6 +112,9 @@ def arch_03_identifying_sampling_bias_location(rng: random.Random) -> Dict[str, 
         "marking_schema": [
             f"Explain location bias: {reason} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Explain location bias: {reason} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{reason}",
         "hints": [
             "Bias occurs when a sample systematically favors certain outcomes over others.",
             f"Consider who visits a {loc}.",
@@ -131,6 +140,9 @@ def arch_04_random_sampling_methods(rng: random.Random) -> Dict[str, Any]:
         "marking_schema": [
             "State that every member has an equal chance of selection: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "State that every member has an equal chance of selection: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Every member of the population has an equal chance of being selected."}",
         "hints": [
             "Random sampling eliminates human bias in choosing participants.",
             "Each individual item or person must have the exact same probability of being picked.",
@@ -166,6 +178,9 @@ def arch_05_questionnaire_open_vs_closed_questions(rng: random.Random) -> Dict[s
         "marking_schema": [
             f"Classify as {q_type} with valid reason: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Classify as {q_type} with valid reason: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{q_type.capitalize()}, because {reason}"}",
         "hints": [
             "A closed question provides predefined options or answers (e.g. Yes/No, multiple choice).",
             "An open-ended question allows the respondent to answer in their own words.",
@@ -203,6 +218,9 @@ def arch_06_questionnaire_identifying_leading_or_biased_questions(rng: random.Ra
         "marking_schema": [
             f"Identify leading wording: {b_reason} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify leading wording: {b_reason} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{b_reason}",
         "hints": [
             "A leading question suggests a particular answer or assumes a point of view.",
             "Neutral questions avoid words like 'Don't you agree' or emotional adjectives.",
@@ -241,10 +259,13 @@ def arch_07_tally_table_counting_frequencies_from_raw_data(rng: random.Random) -
         "marking_schema": [
             f"Count occurrences of {target_fruit}: {target_count} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Count occurrences of {target_fruit}: {target_count} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_count)}",
         "hints": [
             f"Tally each time '{target_fruit}' appears in the list.",
             "Group tallies into bundles of five (|||| with a slash).",
-            f"Frequency = {target_count}.",
+            'Execute the full calculation or structured reasoning for tally table counting frequencies from raw data, checking units, signs, and Collect Organise conventions.',
         ],
         "misconception_tags": ["tally_counting_missed_entry_slip"],
         "diagram_spec": None,
@@ -280,6 +301,9 @@ def arch_08_tally_table_calculating_missing_frequency_given_total(rng: random.Ra
         "marking_schema": [
             f"Subtract known frequencies from total: {total} - ({f1} + {f2} + {f3}) = {missing_f} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract known frequencies from total: {total} - ({f1} + {f2} + {f3}) = {missing_f} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(missing_f)}",
         "hints": [
             "The sum of all frequencies must equal the total number of learners.",
             f"${f1} + {f2} + {f3} + x = {total}$.",
@@ -318,6 +342,9 @@ def arch_09_tally_table_identifying_mode_category(rng: random.Random) -> Dict[st
         "marking_schema": [
             f"Identify category with highest frequency: {mode_cat} ({freqs[max_idx]}) (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify category with highest frequency: {mode_cat} ({freqs[max_idx]}) (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{mode_cat}",
         "hints": [
             "The mode is the category with the highest frequency.",
             f"Compare frequencies: {freqs[0]}, {freqs[1]}, {freqs[2]}, {freqs[3]}.",
@@ -348,10 +375,13 @@ def arch_10_tally_table_calculating_percentage_frequency(rng: random.Random) -> 
         "marking_schema": [
             f"Calculate percentage: ({count} / {total}) * 100% = {pct}% (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate percentage: ({count} / {total}) * 100% = {pct}% (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{pct}%"}",
         "hints": [
             f"Formula: $\\text{{Percentage}} = \\frac{{\\text{{Frequency}}}}{{\\text{{Total}}}} \\times 100\\%$.",
             f"$\\frac{{{count}}}{{{total}}} \\times 100\\% = {pct}\\%$.",
-            f"Answer: {pct}%.",
+            'Execute the full calculation or structured reasoning for tally table calculating percentage frequency, checking units, signs, and Collect Organise conventions.',
         ],
         "misconception_tags": ["percentage_frequency_total_scaling_error"],
         "diagram_spec": None,
@@ -380,6 +410,9 @@ def arch_11_grouped_data_identifying_class_interval_for_score(rng: random.Random
         "marking_schema": [
             f"Place score in interval: {target_interval} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Place score in interval: {target_interval} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{target_interval}",
         "hints": [
             f"Check which range contains the mark {score}.",
             f"{score} lies between {low} and {low + 9}.",
@@ -410,9 +443,12 @@ def arch_12_grouped_data_determining_interval_width(rng: random.Random) -> Dict[
         "marking_schema": [
             f"Calculate width: ({start + width - 1} - {start}) + 1 = {width} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate width: ({start + width - 1} - {start}) + 1 = {width} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(width)}",
         "hints": [
             "For inclusive discrete integer intervals, width = (upper limit - lower limit) + 1.",
-            f"Width = $({start + width - 1} - {start}) + 1 = {width}$.",
+            'Recall the governing rule, relationship, or classification for grouped data determining interval width and write out the setup step.',
             f"Class width = {width}.",
         ],
         "misconception_tags": ["class_width_off_by_one_subtraction_error"],
@@ -436,6 +472,9 @@ def arch_13_grouped_data_explaining_non_overlapping_intervals(rng: random.Random
         "marking_schema": [
             "Explain that non-overlapping intervals ensure every value belongs to exactly one interval without ambiguity: 1 mark",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Explain that non-overlapping intervals ensure every value belongs to exactly one interval without ambiguity: 1 mark",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"To prevent ambiguity and double-counting scores at boundary points such as 60."}",
         "hints": [
             "Consider what would happen if a learner scored exactly 60%.",
             "If intervals were 50-60 and 60-70, it would be unclear which interval 60 belongs to, risking double-counting.",
@@ -473,6 +512,9 @@ def arch_14_grouped_data_identifying_modal_class_interval(rng: random.Random) ->
         "marking_schema": [
             f"Identify interval with highest frequency ({max(freqs)}): {modal_int} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify interval with highest frequency ({max(freqs)}): {modal_int} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{modal_int}",
         "hints": [
             "The modal class interval is the interval that contains the highest frequency.",
             f"The highest frequency is {max(freqs)}.",
@@ -503,10 +545,13 @@ def arch_15_grouped_data_calculating_total_sample_size_from_frequencies(rng: ran
         "marking_schema": [
             f"Sum all frequencies: {freqs[0]} + {freqs[1]} + {freqs[2]} + {freqs[3]} = {total} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Sum all frequencies: {freqs[0]} + {freqs[1]} + {freqs[2]} + {freqs[3]} = {total} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(total)}",
         "hints": [
             "The total sample size is the sum of all class frequencies: $N = \\sum f$.",
             f"$N = {freqs[0]} + {freqs[1]} + {freqs[2]} + {freqs[3]}$.",
-            f"Total = {total}.",
+            'Execute the full calculation or structured reasoning for grouped data calculating total sample size from frequencies, checking units, signs, and Collect Organise conventions.',
         ],
         "misconception_tags": ["frequency_sum_omission_slip"],
         "diagram_spec": None,
@@ -535,9 +580,12 @@ def arch_16_grouped_data_frequency_percentage_calculation(rng: random.Random) ->
         "marking_schema": [
             f"Calculate percentage: ({f_target}/{total}) * 100% = {pct_str}% (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate percentage: ({f_target}/{total}) * 100% = {pct_str}% (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{pct_str}%"}",
         "hints": [
             f"Divide frequency by total and multiply by 100%: $\\frac{{{f_target}}}{{{total}}} \\times 100\\%$.",
-            f"Percentage = {pct_str}%.",
+            'Recall the governing rule, relationship, or classification for grouped data frequency percentage calculation and write out the setup step.',
         ],
         "misconception_tags": ["percentage_calculation_order_slip"],
         "diagram_spec": None,
@@ -565,10 +613,13 @@ def arch_17_stem_and_leaf_interpreting_key(rng: random.Random) -> Dict[str, Any]
         "marking_schema": [
             f"Interpret key: {val}% (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Interpret key: {val}% (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{val}%"}",
         "hints": [
             "The stem represents the tens digit and the leaf represents the units digit.",
             f"${stem} \\text{{ tens}} + {leaf} \\text{{ units}} = {val}$.",
-            f"Value = {val}%.",
+            'Execute the full calculation or structured reasoning for stem and leaf interpreting key, checking units, signs, and Collect Organise conventions.',
         ],
         "misconception_tags": ["stem_and_leaf_key_misinterpretation"],
         "diagram_spec": None,
@@ -634,10 +685,13 @@ def arch_19_stem_and_leaf_calculating_range(rng: random.Random) -> Dict[str, Any
         "marking_schema": [
             f"Range = maximum - minimum = {max_val} - {min_val} = {rng_val} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Range = maximum - minimum = {max_val} - {min_val} = {rng_val} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(rng_val)}",
         "hints": [
             "Formula: $\\text{Range} = \\text{Maximum} - \\text{Minimum}$.",
-            f"$\\text{{Range}} = {max_val} - {min_val} = {rng_val}$.",
-            f"Range = {rng_val}.",
+            'Recall the governing rule, relationship, or classification for stem and leaf calculating range and write out the setup step.',
+            'Execute the full calculation or structured reasoning for stem and leaf calculating range, checking units, signs, and Collect Organise conventions.',
         ],
         "misconception_tags": ["range_formula_subtraction_slip"],
         "diagram_spec": None,
@@ -670,6 +724,9 @@ def arch_20_stem_and_leaf_identifying_mode(rng: random.Random) -> Dict[str, Any]
         "marking_schema": [
             f"Identify most repeated value: {mode_val} (appears 3 times) (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify most repeated value: {mode_val} (appears 3 times) (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(mode_val)}",
         "hints": [
             "The mode is the value that appears most frequently.",
             f"On stem 3, leaf {mode_leaf} repeats three times.",
@@ -710,9 +767,12 @@ def arch_21_stem_and_leaf_finding_median_odd_count(rng: random.Random) -> Dict[s
         "marking_schema": [
             f"Find 5th ordered position: {med_val} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Find 5th ordered position: {med_val} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(med_val)}",
         "hints": [
             "With $N = 9$ values, the median is at position $\\frac{9 + 1}{2} = 5^{\\text{th}}$ item.",
-            "Count leaves from the top: 22, 24, 27, 31, 33.",
+            'Recall the governing rule, relationship, or classification for stem and leaf finding median odd count and write out the setup step.',
             f"The 5th value is {med_val}.",
         ],
         "misconception_tags": ["median_position_counting_error"],
@@ -750,6 +810,9 @@ def arch_22_stem_and_leaf_finding_median_even_count(rng: random.Random) -> Dict[
         "marking_schema": [
             f"Average 5th (30) and 6th (34) values: (30 + 34)/2 = {med_val} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Average 5th (30) and 6th (34) values: (30 + 34)/2 = {med_val} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(med_val)}",
         "hints": [
             "With $N = 10$ values, the median is the average of the 5th and 6th ordered values.",
             "5th value = 30; 6th value = 34.",
@@ -778,10 +841,13 @@ def arch_23_stem_and_leaf_total_count_of_observations(rng: random.Random) -> Dic
         "marking_schema": [
             f"State total observations = total leaves = {n_leaves} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"State total observations = total leaves = {n_leaves} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(n_leaves)}",
         "hints": [
             "In any stem-and-leaf display, each individual leaf corresponds to exactly one data value.",
             f"Since there are {n_leaves} leaves, there are {n_leaves} observations.",
-            f"Total = {n_leaves}.",
+            'Execute the full calculation or structured reasoning for stem and leaf total count of observations, checking units, signs, and Collect Organise conventions.',
         ],
         "misconception_tags": ["stem_counting_as_observation_error"],
         "diagram_spec": None,
@@ -811,6 +877,9 @@ def arch_24_stem_and_leaf_counting_values_above_or_below_threshold(rng: random.R
         "marking_schema": [
             f"Add leaves on stems 4 and 5: {n_stem4} + {n_stem5} = {total_above} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Add leaves on stems 4 and 5: {n_stem4} + {n_stem5} = {total_above} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(total_above)}",
         "hints": [
             "Values >= 40 correspond to all data on stem 4 (the 40s) and stem 5 (the 50s).",
             f"Count: {n_stem4} + {n_stem5} = {total_above}.",
@@ -843,9 +912,12 @@ def arch_25_stem_and_leaf_constructing_leaves_from_raw_scores(rng: random.Random
         "marking_schema": [
             f"List ordered units digits: {ans_leaves} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"List ordered units digits: {ans_leaves} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_leaves}",
         "hints": [
             f"The stem is {tens}. Extract the units digit from each score in the {tens}0s.",
-            f"Sort the units digits in ascending order: {ans_leaves}.",
+            'Recall the governing rule, relationship, or classification for stem and leaf constructing leaves from raw scores and write out the setup step.',
             f"Leaves for stem {tens}: {ans_leaves}.",
         ],
         "misconception_tags": ["unordered_leaves_in_stem_and_leaf"],

@@ -193,3 +193,41 @@ def generate_grade8_probability_question(
 
 
 generate = generate_grade8_probability_question
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['02_probability_scale_numerical_bounds_zero_to_one', '04_distinguish_outcome_vs_event_definitions', '09_theoretical_probability_single_dice_prime_numbers', '14_relative_frequency_vs_theoretical_probability_comparison', '15_law_of_large_numbers_increased_trials_convergence', '16_fair_vs_unfair_game_definition_and_criterion', '17_fair_game_analysis_dice_rules_even_vs_odd', '18_unfair_game_analysis_asymmetric_scoring_rules', '20_spinner_unequal_sectors_probability', '22_marbles_in_bag_not_color_complementary_event', '28_two_coins_sample_space_tree_diagram', '29_two_coins_probability_exactly_one_head', '30_two_coins_probability_at_least_one_tail', '31_coin_and_dice_combined_outcomes_sample_space_12', '32_coin_and_dice_probability_heads_and_even_number', '33_coin_and_dice_probability_tails_and_prime_number', '34_two_dice_two_way_table_sample_space_36', '35_two_dice_probability_sum_equals_seven', '36_two_dice_probability_sum_greater_than_nine', '37_two_dice_probability_doubles_matching_numbers', '39_two_dice_game_fairness_evaluation_sum_rules', '40_two_spinners_combined_outcomes_two_way_table', '41_drawing_two_counters_with_replacement_tree_diagram', '42_drawing_two_counters_without_replacement_fraction_change', '43_two_stage_event_independent_events_multiplication_rule', '45_survey_data_probability_two_way_table_gender_sport', '46_survey_data_conditional_frequency_subset_selection', '48_probability_error_analysis_gamblers_fallacy', '49_probability_error_analysis_ignoring_order_in_outcomes'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_grade8_probability_question = _auto1_wrap_gen(generate_grade8_probability_question)

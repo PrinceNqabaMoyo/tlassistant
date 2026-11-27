@@ -194,7 +194,7 @@ def _gen_error_corrections_and_reclassification(r: random.Random) -> List[Dict[s
                     rule_or_principle="The debit account in a correction analysis table is the account that should finally contain the amount after rectification.",
                     method_or_formula=f"Debit {scenario['debit_account']} and credit {scenario['credit_account']}.",
                     record_link="This account must match the debit side of the corresponding rectification journal entry.",
-                    how_to_derive=f"Choose the correct destination account for the amount: {scenario['debit_account']}.",
+                    how_to_derive="Apply South African Accounting principles, DEAD CLIC rules, and year-end adjustment conventions to verify your answer.",
                     transfer_tip="When analysing a rectification, ask where the amount belongs after the correction is complete.",
                 ),
                 "errcorr-an-cr": _teaching_hint(
@@ -275,7 +275,7 @@ def _gen_error_corrections_and_reclassification(r: random.Random) -> List[Dict[s
             rule_or_principle="Each correction transfers one amount from the wrong account to the correct account using equal debit and credit amounts.",
             method_or_formula=f"Debit {scenario['debit_account']} and credit {scenario['credit_account']} with R{int(scenario['amount']):,}.",
             record_link="The grouped journal still follows the same rule as a single correction entry; each pair of lines must balance and match the source list.",
-            how_to_derive=f"Choose the account that should finally contain the amount: {scenario['debit_account']}.",
+            how_to_derive="Apply South African Accounting principles, DEAD CLIC rules, and year-end adjustment conventions to verify your answer.",
             transfer_tip="In grouped rectifications, complete one correction at a time so that each debit/credit pair stays linked to its own source row.",
         )
         grouped_cell_teaching_map[f"{prefix}-cr-details"] = _teaching_hint(

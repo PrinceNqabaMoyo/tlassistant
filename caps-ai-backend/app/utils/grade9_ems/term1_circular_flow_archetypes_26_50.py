@@ -40,7 +40,7 @@ def _build_26_circular_flow_participant_matching(rng: random.Random, mode: str) 
         hints={
             "tier_1": "Identify who initiates the item or payment and who receives it.",
             "tier_2": "Determine whether it is a physical service/input (Real) or Rand (Money).",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["misidentifies_vat_remittance_as_household_to_business"],
         options=[ans] + distractors,
@@ -80,7 +80,7 @@ def _build_27_household_tax_and_disposable_income(rng: random.Random, mode: str)
         hints={
             "tier_1": "Multiply gross income by the PAYE percentage.",
             "tier_2": "Disposable income = Gross income minus Direct tax.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["adds_tax_to_gross_salary_to_get_disposable_income"],
     )
@@ -121,7 +121,7 @@ def _build_28_business_revenue_tax_and_factor_payout(rng: random.Random, mode: s
         hints={
             "tier_1": "Subtract all wages, rent/interest and tax from total revenue to find profit.",
             "tier_2": "Remember corporate tax goes to Government, while wages, rent, interest and profit go to Households.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["includes_corporate_tax_as_household_factor_income"],
     )
@@ -166,7 +166,7 @@ def _build_29_government_budget_tax_vs_spending(rng: random.Random, mode: str) -
         hints={
             "tier_1": "Add direct + indirect tax for revenue; add salaries/services + grants/tenders for spending.",
             "tier_2": "If spending exceeds tax revenue, there is a budget deficit.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["confuses_budget_surplus_with_budget_deficit"],
     )
@@ -206,7 +206,7 @@ def _build_30_interdependence_households_firms_state(rng: random.Random, mode: s
         hints={
             "tier_1": "Notice that no single participant can survive in isolation.",
             "tier_2": "Trace both what Government supplies to firms and what firms pay back to Government.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["assumes_businesses_are_independent_of_public_infrastructure"],
     )
@@ -245,7 +245,7 @@ def _build_31_unemployment_shock_circular_flow_ripple(rng: random.Random, mode: 
         hints={
             "tier_1": "Multiply displaced workers by monthly average wage.",
             "tier_2": "Trace lower household income -> lower retail purchases -> lower VAT and PAYE taxes.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["thinks_factory_closure_affects_only_workers_and_not_shops_or_state"],
     )
@@ -287,7 +287,7 @@ def _build_32_tax_increase_shock_analysis(rng: random.Random, mode: str) -> Dict
         hints={
             "tier_1": "Find the percentage-point tax increase applied to monthly income.",
             "tier_2": "Higher direct taxes leave less disposable cash for households to spend at shops.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["assumes_higher_tax_leaves_household_spending_unchanged"],
     )
@@ -329,7 +329,7 @@ def _build_33_public_tender_multiplier_effect(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Compute wages first from the tender sum.",
             "tier_2": f"Multiply those wages by {spend_share}% for Stage 2 spending.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["takes_spend_share_of_total_tender_instead_of_wages"],
     )
@@ -368,7 +368,7 @@ def _build_34_grant_increase_retail_circulation(rng: random.Random, mode: str) -
         hints={
             "tier_1": "When a Rand price already includes 15% VAT, extract VAT with 15/115.",
             "tier_2": "Trace money from grants -> households -> shops -> SARS/firms.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["uses_15_over_100_on_vat_inclusive_spending"],
     )
@@ -403,7 +403,7 @@ def _build_35_leakages_in_real_world_economy(rng: random.Random, mode: str) -> D
         hints={
             "tier_1": "Leakages (withdrawals) are S (Savings), T (Taxes), and M (Imports).",
             "tier_2": "Ask whether the money is saved, taxed, or sent abroad.",
-            "tier_3": leak,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["labels_exports_as_a_leakage"],
         options=[leak] + distractors,
@@ -453,7 +453,7 @@ def _build_36_injections_in_real_world_economy(rng: random.Random, mode: str) ->
         hints={
             "tier_1": "Add I + G + X for Injections and S + T + M for Leakages.",
             "tier_2": "When Injections > Leakages, spending power expands.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["mixes_imports_into_injections_or_exports_into_leakages"],
     )
@@ -499,7 +499,7 @@ def _build_37_closed_vs_open_economy_comparison(rng: random.Random, mode: str) -
         hints={
             "tier_1": "Ask whether foreign trade and bank savings are permitted.",
             "tier_2": "South Africa trades actively worldwide, making it an open economy.",
-            "tier_3": md_table,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["labels_south_africa_as_closed_economy"],
         table_payload={
@@ -553,7 +553,7 @@ def _build_38_distinguishing_factor_vs_goods_market_items(rng: random.Random, mo
         hints={
             "tier_1": "Check whether the item is an input to production or a finished consumer/state product.",
             "tier_2": "Notice that households switch from Sellers (factor market) to Buyers (goods market).",
-            "tier_3": md_table,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["marks_households_as_buyers_in_factor_market"],
         table_payload={
@@ -602,7 +602,7 @@ def _build_39_entrepreneurship_profit_vs_labour_wage(rng: random.Random, mode: s
         hints={
             "tier_1": "Distinguish contractual employee pay from residual risk-bearing ownership.",
             "tier_2": "Entrepreneurs combine land, labour and capital and earn profit.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["calls_manager_salary_entrepreneurial_profit"],
     )
@@ -646,7 +646,7 @@ def _build_40_natural_resources_and_capital_remuneration(rng: random.Random, mod
         hints={
             "tier_1": "Multiply farmland hectares by rent/ha; multiply capital loan by interest %.",
             "tier_2": "Add rent and interest together for total payout.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["swaps_rent_and_interest_definitions"],
     )
@@ -686,7 +686,7 @@ def _build_41_government_infrastructure_enabling_business(rng: random.Random, mo
         hints={
             "tier_1": "Think of infrastructure as a real flow from Government to Businesses.",
             "tier_2": "Follow the loop from better roads/power -> higher firm output -> higher tax inflows.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["views_business_taxes_as_having_zero_public_return_to_firms"],
     )
@@ -725,7 +725,7 @@ def _build_42_vat_collection_chain_in_circular_flow(rng: random.Random, mode: st
         hints={
             "tier_1": "Subtract the pre-VAT price from the till total.",
             "tier_2": "Remember the retailer only collects VAT on government's behalf.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["treats_entire_till_receipt_as_retailer_income"],
     )
@@ -774,7 +774,7 @@ def _build_43_circular_flow_diagram_missing_label_svg(rng: random.Random, mode: 
         hints={
             "tier_1": f"Check which participant sends money to {arrow_dir.split(' -> ')[1]} in the schematic.",
             "tier_2": "Subtract the visible component on the matching arrow from the total given in the prompt.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["confuses_taxes_entering_state_with_grants_leaving_state"],
         diagram_spec=diagram,
@@ -817,7 +817,7 @@ def _build_44_municipal_rates_and_local_circular_flow(rng: random.Random, mode: 
         hints={
             "tier_1": "Add rates and utility charges per household, then multiply by the number of homes.",
             "tier_2": "Think of visible public services run by municipalities.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["forgets_municipal_rates_are_part_of_government_flows"],
     )
@@ -862,7 +862,7 @@ def _build_45_informal_sector_participation_in_flow(rng: random.Random, mode: st
         hints={
             "tier_1": "Use 15/115 to find the VAT embedded in the wholesale stock bill.",
             "tier_2": "Informal traders still buy from formal suppliers, pay VAT on fuel/stock and earn household income.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["claims_informal_sector_operates_completely_outside_circular_flow"],
     )
@@ -902,7 +902,7 @@ def _build_46_financial_institutions_intermediary_bridge(rng: random.Random, mod
         hints={
             "tier_1": f"Subtract the {reserve_pct}% reserve from total household savings.",
             "tier_2": "Banks link household savers to borrowing businesses.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["thinks_bank_savings_vanish_forever_without_being_lent"],
     )
@@ -942,7 +942,7 @@ def _build_47_foreign_sector_imports_exports_extension(rng: random.Random, mode:
         hints={
             "tier_1": "Track whether the money enters South Africa (Exports) or leaves South Africa (Imports).",
             "tier_2": "Compute Exports minus Imports.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["calls_imports_an_injection_because_goods_enter_country"],
     )
@@ -990,7 +990,7 @@ def _build_48_tracing_complete_rand_cycle(rng: random.Random, mode: str) -> Dict
         hints={
             "tier_1": "Deduct PAYE first, then take half of net pay for store purchases.",
             "tier_2": "Extract embedded VAT using 15/115 and add it to the original PAYE amount.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["applies_50_percent_to_gross_salary_before_paye"],
     )
@@ -1020,7 +1020,7 @@ def _build_49_diagnosing_circular_flow_misconceptions(rng: random.Random, mode: 
         hints={
             "tier_1": "Spot which definition, owner, or flow classification was mixed up.",
             "tier_2": "Re-state the exact circular flow rule clearly.",
-            "tier_3": correction,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["repeats_naive_student_misconception_uncorrected"],
     )
@@ -1064,7 +1064,7 @@ def _build_50_circular_flow_policy_scenario_synthesis(rng: random.Random, mode: 
         hints={
             "tier_1": "Distinguish PAYE (direct), road tenders (public spending), and fuel levy (indirect).",
             "tier_2": f"Compute {tax_cut_bn} + {tender_bn} - {vat_hike_bn}.",
-            "tier_3": ans,
+            "tier_3": "Trace money and real flows between households, businesses, government, and the foreign sector.",
         },
         misconception_tags=["adds_fuel_levy_hike_as_household_stimulus"],
         duration_mins=6,

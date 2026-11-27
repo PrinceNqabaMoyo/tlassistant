@@ -17,6 +17,26 @@ from app.utils.grade9_mathematics.geometry_3d_objects_svg import (
 # -----------------------------------------------------------------------------
 # Archetype 01: Classify Polyhedron vs Non-Polyhedron
 # -----------------------------------------------------------------------------
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def arch_01_classify_polyhedron_vs_non_polyhedron(rng: random.Random, seed: int) -> Dict[str, Any]:
     choices = [
         ("cylinder", "Cylinder", "Non-polyhedron", "It has a curved lateral surface, whereas a polyhedron must have only flat polygonal faces."),
@@ -60,7 +80,7 @@ def arch_01_classify_polyhedron_vs_non_polyhedron(rng: random.Random, seed: int)
             "If an object has any curved surface (like a cylinder, cone, or sphere), it is a non-polyhedron.",
             f"The answer is {classification}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -115,10 +135,10 @@ def arch_02_identify_faces_vertices_edges_cube(rng: random.Random, seed: int) ->
         ],
         "hints": [
             "A rectangular prism has 6 faces.",
-            "It has 8 corners (vertices) and 12 straight edges.",
+            'Recall the governing rule, relationship, or classification for identify faces vertices edges cube and write out the setup step.',
             f"The answer is {ans}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -175,7 +195,7 @@ def arch_03_identify_faces_vertices_edges_triangular_prism(rng: random.Random, s
             "Count: F = 2 + 3 = 5; V = 3 * 2 = 6; E = 3 * 3 = 9.",
             f"The answer is {ans}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -232,7 +252,7 @@ def arch_04_identify_faces_vertices_edges_square_pyramid(rng: random.Random, see
             "Count: F = 1 + 4 = 5, V = 4 + 1 = 5, E = 4 + 4 = 8.",
             f"The answer is {ans}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -287,7 +307,7 @@ def arch_05_identify_faces_vertices_edges_tetrahedron(rng: random.Random, seed: 
             "All 4 faces are equilateral triangles.",
             f"F = 4, V = 4, E = 6. The answer is {ans}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -342,7 +362,7 @@ def arch_06_identify_faces_vertices_edges_pentagonal_prism(rng: random.Random, s
             "Substitute n = 5 for a pentagonal prism.",
             f"F = 7, V = 10, E = 15. The answer is {ans}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -394,10 +414,10 @@ def arch_07_identify_faces_vertices_edges_hexagonal_prism(rng: random.Random, se
         ],
         "hints": [
             "A hexagon has 6 sides (n = 6).",
-            "Formula for prism: F = n + 2 = 8, V = 2n = 12, E = 3n = 18.",
+            'Recall the governing rule, relationship, or classification for identify faces vertices edges hexagonal prism and write out the setup step.',
             f"The answer is {ans}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -452,7 +472,7 @@ def arch_08_identify_faces_vertices_edges_pentagonal_pyramid(rng: random.Random,
             "Substitute n = 5 for a pentagonal pyramid.",
             f"F = 6, V = 6, E = 10. The answer is {ans}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -507,7 +527,7 @@ def arch_09_identify_faces_vertices_edges_hexagonal_pyramid(rng: random.Random, 
             "Substitute n = 6 for a hexagonal pyramid.",
             f"F = 7, V = 7, E = 12. The answer is {ans}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -564,10 +584,10 @@ def arch_10_general_formula_n_gonal_prism(rng: random.Random, seed: int) -> Dict
         ],
         "hints": [
             "For a prism: F = n + 2, V = 2n, E = 3n.",
-            f"Here, n = {n}.",
-            f"The answer is {ans}.",
+            'Recall the governing rule, relationship, or classification for general formula n gonal prism and write out the setup step.',
+            'Execute the full calculation or structured reasoning for general formula n gonal prism, checking units, signs, and Geometry 3D Objects conventions.',
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -624,10 +644,10 @@ def arch_11_general_formula_n_gonal_pyramid(rng: random.Random, seed: int) -> Di
         ],
         "hints": [
             "For a pyramid: F = n + 1, V = n + 1, E = 2n.",
-            f"Here, n = {n}.",
-            f"The answer is {ans}.",
+            'Recall the governing rule, relationship, or classification for general formula n gonal pyramid and write out the setup step.',
+            'Execute the full calculation or structured reasoning for general formula n gonal pyramid, checking units, signs, and Geometry 3D Objects conventions.',
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -667,7 +687,7 @@ def arch_12_distinguish_prism_vs_pyramid(rng: random.Random, seed: int) -> Dict[
             "Pyramids have 1 base and triangular lateral faces meeting at an apex.",
             f"The answer is {ans}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -683,7 +703,7 @@ def arch_13_platonic_solids_identification(rng: random.Random, seed: int) -> Dic
         ("icosahedron", "Icosahedron", 20, "equilateral triangle"),
     ]
     s_key, s_name, n_faces, f_shape = rng.choice(solids)
-    svg = draw_polyhedron_3d_svg("octahedron" if s_key in ("octahedron", "dodecahedron", "icosahedron") else s_key, seed=seed, title=s_name)
+    svg = draw_polyhedron_3d_svg("octahedron" if s_key in ("octahedron", "dodecahedron", "icosahedron") else s_key, seed=seed, title="Regular Platonic Solid")
 
     prompt = (
         f"A Platonic solid is a regular convex polyhedron whose faces are congruent regular polygons, "
@@ -716,10 +736,10 @@ def arch_13_platonic_solids_identification(rng: random.Random, seed: int) -> Dic
         ],
         "hints": [
             "Prefixes: tetra- (4), hexa- (6), octa- (8), dodeca- (12), icosa- (20).",
-            f"The solid with {n_faces} faces is the {s_name}.",
+            'Recall the governing rule, relationship, or classification for platonic solids identification and write out the setup step.',
             f"Answer: {s_name}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -768,7 +788,7 @@ def arch_14_platonic_solid_face_shapes(rng: random.Random, seed: int) -> Dict[st
             "The cube has squares, and the dodecahedron has pentagons.",
             f"For the {s_name}, each face is an {face_shape}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -811,7 +831,7 @@ def arch_15_platonic_solids_faces_count(rng: random.Random, seed: int) -> Dict[s
             f"Recall the Greek numerical prefix in '{name}'.",
             f"The answer is {faces}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -859,7 +879,7 @@ def arch_16_platonic_solid_vertices_edges(rng: random.Random, seed: int) -> Dict
             f"Euler's formula: V - E + F = 2.",
             f"The answer is {ans}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -903,10 +923,10 @@ def arch_17_platonic_solids_vertex_angle_sum_proof(rng: random.Random, seed: int
         ],
         "hints": [
             f"Multiply the interior angle ({interior_ang}°) by {n_meet}.",
-            f"{n_meet} * {interior_ang}° = {tot_ang}°.",
+            'Recall the governing rule, relationship, or classification for platonic solids vertex angle sum proof and write out the setup step.',
             "Since this is >= 360°, the faces lie flat and cannot form a 3D vertex.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -957,7 +977,7 @@ def arch_18_euler_formula_verification_prisms(rng: random.Random, seed: int) -> 
             f"Compute V - E + F = {v_val} - {e_val} + {f_val}.",
             "Euler's formula always evaluates to 2.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -1008,7 +1028,7 @@ def arch_19_euler_formula_verification_pyramids(rng: random.Random, seed: int) -
             f"V - E + F = {v_val} - {e_val} + {f_val}.",
             "The result is 2.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -1055,7 +1075,7 @@ def arch_20_euler_formula_verification_platonic_solids(rng: random.Random, seed:
             f"{v_val} - {e_val} + {f_val} = {v_val - e_val + f_val}.",
             "The answer is 2.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -1111,7 +1131,7 @@ def arch_21_euler_formula_solve_edges(rng: random.Random, seed: int) -> Dict[str
             "Rearrange: E = V + F - 2.",
             f"E = {v_val} + {f_val} - 2 = {e_val}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -1165,7 +1185,7 @@ def arch_22_euler_formula_solve_vertices(rng: random.Random, seed: int) -> Dict[
             "Rearrange: V = E + 2 - F.",
             f"V = {e_val} + 2 - {f_val} = {v_val}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -1219,7 +1239,7 @@ def arch_23_euler_formula_solve_faces(rng: random.Random, seed: int) -> Dict[str
             "Rearrange: F = E + 2 - V.",
             f"F = {e_val} + 2 - {v_val} = {f_val}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -1259,7 +1279,7 @@ def arch_24_curved_solids_cylinder_properties(rng: random.Random, seed: int) -> 
             "It has 0 vertices and 2 curved edges.",
             f"The answer is {ans}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }
 
 
@@ -1300,5 +1320,5 @@ def arch_25_curved_solids_cone_sphere_properties(rng: random.Random, seed: int) 
             f"{reason}",
             f"The answer is {ans}.",
         ],
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, locals().get("correct_ans") or locals().get("correct_option") or locals().get("correct") or locals().get("answer") or locals().get("ans")),
     }

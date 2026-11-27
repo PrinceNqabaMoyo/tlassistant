@@ -35,7 +35,7 @@ def arch_26_capacity_conversion_cm3_to_litres(rng: random.Random) -> Dict[str, A
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_26",
-        "hints": {"tier_1": "1 litre = 1000 cm^3.", "tier_2": f"{cm3} / 1000 = {litres}.", "tier_3": ans},
+        "hints": {"tier_1": "1 litre = 1000 cm^3.", "tier_2": 'Recall the governing rule, relationship, or classification for capacity conversion cm3 to litres and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for capacity conversion cm3 to litres, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["dividing_by_hundred_instead_of_thousand_for_litres"]
     }
 
@@ -63,7 +63,7 @@ def arch_27_capacity_conversion_litres_to_cm3(rng: random.Random) -> Dict[str, A
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_sav_27",
-        "hints": {"tier_1": "Multiply by 1000.", "tier_2": "3,5 × 1000 = 3500.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to capacity conversion litres to cm3 within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for capacity conversion litres to cm3 and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for capacity conversion litres to cm3, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["decimal_multiplication_zero_omission"]
     }
 
@@ -95,7 +95,7 @@ def arch_28_capacity_conversion_m3_to_litres(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_28",
-        "hints": {"tier_1": "1 m^3 = 1000 litres.", "tier_2": f"{m3} × 1000 = {litres}.", "tier_3": ans},
+        "hints": {"tier_1": "1 m^3 = 1000 litres.", "tier_2": 'Recall the governing rule, relationship, or classification for capacity conversion m3 to litres and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for capacity conversion m3 to litres, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["confusing_m3_to_litre_conversion_factor"]
     }
 
@@ -123,7 +123,7 @@ def arch_29_capacity_conversion_litres_to_m3(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_29",
-        "hints": {"tier_1": "Divide by 1000.", "tier_2": "4500 / 1000 = 4,5.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to capacity conversion litres to m3 within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for capacity conversion litres to m3 and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for capacity conversion litres to m3, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["dividing_by_ten_thousand"]
     }
 
@@ -154,7 +154,7 @@ def arch_30_capacity_conversion_m3_to_kilolitres(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_sav_30",
-        "hints": {"tier_1": "1 m^3 = 1 kl.", "tier_2": f"{k} m^3 = {k} kl.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to capacity conversion m3 to kilolitres within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for capacity conversion m3 to kilolitres and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for capacity conversion m3 to kilolitres, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["multiplying_m3_by_thousand_when_converting_to_kl"]
     }
 
@@ -192,7 +192,7 @@ def arch_31_word_problem_fish_tank_capacity_litres(rng: random.Random) -> Dict[s
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_sav_31",
-        "hints": {"tier_1": f"Volume = {l} × {b} × {h} cm^3.", "tier_2": "Divide cm^3 by 1000 to get litres.", "tier_3": ans},
+        "hints": {"tier_1": f"Volume = {l} × {b} × {h} cm^3.", "tier_2": "Divide cm^3 by 1000 to get litres.", "tier_3": 'Execute the full calculation or structured reasoning for word problem fish tank capacity litres, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["forgetting_to_convert_cm3_to_litres"]
     }
 
@@ -263,7 +263,7 @@ def arch_33_word_problem_water_tank_rate_of_filling(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_33",
-        "hints": {"tier_1": f"Divide {cap} by {rate}.", "tier_2": f"{cap} / {rate} = {time_mins}.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to word problem water tank rate of filling within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for word problem water tank rate of filling and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem water tank rate of filling, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["multiplying_capacity_by_flow_rate"]
     }
 
@@ -301,7 +301,7 @@ def arch_34_word_problem_painting_outer_walls_surface_area(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_34",
-        "hints": {"tier_1": "Only calculate the 4 vertical walls (exclude floor and ceiling).", "tier_2": f"2({l*h}) + 2({w*h}) = {lateral_sa}.", "tier_3": ans},
+        "hints": {"tier_1": "Only calculate the 4 vertical walls (exclude floor and ceiling).", "tier_2": 'Recall the governing rule, relationship, or classification for word problem painting outer walls surface area and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem painting outer walls surface area, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["including_floor_and_ceiling_in_wall_painting_area"]
     }
 
@@ -337,7 +337,7 @@ def arch_35_word_problem_packaging_small_boxes_into_carton(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_35",
-        "hints": {"tier_1": "Divide large carton volume by small box volume.", "tier_2": "8000 / 40 = 200.", "tier_3": "200 boxes"},
+        "hints": {"tier_1": "Divide large carton volume by small box volume.", "tier_2": 'Recall the governing rule, relationship, or classification for word problem packaging small boxes into carton and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem packaging small boxes into carton, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["dividing_by_sum_of_dimensions"]
     }
 
@@ -371,7 +371,7 @@ def arch_36_word_problem_gift_wrapping_surface_area(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_sav_36",
-        "hints": {"tier_1": "Find SA = 1300 cm^2 first.", "tier_2": "Add 10% (130 cm^2).", "tier_3": ans},
+        "hints": {"tier_1": "Find SA = 1300 cm^2 first.", "tier_2": 'Recall the governing rule, relationship, or classification for word problem gift wrapping surface area and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for word problem gift wrapping surface area, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["forgetting_to_add_percentage_overlap"]
     }
 
@@ -403,7 +403,7 @@ def arch_37_effect_of_doubling_dimensions_on_volume(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_37",
-        "hints": {"tier_1": "2 × 2 × 2 = 8.", "tier_2": "Volume increases by 2^3.", "tier_3": "8 times"},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to effect of doubling dimensions on volume within Surface Area Volume 3D.', "tier_2": "Volume increases by 2^3.", "tier_3": 'Execute the full calculation or structured reasoning for effect of doubling dimensions on volume, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["thinking_volume_only_doubles_when_dimensions_double"]
     }
 
@@ -434,7 +434,7 @@ def arch_38_effect_of_doubling_dimensions_on_surface_area(rng: random.Random) ->
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_38",
-        "hints": {"tier_1": "Area depends on the square: 2^2.", "tier_2": "4 times.", "tier_3": ans},
+        "hints": {"tier_1": "Area depends on the square: 2^2.", "tier_2": 'Recall the governing rule, relationship, or classification for effect of doubling dimensions on surface area and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for effect of doubling dimensions on surface area, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["confusing_area_scaling_factor_with_volume_scaling_factor"]
     }
 
@@ -465,7 +465,7 @@ def arch_39_effect_of_tripling_dimensions_on_volume(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_39",
-        "hints": {"tier_1": "3^3 = 27.", "tier_2": "Volume scales as cube of scale factor.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to effect of tripling dimensions on volume within Surface Area Volume 3D.', "tier_2": "Volume scales as cube of scale factor.", "tier_3": 'Execute the full calculation or structured reasoning for effect of tripling dimensions on volume, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["multiplying_by_nine_instead_of_twenty_seven"]
     }
 
@@ -500,7 +500,7 @@ def arch_40_composite_solid_two_prisms_volume(rng: random.Random) -> Dict[str, A
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_40",
-        "hints": {"tier_1": "Find V1 = 120 and V2 = 60.", "tier_2": "Add them: 120 + 60 = 180.", "tier_3": ans},
+        "hints": {"tier_1": "Find V1 = 120 and V2 = 60.", "tier_2": "Add them: 120 + 60 = 180.", "tier_3": 'Execute the full calculation or structured reasoning for composite solid two prisms volume, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["composite_solid_addition_error"]
     }
 
@@ -533,7 +533,7 @@ def arch_41_composite_solid_hollow_prism_volume(rng: random.Random) -> Dict[str,
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_41",
-        "hints": {"tier_1": "Subtract carved volume from total volume.", "tier_2": "240 - 48 = 192.", "tier_3": ans},
+        "hints": {"tier_1": "Subtract carved volume from total volume.", "tier_2": 'Recall the governing rule, relationship, or classification for composite solid hollow prism volume and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for composite solid hollow prism volume, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["adding_hollow_cavity_instead_of_subtracting"]
     }
 
@@ -565,7 +565,7 @@ def arch_42_liquid_depth_in_rectangular_container(rng: random.Random) -> Dict[st
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_sav_42",
-        "hints": {"tier_1": "12 litres = 12 000 cm^3. Base area = 1000 cm^2.", "tier_2": "12 000 / 1000 = 12.", "tier_3": ans},
+        "hints": {"tier_1": "12 litres = 12 000 cm^3. Base area = 1000 cm^2.", "tier_2": 'Recall the governing rule, relationship, or classification for liquid depth in rectangular container and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for liquid depth in rectangular container, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["liquid_depth_unit_conversion_error"]
     }
 
@@ -723,7 +723,7 @@ def arch_47_ratio_of_volumes_two_cubes(rng: random.Random) -> Dict[str, Any]:
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_47",
-        "hints": {"tier_1": "VA = 8, VB = 216.", "tier_2": "8 : 216 = 1 : 27.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to ratio of volumes two cubes within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for ratio of volumes two cubes and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for ratio of volumes two cubes, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["ratio_of_sides_instead_of_ratio_of_volumes"]
     }
 
@@ -756,7 +756,7 @@ def arch_48_ratio_of_surface_areas_two_cubes(rng: random.Random) -> Dict[str, An
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_48",
-        "hints": {"tier_1": "24 to 216.", "tier_2": "Divide both by 24 -> 1 : 9.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to ratio of surface areas two cubes within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for ratio of surface areas two cubes and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for ratio of surface areas two cubes, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["cube_surface_area_ratio_scaling_error"]
     }
 
@@ -786,7 +786,7 @@ def arch_49_cost_of_tin_plate_surface_area(rng: random.Random) -> Dict[str, Any]
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_sav_49",
-        "hints": {"tier_1": "2,6 × 50.", "tier_2": "2,6 × 50 = 130.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to cost of tin plate surface area within Surface Area Volume 3D.', "tier_2": 'Recall the governing rule, relationship, or classification for cost of tin plate surface area and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for cost of tin plate surface area, checking units, signs, and Surface Area Volume 3D conventions.'},
         "misconception_tags": ["decimal_currency_multiplication_error"]
     }
 

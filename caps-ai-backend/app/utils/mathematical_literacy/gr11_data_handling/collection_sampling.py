@@ -51,7 +51,7 @@ def generate_subskill_1(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="A strong research question must specify exact measurable quantities and a defined population.",
         tier_2="Look for the option that includes measurable units (such as minutes, Rands, GB, or hours).",
-        tier_3=f"The best question is: {good_q}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -93,7 +93,7 @@ def generate_subskill_2(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Population is the entire group being studied; sample is the smaller group actually tested.",
         tier_2=f"The total group is {_fmt(total_learners)} learners, and the surveyed group is {_fmt(sample_size)} learners.",
-        tier_3=f"Population: All {_fmt(total_learners)} learners; Sample: The {_fmt(sample_size)} learners.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -150,8 +150,8 @@ def generate_subskill_3(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Examine how the participants were selected: random draw, equal groups, fixed interval, or easiest access?",
-        tier_2=f"This selection process corresponds directly to {method_name}.",
-        tier_3=f"Answer: {method_name}.",
+        tier_2="Match the selection rule (equal interval, strata, convenience, or random) to its sampling term.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -205,7 +205,7 @@ def generate_subskill_4(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Think about which groups of people are left out by this method.",
         tier_2=f"By {action}, certain segments of the population are systematically excluded.",
-        tier_3=f"Correct reason: {bias_explanation}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -240,7 +240,7 @@ def generate_subskill_5(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="An unbiased question does not suggest an answer or use emotionally charged words.",
         tier_2="Look for the balanced question that allows respondents to choose both positive and negative options equally.",
-        tier_3=f"Unbiased question: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -302,7 +302,7 @@ def generate_subskill_6(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Determine whether the study requires watching events live, asking deep questions, surveying many people quickly, or using historical records.",
         tier_2=f"For this scenario: {reason}.",
-        tier_3=f"Most appropriate instrument: {instrument}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -347,7 +347,7 @@ def generate_subskill_7(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Decide first whether it is measured in numbers (numerical) or words/categories (categorical).",
         tier_2=f"If numerical, can it have decimals (continuous) or only whole counts (discrete)? If categorical, does it have an order (ordinal) or not (nominal)?",
-        tier_3=f"Classification: {data_type}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -393,8 +393,8 @@ def generate_subskill_8(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Each crossed bundle equals 5, and each single vertical line equals 1.",
-        tier_2=f"({bundles_of_5} × 5) + {rem_tallies} = {total_count}.",
-        tier_3=f"Frequency = {total_count}.",
+        tier_2=f"Evaluate ({bundles_of_5} × 5) + {rem_tallies} carefully and check the units.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )
 
@@ -431,6 +431,6 @@ def generate_subskill_9(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Ethics in research requires respecting participant privacy, ensuring consent, and keeping data confidential.",
         tier_2="Identify the statement promoting informed consent and anonymity.",
-        tier_3=f"Correct guideline: {correct_ans}.",
+        tier_3="Verify ordered values, class intervals, and statistical definitions (mean, median, mode, IQR).",
         r=r,
     )

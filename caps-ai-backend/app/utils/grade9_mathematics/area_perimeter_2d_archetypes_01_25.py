@@ -96,6 +96,7 @@ def arch_01_perimeter_of_rectangles_and_squares(rng: random.Random) -> Dict[str,
         "sample_answer": f"{p} cm",
         "tolerance": 0.0,
         "marking_schema": schema,
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in (schema)) + f"\n\n**Step 2 (Final Answer):**\n{str(p)}",
         "hints": hints,
         "misconception_tags": ["perimeter_formula_error", "adding_only_two_sides_error"],
     }
@@ -149,6 +150,7 @@ def arch_02_area_of_squares_and_rectangles(rng: random.Random) -> Dict[str, Any]
         "sample_answer": f"{area} cm²",
         "tolerance": 0.0,
         "marking_schema": schema,
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in (schema)) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": hints,
         "misconception_tags": ["area_vs_perimeter_confusion", "multiplication_arithmetic_error"],
     }
@@ -177,6 +179,10 @@ def arch_03_find_missing_dimension_given_area_or_perimeter(rng: random.Random) -
             {"step": f"State area formula: Area = l * b => b = Area / l", "marks": 1},
             {"step": f"Calculate: {area} / {l} = {b} metres", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"State area formula: Area = l * b => b = Area / l", "marks": 1},
+            {"step": f"Calculate: {area} / {l} = {b} metres", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(b)}",
         "hints": [
             "Since $\\text{Area} = l \\times b$, rearrange to solve for breadth: $b = \\frac{\\text{Area}}{l}$.",
             f"Divide ${area}$ by ${l}$.",
@@ -211,6 +217,10 @@ def arch_04_perimeter_of_triangles_all_types(rng: random.Random) -> Dict[str, An
             {"step": "State perimeter formula: P = a + b + c", "marks": 1},
             {"step": f"Calculate: {a} + {b} + {c} = {perimeter} m", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State perimeter formula: P = a + b + c", "marks": 1},
+            {"step": f"Calculate: {a} + {b} + {c} = {perimeter} m", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(perimeter)}",
         "hints": [
             "The perimeter of any triangle is the sum of its three sides.",
             f"Add: ${a} + {b} + {c}$.",
@@ -245,6 +255,10 @@ def arch_05_area_of_right_angled_triangles(rng: random.Random) -> Dict[str, Any]
             {"step": "State area formula: Area = 1/2 * base * height", "marks": 1},
             {"step": f"Calculate: 1/2 * {b} * {h} = {area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State area formula: Area = 1/2 * base * height", "marks": 1},
+            {"step": f"Calculate: 1/2 * {b} * {h} = {area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "In a right-angled triangle, the two legs meeting at $90^\\circ$ serve as the base and perpendicular height.",
             f"Area $= \\frac{{1}}{{2}} \\times {b} \\times {h}$.",
@@ -280,6 +294,10 @@ def arch_06_area_of_acute_triangles_given_base_and_height(rng: random.Random) ->
             {"step": "State area formula: Area = 1/2 * base * height", "marks": 1},
             {"step": f"Calculate: 1/2 * {b} * {h} = {area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State area formula: Area = 1/2 * base * height", "marks": 1},
+            {"step": f"Calculate: 1/2 * {b} * {h} = {area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "Formula: $\\text{Area} = \\frac{1}{2} b h$.",
             f"Multiply: $\\frac{{1}}{{2}} \\times {b} \\times {h}$.",
@@ -315,6 +333,10 @@ def arch_07_area_of_obtuse_triangles_external_altitude(rng: random.Random) -> Di
             {"step": "Recognize that external altitude is the true perpendicular height h corresponding to base b", "marks": 1},
             {"step": f"Calculate: Area = 1/2 * {b} * {h} = {area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Recognize that external altitude is the true perpendicular height h corresponding to base b", "marks": 1},
+            {"step": f"Calculate: Area = 1/2 * {b} * {h} = {area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "The area of an obtuse triangle still uses $\\text{Area} = \\frac{1}{2} b h$, using the base of the triangle (not the extended base).",
             f"$\\text{{Area}} = \\frac{{1}}{{2}} \\times {b} \\times {h}$.",
@@ -347,6 +369,10 @@ def arch_08_find_base_or_height_of_triangle_given_area(rng: random.Random) -> Di
             {"step": "Rearrange formula: Area = 1/2 * b * h => h = (2 * Area) / b", "marks": 1},
             {"step": f"Calculate: (2 * {area}) / {b} = {2 * area} / {b} = {h} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Rearrange formula: Area = 1/2 * b * h => h = (2 * Area) / b", "marks": 1},
+            {"step": f"Calculate: (2 * {area}) / {b} = {2 * area} / {b} = {h} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(h)}",
         "hints": [
             "Start with $\\text{Area} = \\frac{1}{2} b h$. Multiply both sides by $2$: $2 \\times \\text{Area} = b \\times h$.",
             f"Then divide by base: $h = \\frac{{2 \\times {area}}}{{{b}}}$.",
@@ -379,6 +405,10 @@ def arch_09_perimeter_of_parallelogram_and_rhombus(rng: random.Random) -> Dict[s
             {"step": "State perimeter formula for parallelogram: P = 2(a + b)", "marks": 1},
             {"step": f"Calculate: 2 * ({a} + {b}) = 2 * {a + b} = {perimeter} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State perimeter formula for parallelogram: P = 2(a + b)", "marks": 1},
+            {"step": f"Calculate: 2 * ({a} + {b}) = 2 * {a + b} = {perimeter} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(perimeter)}",
         "hints": [
             "Opposite sides of a parallelogram are equal in length.",
             f"Perimeter $= 2 \\times ({a} + {b})$.",
@@ -415,6 +445,10 @@ def arch_10_area_of_parallelogram_base_times_height(rng: random.Random) -> Dict[
             {"step": "State area formula: Area = base * perpendicular_height (ignore slanted side)", "marks": 1},
             {"step": f"Calculate: {b} * {h} = {area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State area formula: Area = base * perpendicular_height (ignore slanted side)", "marks": 1},
+            {"step": f"Calculate: {b} * {h} = {area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "Area of a parallelogram is $\\text{base} \\times \\text{perpendicular height}$. Never multiply by the slanted side.",
             f"Multiply: ${b} \\times {h}$.",
@@ -447,6 +481,10 @@ def arch_11_find_perpendicular_height_of_parallelogram(rng: random.Random) -> Di
             {"step": "State formula: Area = base * height => height = Area / base", "marks": 1},
             {"step": f"Calculate: {area} / {b} = {h} metres", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State formula: Area = base * height => height = Area / base", "marks": 1},
+            {"step": f"Calculate: {area} / {b} = {h} metres", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(h)}",
         "hints": [
             "Since $\\text{Area} = b \\times h$, rearrange: $h = \\frac{\\text{Area}}{b}$.",
             f"Divide ${area}$ by ${b}$.",
@@ -482,6 +520,10 @@ def arch_12_area_of_rhombus_using_diagonals(rng: random.Random) -> Dict[str, Any
             {"step": "State area formula: Area = 1/2 * d1 * d2", "marks": 1},
             {"step": f"Calculate: 1/2 * {d1} * {d2} = {area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State area formula: Area = 1/2 * d1 * d2", "marks": 1},
+            {"step": f"Calculate: 1/2 * {d1} * {d2} = {area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "Formula for area of a rhombus using diagonals: $\\text{Area} = \\frac{1}{2} d_1 d_2$.",
             f"Multiply: $\\frac{{1}}{{2}} \\times {d1} \\times {d2}$.",
@@ -516,6 +558,10 @@ def arch_13_area_of_kite_using_diagonals(rng: random.Random) -> Dict[str, Any]:
             {"step": "State area formula: Area = 1/2 * d1 * d2", "marks": 1},
             {"step": f"Calculate: 1/2 * {d1} * {d2} = {area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State area formula: Area = 1/2 * d1 * d2", "marks": 1},
+            {"step": f"Calculate: 1/2 * {d1} * {d2} = {area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "The area of a kite is half the product of its diagonals: $\\text{Area} = \\frac{1}{2} d_1 d_2$.",
             f"Calculate $\\frac{{1}}{{2}} \\times {d1} \\times {d2}$.",
@@ -548,6 +594,10 @@ def arch_14_find_missing_diagonal_of_rhombus_or_kite(rng: random.Random) -> Dict
             {"step": "State formula: Area = 1/2 * d1 * d2 => d2 = (2 * Area) / d1", "marks": 1},
             {"step": f"Calculate: (2 * {area}) / {d1} = {2 * area} / {d1} = {d2} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State formula: Area = 1/2 * d1 * d2 => d2 = (2 * Area) / d1", "marks": 1},
+            {"step": f"Calculate: (2 * {area}) / {d1} = {2 * area} / {d1} = {d2} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(d2)}",
         "hints": [
             "Start with $\\text{Area} = \\frac{1}{2} d_1 d_2$.",
             f"Multiply Area by $2$: $2 \\times {area} = {2 * area}$.",
@@ -585,6 +635,11 @@ def arch_15_area_of_trapezium_parallel_sides_and_height(rng: random.Random) -> D
             {"step": f"Add parallel sides: {a} + {b} = {a + b}", "marks": 1},
             {"step": f"Calculate: 1/2 * {a + b} * {h} = {area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State area formula: Area = 1/2 * (a + b) * h", "marks": 1},
+            {"step": f"Add parallel sides: {a} + {b} = {a + b}", "marks": 1},
+            {"step": f"Calculate: 1/2 * {a + b} * {h} = {area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "Formula for area of a trapezium: $\\text{Area} = \\frac{1}{2}(a + b)h$.",
             f"Sum parallel sides: ${a} + {b} = {a + b}\\text{{ cm}}$.",
@@ -619,6 +674,10 @@ def arch_16_find_height_or_parallel_side_of_trapezium(rng: random.Random) -> Dic
             {"step": "State formula: Area = 1/2 * (a + b) * h => h = (2 * Area) / (a + b)", "marks": 1},
             {"step": f"Calculate: (2 * {area}) / ({a} + {b}) = {2 * area} / {a + b} = {h} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State formula: Area = 1/2 * (a + b) * h => h = (2 * Area) / (a + b)", "marks": 1},
+            {"step": f"Calculate: (2 * {area}) / ({a} + {b}) = {2 * area} / {a + b} = {h} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(h)}",
         "hints": [
             "Formula: $h = \\frac{2 \\times \\text{Area}}{a + b}$.",
             f"Double the area: $2 \\times {area} = {2 * area}$.",
@@ -653,6 +712,10 @@ def arch_17_circumference_of_circle_given_radius_or_diameter(rng: random.Random)
             {"step": "State circumference formula: C = 2 * pi * r", "marks": 1},
             {"step": f"Substitute: 2 * (22/7) * {r} = {c} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State circumference formula: C = 2 * pi * r", "marks": 1},
+            {"step": f"Substitute: 2 * (22/7) * {r} = {c} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(c)}",
         "hints": [
             "Formula for circumference: $C = 2\\pi r$.",
             f"Substitute $r = {r}$ and $\\pi = \\frac{{22}}{{7}}$: $C = 2 \\times \\frac{{22}}{{7}} \\times {r}$.",
@@ -685,6 +748,10 @@ def arch_18_find_radius_or_diameter_given_circumference(rng: random.Random) -> D
             {"step": "State formula: C = 2 * pi * r => r = C / (2 * pi)", "marks": 1},
             {"step": f"Calculate: {c} / (2 * 22/7) = {c} * 7 / 44 = {r} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State formula: C = 2 * pi * r => r = C / (2 * pi)", "marks": 1},
+            {"step": f"Calculate: {c} / (2 * 22/7) = {c} * 7 / 44 = {r} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(r)}",
         "hints": [
             "Since $C = 2\\pi r$, rearrange: $r = \\frac{C}{2\\pi}$.",
             f"$r = \\frac{{{c}}}{{2 \\times \\frac{{22}}{{7}}}} = \\frac{{{c} \\times 7}}{{44}}$.",
@@ -721,6 +788,10 @@ def arch_19_perimeter_of_semicircle_curved_plus_diameter(rng: random.Random) -> 
             {"step": f"Calculate curved arc: pi * r = (22/7) * {r} = {arc} cm", "marks": 1},
             {"step": f"Add diameter: Perimeter = {arc} + {d} = {perimeter} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate curved arc: pi * r = (22/7) * {r} = {arc} cm", "marks": 1},
+            {"step": f"Add diameter: Perimeter = {arc} + {d} = {perimeter} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(perimeter)}",
         "hints": [
             "The boundary of a closed semicircle consists of two parts: the curved arc ($\\pi r$) AND the straight diameter ($2r$).",
             f"Curved arc $= \\frac{{22}}{{7}} \\times {r} = {arc}\\text{{ cm}}$. Diameter $= 2 \\times {r} = {d}\\text{{ cm}}$.",
@@ -757,6 +828,10 @@ def arch_20_perimeter_of_quarter_circle_quadrant(rng: random.Random) -> Dict[str
             {"step": f"Calculate curved arc: (1/4) * 2 * pi * r = (1/2) * (22/7) * {r} = {arc} cm", "marks": 1},
             {"step": f"Add the two straight radii: Perimeter = {arc} + 2({r}) = {perimeter} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate curved arc: (1/4) * 2 * pi * r = (1/2) * (22/7) * {r} = {arc} cm", "marks": 1},
+            {"step": f"Add the two straight radii: Perimeter = {arc} + 2({r}) = {perimeter} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(perimeter)}",
         "hints": [
             "The boundary of a quadrant consists of the curved arc plus the two straight edges (radii): $P = \\frac{1}{2}\\pi r + 2r$.",
             f"Curved arc $= {arc}\\text{{ cm}}$. Two radii $= 2 \\times {r} = {2 * r}\\text{{ cm}}$.",
@@ -791,6 +866,10 @@ def arch_21_area_of_circle_given_radius(rng: random.Random) -> Dict[str, Any]:
             {"step": "State area formula: Area = pi * r^2", "marks": 1},
             {"step": f"Calculate: (22/7) * {r}^2 = {area} m^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State area formula: Area = pi * r^2", "marks": 1},
+            {"step": f"Calculate: (22/7) * {r}^2 = {area} m^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             "Formula for area of a circle: $A = \\pi r^2$.",
             f"Square the radius: ${r}^2 = {r**2}$.",
@@ -824,6 +903,10 @@ def arch_22_area_of_circle_given_diameter(rng: random.Random) -> Dict[str, Any]:
             {"step": f"Halve diameter to find radius: r = {d} / 2 = {r} cm", "marks": 1},
             {"step": f"Calculate: Area = (22/7) * {r}^2 = {area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Halve diameter to find radius: r = {d} / 2 = {r} cm", "marks": 1},
+            {"step": f"Calculate: Area = (22/7) * {r}^2 = {area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(area)}",
         "hints": [
             f"First find the radius by dividing diameter by $2$: $r = \\frac{{{d}}}{{2}} = {r}\\text{{ cm}}$.",
             f"Then use $A = \\pi r^2$: $\\frac{{22}}{{7}} \\times {r}^2$.",
@@ -856,6 +939,10 @@ def arch_23_find_radius_of_circle_given_area(rng: random.Random) -> Dict[str, An
             {"step": "State formula: Area = pi * r^2 => r^2 = Area / pi", "marks": 1},
             {"step": f"Calculate: r^2 = {area} / (22/7) = {r**2} => r = {r} cm", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State formula: Area = pi * r^2 => r^2 = Area / pi", "marks": 1},
+            {"step": f"Calculate: r^2 = {area} / (22/7) = {r**2} => r = {r} cm", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(r)}",
         "hints": [
             "Since $A = \\pi r^2$, divide area by $\\pi$: $r^2 = \\frac{\\text{Area}}{\\pi}$.",
             f"$r^2 = \\frac{{{area} \\times 7}}{{22}} = {r**2}$.",
@@ -889,6 +976,10 @@ def arch_24_area_of_semicircle(rng: random.Random) -> Dict[str, Any]:
             {"step": "State formula: Area = 1/2 * pi * r^2", "marks": 1},
             {"step": f"Calculate: 1/2 * (22/7) * {r}^2 = {semi_area} cm^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State formula: Area = 1/2 * pi * r^2", "marks": 1},
+            {"step": f"Calculate: 1/2 * (22/7) * {r}^2 = {semi_area} cm^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(semi_area)}",
         "hints": [
             "A semicircle is exactly half of a full circle: $\\text{Area} = \\frac{1}{2} \\pi r^2$.",
             f"Full circle area $= {full_area}\\text{{ cm}}^2$.",
@@ -922,6 +1013,10 @@ def arch_25_area_of_quarter_circle_quadrant(rng: random.Random) -> Dict[str, Any
             {"step": "State formula: Area = 1/4 * pi * r^2", "marks": 1},
             {"step": f"Calculate: 1/4 * (22/7) * {r}^2 = {quad_area} m^2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State formula: Area = 1/4 * pi * r^2", "marks": 1},
+            {"step": f"Calculate: 1/4 * (22/7) * {r}^2 = {quad_area} m^2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(quad_area)}",
         "hints": [
             "A quadrant is one quarter of a circle: $\\text{Area} = \\frac{1}{4} \\pi r^2$.",
             f"Full circle area $= {full_area}\\text{{ m}}^2$.",

@@ -49,7 +49,7 @@ def gen_subskill_41(r: random.Random) -> Dict[str, Any]:
 
     t1 = "Calculate how many cartons fit along length and width for Orientation 1."
     t2 = "Calculate how many cartons fit along length and width for Orientation 2 (rotated 90°)."
-    t3 = f"Orientation 1: ({pallet_l} ÷ {carton_l} = {pallet_l // carton_l}) × ({pallet_w} ÷ {carton_w} = {pallet_w // carton_w}) = {fit_1}. Orientation 2: ({pallet_l} ÷ {carton_w} = {pallet_l // carton_w}) × ({pallet_w} ÷ {carton_l} = {pallet_w // carton_l}) = {fit_2}. Maximum = {max_cartons}."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Orientation 1: Length fit = {pallet_l} ÷ {carton_l} = {pallet_l // carton_l}; Width fit = {pallet_w} ÷ {carton_w} = {pallet_w // carton_w}; Total = {pallet_l // carton_l} × {pallet_w // carton_w} = {fit_1} [1 Mark: Method].",
@@ -100,7 +100,7 @@ def gen_subskill_42(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Subtract the pallet base height (150 mm) from the maximum allowed height (1 800 mm)."
     t2 = f"Divide the remaining height ({available_h_mm} mm) by the height of one carton ({carton_h_mm} mm)."
-    t3 = f"Available height = 1 800 - 150 = {available_h_mm} mm. Layers = {available_h_mm} ÷ {carton_h_mm} = {available_h_mm / carton_h_mm:.2f} → {layers_count} full layers."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate available height for cartons: 1 800 mm - 150 mm = {available_h_mm} mm [1 Mark: Method].",
@@ -159,8 +159,8 @@ def gen_subskill_43(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = f"Calculate total number of cartons: {layers} layers × {cartons_per_layer} = {total_cartons} cartons."
-    t2 = f"Calculate total carton mass: {total_cartons} × {_fmt(mass_per_carton_kg, 1)} kg = {_fmt(carton_mass_total, 1)} kg."
-    t3 = f"Add the 25,0 kg pallet base: {_fmt(carton_mass_total, 1)} + 25 = {_fmt(total_pallet_mass_kg, 1)} kg. Compare to 1 000 kg."
+    t2 = f"Evaluate Calculate total carton mass: {total_cartons} × {_fmt(mass_per_carton_kg, 1)} kg carefully and check the units."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Total cartons = {layers} × {cartons_per_layer} = {total_cartons} cartons [1 Mark: Method].",
@@ -256,7 +256,7 @@ def gen_subskill_45(r: random.Random) -> Dict[str, Any]:
     ]
 
     t1 = "A 40 ft container is roughly double the length of a 20 ft container (12 m vs 6 m)."
-    t2 = "Since a 20 ft container accommodates 10 standard pallets, a 40 ft container accommodates approximately 2 × 10 = 20 to 21 pallets."
+    t2 = "Evaluate Since a 20 ft container accommodates 10 standard pallets, a 40 ft container accommodates approximately 2 × 10 carefully and check the units."
     t3 = "The standard capacity is 20 to 21 standard 1 200 mm × 1 000 mm pallets."
 
     explanation = [
@@ -311,7 +311,7 @@ def gen_subskill_46(r: random.Random) -> Dict[str, Any]:
 
     t1 = f"Calculate the volume of one loaded pallet: 1,2 m × 1,0 m × {_fmt(pallet_h_m, 2)} m."
     t2 = f"Multiply by 10 to get total cargo volume, then divide by {_fmt(container_vol_m3, 1)} m³."
-    t3 = f"Single pallet = {_fmt(single_pallet_vol_m3, 3)} m³. Total = {_fmt(total_cargo_vol_m3, 2)} m³. Efficiency = ({_fmt(total_cargo_vol_m3, 2)} ÷ {_fmt(container_vol_m3, 1)}) × 100 = {_fmt(efficiency_pct, 1)}%."
+    t3 = "Use the map scale ratio and compass direction convention ('from A to B') to verify your answer."
 
     explanation = [
         f"Step 1: Calculate single pallet volume = 1,2 × 1,0 × {_fmt(pallet_h_m, 2)} = {_fmt(single_pallet_vol_m3, 3)} m³ [1 Mark: Method].",

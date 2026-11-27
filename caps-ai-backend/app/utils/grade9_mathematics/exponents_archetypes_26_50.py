@@ -55,8 +55,8 @@ def arch_26_scientific_notation_addition_same_powers_of_ten(rng: random.Random) 
         ],
         "hints": [
             "Since both numbers have the same power of 10, simply add the leading decimals.",
-            f"Add {a_str} + {b_str}.",
-            f"Answer: {ans}.",
+            'Recall the governing rule, relationship, or classification for scientific notation addition same powers of ten and write out the setup step.',
+            'Execute the full calculation or structured reasoning for scientific notation addition same powers of ten, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -354,7 +354,7 @@ def arch_32_prime_base_factorization_mixed_bases_2_3_5(rng: random.Random) -> Di
         "hints": [
             "6 = 2 * 3, 10 = 2 * 5, 15 = 3 * 5.",
             "Group and cancel like prime bases.",
-            f"Answer: {ans}.",
+            'Execute the full calculation or structured reasoning for prime base factorization mixed bases 2 3 5, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -403,8 +403,8 @@ def arch_33_exponential_growth_branching_problem(rng: random.Random) -> Dict[str
         ],
         "hints": [
             "Each stage doubles the previous amount.",
-            f"Calculate 2^{target_stage}.",
-            f"Total nodes: {ans}.",
+            'Recall the governing rule, relationship, or classification for exponential growth branching problem and write out the setup step.',
+            'Execute the full calculation or structured reasoning for exponential growth branching problem, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -487,7 +487,7 @@ def arch_35_exponential_equation_base_3_and_base_5(rng: random.Random) -> Dict[s
         ],
         "hints": [
             f"Express {val} with base {base}.",
-            f"x = {x_val}.",
+            'Recall the governing rule, relationship, or classification for exponential equation base 3 and base 5 and write out the setup step.',
         ],
     }
 
@@ -529,8 +529,8 @@ def arch_36_exponential_equation_fractional_value_negative_solution(rng: random.
         ],
         "hints": [
             "Use negative exponents to express fractions with power form.",
-            f"1/{denom} = {base}^(-{exp_pos}).",
-            f"Answer: x = {ans}.",
+            'Recall the governing rule, relationship, or classification for exponential equation fractional value negative solution and write out the setup step.',
+            'Execute the full calculation or structured reasoning for exponential equation fractional value negative solution, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -671,7 +671,7 @@ def arch_39_exponential_equation_linear_expression_both_sides(rng: random.Random
         "hints": [
             f"Rewrite {rhs} in base {base}.",
             "Equate the exponents and solve the linear equation.",
-            f"Answer: x = {ans}.",
+            'Execute the full calculation or structured reasoning for exponential equation linear expression both sides, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -766,7 +766,7 @@ def arch_41_exponential_equation_coefficient_division_first(rng: random.Random) 
         "hints": [
             f"First divide both sides by {c}.",
             f"Then write {pow_val} as 2^x.",
-            f"Result: x = {x_val}.",
+            'Execute the full calculation or structured reasoning for exponential equation coefficient division first, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -850,7 +850,7 @@ def arch_43_exponential_equation_negative_base_and_sign(rng: random.Random) -> D
         ],
         "hints": [
             f"Express {rhs} as a power of -2.",
-            f"x = {ans}.",
+            'Recall the governing rule, relationship, or classification for exponential equation negative base and sign and write out the setup step.',
         ],
     }
 
@@ -983,7 +983,7 @@ def arch_46_compound_algebraic_fraction_factorisation_terms(rng: random.Random) 
         ],
         "hints": [
             f"Take out {b}^x as a common factor in the numerator.",
-            f"Cancel {b}^x.",
+            'Recall the governing rule, relationship, or classification for compound algebraic fraction factorisation terms and write out the setup step.',
             f"Final integer value: {ans}.",
         ],
     }
@@ -1118,8 +1118,8 @@ def arch_49_error_analysis_diagnosing_negative_sign_outside_brackets(rng: random
         ],
         "hints": [
             "Powers come before negation in BODMAS.",
-            f"-{base}^2 = -({val}).",
-            f"Correct: {ans}.",
+            'Recall the governing rule, relationship, or classification for error analysis diagnosing negative sign outside brackets and write out the setup step.',
+            'Execute the full calculation or structured reasoning for error analysis diagnosing negative sign outside brackets, checking units, signs, and Exponents conventions.',
         ],
     }
 

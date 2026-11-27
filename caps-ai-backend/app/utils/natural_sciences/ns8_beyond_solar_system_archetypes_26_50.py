@@ -55,7 +55,7 @@ def arch_26_hubble_galaxy_classification_system_overview(rng: random.Random) -> 
         "hints": {
             "tier_1": f"What is the key visual feature of a {cat} galaxy?",
             "tier_2": f"It has {desc[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hubble galaxy classification system overview, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["hubble_galaxy_classification_overview"]
     }
@@ -97,7 +97,7 @@ def arch_27_spiral_galaxies_morphology_and_star_formation(rng: random.Random) ->
         "hints": {
             "tier_1": "What raw materials do new stars need to form?",
             "tier_2": "Dense molecular gas and dust clouds compressed by gravity.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for spiral galaxies morphology and star formation, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["spiral_galaxy_star_formation_mechanism"]
     }
@@ -139,7 +139,7 @@ def arch_28_barred_spiral_galaxies_milky_way_classification(rng: random.Random) 
         "hints": {
             "tier_1": "Where do the spiral arms attach in a barred spiral galaxy?",
             "tier_2": "To the ends of an elongated central bar of stars.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for barred spiral galaxies milky way classification, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["barred_spiral_morphology_difference"]
     }
@@ -181,7 +181,7 @@ def arch_29_elliptical_galaxies_characteristics_and_stellar_population(rng: rand
         "hints": {
             "tier_1": "What essential material is missing in elliptical galaxies?",
             "tier_2": "Cold interstellar gas and dust needed to make new stars.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for elliptical galaxies characteristics and stellar population, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["elliptical_galaxy_star_formation_cessation"]
     }
@@ -222,7 +222,7 @@ def arch_30_irregular_galaxies_chaotic_structure_and_gas_content(rng: random.Ran
         "hints": {
             "tier_1": "What disrupts a galaxy's neat shape?",
             "tier_2": "Gravitational tidal interactions with larger companion galaxies.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for irregular galaxies chaotic structure and gas content, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["irregular_galaxy_tidal_disruption"]
     }
@@ -264,7 +264,7 @@ def arch_31_lenticular_galaxies_intermediate_lens_structure(rng: random.Random) 
         "hints": {
             "tier_1": "Lenticular galaxies have a disk but what do they lack?",
             "tier_2": "They lack spiral arms and ongoing star formation.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for lenticular galaxies intermediate lens structure, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["lenticular_galaxy_transitional_morphology"]
     }
@@ -309,7 +309,7 @@ def arch_32_large_and_small_magellanic_clouds_satellite_galaxies(rng: random.Ran
         "hints": {
             "tier_1": "Are the Magellanic Clouds clouds of water or satellite galaxies?",
             "tier_2": "Satellite dwarf galaxies orbiting the Milky Way.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for large and small magellanic clouds satellite galaxies, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["magellanic_clouds_satellite_dwarf_galaxies"]
     }
@@ -351,7 +351,7 @@ def arch_33_andromeda_galaxy_m31_distance_and_characteristics(rng: random.Random
         "hints": {
             "tier_1": "Is Andromeda a spiral galaxy larger or smaller than the Milky Way?",
             "tier_2": "It is a larger spiral galaxy with about 1 trillion stars.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for andromeda galaxy m31 distance and characteristics, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["andromeda_scale_and_structure"]
     }
@@ -393,7 +393,7 @@ def arch_34_milky_way_andromeda_future_collision_merger(rng: random.Random) -> D
         "hints": {
             "tier_1": "Think about the vast empty space between stars.",
             "tier_2": "Interstellar space is so vast that individual stars pass right by each other.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for milky way andromeda future collision merger, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["galactic_collision_star_sparsity"]
     }
@@ -435,7 +435,7 @@ def arch_35_local_group_gravitationally_bound_galaxy_cluster(rng: random.Random)
         "hints": {
             "tier_1": "Which three spiral galaxies dominate our Local Group?",
             "tier_2": "Andromeda, Milky Way, and Triangulum.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for local group gravitationally bound galaxy cluster, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["local_group_dominant_spiral_galaxies"]
     }
@@ -478,7 +478,7 @@ def arch_36_virgo_cluster_dense_galaxy_concentration(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Is the Virgo Cluster the gravitational heart of our local supercluster?",
             "tier_2": "Yes, it houses 1 000-2 000 galaxies at the heart of our supercluster.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for virgo cluster dense galaxy concentration, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["virgo_cluster_gravitational_center"]
     }
@@ -520,7 +520,7 @@ def arch_37_laniakea_supercluster_our_cosmic_home(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "What defines Laniakea like a river drainage basin?",
             "tier_2": "The inward flow of galaxies toward the Great Attractor.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for laniakea supercluster our cosmic home, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["laniakea_supercluster_gravitational_watershed"]
     }
@@ -562,7 +562,7 @@ def arch_38_cosmic_web_filaments_walls_and_giant_voids(rng: random.Random) -> Di
         "hints": {
             "tier_1": "What are the two main parts of the cosmic web?",
             "tier_2": "Luminous filaments of galaxies and enormous dark empty voids.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for cosmic web filaments walls and giant voids, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["cosmic_web_filaments_and_voids"]
     }
@@ -604,7 +604,7 @@ def arch_39_observable_universe_definition_and_event_horizon(rng: random.Random)
         "hints": {
             "tier_1": "Why can't we see farther than light has traveled since the Big Bang?",
             "tier_2": "The light hasn't had enough time to reach us yet.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for observable universe definition and event horizon, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["observable_universe_particle_horizon"]
     }
@@ -647,7 +647,7 @@ def arch_40_observable_universe_scale_93_billion_light_years(rng: random.Random)
         "hints": {
             "tier_1": "What happened to the space between galaxies while light was traveling?",
             "tier_2": "The space itself expanded continuously.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for observable universe scale 93 billion light years, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["expansion_of_space_observable_universe_scale"]
     }
@@ -688,7 +688,7 @@ def arch_41_cosmic_expansion_hubble_law_space_stretching(rng: random.Random) -> 
         "hints": {
             "tier_1": "What is expanding: galaxies moving through space, or space itself stretching?",
             "tier_2": "Space itself is stretching between galaxies.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for cosmic expansion hubble law space stretching, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["hubble_law_cosmic_expansion"]
     }
@@ -730,7 +730,7 @@ def arch_42_cosmological_redshift_stretching_light_waves(rng: random.Random) -> 
         "hints": {
             "tier_1": "What happens to the wavelength of light as the space it travels through stretches?",
             "tier_2": "The wavelength lengthens (shifts toward red).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for cosmological redshift stretching light waves, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["cosmological_redshift_space_stretching"]
     }
@@ -772,7 +772,7 @@ def arch_43_big_bang_origin_13_point_8_billion_years(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Did the Big Bang explode into empty space or did it create space itself?",
             "tier_2": "It was the rapid expansion of space and time itself from a hot, dense state.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for big bang origin 13 point 8 billion years, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["big_bang_nature_expansion_of_space"]
     }
@@ -814,7 +814,7 @@ def arch_44_cosmic_microwave_background_radiation_relic_glow(rng: random.Random)
         "hints": {
             "tier_1": "What relic glow from the early universe fills all of space?",
             "tier_2": "The Cosmic Microwave Background (CMB).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for cosmic microwave background radiation relic glow, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["cmbr_big_bang_relic_proof"]
     }
@@ -856,7 +856,7 @@ def arch_45_dark_matter_invisible_mass_holding_galaxies(rng: random.Random) -> D
         "hints": {
             "tier_1": "Does dark matter emit light or does it only exert gravity?",
             "tier_2": "It emits no light, but exerts massive gravitational influence.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for dark matter invisible mass holding galaxies, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["dark_matter_gravitational_evidence"]
     }
@@ -918,7 +918,7 @@ def arch_46_gravitational_lensing_bending_light_around_mass(rng: random.Random) 
         "hints": {
             "tier_1": "Does massive gravity bend the spacetime through which light travels?",
             "tier_2": "Yes, curving light rays into magnified arcs and multiple images.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for gravitational lensing bending light around mass, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["gravitational_lensing_spacetime_curvature"]
     }
@@ -960,7 +960,7 @@ def arch_47_dark_energy_accelerating_universal_expansion(rng: random.Random) -> 
         "hints": {
             "tier_1": "Does dark energy speed up or slow down cosmic expansion?",
             "tier_2": "It drives the accelerated expansion of the universe.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for dark energy accelerating universal expansion, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["dark_energy_accelerated_expansion"]
     }
@@ -1003,7 +1003,7 @@ def arch_48_galaxy_zoo_citizen_science_crowdsourced_astronomy(rng: random.Random
         "hints": {
             "tier_1": "What did volunteers classify in Galaxy Zoo?",
             "tier_2": "The shapes and morphologies of distant galaxies.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for galaxy zoo citizen science crowdsourced astronomy, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["galaxy_zoo_citizen_science_morphology"]
     }
@@ -1046,7 +1046,7 @@ def arch_49_salt_telescope_sutherland_dark_sky_advantage(rng: random.Random) -> 
         "hints": {
             "tier_1": "Why build giant telescopes in the Karoo?",
             "tier_2": "Dark, unpolluted, dry skies with stable air.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for salt telescope sutherland dark sky advantage, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["salt_observatory_sutherland_dark_sky"]
     }
@@ -1094,7 +1094,7 @@ def arch_50_beyond_solar_system_comprehensive_diagnostic_autopsy(rng: random.Ran
         "hints": {
             "tier_1": f"What causes {trait} in {obj}?",
             "tier_2": f"Review the astrophysics: {cause[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for beyond solar system comprehensive diagnostic autopsy, checking units, signs, and Beyond Solar System conventions.'
         },
         "misconception_tags": ["beyond_solar_system_diagnostic_autopsy"]
     }

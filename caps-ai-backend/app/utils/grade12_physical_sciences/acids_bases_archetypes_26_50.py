@@ -1202,7 +1202,7 @@ def build_41_vinegar_ethanoic_acid_percentage(seed: Optional[int] = None) -> Dic
         },
         "hints": {
             "tier_1": "Titration gives $c_a$. Then find mass of solute in 100 cm3 of solution.",
-            "tier_2": "$m = c \\times V \\times M$, with $V = 0{{,}}1\\text{ dm}^3$.",
+            "tier_2": "$m = c \\times V \\times M$, with $V = 0{,}1\\text{ dm}^3$.",
             "tier_3": f"$c_a = {_fmt_sa(ca)}$; mass in 100 cm3 = {_fmt_sa(percent_mv)} g = {_fmt_sa(percent_mv)}%.",
         },
         "misconception_tags": ["percent_mv_definition_error", "vinegar_molar_mass_omission"],
@@ -1616,7 +1616,7 @@ def build_46_back_titration_nitrogen_kjeldahl(seed: Optional[int] = None) -> Dic
         },
         "hints": {
             "tier_1": "Carefully track two 1:2 ratios: $2\\text{NH}_3 : 1\\text{H}_2\\text{SO}_4$ and $1\\text{H}_2\\text{SO}_4 : 2\\text{NaOH}$.",
-            "tier_2": "Each mole of $\\text{NH}_3$ contains $14{{,}}01\\text{ g}$ of nitrogen.",
+            "tier_2": "Each mole of $\\text{NH}_3$ contains $14{,}01\\text{ g}$ of nitrogen.",
             "tier_3": f"$\\%\\text{{N}} = {_fmt_sa(percent_n)}\\%$.",
         },
         "misconception_tags": ["nitrogen_molar_mass_diatomic_confusion", "diprotic_ratio_confusion"],
@@ -1892,7 +1892,7 @@ def build_50_capstone_exam_titration_autopsy(seed: Optional[int] = None) -> Dict
             "carry_forward_rule": "consequential_accuracy",
         },
         "hints": {
-            "tier_1": "This is a full NSC exam question combining standard preparation, titration calculation, and salt hydrolysis.",
+            "tier_1": 'This is a full final exam question combining standard preparation, titration calculation, and salt hydrolysis.',
             "tier_2": "Mole ratio $n_a:n_b = 1:2$. Anion hydrolysis shifts equivalence pH > 7.",
             "tier_3": f"$c_a = {_fmt_sa(c_oxalic, 4)}$; $c_b = {_fmt_sa(cb)}$; Indicator: Phenolphthalein.",
         },

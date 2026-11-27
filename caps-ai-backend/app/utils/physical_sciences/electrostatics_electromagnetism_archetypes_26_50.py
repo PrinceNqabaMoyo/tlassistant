@@ -59,8 +59,8 @@ def _b26_magnetic_field_around_straight_conductor(r: random.Random) -> Dict[str,
 
     ans_latex = (
         rf"1.\; \text{{Hold the conductor in the right hand with the thumb pointing in the direction of conventional current (from + to -); "
-        rf"the curled fingers point in the direction of the magnetic field.}}\n"
-        rf"2.\; \text{{Concentric circles around the wire, directed {loop_sense}.}}\n"
+        rf"the curled fingers point in the direction of the magnetic field.}}" "\n"
+        rf"2.\; \text{{Concentric circles around the wire, directed {loop_sense}.}}" "\n"
         rf"3.\; \text{{At Q (right): {right_side}; at P (left): {left_side}.}}"
     )
 
@@ -125,7 +125,7 @@ def _b27_magnetic_field_magnitude_straight_wire(r: random.Random) -> Dict[str, A
     )
 
     ans_latex = (
-        rf"1.\; B \propto I \text{{ (directly proportional to current) and }} B \propto \frac{{1}}{{r}} \text{{ (inversely proportional to distance).}}\n"
+        rf"1.\; B \propto I \text{{ (directly proportional to current) and }} B \propto \frac{{1}}{{r}} \text{{ (inversely proportional to distance).}}" "\n"
         rf"2.\; B_{{\text{{new}}}} = B \times \frac{{{i_factor}}}{{{r_factor}}} = ({_fmt_sci(b_tesla)}) \times \frac{{{i_factor}}}{{{r_factor}}} = {_fmt_sci(b_new)}\text{{ T}}"
     )
 
@@ -179,7 +179,7 @@ def _b28_magnetic_field_current_loop(r: random.Random) -> Dict[str, Any]:
     ])
 
     svg = _clean_svg(f"""
-<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>
   <rect width="320" height="200" fill="#f8fafc" rx="8"/>
   <circle cx="160" cy="100" r="60" fill="none" stroke="#d97706" stroke-width="4"/>
   <circle cx="160" cy="100" r="5" fill="#1e293b"/>
@@ -196,8 +196,8 @@ def _b28_magnetic_field_current_loop(r: random.Random) -> Dict[str, Any]:
     )
 
     ans_latex = (
-        rf"1.\; \text{{At the centre }} O\text{{, the magnetic field is directed {center_dir}.}}\n"
-        rf"2.\; \text{{{face_pole} (since {sense} current corresponds to a {face_pole}).}}\n"
+        rf"1.\; \text{{At the centre }} O\text{{, the magnetic field is directed {center_dir}.}}" "\n"
+        rf"2.\; \text{{{face_pole} (since {sense} current corresponds to a {face_pole}).}}" "\n"
         rf"3.\; \text{{(i) Increase the current }} I\text{{; (ii) Increase the number of turns }} N\text{{ (or decrease the radius }} r\text{{ of the loop).}}"
     )
 
@@ -271,8 +271,8 @@ def _b29_solenoid_magnetic_field_polarity_and_factors(r: random.Random) -> Dict[
 
     ans_latex = (
         rf"1.\; \text{{Grip the solenoid with the right hand so the fingers curl in the direction of conventional current around the coils; "
-        rf"the extended thumb points towards the North pole.}}\n"
-        rf"2.\; \text{{End X is a {left_pole}; End Y is a {right_pole}.}}\n"
+        rf"the extended thumb points towards the North pole.}}" "\n"
+        rf"2.\; \text{{End X is a {left_pole}; End Y is a {right_pole}.}}" "\n"
         rf"3.\; \text{{Inside field: uniform (parallel, equally spaced lines from South to North). Strengthen by: (i) increasing current }} I\text{{, "
         rf"(ii) increasing number of turns per unit length, (iii) inserting a soft iron core.}}"
     )
@@ -335,7 +335,7 @@ def _b30_magnetic_flux_perpendicular_surface(r: random.Random) -> Dict[str, Any]
 
     ans_latex = (
         rf"1.\; \text{{Magnetic flux is the product of the magnetic flux density }} B\text{{, the area }} A\text{{, and the cosine of the angle }} \theta "
-        rf"\text{{ between the magnetic field and the normal to the surface. SI unit: weber (Wb).}}\n"
+        rf"\text{{ between the magnetic field and the normal to the surface. SI unit: weber (Wb).}}" "\n"
         rf"2.\; \Phi = B A \cos\theta = ({_fmt_sa(b_val, 2)})({_fmt_sa(area_m2, 3)})\cos(0^\circ) = {_fmt_sa(phi, 4)}\text{{ Wb}}"
     )
 
@@ -409,7 +409,7 @@ def _b31_magnetic_flux_angled_surface(r: random.Random) -> Dict[str, Any]:
     )
 
     ans_latex = (
-        rf"1.\; \theta = 90^\circ - {plane_angle}^\circ = {normal_angle}^\circ\n"
+        rf"1.\; \theta = 90^\circ - {plane_angle}^\circ = {normal_angle}^\circ" "\n"
         rf"2.\; \Phi = B A \cos\theta = ({_fmt_sa(b_val, 2)})({_fmt_sa(area_m2, 2)})\cos({normal_angle}^\circ) = {_fmt_sa(phi, 4)}\text{{ Wb}}"
     )
 
@@ -472,7 +472,7 @@ def _b32_magnetic_flux_circular_coil(r: random.Random) -> Dict[str, Any]:
     )
 
     ans_latex = (
-        rf"1.\; A = \pi r^2 = \pi ({_fmt_sa(rad_m, 2)})^2 = {_fmt_sa(area, 5)}\text{{ m}}^2\n"
+        rf"1.\; A = \pi r^2 = \pi ({_fmt_sa(rad_m, 2)})^2 = {_fmt_sa(area, 5)}\text{{ m}}^2" "\n"
         rf"2.\; \Phi = B A \cos\theta = ({_fmt_sa(b_val, 2)})({_fmt_sa(area, 5)})\cos({theta_deg}^\circ) = {_fmt_sa(phi, 5)}\text{{ Wb}}"
     )
 
@@ -537,7 +537,7 @@ def _b33_magnetic_flux_rectangular_coil(r: random.Random) -> Dict[str, Any]:
     )
 
     ans_latex = (
-        rf"1.\; A = L \times W = ({_fmt_sa(l_cm/100, 2)})({_fmt_sa(w_cm/100, 2)}) = {_fmt_sa(area, 4)}\text{{ m}}^2\n"
+        rf"1.\; A = L \times W = ({_fmt_sa(l_cm/100, 2)})({_fmt_sa(w_cm/100, 2)}) = {_fmt_sa(area, 4)}\text{{ m}}^2" "\n"
         rf"2.\; \Phi = B A \cos({theta_deg}^\circ) = {_fmt_sa(phi_single, 5)}\text{{ Wb}}, \quad N\Phi = {n_turns} \times {_fmt_sa(phi_single, 5)} = {_fmt_sa(flux_linkage, 4)}\text{{ Wb-turns}}"
     )
 
@@ -603,8 +603,8 @@ def _b34_faradays_law_change_in_magnetic_field(r: random.Random) -> Dict[str, An
 
     ans_latex = (
         rf"1.\; \text{{The magnitude of the induced emf across the ends of a conductor is directly proportional to the rate of change "
-        rf"of magnetic flux linkage with the conductor.}}\n"
-        rf"2.\; \Delta\Phi = (B_f - B_i) A \cos(0^\circ) = ({_fmt_sa(b_final, 2)} - {_fmt_sa(b_init, 2)})({_fmt_sa(area_m2, 2)}) = {_fmt_sa(d_phi, 4)}\text{{ Wb}}\n"
+        rf"of magnetic flux linkage with the conductor.}}" "\n"
+        rf"2.\; \Delta\Phi = (B_f - B_i) A \cos(0^\circ) = ({_fmt_sa(b_final, 2)} - {_fmt_sa(b_init, 2)})({_fmt_sa(area_m2, 2)}) = {_fmt_sa(d_phi, 4)}\text{{ Wb}}" "\n"
         rf"3.\; |\varepsilon| = N \frac{{\Delta\Phi}}{{\Delta t}} = {n_turns} \times \frac{{{_fmt_sa(d_phi, 4)}}}{{{_fmt_sa(dt, 2)}}} = {_fmt_sa(abs(emf), 2)}\text{{ V}}"
     )
 
@@ -669,7 +669,7 @@ def _b35_faradays_law_change_in_coil_area(r: random.Random) -> Dict[str, Any]:
     )
 
     ans_latex = (
-        rf"1.\; \Delta\Phi = B (A_f - A_i)\cos(0^\circ) = {_fmt_sa(b_val, 2)}({_fmt_sa(a_final, 2)} - {_fmt_sa(a_init, 2)}) = {_fmt_sa(d_phi, 4)}\text{{ Wb}}\n"
+        rf"1.\; \Delta\Phi = B (A_f - A_i)\cos(0^\circ) = {_fmt_sa(b_val, 2)}({_fmt_sa(a_final, 2)} - {_fmt_sa(a_init, 2)}) = {_fmt_sa(d_phi, 4)}\text{{ Wb}}" "\n"
         rf"2.\; \varepsilon = -N \frac{{\Delta\Phi}}{{\Delta t}} = -{n_turns} \left(\frac{{{_fmt_sa(d_phi, 4)}}}{{{_fmt_sa(dt, 2)}}}\right) = {_fmt_sa(emf, 2)}\text{{ V}}. "
         rf"\text{{ The negative sign represents Lenz's Law (the induced emf opposes the change in magnetic flux).}}"
     )
@@ -735,7 +735,7 @@ def _b36_faradays_law_coil_rotation_half_turn(r: random.Random) -> Dict[str, Any
     )
 
     ans_latex = (
-        rf"1.\; \Phi_i = BA\cos(0^\circ) = +BA \text{{ and }} \Phi_f = BA\cos(180^\circ) = -BA\text{{, so }} \Delta\Phi = \Phi_f - \Phi_i = -2BA = {_fmt_sa(d_phi, 4)}\text{{ Wb.}}\n"
+        rf"1.\; \Phi_i = BA\cos(0^\circ) = +BA \text{{ and }} \Phi_f = BA\cos(180^\circ) = -BA\text{{, so }} \Delta\Phi = \Phi_f - \Phi_i = -2BA = {_fmt_sa(d_phi, 4)}\text{{ Wb.}}" "\n"
         rf"2.\; |\varepsilon| = N \frac{{|\Delta\Phi|}}{{\Delta t}} = {n_turns} \times \frac{{{_fmt_sa(abs(d_phi), 4)}}}{{{_fmt_sa(dt, 2)}}} = {_fmt_sa(abs(emf), 2)}\text{{ V}}"
     )
 
@@ -800,7 +800,7 @@ def _b37_faradays_law_coil_rotation_quarter_turn(r: random.Random) -> Dict[str, 
     )
 
     ans_latex = (
-        rf"1.\; \Phi_f = BA\cos(90^\circ) = 0\text{{ Wb}}\n"
+        rf"1.\; \Phi_f = BA\cos(90^\circ) = 0\text{{ Wb}}" "\n"
         rf"2.\; \Delta\Phi = 0 - ({_fmt_sa(b_val, 2)})({_fmt_sa(area_m2, 2)}) = {_fmt_sa(d_phi, 4)}\text{{ Wb}} \implies "
         rf"\varepsilon = -{n_turns} \left(\frac{{{_fmt_sa(d_phi, 4)}}}{{{_fmt_sa(dt, 2)}}}\right) = {_fmt_sa(emf, 2)}\text{{ V}}"
     )
@@ -863,7 +863,7 @@ def _b38_induced_current_in_closed_circuit(r: random.Random) -> Dict[str, Any]:
     )
 
     ans_latex = (
-        rf"1.\; |\varepsilon| = N \frac{{|\Delta\Phi|}}{{\Delta t}} = {n_turns} \times \frac{{{_fmt_sa(d_phi, 2)}}}{{{_fmt_sa(dt, 2)}}} = {_fmt_sa(emf_mag, 2)}\text{{ V}}\n"
+        rf"1.\; |\varepsilon| = N \frac{{|\Delta\Phi|}}{{\Delta t}} = {n_turns} \times \frac{{{_fmt_sa(d_phi, 2)}}}{{{_fmt_sa(dt, 2)}}} = {_fmt_sa(emf_mag, 2)}\text{{ V}}" "\n"
         rf"2.\; I = \frac{{|\varepsilon|}}{{R}} = \frac{{{_fmt_sa(emf_mag, 2)}}}{{{_fmt_sa(res_ohm)}}} = {_fmt_sa(curr_a, 2)}\text{{ A}}"
     )
 
@@ -929,7 +929,7 @@ def _b39_induced_charge_flow_through_galvanometer(r: random.Random) -> Dict[str,
     )
 
     ans_latex = (
-        rf"1.\; I = \frac{{N |\Delta\Phi|}}{{R \Delta t}} = \frac{{{n_turns} \times {_fmt_sa(d_phi, 3)}}}{{{_fmt_sa(res_ohm)} \times {_fmt_sa(dt, 2)}}} = {_fmt_sa(curr, 3)}\text{{ A}}\n"
+        rf"1.\; I = \frac{{N |\Delta\Phi|}}{{R \Delta t}} = \frac{{{n_turns} \times {_fmt_sa(d_phi, 3)}}}{{{_fmt_sa(res_ohm)} \times {_fmt_sa(dt, 2)}}} = {_fmt_sa(curr, 3)}\text{{ A}}" "\n"
         rf"2.\; \Delta Q = I \Delta t = \frac{{N |\Delta\Phi|}}{{R}} = {_fmt_sa(delta_q, 4)}\text{{ C (independent of }} \Delta t\text{{)}}"
     )
 
@@ -1003,8 +1003,8 @@ def _b40_lenzs_law_bar_magnet_entering_solenoid(r: random.Random) -> Dict[str, A
     )
 
     ans_latex = (
-        rf"1.\; \text{{The direction of the induced current is such that its magnetic field opposes the change in magnetic flux that produces it.}}\n"
-        rf"2.\; \text{{To oppose the approaching {pole_approaching} pole, End A becomes a {induced_near_pole} pole and End B becomes a {far_pole} pole.}}\n"
+        rf"1.\; \text{{The direction of the induced current is such that its magnetic field opposes the change in magnetic flux that produces it.}}" "\n"
+        rf"2.\; \text{{To oppose the approaching {pole_approaching} pole, End A becomes a {induced_near_pole} pole and End B becomes a {far_pole} pole.}}" "\n"
         rf"3.\; \text{{Repulsive (like poles repel to oppose the inward motion).}}"
     )
 
@@ -1079,8 +1079,8 @@ def _b41_lenzs_law_bar_magnet_leaving_solenoid(r: random.Random) -> Dict[str, An
     )
 
     ans_latex = (
-        rf"1.\; \text{{The magnetic flux linking the solenoid decreases as the magnet moves away.}}\n"
-        rf"2.\; \text{{To oppose the withdrawal of the {pole_receding} pole, End A becomes a {induced_near_pole} pole (attracting it) and End B becomes a {far_pole} pole.}}\n"
+        rf"1.\; \text{{The magnetic flux linking the solenoid decreases as the magnet moves away.}}" "\n"
+        rf"2.\; \text{{To oppose the withdrawal of the {pole_receding} pole, End A becomes a {induced_near_pole} pole (attracting it) and End B becomes a {far_pole} pole.}}" "\n"
         rf"3.\; \text{{Mechanical work must be done against the attractive magnetic force to pull the magnet away; this mechanical energy is converted into electrical energy.}}"
     )
 
@@ -1144,7 +1144,7 @@ def _b42_lenzs_law_current_loop_in_varying_field(r: random.Random) -> Dict[str, 
     )
 
     ans_latex = (
-        rf"1.\; \text{{Because the field directed {ext_dir} is {change_type}, the induced magnetic field points {ind_b_dir} to oppose the change.}}\n"
+        rf"1.\; \text{{Because the field directed {ext_dir} is {change_type}, the induced magnetic field points {ind_b_dir} to oppose the change.}}" "\n"
         rf"2.\; \text{{By the Right-Hand Rule, an induced field pointing {ind_b_dir} corresponds to a {ind_curr_dir} induced current.}}"
     )
 
@@ -1217,7 +1217,7 @@ def _b43_motional_emf_conducting_rod_on_rails(r: random.Random) -> Dict[str, Any
     )
 
     ans_latex = (
-        rf"1.\; \Delta\Phi = B \Delta A = B L \Delta x \implies |\varepsilon| = \frac{{\Delta\Phi}}{{\Delta t}} = B L \frac{{\Delta x}}{{\Delta t}} = B L v\n"
+        rf"1.\; \Delta\Phi = B \Delta A = B L \Delta x \implies |\varepsilon| = \frac{{\Delta\Phi}}{{\Delta t}} = B L \frac{{\Delta x}}{{\Delta t}} = B L v" "\n"
         rf"2.\; |\varepsilon| = B L v = ({_fmt_sa(b_val, 2)})({_fmt_sa(length_m, 2)})({_fmt_sa(vel_ms)}) = {_fmt_sa(emf, 2)}\text{{ V}}"
     )
 
@@ -1282,7 +1282,7 @@ def _b44_motional_emf_induced_current_and_magnetic_drag(r: random.Random) -> Dic
 
     ans_latex = (
         rf"1.\; |\varepsilon| = B L v = ({_fmt_sa(b_val, 2)})({_fmt_sa(length_m, 2)})({_fmt_sa(vel_ms)}) = {_fmt_sa(emf, 2)}\text{{ V}}, \quad "
-        rf"I = \frac{{|\varepsilon|}}{{R}} = \frac{{{_fmt_sa(emf, 2)}}}{{{_fmt_sa(res_ohm)}}} = {_fmt_sa(curr, 2)}\text{{ A}}\n"
+        rf"I = \frac{{|\varepsilon|}}{{R}} = \frac{{{_fmt_sa(emf, 2)}}}{{{_fmt_sa(res_ohm)}}} = {_fmt_sa(curr, 2)}\text{{ A}}" "\n"
         rf"2.\; F_B = I L B = ({_fmt_sa(curr, 2)})({_fmt_sa(length_m, 2)})({_fmt_sa(b_val, 2)}) = {_fmt_sa(f_mag, 3)}\text{{ N directed to the left (opposing motion)}}"
     )
 
@@ -1348,8 +1348,8 @@ def _b45_magnetic_force_on_moving_charged_particle(r: random.Random) -> Dict[str
     )
 
     ans_latex = (
-        rf"1.\; F = |q| v B \sin\theta\n"
-        rf"2.\; F = (1{{,}}6 \times 10^{{-19}})({_fmt_sci(vel)})({_fmt_sa(b_val, 2)})\sin({theta_deg}^\circ) = {_fmt_sci(force)}\text{{ N}}\n"
+        rf"1.\; F = |q| v B \sin\theta" "\n"
+        rf"2.\; F = (1{{,}}6 \times 10^{{-19}})({_fmt_sci(vel)})({_fmt_sa(b_val, 2)})\sin({theta_deg}^\circ) = {_fmt_sci(force)}\text{{ N}}" "\n"
         rf"3.\; F = 0\text{{ N (since }}\sin 0^\circ = 0\text{{)}}"
     )
 
@@ -1410,7 +1410,7 @@ def _b46_magnetic_force_on_current_carrying_conductor(r: random.Random) -> Dict[
     )
 
     ans_latex = (
-        rf"1.\; F = I L B \sin\theta = ({_fmt_sa(curr_a)})({_fmt_sa(len_m, 2)})({_fmt_sa(b_val, 2)})\sin({theta_deg}^\circ) = {_fmt_sa(force, 3)}\text{{ N}}\n"
+        rf"1.\; F = I L B \sin\theta = ({_fmt_sa(curr_a)})({_fmt_sa(len_m, 2)})({_fmt_sa(b_val, 2)})\sin({theta_deg}^\circ) = {_fmt_sa(force, 3)}\text{{ N}}" "\n"
         rf"2.\; \text{{The magnetic force reverses direction (180}}^\circ\text{{ opposite).}}"
     )
 
@@ -1469,8 +1469,8 @@ def _b47_ac_generator_slip_rings_vs_dc_commutator(r: random.Random) -> Dict[str,
     )
 
     ans_latex = (
-        rf"1.\; \text{{Mechanical energy is converted into electrical energy.}}\n"
-        rf"2.\; T = \frac{{1}}{{f}} = \frac{{1}}{{{freq_hz}}} = {_fmt_sa(period_s, 4)}\text{{ s}}\n"
+        rf"1.\; \text{{Mechanical energy is converted into electrical energy.}}" "\n"
+        rf"2.\; T = \frac{{1}}{{f}} = \frac{{1}}{{{freq_hz}}} = {_fmt_sa(period_s, 4)}\text{{ s}}" "\n"
         rf"3.\; \text{{An AC generator uses two continuous slip rings, whereas a DC generator uses a split-ring commutator. "
         rf"Induced emf is maximum when the coil plane is parallel to }}\vec{{B}}\text{{ (rate of cutting flux is greatest) and zero when the coil plane is perpendicular to }}\vec{{B}}\text{{.}}"
     )
@@ -1538,8 +1538,8 @@ def _b48_step_up_and_step_down_transformer_turns_ratio(r: random.Random) -> Dict
     )
 
     ans_latex = (
-        rf"1.\; \text{{{t_type.capitalize()} transformer (since }} N_s {' > ' if ns > np else ' < '} N_p\text{{). AC creates a continuously changing magnetic flux in the soft iron core required by Faraday's Law.}}\n"
-        rf"2.\; \frac{{V_s}}{{V_p}} = \frac{{N_s}}{{N_p}} \implies V_s = {vp} \times \frac{{{ns}}}{{{np}}} = {_fmt_sa(vs, 2)}\text{{ V}}\n"
+        rf"1.\; \text{{{t_type.capitalize()} transformer (since }} N_s {' > ' if ns > np else ' < '} N_p\text{{). AC creates a continuously changing magnetic flux in the soft iron core required by Faraday's Law.}}" "\n"
+        rf"2.\; \frac{{V_s}}{{V_p}} = \frac{{N_s}}{{N_p}} \implies V_s = {vp} \times \frac{{{ns}}}{{{np}}} = {_fmt_sa(vs, 2)}\text{{ V}}" "\n"
         rf"3.\; I_s = I_p \frac{{N_p}}{{N_s}} = {_fmt_sa(ip)} \times \frac{{{np}}}{{{ns}}} = {_fmt_sa(is_curr, 3)}\text{{ A}}"
     )
 
@@ -1606,8 +1606,8 @@ def _b49_electrostatics_and_electromagnetism_synthesis_rider(r: random.Random) -
     )
 
     ans_latex = (
-        rf"1.\; |\varepsilon| = N \frac{{|\Delta B| A}}{{\Delta t}} = {n_turns} \times \frac{{{_fmt_sa(d_b, 2)} \times {_fmt_sa(area_m2, 2)}}}{{{_fmt_sa(dt, 2)}}} = {_fmt_sa(emf, 2)}\text{{ V}}\n"
-        rf"2.\; E = \frac{{|\varepsilon|}}{{d}} = \frac{{{_fmt_sa(emf, 2)}}}{{{_fmt_sa(plate_d_mm/1000, 4)}}} = {_fmt_sci(e_field)}\text{{ N/C}}\n"
+        rf"1.\; |\varepsilon| = N \frac{{|\Delta B| A}}{{\Delta t}} = {n_turns} \times \frac{{{_fmt_sa(d_b, 2)} \times {_fmt_sa(area_m2, 2)}}}{{{_fmt_sa(dt, 2)}}} = {_fmt_sa(emf, 2)}\text{{ V}}" "\n"
+        rf"2.\; E = \frac{{|\varepsilon|}}{{d}} = \frac{{{_fmt_sa(emf, 2)}}}{{{_fmt_sa(plate_d_mm/1000, 4)}}} = {_fmt_sci(e_field)}\text{{ N/C}}" "\n"
         rf"3.\; F_E = q E = ({_fmt_sa(q_nc)} \times 10^{{-9}})({_fmt_sci(e_field)}) = {_fmt_sci(f_elec)}\text{{ N}}"
     )
 
@@ -1672,7 +1672,7 @@ def _b50_electrostatics_electromagnetism_diagnostic_autopsy(r: random.Random) ->
 
     ans_latex = (
         rf"1.\; \text{{Error 1: The learner omitted squaring the distance }} r \text{{ in the denominator (wrote }} r \text{{ instead of }} r^2\text{{). "
-        rf"Error 2: The learner substituted the negative sign of }} Q_2 \text{{ into the vector magnitude formula.}}\n"
+        rf"Error 2: The learner substituted the negative sign of }} Q_2 \text{{ into the vector magnitude formula.}}" "\n"
         rf"2.\; F = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_uc)} \times 10^{{-6}})({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(r_m)})^2}} = {_fmt_sa(correct_f, 2)}\text{{ N (attractive)}}"
     )
 

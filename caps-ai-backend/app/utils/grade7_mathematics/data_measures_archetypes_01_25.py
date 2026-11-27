@@ -83,7 +83,7 @@ def arch_01_calculate_mean_integer_dataset(rng: random.Random) -> Dict[str, Any]
         "hints": {
             "tier_1": f"Add all {n} numbers together and divide by {n}.",
             "tier_2": f"Sum = {total_sum}. Divide by {n}.",
-            "tier_3": f"Mean = {target_mean}."
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate mean integer dataset, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["dividing_by_wrong_count"],
         "marking_schema": {
@@ -176,9 +176,9 @@ def arch_03_calculate_mean_with_decimal_result(rng: random.Random) -> Dict[str, 
         "marks": 2,
         "learning_objective_id": "math_g7_dm_03",
         "hints": {
-            "tier_1": f"Sum = {total_sum}.",
-            "tier_2": f"Divide {total_sum} by {n}.",
-            "tier_3": f"Mean is {mean_str}."
+            "tier_1": 'Focus on the core quantities and terms linked to calculate mean with decimal result within Data Measures.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate mean with decimal result and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate mean with decimal result, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["decimal_division_rounding_error"],
         "marking_schema": {
@@ -336,7 +336,7 @@ def arch_06_calculate_median_odd_count_dataset(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "You must sort the numbers from smallest to largest first!",
             "tier_2": f"Sorted list: {sorted_str}. Look at the 4th number.",
-            "tier_3": f"Median is {median_val}."
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate median odd count dataset, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["finding_median_without_sorting"],
         "marking_schema": {
@@ -442,8 +442,8 @@ def arch_08_calculate_median_unordered_list_sorting(rng: random.Random) -> Dict[
         "learning_objective_id": "math_g7_dm_08",
         "hints": {
             "tier_1": "Smallest is 12, largest is 35.",
-            "tier_2": f"Sorted order: {sorted_str}.",
-            "tier_3": f"Median is {median_val}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate median unordered list sorting and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate median unordered list sorting, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["picking_middle_without_sorting"],
         "marking_schema": {
@@ -492,8 +492,8 @@ def arch_09_calculate_median_test_scores_word_problem(rng: random.Random) -> Dic
         "learning_objective_id": "math_g7_dm_09",
         "hints": {
             "tier_1": "Sort the 5 percentages from smallest to largest.",
-            "tier_2": f"Sorted: {sorted_str}.",
-            "tier_3": f"Median is {med}%."
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate median test scores word problem and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate median test scores word problem, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["finding_median_without_sorting"],
         "marking_schema": {
@@ -544,7 +544,7 @@ def arch_10_calculate_mode_single_most_frequent(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Which number appears more times than any other number?",
             "tier_2": f"Count the frequency of each value. {mode_val} occurs 3 times.",
-            "tier_3": f"Mode = {mode_val}."
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate mode single most frequent, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["confusing_mode_with_frequency_count"],
         "marking_schema": {
@@ -792,9 +792,9 @@ def arch_15_calculate_range_temperature_extremes(rng: random.Random) -> Dict[str
         "marks": 2,
         "learning_objective_id": "math_g7_dm_15",
         "hints": {
-            "tier_1": f"Subtract {min_temp} from {max_temp}.",
-            "tier_2": f"{max_temp} - {min_temp} = {r}.",
-            "tier_3": f"Range is {r} °C."
+            "tier_1": 'Focus on the core quantities and terms linked to calculate range temperature extremes within Data Measures.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for calculate range temperature extremes and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for calculate range temperature extremes, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["omitting_units_in_range"],
         "marking_schema": {
@@ -846,7 +846,7 @@ def arch_16_data_extremes_outliers_identification(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Look for a number that looks out of place compared to all the others.",
             "tier_2": f"Most numbers are near 20, but {outlier} is huge.",
-            "tier_3": f"Outlier is {outlier}."
+            "tier_3": 'Execute the full calculation or structured reasoning for data extremes outliers identification, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["ignoring_outliers_in_distribution"],
         "marking_schema": {
@@ -1044,7 +1044,7 @@ def arch_20_population_vs_sample_representative_size(rng: random.Random) -> Dict
         "hints": {
             "tier_1": "Population is the big number (26 000); sample is the surveyed group (2 500).",
             "tier_2": "Divide 2 500 by 26 000 and multiply by 100.",
-            "tier_3": f"{pct_str}%."
+            "tier_3": 'Execute the full calculation or structured reasoning for population vs sample representative size, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["dividing_population_by_sample_for_percentage"],
         "marking_schema": {
@@ -1093,7 +1093,7 @@ def arch_21_frequency_table_percentage_calculation(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": f"Write the fraction {count} / {total_learners}.",
             "tier_2": f"Multiply by 100 to get percentage.",
-            "tier_3": f"{pct}%."
+            "tier_3": 'Execute the full calculation or structured reasoning for frequency table percentage calculation, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["percentage_conversion_error"],
         "marking_schema": {
@@ -1139,8 +1139,8 @@ def arch_22_frequency_table_finding_total_and_frequencies(rng: random.Random) ->
         "learning_objective_id": "math_g7_dm_22",
         "hints": {
             "tier_1": "Add all the frequencies together.",
-            "tier_2": "12 + 18 + 15 + 5.",
-            "tier_3": f"Total is {total}."
+            "tier_2": 'Recall the governing rule, relationship, or classification for frequency table finding total and frequencies and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for frequency table finding total and frequencies, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["arithmetic_addition_error"],
         "marking_schema": {

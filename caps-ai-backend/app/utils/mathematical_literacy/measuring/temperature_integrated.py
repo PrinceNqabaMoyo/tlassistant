@@ -42,7 +42,7 @@ def _gen_meas_temp_thermometer_types(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Consider whether the task requires measuring food, human body, weather, or room air.",
             "tier_2": f"Which tool is designed for {task}?",
-            "tier_3": f"Correct tool: {correct_device}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         options=opts,
         r=r
@@ -81,7 +81,7 @@ def _gen_meas_temp_reading_mercury_alcohol_column(r: random.Random) -> Dict[str,
         hints={
             "tier_1": "Each small tick mark on this thermometer scale represents 1 °C.",
             "tier_2": f"Add {ticks} °C to {major_deg} °C.",
-            "tier_3": f"{major_deg} + {ticks} = {total_temp} °C."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -122,7 +122,7 @@ def _gen_meas_temp_fever_threshold_interpretation(r: random.Random) -> Dict[str,
         hints={
             "tier_1": f"Compare {_fmt(temp)} °C to the fever threshold of {fever_threshold} °C.",
             "tier_2": f"Subtract 37,0 °C from {_fmt(temp)} °C.",
-            "tier_3": f"{_fmt(temp)} - 37,0 = {_fmt(excess)} °C."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -169,7 +169,7 @@ def _gen_meas_temp_daily_body_temp_fluctuation(r: random.Random) -> Dict[str, An
         hints={
             "tier_1": f"Highest is Wednesday ({_fmt(highest)} °C). Lowest is Monday ({_fmt(lowest)} °C).",
             "tier_2": f"Subtract {_fmt(lowest)} from {_fmt(highest)}.",
-            "tier_3": f"{_fmt(highest)} - {_fmt(lowest)} = {_fmt(diff)} °C."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -211,7 +211,7 @@ def _gen_meas_temp_weather_report_min_max(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Diurnal temperature range = Maximum temperature - Minimum temperature.",
             "tier_2": f"Subtract {min_t} °C from {max_t} °C.",
-            "tier_3": f"{max_t} - {min_t} = {range_t} °C."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -248,8 +248,8 @@ def _gen_meas_temp_weather_sub_zero_frost(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – Max minus (Min) with sign handling", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Temperature rise = {max_t} - ({min_t}) = {max_t} + {abs(min_t)}.",
-            "tier_2": f"Add {abs(min_t)} to {max_t}.",
-            "tier_3": f"{max_t} - ({min_t}) = {total_change} °C."
+            "tier_2": f"Compute Add {abs(min_t)} to {max_t} carefully and verify the final units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -283,8 +283,8 @@ def _gen_meas_temp_oven_preheating_adjustment(r: random.Random) -> Dict[str, Any
         rubric=["1 Mark: Method – Current temp minus target temp", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Subtract target temperature ({target_temp} °C) from current temperature ({current_temp} °C).",
-            "tier_2": f"{current_temp} - {target_temp}.",
-            "tier_3": f"{current_temp} - {target_temp} = {drop} °C."
+            "tier_2": f"Compute {current_temp} - {target_temp} carefully and verify the final units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -322,7 +322,7 @@ def _gen_meas_temp_food_safety_danger_zone(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Safe refrigeration temperature must be 5 °C or colder.",
             "tier_2": f"Subtract 5 °C from {fridge_temp} °C.",
-            "tier_3": f"{fridge_temp} - 5 = {excess} °C too warm."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -362,8 +362,8 @@ def _gen_meas_integ_recipe_multi_cake_scaling(r: random.Random) -> Dict[str, Any
         rubric=["1 Mark: Method – batches × cups per cake", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Multiply {batches} cakes by {_fmt(cups_per_cake)} cups per cake.",
-            "tier_2": f"{batches} × {_fmt(cups_per_cake)}.",
-            "tier_3": f"{batches} × {_fmt(cups_per_cake)} = {ans_str}."
+            "tier_2": f"Compute {batches} × {_fmt(cups_per_cake)} carefully and verify the final units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -402,8 +402,8 @@ def _gen_meas_integ_recipe_liquid_volume_litres(r: random.Random) -> Dict[str, A
         rubric=["1 Mark: Method – (liquid per cake × cakes) ÷ 1000", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Liquid per cake = {milk_ml} ml + {oil_ml} ml = {liquid_per_cake} ml.",
-            "tier_2": f"Total ml = {cakes} × {liquid_per_cake} ml = {total_ml} ml.",
-            "tier_3": f"{total_ml} ml ÷ 1 000 = {ans_str}."
+            "tier_2": f"Evaluate Total ml = {cakes} × {liquid_per_cake} ml carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -453,8 +453,8 @@ def _gen_meas_integ_recipe_eggs_box_packaging(r: random.Random) -> Dict[str, Any
         rubric=["1 Mark: Method – total eggs ÷ 6 round up, find leftover", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide total eggs ({total_eggs}) by carton size ({box_size}).",
-            "tier_2": f"Full cartons = {total_eggs} // {box_size} = {boxes_packed} cartons.",
-            "tier_3": f"Leftover = {total_eggs} % {box_size} = {leftover} loose eggs."
+            "tier_2": f"Evaluate Full cartons = {total_eggs} // {box_size} carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -494,8 +494,8 @@ def _gen_meas_integ_recipe_ingredient_costing(r: random.Random) -> Dict[str, Any
         rubric=["1 Mark: Method – (cartons × price) + (bottles × price)", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Eggs: {egg_cartons} × {_fmt_curr(egg_price)} = {_fmt_curr(round(egg_cartons * egg_price, 2))}.",
-            "tier_2": f"Vanilla: {vanilla_bottles} × {_fmt_curr(vanilla_price)} = {_fmt_curr(round(vanilla_bottles * vanilla_price, 2))}.",
-            "tier_3": f"Total: {_fmt_curr(round(egg_cartons * egg_price, 2))} + {_fmt_curr(round(vanilla_bottles * vanilla_price, 2))} = {ans_str}."
+            "tier_2": f"Evaluate Vanilla: {vanilla_bottles} × {_fmt_curr(vanilla_price)} carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -539,8 +539,8 @@ def _gen_meas_integ_garden_lawn_fertilizer_coverage(r: random.Random) -> Dict[st
         rubric=["1 Mark: Method – area × rate ÷ 1000, then divide by bag size", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Area = {length} × {width} = {area_m2} m².",
-            "tier_2": f"Total kg = ({area_m2} × {g_per_m2}) ÷ 1 000 = {_fmt(total_kg)} kg.",
-            "tier_3": f"Bags needed = {_fmt(total_kg)} ÷ {bag_size} = {bags_needed} bags."
+            "tier_2": f"Evaluate Total kg = ({area_m2} × {g_per_m2}) ÷ 1 000 carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -575,8 +575,8 @@ def _gen_meas_integ_rainwater_harvesting_tank_days(r: random.Random) -> Dict[str
         rubric=["1 Mark: Method – tank capacity ÷ daily usage", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide total tank capacity ({_fmt(tank_l)} l) by daily usage ({daily_usage_l} l).",
-            "tier_2": f"{tank_l} ÷ {daily_usage_l}.",
-            "tier_3": f"{tank_l} ÷ {daily_usage_l} = {days} days."
+            "tier_2": f"Compute {tank_l} ÷ {daily_usage_l} carefully and verify the final units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )

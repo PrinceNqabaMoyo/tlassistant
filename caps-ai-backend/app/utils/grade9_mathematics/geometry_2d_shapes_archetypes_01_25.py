@@ -616,7 +616,7 @@ def arch_11_triangle_inequality_theorem(rng: random.Random) -> Dict[str, Any]:
         "hints": [
             "Check if the sum of the two shorter sides is strictly greater than the longest side.",
             f"Add {min(a, b)} and {sorted([a,b,c])[1]} and compare to {max(a,b,c)}.",
-            f"Answer: {ans}.",
+            'Execute the full calculation or structured reasoning for triangle inequality theorem, checking units, signs, and Geometry 2D Shapes conventions.',
         ],
     }
 
@@ -1014,7 +1014,7 @@ def arch_18_congruence_formal_proof_sss(rng: random.Random) -> Dict[str, Any]:
         ],
         "hints": [
             "List all three given pairs of equal sides with the reason [given].",
-            "Conclude with the congruency symbol ≡ and the reason [SSS].",
+            'Recall the governing rule, relationship, or classification for congruence formal proof sss and write out the setup step.',
             "Reason: SSS (Side-Side-Side).",
         ],
     }

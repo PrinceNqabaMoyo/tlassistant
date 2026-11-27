@@ -137,7 +137,7 @@ def arch_28_right_hand_grip_rule_for_wire_magnetic_field(rng: random.Random) -> 
         "hints": {
             "tier_1": "Use your right hand: thumb points along current, fingers curl along field.",
             "tier_2": f"Current {c_dir} produces {field_dir} field lines.",
-            "tier_3": f"The field lines circulate {field_dir}."
+            "tier_3": 'Execute the full calculation or structured reasoning for right hand grip rule for wire magnetic field, checking units, signs, and Energy Transfer Electrical conventions.'
         },
         "misconception_tags": ["using_left_hand_rule"]
     }
@@ -450,9 +450,9 @@ def arch_36_operation_of_an_electric_bell_or_buzzer(rng: random.Random) -> Dict[
     correct_opt = "The electromagnet attracts a springy iron armature carrying the hammer; as the hammer strikes the gong, it pulls contact points apart, breaking the circuit; the magnet de-energizes, the spring pulls the armature back, re-making the circuit."
     options = [
         correct_opt,
-        "The battery contains a tiny mechanical motor with spinning plastic gears.",
-        "Electric current bounces like a rubber ball between the gong and the bell wire.",
-        "The sound of the gong generates electricity that recharges the battery."
+        "The battery housing contains a miniature mechanical motor with continuously spinning plastic gears.",
+        "Electric current bounces elastically like a rubber ball between the metal gong and the bell wire.",
+        "The acoustic sound of the gong generates alternating electricity that continuously recharges the battery."
     ]
     rng.shuffle(options)
     sol = (
@@ -670,9 +670,9 @@ def arch_41_concept_and_purpose_of_electroplating(rng: random.Random) -> Dict[st
     correct_opt = "Using electrolysis to deposit a thin, protective or decorative layer of one metal onto the surface of another metal object to prevent corrosion, increase hardness, or enhance appearance."
     options = [
         correct_opt,
-        "Melting plastic onto metal wires to create electrical insulation.",
-        "Dipping metal into acid to dissolve rust and destroy the object.",
-        "Heating metal until it glows white-hot to harden its crystalline lattice."
+        "Melting flexible plastic polymer onto copper wires to create waterproof electrical insulation.",
+        "Dipping corroded metal into concentrated acid to dissolve surface rust and weaken the object.",
+        "Heating raw metal until it glows white-hot in order to harden its internal crystalline lattice."
     ]
     rng.shuffle(options)
     sol = (
@@ -931,9 +931,9 @@ def arch_47_misconception_electrons_are_consumed_in_circuit(rng: random.Random) 
     correct_opt = "Electrons are fundamental particles and are NEVER destroyed or consumed; only their electrical potential energy is converted into light and heat, while the exact same number of electrons exits the bulb as enters it."
     options = [
         correct_opt,
-        "The learner is correct because light is made of converted, destroyed electrons.",
-        "Electrons multiply inside the bulb, so more electrons exit than enter.",
-        "All electrons are permanently absorbed by the glass envelope."
+        "The learner is completely correct because visible light is made of converted, destroyed electrons.",
+        "Electrons multiply inside the glowing filament, so significantly more electrons exit than enter.",
+        "All flowing electrons are permanently absorbed by the glass envelope and converted into heat."
     ]
     rng.shuffle(options)
     sol = (
@@ -1089,7 +1089,7 @@ def arch_50_energy_transfer_electrical_systems_comprehensive_diagnostic(rng: ran
         "hints": {
             "tier_1": "Are heating, magnetic, and chemical effects all authentic effects of electric current?",
             "tier_2": "Every one of the three statements represents a major effect of an electric current.",
-            "tier_3": "All three statements represent authentic, foundational effects of an electric current."
+            "tier_3": 'Execute the full calculation or structured reasoning for energy transfer electrical systems comprehensive diagnostic, checking units, signs, and Energy Transfer Electrical conventions.'
         },
         "misconception_tags": ["diagnostic_synthesis_error"]
     }

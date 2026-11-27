@@ -49,8 +49,8 @@ def arch_01_product_law_single_variable_positive_indices(rng: random.Random) -> 
         ],
         "hints": [
             "When multiplying terms with the same base, add their exponents: a^m * a^n = a^(m+n).",
-            f"Add {p1} + {p2}.",
-            f"Answer: {ans}.",
+            'Recall the governing rule, relationship, or classification for product law single variable positive indices and write out the setup step.',
+            'Execute the full calculation or structured reasoning for product law single variable positive indices, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -190,8 +190,8 @@ def arch_04_quotient_law_single_variable_positive_result(rng: random.Random) -> 
         ],
         "hints": [
             "When dividing powers with the same base, subtract exponents: a^m / a^n = a^(m-n).",
-            f"Subtract {p1} - {p2}.",
-            f"Answer: {ans}.",
+            'Recall the governing rule, relationship, or classification for quotient law single variable positive result and write out the setup step.',
+            'Execute the full calculation or structured reasoning for quotient law single variable positive result, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -288,8 +288,8 @@ def arch_06_power_of_a_power_single_variable(rng: random.Random) -> Dict[str, An
         ],
         "hints": [
             "When raising a power to a power, multiply exponents: (a^m)^n = a^(m*n).",
-            f"Multiply {p1} * {p2}.",
-            f"Answer: {ans}.",
+            'Recall the governing rule, relationship, or classification for power of a power single variable and write out the setup step.',
+            'Execute the full calculation or structured reasoning for power of a power single variable, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -440,7 +440,7 @@ def arch_09_zero_exponent_law_individual_and_bracketed(rng: random.Random) -> Di
         "hints": [
             "Any non-zero quantity raised to the power of 0 equals 1.",
             "Pay close attention to whether the brackets encompass the coefficient or sign.",
-            f"Answer: {ans}.",
+            'Execute the full calculation or structured reasoning for zero exponent law individual and bracketed, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -526,8 +526,8 @@ def arch_11_negative_exponent_numerical_evaluation(rng: random.Random) -> Dict[s
         ],
         "hints": [
             f"Rewrite {b}^(-{p}) as 1 / ({b}^{p}).",
-            f"Calculate {b}^{p}.",
-            f"Result: {ans}.",
+            'Recall the governing rule, relationship, or classification for negative exponent numerical evaluation and write out the setup step.',
+            'Execute the full calculation or structured reasoning for negative exponent numerical evaluation, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -755,7 +755,7 @@ def arch_16_distinguish_sign_power_bracketed_odd(rng: random.Random) -> Dict[str
         "hints": [
             "A negative base raised to an odd power is always negative.",
             f"Calculate {base}^{p} and attach a minus sign.",
-            f"Result: {ans}.",
+            'Execute the full calculation or structured reasoning for distinguish sign power bracketed odd, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -801,8 +801,8 @@ def arch_17_rational_exponent_unit_fraction_square_and_cube_roots(rng: random.Ra
         ],
         "hints": [
             "An exponent of 1/2 means square root; 1/3 means cube root.",
-            f"Find the root of {base}.",
-            f"Answer: {ans}.",
+            'Recall the governing rule, relationship, or classification for rational exponent unit fraction square and cube roots and write out the setup step.',
+            'Execute the full calculation or structured reasoning for rational exponent unit fraction square and cube roots, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -847,7 +847,7 @@ def arch_18_rational_exponent_m_over_n_numerical_evaluation(rng: random.Random) 
         "hints": [
             f"Take the {n}th root of {b} first.",
             f"Then raise that result to the power of {m}.",
-            f"Answer: {ans}.",
+            'Execute the full calculation or structured reasoning for rational exponent m over n numerical evaluation, checking units, signs, and Exponents conventions.',
         ],
     }
 
@@ -1023,7 +1023,7 @@ def arch_22_scientific_notation_expand_to_ordinary_decimal(rng: random.Random) -
         ],
         "hints": [
             "Positive power moves the comma right; negative power moves it left.",
-            f"Answer: {ans}.",
+            'Recall the governing rule, relationship, or classification for scientific notation expand to ordinary decimal and write out the setup step.',
         ],
     }
 
@@ -1179,6 +1179,6 @@ def arch_25_scientific_scale_order_of_magnitude_comparison(rng: random.Random) -
         "hints": [
             "Divide the larger measurement by the smaller measurement.",
             "Subtract exponents: -3 - (-6).",
-            f"Ratio is {ans}.",
+            'Execute the full calculation or structured reasoning for scientific scale order of magnitude comparison, checking units, signs, and Exponents conventions.',
         ],
     }

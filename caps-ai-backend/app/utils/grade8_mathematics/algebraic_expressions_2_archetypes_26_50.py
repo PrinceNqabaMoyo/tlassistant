@@ -33,9 +33,13 @@ def arch_26_factorisation_hcf_numerical(rng: random.Random) -> Dict[str, Any]:
             f"Identify common factor {hcf} [1 mark]",
             f"Write in factored form: {hcf}(x + {rem}) [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify common factor {hcf} [1 mark]",
+            f"Write in factored form: {hcf}(x + {rem}) [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{hcf}(x + {rem})"}",
         "hints": [
             f"Find the largest integer that divides both {hcf} and {term2}.",
-            f"The HCF is {hcf}.",
+            'Recall the governing rule, relationship, or classification for factorisation hcf numerical and write out the setup step.',
             f"Divide each term by {hcf}: {hcf}(x + {rem}).",
         ],
         "misconception_tags": ["hcf_incomplete_extraction_error"],
@@ -63,6 +67,9 @@ def arch_27_factorisation_hcf_negative_numerical(rng: random.Random) -> Dict[str
         "marking_schema": [
             f"Extract -{hcf} and flip signs inside bracket: -{hcf}(x + {rem}) [2 marks]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Extract -{hcf} and flip signs inside bracket: -{hcf}(x + {rem}) [2 marks]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"-{hcf}(x + {rem})"}",
         "hints": [
             f"When you factor out a negative number (-{hcf}), the signs of the terms inside the bracket change.",
             f"(-{hcf}x) ÷ (-{hcf}) = +x.",
@@ -91,6 +98,9 @@ def arch_28_factorisation_hcf_single_variable(rng: random.Random) -> Dict[str, A
         "marking_schema": [
             f"Extract common factor x: x(x + {a}) [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Extract common factor x: x(x + {a}) [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"x(x + {a})"}",
         "hints": [
             "Notice that both terms contain the variable $x$.",
             f"Divide $x^2$ by $x$ to get $x$.",
@@ -125,6 +135,10 @@ def arch_29_factorisation_hcf_variable_and_number(rng: random.Random) -> Dict[st
             f"Identify full HCF {hcf_num}x [1 mark]",
             f"Complete factored form: {hcf_num}x({m}x + {n}) [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify full HCF {hcf_num}x [1 mark]",
+            f"Complete factored form: {hcf_num}x({m}x + {n}) [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{hcf_num}x({m}x + {n})"}",
         "hints": [
             f"Find the numerical HCF of {c1} and {c2}: it is {hcf_num}.",
             f"Find the variable HCF of $x^2$ and $x$: it is $x$.",
@@ -155,6 +169,9 @@ def arch_30_factorisation_hcf_with_powers_of_x(rng: random.Random) -> Dict[str, 
         "marking_schema": [
             f"Extract x^2: x^2({a}x - {b}) [2 marks]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Extract x^2: x^2({a}x - {b}) [2 marks]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"x^2({a}x - {b})"}",
         "hints": [
             "The highest common power of $x$ in $x^3$ and $x^2$ is $x^2$.",
             f"${a}x^3 ÷ x^2 = {a}x$.",
@@ -184,6 +201,9 @@ def arch_31_factorisation_hcf_multivariable(rng: random.Random) -> Dict[str, Any
         "marking_schema": [
             f"Extract common factor xy: xy({a}x + {b}) [2 marks]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Extract common factor xy: xy({a}x + {b}) [2 marks]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"xy({a}x + {b})"}",
         "hints": [
             "Look for variable factors present in both terms: both have at least one $x$ and one $y$.",
             "Factor out $xy$.",
@@ -219,9 +239,12 @@ def arch_32_factorisation_trinomial_common_factor(rng: random.Random) -> Dict[st
         "marking_schema": [
             f"Extract {hcf}: {hcf}({a}x^2 + {b}x - {c}) [2 marks]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Extract {hcf}: {hcf}({a}x^2 + {b}x - {c}) [2 marks]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{hcf}({a}x^2 + {b}x - {c})"}",
         "hints": [
             f"Find the largest integer that divides {t1}, {t2}, and {t3}.",
-            f"The HCF is {hcf}.",
+            'Recall the governing rule, relationship, or classification for factorisation trinomial common factor and write out the setup step.',
             f"Divide all three terms by {hcf}.",
         ],
         "misconception_tags": ["trinomial_common_factor_omission"],
@@ -249,6 +272,10 @@ def arch_33_factorisation_common_binomial_factor(rng: random.Random) -> Dict[str
             f"Extract common bracket (x + y): (x + y)({a} + {b}) [1 mark]",
             f"Simplify remaining factor: {a + b}(x + y) [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Extract common bracket (x + y): (x + y)({a} + {b}) [1 mark]",
+            f"Simplify remaining factor: {a + b}(x + y) [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"(x + y)({a + b})"}",
         "hints": [
             "Notice that the entire bracket $(x + y)$ is common to both terms.",
             f"Factor out $(x + y)$: $(x + y)({a} + {b})$.",
@@ -278,6 +305,9 @@ def arch_34_factorisation_common_binomial_factor_with_variable(rng: random.Rando
         "marking_schema": [
             f"Take out common bracket (x - {a}): (x - {a})(x + {b}) [2 marks]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Take out common bracket (x - {a}): (x - {a})(x + {b}) [2 marks]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"(x - {a})(x + {b})"}",
         "hints": [
             f"Both terms share the bracket $(x - {a})$.",
             f"Take $(x - {a})$ to the front.",
@@ -308,6 +338,10 @@ def arch_35_factorisation_difference_of_two_squares_monic(rng: random.Random) ->
             f"Recognize square roots $\\sqrt{{x^2}} = x$ and $\\sqrt{{{sq}}} = {a}$ [1 mark]",
             f"Write as product of conjugates: (x - {a})(x + {a}) [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Recognize square roots $\\sqrt{{x^2}} = x$ and $\\sqrt{{{sq}}} = {a}$ [1 mark]",
+            f"Write as product of conjugates: (x - {a})(x + {a}) [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"(x - {a})(x + {a})"}",
         "hints": [
             f"This is a difference of two squares: $A^2 - B^2 = (A - B)(A + B)$.",
             f"Here $A = x$ and $B = \\sqrt{{{sq}}} = {a}$.",
@@ -338,9 +372,13 @@ def arch_36_factorisation_difference_of_two_squares_large_constant(rng: random.R
             f"Identify square root $\\sqrt{{{sq}}} = {a}$ [1 mark]",
             f"Factored form: (x - {a})(x + {a}) [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify square root $\\sqrt{{{sq}}} = {a}$ [1 mark]",
+            f"Factored form: (x - {a})(x + {a}) [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"(x - {a})(x + {a})"}",
         "hints": [
             f"Find the square root of {sq}: $\\sqrt{{{sq}}} = {a}$.",
-            f"Apply the rule: $x^2 - {a}^2 = (x - {a})(x + {a})$.",
+            'Recall the governing rule, relationship, or classification for factorisation difference of two squares large constant and write out the setup step.',
         ],
         "misconception_tags": ["large_perfect_square_root_error"],
         "diagram_spec": None,
@@ -369,6 +407,10 @@ def arch_37_factorisation_difference_of_two_squares_with_coefficient(rng: random
             f"Square roots: $\\sqrt{{{sq_m}x^2}} = {m}x$ and $\\sqrt{{{sq_n}}} = {n}$ [1 mark]",
             f"Factored form: ({m}x - {n})({m}x + {n}) [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Square roots: $\\sqrt{{{sq_m}x^2}} = {m}x$ and $\\sqrt{{{sq_n}}} = {n}$ [1 mark]",
+            f"Factored form: ({m}x - {n})({m}x + {n}) [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"({m}x - {n})({m}x + {n})"}",
         "hints": [
             f"Both terms are perfect squares.",
             f"$\\sqrt{{{sq_m}x^2}} = {m}x$.",
@@ -402,6 +444,10 @@ def arch_38_factorisation_difference_of_two_squares_common_factor_first(rng: ran
             f"Step 1: Extract common factor {k}: {k}(x^2 - {sq_a}) [1 mark]",
             f"Step 2: Factorise difference of squares: {k}(x - {a})(x + {a}) [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Step 1: Extract common factor {k}: {k}(x^2 - {sq_a}) [1 mark]",
+            f"Step 2: Factorise difference of squares: {k}(x - {a})(x + {a}) [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{k}(x - {a})(x + {a})"}",
         "hints": [
             f"First take out the common factor {k}: {k}(x^2 - {sq_a}).",
             f"Inside the bracket is a difference of two squares: $x^2 - {sq_a} = (x - {a})(x + {a})$.",
@@ -432,6 +478,10 @@ def arch_39_square_root_of_monomial_square(rng: random.Random) -> Dict[str, Any]
             f"Square root of coefficient: $\\sqrt{{{sq}}} = {a}$ [1 mark]",
             f"Square root of variable: $\\sqrt{{x^2}} = x$ yielding {a}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Square root of coefficient: $\\sqrt{{{sq}}} = {a}$ [1 mark]",
+            f"Square root of variable: $\\sqrt{{x^2}} = x$ yielding {a}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{a}x"}",
         "hints": [
             f"$\\sqrt{{{sq}x^2}} = \\sqrt{{{sq}}} \\times \\sqrt{{x^2}}$.",
             f"$\\sqrt{{{sq}}} = {a}$.",
@@ -465,6 +515,10 @@ def arch_40_square_root_of_higher_power_monomial(rng: random.Random) -> Dict[str
             f"Square root of coefficient: {a} [1 mark]",
             f"Halve the variable exponent: $x^{{{power}/2}} = x^{{{half_power}}}$ [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Square root of coefficient: {a} [1 mark]",
+            f"Halve the variable exponent: $x^{{{power}/2}} = x^{{{half_power}}}$ [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{a}x^{{{half_power}}}"}",
         "hints": [
             f"Take the square root of the coefficient: $\\sqrt{{{sq}}} = {a}$.",
             f"To take the square root of a variable power, halve the exponent: {power} ÷ 2 = {half_power}.",
@@ -495,10 +549,14 @@ def arch_41_cube_root_of_monomial_cube(rng: random.Random) -> Dict[str, Any]:
             f"Cube root of {cube}: {a} [1 mark]",
             f"Cube root of $x^3$: x yielding {a}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Cube root of {cube}: {a} [1 mark]",
+            f"Cube root of $x^3$: x yielding {a}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{a}x"}",
         "hints": [
             f"What number multiplied by itself three times gives {cube}? ({a} x {a} x {a} = {cube}).",
             f"$\\sqrt[3]{{x^3}} = x$.",
-            f"Answer = {a}x.",
+            'Execute the full calculation or structured reasoning for cube root of monomial cube, checking units, signs, and Algebraic Expressions 2 conventions.',
         ],
         "misconception_tags": ["cube_root_monomial_confusion"],
         "diagram_spec": None,
@@ -527,6 +585,10 @@ def arch_42_cube_root_of_higher_power_monomial(rng: random.Random) -> Dict[str, 
             f"Cube root of coefficient: {a} [1 mark]",
             f"Divide exponent by 3: {power}/3 = {third_power} yielding {a}x^{{{third_power}}} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Cube root of coefficient: {a} [1 mark]",
+            f"Divide exponent by 3: {power}/3 = {third_power} yielding {a}x^{{{third_power}}} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{a}x^{{{third_power}}}"}",
         "hints": [
             f"$\\sqrt[3]{{{cube}}} = {a}$.",
             f"Divide the variable exponent by 3: {power} ÷ 3 = {third_power}.",
@@ -557,10 +619,14 @@ def arch_43_cube_root_of_negative_monomial(rng: random.Random) -> Dict[str, Any]
             f"Cube root of negative is negative: $\\sqrt[3]{{-{cube}}} = -{a}$ [1 mark]",
             f"Final answer: -{a}x [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Cube root of negative is negative: $\\sqrt[3]{{-{cube}}} = -{a}$ [1 mark]",
+            f"Final answer: -{a}x [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"-{a}x"}",
         "hints": [
             "The cube root of a negative number is always negative.",
             f"(-{a}) x (-{a}) x (-{a}) = -{cube}.",
-            f"Answer = -{a}x.",
+            'Execute the full calculation or structured reasoning for cube root of negative monomial, checking units, signs, and Algebraic Expressions 2 conventions.',
         ],
         "misconception_tags": ["negative_cube_root_non_real_fallacy"],
         "diagram_spec": None,
@@ -597,6 +663,10 @@ def arch_44_geometric_area_model_distributive_law(rng: random.Random) -> Dict[st
             f"Product formula: {w}(x + {b}) [1 mark]",
             f"Expanded area: {w}x + {w * b} m^2 [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Product formula: {w}(x + {b}) [1 mark]",
+            f"Expanded area: {w}x + {w * b} m^2 [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"1. {w}(x + {b}). 2. ({w}x + {w * b}) m^2."}",
         "hints": [
             f"Area = length x width = {w}(x + {b}).",
             f"Distribute {w}: {w} x $x$ + {w} x {b}.",
@@ -628,6 +698,9 @@ def arch_45_geometric_area_model_binomial_times_binomial(rng: random.Random) -> 
         "marking_schema": [
             f"Expand (x + {a})(x + {b}): x^2 + {sum_ab}x + {prod_ab} [2 marks]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand (x + {a})(x + {b}): x^2 + {sum_ab}x + {prod_ab} [2 marks]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"(x^2 + {sum_ab}x + {prod_ab}) m^2"}",
         "hints": [
             f"Area = (x + {a})(x + {b}).",
             f"FOIL: $x^2 + {b}x + {a}x + {prod_ab}$.",
@@ -670,6 +743,10 @@ def arch_46_evaluating_expression_after_expanding(rng: random.Random) -> Dict[st
             f"Expand and combine like terms: {c_x}x + {c_const} [1 mark]",
             f"Substitute x = {x_val} to get {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand and combine like terms: {c_x}x + {c_const} [1 mark]",
+            f"Substitute x = {x_val} to get {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"1. {c_x}x + {c_const} (or {c_x}x - {abs(c_const)}). 2. {ans}."}",
         "hints": [
             f"First expand: {a * b}x - {a * c} - {d}x + {d * e}.",
             f"Combine like terms: ({a * b} - {d})x + (-{a * c} + {d * e}) = {c_x}x + {c_const}.",
@@ -704,10 +781,14 @@ def arch_47_evaluating_expression_after_factoring(rng: random.Random) -> Dict[st
             f"Factorise: (x - {a})(x + {a}) [1 mark]",
             f"Evaluate factors: ({x_val} - {a})({x_val} + {a}) = {val1} x {val2} = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Factorise: (x - {a})(x + {a}) [1 mark]",
+            f"Evaluate factors: ({x_val} - {a})({x_val} + {a}) = {val1} x {val2} = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Factorise: $x^2 - {sq} = (x - {a})(x + {a})$.",
             f"Substitute $x = {x_val}$: ({x_val} - {a})({x_val} + {a}) = {val1} x {val2}.",
-            f"{val1} x {val2} = {ans}.",
+            'Execute the full calculation or structured reasoning for evaluating expression after factoring, checking units, signs, and Algebraic Expressions 2 conventions.',
         ],
         "misconception_tags": ["mental_math_factorisation_application_gap"],
         "diagram_spec": None,
@@ -734,6 +815,10 @@ def arch_48_simplifying_fraction_by_factorising_numerator(rng: random.Random) ->
             f"Factorise numerator: (x - {a})(x + {a}) [1 mark]",
             f"Cancel common bracket (x + {a}) leaving x - {a} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Factorise numerator: (x - {a})(x + {a}) [1 mark]",
+            f"Cancel common bracket (x + {a}) leaving x - {a} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"x - {a}"}",
         "hints": [
             f"Factorise the numerator: $x^2 - {sq} = (x - {a})(x + {a})$.",
             f"Divide by $(x + {a})$.",
@@ -765,6 +850,10 @@ def arch_49_simplifying_fraction_by_factoring_hcf(rng: random.Random) -> Dict[st
             f"Factorise numerator: {k}(x + {b}) [1 mark]",
             f"Cancel (x + {b}) yielding {k} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Factorise numerator: {k}(x + {b}) [1 mark]",
+            f"Cancel (x + {b}) yielding {k} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(k)}",
         "hints": [
             f"Take out {k} from the numerator: {k}(x + {b}).",
             f"Divide by the denominator $(x + {b})$.",
@@ -799,6 +888,11 @@ def arch_50_algebraic_expressions_2_synthesis_challenge(rng: random.Random) -> D
             f"Simplify: {a+c}x^2 + {a*b - c}x [1 mark]",
             f"Factorise out x: x({a+c}x + {a*b - c}) [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Expand brackets: {a}x^2 + {a*b}x + {c}x^2 - {c}x [1 mark]",
+            f"Simplify: {a+c}x^2 + {a*b - c}x [1 mark]",
+            f"Factorise out x: x({a+c}x + {a*b - c}) [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"1. {a}x^2 + {a*b}x + {c}x^2 - {c}x. 2. {a+c}x^2 + {a*b - c}x. 3. x({a+c}x + {a*b - c})."}",
         "hints": [
             f"Expand: ${a}x^2 + {a*b}x + {c}x^2 - {c}x$.",
             f"Combine: $({a+c})x^2 + ({a*b - c})x$.",

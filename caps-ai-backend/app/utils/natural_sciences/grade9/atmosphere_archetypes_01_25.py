@@ -59,7 +59,7 @@ def arch_01_atmospheric_composition_major_gases_percentages(rng: random.Random) 
         "hints": {
             "tier_1": f"Which gas accounts for {pct} of the atmosphere?",
             "tier_2": f"It is {gas_name}, which {role[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for atmospheric composition major gases percentages, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["atmospheric_composition_percentages"]
     }
@@ -73,9 +73,9 @@ def arch_02_atmospheric_pressure_gravitational_density_gradient(rng: random.Rand
     correct = "Earth's gravitational attraction pulls gas molecules toward the planetary surface; air molecules near the surface are compressed by the weight of all the overlying air layers, creating maximum density and pressure at sea level that decreases exponentially upward."
     options = [
         correct,
-        "Magnetic fields push air upward into outer space, creating a vacuum near the ground.",
-        "Air density is completely uniform from the ground all the way to the Moon.",
-        "The Sun's heat evaporates air at the top of the atmosphere, pulling all air molecules into space."
+        "Magnetic fields push air upward into outer space, creating a vacuum near the ground as altitude decreases.",
+        "Air density is completely uniform from the ground all the way to the Moon because gases expand equally.",
+        "The Sun's heat evaporates air at the top of the atmosphere, pulling all air molecules evenly into space."
     ]
     rng.shuffle(options)
     sol = (
@@ -100,7 +100,7 @@ def arch_02_atmospheric_pressure_gravitational_density_gradient(rng: random.Rand
         "hints": {
             "tier_1": "What pulls air down and compresses it at sea level?",
             "tier_2": "Gravity pulls gas molecules downward; overlying air weight compresses lower air.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for atmospheric pressure gravitational density gradient, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["atmospheric_pressure_gravity_gradient"]
     }
@@ -115,9 +115,9 @@ def arch_03_high_altitude_hypoxia_and_mountain_climber_physiology(rng: random.Ra
     correct = "Although the percentage of oxygen in dry air remains 20,95%, lower atmospheric pressure at high altitude reduces the partial pressure of oxygen (pO2), resulting in a weaker diffusion pressure gradient to drive oxygen across alveolar membranes into the blood."
     options = [
         correct,
-        "The percentage of oxygen drops to 0%, while pure nitrogen turns into liquid ice in the lungs.",
-        "Mountain gravity is ten times stronger than sea level gravity, pulling blood out of climbers' ears.",
-        "Plants on mountain peaks consume all atmospheric oxygen through nocturnal photosynthesis."
+        "The percentage of oxygen drops to 0% at high altitude, while pure nitrogen turns into liquid ice in the lungs.",
+        "Mountain gravity is ten times stronger than sea level gravity, pulling air downward away from climbers' lungs.",
+        "Plants on mountain peaks consume all atmospheric oxygen through nocturnal photosynthesis, leaving only carbon dioxide."
     ]
     rng.shuffle(options)
     sol = (
@@ -142,7 +142,7 @@ def arch_03_high_altitude_hypoxia_and_mountain_climber_physiology(rng: random.Ra
         "hints": {
             "tier_1": "Does the percentage of oxygen change, or does the barometric pressure change?",
             "tier_2": "Oxygen stays 20,95%, but lower total pressure reduces oxygen partial pressure (pO2).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for high altitude hypoxia and mountain climber physiology, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["hypoxia_altitude_partial_pressure_oxygen"]
     }
@@ -185,7 +185,7 @@ def arch_04_five_thermal_layers_vertical_sequence(rng: random.Random) -> Dict[st
         "hints": {
             "tier_1": "Which layer touches the ground and which fades into space?",
             "tier_2": "Troposphere at surface, then Stratosphere, Mesosphere, Thermosphere, Exosphere.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for five thermal layers vertical sequence, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["atmospheric_layers_vertical_ordering"]
     }
@@ -231,7 +231,7 @@ def arch_05_troposphere_thickness_environmental_lapse_rate(rng: random.Random) -
         "hints": {
             "tier_1": f"Subtract 6,5 °C for every 1 000 m of elevation.",
             "tier_2": f"Drop = {elev_m/1000} × 6,5 = {temp_drop:.1f} °C. Subtract from {surface_temp} °C.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for troposphere thickness environmental lapse rate, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["troposphere_lapse_rate_calculation"]
     }
@@ -272,7 +272,7 @@ def arch_06_troposphere_weather_engine_convection_and_clouds(rng: random.Random)
         "hints": {
             "tier_1": "Why is weather confined to the troposphere?",
             "tier_2": "It holds 99% of water vapor and 80% of mass, heated from below by Earth's surface.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for troposphere weather engine convection and clouds, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["troposphere_weather_engine_convection"]
     }
@@ -313,7 +313,7 @@ def arch_07_stratosphere_temperature_inversion_and_stability(rng: random.Random)
         "hints": {
             "tier_1": "Does temperature rise or fall in the stratosphere, and how does this affect turbulence?",
             "tier_2": "Temperature rises with altitude (inversion), suppressing vertical turbulence.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for stratosphere temperature inversion and stability, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["stratosphere_temperature_inversion_stability"]
     }
@@ -354,7 +354,7 @@ def arch_08_ozone_layer_formation_chapman_photochemical_cycle(rng: random.Random
         "hints": {
             "tier_1": "How does solar UV turn O2 into O3?",
             "tier_2": "UV splits O2 into free O atoms; O atoms bond with O2 molecules to form O3.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ozone layer formation chapman photochemical cycle, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["ozone_formation_chapman_cycle"]
     }
@@ -397,7 +397,7 @@ def arch_09_ozone_shielding_uv_b_and_uv_c_radiation_protection(rng: random.Rando
         "hints": {
             "tier_1": "Which UV wavelengths are blocked by ozone to prevent skin cancer and DNA damage?",
             "tier_2": "All UV-C and ~95% of UV-B are absorbed by ozone.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ozone shielding uv b and uv c radiation protection, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["ozone_shielding_uvb_uvc_protection"]
     }
@@ -411,9 +411,9 @@ def arch_10_cfcs_chlorofluorocarbons_catalytic_ozone_depletion(rng: random.Rando
     correct = "A chlorine atom reacts with ozone to form chlorine monoxide and oxygen (Cl + O3 → ClO + O2); then ClO reacts with free oxygen to regenerate the chlorine atom (ClO + O → Cl + O2), freeing the chlorine radical to attack another ozone molecule in a repeating cycle."
     options = [
         correct,
-        "Chlorine atoms freeze into solid salt cubes that fall to the ground like hail.",
-        "CFCs absorb all water vapor in the atmosphere until clouds dry up completely.",
-        "Chlorine gas reacts with nitrogen to form permanent liquid bleach in the stratosphere."
+        "Chlorine atoms freeze into solid salt cubes in the cold stratosphere and fall to the ground like hail.",
+        "CFCs absorb all water vapor in the atmosphere until stratospheric clouds dry up completely and stop forming.",
+        "Chlorine gas reacts directly with nitrogen molecules to form permanent liquid bleach in the stratosphere."
     ]
     rng.shuffle(options)
     sol = (
@@ -441,7 +441,7 @@ def arch_10_cfcs_chlorofluorocarbons_catalytic_ozone_depletion(rng: random.Rando
         "hints": {
             "tier_1": "Why is the destruction of ozone by chlorine called 'catalytic'?",
             "tier_2": "Chlorine is regenerated in the cycle: Cl + O3 → ClO + O2, then ClO + O → Cl + O2.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for cfcs chlorofluorocarbons catalytic ozone depletion, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["cfc_catalytic_ozone_depletion_cycle"]
     }
@@ -455,9 +455,9 @@ def arch_11_antarctic_ozone_hole_polar_stratospheric_clouds(rng: random.Random) 
     correct = "The winter polar vortex traps isolated, ultra-cold air (< -78 °C) that forms Polar Stratospheric Clouds (PSCs); these ice crystals provide solid catalytic surfaces that convert inactive chlorine reservoirs into highly reactive Cl2 gas, which sunlight photodissociates into destructive Cl radicals in spring."
     options = [
         correct,
-        "Migrating penguin flocks exhale toxic carbon monoxide that dissolves the ozone layer.",
-        "Underground volcanic eruptions at Mount Erebus burn away all stratospheric gases.",
-        "The magnetic South Pole repels ozone molecules across the equator into the northern hemisphere."
+        "Migrating penguin flocks exhale concentrated carbon monoxide that dissolves the polar ozone layer.",
+        "Underground volcanic eruptions at Mount Erebus burn away all stratospheric gases above Antarctica.",
+        "The magnetic South Pole repels stratospheric ozone molecules across the equator into the northern hemisphere during spring."
     ]
     rng.shuffle(options)
     sol = (
@@ -483,7 +483,7 @@ def arch_11_antarctic_ozone_hole_polar_stratospheric_clouds(rng: random.Random) 
         "hints": {
             "tier_1": "What icy clouds form in the cold Antarctic polar vortex to release chlorine?",
             "tier_2": "Polar Stratospheric Clouds (PSCs) convert reservoir chlorine into reactive chlorine gas.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for antarctic ozone hole polar stratospheric clouds, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["antarctic_ozone_hole_psc_mechanics"]
     }
@@ -524,7 +524,7 @@ def arch_12_montreal_protocol_international_treaty_and_recovery(rng: random.Rand
         "hints": {
             "tier_1": "What synthetic chemicals were banned worldwide by the Montreal Protocol?",
             "tier_2": "Phased out CFCs and halons, allowing the ozone layer to recover.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for montreal protocol international treaty and recovery, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["montreal_protocol_cfc_phaseout"]
     }
@@ -539,9 +539,9 @@ def arch_13_mesosphere_temperature_minimum_coldest_layer(rng: random.Random) -> 
     correct = "It has negligible ozone to absorb solar UV, very low concentrations of greenhouse gases to trap heat, and rarefied carbon dioxide molecules that radiate thermal energy away into space through infrared radiative cooling."
     options = [
         correct,
-        "It is shielded from the Sun by thick sheets of frozen liquid nitrogen clouds.",
-        "It is located in outer space where the Sun's light cannot reach.",
-        "It contains giant icebergs that were launched into space by ocean geysers."
+        "It is shielded from the Sun by thick sheets of frozen liquid nitrogen clouds in the stratosphere.",
+        "It is located in outer space where the Sun's light cannot reach atmospheric gas molecules.",
+        "It contains giant icebergs that were launched into the upper atmosphere by ocean geysers."
     ]
     rng.shuffle(options)
     sol = (
@@ -566,7 +566,7 @@ def arch_13_mesosphere_temperature_minimum_coldest_layer(rng: random.Random) -> 
         "hints": {
             "tier_1": "Why does temperature plunge to -90 °C in the mesosphere?",
             "tier_2": "No ozone UV absorption and strong radiative cooling to space.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for mesosphere temperature minimum coldest layer, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["mesosphere_coldest_layer_radiative_cooling"]
     }
@@ -581,9 +581,9 @@ def arch_14_meteor_ablation_frictional_heating_in_mesosphere(rng: random.Random)
     correct = "In the mesosphere (altitude 50 to 85 km); violent compression of air ahead of the hypersonic meteoroid (ram pressure) superheats the gas, transferring intense thermal energy that vaporizes and ablates the rock into a glowing streak of incandescent light."
     options = [
         correct,
-        "In the troposphere, where rain clouds extinguish the burning rock.",
-        "In the exosphere, where the vacuum of space freezes the meteor into ice cubes.",
-        "In the core of the Earth, where molten iron dissolves the meteor upon entry."
+        "In the troposphere, where dense rain clouds extinguish the burning rock before it hits the ground.",
+        "In the exosphere, where the vacuum of space freezes the incoming meteor into solid ice cubes upon entry.",
+        "In the core of the Earth, where molten iron dissolves the meteor after it passes through the crust."
     ]
     rng.shuffle(options)
     sol = (
@@ -608,7 +608,7 @@ def arch_14_meteor_ablation_frictional_heating_in_mesosphere(rng: random.Random)
         "hints": {
             "tier_1": "In which layer do meteors burn up due to ram pressure heating?",
             "tier_2": "The mesosphere (~50–85 km altitude).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for meteor ablation frictional heating in mesosphere, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["meteor_ablation_mesosphere_ram_pressure"]
     }
@@ -649,7 +649,7 @@ def arch_15_noctilucent_clouds_polar_mesospheric_ice_crystals(rng: random.Random
         "hints": {
             "tier_1": "What are the highest clouds in Earth's atmosphere called and where do they form?",
             "tier_2": "Noctilucent clouds formed of ice crystals in the mesosphere (~80–85 km).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for noctilucent clouds polar mesospheric ice crystals, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["noctilucent_clouds_mesosphere_ice"]
     }
@@ -664,9 +664,9 @@ def arch_16_thermosphere_extreme_high_temperatures_solar_xrays(rng: random.Rando
     correct = "High temperatures result from direct absorption of high-energy solar X-rays and extreme UV by oxygen and nitrogen; however, air density is so near-vacuum that too few molecules would collide with an astronaut's skin to transfer sensible heat."
     options = [
         correct,
-        "The thermosphere is heated by magma boiling on the Moon, but the air is colored blue.",
-        "The heat is caused by friction from passing asteroids, but space suits cancel gravity.",
-        "The thermosphere is an optical illusion that exists only in computer simulation models."
+        "The thermosphere is heated by magma boiling on the Moon, while the sparse air scatters blue light.",
+        "The heat is caused by friction from passing asteroids, while space suits cancel out thermal energy.",
+        "The thermosphere is an optical illusion of temperature that exists only in computer simulation models."
     ]
     rng.shuffle(options)
     sol = (
@@ -691,7 +691,7 @@ def arch_16_thermosphere_extreme_high_temperatures_solar_xrays(rng: random.Rando
         "hints": {
             "tier_1": "Why is the thermosphere 1500 °C yet feels cold to the touch?",
             "tier_2": "Gas particles move fast from solar EUV, but air is too rarefied to transfer heat.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for thermosphere extreme high temperatures solar xrays, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["thermosphere_kinetic_temperature_rarefaction"]
     }
@@ -705,9 +705,9 @@ def arch_17_ionosphere_plasma_layer_and_am_radio_skip(rng: random.Random) -> Dic
     correct = "Electrically charged plasma layers (D, E, F layers) refract and reflect high-frequency radio waves back down toward Earth's surface (skywave propagation / 'skip'), allowing radio signals to bypass the Earth's geometric curvature."
     options = [
         correct,
-        "The ionosphere absorbs radio waves and converts them into visible lightning bolts.",
-        "The ionosphere uses fiber optic glass cables floating in the sky to transmit signals.",
-        "Radio waves bounce off underground iron mines rather than the upper atmosphere."
+        "The ionosphere absorbs radio waves and converts their energy into visible lightning bolts.",
+        "The ionosphere uses suspended ice crystals in the sky to refract and block all radio signals.",
+        "Radio waves bounce off underground iron-rich rock layers rather than the upper atmosphere."
     ]
     rng.shuffle(options)
     sol = (
@@ -732,7 +732,7 @@ def arch_17_ionosphere_plasma_layer_and_am_radio_skip(rng: random.Random) -> Dic
         "hints": {
             "tier_1": "How does the charged ionosphere help radio signals travel around the Earth?",
             "tier_2": "Free electrons and ions reflect radio waves back to Earth (skywave propagation).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for ionosphere plasma layer and am radio skip, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["ionosphere_radio_skywave_propagation"]
     }
@@ -747,9 +747,9 @@ def arch_18_auroras_borealis_and_australis_geomagnetic_excitation(rng: random.Ra
     correct = "Energetic charged particles (electrons and protons) from the solar wind are channeled along geomagnetic field lines into the polar thermosphere, colliding with oxygen and nitrogen atoms and exciting them to emit characteristic spectral photons (e.g. green 557,7 nm from atomic oxygen)."
     options = [
         correct,
-        "Sunlight reflecting off polar snowdrifts into low-altitude rain clouds.",
-        "Underground diamond mines turning on massive floodlights to celebrate the new year.",
-        "Radioactive fallout from passing satellites burning in the lower troposphere."
+        "Sunlight reflecting off polar snowdrifts into low-altitude troposphere rain clouds.",
+        "Underground volcanic vents emitting glowing gases that illuminate the polar ice caps.",
+        "Radioactive fallout particles from passing artificial satellites burning up completely in the lower troposphere above the poles."
     ]
     rng.shuffle(options)
     sol = (
@@ -775,7 +775,7 @@ def arch_18_auroras_borealis_and_australis_geomagnetic_excitation(rng: random.Ra
         "hints": {
             "tier_1": "What solar particles collide with atmospheric oxygen and nitrogen to create auroras?",
             "tier_2": "Solar wind charged particles channeled by magnetic field excite gas atoms.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for auroras borealis and australis geomagnetic excitation, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["auroras_solar_wind_excitation"]
     }
@@ -790,9 +790,9 @@ def arch_19_international_space_station_thermospheric_orbit(rng: random.Random) 
     correct = "Sparse atmospheric gas molecules collide with the massive station, generating continuous aerodynamic drag that bleeds orbital kinetic energy, causing the station to lose altitude (orbital decay) by ~100 meters per day."
     options = [
         correct,
-        "Earth's gravity gets 50% stronger every night, pulling the station downward.",
-        "The ISS runs out of oxygen and must sink to the surface to breathe.",
-        "The Sun pushes the station toward Mars, requiring thrusters to hold it back."
+        "Earth's gravity gets 50% stronger every night, pulling the space station steadily downward.",
+        "The ISS loses internal air pressure and must descend closer to the surface to replenish oxygen.",
+        "Solar wind pushes the station toward Mars, requiring thrusters to hold its orbital position."
     ]
     rng.shuffle(options)
     sol = (
@@ -817,7 +817,7 @@ def arch_19_international_space_station_thermospheric_orbit(rng: random.Random) 
         "hints": {
             "tier_1": "What slows down the ISS in its 400 km orbit?",
             "tier_2": "Aerodynamic drag from rarefied gas molecules causes orbital decay.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for international space station thermospheric orbit, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["iss_orbital_decay_thermospheric_drag"]
     }
@@ -831,9 +831,9 @@ def arch_20_exosphere_transition_to_interplanetary_vacuum(rng: random.Random) ->
     correct = "The mean free path between molecular collisions exceeds the scale height of the atmosphere; gas particles travel along ballistic curved trajectories under gravity, and particles exceeding escape velocity (11,2 km/s) escape permanently into interplanetary space (Jeans escape)."
     options = [
         correct,
-        "The exosphere is a solid titanium shell built to prevent atmosphere from leaking out.",
-        "The exosphere contains liquid water oceans where interplanetary fish swim.",
-        "The exosphere is pressurized at 5 atmospheres and filled with pure chlorine gas."
+        "The exosphere is a dense, solid boundary layer built to prevent atmospheric gases from escaping.",
+        "The exosphere contains dense liquid water vapor clouds that shield Earth from incoming solar radiation.",
+        "The exosphere is pressurized at 5 atmospheres and consists primarily of heavy argon, krypton, and chlorine gases."
     ]
     rng.shuffle(options)
     sol = (
@@ -858,7 +858,7 @@ def arch_20_exosphere_transition_to_interplanetary_vacuum(rng: random.Random) ->
         "hints": {
             "tier_1": "Do molecules collide frequently in the exosphere, and can light gases escape?",
             "tier_2": "Collisions are extremely rare; particles follow ballistic trajectories and escape.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for exosphere transition to interplanetary vacuum, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["exosphere_ballistic_trajectories_escape"]
     }
@@ -899,7 +899,7 @@ def arch_21_incoming_solar_radiation_insolation_spectrum(rng: random.Random) -> 
         "hints": {
             "tier_1": "What wavelengths make up the bulk of sunlight reaching Earth?",
             "tier_2": "Shortwave radiation: visible light, near-infrared, and some ultraviolet.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for incoming solar radiation insolation spectrum, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["solar_insolation_shortwave_spectrum"]
     }
@@ -945,7 +945,7 @@ def arch_22_planetary_albedo_reflection_by_clouds_ice_and_surface(rng: random.Ra
         "hints": {
             "tier_1": f"Does {surf_name} reflect a lot of light (high albedo) or absorb most light (low albedo)?",
             "tier_2": f"It has {albedo_desc[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for planetary albedo reflection by clouds ice and surface, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["planetary_albedo_surface_reflection"]
     }
@@ -959,9 +959,9 @@ def arch_23_terrestrial_radiation_outgoing_longwave_infrared(rng: random.Random)
     correct = "Because Earth's surface is much cooler (~288 K / 15 °C) than the Sun (~5778 K), Wien's displacement law dictates that Earth emits at much longer electromagnetic wavelengths, peaking in the thermal infrared band (~10 micrometers)."
     options = [
         correct,
-        "Earth emits high-energy X-rays and gamma rays because the core is radioactive.",
-        "Earth emits green laser beams that keep satellites in orbit.",
-        "Earth absorbs and re-emits identical visible yellow sunlight with zero wavelength change."
+        "Earth emits high-energy X-rays and gamma rays because its core undergoes nuclear decay.",
+        "Earth emits focused ultraviolet radiation that warms the thermosphere from below.",
+        "Earth reflects identical visible yellow sunlight directly back to space with zero wavelength change."
     ]
     rng.shuffle(options)
     sol = (
@@ -987,7 +987,7 @@ def arch_23_terrestrial_radiation_outgoing_longwave_infrared(rng: random.Random)
         "hints": {
             "tier_1": "Why does a cooler planet emit longwave infrared radiation instead of visible light?",
             "tier_2": "Because cooler objects emit at longer wavelengths (Wien's law: λ_max = b / T).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for terrestrial radiation outgoing longwave infrared, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["terrestrial_radiation_longwave_infrared"]
     }
@@ -1028,7 +1028,7 @@ def arch_24_natural_greenhouse_effect_life_sustaining_equilibrium(rng: random.Ra
         "hints": {
             "tier_1": "What would Earth's temperature be without greenhouse gases (-18 °C or +15 °C)?",
             "tier_2": "It would be -18 °C instead of the comfortable +15 °C we enjoy today.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for natural greenhouse effect life sustaining equilibrium, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["natural_greenhouse_effect_33c_warming"]
     }
@@ -1041,9 +1041,9 @@ def arch_25_greenhouse_gases_infrared_absorption_molecular_vibrations(rng: rando
     correct = "Polyatomic molecules (CO2, H2O) have flexible bonds that bend and stretch upon absorbing infrared photons, creating oscillating dipole moments that absorb and re-emit infrared radiation; symmetric diatomic molecules (N2, O2) have no changing dipole moment and cannot absorb infrared light."
     options = [
         correct,
-        "CO2 and H2O are magnetic metals that attract heat like magnets, while N2 and O2 repel magnets.",
-        "N2 and O2 are completely transparent to all radiation because they do not have any atoms.",
-        "CO2 and H2O are radioactive elements that generate heat through nuclear fission in the air."
+        "CO2 and H2O are magnetic molecules that attract heat, while N2 and O2 repel thermal energy.",
+        "N2 and O2 are completely transparent to all radiation because they contain no atomic nuclei.",
+        "CO2 and H2O are radioactive isotopes that release thermal energy through spontaneous nuclear fission in the atmosphere."
     ]
     rng.shuffle(options)
     sol = (
@@ -1068,7 +1068,7 @@ def arch_25_greenhouse_gases_infrared_absorption_molecular_vibrations(rng: rando
         "hints": {
             "tier_1": "Why do CO2 and H2O absorb infrared while N2 and O2 cannot?",
             "tier_2": "Vibrating CO2 and H2O have changing dipole moments; symmetric N2 and O2 do not.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for greenhouse gases infrared absorption molecular vibrations, checking units, signs, and Atmosphere conventions.'
         },
         "misconception_tags": ["greenhouse_gas_dipole_vibration_mechanism"]
     }

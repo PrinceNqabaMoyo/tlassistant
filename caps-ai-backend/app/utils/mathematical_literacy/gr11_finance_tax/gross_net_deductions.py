@@ -49,8 +49,8 @@ def _gen_gross_salary_basic_plus_allowances(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add the basic salary and all allowances together.",
-        tier_2=f"{_fmt_curr(basic)} + {_fmt_curr(travel)} + {_fmt_curr(housing)}.",
-        tier_3=f"Gross salary = {correct_ans}.",
+        tier_2=f"Compute {_fmt_curr(basic)} + {_fmt_curr(travel)} + {_fmt_curr(housing)} carefully and verify the final units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -87,8 +87,8 @@ def _gen_pension_fund_percentage_deduction(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1=f"Multiply {_fmt_curr(basic)} by {_fmt(pct)}% (or divide by 100).",
-        tier_2=f"{_fmt_curr(basic)} × {_fmt(pct/100, 3)} = {correct_ans}.",
-        tier_3=f"Pension deduction = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(basic)} × {_fmt(pct/100, 3)} carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -132,8 +132,8 @@ def _gen_medical_aid_tiered_contribution(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1=f"Multiply {num_children} by {_fmt_curr(child_dep)}, then add the main member and spouse fees.",
-        tier_2=f"{_fmt_curr(main_member)} + {_fmt_curr(adult_dep)} + {_fmt_curr(num_children * child_dep)} = {correct_ans}.",
-        tier_3=f"Total medical aid = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(main_member)} + {_fmt_curr(adult_dep)} + {_fmt_curr(num_children * child_dep)} carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -178,7 +178,7 @@ def _gen_total_deductions_summation(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Add all 5 deduction values together.",
         tier_2=f"Sum PAYE, UIF, pension, medical, and union dues.",
-        tier_3=f"Total deductions = {correct_ans}.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -224,8 +224,8 @@ def _gen_net_salary_calculation(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract total deductions from gross salary.",
-        tier_2=f"{_fmt_curr(gross)} - {_fmt_curr(deductions)} = {correct_ans}.",
-        tier_3=f"Net salary = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(gross)} - {_fmt_curr(deductions)} carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -263,8 +263,8 @@ def _gen_deductions_as_percentage_of_gross(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Divide total deductions by gross salary and multiply by 100.",
-        tier_2=f"({deductions} ÷ {gross}) × 100 = {correct_ans}.",
-        tier_3=f"Percentage = {correct_ans}.",
+        tier_2=f"Evaluate ({deductions} ÷ {gross}) × 100 carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -303,8 +303,8 @@ def _gen_taxable_income_pension_deduction(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract allowable pension from gross salary.",
-        tier_2=f"{_fmt_curr(gross)} - {_fmt_curr(pension)} = {correct_ans}.",
-        tier_3=f"Taxable income = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(gross)} - {_fmt_curr(pension)} carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -346,8 +346,8 @@ def _gen_payslip_missing_value_deduction(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Subtract Net Pay from Gross Remuneration.",
-        tier_2=f"{_fmt_curr(gross)} - {_fmt_curr(net_pay)} = {correct_ans}.",
-        tier_3=f"Value A = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(gross)} - {_fmt_curr(net_pay)} carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )
 
@@ -398,7 +398,7 @@ def _gen_overtime_pay_normal_vs_sunday(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1=f"Weekday OT = {normal_ot_hours} × 1,5 × {_fmt_curr(hourly_rate)}. Sunday OT = {sunday_ot_hours} × 2 × {_fmt_curr(hourly_rate)}.",
-        tier_2=f"{_fmt_curr(norm_ot_pay)} + {_fmt_curr(sun_ot_pay)} = {correct_ans}.",
-        tier_3=f"Total overtime = {correct_ans}.",
+        tier_2=f"Evaluate {_fmt_curr(norm_ot_pay)} + {_fmt_curr(sun_ot_pay)} carefully and check the units.",
+        tier_3="Apply the South African tax bracket, rebate, UIF cap, or VAT factor (1,15) carefully.",
         r=r,
     )

@@ -41,6 +41,11 @@ def arch_26_factorise_by_grouping_requiring_rearrangement(rng: random.Random) ->
             {"step": f"Factor pairs: x(x + {k}) + y(x + {k})", "marks": 1},
             {"step": f"State final factors: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Rearrange terms: (x^2 + kx) + (xy + ky)", "marks": 1},
+            {"step": f"Factor pairs: x(x + {k}) + y(x + {k})", "marks": 1},
+            {"step": f"State final factors: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Group terms that share common factors: $(x^2 + {k}x) + (xy + {k}y)$.",
             f"Factorise each pair: $x(x + {k}) + y(x + {k})$.",
@@ -67,6 +72,10 @@ def arch_27_algebraic_fraction_simplify_monomial_over_monomial(rng: random.Rando
             {"step": f"Divide coefficients: {a} / {b} = {q}", "marks": 1},
             {"step": "Simplify variables: x^3 / x = x^2 and y / y = 1", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Divide coefficients: {a} / {b} = {q}", "marks": 1},
+            {"step": "Simplify variables: x^3 / x = x^2 and y / y = 1", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Divide numbers: ${a} \\div {b} = {q}$.",
             "Divide powers of $x$: $x^{3 - 1} = x^2$. The $y$ in numerator and denominator cancels out ($y \\div y = 1$).",
@@ -93,6 +102,10 @@ def arch_28_algebraic_fraction_common_factor_numerator_cancel(rng: random.Random
             {"step": f"Factorise numerator: {k}(x + {c})", "marks": 1},
             {"step": f"Cancel common factor {k} to obtain {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factorise numerator: {k}(x + {c})", "marks": 1},
+            {"step": f"Cancel common factor {k} to obtain {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Extract the common factor ${k}$ from the numerator: $\\frac{{{k}(x + {c})}}{{{k}}}$.",
             f"Cancel the factor ${k}$ in numerator and denominator.",
@@ -118,6 +131,10 @@ def arch_29_algebraic_fraction_common_factor_cancel_binomial(rng: random.Random)
             {"step": f"Factorise numerator: {k}(x + {c})", "marks": 1},
             {"step": f"Cancel (x + {c}) leaving {k}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factorise numerator: {k}(x + {c})", "marks": 1},
+            {"step": f"Cancel (x + {c}) leaving {k}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(k)}",
         "hints": [
             f"Factor the numerator: ${k}x + {kc} = {k}(x + {c})$.",
             f"Notice that the binomial $(x + {c})$ is identical in both numerator and denominator.",
@@ -143,6 +160,10 @@ def arch_30_algebraic_fraction_difference_of_squares_cancel(rng: random.Random) 
             {"step": f"Factorise numerator as difference of squares: (x - {k})(x + {k})", "marks": 1},
             {"step": f"Cancel (x - {k}) leaving {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factorise numerator as difference of squares: (x - {k})(x + {k})", "marks": 1},
+            {"step": f"Cancel (x - {k}) leaving {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Factor the numerator using difference of squares: $x^2 - {k2} = (x - {k})(x + {k})$.",
             f"Cancel the common bracket $(x - {k})$ from numerator and denominator.",
@@ -168,9 +189,13 @@ def arch_31_algebraic_fraction_difference_of_squares_cancel_plus(rng: random.Ran
             {"step": f"Factorise numerator: (x - {k})(x + {k})", "marks": 1},
             {"step": f"Cancel (x + {k}) to leave {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factorise numerator: (x - {k})(x + {k})", "marks": 1},
+            {"step": f"Cancel (x + {k}) to leave {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Numerator factors to $(x - {k})(x + {k})$.",
-            f"Cancel $(x + {k})$: leaving ${ans}$.",
+            'Recall the governing rule, relationship, or classification for algebraic fraction difference of squares cancel plus and write out the setup step.',
         ],
     }
 
@@ -194,9 +219,13 @@ def arch_32_algebraic_fraction_trinomial_cancel_numerator(rng: random.Random) ->
             {"step": f"Factorise numerator: (x + {p})(x + {q})", "marks": 1},
             {"step": f"Cancel (x + {p}) to get {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factorise numerator: (x + {p})(x + {q})", "marks": 1},
+            {"step": f"Cancel (x + {p}) to get {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Factorise the numerator: two numbers that multiply to ${last}$ and add to ${mid}$ are ${p}$ and ${q}$.",
-            f"Numerator becomes $(x + {p})(x + {q})$.",
+            'Recall the governing rule, relationship, or classification for algebraic fraction trinomial cancel numerator and write out the setup step.',
             f"Cancel the $(x + {p})$ bracket with the denominator: ${ans}$.",
         ],
     }
@@ -222,6 +251,10 @@ def arch_33_algebraic_fraction_trinomial_cancel_denominator(rng: random.Random) 
             {"step": f"Factorise denominator: (x - {p})(x - {q})", "marks": 1},
             {"step": f"Cancel (x - {p}) leaving 1 in numerator: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factorise denominator: (x - {p})(x - {q})", "marks": 1},
+            {"step": f"Cancel (x - {p}) leaving 1 in numerator: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Factorise the denominator: $x^2 - {mid}x + {last} = (x - {p})(x - {q})$.",
             f"Cancel $(x - {p})$ from both top and bottom.",
@@ -257,6 +290,11 @@ def arch_34_algebraic_fraction_trinomial_over_trinomial_cancel(rng: random.Rando
             {"step": f"Factorise denominator: (x + {p})(x - {r})", "marks": 1},
             {"step": f"Cancel common factor (x + {p}) to obtain {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factorise numerator: (x + {p})(x + {q})", "marks": 1},
+            {"step": f"Factorise denominator: (x + {p})(x - {r})", "marks": 1},
+            {"step": f"Cancel common factor (x + {p}) to obtain {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Numerator factors to $(x + {p})(x + {q})$.",
             f"Denominator factors to $(x + {p})(x - {r})$.",
@@ -280,6 +318,10 @@ def arch_35_algebraic_fraction_sign_change_cancellation(rng: random.Random) -> D
             {"step": f"Factor out -1 from denominator: ({k} - x) = -(x - {k})", "marks": 1},
             {"step": f"Cancel (x - {k}) to leave -1", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factor out -1 from denominator: ({k} - x) = -(x - {k})", "marks": 1},
+            {"step": f"Cancel (x - {k}) to leave -1", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"-1"}",
         "hints": [
             f"Notice that ${k} - x = -(x - {k})$.",
             f"Rewrite the fraction: $\\frac{{x - {k}}}{{-(x - {k})}}$.",
@@ -305,6 +347,10 @@ def arch_36_algebraic_fraction_multiplication_cancel_common_factors(rng: random.
             {"step": f"Cancel diagonal common factor (x - {q})", "marks": 1},
             {"step": f"Multiply remaining numerators and denominators: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Cancel diagonal common factor (x - {q})", "marks": 1},
+            {"step": f"Multiply remaining numerators and denominators: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Observe the common factor $(x - {q})$ in numerator and denominator across the multiplication.",
             "Cross-cancel $(x - {q})$.",
@@ -333,9 +379,14 @@ def arch_37_algebraic_fraction_division_multiply_by_reciprocal(rng: random.Rando
             {"step": f"Factorise difference of squares: (x - {k})(x + {k})", "marks": 1},
             {"step": f"Cancel common factors to obtain {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Invert divisor and multiply: ((x^2 - {k2}) / (x + {m})) * ((x + {m}) / (x - {k}))", "marks": 1},
+            {"step": f"Factorise difference of squares: (x - {k})(x + {k})", "marks": 1},
+            {"step": f"Cancel common factors to obtain {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Change division to multiplication by inverting the second fraction: $\\times \\frac{{x + {m}}}{{x - {k}}}$.",
-            f"Factorise $x^2 - {k2} = (x - {k})(x + {k})$.",
+            'Recall the governing rule, relationship, or classification for algebraic fraction division multiply by reciprocal and write out the setup step.',
             f"Cancel $(x + {m})$ and $(x - {k})$, leaving ${ans}$.",
         ],
     }
@@ -359,6 +410,11 @@ def arch_38_algebraic_fraction_addition_like_denominators(rng: random.Random) ->
             {"step": f"Factorise numerator: 2(x + {c})", "marks": 1},
             {"step": "Cancel (x + c) leaving 2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Combine over common denominator: (2x + {2 * c}) / (x + {c})", "marks": 1},
+            {"step": f"Factorise numerator: 2(x + {c})", "marks": 1},
+            {"step": "Cancel (x + c) leaving 2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Since denominators are identical, combine numerators: $\\frac{{2x + {2 * c}}}{{x + {c}}}$.",
             f"Factorise the numerator: $2(x + {c})$.",
@@ -386,9 +442,14 @@ def arch_39_algebraic_fraction_subtraction_like_denominators(rng: random.Random)
             {"step": f"Factorise difference of squares: (x - {k})(x + {k})", "marks": 1},
             {"step": f"Cancel (x - {k}) to get {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Combine over common denominator: (x^2 - {k2}) / (x - {k})", "marks": 1},
+            {"step": f"Factorise difference of squares: (x - {k})(x + {k})", "marks": 1},
+            {"step": f"Cancel (x - {k}) to get {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Combine numerators: $\\frac{{x^2 - {k2}}}{{x - {k}}}$.",
-            f"Factorise numerator: $(x - {k})(x + {k})$.",
+            'Recall the governing rule, relationship, or classification for algebraic fraction subtraction like denominators and write out the setup step.',
             f"Cancel $(x - {k})$: ${ans}$.",
         ],
     }
@@ -415,6 +476,11 @@ def arch_40_algebraic_fraction_addition_monomial_denominators_lcd(rng: random.Ra
             {"step": f"Convert first fraction: ({a} * 2) / (2x) = {2 * a} / (2x)", "marks": 1},
             {"step": f"Add numerators: {num} / (2x)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify LCD = 2x", "marks": 1},
+            {"step": f"Convert first fraction: ({a} * 2) / (2x) = {2 * a} / (2x)", "marks": 1},
+            {"step": f"Add numerators: {num} / (2x)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "The denominators are $x$ and $2x$. The Lowest Common Denominator is $2x$.",
             f"Multiply top and bottom of the first fraction by 2: $\\frac{{{2 * a}}}{{2x}}$.",
@@ -443,6 +509,11 @@ def arch_41_algebraic_fraction_subtraction_monomial_denominators_lcd(rng: random
             {"step": f"Convert first fraction: {2 * a} / (4x)", "marks": 1},
             {"step": f"Subtract numerators: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify LCD = 4x", "marks": 1},
+            {"step": f"Convert first fraction: {2 * a} / (4x)", "marks": 1},
+            {"step": f"Subtract numerators: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "The LCD for $2x$ and $4x$ is $4x$.",
             f"Multiply top and bottom of first fraction by 2: $\\frac{{{2 * a}}}{{4x}}$.",
@@ -486,6 +557,9 @@ def arch_42_algebraic_tile_area_model_find_missing_binomial_dimension(rng: rando
         "marking_schema": [
             {"step": f"Identify top dimension from cells x^2 and {q}x: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify top dimension from cells x^2 and {q}x: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Inspect the top row of the area model: it contains cells of area $x^2$ and ${q}x$.",
             f"Since the height is $x$, the top widths must be $x$ and ${q}$.",
@@ -523,9 +597,13 @@ def arch_43_geometric_application_find_width_given_area_and_length(rng: random.R
             {"step": f"Factorise area: ({length_str})({ans})", "marks": 1},
             {"step": f"Identify missing breadth: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Factorise area: ({length_str})({ans})", "marks": 1},
+            {"step": f"Identify missing breadth: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Breadth = Area / Length.",
-            f"Factorise the area trinomial: $x^2 + {mid}x + {last} = ({length_str})(x + {q})$.",
+            'Recall the governing rule, relationship, or classification for geometric application find width given area and length and write out the setup step.',
             f"Divide by length $({length_str})$ to find the breadth: ${ans}$.",
         ],
     }
@@ -558,9 +636,13 @@ def arch_44_geometric_application_square_area_to_side_length(rng: random.Random)
             {"step": f"Recognize perfect square trinomial (x + {k})^2", "marks": 1},
             {"step": f"Take square root to find side length: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Recognize perfect square trinomial (x + {k})^2", "marks": 1},
+            {"step": f"Take square root to find side length: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
-            "For a square, $\\text{{Area}} = \\text{{side}}^2$, so $\\text{{side}} = \\sqrt{{\\text{{Area}}}}$.",
-            f"Factorise the area: $x^2 + {mid}x + {last} = (x + {k})^2$.",
+            "For a square, $\\text{Area} = \\text{side}^2$, so $\\text{side} = \\sqrt{\\text{Area}}$.",
+            'Recall the governing rule, relationship, or classification for geometric application square area to side length and write out the setup step.',
             f"The side length is ${ans}\\text{{ cm}}$.",
         ],
     }
@@ -583,6 +665,9 @@ def arch_45_error_analysis_diagnosing_illegal_fraction_term_canceling(rng: rando
         "marking_schema": [
             {"step": "Identify that individual terms cannot be canceled across addition: incorrect", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify that individual terms cannot be canceled across addition: incorrect", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"incorrect"}",
         "hints": [
             "In a fraction, only common factors of the entire numerator and entire denominator can be canceled.",
             f"In $x + {k}$, the ${k}$ is a term connected by addition, not a factor multiplying the entire numerator.",
@@ -607,6 +692,9 @@ def arch_46_error_analysis_diagnosing_difference_of_squares_sign_error(rng: rand
         "marking_schema": [
             {"step": "State that sum of squares cannot be factorised over real numbers: no", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State that sum of squares cannot be factorised over real numbers: no", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"no"}",
         "hints": [
             "The difference of squares rule applies ONLY when there is a minus sign between the terms ($A^2 - B^2$).",
             f"$(x - \\sqrt{{{k}}})(x + \\sqrt{{{k}}}) = x^2 - {k}$, NOT $x^2 + {k}$.",
@@ -632,6 +720,10 @@ def arch_47_error_analysis_diagnosing_wrong_factors_in_trinomial(rng: random.Ran
             {"step": "Recognize that 6 + 2 = 8 != 7", "marks": 1},
             {"step": f"Provide correct factors 3 and 4: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Recognize that 6 + 2 = 8 != 7", "marks": 1},
+            {"step": f"Provide correct factors 3 and 4: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "The factors must multiply to 12 AND add to 7.",
             "$6 + 2 = 8$, which is incorrect. But $3 + 4 = 7$ and $3 \\times 4 = 12$.",
@@ -661,6 +753,10 @@ def arch_48_evaluate_factored_expression_numerical_shortcut(rng: random.Random) 
             {"step": f"Apply identity: ({a} - {b})({a} + {b}) = ({diff})({sum_val})", "marks": 1},
             {"step": f"Multiply: {diff} * {sum_val} = {val}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Apply identity: ({a} - {b})({a} + {b}) = ({diff})({sum_val})", "marks": 1},
+            {"step": f"Multiply: {diff} * {sum_val} = {val}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(val)}",
         "hints": [
             f"Apply $(a - b)(a + b)$: $({a} - {b})({a} + {b})$.",
             f"Calculate each bracket: ${a} - {b} = {diff}$ and ${a} + {b} = {sum_val}$.",
@@ -690,6 +786,10 @@ def arch_49_compound_factorisation_difference_of_squares_with_binomial_terms(rng
             {"step": f"Apply difference of squares: [(x + {a}) - {b}][(x + {a}) + {b}]", "marks": 1},
             {"step": f"Simplify each bracket: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Apply difference of squares: [(x + {a}) - {b}][(x + {a}) + {b}]", "marks": 1},
+            {"step": f"Simplify each bracket: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Treat $(x + {a})$ as $A$ and $\\sqrt{{{b2}}} = {b}$ as $B$.",
             f"Apply $(A - B)(A + B)$: $[(x + {a}) - {b}][(x + {a}) + {b}]$.",
@@ -715,9 +815,14 @@ def arch_50_compound_multi_step_factorisation_and_simplification_challenge(rng: 
             {"step": "Cancel common factors (x + 3) and (x - 3) across the product", "marks": 1},
             {"step": f"State final simplified result: {ans}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Factorise x^2 - 9 into (x - 3)(x + 3)", "marks": 1},
+            {"step": "Cancel common factors (x + 3) and (x - 3) across the product", "marks": 1},
+            {"step": f"State final simplified result: {ans}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             "Factorise $x^2 - 9 = (x - 3)(x + 3)$.",
-            "Substitute into the product: $\\frac{{(x - 3)(x + 3)}}{{x + 3}} \\times \\frac{{x + 2}}{{x - 3}}$.",
+            "Substitute into the product: $\\frac{(x - 3)(x + 3)}{x + 3} \\times \\frac{x + 2}{x - 3}$.",
             f"Cancel $(x + 3)$ and $(x - 3)$ from top and bottom. What remains is ${ans}$.",
         ],
     }

@@ -1,5 +1,6 @@
 """Grade 11 Accounting generator modules."""
 from . import (
+    clubs_nonprofit_generator,
     concepts_generator,
     controlled_test_generator,
     fixed_assets_generator,
@@ -13,7 +14,6 @@ from . import (
 )
 from .term2 import (
     analysis_interpretation_generator,
-    clubs_nonprofit_generator,
 )
 
 __all__ = [

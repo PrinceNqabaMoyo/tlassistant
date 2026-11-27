@@ -312,6 +312,10 @@ def arch_34_solving_equation_with_brackets_inspection(rng: random.Random) -> Dic
             f"Divide by {a} (or expand): x + {b} = {target // a} [1 mark]",
             f"Solve: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide by {a} (or expand): x + {b} = {target // a} [1 mark]",
+            f"Solve: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Method 1: Divide both sides by {a}: $x + {b} = {target // a}$.",
             f"Subtract {b}: $x = {target // a} - {b} = {ans}$.",
@@ -343,6 +347,10 @@ def arch_35_solving_equation_with_brackets_difference(rng: random.Random) -> Dic
             f"Divide by {a}: x - {b} = {target // a} [1 mark]",
             f"Add {b}: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide by {a}: x - {b} = {target // a} [1 mark]",
+            f"Add {b}: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Divide both sides by {a}: $x - {b} = {target // a}$.",
             f"Add {b}: $x = {target // a} + {b} = {ans}$.",
@@ -381,6 +389,10 @@ def arch_36_solving_equation_variable_both_sides_integer_inspection(rng: random.
             f"Collect variable terms on left: {diff_c}x = {const_r - const_l} [1 mark]",
             f"Divide by {diff_c}: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Collect variable terms on left: {diff_c}x = {const_r - const_l} [1 mark]",
+            f"Divide by {diff_c}: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Subtract {c2}x from both sides: ({c1} - {c2})x = {diff_c}x.",
             f"Move constant to the right: {const_r} - ({const_l}) = {diff_c * ans}.",
@@ -413,6 +425,10 @@ def arch_37_solving_equation_with_fractions_common_denominator(rng: random.Rando
             f"Combine fractions: 2x/4 + x/4 = 3x/4 = {target} [1 mark]",
             f"Solve for x: x = ({target} * 4)/3 = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Combine fractions: 2x/4 + x/4 = 3x/4 = {target} [1 mark]",
+            f"Solve for x: x = ({target} * 4)/3 = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Express both fractions over the common denominator 4: $\\frac{2x}{4} + \\frac{x}{4} = \\frac{3x}{4}$.",
             f"$\\frac{{3x}}{{4}} = {target}$.",
@@ -447,6 +463,10 @@ def arch_38_solving_equation_with_negative_constant_both_sides(rng: random.Rando
             f"Subtract {b}: -{a}x = -{c + b} [1 mark]",
             f"Divide by -{a}: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract {b}: -{a}x = -{c + b} [1 mark]",
+            f"Divide by -{a}: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Subtract {b} from both sides: -{a}x = -{c} - {b} = -{c + b}.",
             f"Divide by -{a}: (-{c + b}) ÷ (-{a}) = +{ans}.",
@@ -488,6 +508,10 @@ def arch_39_flow_diagram_inversion_backtracking(rng: random.Random) -> Dict[str,
             f"Reverse Step 1 (subtract {b}): {out_val} - {b} = {out_val - b} [1 mark]",
             f"Reverse Step 2 (divide by {a}): {out_val - b} / {a} = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Reverse Step 1 (subtract {b}): {out_val} - {b} = {out_val - b} [1 mark]",
+            f"Reverse Step 2 (divide by {a}): {out_val - b} / {a} = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Work backwards from the output {out_val}.",
             f"Inverse of '+ {b}' is '- {b}': {out_val} - {b} = {out_val - b}.",
@@ -519,7 +543,7 @@ def arch_40_diagnosing_transposition_sign_error(rng: random.Random) -> Dict[str,
         "hints": [
             "What is the inverse operation of adding 7?",
             "Subtract 7 from both sides.",
-            "12 - 7 = 5.",
+            'Execute the full calculation or structured reasoning for diagnosing transposition sign error, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["transposition_sign_retention_fallacy"],
         "diagram_spec": None,
@@ -547,7 +571,7 @@ def arch_41_diagnosing_division_coefficient_error(rng: random.Random) -> Dict[st
         "hints": [
             "$4x$ means $4 \\times x$.",
             "The inverse of multiplying by 4 is dividing by 4.",
-            "20 ÷ 4 = 5.",
+            'Execute the full calculation or structured reasoning for diagnosing division coefficient error, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["coefficient_subtraction_vs_division_fallacy"],
         "diagram_spec": None,
@@ -576,9 +600,13 @@ def arch_42_solving_equation_fractional_solution(rng: random.Random) -> Dict[str
             f"Divide by {a}: x = {num}/{a} [1 mark]",
             f"Write as decimal: {dec_str} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Divide by {a}: x = {num}/{a} [1 mark]",
+            f"Write as decimal: {dec_str} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{dec_str}",
         "hints": [
-            f"Divide {num} by {a}.",
-            f"{num} ÷ {a} = {dec_str}.",
+            'Focus on the core quantities and terms linked to solving equation fractional solution within Algebraic Equations 1.',
+            'Recall the governing rule, relationship, or classification for solving equation fractional solution and write out the setup step.',
         ],
         "misconception_tags": ["fraction_to_decimal_equation_root_error"],
         "diagram_spec": None,
@@ -609,7 +637,7 @@ def arch_43_verifying_whether_given_value_is_root(rng: random.Random) -> Dict[st
         ],
         "hints": [
             f"Replace $x$ with ({test_x}): {a} x ({test_x}) + {b}.",
-            f"-6 + {b} = {lhs}.",
+            'Recall the governing rule, relationship, or classification for verifying whether given value is root and write out the setup step.',
             "Does it match the right-hand side?",
         ],
         "misconception_tags": ["root_verification_arithmetic_error"],
@@ -636,6 +664,9 @@ def arch_44_solving_equation_square_root_inspection(rng: random.Random) -> Dict[
         "marking_schema": [
             f"Take square root: $x = \\sqrt{{{sq}}} = {root}$ [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Take square root: $x = \\sqrt{{{sq}}} = {root}$ [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(root)}",
         "hints": [
             f"What number multiplied by itself equals {sq}?",
             f"$\\sqrt{{{sq}}} = {root}$.",
@@ -664,10 +695,13 @@ def arch_45_solving_equation_cube_root_inspection(rng: random.Random) -> Dict[st
         "marking_schema": [
             f"Take cube root: $x = \\sqrt[3]{{{cube}}} = {root}$ [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Take cube root: $x = \\sqrt[3]{{{cube}}} = {root}$ [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(root)}",
         "hints": [
             f"What number multiplied by itself three times equals {cube}?",
-            f"{root} x {root} x {root} = {cube}.",
-            f"$x = {root}$.",
+            'Recall the governing rule, relationship, or classification for solving equation cube root inspection and write out the setup step.',
+            'Execute the full calculation or structured reasoning for solving equation cube root inspection, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["cube_vs_tripling_equation_error"],
         "diagram_spec": None,
@@ -795,10 +829,14 @@ def arch_49_solving_equation_with_decimals_inspection(rng: random.Random) -> Dic
             f"Subtract 1,5: 0,5x = {c - 1.5:.1f} [1 mark]",
             f"Divide by 0,5: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Subtract 1,5: 0,5x = {c - 1.5:.1f} [1 mark]",
+            f"Divide by 0,5: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Subtract 1,5 from {c_str}: 0,5x = {c - 1.5:.1f}.",
             f"Dividing by 0,5 is the same as multiplying by 2.",
-            f"$x = {ans}$.",
+            'Execute the full calculation or structured reasoning for solving equation with decimals inspection, checking units, signs, and Algebraic Equations 1 conventions.',
         ],
         "misconception_tags": ["decimal_equation_subtraction_error"],
         "diagram_spec": None,

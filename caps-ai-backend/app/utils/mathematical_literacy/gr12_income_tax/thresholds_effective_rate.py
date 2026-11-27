@@ -45,7 +45,7 @@ def gen_subskill_25(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Look at the definition of tax threshold in the curriculum notes."
     t2 = "It is the income level below which no income tax is owed."
-    t3 = f"The tax threshold is: {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_25", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -101,7 +101,7 @@ def gen_subskill_26(r: random.Random) -> Dict[str, Any]:
     )
     t1 = f"Compare the income with the threshold for age {age} ({_fmt_curr(thresh)})."
     t2 = f"{_fmt_curr(income)} is {'below' if below else 'above'} {_fmt_curr(thresh)}."
-    t3 = f"{correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_26", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"
@@ -127,8 +127,8 @@ def gen_subskill_27(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Rounding [1 Mark]: {correct_ans} (official SARS threshold: R 63 556)"
     )
     t1 = "Divide the Primary Rebate (R 11 440) by 0,18."
-    t2 = f"11 440 ÷ 0,18 = {REBATE_PRIMARY / 0.18:.2f}."
-    t3 = f"Threshold = {correct_ans}."
+    t2 = f"Evaluate 11 440 ÷ 0,18 carefully and check the units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_27", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -155,8 +155,8 @@ def gen_subskill_28(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Rounding [1 Mark]: {correct_ans} (official SARS threshold: R 99 056)"
     )
     t1 = "Divide the combined Primary and Secondary rebate by 0,18."
-    t2 = f"{_fmt_curr(tot_rebate)} ÷ 0,18."
-    t3 = f"Tax threshold = {correct_ans}."
+    t2 = f"Compute {_fmt_curr(tot_rebate)} ÷ 0,18 carefully and verify the final units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_28", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -183,8 +183,8 @@ def gen_subskill_29(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Solution [1 Mark]: {correct_ans} (official SARS threshold: R 110 889)"
     )
     t1 = "Sum all three rebates and divide by 0,18."
-    t2 = f"{_fmt_curr(tot_rebate)} ÷ 0,18."
-    t3 = f"Threshold = {correct_ans}."
+    t2 = f"Compute {_fmt_curr(tot_rebate)} ÷ 0,18 carefully and verify the final units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_29", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -224,8 +224,8 @@ def gen_subskill_30(r: random.Random) -> Dict[str, Any]:
         f"Step 3: Conclusion [1 Mark]: {correct_ans}."
     )
     t1 = "Check whether the new total income is higher than the threshold (R 63 556)."
-    t2 = f"New income = {_fmt_curr(total_taxable)}, which exceeds R 63 556."
-    t3 = f"Tax is now payable: {correct_ans}."
+    t2 = f"Evaluate New income carefully and check the units."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_30", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="hard"
@@ -256,7 +256,7 @@ def gen_subskill_31(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Divide the net tax payable by the taxable income, then multiply by 100%."
     t2 = f"({_fmt_curr(net_tax)} ÷ {_fmt_curr(taxable)}) × 100."
-    t3 = f"Effective rate = {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_31", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="medium"
@@ -289,7 +289,7 @@ def gen_subskill_32(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Marginal rate applies only to the highest bracket; earlier brackets are taxed at much lower rates."
     t2 = "Rebates also reduce total tax, making the average (effective) rate significantly lower."
-    t3 = f"Reason: {correct_ans}."
+    t3 = "Subtract pension deductions, apply the tax bracket formula, then subtract age rebates and medical credits."
 
     return _build_question_payload(
         "tax_gr12_32", prompt, correct_ans, opts, expl, t1, t2, t3, r, difficulty="easy"

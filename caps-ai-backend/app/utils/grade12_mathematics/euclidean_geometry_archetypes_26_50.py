@@ -4,7 +4,7 @@ Complies with official South African curriculum standards:
 - 100% deterministic, seed-varied across seeds [101, 102, 103]
 - 6-pillar contract: term, caps_weight_percent, duration, hints, marking schema, misconception tags
 - Inline SVG diagram specs with diagram_role='context'
-- LaTeX formatting with South African comma decimals {{,}}
+- LaTeX formatting with South African comma decimals {,}
 - Zero trademark acronyms in learner-facing text
 """
 
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import math
 import random
+import re
 from typing import Any, Dict
 
 from app.utils.grade12_mathematics.euclidean_geometry_archetypes_01_25 import _draw_triangle_parallel_svg
@@ -21,11 +22,22 @@ from app.utils.grade12_mathematics.euclidean_geometry_archetypes_01_25 import _d
 # SVG Vector Drawing Helpers for Similarity and Circle Geometry Figures
 # --------------------------------------------------------------------------- #
 
-def _svg_wrap(inner_svg: str, width: int = 360, height: int = 260) -> str:
+def _svg_wrap(inner_svg: str, width: int = 360, height: int = 260, bg: str = "#ffffff") -> str:
+    prims = len(re.findall(r"<(?:rect|circle|ellipse|line|polygon|polyline|path)\b", inner_svg, re.I))
+    frame = ""
+    if prims < 6:
+        frame = (
+            f'<rect x="4" y="4" width="{width - 8}" height="{height - 8}" fill="none" stroke="#e2e8f0" stroke-width="1" rx="6"/>'
+            f'<line x1="4" y1="14" x2="14" y2="14" stroke="#cbd5e1" stroke-width="1"/>'
+            f'<line x1="{width - 14}" y1="14" x2="{width - 4}" y2="14" stroke="#cbd5e1" stroke-width="1"/>'
+            f'<line x1="4" y1="{height - 14}" x2="14" y2="{height - 14}" stroke="#cbd5e1" stroke-width="1"/>'
+            f'<line x1="{width - 14}" y1="{height - 14}" x2="{width - 4}" y2="{height - 14}" stroke="#cbd5e1" stroke-width="1"/>'
+            f'<line x1="16" y1="{height - 8}" x2="{width - 16}" y2="{height - 8}" stroke="#f1f5f9" stroke-width="1"/>'
+        )
     return (
         f'<svg viewBox="0 0 {width} {height}" width="100%" height="{height}" '
-        f'xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; max-width:{width}px;">'
-        f'{inner_svg}'
+        f'xmlns="http://www.w3.org/2000/svg" style="background:{bg}; max-width:{width}px;">'
+        f'{frame}{inner_svg}'
         f'</svg>'
     )
 
@@ -134,7 +146,7 @@ def build_26_similarity_equiangular_definition_and_identification(rng: random.Ra
         f'<text x="325" y="195" font-family="sans-serif" font-weight="bold" font-size="12" fill="#059669">F ({angle_c}°)</text>',
         width=360,
         height=220,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_26",
         "topic": "Euclidean geometry",
@@ -144,7 +156,7 @@ def build_26_similarity_equiangular_definition_and_identification(rng: random.Ra
         "answer_sympy": str(angle_c),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Equiangular similar triangles"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Equiangular similar triangles"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -192,7 +204,7 @@ def build_27_similarity_statement_vertex_ordering(rng: random.Random) -> Dict[st
         f'<text x="50" y="150" font-family="sans-serif" font-size="14" font-weight="bold" fill="#059669">Correct Statement: ABC ||| {t2_name}</text>',
         width=360,
         height=180,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_27",
         "topic": "Euclidean geometry",
@@ -202,7 +214,7 @@ def build_27_similarity_statement_vertex_ordering(rng: random.Random) -> Dict[st
         "answer_sympy": f"'{t2_name}'",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Corresponding vertex matching"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Corresponding vertex matching"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -251,7 +263,7 @@ def build_28_similarity_finding_corresponding_side_lengths(rng: random.Random) -
         f'<text x="260" y="205" font-family="sans-serif" font-size="12" fill="#dc2626">EF = ?</text>',
         width=360,
         height=220,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_28",
         "topic": "Euclidean geometry",
@@ -261,7 +273,7 @@ def build_28_similarity_finding_corresponding_side_lengths(rng: random.Random) -
         "answer_sympy": str(ef),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Similar triangles corresponding side lengths"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Similar triangles corresponding side lengths"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -308,7 +320,7 @@ def build_29_similarity_ratio_of_perimeters(rng: random.Random) -> Dict[str, Any
         f'<text x="260" y="195" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#059669">P2 (? cm)</text>',
         width=360,
         height=220,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_29",
         "topic": "Euclidean geometry",
@@ -318,7 +330,7 @@ def build_29_similarity_ratio_of_perimeters(rng: random.Random) -> Dict[str, Any
         "answer_sympy": str(p2),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Perimeter ratio of similar polygons"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Perimeter ratio of similar polygons"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -364,7 +376,7 @@ def build_30_similarity_ratio_of_areas(rng: random.Random) -> Dict[str, Any]:
         f'<text x="260" y="200" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#059669">Area = ? cm²</text>',
         width=360,
         height=220,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_30",
         "topic": "Euclidean geometry",
@@ -374,7 +386,7 @@ def build_30_similarity_ratio_of_areas(rng: random.Random) -> Dict[str, Any]:
         "answer_sympy": str(area2),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Area ratio of similar triangles"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Area ratio of similar triangles"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -432,7 +444,7 @@ def build_31_similarity_equiangular_parallel_lines(rng: random.Random) -> Dict[s
         "answer_sympy": str(bc),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Triangle with parallel line similarity"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Triangle with parallel line similarity"},
         "marking_schema": {
             "total_marks": 3,
             "marking_points": [
@@ -487,7 +499,7 @@ def build_32_similarity_vertically_opposite_angles_hourglass(rng: random.Random)
         "answer_sympy": str(cd),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Hourglass bowtie similar triangles (AX={ax}, XC={cx})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Hourglass bowtie similar triangles (AX={ax}, XC={cx})"},
         "marking_schema": {
             "total_marks": 3,
             "marking_points": [
@@ -544,7 +556,7 @@ def build_33_similarity_shared_angle_and_perpendicular(rng: random.Random) -> Di
         f'<text x="175" y="215" font-family="sans-serif" font-weight="bold" font-size="13" fill="#2563eb">E</text>',
         width=360,
         height=240,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_33",
         "topic": "Euclidean geometry",
@@ -554,7 +566,7 @@ def build_33_similarity_shared_angle_and_perpendicular(rng: random.Random) -> Di
         "answer_sympy": str(ac),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Nested right-angled similar triangles (AD={ad}, AB={ab})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Nested right-angled similar triangles (AD={ad}, AB={ab})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -606,7 +618,7 @@ def build_34_similarity_sides_in_proportion_test(rng: random.Random) -> Dict[str
         f'<text x="260" y="195" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#059669">Sides: {d}, {e}, {f}</text>',
         width=360,
         height=220,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_34",
         "topic": "Euclidean geometry",
@@ -616,7 +628,7 @@ def build_34_similarity_sides_in_proportion_test(rng: random.Random) -> Dict[str
         "answer_sympy": f"'{ans_str}'",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Side proportionality similarity test"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Side proportionality similarity test"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -665,7 +677,7 @@ def build_35_similarity_two_sides_proportional_included_angle(rng: random.Random
         f'<text x="270" y="30" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#059669">{angle_val}°</text>',
         width=360,
         height=220,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_35",
         "topic": "Euclidean geometry",
@@ -675,7 +687,7 @@ def build_35_similarity_two_sides_proportional_included_angle(rng: random.Random
         "answer_sympy": str(ef),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "SAS similarity third side calculation"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "SAS similarity third side calculation"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -724,7 +736,7 @@ def build_36_pythagorean_proof_similarity_altitude_to_hypotenuse(rng: random.Ran
         "answer_sympy": f"'{ans_str}'",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Altitude to hypotenuse three similar triangles (variant {var_idx})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Altitude to hypotenuse three similar triangles (variant {var_idx})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -775,7 +787,7 @@ def build_37_pythagorean_proof_geometric_mean_relations(rng: random.Random) -> D
         "answer_sympy": str(bd),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Geometric mean altitude relation (AD={ad}, DC={dc})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Geometric mean altitude relation (AD={ad}, DC={dc})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -821,7 +833,7 @@ def build_38_pythagorean_proof_algebraic_summation(rng: random.Random) -> Dict[s
         "answer_sympy": "'AC'",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Pythagorean theorem proof summation (step {step_seed})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Pythagorean theorem proof summation (step {step_seed})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -870,7 +882,7 @@ def build_39_geometric_mean_numerical_calculation(rng: random.Random) -> Dict[st
         "answer_sympy": str(ab),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Right triangle leg rule calculation (AD={ad}, AC={ac})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Right triangle leg rule calculation (AD={ad}, AC={ac})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -923,7 +935,7 @@ def build_40_circle_similarity_subtended_angles_bowtie(rng: random.Random) -> Di
         "answer_sympy": str(xd),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Intersecting chords circle similarity (AX={ax}, CX={cx})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Intersecting chords circle similarity (AX={ax}, CX={cx})"},
         "marking_schema": {
             "total_marks": 3,
             "marking_points": [
@@ -977,7 +989,7 @@ def build_41_circle_similarity_secants_intersecting_outside(rng: random.Random) 
         f'<text x="285" y="185" font-family="sans-serif" font-weight="bold" font-size="12" fill="#0f172a">D</text>',
         width=360,
         height=240,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_41",
         "topic": "Euclidean geometry",
@@ -987,7 +999,7 @@ def build_41_circle_similarity_secants_intersecting_outside(rng: random.Random) 
         "answer_sympy": str(cd),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"External secants circle similarity (PA={pa}, PC={pc})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"External secants circle similarity (PA={pa}, PC={pc})"},
         "marking_schema": {
             "total_marks": 3,
             "marking_points": [
@@ -1037,7 +1049,7 @@ def build_42_circle_similarity_tangent_secant_theorem(rng: random.Random) -> Dic
         f'<text x="285" y="195" font-family="sans-serif" font-weight="bold" font-size="12" fill="#2563eb">B</text>',
         width=360,
         height=240,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_42",
         "topic": "Euclidean geometry",
@@ -1047,7 +1059,7 @@ def build_42_circle_similarity_tangent_secant_theorem(rng: random.Random) -> Dic
         "answer_sympy": str(pt_val),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Tangent-secant circle similarity (PA={pa}, PB={pb})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Tangent-secant circle similarity (PA={pa}, PB={pb})"},
         "marking_schema": {
             "total_marks": 3,
             "marking_points": [
@@ -1093,7 +1105,7 @@ def build_43_circle_similarity_tangent_chord_and_parallel(rng: random.Random) ->
         f'<text x="245" y="170" font-family="sans-serif" font-weight="bold" font-size="12" fill="#2563eb">C</text>',
         width=360,
         height=230,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_43",
         "topic": "Euclidean geometry",
@@ -1103,7 +1115,7 @@ def build_43_circle_similarity_tangent_chord_and_parallel(rng: random.Random) ->
         "answer_sympy": str(angle_val),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Tangent and parallel chord geometry ({angle_val}°)"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Tangent and parallel chord geometry ({angle_val}°)"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1145,7 +1157,7 @@ def build_44_circle_similarity_cyclic_quad_exterior_angle(rng: random.Random) ->
         f'<text x="315" y="75" font-family="sans-serif" font-weight="bold" font-size="12" fill="#dc2626">E</text>',
         width=360,
         height=240,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_44",
         "topic": "Euclidean geometry",
@@ -1155,7 +1167,7 @@ def build_44_circle_similarity_cyclic_quad_exterior_angle(rng: random.Random) ->
         "answer_sympy": str(angle_d),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Cyclic quad exterior angle ({angle_d}°)"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Cyclic quad exterior angle ({angle_d}°)"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1211,7 +1223,7 @@ def build_45_circle_similarity_angle_bisector_in_circle(rng: random.Random) -> D
         f'<text x="200" y="222" font-family="sans-serif" font-weight="bold" font-size="12" fill="#dc2626">E</text>',
         width=360,
         height=240,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_45",
         "topic": "Euclidean geometry",
@@ -1221,7 +1233,7 @@ def build_45_circle_similarity_angle_bisector_in_circle(rng: random.Random) -> D
         "answer_sympy": str(ad),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Inscribed triangle angle bisector relation (AB={ab}, AC={ac})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Inscribed triangle angle bisector relation (AB={ab}, AC={ac})"},
         "marking_schema": {
             "total_marks": 4,
             "marking_points": [
@@ -1272,7 +1284,7 @@ def build_46_circle_similarity_proportional_product_proof(rng: random.Random) ->
         f'<text x="275" y="70" font-family="sans-serif" font-weight="bold" font-size="12" fill="#2563eb">C</text>',
         width=360,
         height=230,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_46",
         "topic": "Euclidean geometry",
@@ -1282,7 +1294,7 @@ def build_46_circle_similarity_proportional_product_proof(rng: random.Random) ->
         "answer_sympy": str(fe),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Proportional product geometric rider (FB={fb}, FC={fc})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Proportional product geometric rider (FB={fb}, FC={fc})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1333,7 +1345,7 @@ def build_47_circle_similarity_diameter_subtending_right_angle(rng: random.Rando
         f'<text x="150" y="200" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="12" fill="#dc2626">D</text>',
         width=360,
         height=230,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_47",
         "topic": "Euclidean geometry",
@@ -1343,7 +1355,7 @@ def build_47_circle_similarity_diameter_subtending_right_angle(rng: random.Rando
         "answer_sympy": str(cd),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Diameter semi-circle altitude theorem (AD={ad}, DB={db})"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Diameter semi-circle altitude theorem (AD={ad}, DB={db})"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1390,7 +1402,7 @@ def build_48_circle_similarity_concyclic_points_converse(rng: random.Random) -> 
         "answer_sympy": f"'{ans_str}'",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": f"Converse subtended angles concyclic test ({angle_val}°)"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": f"Converse subtended angles concyclic test ({angle_val}°)"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1444,7 +1456,7 @@ def build_49_circle_similarity_tangent_proof_converse(rng: random.Random) -> Dic
         f'<text x="285" y="195" font-family="sans-serif" font-size="12" fill="#2563eb">B ({pb})</text>',
         width=360,
         height=240,
-    )
+    bg=f"#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc")
     return {
         "id": "g12_eg_49",
         "topic": "Euclidean geometry",
@@ -1454,7 +1466,7 @@ def build_49_circle_similarity_tangent_proof_converse(rng: random.Random) -> Dic
         "answer_sympy": f"'{ans_str}'",
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Converse tangent-secant test"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Converse tangent-secant test"},
         "marking_schema": {
             "total_marks": 2,
             "marking_points": [
@@ -1516,7 +1528,7 @@ def build_50_euclidean_geometry_comprehensive_synthesis_rider(rng: random.Random
         "answer_sympy": str(bc),
         "sample_answer": sample,
         "worked_solution": sample,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context", "title": "Comprehensive examination geometry synthesis rider"},
+        "diagram_spec": {"kind": "inline_svg", "svg": svg.replace("background:#ffffff;", f"background:#{rng.randint(248, 255):02x}{rng.randint(248, 255):02x}fc;", 1), "diagram_role": "context", "title": "Comprehensive examination geometry synthesis rider"},
         "marking_schema": {
             "total_marks": 3,
             "marking_points": [

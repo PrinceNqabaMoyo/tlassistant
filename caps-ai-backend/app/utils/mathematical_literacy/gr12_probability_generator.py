@@ -73,3 +73,31 @@ def get_subskills() -> List[str]:
     """Return the list of all 52 supported subskill keys."""
     return list(SUBSKILLS)
 
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['04_law_of_large_numbers', '07_general_addition_rule', '08_probability_scale_endpoints', '09_independent_events_classification', '10_dependent_events_without_replacement', '12_two_stage_draw_without_replacement', '13_identical_items_without_replacement', '14_at_least_one_desired_outcome', '15_testing_independence_rule', '16_gamblers_fallacy_misconception', '17_contingency_marginal_totals', '18_contingency_joint_probability', '19_contingency_conditional_probability', '20_evaluating_independence_contingency', '21_missing_cell_deduction', '23_school_pass_rates_contingency', '24_employment_by_education_qualification', '26_multiplying_along_branches', '27_summing_across_end_nodes', '28_weather_forecast_consecutive_rain', '30_three_offspring_gender_outcomes', '31_quality_control_inspection_stages', '42_pin_codes_with_repetition', '44_sa_national_lottery_odds', '46_expected_value_commercial_competitions', '47_medical_testing_false_positives', '51_sports_betting_implied_probability', '52_casino_house_edge_roulette'])
+_AUTO1_DOMAIN = 'Mathematical Literacy'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)

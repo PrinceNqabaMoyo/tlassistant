@@ -237,7 +237,7 @@ def arch_01_definition_and_purpose_of_national_budget(rng: random.Random) -> Dic
         hints={
             "tier_1": "Every budget compares two sides: money expected to come in and planned money going out.",
             "tier_2": "A National Budget plans state revenue and expenditure for the whole country over a year.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["confusing_national_budget_with_business_profit_statement"],
     )
@@ -268,7 +268,7 @@ def arch_02_minister_of_finance_and_national_treasury_roles(rng: random.Random) 
         hints={
             "tier_1": "Which department looks after the national purse, and which Cabinet Minister reads the February Budget Speech?",
             "tier_2": "Name National Treasury and the Minister of Finance.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Identifies National Treasury", "marks": 1, "editable": True},
@@ -306,7 +306,7 @@ def arch_03_sars_tax_collection_and_fiscal_year_schedule(rng: random.Random) -> 
         hints={
             "tier_1": "SARS collects national taxes, while the Budget Speech in February precedes the new April start.",
             "tier_2": "SARS; 1 April to 31 March.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["assuming_government_fiscal_year_matches_calendar_year"],
     )
@@ -352,7 +352,7 @@ def arch_04_budget_revenue_vs_expenditure_sides(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": "Taxes and fees flowing into SARS are Revenue; state payments for housing, salaries, and grants are Expenditure.",
             "tier_2": "Enter exactly 'Revenue' or 'Expenditure'.",
-            "tier_3": sample,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Correct side for row {i+1}: {chosen[i][1]}", "marks": 1, "editable": True}
@@ -390,7 +390,7 @@ def arch_05_direct_tax_definition_and_incidence(rng: random.Random) -> Dict[str,
         hints={
             "tier_1": f"Can {worker} force a local shop customer to pay {worker}'s income tax instead?",
             "tier_2": "Direct taxes stay on the earner; indirect taxes can be passed on via prices.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["thinking_income_tax_can_be_shifted_like_vat"],
     )
@@ -424,7 +424,7 @@ def arch_06_indirect_tax_definition_and_shifting(rng: random.Random) -> Dict[str
         hints={
             "tier_1": f"Notice two parties: the shopper paying at the till and {shop} passing the tax to SARS.",
             "tier_2": "State that indirect taxes are embedded in goods/services prices and remitted by intermediaries.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Collected via an intermediary rather than directly on income", "marks": 1, "editable": True},
@@ -475,7 +475,7 @@ def arch_07_direct_vs_indirect_taxes_classification_table(rng: random.Random) ->
         hints={
             "tier_1": "Income and profit taxes are Direct; taxes on spending (VAT, sin tax, fuel levy) are Indirect.",
             "tier_2": "Type exactly: 'Direct Tax' or 'Indirect Tax'.",
-            "tier_3": sample,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"{tax_pool[i][0]} -> {tax_pool[i][1]}", "marks": 1, "editable": True}
@@ -522,7 +522,7 @@ def arch_08_paye_personal_income_tax_bracket_calculation(rng: random.Random) -> 
         hints={
             "tier_1": f"Compute {eff_rate}% of {_fmt_r(gross_monthly)} first.",
             "tier_2": "Subtract monthly PAYE from gross salary for net pay; multiply monthly PAYE by 12 for annual revenue.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Monthly PAYE = {_fmt_r(paye_monthly)}", "marks": 1, "editable": True},
@@ -567,7 +567,7 @@ def arch_09_corporate_business_income_tax_calculation(rng: random.Random) -> Dic
         hints={
             "tier_1": "Multiply taxable profit by 0,27 (27%).",
             "tier_2": "Subtract tax payable from pre-tax profit to get after-tax profit.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Corporate tax = {_fmt_r(tax_due)}", "marks": 2, "editable": True},
@@ -611,8 +611,8 @@ def arch_10_vat_15_percent_forward_calculation(rng: random.Random) -> Dict[str, 
         marks=3,
         hints={
             "tier_1": "Find 15% of the VAT-exclusive price (10% + half of 10%).",
-            "tier_2": f"VAT = 0,15 x {_fmt_r(excl)}; add VAT to get the till total.",
-            "tier_3": expected,
+            "tier_2": "Combine the given amounts carefully and verify the final Rand value.",
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"15% VAT = {_fmt_r(vat_amt)}", "marks": 2, "editable": True},
@@ -655,7 +655,7 @@ def arch_11_vat_15_percent_reverse_extraction(rng: random.Random) -> Dict[str, A
         hints={
             "tier_1": "A VAT-inclusive amount equals 115% of the base price, not 100%!",
             "tier_2": f"Do NOT take 15% of {_fmt_r(incl_total)}. Divide {_fmt_r(incl_total)} by 1,15 first.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Divides by 1,15 -> Base = {_fmt_r(base_excl)}", "marks": 2, "editable": True},
@@ -693,7 +693,7 @@ def arch_12_vat_zero_rated_basic_foodstuffs_equity(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Who suffers most if 15% tax is added to bread, maize meal, and milk?",
             "tier_2": "Zero-rating essential foods reduces the burden on poorer households.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["assuming_all_grocery_items_attract_15_percent_vat"],
     )
@@ -732,7 +732,7 @@ def arch_13_sin_tax_excise_purpose_and_price_impact(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Sin tax increases the price and tries to nudge health behaviour while raising state cash.",
             "tier_2": "Add the tax for the new price; give one budget reason and one public-health reason.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"New price = {_fmt_r(new_price)}", "marks": 1, "editable": True},
@@ -755,7 +755,7 @@ def arch_14_fuel_levy_and_road_accident_fund_mechanism(rng: random.Random) -> Di
     prompt = (
         f"Delivery vans operated by **{biz}** purchase **{litres} litres** of diesel this week. "
         "Each litre includes a **R3,96** General Fuel Levy and a **R2,18** Road Accident Fund (RAF) levy.\n\n"
-        "Calculate the **total indirect fuel taxes** paid on these **{litres} litres**, and briefly state what the **RAF levy** funds."
+        f"Calculate the **total indirect fuel taxes** paid on these **{litres} litres**, and briefly state what the **RAF levy** funds."
     )
     expected = (
         f"Total fuel levies = {_fmt_r(tot_levies)} (General Fuel Levy {_fmt_r(tot_gen)} + RAF {_fmt_r(tot_raf)}). "
@@ -778,8 +778,8 @@ def arch_14_fuel_levy_and_road_accident_fund_mechanism(rng: random.Random) -> Di
         marks=4,
         hints={
             "tier_1": "Add R3,96 and R2,18 per litre first, then multiply by litres purchased.",
-            "tier_2": "Total levy per litre = R6,14. Explain RAF protects road crash victims.",
-            "tier_3": expected,
+            "tier_2": "Evaluate Total levy per litre carefully and verify the Rand amount.",
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Combined levy per litre R6,14", "marks": 1, "editable": True},
@@ -822,7 +822,7 @@ def arch_15_government_borrowing_bonds_and_interest_cost(rng: random.Random) -> 
         hints={
             "tier_1": "Loans must be repaid WITH interest!",
             "tier_2": f"Calculate {interest_pct}% of {_fmt_r(borrowed_bn * 1000000)} and link rising debt costs to squeezed social budgets.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Interest = {_fmt_r(annual_interest * 1000000)}", "marks": 2, "editable": True},
@@ -860,7 +860,7 @@ def arch_16_non_tax_revenue_fees_interest_donations(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Are fees, interest earned, and grants received money coming IN or going OUT?",
             "tier_2": "All money flowing in (other than loans) represents revenue — here specifically non-tax revenue.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["believing_taxes_are_the_only_source_of_budget_revenue"],
     )
@@ -920,7 +920,7 @@ def arch_17_budget_deficit_vs_budget_surplus_calculation(rng: random.Random) -> 
         hints={
             "tier_1": "Add the three revenue lines first.",
             "tier_2": "Deficit = Planned Expenditure - Total Revenue.",
-            "tier_3": sample,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Total Revenue = {_fmt_r(tot_rev)}", "marks": 2, "editable": True},
@@ -960,7 +960,7 @@ def arch_18_education_spending_allocation_and_growth_impact(rng: random.Random) 
         hints={
             "tier_1": "Think of what a public school needs daily and why educated adults lift an entire economy.",
             "tier_2": "Give two tangible school inputs + one economic productivity/jobs link.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Two valid education inputs (teachers, schools, books, nutrition)", "marks": 2, "editable": True},
@@ -997,7 +997,7 @@ def arch_19_health_expenditure_free_child_and_clinic_care(rng: random.Random) ->
         hints={
             "tier_1": "What happens when a poor household can access clinics and infant care free of charge?",
             "tier_2": "Connect free healthcare to reduced poverty/inequality and healthier learners/workers.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["overlooking_health_spending_as_inequality_reducer"],
     )
@@ -1033,7 +1033,7 @@ def arch_20_housing_expenditure_rdp_low_cost_settlements(rng: random.Random) -> 
         hints={
             "tier_1": "Think of BOTH who lives in the finished homes and who gets hired to build them.",
             "tier_2": "Mention family shelter/inequality reduction AND construction employment/materials demand.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Safe shelter, health/dignity, and inequality reduction for poor families", "marks": 1.5, "editable": True},
@@ -1071,7 +1071,7 @@ def arch_21_social_welfare_grants_and_hivaids_family_support(rng: random.Random)
         hints={
             "tier_1": "Think of how elderly/orphaned households survive and where they spend that grant money.",
             "tier_2": "Address basic household food/care first, then spending circulation in local shops.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Supports vulnerable elderly, disabled, orphans, and extended-family caregivers", "marks": 2, "editable": True},
@@ -1107,7 +1107,7 @@ def arch_22_transport_infrastructure_roads_rail_ports_raf(rng: random.Random) ->
         hints={
             "tier_1": "Ask how both employees and cargo move across a large country like South Africa.",
             "tier_2": "Connect commuter mobility for workers with freight/export efficiency for businesses.",
-            "tier_3": correct,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         misconception_tags=["separating_transport_spending_from_business_productivity"],
     )
@@ -1141,7 +1141,7 @@ def arch_23_safety_security_and_justice_budget_pillars(rng: random.Random) -> Di
         hints={
             "tier_1": "Would a business build a new factory where crime is unchecked and courts fail to enforce contracts?",
             "tier_2": "Link security + justice to investor confidence, job creation, and lower business risk.",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Builds investor confidence to expand businesses and jobs", "marks": 1.5, "editable": True},
@@ -1191,7 +1191,7 @@ def arch_24_budget_functional_expenditure_matching_table(rng: random.Random) -> 
         hints={
             "tier_1": "Check whether each item funds clinics, grants, policing/courts, schools, or roads/ports.",
             "tier_2": "Use exact category names from the prompt list.",
-            "tier_3": sample,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Correct sector row {i+1}: {chosen[i][1]}", "marks": 1, "editable": True}
@@ -1217,7 +1217,7 @@ def arch_25_national_budget_sector_bar_chart_diagram(rng: random.Random) -> Dict
     h_saf = int(120 * safety / max_v)
 
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="100%">'
         '<rect x="0" y="0" width="640" height="230" fill="#f8fafc" rx="10"/>'
         f'<text x="320" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">{year} Budget Expenditure Extract (R billion)</text>'
         '<line x1="60" y1="180" x2="590" y2="180" stroke="#475569" stroke-width="2"/>'
@@ -1261,7 +1261,7 @@ def arch_25_national_budget_sector_bar_chart_diagram(rng: random.Random) -> Dict
         hints={
             "tier_1": "Read all four bar values carefully from the chart.",
             "tier_2": "Sum all 4 bars for (a); subtract Safety & Justice from Education for (b).",
-            "tier_3": expected,
+            "tier_3": "Compare expected future income against planned expenses and verify net take-home pay after deductions.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Combined total = R{total_4} bn", "marks": 2, "editable": True},

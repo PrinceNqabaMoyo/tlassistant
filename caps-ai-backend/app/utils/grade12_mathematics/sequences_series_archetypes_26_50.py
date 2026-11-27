@@ -38,7 +38,7 @@ def arch_26_geometric_series_sum_formula_basic(rng: random.Random) -> Dict[str, 
         "Sum of a Finite Geometric Series", prompt, ans, sol,
         {"tier_1": "Use the geometric sum formula Sn = a(r^n - 1) / (r - 1).",
          "tier_2": f"Here a = {a}, r = {r}, and n = {n}. Compute {r}^{{{n}}} first.",
-         "tier_3": f"S_{{{n}}} = {sn}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for geometric series sum formula basic, checking units, signs, and Sequences Series conventions.'},
         ["geometric_sum_formula_substitution_error"]
     )
 
@@ -68,7 +68,7 @@ def arch_27_geometric_series_solve_for_n_log(rng: random.Random) -> Dict[str, An
         "Solving for Number of Terms in Geometric Series", prompt, ans, sol,
         {"tier_1": "Substitute into Sn = a(r^n - 1) / (r - 1) and isolate r^n.",
          "tier_2": f"r^n = {r**n}. Use log base {r} or equate bases.",
-         "tier_3": f"n = {n}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for geometric series solve for n log, checking units, signs, and Sequences Series conventions.'},
         ["forgot_to_isolate_exponential_term_before_log"]
     )
 
@@ -120,7 +120,7 @@ def arch_28_sum_to_infinity_condition_for_convergence(rng: random.Random) -> Dic
         "Condition for Convergence of an Infinite Geometric Series", prompt, correct, distractors, sol,
         {"tier_1": "A geometric series converges when -1 < r < 1.",
          "tier_2": f"Set -1 < {expr_r} < 1 and solve for x.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for sum to infinity condition for convergence, checking units, signs, and Sequences Series conventions.'},
         ["convergence_included_endpoints_violating_strict_inequality"]
     )
 
@@ -187,7 +187,7 @@ def arch_30_recurring_decimal_to_fraction_geometric(rng: random.Random) -> Dict[
         "Converting Recurring Decimal to Fraction via Geometric Series", prompt, correct, distractors, sol,
         {"tier_1": f"Express 0.{val}{val}... as {val}/100 + {val}/10000 + ...",
          "tier_2": f"Here a = {val}/100 and r = 1/100. Evaluate a / (1 - r).",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for recurring decimal to fraction geometric, checking units, signs, and Sequences Series conventions.'},
         ["divided_by_100_instead_of_99_for_recurring_decimal"]
     )
 
@@ -216,7 +216,7 @@ def arch_31_infinite_geometric_solve_for_first_term_or_ratio(rng: random.Random)
         "Solving for First Term from Sum to Infinity", prompt, ans, sol,
         {"tier_1": "Rearrange S_infinity = a / (1 - r) to make a the subject: a = S_infinity * (1 - r).",
          "tier_2": f"Compute 1 - {r_num}/{r_den} = {r_den - r_num}/{r_den}, then multiply by {s_inf}.",
-         "tier_3": f"a = {a}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for infinite geometric solve for first term or ratio, checking units, signs, and Sequences Series conventions.'},
         ["incorrect_transposition_of_sum_to_infinity_formula"]
     )
 
@@ -248,7 +248,7 @@ def arch_32_sigma_notation_arithmetic_basic(rng: random.Random) -> Dict[str, Any
         "Evaluating Arithmetic Sigma Summation", prompt, ans, sol,
         {"tier_1": f"Find the first term (k=1) and the last term (k={n}).",
          "tier_2": f"T1 = {t1}, Tn = {tn}, n = {n}. Apply Sn = n/2 * (a + l).",
-         "tier_3": f"Sum = {total}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for sigma notation arithmetic basic, checking units, signs, and Sequences Series conventions.'},
         ["sigma_index_miscalculation"]
     )
 
@@ -278,7 +278,7 @@ def arch_33_sigma_notation_arithmetic_non_unit_start(rng: random.Random) -> Dict
         "Arithmetic Sigma Notation with Non-Unit Lower Index", prompt, ans, sol,
         {"tier_1": f"The number of terms is top - bottom + 1 = {n} - {m} + 1 = {num_terms}.",
          "tier_2": f"Find a by substituting k = {m}, and l by substituting k = {n}.",
-         "tier_3": f"Sum = {total}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for sigma notation arithmetic non unit start, checking units, signs, and Sequences Series conventions.'},
         ["off_by_one_number_of_terms_in_sigma"]
     )
 
@@ -306,7 +306,7 @@ def arch_34_sigma_notation_geometric_basic(rng: random.Random) -> Dict[str, Any]
         "Evaluating Geometric Sigma Summation", prompt, ans, sol,
         {"tier_1": f"Identify a = {a}, r = {r}, and n = {n}.",
          "tier_2": f"Use Sn = {a} * ({r}^{{{n}}} - 1) / ({r} - 1).",
-         "tier_3": f"Sum = {total}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for sigma notation geometric basic, checking units, signs, and Sequences Series conventions.'},
         ["geometric_sigma_power_index_confusion"]
     )
 
@@ -335,7 +335,7 @@ def arch_35_sigma_notation_geometric_non_unit_start(rng: random.Random) -> Dict[
         "Geometric Sigma with Non-Unit Start Index", prompt, ans, sol,
         {"tier_1": f"First substitute k = {m} to find the actual first term.",
          "tier_2": f"Number of terms is {n} - {m} + 1 = {num_terms}. Use Sn = A(r^N - 1)/(r - 1).",
-         "tier_3": f"Sum = {total}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for sigma notation geometric non unit start, checking units, signs, and Sequences Series conventions.'},
         ["incorrect_first_term_in_offset_sigma"]
     )
 
@@ -362,7 +362,7 @@ def arch_36_sigma_notation_infinite_series(rng: random.Random) -> Dict[str, Any]
         "Evaluating Infinite Geometric Sigma Series", prompt, ans, sol,
         {"tier_1": "Recognise the infinite upper limit and use S_infinity = a / (1 - r).",
          "tier_2": f"Here a = {a} and r = 1/{r_inv}. Evaluate {a} / (1 - 1/{r_inv}).",
-         "tier_3": f"Sum = {s_inf}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for sigma notation infinite series, checking units, signs, and Sequences Series conventions.'},
         ["applied_finite_sum_formula_to_infinite_series"]
     )
 
@@ -390,7 +390,7 @@ def arch_37_sigma_notation_solve_upper_limit_arithmetic(rng: random.Random) -> D
         "Solving for Upper Limit in Arithmetic Sigma Sum", prompt, ans, sol,
         {"tier_1": f"Express the sum in terms of n as n/2 * (T1 + Tn) and equate to {target}.",
          "tier_2": "Solve the quadratic equation in n and choose the positive root.",
-         "tier_3": f"n = {n}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for sigma notation solve upper limit arithmetic, checking units, signs, and Sequences Series conventions.'},
         ["negative_root_not_rejected_for_index"]
     )
 
@@ -416,7 +416,7 @@ def arch_38_sigma_notation_solve_upper_limit_geometric(rng: random.Random) -> Di
         "Solving for Upper Limit in Geometric Sigma Sum", prompt, ans, sol,
         {"tier_1": f"Apply the geometric series sum formula and isolate 2^n.",
          "tier_2": f"2^n = {2**n}. Express {2**n} as a power of 2.",
-         "tier_3": f"n = {n}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for sigma notation solve upper limit geometric, checking units, signs, and Sequences Series conventions.'},
         ["exponential_isolation_error"]
     )
 
@@ -487,7 +487,7 @@ def arch_40_split_sigma_notation_addition(rng: random.Random) -> Dict[str, Any]:
         "Splitting Combined Arithmetic-Geometric Sigma Sum", prompt, ans, sol,
         {"tier_1": "Split into two separate sums: an arithmetic series and a geometric series.",
          "tier_2": f"Arithmetic part sums to {s_arith}; geometric part sums to {s_geom}.",
-         "tier_3": f"Total = {total}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for split sigma notation addition, checking units, signs, and Sequences Series conventions.'},
         ["attempted_single_formula_on_mixed_sum"]
     )
 
@@ -540,7 +540,7 @@ def arch_41_mixed_sequence_alternating_arithmetic_geometric(rng: random.Random) 
         "Interlaced Mixed Arithmetic and Geometric Sequences", prompt, ans, sol,
         {"tier_1": f"Check whether position {target_pos} is odd (arithmetic) or even (geometric).",
          "tier_2": f"Position {target_pos} corresponds to term index {m} in the {series_type}.",
-         "tier_3": f"T_{{{target_pos}}} = {val}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for mixed sequence alternating arithmetic geometric, checking units, signs, and Sequences Series conventions.'},
         ["confuses_interlaced_odd_and_even_indices"]
     )
 
@@ -605,7 +605,7 @@ def arch_43_quadratic_pattern_find_term_position(rng: random.Random) -> Dict[str
         "Finding Term Position in a Quadratic Sequence", prompt, ans, sol,
         {"tier_1": f"Equate Tn = {target} and arrange into the standard quadratic form an^2 + bn + c = 0.",
          "tier_2": "Solve for n using factorisation or the quadratic formula.",
-         "tier_3": f"n = {n}."},
+         "tier_3": 'Execute the full calculation or structured reasoning for quadratic pattern find term position, checking units, signs, and Sequences Series conventions.'},
         ["quadratic_equation_sign_error_rearranging"]
     )
 
@@ -663,6 +663,9 @@ def arch_45_geometric_fractal_perimeter_area_svg(rng: random.Random) -> Dict[str
         f'<rect x="190" y="20" width="200" height="200" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>'
         f'<polygon points="290,20 390,120 290,220 190,120" fill="#fef3c7" stroke="#b453a9" stroke-width="2"/>'
         f'<rect x="240" y="70" width="100" height="100" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>'
+        f'<polygon points="290,70 340,120 290,170 240,120" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>'
+        f'<line x1="190" y1="120" x2="390" y2="120" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>'
+        f'<line x1="290" y1="20" x2="290" y2="220" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>'
         f'<text x="290" y="15" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f172a">Nested Squares Geometric Pattern</text>'
         f'<text x="290" y="235" font-size="11" text-anchor="middle" fill="#475569">Square 1 side = {side} cm, each inscribed square joins midpoints of previous</text>'
     )
@@ -814,7 +817,7 @@ def arch_48_series_proof_arithmetic_sn(rng: random.Random) -> Dict[str, Any]:
         "Proof of Arithmetic Series Sum Formula", prompt, correct, distractors, sol,
         {"tier_1": "Recall how Gauss proved the sum of numbers by pairing first and last terms.",
          "tier_2": "Writing the series forwards and in reverse produces n identical pairs equal to 2a + (n - 1)d.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for series proof arithmetic sn, checking units, signs, and Sequences Series conventions.'},
         ["confused_arithmetic_reverse_proof_with_geometric_subtraction_proof"]
     )
 
@@ -851,7 +854,7 @@ def arch_49_series_proof_geometric_sn(rng: random.Random) -> Dict[str, Any]:
         "Proof of Geometric Series Sum Formula", prompt, correct, distractors, sol,
         {"tier_1": "Multiplying Sn by r shifts all powers by 1.",
          "tier_2": "Subtracting eliminates all terms except the first and the last: ar^n - a.",
-         "tier_3": correct},
+         "tier_3": 'Execute the full calculation or structured reasoning for series proof geometric sn, checking units, signs, and Sequences Series conventions.'},
         ["confused_geometric_proof_with_arithmetic_proof"]
     )
 

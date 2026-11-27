@@ -104,7 +104,7 @@ def _make_digestive_plate_question(
         "hints": {
             "tier_1": f"Observe where Pin {target_pin} is pointing on the {system_label} diagram.",
             "tier_2": f"This structure is known for: {target['description'][:60]}...",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for make digestive plate question, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": [f"digestive_anatomy_plate_{target_key}_misconception"],
     }
@@ -213,7 +213,7 @@ def arch_14_four_digestive_processes_ingestion_digestion_absorption_egestion(rng
         "hints": {
             "tier_1": f"Think about where and what occurs during {name}.",
             "tier_2": "Ingestion = intake; Digestion = breakdown; Absorption = uptake into blood; Egestion = removal of undigested waste.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for four digestive processes ingestion digestion absorption egestion, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["four_digestive_processes_sequence_and_definitions_misconception"],
     }
@@ -269,7 +269,7 @@ def arch_15_mechanical_digestion_mastication_teeth_churning_peristalsis(rng: ran
         "hints": {
             "tier_1": f"How does {name} physically break down food or increase surface area?",
             "tier_2": "Mechanical digestion crushes, churns, emulsifies, or moves food without breaking chemical bonds.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for mechanical digestion mastication teeth churning peristalsis, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["mechanical_digestion_surface_area_peristalsis_misconception"],
     }
@@ -318,7 +318,7 @@ def arch_16_chemical_digestion_enzymatic_hydrolysis_lock_and_key_hypothesis(rng:
         "hints": {
             "tier_1": "Recall the lock-and-key model of enzyme specificity.",
             "tier_2": "The active site fits the substrate like a lock and key, lowering activation energy without being consumed.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for chemical digestion enzymatic hydrolysis lock and key hypothesis, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["enzyme_lock_and_key_substrate_specificity_misconception"],
     }
@@ -383,7 +383,7 @@ def arch_17_digestive_enzymes_carbohydrases_salivary_amylase_maltase(rng: random
         "hints": {
             "tier_1": f"Where does {name} act, and does it turn starch into maltose or maltose into glucose?",
             "tier_2": "Amylase converts starch to maltose; maltase converts maltose to glucose.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for digestive enzymes carbohydrases salivary amylase maltase, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["carbohydrase_amylase_maltase_substrate_product_misconception"],
     }
@@ -449,7 +449,7 @@ def arch_18_digestive_enzymes_proteases_pepsin_trypsin_amino_acids(rng: random.R
         "hints": {
             "tier_1": f"Where does {name} operate: stomach (acidic) or duodenum (alkaline)?",
             "tier_2": "Pepsin operates in acidic stomach; trypsin operates in alkaline duodenum; final monomers are amino acids.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for digestive enzymes proteases pepsin trypsin amino acids, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["protease_pepsin_trypsin_ph_amino_acids_misconception"],
     }
@@ -497,7 +497,7 @@ def arch_19_digestive_enzymes_lipases_bile_salts_emulsification_lipids(rng: rand
         "hints": {
             "tier_1": "Does bile digest chemically or emulsify mechanically? What does lipase break fats into?",
             "tier_2": "Bile emulsifies fats mechanically; lipase breaks triglycerides into glycerol and fatty acids.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for digestive enzymes lipases bile salts emulsification lipids, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["lipid_digestion_bile_emulsification_lipase_glycerol_misconception"],
     }
@@ -560,7 +560,7 @@ def arch_20_gastric_juice_hydrochloric_acid_pepsinogen_mucus_barrier(rng: random
         "hints": {
             "tier_1": f"Why does the stomach produce {name}?",
             "tier_2": "HCl kills germs and activates pepsinogen; pepsinogen breaks down proteins; mucus protects stomach wall from acid.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for gastric juice hydrochloric acid pepsinogen mucus barrier, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["gastric_juice_hcl_pepsinogen_mucus_function_misconception"],
     }
@@ -611,7 +611,7 @@ def arch_21_pancreatic_juice_bicarbonate_neutralization_and_enzymes(rng: random.
         "hints": {
             "tier_1": "Why must stomach acid be neutralized in the duodenum, and what enzymes does the pancreas supply?",
             "tier_2": "Bicarbonate neutralizes stomach acid; pancreatic juice supplies amylase, trypsin, and lipase.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for pancreatic juice bicarbonate neutralization and enzymes, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["pancreatic_juice_bicarbonate_neutralization_enzymes_misconception"],
     }
@@ -660,7 +660,7 @@ def arch_22_bile_synthesis_gallbladder_storage_emulsification_mechanism(rng: ran
         "hints": {
             "tier_1": "Which organ MAKES bile, which organ STORES it, and are there enzymes in bile?",
             "tier_2": "Liver synthesizes bile; gallbladder stores it; bile contains NO digestive enzymes.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for bile synthesis gallbladder storage emulsification mechanism, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["bile_synthesis_liver_vs_gallbladder_storage_no_enzymes_misconception"],
     }
@@ -679,13 +679,13 @@ def arch_23_small_intestine_structural_adaptations_for_absorption(rng: random.Ra
         "4. Extremely thin, single-cell epithelial lining and rich capillary and lacteal networks in each villus."
     )
     wrong1 = (
-        "Thick, smooth bone lining with zero folds to allow food to slide through in less than 5 seconds without touching blood."
+        "Thick, smooth bone lining with zero internal folds to allow digested food to slide rapidly through in less than 5 seconds without touching blood."
     )
     wrong2 = (
-        "A completely closed muscular tube with zero blood vessels that stores food for 3 weeks."
+        "A completely closed, thick-walled muscular tube with zero blood capillaries or lacteals that stores undigested food for up to 3 weeks."
     )
     wrong3 = (
-        "Large external gills that exchange gases directly with the room atmosphere through the abdominal wall."
+        "Large external feathery gills that exchange respiratory gases directly with the room atmosphere through the outer abdominal wall."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -713,7 +713,7 @@ def arch_23_small_intestine_structural_adaptations_for_absorption(rng: random.Ra
         "hints": {
             "tier_1": "Recall the 3 levels of surface folding in the small intestine: folds, villi, and microvilli.",
             "tier_2": "Circular folds, villi, microvilli, single-layer epithelium, and capillary/lacteal networks maximize absorption.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for small intestine structural adaptations for absorption, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["small_intestine_absorptive_adaptations_surface_area_misconception"],
     }
@@ -730,13 +730,13 @@ def arch_24_hepatic_portal_system_liver_processing_glycogen_deamination(rng: ran
         "deaminates excess amino acids into urea (excreted by kidneys) and keto-acids (used for respiration), and detoxifies harmful chemicals and drugs."
     )
     wrong1 = (
-        "Pulmonary Vein; the liver pumps food directly into the left lung for immediate evaporation."
+        "Pulmonary Vein; the liver immediately pumps absorbed food directly into the left lung for rapid evaporation during breathing."
     )
     wrong2 = (
-        "Femoral Artery; the liver converts all glucose into solid muscle fibers inside the feet."
+        "Femoral Artery; the liver converts all absorbed glucose into solid skeletal muscle fibres inside the lower limbs."
     )
     wrong3 = (
-        "Renal Artery; the liver instantly excretes 100% of absorbed glucose into urine."
+        "Renal Artery; the liver instantly filters and excretes 100% of absorbed glucose directly into urine without storage."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -763,7 +763,7 @@ def arch_24_hepatic_portal_system_liver_processing_glycogen_deamination(rng: ran
         "hints": {
             "tier_1": "Which vein carries blood from small intestine directly to the liver?",
             "tier_2": "Hepatic portal vein; the liver stores glucose as glycogen and deaminates excess amino acids into urea.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for hepatic portal system liver processing glycogen deamination, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["hepatic_portal_system_liver_metabolism_deamination_misconception"],
     }
@@ -781,16 +781,16 @@ def arch_25_large_intestine_water_mineral_reabsorption_and_feces_formation(rng: 
         "3. Storing feces in the rectum before controlled defecation (egestion)."
     )
     wrong1 = (
-        "1. Primary site of protein and starch digestion using salivary enzymes;\n"
-        "2. Pumping oxygen directly into the systemic circulation."
+        "1. Primary site of enzymatic protein and starch digestion using concentrated salivary amylase;\n"
+        "2. Pumping oxygenated blood directly into the systemic arterial circulation."
     )
     wrong2 = (
-        "1. Producing hydrochloric acid to digest kidney stones;\n"
-        "2. Turning solid food into bile."
+        "1. Secreting concentrated hydrochloric acid to chemically dissolve mineral kidney stones;\n"
+        "2. Converting solid dietary fibre directly into alkaline bile salts."
     )
     wrong3 = (
-        "1. Filtering all red blood cells out of the human body;\n"
-        "2. Storing inhaled air before exhalation."
+        "1. Filtering all worn-out red blood cells out of the human bloodstream;\n"
+        "2. Storing inhaled atmospheric air inside mucosal folds before exhalation."
     )
     options = [correct, wrong1, wrong2, wrong3]
     rng.shuffle(options)
@@ -816,7 +816,7 @@ def arch_25_large_intestine_water_mineral_reabsorption_and_feces_formation(rng: 
         "hints": {
             "tier_1": "What is reabsorbed in the large intestine, and what do gut bacteria make?",
             "tier_2": "The colon reabsorbs water and salts, compacts feces, and gut bacteria produce Vitamin K.",
-            "tier_3": f"The answer is: {correct}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for large intestine water mineral reabsorption and feces formation, checking units, signs, and Digestive System conventions.',
         },
         "misconception_tags": ["large_intestine_colon_water_reabsorption_feces_formation_misconception"],
     }

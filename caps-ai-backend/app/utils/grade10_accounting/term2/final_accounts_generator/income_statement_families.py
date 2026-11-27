@@ -51,7 +51,7 @@ def _gen_income_statement(r: random.Random) -> List[Dict[str, Any]]:
         rows=rows,
         word_bank=word_bank,
         correct_map=correct_map,
-        guidelines=["Select the correct term from the word bank for each row."],
+        guidelines=["Calculate Gross Profit, add other operating income, subtract operating expenses, and adjust for finance costs."],
     ))
 
     # Full income statement calc

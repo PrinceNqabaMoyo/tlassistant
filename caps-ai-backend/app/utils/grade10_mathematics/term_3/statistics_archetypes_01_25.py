@@ -1,5 +1,5 @@
 """Grade 10 Mathematics — Term 3: Statistics Archetypes 01 to 25.
-100% aligned with South African CAPS Curriculum (Grade 10 Mathematics: Statistics).
+100% aligned with South African South African National Curriculum Standards (Grade 10 Mathematics: Statistics).
 Covers:
 - Qualitative vs Quantitative, Discrete vs Continuous data classification
 - Measures of central tendency for ungrouped data: Mean, Median, Mode
@@ -978,7 +978,7 @@ def arch_14_frequency_table_median_and_mode_ungrouped(rng: random.Random) -> Dic
         "| :--- | :--- |\n"
         f"{rows}\n\n"
         "1. State the mode.\n"
-        "2. Add a cumulative frequency column to locate the median position $\\frac{{n + 1}}{{2}}$.\n"
+        "2. Add a cumulative frequency column to locate the median position $\\frac{n + 1}{2}$.\n"
         "3. Determine the median number of siblings."
     )
 

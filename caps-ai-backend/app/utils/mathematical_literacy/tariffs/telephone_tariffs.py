@@ -55,7 +55,7 @@ def _gen_fin_tar_phone_contract_subscription_plus_extras(r: random.Random) -> Di
     hints = {
         "tier_1": "Add up every charge listed on the statement.",
         "tier_2": f"Calculate: {sub_fee:.2f} + {itemised_billing:.2f} + {cli_charge:.2f} + {extra_calls:.2f}.",
-        "tier_3": f"Sum = {total_bill:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_phone_contract_subscription_plus_extras", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -94,7 +94,7 @@ def _gen_fin_tar_phone_per_second_billing_call_cost(r: random.Random) -> Dict[st
     hints = {
         "tier_1": f"Convert {minutes} minutes {seconds} seconds into total seconds: ({minutes} × 60) + {seconds} = {total_seconds} s.",
         "tier_2": f"Divide {total_seconds} by 60, then multiply by {_fmt_curr(rate_per_min)}.",
-        "tier_3": f"({total_seconds} / 60) × {rate_per_min} = {call_cost:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_phone_per_second_billing_call_cost", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -137,7 +137,7 @@ def _gen_fin_tar_phone_in_network_vs_cross_network_rate(r: random.Random) -> Dic
     hints = {
         "tier_1": f"Work out cross-network cost: {duration_min} × {_fmt_curr(cross_network_rate)}.",
         "tier_2": f"Work out same-network cost: {duration_min} × {_fmt_curr(in_network_rate)}.",
-        "tier_3": f"{cross_net_cost:.2f} - {in_net_cost:.2f} = {savings:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     d_spec = {
         "diagram_role": "context",
@@ -193,7 +193,7 @@ def _gen_fin_tar_phone_airtime_balance_deductions(r: random.Random) -> Dict[str,
     hints = {
         "tier_1": f"Calculate the cost of the international SMSs and MMSs, then add them to the call costs ({_fmt_curr(calls_spent)}).",
         "tier_2": f"Subtract the total usage from the starting {_fmt_curr(start_airtime)}.",
-        "tier_3": f"{start_airtime} - {total_deductions:.2f} = {remaining_airtime:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_phone_airtime_balance_deductions", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -232,7 +232,7 @@ def _gen_fin_tar_phone_data_bundle_vs_out_of_bundle_cost(r: random.Random) -> Di
     hints = {
         "tier_1": f"Work out the out-of-bundle price: 1 000 MB × {_fmt_curr(out_of_bundle_rate_per_mb)} = {_fmt_curr(oob_total)}.",
         "tier_2": f"Subtract the bundle price ({_fmt_curr(bundle_price)}) from that total.",
-        "tier_3": f"{oob_total:.2f} - {bundle_price:.2f} = {savings:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_phone_data_bundle_vs_out_of_bundle_cost", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -284,7 +284,7 @@ def _gen_fin_tar_phone_sms_bundle_unit_cost_comparison(r: random.Random) -> Dict
     hints = {
         "tier_1": f"Divide the bundle price ({_fmt_curr(bundle_cost)}) by the number of messages ({bundle_sms_count}).",
         "tier_2": f"Compare that cost per SMS to the standard {_fmt_curr(standard_rate)} rate.",
-        "tier_3": f"The answer is: {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q(
         "fin_tar_phone_sms_bundle_unit_cost_comparison",
@@ -337,7 +337,7 @@ def _gen_fin_tar_phone_airtime_depletion_call_duration(r: random.Random) -> Dict
     hints = {
         "tier_1": f"First subtract the cost of the first 5 minutes (5 × {_fmt_curr(tier1_rate)} = {_fmt_curr(cost_tier1)}).",
         "tier_2": f"Divide the remaining {_fmt_curr(rem_airtime)} by {_fmt_curr(tier2_rate)} to get additional minutes, then add 5.",
-        "tier_3": f"Total time = {total_minutes} minutes, which equals {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_phone_airtime_depletion_call_duration", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -379,6 +379,6 @@ def _gen_fin_tar_phone_peak_vs_off_peak_call_rate(r: random.Random) -> Dict[str,
     hints = {
         "tier_1": f"Work out the peak cost: {minutes} × {_fmt_curr(peak_rate)}.",
         "tier_2": f"Work out the off-peak cost: {minutes} × {_fmt_curr(off_peak_rate)}.",
-        "tier_3": f"{peak_cost:.2f} - {off_peak_cost:.2f} = {savings:.2f}, giving {ans_str}."
+        "tier_3": "Apply each consumption block sequentially up to the total usage and include any fixed basic charge."
     }
     return _make_q("fin_tar_phone_peak_vs_off_peak_call_rate", prompt, ans_str, sol, rubric, hints, 2, r=r)

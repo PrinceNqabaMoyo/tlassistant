@@ -1,213 +1,223 @@
-"""Grade 11 Business Studies - Term 3 - Topic 13: Assessment of entrepreneurial
-qualities.
+"""Grade 11 Business Studies - Term 3 - Topic 19: Assessment of enterpreneural qualities in business.
+Central 50-Archetype Dispatcher and 6-Pillar Generator Module.
 
-Deterministic generator (seeded RNG + curated CAPS content banks).
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
+- 100% Deterministic Python execution (random.Random(seed))
 """
+
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
-from .._g11_common import TopicMeta, hint_sections, make_generate, with_metadata
-
-META = TopicMeta(
-    topic_id='grade11_business_studies',
-    subtopic_id='entrepreneurial_assessment',
-    curriculum_reference='Term 3 > Assessment of entrepreneurial qualities',
-    id_prefix='g11_bs_entre',
+from app.utils.grade11_business_studies.term_3.entrepreneurial_assessment_archetypes_01_25 import (
+    BUILDERS_01_25,
+    SUBSKILLS_01_25,
+)
+from app.utils.grade11_business_studies.term_3.entrepreneurial_assessment_archetypes_26_50 import (
+    BUILDERS_26_50,
+    SUBSKILLS_26_50,
+)
+from app.utils.grade11_business_studies.term_3.entrepreneurial_assessment_legacy_generator import (
+    generate as generate_legacy_questions,
 )
 
-LO_QUALITIES = 'lo_entrepreneurial_qualities'
-LO_SUCCESS = 'lo_key_success_factors'
-LO_STRATEGIES = 'lo_sustainability_strategies'
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
+
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+ARCHETYPE_BUILDERS.update(BUILDERS_01_25)
+ARCHETYPE_BUILDERS.update(BUILDERS_26_50)
+
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
+VALID_SUBSKILLS: List[str] = ALL_SUBSKILLS
+AVAILABLE_SUBSKILLS: List[str] = ALL_SUBSKILLS
 
 
-def _concept_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Entrepreneur',
-            'prompt': 'Someone who converts a business idea into a business venture is a(n) …',
-            'options': ['employee', 'entrepreneur', 'shareholder', 'manager'],
-            'correct_index': 1,
-            'explanation': 'An entrepreneur is someone who converts a business idea into a business venture.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify who turns ideas into ventures.',
-                'An entrepreneur converts an idea into a business.',
-                'A manager runs an existing business; an entrepreneur starts it.',
-            ),
-            'guidelines': ['Link "converts an idea into a venture" to entrepreneur.'],
-        }, subskill='concepts', learning_objective_id=LO_QUALITIES, question_family_id='entrepreneur_definition', concept_id='entrepreneur', concept_group='qualities', misconception_tags=['confuses_entrepreneur_with_manager'], diagnostic_tags=['definition', 'entrepreneurship']),
-        with_metadata({
-            'title': 'Perseverance',
-            'prompt': 'An entrepreneur who does not give up despite challenges and problems shows the quality of …',
-            'options': ['perseverance', 'confidence', 'creativity', 'risk-taking'],
-            'correct_index': 0,
-            'explanation': 'Perseverance is when an entrepreneur does not give up despite challenges and problems.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match the behaviour to a quality.',
-                'Not giving up = perseverance.',
-                'Confidence is believing in oneself; creativity is new ideas.',
-            ),
-            'guidelines': ['Not giving up = perseverance.'],
-        }, subskill='concepts', learning_objective_id=LO_QUALITIES, question_family_id='perseverance_definition', concept_id='perseverance', concept_group='qualities', misconception_tags=['confuses_perseverance_with_confidence'], diagnostic_tags=['definition', 'qualities']),
-        with_metadata({
-            'title': 'Sustainability',
-            'prompt': 'A business that can continue operating without damaging the environment and community shows …',
-            'options': ['profitability', 'sustainability', 'productivity', 'liquidity'],
-            'correct_index': 1,
-            'explanation': 'Sustainability means the business can continue without doing damage to the environment and the community in which it works.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify the long-term, responsible factor.',
-                'Sustainability = continuing without harming environment/community.',
-                'Profitability is only about monetary gain.',
-            ),
-            'guidelines': ['Continuing responsibly = sustainability.'],
-        }, subskill='concepts', learning_objective_id=LO_SUCCESS, question_family_id='sustainability_definition', concept_id='sustainability', concept_group='success_factors', misconception_tags=['confuses_sustainability_with_profitability'], diagnostic_tags=['definition', 'success_factors']),
-        with_metadata({
-            'title': 'Customer base',
-            'prompt': 'A loyal group of customers who always buy a business\'s goods or services is its …',
-            'options': ['target market', 'customer base', 'shareholders', 'workforce'],
-            'correct_index': 1,
-            'explanation': 'A customer base is the loyal group of customers who always buy a business\'s goods or services - a key success factor.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify the loyal buyers.',
-                'A loyal, repeat group of buyers = customer base.',
-                'The target market is who you aim at, not necessarily loyal buyers.',
-            ),
-            'guidelines': ['Loyal repeat buyers = customer base.'],
-        }, subskill='concepts', learning_objective_id=LO_SUCCESS, question_family_id='customer_base_definition', concept_id='customer_base', concept_group='success_factors', misconception_tags=['confuses_customer_base_with_target_market'], diagnostic_tags=['definition', 'success_factors']),
-        with_metadata({
-            'title': 'Key success factor',
-            'prompt': 'Which of the following is a key success factor for a business?',
-            'options': ['High staff turnover', 'A solid, loyal customer base', 'Ignoring ethics', 'Wasting resources'],
-            'correct_index': 1,
-            'explanation': 'Key success factors include sustainability, profitability and a solid/loyal customer base.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Pick what makes a business succeed.',
-                'A loyal customer base supports success.',
-                'High turnover and waste undermine success.',
-            ),
-            'guidelines': ['Look for factors that support success.'],
-        }, subskill='concepts', learning_objective_id=LO_SUCCESS, question_family_id='success_factor_identification', concept_id='key_success_factors', concept_group='success_factors', misconception_tags=['confuses_success_with_failure_factors'], diagnostic_tags=['identification', 'success_factors']),
-        with_metadata({
-            'title': 'Good governance',
-            'prompt': 'Processes and institutions that produce results meeting society\'s needs while best using available resources describe …',
-            'options': ['good governance', 'risk-taking', 'creativity', 'productivity'],
-            'correct_index': 0,
-            'explanation': 'Good governance refers to processes and institutions that produce results to meet society\'s needs while making the best use of available resources.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify responsible, effective management.',
-                'Good governance meets society\'s needs using resources well.',
-                'It supports a business\'s sustainability and reputation.',
-            ),
-            'guidelines': ['Responsible, effective use of resources = good governance.'],
-        }, subskill='concepts', learning_objective_id=LO_STRATEGIES, question_family_id='good_governance_definition', concept_id='good_governance', concept_group='strategies', misconception_tags=['confuses_governance_with_productivity'], diagnostic_tags=['definition', 'strategies']),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _application_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Assess entrepreneurial qualities',
-            'prompt': 'Thabo started a small delivery business. When his first van broke down he borrowed another and kept all deliveries on time, and he constantly looks for new routes to win customers. Identify TWO entrepreneurial qualities he shows and motivate. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'Perseverance - he did not give up when the van broke down.',
-                'Creativity/opportunity-seeking - he looks for new routes to win customers.',
-                'Customer focus - he kept deliveries on time for customers.',
-                'Each quality is motivated with scenario evidence.',
-            ],
-            'sample_answer': 'Thabo shows perseverance because he did not give up when his van broke down but borrowed another to keep deliveries on time. He also shows creativity and opportunity-seeking because he constantly looks for new routes to win customers.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match behaviours to named qualities.',
-                'Not giving up = perseverance; new routes = creativity.',
-                'Use the scenario as evidence for each quality.',
-            ),
-            'answer_part_hints': ['Name two qualities.', 'Motivate each with evidence.'],
-            'guidelines': ['Use scenario evidence for each quality.'],
-            'teaching_note': 'Reward two correctly-named qualities with motivation.',
-            'keywords': ['perseverance', 'creativity', 'customer focus', 'opportunity', 'did not give up'],
-        }, subskill='application', learning_objective_id=LO_QUALITIES, question_family_id='assess_qualities_scenario', concept_id='entrepreneur', concept_group='qualities', scenario_family_id='thabo_delivery', diagnostic_tags=['scenario_analysis', 'qualities'], answer_structure_tags=['identify', 'motivate'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Recommend improvements',
-            'prompt': 'A business is losing customers, wastes materials and has no financial records. Recommend TWO strategies to help it remain profitable and sustainable. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'Sound financial management / keep proper financial records.',
-                'Effective management of scarce resources to reduce waste.',
-                'Maintain a solid customer base through better service/marketing.',
-                'Thorough planning and ethical, socially responsible behaviour.',
-            ],
-            'sample_answer': 'The business should introduce sound financial management by keeping proper records, and manage its scarce resources effectively to reduce material waste. It should also work to rebuild a solid customer base through better service and marketing, supported by thorough planning.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Target the weaknesses in the scenario.',
-                'No records -> financial management; waste -> resource management.',
-                'Losing customers -> rebuild the customer base.',
-            ),
-            'answer_part_hints': ['Give two strategies.', 'Link them to the problems.'],
-            'guidelines': ['Recommendations must address the scenario weaknesses.'],
-            'teaching_note': 'Reward strategies tied to the specific weaknesses.',
-            'keywords': ['financial management', 'resources', 'waste', 'customer base', 'planning'],
-        }, subskill='application', learning_objective_id=LO_STRATEGIES, question_family_id='recommend_improvements_scenario', concept_id='sustainability', concept_group='strategies', scenario_family_id='struggling_business', diagnostic_tags=['recommendation', 'strategies'], answer_structure_tags=['recommend', 'apply'], minimum_mastery_score=0.6),
-    ]
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-def _discussion_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Qualities of an entrepreneur',
-            'prompt': 'Outline the qualities of a successful entrepreneur. (8 marks)',
-            'marks': 8,
-            'marking_points': [
-                'Confidence - believes in themselves and their goals.',
-                'Passion and perseverance - enthusiasm and not giving up.',
-                'Creativity - new ideas/doing things in new ways.',
-                'Opportunity-seeking - spotting gaps in the market.',
-                'Customer focus and willingness to take calculated risks.',
-            ],
-            'sample_answer': 'A successful entrepreneur shows confidence (belief in themselves and their goals), passion and perseverance (enthusiasm and not giving up despite challenges), creativity (new ideas and new ways of doing things), opportunity-seeking (spotting gaps in the market), strong customer focus, and a willingness to take calculated risks.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'List and explain several qualities.',
-                'Think confidence, passion, perseverance, creativity.',
-                'Add opportunity-seeking, customer focus and risk-taking.',
-            ),
-            'answer_part_hints': ['Name each quality.', 'Explain each briefly.'],
-            'guidelines': ['Provide at least four qualities with explanation.'],
-            'teaching_note': 'Reward breadth of qualities plus explanation.',
-            'keywords': ['confidence', 'passion', 'perseverance', 'creativity', 'opportunity', 'customer focus', 'risk'],
-        }, subskill='discussion', learning_objective_id=LO_QUALITIES, question_family_id='qualities_discussion', concept_id='entrepreneur', concept_group='qualities', diagnostic_tags=['discussion', 'qualities'], answer_structure_tags=['list', 'explain'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Strategies for profitability and sustainability',
-            'prompt': 'Suggest strategies that businesses can use to ensure they remain profitable and sustainable. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'Thorough planning of operations and finances.',
-                'Sound financial management.',
-                'Effective management of scarce resources and employees.',
-                'Maintaining a solid customer base; behaving ethically and being socially responsible.',
-            ],
-            'sample_answer': 'Businesses can remain profitable and sustainable through thorough planning, sound financial management, and effective management of scarce resources and employees. They should maintain a solid customer base through good service, and behave ethically and be socially responsible to protect their reputation and long-term survival.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'List strategies for long-term success.',
-                'Think planning, finance, resources and customers.',
-                'Ethics and social responsibility support sustainability.',
-            ),
-            'answer_part_hints': ['Give several strategies.', 'Explain each.'],
-            'guidelines': ['Provide at least three strategies.'],
-            'teaching_note': 'Reward distinct strategies from the curriculum list.',
-            'keywords': ['planning', 'financial management', 'resources', 'customer base', 'ethics', 'social responsibility'],
-        }, subskill='discussion', learning_objective_id=LO_STRATEGIES, question_family_id='strategies_discussion', concept_id='sustainability', concept_group='strategies', diagnostic_tags=['discussion', 'strategies'], answer_structure_tags=['list', 'explain'], minimum_mastery_score=0.6),
-    ]
+def generate(
+    seed: Optional[int] = None,
+    subskill_id: Optional[str] = None,
+    subskill: Optional[str] = None,
+    archetype: Optional[str] = None,
+    mode: Optional[str] = None,
+    count: int = 1,
+    difficulty: str = "medium",
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 11 Business Studies:
+    Assessment of enterpreneural qualities in business.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        subskill: Alias for subskill_id.
+        archetype: Alias for subskill_id.
+        mode: Optional mode filter.
+        count: Number of questions.
+        difficulty: Question difficulty setting.
+        **kwargs: Optional parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    target_subskill = (
+        subskill_id
+        or subskill
+        or archetype
+        or (mode if mode in ARCHETYPE_BUILDERS else None)
+    )
+
+    if target_subskill and target_subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[target_subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
 
 
-generate = make_generate(META, _concept_pool, _application_pool, _discussion_pool)
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}. Must be one of {len(ALL_SUBSKILLS)} archetypes.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a question variant for a specific subskill (test suite alias)."""
+    return generate_single_archetype(subskill_id, seed)
+
+
+def generate_batch(subskill_id: str, count: int = 5, start_seed: int = 100) -> List[Dict[str, Any]]:
+    """Generates a batch of distinct variants for a given subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}")
+    return [ARCHETYPE_BUILDERS[subskill_id](start_seed + i) for i in range(count)]
+
+
+def generate_questions(
+    seed: Optional[int] = None,
+    count: int = 1,
+    subskill: Optional[str] = None,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    """Multi-item generator adapter."""
+    if seed is None:
+        seed = random.randint(100, 999_999)
+    rng = random.Random(seed)
+    questions = []
+    for _ in range(count):
+        s = rng.randint(1, 1_000_000)
+        questions.append(generate(seed=s, subskill_id=subskill, **kwargs))
+    return questions
+
+
+# Backward compatibility aliases for legacy route registrations
+generate_entrepreneurial_assessment = generate
+generate_entrepreneurial_qualities = generate
+generate_qualities_assessment = generate
+generate_business_assessment = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['19_meaning_and_dimensions_of_key_success_factors'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_batch = _auto1_wrap_gen(generate_batch)
+generate_questions = _auto1_wrap_gen(generate_questions)
+generate_single_archetype = _auto1_wrap_gen(generate_single_archetype)
+generate_variant = _auto1_wrap_gen(generate_variant)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_business_assessment = _auto2_wrap_pedagogy(generate_business_assessment)
+generate_entrepreneurial_assessment = _auto2_wrap_pedagogy(generate_entrepreneurial_assessment)
+generate_entrepreneurial_qualities = _auto2_wrap_pedagogy(generate_entrepreneurial_qualities)
+generate_qualities_assessment = _auto2_wrap_pedagogy(generate_qualities_assessment)
+generate_questions = _auto2_wrap_pedagogy(generate_questions)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

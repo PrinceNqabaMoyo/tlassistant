@@ -69,8 +69,8 @@ def generate_subskill_10(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find the area of the three distinct rectangular faces: (l × w), (l × h), and (w × h). Add them and multiply by 2.",
-        tier_2=f"lw = {lw}, lh = {lh}, wh = {wh}. Sum = {lw + lh + wh}. Multiply by 2.",
-        tier_3=f"Total Surface Area = 2 × {lw + lh + wh} = {correct_ans}.",
+        tier_2=f"Evaluate lw = {lw}, lh = {lh}, wh = {wh}. Sum carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -128,8 +128,8 @@ def generate_subskill_11(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Because the box has no lid, include only 1 base: Area = (l × w) + 2(l × h) + 2(w × h).",
-        tier_2=f"Base = {base_area:.2f}. Two long sides = {long_sides:.2f}. Two short sides = {short_sides:.2f}.",
-        tier_3=f"Total area = {correct_ans}.",
+        tier_2=f"Evaluate Base = {base_area:.2f}. Two long sides = {long_sides:.2f}. Two short sides carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -185,8 +185,8 @@ def generate_subskill_12(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The 4 walls equal the room's perimeter multiplied by the ceiling height: 2(l + w) × h.",
-        tier_2=f"Perimeter = 2({length} + {width}) = {perimeter} m. Multiply by {height} m.",
-        tier_3=f"Wall Area = {correct_ans}.",
+        tier_2=f"Evaluate Perimeter = 2({length} + {width}) carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -250,8 +250,8 @@ def generate_subskill_13(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Sum the 5 faces: 2 triangular ends + 2 rectangular sloped sides + 1 rectangular floor.",
-        tier_2=f"Ends = {area_two_triangles} m². Slopes = {area_two_slopes} m². Floor = {area_floor} m².",
-        tier_3=f"Total Surface Area = {correct_ans}.",
+        tier_2=f"Evaluate Ends = {area_two_triangles} m². Slopes = {area_two_slopes} m². Floor carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -309,8 +309,8 @@ def generate_subskill_14(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the area of the 2 pitched rectangular slopes and add the 2 triangular gable ends.",
-        tier_2=f"Pitches = 2 × ({ridge_length} × {rafter_length}) = {two_pitches} m². Gables = 2 × (0,5 × {gable_base} × {gable_height}) = {two_gables} m².",
-        tier_3=f"Total = {two_pitches} + {two_gables} = {correct_ans}.",
+        tier_2=f"Evaluate Pitches = 2 × ({ridge_length} × {rafter_length}) = {two_pitches} m². Gables = 2 × (0,5 × {gable_base} × {gable_height}) carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -364,8 +364,8 @@ def generate_subskill_15(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="The vertical plinth area equals perimeter multiplied by plinth height.",
-        tier_2=f"Perimeter = 2({length} + {width}) = {perimeter} m. Area = {perimeter} × {plinth_height}.",
-        tier_3=f"Plaster Area = {correct_ans}.",
+        tier_2=f"Evaluate Perimeter = 2({length} + {width}) = {perimeter} m. Area carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -412,8 +412,8 @@ def generate_subskill_16(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the surface area of both objects: Cube SA = 6s²; Box SA = 2(lw + lh + wh).",
-        tier_2=f"Cube = 6 × 16 = {sa_cube} cm². Box = 2(32 + 16 + 8) = {sa_box} cm².",
-        tier_3=f"Conclusion: {correct_ans}.",
+        tier_2=f"Evaluate Cube = 6 × 16 = {sa_cube} cm². Box = 2(32 + 16 + 8) carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -463,8 +463,8 @@ def generate_subskill_17(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the exact surface area: 2(lw + lh + wh), then increase it by the overlap percentage.",
-        tier_2=f"Exact SA = {exact_sa} cm². Multiply by {1 + overlap_pct/100:.2f}.",
-        tier_3=f"Result = {correct_ans}.",
+        tier_2=f"Evaluate Exact SA carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -520,7 +520,7 @@ def generate_subskill_18(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add all vertical faces from both steps, plus the horizontal top surfaces.",
-        tier_2=f"Verticals = {vert_1} + {vert_2} = {total_vert} cm². Top horizontal surfaces = {total_horizontal} cm².",
-        tier_3=f"Total area = {total_vert} + {total_horizontal} = {correct_ans}.",
+        tier_2=f"Evaluate Verticals = {vert_1} + {vert_2} = {total_vert} cm². Top horizontal surfaces carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

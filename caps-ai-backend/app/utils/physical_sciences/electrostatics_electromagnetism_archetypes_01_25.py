@@ -74,7 +74,7 @@ def _b01_charge_types_and_triboelectric_series(r: random.Random) -> Dict[str, An
     )
 
     ans_latex = (
-        rf"1.\; \text{{{rod.title()} becomes {rod_chg}.}}\n"
+        rf"1.\; \text{{{rod.title()} becomes {rod_chg}.}}" "\n"
         rf"2.\; \text{{{transfer_dir.capitalize()}; protons remain stationary in nuclei.}}"
     )
 
@@ -155,7 +155,7 @@ def _b02_principle_of_charge_conservation_two_spheres(r: random.Random) -> Dict[
     )
 
     ans_latex = (
-        rf"1.\; \text{{The net charge of an isolated system remains constant during any physical process.}}\n"
+        rf"1.\; \text{{The net charge of an isolated system remains constant during any physical process.}}" "\n"
         rf"2.\; Q_{{\text{{new}}}} = \frac{{Q_A + Q_B}}{{2}} = \frac{{{q1} + ({q2})}}{{2}} = {_fmt_sa(q_new)}\text{{ nC}}"
     )
 
@@ -222,8 +222,8 @@ def _b03_principle_of_charge_conservation_three_spheres(r: random.Random) -> Dic
     )
 
     ans_latex = (
-        rf"1.\; Q_A' = \frac{{{qa} + ({qb})}}{{2}} = {_fmt_sa(q_ab)}\text{{ nC}}\n"
-        rf"2.\; Q_B' = \frac{{{_fmt_sa(q_ab)} + 0}}{{2}} = {_fmt_sa(q_bc)}\text{{ nC}}\n"
+        rf"1.\; Q_A' = \frac{{{qa} + ({qb})}}{{2}} = {_fmt_sa(q_ab)}\text{{ nC}}" "\n"
+        rf"2.\; Q_B' = \frac{{{_fmt_sa(q_ab)} + 0}}{{2}} = {_fmt_sa(q_bc)}\text{{ nC}}" "\n"
         rf"3.\; Q_C' = {_fmt_sa(q_bc)}\text{{ nC}}"
     )
 
@@ -289,7 +289,7 @@ def _b04_quantization_of_charge_number_of_electrons(r: random.Random) -> Dict[st
     )
 
     ans_latex = (
-        rf"1.\; \text{{Every charge in the universe is an integer multiple of the elementary charge }} e.\n"
+        rf"1.\; \text{{Every charge in the universe is an integer multiple of the elementary charge }} e." "\n"
         rf"2.\; n = \frac{{|Q|}}{{e}} = \frac{{{_fmt_sa(charge_nc)} \times 10^{{-9}}}}{{1{{,}}6 \times 10^{{-19}}}} = {_fmt_sci(float(n_electrons))}\text{{ electrons}}"
     )
 
@@ -349,7 +349,7 @@ def _b05_electron_mass_transfer_during_charging(r: random.Random) -> Dict[str, A
     )
 
     ans_latex = (
-        rf"1.\; n = \frac{{|Q|}}{{e}} = \frac{{{_fmt_sa(q_uc)} \times 10^{{-6}}}}{{1{{,}}6 \times 10^{{-19}}}} = {_fmt_sci(float(n_electrons))}\text{{ electrons}}\n"
+        rf"1.\; n = \frac{{|Q|}}{{e}} = \frac{{{_fmt_sa(q_uc)} \times 10^{{-6}}}}{{1{{,}}6 \times 10^{{-19}}}} = {_fmt_sci(float(n_electrons))}\text{{ electrons}}" "\n"
         rf"2.\; \Delta m = n \cdot m_e = ({_fmt_sci(float(n_electrons))}) \times (9{{,}}11 \times 10^{{-31}}) = {_fmt_sci(delta_m)}\text{{ kg}}"
     )
 
@@ -429,8 +429,8 @@ def _b06_electroscope_leaf_divergence_and_induction(r: random.Random) -> Dict[st
     )
 
     ans_latex = (
-        rf"1.\; \text{{The gold leaves diverge (repel each other).}}\n"
-        rf"2.\; \text{{Electrons in the cap are {('repelled downward to' if rod_type == 'negatively charged' else 'attracted upward from')} the leaves, leaving both leaves with like {same_chg} charges that repel.}}\n"
+        rf"1.\; \text{{The gold leaves diverge (repel each other).}}" "\n"
+        rf"2.\; \text{{Electrons in the cap are {('repelled downward to' if rod_type == 'negatively charged' else 'attracted upward from')} the leaves, leaving both leaves with like {same_chg} charges that repel.}}" "\n"
         rf"3.\; \text{{The electroscope retains a permanent net {opposite_chg} charge (charging by induction).}}"
     )
 
@@ -490,7 +490,7 @@ def _b07_polarisation_of_neutral_insulators(r: random.Random) -> Dict[str, Any]:
     )
 
     ans_latex = (
-        rf"1.\; \text{{Polarisation (induced dipole / charge separation in neutral matter).}}\n"
+        rf"1.\; \text{{Polarisation (induced dipole / charge separation in neutral matter).}}" "\n"
         rf"2.\; \text{{The charged item causes electron clouds within the neutral molecules to shift slightly, "
         rf"bringing opposite charges closer than like charges. Because electrostatic force decreases with distance "
         rf"($F \propto 1/r^2$), the attractive force between closer opposite charges exceeds the repulsive force, producing a net attraction.}}"
@@ -577,8 +577,8 @@ def _b08_coulombs_law_two_point_charges_direct(r: random.Random) -> Dict[str, An
     ans_latex = (
         rf"1.\; \text{{The magnitude of the electrostatic force exerted by two point charges on each other "
         rf"is directly proportional to the product of the magnitudes of the charges and inversely proportional "
-        rf"to the square of the distance between them.}}\n"
-        rf"2.\; F = \frac{{k |Q_1 Q_2|}}{{r^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_val)} \times 10^{{-6}})({_fmt_sa(q2_val)} \times 10^{{-6}})}}{{({_fmt_sa(r_m)})^2}} = {_fmt_sa(force, 2)}\text{{ N}}\n"
+        rf"to the square of the distance between them.}}" "\n"
+        rf"2.\; F = \frac{{k |Q_1 Q_2|}}{{r^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_val)} \times 10^{{-6}})({_fmt_sa(q2_val)} \times 10^{{-6}})}}{{({_fmt_sa(r_m)})^2}} = {_fmt_sa(force, 2)}\text{{ N}}" "\n"
         rf"3.\; \text{{{nature.capitalize()}}}"
     )
 
@@ -706,7 +706,7 @@ def _b10_coulombs_law_solve_for_separation_distance(r: random.Random) -> Dict[st
 
     ans_latex = (
         rf"r^2 = \frac{{k Q_1 Q_2}}{{F}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_uc)} \times 10^{{-6}})({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{{_fmt_sa(f_val)}}} "
-        rf"= {_fmt_sa(target_r_m**2, 4)}\\text{{ m}}^2\n"
+        rf"= {_fmt_sa(target_r_m**2, 4)}\\text{{ m}}^2" "\n"
         rf"r = \sqrt{{{_fmt_sa(target_r_m**2, 4)}}} = {_fmt_sa(target_r_m, 3)}\\text{{ m}} = {_fmt_sa(target_r_cm)}\\text{{ cm}}"
     )
 
@@ -767,7 +767,7 @@ def _b11_coulombs_law_solve_for_unknown_charge(r: random.Random) -> Dict[str, An
     )
 
     ans_latex = (
-        rf"F = \frac{{k Q^2}}{{r^2}} \implies Q^2 = \frac{{F r^2}}{{k}} = \frac{{{_fmt_sa(f_val)} \times ({_fmt_sa(r_m)})^2}}{{9{{,}}0 \times 10^9}}\n"
+        rf"F = \frac{{k Q^2}}{{r^2}} \implies Q^2 = \frac{{F r^2}}{{k}} = \frac{{{_fmt_sa(f_val)} \times ({_fmt_sa(r_m)})^2}}{{9{{,}}0 \times 10^9}}" "\n"
         rf"Q = \sqrt{{\frac{{{_fmt_sa(f_val)} \times ({_fmt_sa(r_m)})^2}}{{9{{,}}0 \times 10^9}}}} = {_fmt_sci(target_q_c)}\\text{{ C}} = {_fmt_sa(target_q_uc)}\\mu\\text{{C}}"
     )
 
@@ -836,8 +836,8 @@ def _b12_coulomb_force_after_contact_and_separation(r: random.Random) -> Dict[st
     )
 
     ans_latex = (
-        rf"1.\; F_{{\text{{initial}}}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1)} \times 10^{{-6}})({_fmt_sa(abs(q2))} \times 10^{{-6}})}}{{({_fmt_sa(r_m)})^2}} = {_fmt_sa(f_initial, 2)}\text{{ N (attractive)}}\n"
-        rf"2.\; Q_{{\text{{new}}}} = \frac{{{_fmt_sa(q1)} + ({_fmt_sa(q2)})}}{{2}} = {_fmt_sa(q_new)}\mu\text{{C}}\n"
+        rf"1.\; F_{{\text{{initial}}}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1)} \times 10^{{-6}})({_fmt_sa(abs(q2))} \times 10^{{-6}})}}{{({_fmt_sa(r_m)})^2}} = {_fmt_sa(f_initial, 2)}\text{{ N (attractive)}}" "\n"
+        rf"2.\; Q_{{\text{{new}}}} = \frac{{{_fmt_sa(q1)} + ({_fmt_sa(q2)})}}{{2}} = {_fmt_sa(q_new)}\mu\text{{C}}" "\n"
         rf"F_{{\text{{final}}}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q_new)} \times 10^{{-6}})^2}}{{({_fmt_sa(r_m)})^2}} = {_fmt_sa(f_final, 2)}\text{{ N (repulsive)}}"
     )
 
@@ -937,8 +937,8 @@ def _b13_collinear_three_charges_net_force_on_centre(r: random.Random) -> Dict[s
     )
 
     ans_latex = (
-        rf"F_{{1\text{{ on }}2}} = \frac{{k Q_1 Q_2}}{{r_1^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_uc)} \times 10^{{-6}})({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(r1_m)})^2}} = {_fmt_sa(f12, 2)}\text{{ N (to the right)}}\n"
-        rf"F_{{3\text{{ on }}2}} = \frac{{k Q_3 Q_2}}{{r_2^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q3_uc)} \times 10^{{-6}})({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(r2_m)})^2}} = {_fmt_sa(f32, 2)}\text{{ N (to the left)}}\n"
+        rf"F_{{1\text{{ on }}2}} = \frac{{k Q_1 Q_2}}{{r_1^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_uc)} \times 10^{{-6}})({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(r1_m)})^2}} = {_fmt_sa(f12, 2)}\text{{ N (to the right)}}" "\n"
+        rf"F_{{3\text{{ on }}2}} = \frac{{k Q_3 Q_2}}{{r_2^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q3_uc)} \times 10^{{-6}})({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(r2_m)})^2}} = {_fmt_sa(f32, 2)}\text{{ N (to the left)}}" "\n"
         rf"F_{{\text{{net}}}} = |F_{{1\text{{ on }}2}} - F_{{3\text{{ on }}2}}| = {_fmt_sa(f_net_mag, 2)}\text{{ N, }} {direction}"
     )
 
@@ -1017,8 +1017,8 @@ def _b14_collinear_three_charges_net_force_on_end(r: random.Random) -> Dict[str,
     )
 
     ans_latex = (
-        rf"F_{{1\text{{ on }}3}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_uc)} \times 10^{{-6}})({_fmt_sa(q3_uc)} \times 10^{{-6}})}}{{({_fmt_sa(d_total_m)})^2}} = {_fmt_sa(f13, 2)}\text{{ N (right)}}\n"
-        rf"F_{{2\text{{ on }}3}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q2_uc)} \times 10^{{-6}})({_fmt_sa(q3_uc)} \times 10^{{-6}})}}{{({_fmt_sa(d2_m)})^2}} = {_fmt_sa(f23, 2)}\text{{ N (left)}}\n"
+        rf"F_{{1\text{{ on }}3}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_uc)} \times 10^{{-6}})({_fmt_sa(q3_uc)} \times 10^{{-6}})}}{{({_fmt_sa(d_total_m)})^2}} = {_fmt_sa(f13, 2)}\text{{ N (right)}}" "\n"
+        rf"F_{{2\text{{ on }}3}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q2_uc)} \times 10^{{-6}})({_fmt_sa(q3_uc)} \times 10^{{-6}})}}{{({_fmt_sa(d2_m)})^2}} = {_fmt_sa(f23, 2)}\text{{ N (left)}}" "\n"
         rf"F_{{\text{{net}}}} = {_fmt_sa(f_net_mag, 2)}\text{{ N, }} {direction}"
     )
 
@@ -1090,9 +1090,9 @@ def _b15_collinear_zero_net_force_equilibrium_position(r: random.Random) -> Dict
     )
 
     ans_latex = (
-        rf"F_1 = F_2 \implies \frac{{k Q_1 q}}{{x^2}} = \frac{{k Q_2 q}}{{({_fmt_sa(d_cm)} - x)^2}}\n"
+        rf"F_1 = F_2 \implies \frac{{k Q_1 q}}{{x^2}} = \frac{{k Q_2 q}}{{({_fmt_sa(d_cm)} - x)^2}}" "\n"
         rf"\frac{{\sqrt{{{q1_uc}}}}}{{x}} = \frac{{\sqrt{{{q2_uc}}}}}{{{_fmt_sa(d_cm)} - x}} \implies "
-        rf"\frac{{{s1}}}{{x}} = \frac{{{s2}}}{{{_fmt_sa(d_cm)} - x}}\n"
+        rf"\frac{{{s1}}}{{x}} = \frac{{{s2}}}{{{_fmt_sa(d_cm)} - x}}" "\n"
         rf"{s1}({_fmt_sa(d_cm)} - x) = {s2}x \implies {s1 + s2}x = {s1 * d_cm} \implies x = {_fmt_sa(x_cm)}\text{{ cm}}"
     )
 
@@ -1189,9 +1189,9 @@ def _b16_perpendicular_2d_three_charges_net_force(r: random.Random) -> Dict[str,
     )
 
     ans_latex = (
-        rf"F_y = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_uc)} \times 10^{{-6}})({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(y_m)})^2}} = {_fmt_sa(fy, 2)}\text{{ N (downwards)}}\n"
-        rf"F_x = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q3_uc)} \times 10^{{-6}})({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(x_m)})^2}} = {_fmt_sa(fx, 2)}\text{{ N (leftwards)}}\n"
-        rf"F_{{\text{{net}}}} = \sqrt{{F_x^2 + F_y^2}} = \sqrt{{({_fmt_sa(fx, 2)})^2 + ({_fmt_sa(fy, 2)})^2}} = {_fmt_sa(f_res, 2)}\text{{ N}}\n"
+        rf"F_y = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_uc)} \times 10^{{-6}})({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(y_m)})^2}} = {_fmt_sa(fy, 2)}\text{{ N (downwards)}}" "\n"
+        rf"F_x = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q3_uc)} \times 10^{{-6}})({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(x_m)})^2}} = {_fmt_sa(fx, 2)}\text{{ N (leftwards)}}" "\n"
+        rf"F_{{\text{{net}}}} = \sqrt{{F_x^2 + F_y^2}} = \sqrt{{({_fmt_sa(fx, 2)})^2 + ({_fmt_sa(fy, 2)})^2}} = {_fmt_sa(f_res, 2)}\text{{ N}}" "\n"
         rf"\theta = \arctan\left(\frac{{{_fmt_sa(fy, 2)}}}{{{_fmt_sa(fx, 2)}}}\right) = {_fmt_sa(theta_deg, 1)}^\circ\text{{ below negative x-axis (third quadrant)}}"
     )
 
@@ -1263,8 +1263,8 @@ def _b17_suspended_charged_pith_ball_equilibrium(r: random.Random) -> Dict[str, 
     )
 
     ans_latex = (
-        rf"1.\; \text{{Forces: Weight }} \vec{{F}}_g \text{{ (downwards), Tension }} \vec{{T}} \text{{ (along string), Electric force }} \vec{{F}}_E \text{{ (horizontal)}}\n"
-        rf"2.\; F_g = mg = ({_fmt_sa(mass_kg)})({G_ACCEL}) = {_fmt_sa(fg, 4)}\text{{ N}}\n"
+        rf"1.\; \text{{Forces: Weight }} \vec{{F}}_g \text{{ (downwards), Tension }} \vec{{T}} \text{{ (along string), Electric force }} \vec{{F}}_E \text{{ (horizontal)}}" "\n"
+        rf"2.\; F_g = mg = ({_fmt_sa(mass_kg, 4)})({G_ACCEL}) = {_fmt_sa(fg, 4)}\text{{ N}}" "\n"
         rf"3.\; \tan\theta = \frac{{F_E}}{{F_g}} \implies F_E = F_g \tan\theta = {_fmt_sa(fg, 4)} \times \tan({_fmt_sa(theta_deg)}^\circ) = {_fmt_sa(fe, 4)}\text{{ N}}"
     )
 
@@ -1327,7 +1327,7 @@ def _b18_electric_field_at_point_from_test_charge(r: random.Random) -> Dict[str,
     )
 
     ans_latex = (
-        rf"1.\; \text{{The electrostatic force experienced per unit positive charge placed at that point.}}\n"
+        rf"1.\; \text{{The electrostatic force experienced per unit positive charge placed at that point.}}" "\n"
         rf"2.\; E = \frac{{F}}{{q}} = \frac{{{_fmt_sa(f_mn)} \times 10^{{-3}}}}{{{_fmt_sa(q_nc)} \times 10^{{-9}}}} = {_fmt_sci(e_field)}\text{{ N/C (or N}}\cdot\text{{C}}^{{-1}}\text{{) directed {dir_choice}}}"
     )
 
@@ -1497,8 +1497,8 @@ def _b20_electric_field_lines_pattern_interpretation(r: random.Random) -> Dict[s
     )
 
     ans_latex = (
-        rf"1.\; \text{{(i) Lines never cross/intersect; (ii) Lines start on positive charges and end on negative charges (or at infinity); (iii) Lines enter/leave surfaces at right angles. [Any two]}}\n"
-        rf"2.\; \text{{Charge }} X \text{{ is {charge_x}; Charge }} Y \text{{ is {charge_y}.}}\n"
+        rf"1.\; \text{{(i) Lines never cross/intersect; (ii) Lines start on positive charges and end on negative charges (or at infinity); (iii) Lines enter/leave surfaces at right angles. [Any two]}}" "\n"
+        rf"2.\; \text{{Charge }} X \text{{ is {charge_x}; Charge }} Y \text{{ is {charge_y}.}}" "\n"
         rf"3.\; \text{{The density/closeness of the field lines is directly proportional to the magnitude of the electric field strength (closer lines indicate a stronger field).}}"
     )
 
@@ -1573,8 +1573,8 @@ def _b21_collinear_two_charges_net_electric_field(r: random.Random) -> Dict[str,
     )
 
     ans_latex = (
-        rf"1.\; \vec{{E}}_1 = \frac{{k Q_1}}{{r_1^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_uc)} \times 10^{{-6}})}}{{({_fmt_sa(r1_m)})^2}} = {_fmt_sci(e1)}\text{{ N/C (to the right)}}\n"
-        rf"2.\; \vec{{E}}_2 = \frac{{k |Q_2|}}{{r_2^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(r2_m)})^2}} = {_fmt_sci(e2)}\text{{ N/C (to the right)}}\n"
+        rf"1.\; \vec{{E}}_1 = \frac{{k Q_1}}{{r_1^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_uc)} \times 10^{{-6}})}}{{({_fmt_sa(r1_m)})^2}} = {_fmt_sci(e1)}\text{{ N/C (to the right)}}" "\n"
+        rf"2.\; \vec{{E}}_2 = \frac{{k |Q_2|}}{{r_2^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(r2_m)})^2}} = {_fmt_sci(e2)}\text{{ N/C (to the right)}}" "\n"
         rf"3.\; E_{{\text{{net}}}} = E_1 + E_2 = {_fmt_sci(e1)} + {_fmt_sci(e2)} = {_fmt_sci(e_net)}\text{{ N/C to the right (towards }} Q_2\text{{)}}"
     )
 
@@ -1644,8 +1644,8 @@ def _b22_collinear_neutral_point_zero_electric_field(r: random.Random) -> Dict[s
     )
 
     ans_latex = (
-        rf"1.\; \text{{A point in space where the net electric field intensity is zero (}}\vec{{E}}_{{\text{{net}}}} = \vec{{0}}\text{{).}}\n"
-        rf"2.\; E_1 = E_2 \implies \frac{{k Q_1}}{{x^2}} = \frac{{k Q_2}}{{({_fmt_sa(d_cm)} - x)^2}}\n"
+        rf"1.\; \text{{A point in space where the net electric field intensity is zero (}}\vec{{E}}_{{\text{{net}}}} = \vec{{0}}\text{{).}}" "\n"
+        rf"2.\; E_1 = E_2 \implies \frac{{k Q_1}}{{x^2}} = \frac{{k Q_2}}{{({_fmt_sa(d_cm)} - x)^2}}" "\n"
         rf"\frac{{{s1}}}{{x}} = \frac{{{s2}}}{{{_fmt_sa(d_cm)} - x}} \implies {s1}({_fmt_sa(d_cm)} - x) = {s2}x \implies x = {_fmt_sa(x_cm)}\\text{{ cm}}"
     )
 
@@ -1718,9 +1718,9 @@ def _b23_perpendicular_2d_net_electric_field(r: random.Random) -> Dict[str, Any]
     )
 
     ans_latex = (
-        rf"E_y = \frac{{k Q_1}}{{r_y^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_uc)} \times 10^{{-6}})}}{{({_fmt_sa(y_m)})^2}} = {_fmt_sci(ey)}\text{{ N/C (downwards)}}\n"
-        rf"E_x = \frac{{k Q_2}}{{r_x^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(x_m)})^2}} = {_fmt_sci(ex)}\text{{ N/C (leftwards)}}\n"
-        rf"E_{{\text{{net}}}} = \sqrt{{E_x^2 + E_y^2}} = {_fmt_sci(e_net)}\text{{ N/C}}\n"
+        rf"E_y = \frac{{k Q_1}}{{r_y^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q1_uc)} \times 10^{{-6}})}}{{({_fmt_sa(y_m)})^2}} = {_fmt_sci(ey)}\text{{ N/C (downwards)}}" "\n"
+        rf"E_x = \frac{{k Q_2}}{{r_x^2}} = \frac{{(9{{,}}0 \times 10^9)({_fmt_sa(q2_uc)} \times 10^{{-6}})}}{{({_fmt_sa(x_m)})^2}} = {_fmt_sci(ex)}\text{{ N/C (leftwards)}}" "\n"
+        rf"E_{{\text{{net}}}} = \sqrt{{E_x^2 + E_y^2}} = {_fmt_sci(e_net)}\text{{ N/C}}" "\n"
         rf"\theta = \arctan\left(\frac{{E_y}}{{E_x}}\right) = {_fmt_sa(theta_deg, 1)}^\circ\text{{ below negative x-axis (third quadrant)}}"
     )
 
@@ -1805,9 +1805,9 @@ def _b24_electric_field_uniform_parallel_plates(r: random.Random) -> Dict[str, A
     )
 
     ans_latex = (
-        rf"1.\; \text{{Uniform (constant magnitude and direction throughout).}}\n"
-        rf"2.\; E = \frac{{V}}{{d}} = \frac{{{v_volts}}}{{{_fmt_sa(d_m)}}} = {_fmt_sci(e_field)}\text{{ V/m (or N/C)}}\n"
-        rf"3.\; F_E = qE = (1{{,}}6 \times 10^{{-19}})({_fmt_sci(e_field)}) = {_fmt_sci(f_electron)}\text{{ N}}\n"
+        rf"1.\; \text{{Uniform (constant magnitude and direction throughout).}}" "\n"
+        rf"2.\; E = \frac{{V}}{{d}} = \frac{{{v_volts}}}{{{_fmt_sa(d_m)}}} = {_fmt_sci(e_field)}\text{{ V/m (or N/C)}}" "\n"
+        rf"3.\; F_E = qE = (1{{,}}6 \times 10^{{-19}})({_fmt_sci(e_field)}) = {_fmt_sci(f_electron)}\text{{ N}}" "\n"
         rf"a = \frac{{F_E}}{{m_e}} = \frac{{{_fmt_sci(f_electron)}}}{{9{{,}}11 \times 10^{{-31}}}} = {_fmt_sci(a_electron)}\text{{ m/s}}^2"
     )
 
@@ -1876,9 +1876,9 @@ def _b25_millikan_oil_drop_levitation_equilibrium(r: random.Random) -> Dict[str,
     )
 
     ans_latex = (
-        rf"1.\; \text{{The negative drop experiences an upward electrostatic force towards the positive top plate, balancing the downward gravitational force.}}\n"
+        rf"1.\; \text{{The negative drop experiences an upward electrostatic force towards the positive top plate, balancing the downward gravitational force.}}" "\n"
         rf"2.\; F_E = F_g \implies q \left(\frac{{V}}{{d}}\right) = mg \implies q = \frac{{mgd}}{{V}} = "
-        rf"\frac{{({_fmt_sci(m_kg)})(9{{,}}8)({_fmt_sa(d_m)})}}{{{v_volts}}} = {_fmt_sci(q_c)}\\text{{ C}}\n"
+        rf"\frac{{({_fmt_sci(m_kg)})(9{{,}}8)({_fmt_sa(d_m)})}}{{{v_volts}}} = {_fmt_sci(q_c)}\\text{{ C}}" "\n"
         rf"3.\; n = \frac{{q}}{{e}} = \frac{{{_fmt_sci(q_c)}}}{{1{{,}}6 \times 10^{{-19}}}} = {n_e}\text{{ electrons}}"
     )
 

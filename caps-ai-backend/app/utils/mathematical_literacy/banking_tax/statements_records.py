@@ -53,7 +53,7 @@ def _gen_bank_stmt_identify_debits_and_credits(r: random.Random) -> Dict[str, An
     hints = {
         "tier_1": "Does this transaction add money to the bank account, or does it take money out?",
         "tier_2": "Money coming in is a credit (+); money going out is a debit (-).",
-        "tier_3": f"This transaction is classified as: {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q(
         "bank_stmt_identify_debits_and_credits",
@@ -108,7 +108,7 @@ def _gen_bank_stmt_calculate_missing_running_balance(r: random.Random) -> Dict[s
     hints = {
         "tier_1": f"Check whether the transaction is in the Debit or Credit column.",
         "tier_2": f"Since it is a {'Credit (money in)' if is_credit else 'Debit (money out)'}, {'add it to' if is_credit else 'subtract it from'} {_fmt_curr(start_bal)}.",
-        "tier_3": f"Calculate: {operation_text} = {new_bal:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_stmt_calculate_missing_running_balance", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -146,7 +146,7 @@ def _gen_bank_stmt_reconstruct_opening_balance(r: random.Random) -> Dict[str, An
     hints = {
         "tier_1": f"The account had {_fmt_curr(first_closing)} after receiving {_fmt_curr(salary)}.",
         "tier_2": f"Subtract the salary from the closing balance: {first_closing} - {salary}.",
-        "tier_3": f"{first_closing:.2f} - {salary:.2f} = {open_bal:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_stmt_reconstruct_opening_balance", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -192,7 +192,7 @@ def _gen_bank_stmt_calculate_total_monthly_bank_charges(r: random.Random) -> Dic
     hints = {
         "tier_1": "Add up every fee listed in the statement extract.",
         "tier_2": f"Calculate: {admin_fee} + {atm_fees} + {sms_fee} + {debit_order_fee} + {branch_fee}.",
-        "tier_3": f"Sum = {total_fees:.2f}, which is {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_stmt_calculate_total_monthly_bank_charges", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -227,7 +227,7 @@ def _gen_bank_stmt_bank_charges_ratio_to_closing_balance(r: random.Random) -> Di
     hints = {
         "tier_1": f"Divide the fees ({_fmt_curr(fees)}) by the closing balance ({_fmt_curr(balance)}).",
         "tier_2": f"Multiply the result by 100 to convert to a percentage.",
-        "tier_3": f"({fees} / {balance}) × 100 = {pct}%, so the answer is {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_stmt_bank_charges_ratio_to_closing_balance", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -268,7 +268,7 @@ def _gen_bank_stmt_bounced_debit_order_insufficient_funds(r: random.Random) -> D
     hints = {
         "tier_1": f"The debit order itself was not paid, so only the penalty fee ({_fmt_curr(bounced_fee)}) was deducted.",
         "tier_2": f"Subtract: {balance_before:.2f} - {bounced_fee:.2f}.",
-        "tier_3": f"{balance_before:.2f} - {bounced_fee:.2f} = {new_balance:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_stmt_bounced_debit_order_insufficient_funds", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -313,7 +313,7 @@ def _gen_bank_stmt_reconcile_statement_with_receipts(r: random.Random) -> Dict[s
     hints = {
         "tier_1": "Sum the three till slip receipts first.",
         "tier_2": "Subtract the sum of receipts from the total debits shown on the bank statement.",
-        "tier_3": f"The difference is {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_stmt_reconcile_statement_with_receipts", prompt, ans_str, sol, rubric, hints, 2, r=r)
 
@@ -366,7 +366,7 @@ def _gen_bank_stmt_minimum_balance_interest_qualification(r: random.Random) -> D
     hints = {
         "tier_1": f"Compare {name}'s lowest daily balance ({_fmt_curr(lowest_bal)}) to the minimum requirement of R 2 500,00.",
         "tier_2": f"If the lowest balance is less than R 2 500,00, the condition is not met.",
-        "tier_3": f"The correct verdict is: {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q(
         "bank_stmt_minimum_balance_interest_qualification",
@@ -412,6 +412,6 @@ def _gen_bank_stmt_e_wallet_cash_send_fee_tracking(r: random.Random) -> Dict[str
     hints = {
         "tier_1": f"The sender must pay both the money being sent ({_fmt_curr(send_amt)}) and the transaction fee ({_fmt_curr(fee)}).",
         "tier_2": f"Add the two amounts: {send_amt} + {fee}.",
-        "tier_3": f"{send_amt} + {fee:.2f} = {total_debited:.2f}, giving {ans_str}."
+        "tier_3": "Check the interest formula, tax/UIF rate, and rounding to two decimal places."
     }
     return _make_q("bank_stmt_e_wallet_cash_send_fee_tracking", prompt, ans_str, sol, rubric, hints, 2, r=r)

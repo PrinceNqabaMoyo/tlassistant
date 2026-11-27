@@ -60,6 +60,10 @@ def arch_26_misleading_graph_truncated_vertical_axis(rng: random.Random) -> Dict
             "Mention baseline not starting at 0 / truncated vertical scale [1 mark]",
             "Explain that small difference appears exaggerated / disproportionate [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Mention baseline not starting at 0 / truncated vertical scale [1 mark]",
+            "Explain that small difference appears exaggerated / disproportionate [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Starting the vertical scale at 90% instead of 0 exaggerates the visual difference, making Product B look multiple times taller even though the difference is only a few percentage points."}",
         "hints": [
             "Check where the vertical axis starts.",
             "When the vertical axis does not start at 0, bars are not proportional to their actual values.",
@@ -122,6 +126,10 @@ def arch_28_misleading_graph_irregular_time_intervals(rng: random.Random) -> Dic
             "Identify uneven time gap (1 year vs 5 years) [1 mark]",
             "Explain that slope/rate of change is falsely steepened or compressed [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify uneven time gap (1 year vs 5 years) [1 mark]",
+            "Explain that slope/rate of change is falsely steepened or compressed [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"The gap between 2020 and 2025 is 5 years, whereas the earlier gaps are only 1 year. Plotting them with equal spacing compresses the 5-year gap and makes a gradual 5-year change appear 5 times steeper than it actually was."}",
         "hints": [
             "Look at the differences between consecutive years: 1 year, 1 year, then 5 years.",
             "Equal horizontal spacing assumes equal time intervals.",
@@ -221,6 +229,10 @@ def arch_30_predicting_future_value_by_linear_extrapolation(rng: random.Random) 
             f"Find common annual difference: {rate} learners/year [1 mark]",
             f"Add rate to {y3} figure: {v3} + {rate} = {expected_v} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Find common annual difference: {rate} learners/year [1 mark]",
+            f"Add rate to {y3} figure: {v3} + {rate} = {expected_v} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(expected_v)}",
         "hints": [
             f"Find the constant annual increase: {v2} - {v1} = {rate}.",
             f"Add {rate} to the {y3} enrolment ({v3}).",
@@ -264,6 +276,10 @@ def arch_31_interpolating_value_from_data_table(rng: random.Random) -> Dict[str,
             f"Identify midpoint depth between {d1} m and {d2} m [1 mark]",
             f"Calculate midpoint temperature: ({t1} + {t2}) / 2 = {_fmt_sa(interp_t, 1)} °C [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify midpoint depth between {d1} m and {d2} m [1 mark]",
+            f"Calculate midpoint temperature: ({t1} + {t2}) / 2 = {_fmt_sa(interp_t, 1)} °C [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{_fmt_sa(interp_t, 1)} °C"}",
         "hints": [
             f"Notice that {target_d} m is halfway between {d1} m and {d2} m.",
             f"Calculate the average of {t1} and {t2}.",
@@ -307,6 +323,10 @@ def arch_32_two_way_contingency_table_gender_by_grade(rng: random.Random) -> Dic
             f"Correct column sum for girls: {tot_girls} [1 mark]",
             f"Fraction of Grade 8 boys: {b8}/{tot8} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Correct column sum for girls: {tot_girls} [1 mark]",
+            f"Fraction of Grade 8 boys: {b8}/{tot8} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"1. {tot_girls} girls. 2. {b8}/{tot8}."}",
         "hints": [
             f"For girls, add {g8} + {g9} = {tot_girls}.",
             f"For Grade 8 boys, divide Grade 8 boys ({b8}) by total Grade 8 learners ({tot8}).",
@@ -340,6 +360,10 @@ def arch_33_calculating_percentage_proportion_from_subgroup(rng: random.Random) 
             f"Total members: {boys} + {girls} = {tot} [1 mark]",
             f"Percentage: ({girls}/{tot}) x 100 = {_fmt_sa(pct_girls, 1)}% [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Total members: {boys} + {girls} = {tot} [1 mark]",
+            f"Percentage: ({girls}/{tot}) x 100 = {_fmt_sa(pct_girls, 1)}% [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{_fmt_sa(pct_girls, 1)}%"}",
         "hints": [
             f"First find total members: {boys} + {girls} = {tot}.",
             f"Divide the number of girls ({girls}) by {tot} and multiply by 100.",
@@ -428,6 +452,10 @@ def arch_35_estimating_mean_from_grouped_frequency_table(rng: random.Random) -> 
             f"Sum of frequencies: {sum_f} and sum of products: {sum_fx} [1 mark]",
             f"Mean calculation: {sum_fx} / {sum_f} = {_fmt_sa(est_mean, 1)} mins [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Sum of frequencies: {sum_f} and sum of products: {sum_fx} [1 mark]",
+            f"Mean calculation: {sum_fx} / {sum_f} = {_fmt_sa(est_mean, 1)} mins [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{_fmt_sa(est_mean, 1)} minutes"}",
         "hints": [
             f"Sum the total frequencies: {freqs[0]} + {freqs[1]} + {freqs[2]} = {sum_f}.",
             f"Sum the products ($f \\times m$): {fx[0]} + {fx[1]} + {fx[2]} = {sum_fx}.",
@@ -457,6 +485,10 @@ def arch_36_distinguishing_correlation_from_causation(rng: random.Random) -> Dic
             "State clearly that correlation does not mean causation [1 mark]",
             "Identify hot weather/summer as the confounding factor affecting both [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "State clearly that correlation does not mean causation [1 mark]",
+            "Identify hot weather/summer as the confounding factor affecting both [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"No, correlation does not imply causation. The confounding variable is hot summer weather: higher temperatures lead both to more people buying ice cream and more people swimming in the ocean, which increases the opportunity for drowning."}",
         "hints": [
             "Ask yourself: would eating ice cream physically cause a swimmer to drown?",
             "What common environmental factor happens in summer that increases both ice cream sales and swimming?",
@@ -488,6 +520,10 @@ def arch_37_impact_of_sample_size_on_reliability(rng: random.Random) -> Dict[str
             f"Select Researcher B ({s2} learners) [1 mark]",
             "Explain that larger sample reduces error and better represents population [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Select Researcher B ({s2} learners) [1 mark]",
+            "Explain that larger sample reduces error and better represents population [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"Researcher B's survey is more reliable. A larger random sample ({s2} vs {s1}) is much more representative of the 1 200 population and reduces sampling variability and margin of error."}",
         "hints": [
             f"10 learners represents less than 1% of the school.",
             f"500 learners provides a much larger cross-section.",
@@ -542,6 +578,10 @@ def arch_38_interpreting_pie_chart_sector_budget(rng: random.Random) -> Dict[str
             f"Calculate {target_pct}% of R{tot_million} million: ({target_pct}/100) x {tot_million} [1 mark]",
             f"Correct amount: R{amt:.0f} million [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate {target_pct}% of R{tot_million} million: ({target_pct}/100) x {tot_million} [1 mark]",
+            f"Correct amount: R{amt:.0f} million [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"R{amt:.0f} million"}",
         "hints": [
             f"Infrastructure receives {p_infra}% of the total.",
             f"Calculate {p_infra}% of {tot_million}.",
@@ -572,6 +612,10 @@ def arch_39_choosing_median_for_household_income(rng: random.Random) -> Dict[str
             "Select median [1 mark]",
             "Explain that extreme outliers distort the mean while the median remains representative [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Select median [1 mark]",
+            "Explain that extreme outliers distort the mean while the median remains representative [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"The median. The mean is strongly inflated and distorted by the extreme high incomes of the 5 executives, whereas the median is resistant to extreme outliers and accurately reflects the typical family's income."}",
         "hints": [
             "Look at the extreme difference between R25 000 and R1 500 000.",
             "Adding a few very large numbers raises the mean significantly.",
@@ -606,6 +650,10 @@ def arch_40_writing_summary_statement_from_data_table(rng: random.Random) -> Dic
             f"State pass rate increase of {diff} percentage points ({t1_pass}% to {t2_pass}%) [1 mark]",
             "Conclude that tutoring intervention was effective/positive [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"State pass rate increase of {diff} percentage points ({t1_pass}% to {t2_pass}%) [1 mark]",
+            "Conclude that tutoring intervention was effective/positive [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"The Mathematics pass rate improved by {diff} percentage points from {t1_pass}% to {t2_pass}% following the tutoring intervention, indicating that the after-school support program was positively associated with learner performance."}",
         "hints": [
             f"Calculate the difference: {t2_pass} - {t1_pass} = {diff}%.",
             "State whether performance improved or declined.",
@@ -635,6 +683,10 @@ def arch_41_identifying_confounding_variable(rng: random.Random) -> Dict[str, An
             "Answer 'No' [1 mark]",
             "Identify age / maturity / grade level as the confounding variable [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Answer 'No' [1 mark]",
+            "Identify age / maturity / grade level as the confounding variable [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"No. The confounding variable is age (or grade level). Older children have larger shoe sizes and have also had more years of schooling, giving them better reading comprehension."}",
         "hints": [
             "Think about who has larger feet: a Grade 1 child or a Grade 7 child?",
             "Who has had more reading instruction?",
@@ -668,6 +720,10 @@ def arch_42_comparing_two_groups_spread_and_consistency(rng: random.Random) -> D
             "Select Player A [1 mark]",
             f"Justify that smaller range ({r_a}) indicates less spread / higher consistency [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Select Player A [1 mark]",
+            f"Justify that smaller range ({r_a}) indicates less spread / higher consistency [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"Player A is more consistent. A smaller range ({r_a} vs {r_b}) indicates that scores are clustered more closely around the mean with less variability."}",
         "hints": [
             "Consistency means scoring close to the same number in every match.",
             "A smaller range means less spread or variation.",
@@ -730,6 +786,10 @@ def arch_44_evaluating_leading_question_bias(rng: random.Random) -> Dict[str, An
             "Explain that the wording nudges/leads respondents toward agreement [1 mark]",
             "Provide balanced, neutral alternative question [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Explain that the wording nudges/leads respondents toward agreement [1 mark]",
+            "Provide balanced, neutral alternative question [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1. It prompts the respondent to agree with the researcher's opinion that homework causes stress. 2. A neutral alternative: 'To what extent do you feel homework affects your stress levels? (Not at all / Slightly / Moderately / Strongly)'."}",
         "hints": [
             "The phrase 'Don't you agree...' suggests the desired answer.",
             "An unbiased question does not state an opinion.",
@@ -759,6 +819,10 @@ def arch_45_evaluating_sampling_exclusion_bias(rng: random.Random) -> Dict[str, 
             "Identify exclusion / undercoverage / digital divide bias [1 mark]",
             "Identify residents without internet / smartphones as the excluded group [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify exclusion / undercoverage / digital divide bias [1 mark]",
+            "Identify residents without internet / smartphones as the excluded group [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"Exclusion (undercoverage) bias. Rural residents without internet access, smartphones, or computers are excluded, yet they are the ones most likely to experience severe water service disruptions."}",
         "hints": [
             "Can every rural household access high-speed internet and social media?",
             "Who lacks digital connectivity?",
@@ -800,6 +864,10 @@ def arch_46_interpreting_double_bar_chart_comparison(rng: random.Random) -> Dict
             f"Identify season: {max_season} [1 mark]",
             f"Calculate difference: {max_d} mm [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify season: {max_season} [1 mark]",
+            f"Calculate difference: {max_d} mm [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"1. {max_season}. 2. {max_d} mm."}",
         "hints": [
             f"Calculate the difference for each season: Summer={diffs[0]} mm, Autumn={diffs[1]} mm, Winter={diffs[2]} mm, Spring={diffs[3]} mm.",
             f"Identify the largest difference: {max_d} mm.",
@@ -842,6 +910,10 @@ def arch_47_interpreting_broken_line_temperature_graph(rng: random.Random) -> Di
             f"Identify maximum time: {time_max} [1 mark]",
             f"Rate of change: ({temps[2]} - {temps[0]}) / 6 = {_fmt_sa(rate_06_12, 2)} °C/hour [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify maximum time: {time_max} [1 mark]",
+            f"Rate of change: ({temps[2]} - {temps[0]}) / 6 = {_fmt_sa(rate_06_12, 2)} °C/hour [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"1. {time_max} ({t_max} °C). 2. {_fmt_sa(rate_06_12, 2)} °C/hour."}",
         "hints": [
             f"Find the highest temperature: {t_max} °C at {time_max}.",
             f"Between 06:00 and 12:00, 6 hours elapsed.",
@@ -884,6 +956,10 @@ def arch_48_calculating_median_from_stem_and_leaf_table(rng: random.Random) -> D
             "Identify 8th position: (15 + 1) / 2 = 8th value [1 mark]",
             f"Read 8th value from display: {median_val} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify 8th position: (15 + 1) / 2 = 8th value [1 mark]",
+            f"Read 8th value from display: {median_val} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(median_val)}",
         "hints": [
             "There are 15 scores in total.",
             "The median position is (15 + 1) / 2 = 8th score.",
@@ -923,6 +999,10 @@ def arch_49_calculating_combined_mean_of_two_classes(rng: random.Random) -> Dict
             f"Calculate total marks: ({n1} x {m1}) + ({n2} x {m2}) = {tot1} + {tot2} = {grand_tot} [1 mark]",
             f"Divide by 50: {grand_tot} / 50 = {_fmt_sa(comb_mean, 1)}% [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate total marks: ({n1} x {m1}) + ({n2} x {m2}) = {tot1} + {tot2} = {grand_tot} [1 mark]",
+            f"Divide by 50: {grand_tot} / 50 = {_fmt_sa(comb_mean, 1)}% [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"{_fmt_sa(comb_mean, 1)}%"}",
         "hints": [
             f"Find total marks for Class 8A: {n1} x {m1} = {tot1}.",
             f"Find total marks for Class 8B: {n2} x {m2} = {tot2}.",
@@ -959,6 +1039,10 @@ def arch_50_synthesizing_data_for_policy_recommendation(rng: random.Random) -> D
             f"Calculate reduction: {before_wait} - {after_wait} = {diff} minutes [1 mark]",
             "Recommend keeping system with data justification [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate reduction: {before_wait} - {after_wait} = {diff} minutes [1 mark]",
+            "Recommend keeping system with data justification [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"1. {diff} minutes reduction. 2. Yes, the committee should recommend keeping the system because patient wait times dropped significantly by {diff} minutes ({_fmt_sa(pct_reduction, 1)}% reduction)."}",
         "hints": [
             f"Subtract the after wait time from the before wait time: {before_wait} - {after_wait}.",
             f"Difference = {diff} minutes.",

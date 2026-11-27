@@ -53,8 +53,8 @@ def generate_subskill_37(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Subtract R 1 000 from the loan amount, take 10% of the remainder, and add R 165.",
-        f"Excess = {_fmt_curr(excess)}. Fee = 165 + ({_fmt(excess)} × 0,10).",
-        f"Initiation fee = {ans_str}.",
+        f"Evaluate Excess = {_fmt_curr(excess)}. Fee carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -95,7 +95,7 @@ def generate_subskill_38(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Multiply the monthly service fee of R 69,00 by {term_months} months.",
         f"Calculate 69,00 × {term_months}.",
-        f"Total service fees = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="easy",
     )
@@ -136,7 +136,7 @@ def generate_subskill_39(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Divide the total repayable amount by {term_months} months.",
         f"Calculate {total_repayable} ÷ {term_months}.",
-        f"Monthly instalment = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="easy",
     )
@@ -177,8 +177,8 @@ def generate_subskill_40(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Multiply the monthly instalment by 36, then subtract the R 15 000 borrowed.",
-        f"Total paid = 585 × 36 = {_fmt_curr(total_paid)}. Charges = {_fmt(total_paid)} - 15 000.",
-        f"Finance charges = {ans_str}.",
+        f"Evaluate Total paid = 585 × 36 = {_fmt_curr(total_paid)}. Charges carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -220,8 +220,8 @@ def generate_subskill_41(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Add 20% of R 2 000 (R 400) and the R 150 fee to the R 2 000 principal.",
-        f"Total = 2 000 + 400 + 150.",
-        f"Total repayable = {ans_str}.",
+        "Substitute the given values into the formula and compute the result carefully.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -265,8 +265,8 @@ def generate_subskill_42(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate total repaid for both options (instalment × months) and find the difference.",
-        f"Opt 1 = 1 550 × 24 = {_fmt_curr(total_1)}. Opt 2 = 950 × 48 = {_fmt_curr(total_2)}. Difference = {_fmt_curr(extra_interest)}.",
-        f"Extra cost = {ans_str}.",
+        f"Evaluate Opt 1 = 1 550 × 24 = {_fmt_curr(total_1)}. Opt 2 = 950 × 48 = {_fmt_curr(total_2)}. Difference carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -309,8 +309,8 @@ def generate_subskill_43(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Add the initiation fee to the repayments for each quotation and compare.",
-        f"A = {_fmt_curr(tot_a)}, B = {_fmt_curr(tot_b)}. Difference = {_fmt_curr(diff)}.",
-        f"Conclusion = {ans_str}.",
+        f"Evaluate A = {_fmt_curr(tot_a)}, B = {_fmt_curr(tot_b)}. Difference carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -354,8 +354,8 @@ def generate_subskill_44(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate both interest rates from prime, then find the difference.",
-        f"Good = {_fmt(rate_good)}%. Poor = {_fmt(rate_poor)}%. Difference = {_fmt(spread)}%.",
-        f"Difference = {ans_str}.",
+        f"Evaluate Good = {_fmt(rate_good)}%. Poor = {_fmt(rate_poor)}%. Difference carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )

@@ -13,6 +13,26 @@ from typing import Any, Dict, List, Optional, Tuple
 from app.utils.grade9_mathematics.probability_svg import draw_two_stage_tree_diagram_svg
 
 
+def _mask_svg_target_value(d_spec, ans_val):
+    """Masks the active question's exact target answer inside the SVG <text> node at source."""
+    if not ans_val or not d_spec:
+        return d_spec
+    import re as _re
+    ans_s = str(ans_val).strip()
+    if len(ans_s) < 3:
+        return d_spec
+    svg_s = d_spec.get("svg") if isinstance(d_spec, dict) else (d_spec if isinstance(d_spec, str) else "")
+    if not svg_s or "<svg" not in svg_s:
+        return d_spec
+    pat = _re.compile(r"(<text[^>]*>\s*)" + _re.escape(ans_s) + r"(\s*</text>)", _re.IGNORECASE)
+    if pat.search(svg_s):
+        new_svg = pat.sub(r"\1?\2", svg_s)
+        if isinstance(d_spec, dict):
+            return {**d_spec, "svg": new_svg}
+        return new_svg
+    return d_spec
+
+
 def _fmt(val: float, decimals: int = 1) -> str:
     s = f"{val:.{decimals}f}"
     return s.replace(".", "{,}")
@@ -48,6 +68,10 @@ def arch_26_compound_event_sum_of_two_dice_greater_than_ten(r: random.Random) ->
             {"step": "Identify 3 favourable pairs: (5,6), (6,5), (6,6)", "marks": 1},
             {"step": "Simplify 3/36 to 1/12", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify 3 favourable pairs: (5,6), (6,5), (6,6)", "marks": 1},
+            {"step": "Simplify 3/36 to 1/12", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/12"}",
         "hints": [
             "Strictly greater than 10 means sums of 11 or 12.",
             "List pairs: (5,6), (6,5), (6,6) -> 3 pairs out of 36. Simplify 3/36.",
@@ -83,9 +107,13 @@ def arch_27_compound_event_sum_of_two_dice_doubles(r: random.Random) -> Dict[str
             {"step": "List 6 doubles pairs: (1,1) through (6,6)", "marks": 1},
             {"step": "Simplify 6/36 to 1/6", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "List 6 doubles pairs: (1,1) through (6,6)", "marks": 1},
+            {"step": "Simplify 6/36 to 1/6", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/6"}",
         "hints": [
             "There are 6 possible matching pairs out of 36 total.",
-            "6 ÷ 36 simplifies to 1/6.",
+            'Recall the governing rule, relationship, or classification for compound event sum of two dice doubles and write out the setup step.',
         ],
         "misconception_tags": ["doubles_pair_counting_error"],
     }
@@ -120,7 +148,7 @@ def arch_28_tree_diagram_two_stage_coin_tosses(r: random.Random) -> Dict[str, An
         "subskill": "28_tree_diagram_two_stage_coin_tosses",
         "question_text": prompt,
         "prompt": prompt,
-        "diagram_spec": {"kind": "inline_svg", "svg": svg, "diagram_role": "context"},
+        "diagram_spec": _mask_svg_target_value({"kind": "inline_svg", "svg": svg, "diagram_role": "context"}, "1/2"),
         "correct_answer": "1/2",
         "sample_answer": ans_str,
         "tolerance": 0.0,
@@ -128,9 +156,13 @@ def arch_28_tree_diagram_two_stage_coin_tosses(r: random.Random) -> Dict[str, An
             {"step": "Calculate branch probabilities: 1/4 and 1/4", "marks": 1},
             {"step": "Sum to get 2/4 = 1/2", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Calculate branch probabilities: 1/4 and 1/4", "marks": 1},
+            {"step": "Sum to get 2/4 = 1/2", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/2"}",
         "hints": [
             "Multiply along the branches for (H, T): 1/2 × 1/2 = 1/4.",
-            "Multiply for (T, H): 1/2 × 1/2 = 1/4. Add both outcomes together.",
+            'Recall the governing rule, relationship, or classification for tree diagram two stage coin tosses and write out the setup step.',
         ],
         "misconception_tags": ["tree_diagram_branch_addition_vs_multiplication_confusion"],
     }
@@ -168,6 +200,10 @@ def arch_29_tree_diagram_independent_drawing_with_replacement(r: random.Random) 
             {"step": "State P(R) = 3/5 for both draws (independence)", "marks": 1},
             {"step": "Multiply: 3/5 * 3/5 = 9/25", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State P(R) = 3/5 for both draws (independence)", "marks": 1},
+            {"step": "Multiply: 3/5 * 3/5 = 9/25", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"9/25"}",
         "hints": [
             "With replacement, the total marbles remain 5 for the second draw.",
             "Multiply 3/5 by 3/5.",
@@ -209,6 +245,10 @@ def arch_30_tree_diagram_dependent_drawing_without_replacement(r: random.Random)
             {"step": "Identify 2nd draw probability is 2/4", "marks": 1},
             {"step": "Multiply and simplify: (3/5) * (2/4) = 6/20 = 3/10", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify 2nd draw probability is 2/4", "marks": 1},
+            {"step": "Multiply and simplify: (3/5) * (2/4) = 6/20 = 3/10", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"3/10"}",
         "hints": [
             "After removing one red marble, how many red marbles remain? (2).",
             "How many total marbles remain in the bag? (4). Multiply 3/5 × 2/4.",
@@ -291,6 +331,10 @@ def arch_32_two_way_table_gender_and_preferred_sport_joint_prob(r: random.Random
             {"step": "Identify intersection cell: 30", "marks": 1},
             {"step": "Divide by grand total 100: 30/100 = 3/10 = 0,3", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify intersection cell: 30", "marks": 1},
+            {"step": "Divide by grand total 100: 30/100 = 3/10 = 0,3", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"3/10 (0,3)"}",
         "hints": [
             "Find the row for Boys and column for Soccer (30).",
             "Divide by the grand total in the bottom-right corner (100).",
@@ -331,6 +375,10 @@ def arch_33_two_way_table_gender_and_preferred_sport_marginal_prob(r: random.Ran
             {"step": "Identify total Soccer column: 55", "marks": 1},
             {"step": "Simplify 55/100 to 11/20 (55%)", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify total Soccer column: 55", "marks": 1},
+            {"step": "Simplify 55/100 to 11/20 (55%)", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"11/20 (55%)"}",
         "hints": [
             "Look at the column total for Soccer at the bottom: 55.",
             "Divide 55 by 100 and simplify by dividing by 5.",
@@ -371,6 +419,10 @@ def arch_34_two_way_table_subject_choice_and_grade(r: random.Random) -> Dict[str
             {"step": "Identify cell count 50", "marks": 1},
             {"step": "Simplify 50/200 to 1/4", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify cell count 50", "marks": 1},
+            {"step": "Simplify 50/200 to 1/4", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/4"}",
         "hints": [
             "Find the row for Grade 9 and column for Art: 50.",
             "Divide by the grand total 200.",
@@ -411,6 +463,10 @@ def arch_35_two_way_table_pass_fail_and_attendance(r: random.Random) -> Dict[str
             {"step": "Identify 45 total failures", "marks": 1},
             {"step": "Simplify 45/150 to 3/10", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify 45 total failures", "marks": 1},
+            {"step": "Simplify 45/150 to 3/10", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"3/10"}",
         "hints": [
             "Look at the column total for 'Failed Exam' (45).",
             "Divide 45 by 150 and simplify by dividing by 15.",
@@ -457,6 +513,10 @@ def arch_36_venn_diagram_probability_two_sets_intersection(r: random.Random) -> 
             {"step": f"State intersection count n(S cap N) = {both}", "marks": 1},
             {"step": f"Simplify {both}/{total} to 1/5", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"State intersection count n(S cap N) = {both}", "marks": 1},
+            {"step": f"Simplify {both}/{total} to 1/5", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/5"}",
         "hints": [
             f"The question directly gives the count for both: {both}.",
             f"Divide {both} by the class total ({total}) and simplify.",
@@ -498,6 +558,10 @@ def arch_37_venn_diagram_probability_two_sets_union(r: random.Random) -> Dict[st
             {"step": f"Calculate union count: 18 + 14 - 6 = {union_count}", "marks": 1},
             {"step": f"Simplify {union_count}/{total} to 13/15", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Calculate union count: 18 + 14 - 6 = {union_count}", "marks": 1},
+            {"step": f"Simplify {union_count}/{total} to 13/15", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"13/15"}",
         "hints": [
             "Union = n(S) + n(N) − n(both) to avoid double counting.",
             f"18 + 14 − 6 = {union_count}. Divide {union_count} by {total}.",
@@ -537,6 +601,10 @@ def arch_38_venn_diagram_probability_complement_neither_set(r: random.Random) ->
             {"step": f"Subtract union from total: {total} - {union_count} = {neither}", "marks": 1},
             {"step": f"Simplify {neither}/{total} to 2/15", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Subtract union from total: {total} - {union_count} = {neither}", "marks": 1},
+            {"step": f"Simplify {neither}/{total} to 2/15", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"2/15"}",
         "hints": [
             f"Subtract 26 from {total} to find learners outside the circles.",
             f"Divide {neither} by {total} and simplify.",
@@ -574,6 +642,10 @@ def arch_39_mutually_exclusive_events_definition_and_addition_rule(r: random.Ran
             {"step": "Explain mutually exclusive: cannot happen at the same time", "marks": 1},
             {"step": "Add probabilities: 1/6 + 1/6 = 2/6 = 1/3", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Explain mutually exclusive: cannot happen at the same time", "marks": 1},
+            {"step": "Add probabilities: 1/6 + 1/6 = 2/6 = 1/3", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/3"}",
         "hints": [
             "Can a die roll show both 2 and 5 on one single roll?",
             "For mutually exclusive events: P(A or B) = P(A) + P(B).",
@@ -611,6 +683,10 @@ def arch_40_non_mutually_exclusive_events_addition_rule_subtraction(r: random.Ra
             {"step": "State NOT mutually exclusive because King of Hearts exists", "marks": 1},
             {"step": "Apply formula: (4 + 13 - 1)/52 = 16/52 = 4/13", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "State NOT mutually exclusive because King of Hearts exists", "marks": 1},
+            {"step": "Apply formula: (4 + 13 - 1)/52 = 16/52 = 4/13", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"4/13"}",
         "hints": [
             "Is there a card that is BOTH a King and a Heart? Yes, the King of Hearts.",
             "Subtract 1/52 to prevent counting the King of Hearts twice.",
@@ -730,6 +806,10 @@ def arch_43_marble_bag_three_colors_probability_of_neither_color(r: random.Rando
             {"step": f"Identify favourable outcomes = Yellow ({yellow})", "marks": 1},
             {"step": f"Simplify {yellow}/{total} to 2/5", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Identify favourable outcomes = Yellow ({yellow})", "marks": 1},
+            {"step": f"Simplify {yellow}/{total} to 2/5", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"2/5"}",
         "hints": [
             "If it is not Red and not Blue, what color must it be?",
             f"It must be Yellow ({yellow} marbles). Simplify {yellow}/{total}.",
@@ -766,6 +846,11 @@ def arch_44_card_selection_without_replacement_two_aces(r: random.Random) -> Dic
             {"step": "Second draw: 3/51 = 1/17", "marks": 1},
             {"step": "Product: 1/221", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "First draw: 4/52 = 1/13", "marks": 1},
+            {"step": "Second draw: 3/51 = 1/17", "marks": 1},
+            {"step": "Product: 1/221", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"1/221"}",
         "hints": [
             "For the first card: 4/52.",
             "For the second card: only 3 Aces remain out of 51 cards.",
@@ -804,6 +889,11 @@ def arch_45_sock_drawer_drawing_matching_pair_without_replacement(r: random.Rand
             {"step": "P(2nd black) = 3/9", "marks": 1},
             {"step": "Multiply: (4/10) * (3/9) = 12/90 = 2/15", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "P(1st black) = 4/10", "marks": 1},
+            {"step": "P(2nd black) = 3/9", "marks": 1},
+            {"step": "Multiply: (4/10) * (3/9) = 12/90 = 2/15", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"2/15"}",
         "hints": [
             "After taking one black sock, 3 black socks remain out of 9 total.",
             "Multiply 4/10 × 3/9 and simplify.",
@@ -885,6 +975,10 @@ def arch_47_subject_grade_probability_from_school_contingency_table(r: random.Ra
             {"step": "Identify intersection count 24", "marks": 1},
             {"step": "Simplify 24/80 to 3/10", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": "Identify intersection count 24", "marks": 1},
+            {"step": "Simplify 24/80 to 3/10", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"3/10"}",
         "hints": [
             "Find the cell where 'Physical Sciences' and 'Girls' meet (24).",
             "Divide 24 by the total 80 and simplify by dividing by 8.",
@@ -921,9 +1015,12 @@ def arch_48_relative_frequency_prediction_for_future_large_trials(r: random.Rand
         "marking_schema": [
             {"step": f"Multiply {future_n} * {defect_rate} = {expected_defects}", "marks": 1},
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            {"step": f"Multiply {future_n} * {defect_rate} = {expected_defects}", "marks": 1},
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Multiply the total parts ({future_n}) by the probability ({defect_rate}).",
-            f"{future_n} × 0,02 = {expected_defects}.",
+            'Recall the governing rule, relationship, or classification for relative frequency prediction for future large trials and write out the setup step.',
         ],
         "misconception_tags": ["expected_frequency_product_error"],
     }

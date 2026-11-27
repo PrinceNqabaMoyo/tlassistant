@@ -78,7 +78,7 @@ def generate_subskill_1(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Identify the architectural symbols on the floor plan and count them carefully.",
         tier_2=f"Scan the plan for {feat_desc}.",
-        tier_3=f"There are exactly {feat_count} {feat_name}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
         diagram_spec=diagram_spec,
     )
@@ -135,7 +135,7 @@ def generate_subskill_2(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Scale 1:100 means 1 cm on paper equals 100 cm (1 m) in real life.",
         tier_2=f"Multiply {_fmt(plan_l_cm)} cm by 100 to get real length in cm, then divide by 100 to get metres.",
-        tier_3=f"Real length is {_fmt(real_l_m)} m and real width is {_fmt(real_w_m)} m.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -192,7 +192,7 @@ def generate_subskill_3(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Scale 1:50 means 1 unit on paper equals 50 units in real life.",
         tier_2=f"Multiply plan dimensions by 50 to get mm, then divide by 1 000 to convert to metres.",
-        tier_3=f"Actual dimensions: {_fmt(real_l_m)} m by {_fmt(real_w_m)} m.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -235,7 +235,7 @@ def generate_subskill_4(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Area of a rectangle = Length × Width.",
         tier_2=f"Multiply {_fmt(real_l)} m by {_fmt(real_w)} m.",
-        tier_3=f"The floor area is {_fmt(area)} m².",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -281,8 +281,8 @@ def generate_subskill_5(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the full room perimeter 2(L + W), then subtract the width of the doorway.",
-        tier_2=f"Perimeter is 2 × ({_fmt(real_l)} + {_fmt(real_w)}) = {_fmt(full_perim)} m. Subtract {_fmt(door_width)} m for the door.",
-        tier_3=f"Skirting board length = {_fmt(skirting_needed)} m.",
+        tier_2=f"Evaluate Perimeter is 2 × ({_fmt(real_l)} + {_fmt(real_w)}) carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -335,8 +335,8 @@ def generate_subskill_6(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate room area and tile area in the same units (m²), divide them, then add 10% and round up.",
-        tier_2=f"Room area = {_fmt(floor_area)} m². Single tile area = {_fmt(tile_area_m2)} m². Base tiles = {_fmt(raw_tiles, 1)}.",
-        tier_3=f"Multiply by 1,10 to add 10% wastage: {_fmt(raw_tiles * 1.10, 1)} → {tiles_with_waste} tiles.",
+        tier_2=f"Evaluate Evaluate Room area = {_fmt(floor_area)} m². Single tile area carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -383,7 +383,7 @@ def generate_subskill_7(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="The quarter-circle arc shows the space swept out by the door when it opens.",
         tier_2=f"The door swings {swing_direction}, so that {_fmt(door_width_cm)} cm radius must be kept completely clear of furniture.",
-        tier_3=f"Correct conclusion: {correct_ans}.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -429,7 +429,7 @@ def generate_subskill_8(r: random.Random) -> Dict[str, Any]:
         explanation=explanation,
         tier_1="Add up the internal floor areas of all rooms and corridors.",
         tier_2=f"Sum: {_fmt(bed1_area)} + {_fmt(bed2_area)} + {_fmt(bath_area)} + {_fmt(living_kitchen_area)} + {_fmt(passage_area)}.",
-        tier_3=f"The total internal floor area is {_fmt(total_internal)} m².",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )
 
@@ -484,7 +484,7 @@ def generate_subskill_9(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Add the widths of both pieces of furniture and subtract from the wall length.",
-        tier_2=f"Total furniture = {_fmt(wardrobe_width_m)} + {_fmt(bed_width_m)} = {_fmt(total_furniture)} m. Wall length = {_fmt(wall_length_m)} m.",
-        tier_3=f"Remaining space is {_fmt(remaining_space)} m. Compare this to the 0,60 m required clearance.",
+        tier_2=f"Evaluate Evaluate Total furniture = {_fmt(wardrobe_width_m)} + {_fmt(bed_width_m)} carefully and check the units.",
+        tier_3="Read the scale ratio and elevation/floor-plan labels carefully before converting to real dimensions.",
         r=r,
     )

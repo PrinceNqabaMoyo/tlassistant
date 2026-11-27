@@ -182,3 +182,42 @@ def generate_grade8_geometry_of_3d_objects_question(
 
 generate = generate_grade8_geometry_of_3d_objects_question
 generate_grade8_3d_objects_question = generate_grade8_geometry_of_3d_objects_question
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['01_classify_polyhedron_vs_curved_solids', '02_identify_faces_vertices_edges_definitions', '03_triangular_prism_properties_faces_vertices_edges', '04_rectangular_prism_cuboid_faces_vertices_edges', '05_cube_properties_all_faces_congruent_squares', '06_pentagonal_prism_faces_vertices_edges', '07_hexagonal_prism_faces_vertices_edges', '08_octagonal_prism_faces_vertices_edges', '09_general_prism_algebraic_formulas_n_gon', '11_triangular_pyramid_tetrahedron_faces_vertices_edges', '12_square_based_pyramid_faces_vertices_edges', '13_rectangular_pyramid_faces_vertices_edges', '14_pentagonal_pyramid_faces_vertices_edges', '15_hexagonal_pyramid_faces_vertices_edges', '16_general_pyramid_algebraic_formulas_n_gon', '17_apex_of_pyramid_definition_and_properties', '18_compare_prism_vs_pyramid_properties', '19_right_pyramid_vs_oblique_pyramid_concept', '21_eulers_formula_statement_and_variables', '22_eulers_formula_verify_cube_and_cuboid', '23_eulers_formula_verify_triangular_prism', '24_eulers_formula_verify_square_pyramid', '29_eulers_formula_algebraic_proof_n_gon_prism', '30_eulers_formula_algebraic_proof_n_gon_pyramid', '31_platonic_solids_definition_and_criteria', '32_platonic_solid_regular_tetrahedron', '33_platonic_solid_cube_hexahedron', '34_platonic_solid_regular_octahedron', '35_platonic_solid_regular_dodecahedron', '36_platonic_solid_regular_icosahedron', '37_platonic_solids_why_only_five_exist', '38_platonic_solids_dual_polyhedra_pairs', '40_platonic_solids_real_world_examples', '43_invalid_cube_net_overlapping_faces_svg', '44_cube_net_opposite_faces_identification', '48_net_of_cone_components', '49_truncated_polyhedra_cutting_corners_of_cube'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_grade8_3d_objects_question = _auto1_wrap_gen(generate_grade8_3d_objects_question)
+generate_grade8_geometry_of_3d_objects_question = _auto1_wrap_gen(generate_grade8_geometry_of_3d_objects_question)

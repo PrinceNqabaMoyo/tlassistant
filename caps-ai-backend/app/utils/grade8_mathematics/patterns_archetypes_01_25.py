@@ -35,6 +35,10 @@ def arch_01_arithmetic_sequence_next_three_terms_positive_diff(rng: random.Rando
             f"Identify constant difference d = +{diff} (1 mark)",
             f"Calculate the 6th, 7th, and 8th terms: {ans_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify constant difference d = +{diff} (1 mark)",
+            f"Calculate the 6th, 7th, and 8th terms: {ans_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Find the difference between consecutive terms: ${terms[1]} - {terms[0]} = {diff}$.",
             f"Add {diff} to the last given term ({terms[-1]}) to get the next term.",
@@ -70,6 +74,10 @@ def arch_02_arithmetic_sequence_next_three_terms_negative_diff(rng: random.Rando
             f"Identify constant difference d = -{diff} (1 mark)",
             f"Calculate next three terms: {ans_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify constant difference d = -{diff} (1 mark)",
+            f"Calculate next three terms: {ans_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Notice that the terms are decreasing: ${terms[1]} - {terms[0]} = -{diff}$.",
             f"Subtract {diff} from the last term ({terms[-1]}).",
@@ -105,6 +113,10 @@ def arch_03_arithmetic_sequence_decimal_terms(rng: random.Random) -> Dict[str, A
             f"Identify constant difference d = +{str(step).replace('.', ',')} (1 mark)",
             f"Compute next three decimal terms: {ans_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify constant difference d = +{str(step).replace('.', ',')} (1 mark)",
+            f"Compute next three decimal terms: {ans_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Subtract consecutive terms: ${terms[1]} - {terms[0]} = {step}$.",
             f"Add {step} to {terms[-1]}.",
@@ -141,6 +153,10 @@ def arch_04_arithmetic_sequence_fractional_terms(rng: random.Random) -> Dict[str
             f"Identify numerator difference d = +{step_num} (1 mark)",
             f"State next three terms: {ans_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify numerator difference d = +{step_num} (1 mark)",
+            f"State next three terms: {ans_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"The denominator remains {den}.",
             f"The numerators increase by {step_num} each step.",
@@ -177,6 +193,10 @@ def arch_05_arithmetic_sequence_missing_intermediate_term(rng: random.Random) ->
             f"Calculate common difference d = {t2} - {t1} = {diff} (1 mark)",
             f"Calculate x = {t2} + {diff} = {t3} (or {t4} - {diff} = {t3}) (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate common difference d = {t2} - {t1} = {diff} (1 mark)",
+            f"Calculate x = {t2} + {diff} = {t3} (or {t4} - {diff} = {t3}) (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(t3)}",
         "hints": [
             f"Find the common difference from the first two terms: ${t2} - {t1} = {diff}$.",
             f"Add this difference to {t2}: $x = {t2} + {diff}$.",
@@ -248,6 +268,10 @@ def arch_07_geometric_sequence_doubling_tripling_next_terms(rng: random.Random) 
             f"Identify constant ratio r = {terms[1]} / {terms[0]} = {ratio} (1 mark)",
             f"Calculate 5th and 6th terms: {ans_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify constant ratio r = {terms[1]} / {terms[0]} = {ratio} (1 mark)",
+            f"Calculate 5th and 6th terms: {ans_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Check the ratio: $\\frac{{{terms[1]}}}{{{terms[0]}}} = {ratio}$.",
             f"Multiply each term by {ratio} to get the next term.",
@@ -283,6 +307,10 @@ def arch_08_geometric_sequence_fractional_ratio_decay(rng: random.Random) -> Dic
             f"Identify divisor of {div} (or ratio 1/{div}) (1 mark)",
             f"Compute next two terms: {ans_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify divisor of {div} (or ratio 1/{div}) (1 mark)",
+            f"Compute next two terms: {ans_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Divide consecutive terms: ${terms[0]} \\div {terms[1]} = {div}$.",
             f"Each term is divided by {div} to obtain the next term.",
@@ -317,6 +345,10 @@ def arch_09_geometric_sequence_powers_of_ten(rng: random.Random) -> Dict[str, An
             "Identify ratio r = 10 (1 mark)",
             f"Determine 5th term = {ans_str} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify ratio r = 10 (1 mark)",
+            f"Determine 5th term = {ans_str} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Notice each term is multiplied by 10 (one zero is added).",
             f"Multiply the 4th term ({terms[-1]}) by 10.",
@@ -361,6 +393,10 @@ def arch_10_sequence_classification_constant_diff_vs_ratio(rng: random.Random) -
             f"Examine differences vs ratios between terms (1 mark)",
             f"Correctly classify as {ans} with {rule} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Examine differences vs ratios between terms (1 mark)",
+            f"Correctly classify as {ans} with {rule} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans}",
         "hints": [
             f"Test if the differences between consecutive terms are equal.",
             f"Test if the ratios $\\frac{{T_2}}{{T_1}}$ and $\\frac{{T_3}}{{T_2}}$ are equal.",
@@ -397,6 +433,10 @@ def arch_11_triangular_numbers_sequence_extension(rng: random.Random) -> Dict[st
             "Identify increasing difference (+2, +3, +4, +5, +6...) (1 mark)",
             f"Compute 5th and 6th terms: {ans_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Identify increasing difference (+2, +3, +4, +5, +6...) (1 mark)",
+            f"Compute 5th and 6th terms: {ans_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Find the differences between consecutive terms: 3 - 1 = 2, 6 - 3 = 3, 10 - 6 = 4.",
             "The difference increases by 1 each time (+2, +3, +4, +5, +6).",
@@ -433,6 +473,10 @@ def arch_12_square_numbers_sequence_extension(rng: random.Random) -> Dict[str, A
             f"Recognize relation to perfect squares n^2 {'+ ' + str(shift) if shift > 0 else '- 1' if shift < 0 else ''} (1 mark)",
             f"Calculate 6th and 7th terms: {ans_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Recognize relation to perfect squares n^2 {'+ ' + str(shift) if shift > 0 else '- 1' if shift < 0 else ''} (1 mark)",
+            f"Calculate 6th and 7th terms: {ans_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             "Compare each term to perfect squares: $1^2=1, 2^2=4, 3^2=9, 4^2=16, 5^2=25$.",
             f"Each term is $n^2 {'+ ' + str(shift) if shift > 0 else '- 1' if shift < 0 else ''}$.",
@@ -466,6 +510,10 @@ def arch_13_cubic_numbers_sequence_extension(rng: random.Random) -> Dict[str, An
             f"Identify cubic relationship T_n = n^3 {'+ 1' if shift == 1 else ''} (1 mark)",
             f"Calculate 5th term = 5^3 {'+ 1' if shift == 1 else ''} = {cubes[4]} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify cubic relationship T_n = n^3 {'+ 1' if shift == 1 else ''} (1 mark)",
+            f"Calculate 5th term = 5^3 {'+ 1' if shift == 1 else ''} = {cubes[4]} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(cubes[4])}",
         "hints": [
             "Evaluate $1^3 = 1, 2^3 = 8, 3^3 = 27, 4^3 = 64$.",
             f"Notice each term is $n^3 {'+ 1' if shift == 1 else ''}$.",
@@ -502,6 +550,10 @@ def arch_14_second_difference_quadratic_pattern_identification(rng: random.Rando
             f"Calculate first differences: {d1[0]}, {d1[1]}, {d1[2]} (1 mark)",
             f"Calculate constant second difference: {d2} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Calculate first differences: {d1[0]}, {d1[1]}, {d1[2]} (1 mark)",
+            f"Calculate constant second difference: {d2} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(d2)}",
         "hints": [
             f"Find the first differences by subtracting adjacent terms: ${terms[1]} - {terms[0]} = {d1[0]}$, ${terms[2]} - {terms[1]} = {d1[1]}$, etc.",
             f"Now subtract the first differences from each other: ${d1[1]} - {d1[0]} = {d2}$.",
@@ -541,6 +593,11 @@ def arch_15_fibonacci_type_additive_sequence(rng: random.Random) -> Dict[str, An
             f"Calculate 5th term = {terms[2]} + {terms[3]} = {next_2[0]} (1 mark)",
             f"Calculate 6th term = {terms[3]} + {next_2[0]} = {next_2[1]} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Apply rule T_n = T_{{n-1}} + T_{{n-2}} (1 mark)",
+            f"Calculate 5th term = {terms[2]} + {terms[3]} = {next_2[0]} (1 mark)",
+            f"Calculate 6th term = {terms[3]} + {next_2[0]} = {next_2[1]} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"Verify the rule: ${given[0]} + {given[1]} = {given[2]}$ and ${given[1]} + {given[2]} = {given[3]}$.",
             f"Add the 3rd and 4th terms to get the 5th term: ${given[2]} + {given[3]} = {next_2[0]}$.",
@@ -574,6 +631,10 @@ def arch_16_verbal_rule_to_numeric_sequence_generation(rng: random.Random) -> Di
             f"Substitute n = 1, 2, 3, 4 into T_n = {m}n + {c} (2 marks)",
             f"List correct terms: {ans_str} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Substitute n = 1, 2, 3, 4 into T_n = {m}n + {c} (2 marks)",
+            f"List correct terms: {ans_str} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{ans_str}",
         "hints": [
             f"For term 1 ($n=1$): ${m}(1) + {c} = {terms[0]}$.",
             f"For term 2 ($n=2$): ${m}(2) + {c} = {terms[1]}$.",
@@ -609,6 +670,10 @@ def arch_17_flow_diagram_input_to_output_calculation(rng: random.Random) -> Dict
             f"Multiply input: {target_in} * {mult} = {target_in * mult} (1 mark)",
             f"Add constant: {target_in * mult} + {add} = {target_out} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply input: {target_in} * {mult} = {target_in * mult} (1 mark)",
+            f"Add constant: {target_in * mult} + {add} = {target_out} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_out)}",
         "hints": [
             f"First follow the first box: multiply {target_in} by {mult}.",
             f"${target_in} \\times {mult} = {target_in * mult}$.",
@@ -642,6 +707,10 @@ def arch_18_flow_diagram_output_to_input_inverse_operation(rng: random.Random) -
             f"Apply inverse operations in reverse order: (y - {add}) / {mult} (1 mark)",
             f"Calculate x = ({target_out} - {add}) / {mult} = {target_in} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Apply inverse operations in reverse order: (y - {add}) / {mult} (1 mark)",
+            f"Calculate x = ({target_out} - {add}) / {mult} = {target_in} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_in)}",
         "hints": [
             f"Work backwards from output {target_out}.",
             f"The inverse of adding {add} is subtracting {add}: ${target_out} - {add} = {target_out - add}$.",
@@ -717,6 +786,11 @@ def arch_20_table_of_values_linear_constant_difference_rule(rng: random.Random) 
             f"Formulate rule T_n = {diff}n + {c} (1 mark)",
             f"Calculate k = {diff}(10) + {c} = {y_vals[4]} (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Find constant difference d = {diff} (1 mark)",
+            f"Formulate rule T_n = {diff}n + {c} (1 mark)",
+            f"Calculate k = {diff}(10) + {c} = {y_vals[4]} (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(y_vals[4])}",
         "hints": [
             f"Calculate the common difference: ${y_vals[1]} - {y_vals[0]} = {diff}$.",
             f"Rule: $T_n = {diff}n + ({y_vals[0]} - {diff}) = {diff}n + {c}$.",
@@ -749,10 +823,14 @@ def arch_21_general_term_formula_derivation_linear_simple(rng: random.Random) ->
             f"Identify common difference d = {m} (1 mark)",
             f"Formulate general rule T_n = {m}n (1 mark)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Identify common difference d = {m} (1 mark)",
+            f"Formulate general rule T_n = {m}n (1 mark)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{f"T_n = {m}n"}",
         "hints": [
             f"Find the constant difference: ${terms[1]} - {terms[0]} = {m}$.",
             f"Notice each term is simply {m} multiplied by its position $n$.",
-            f"$T_n = {m}n$.",
+            'Execute the full calculation or structured reasoning for general term formula derivation linear simple, checking units, signs, and Patterns conventions.',
         ],
         "misconception_tags": ["formula_notation_error"],
         "diagram_spec": None,
@@ -853,6 +931,10 @@ def arch_24_calculate_far_term_value_using_linear_rule_t20_t50(rng: random.Rando
             f"Determine T_n = {d}n + {c} (2 marks)",
             f"Substitute n = {far_n}: T_{{{far_n}}} = {d}({far_n}) + {c} = {target_val} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Determine T_n = {d}n + {c} (2 marks)",
+            f"Substitute n = {far_n}: T_{{{far_n}}} = {d}({far_n}) + {c} = {target_val} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(target_val)}",
         "hints": [
             f"Find the constant difference: $d = {d}$.",
             f"Formulate $T_n = {d}n + {c}$.",
@@ -888,6 +970,10 @@ def arch_25_calculate_position_n_given_term_value(rng: random.Random) -> Dict[st
             f"Write equation T_n = {d}n + {c} = {term_val} (1 mark)",
             f"Solve for n: {d}n = {term_val - c} => n = {n_pos} (2 marks)",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Write equation T_n = {d}n + {c} = {term_val} (1 mark)",
+            f"Solve for n: {d}n = {term_val - c} => n = {n_pos} (2 marks)",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(n_pos)}",
         "hints": [
             f"The general rule is $T_n = {d}n + {c}$.",
             f"Set up the linear equation: ${d}n + {c} = {term_val}$.",

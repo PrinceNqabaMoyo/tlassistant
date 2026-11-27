@@ -48,7 +48,7 @@ def generate_subskill_28(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Multiply the cash price by {_fmt(deposit_pct)}%.",
         f"Calculate {cash_price} × {deposit_pct/100:.2f}.",
-        f"Deposit = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="easy",
     )
@@ -89,8 +89,8 @@ def generate_subskill_29(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate the 10% deposit and subtract it from the cash price.",
-        f"Deposit = {_fmt_curr(deposit_amount)}. Balance = {cash_price} - {_fmt(deposit_amount)}.",
-        f"Balance = {ans_str}.",
+        f"Evaluate Deposit = {_fmt_curr(deposit_amount)}. Balance carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="easy",
     )
@@ -134,7 +134,7 @@ def generate_subskill_30(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Multiply the balance by {interest_rate}% and then by {years} years.",
         f"Calculate {balance} × {interest_rate/100} × {years}.",
-        f"Total interest = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -176,8 +176,8 @@ def generate_subskill_31(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate the interest for 2 years and add it to the balance of R 9 000.",
-        f"Interest = 9 000 × 0,15 × 2 = {_fmt_curr(interest)}. Total = 9 000 + {_fmt(interest)}.",
-        f"Total financed = {ans_str}.",
+        f"Evaluate Interest = 9 000 × 0,15 × 2 = {_fmt_curr(interest)}. Total carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -218,7 +218,7 @@ def generate_subskill_32(r: random.Random) -> Dict[str, Any]:
         explanation,
         f"Divide the total financed amount by {months} months.",
         f"Calculate {total_financed} ÷ {months}.",
-        f"Monthly instalment = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="easy",
     )
@@ -262,7 +262,7 @@ def generate_subskill_33(r: random.Random) -> Dict[str, Any]:
         explanation,
         "Add the base instalment, credit life insurance, and monthly admin fee.",
         f"Calculate 425 + 32,50 + 45.",
-        f"Total monthly amount = {ans_str}.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="easy",
     )
@@ -305,8 +305,8 @@ def generate_subskill_34(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         f"Multiply the monthly payment by {months}, then add the deposit.",
-        f"Instalments = 480 × 24 = {_fmt_curr(total_instalments)}. Grand total = 1 200 + {_fmt(total_instalments)}.",
-        f"Total cost = {ans_str}.",
+        f"Evaluate Instalments = 480 × 24 = {_fmt_curr(total_instalments)}. Grand total carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -350,8 +350,8 @@ def generate_subskill_35(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Calculate the total hire purchase cost and subtract the cash price.",
-        f"HP Total = 800 + (420 × 24) = {_fmt_curr(total_hp)}. Extra cost = {_fmt(total_hp)} - 7 999.",
-        f"Extra cost = {ans_str}.",
+        f"Evaluate HP Total = 800 + (420 × 24) = {_fmt_curr(total_hp)}. Extra cost carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="medium",
     )
@@ -392,8 +392,8 @@ def generate_subskill_36(r: random.Random) -> Dict[str, Any]:
         options,
         explanation,
         "Find the extra cost (R 3 200), divide by the cash price (R 8 000), and multiply by 100.",
-        f"(3 200 ÷ 8 000) × 100 = {_fmt(pct_extra)}%.",
-        f"Percentage extra = {ans_str}.",
+        f"Evaluate (3 200 ÷ 8 000) × 100 carefully and check the units.",
+        "Distinguish simple vs compound interest, verify compounding periods, and check rounding.",
         r,
         difficulty="hard",
     )

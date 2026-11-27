@@ -66,8 +66,8 @@ def generate_subskill_37(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Multiply the wall area by 2 for the two coats, then divide by the spread rate.",
-        tier_2=f"Total area = {wall_area} × 2 = {total_area_to_coat} m². Litres = {total_area_to_coat} ÷ {spread_rate}.",
-        tier_3=f"Paint needed = {correct_ans}.",
+        tier_2=f"Evaluate Total area = {wall_area} × 2 = {total_area_to_coat} m². Litres carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -149,8 +149,8 @@ def generate_subskill_38(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate the cost of different tin combinations that provide at least the required volume and pick the lowest price.",
-        tier_2=f"1×20ℓ + 1×5ℓ + {num_1l}×1ℓ = R {cost_with_1l:.2f}. Compare with other options.",
-        tier_3=f"Optimal choice: {correct_ans}.",
+        tier_2=f"Evaluate 1×20ℓ + 1×5ℓ + {num_1l}×1ℓ carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -207,8 +207,8 @@ def generate_subskill_39(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Find net area (l × w), multiply by 1,10 for 10% waste, divide by 1,44 m² per box, and round UP.",
-        tier_2=f"Net = {floor_l} × {floor_w} = {net_area} m². Gross = {gross_area} m². Boxes = {gross_area} ÷ 1,44 = {boxes}.",
-        tier_3=f"Result: {correct_ans}.",
+        tier_2=f"Evaluate Net = {floor_l} × {floor_w} = {net_area} m². Gross = {gross_area} m². Boxes = {gross_area} ÷ 1,44 carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -271,8 +271,8 @@ def generate_subskill_40(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Calculate cost of tiles, then adhesive (round up bags to nearest integer), then grout, and sum.",
-        tier_2=f"Tiles = R {cost_tiles:.2f}. Adhesive = {adhesive_bags} × R {adhesive_price} = R {cost_adhesive:.2f}. Grout = 2 × R {grout_price} = R {cost_grout:.2f}.",
-        tier_3=f"Total Cost = {correct_ans}.",
+        tier_2=f"Evaluate Tiles = R {cost_tiles:.2f}. Adhesive = {adhesive_bags} × R {adhesive_price} = R {cost_adhesive:.2f}. Grout = 2 × R {grout_price} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -325,8 +325,8 @@ def generate_subskill_41(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Convert mm thickness to metres by dividing by 1 000, multiply l × w × thickness, then multiply by price per m³.",
-        tier_2=f"Thickness = {thickness_m} m. Volume = {slab_l} × {slab_w} × {thickness_m} = {vol_m3} m³. Multiply by R {concrete_price_m3:.2f}.",
-        tier_3=f"Result: {correct_ans}.",
+        tier_2=f"Evaluate Thickness = {thickness_m} m. Volume = {slab_l} × {slab_w} × {thickness_m} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -389,8 +389,8 @@ def generate_subskill_42(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Area = l × w. Multiply by 50 for pavers, add 5% waste, round up to nearest 100, then multiply by paver price.",
-        tier_2=f"Area = {drive_area} m². Exact = {exact_pavers} pavers. With waste = {gross_pavers:.1f} -> {ordered_pavers} pavers.",
-        tier_3=f"Total = {correct_ans}.",
+        tier_2=f"Evaluate Area = {drive_area} m². Exact = {exact_pavers} pavers. With waste carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -449,8 +449,8 @@ def generate_subskill_43(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Never just divide volumes! Divide each carton dimension by the corresponding box dimension, then multiply the three integers.",
-        tier_2=f"Length fit = {c_l} ÷ {b_l} = {fit_l}. Width fit = {c_w} ÷ {b_w} = {fit_w}. Height fit = {c_h} ÷ {b_h} = {fit_h}.",
-        tier_3=f"Total = {fit_l} × {fit_w} × {fit_h} = {correct_ans}.",
+        tier_2=f"Evaluate Length fit = {c_l} ÷ {b_l} = {fit_l}. Width fit = {c_w} ÷ {b_w} = {fit_w}. Height fit = {c_h} ÷ {b_h} carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )
 
@@ -505,7 +505,7 @@ def generate_subskill_44(r: random.Random) -> Dict[str, Any]:
         options=options,
         explanation=explanation,
         tier_1="Use diameter to find grid size: (crate length ÷ diameter) × (crate width ÷ diameter) × (crate height ÷ can height).",
-        tier_2=f"Length = {cans_l}, Width = {cans_w}, Layers = {num_layers}.",
-        tier_3=f"Total = {cans_l} × {cans_w} × {num_layers} = {correct_ans}.",
+        tier_2=f"Evaluate Length = {cans_l}, Width = {cans_w}, Layers carefully and check the units.",
+        tier_3="Double-check your formula substitution, unit conversions, and rounding to two decimal places.",
         r=r,
     )

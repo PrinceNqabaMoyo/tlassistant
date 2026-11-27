@@ -155,3 +155,66 @@ def generate(
         questions.append(q)
 
     return questions
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['01_definition_of_electric_current_and_amperes', '03_conventional_current_versus_electron_flow', '04_requirements_for_a_complete_closed_circuit', '07_distinguishing_single_cell_from_multi_cell_battery', '08_chemical_energy_conversion_inside_cells', '10_definition_and_nature_of_electrical_resistance', '11_four_factors_affecting_wire_resistance_overview', '13_effect_of_wire_thickness_cross_section_on_resistance', '14_effect_of_wire_material_copper_versus_nichrome', '15_effect_of_temperature_on_metallic_resistance', '16_anatomy_and_operation_of_incandescent_bulb', '17_function_of_argon_gas_inside_light_bulb', '19_heating_effect_of_electric_current_joule_heating', '20_function_and_operation_of_an_electric_fuse', '22_circuit_breakers_versus_disposable_fuses', '23_definition_and_dangers_of_a_short_circuit', '26_magnetic_effect_of_an_electric_current_oersted', '27_shape_of_magnetic_field_around_straight_wire', '29_magnetic_field_pattern_of_a_solenoid_coil', '30_structure_and_definition_of_an_electromagnet', '31_role_of_soft_iron_core_in_electromagnet', '33_factors_affecting_electromagnet_strength_current', '34_comparing_permanent_magnets_and_electromagnets', '36_operation_of_an_electric_bell_or_buzzer', '37_operation_of_an_electromagnetic_relay_switch', '38_chemical_effect_of_electric_current_definition', '39_electrolysis_of_water_into_hydrogen_and_oxygen', '40_identifying_gases_produced_at_cathode_and_anode', '41_concept_and_purpose_of_electroplating', '42_anode_cathode_and_electrolyte_in_copper_plating', '44_industrial_electro_refining_of_blister_copper', '45_ammeter_series_connection_and_low_internal_resistance', '46_voltmeter_parallel_connection_and_high_internal_resistance', '47_misconception_electrons_are_consumed_in_circuit', '48_misconception_current_slows_down_after_passing_resistor', '49_misconception_battery_stores_actual_electrons', '50_energy_transfer_electrical_systems_comprehensive_diagnostic'])
+_AUTO1_DOMAIN = 'Natural Sciences'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_question = _auto2_wrap_pedagogy(generate_question)

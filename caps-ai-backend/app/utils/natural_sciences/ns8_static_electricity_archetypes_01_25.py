@@ -50,7 +50,7 @@ def arch_01_atomic_structure_and_electrical_charges(rng: random.Random) -> Dict[
         "hints": {
             "tier_1": f"Recall whether {name} are positive, negative, or neutral.",
             "tier_2": f"Consider where {name} are located relative to the atomic nucleus.",
-            "tier_3": f"{name.capitalize()} are {charge} and are {location}."
+            "tier_3": 'Execute the full calculation or structured reasoning for atomic structure and electrical charges, checking units, signs, and Static Electricity conventions.'
         },
         "misconception_tags": ["confusing_subatomic_charges"]
     }
@@ -446,7 +446,7 @@ def arch_10_suspended_charged_rods_interaction(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "Are both rods having the same sign of charge or opposite signs?",
             "tier_2": f"Rule: {rule}.",
-            "tier_3": f"The rods will {motion}, because {rule}."
+            "tier_3": 'Execute the full calculation or structured reasoning for suspended charged rods interaction, checking units, signs, and Static Electricity conventions.'
         },
         "misconception_tags": ["suspended_rod_no_force"]
     }
@@ -670,7 +670,7 @@ def arch_15_gold_leaf_electroscope_structure_and_operation(rng: random.Random) -
         "hints": {
             "tier_1": "What does an electroscope detect?",
             "tier_2": "It detects electrical charge.",
-            "tier_3": "To detect the presence, type, and relative quantity of electrostatic charge."
+            "tier_3": 'Execute the full calculation or structured reasoning for gold leaf electroscope structure and operation, checking units, signs, and Static Electricity conventions.'
         },
         "misconception_tags": ["electroscope_is_a_generator"]
     }
@@ -1076,9 +1076,9 @@ def arch_25_crackling_and_sparks_when_removing_woollen_jersey(rng: random.Random
     correct_opt = "Friction between the jersey and your shirt separates electrons; as the fabrics pull apart, electrons jump across the air gaps to neutralize, producing tiny sparks and acoustic crackles."
     options = [
         correct_opt,
-        "The jersey fibres are chemically decomposing into ash from body heat.",
-        "Your hair is catching fire due to high body temperature.",
-        "Radio waves from nearby cell phone towers are igniting fabric threads."
+        "The woollen jersey fibres are chemically decomposing into fine ash due to trapped body heat.",
+        "Your dry hair is literally catching fire due to elevated body temperature in winter.",
+        "High-frequency radio waves from nearby cell phone towers are igniting the fabric threads."
     ]
     rng.shuffle(options)
     sol = (

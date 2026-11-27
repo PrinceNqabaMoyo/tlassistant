@@ -160,3 +160,33 @@ def generate(
         questions.append(ARCHETYPE_BUILDERS[s](rng))
 
     return questions
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['04_equilateral_triangle_lines_of_symmetry', '06_scalene_triangle_lines_of_symmetry', '08_rhombus_lines_of_symmetry', '09_kite_lines_of_symmetry', '10_isosceles_trapezium_lines_of_symmetry', '11_regular_hexagon_lines_of_symmetry', '12_circle_lines_of_symmetry', '15_translation_concept_and_isometry', '22_preserved_properties_under_translation', '23_translation_svg_visual_grid', '25_common_error_translation_sign_trap', '26_reflection_definition_and_mirror_concept', '32_perpendicular_distance_property', '33_orientation_reversal_lateral_inversion', '35_reflection_svg_visual_grid', '36_double_reflection_across_parallel_lines', '37_rotation_definition_and_elements', '41_rotation_about_vertex', '42_direction_of_rotation_conventions', '43_preserved_properties_under_rotation', '45_scale_factor_definition_and_formula', '49_similar_vs_congruent_distinction', '50_transformation_geometry_comprehensive_autopsy'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

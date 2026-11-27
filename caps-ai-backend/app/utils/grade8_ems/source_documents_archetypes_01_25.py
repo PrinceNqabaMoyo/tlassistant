@@ -391,7 +391,7 @@ def _b01_no_source_doc_no_entry_rule(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think about what prevents fake expenses or theft from entering the journals.",
             "tier_2": "Recall the golden rule: 'No source document, no entry in the books.'",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["allows_unverified_journal_entries"],
         question_family_id="no_doc_no_entry",
@@ -423,7 +423,7 @@ def _b02_essential_fields_on_source_doc(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Ask: What facts does the bookkeeper need to write Date, Doc No, Details, and Amount in a journal?",
             "tier_2": "Every valid document carries Date, Number, Parties, Description, Amount, and Authorisation.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["omits_doc_number_or_date_audit_fields"],
         question_family_id="source_doc_fields",
@@ -457,7 +457,7 @@ def _b03_receipt_original_vs_duplicate(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Notice who made the payment and needs proof vs who needs a permanent book copy.",
             "tier_2": "Customer/Payer = Original Receipt; Business = Duplicate Receipt (for CRJ).",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["thinks_business_keeps_original_receipt"],
         question_family_id="receipt_original_duplicate",
@@ -506,7 +506,7 @@ def _b04_visual_receipt_plate_reading(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Look at 'DUPLICATE CASH RECEIPT' and 'For / Being' on the document.",
             "tier_2": "Duplicate receipts always go into CRJ, crediting the specific reason account.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["puts_duplicate_receipt_in_cpj"],
         question_family_id="visual_receipt_plate",
@@ -551,7 +551,7 @@ def _b05_visual_receipt_missing_calc(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Read the 'Being' line carefully to see the monthly rate and number of months.",
             "tier_2": f"Multiply {months} months by {fmt_r(monthly_rent)}.",
-            "tier_3": f"Total Received = {ans}.",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["enters_one_month_instead_of_total_receipt"],
         question_family_id="visual_receipt_calc",
@@ -586,7 +586,7 @@ def _b06_deposit_slip_original_vs_duplicate(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Just like a receipt, the teller needs the original authorisation while the depositor keeps stamped proof.",
             "tier_2": "Bank keeps Original; Business brings back the Stamped Duplicate Deposit Slip.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["thinks_depositor_keeps_original_deposit_slip"],
         question_family_id="deposit_slip_flow",
@@ -630,8 +630,8 @@ def _b07_visual_deposit_slip_total_calc(rng: random.Random) -> Dict[str, Any]:
         steps=steps,
         hints={
             "tier_1": "Add Notes Deposited and Coins Deposited together.",
-            "tier_2": f"{fmt_r(notes)} + {fmt_r(coins)}.",
-            "tier_3": f"Total Banked = {ans}.",
+            "tier_2": f"Compute {fmt_r(notes)} + {fmt_r(coins)} carefully and verify the Rand or unit value.",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["subtracts_coins_or_omits_coins_on_deposit_slip"],
         question_family_id="visual_deposit_slip",
@@ -666,7 +666,7 @@ def _b08_cash_register_roll_vs_till_slip(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Notice customers walk away with their individual Till Slips.",
             "tier_2": "The business reads its internal CRR (Cash Register Roll) at day-end for CRJ.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["confuses_customer_till_slip_with_crr"],
         question_family_id="crr_vs_till_slip",
@@ -711,7 +711,7 @@ def _b09_visual_crr_till_slip_audit(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Add all three cash service jobs listed on the internal audit tape.",
             "tier_2": f"{fmt_r(item1)} + {fmt_r(item2)} + {fmt_r(item3)}.",
-            "tier_3": f"Daily Total = {ans}.",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["misses_items_when_summing_crr"],
         question_family_id="visual_crr_calc",
@@ -753,7 +753,7 @@ def _b10_cheque_parties_drawer_drawee_payee(rng: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Remember: '-er' draws/writes it; '-ee' bank holds it or supplier is paid.",
             "tier_2": "Drawer = payer; Drawee = bank; Payee = recipient.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["swaps_drawer_drawee_and_payee"],
         question_family_id="cheque_parties",
@@ -788,7 +788,7 @@ def _b11_cheque_vs_counterfoil_retention(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "What paper stub stays attached inside the book when a cheque is torn out?",
             "tier_2": "The Cheque Counterfoil stays with the business for CPJ entries.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["confuses_cheque_counterfoil_with_receipt"],
         question_family_id="cheque_counterfoil_rule",
@@ -833,8 +833,8 @@ def _b12_visual_cheque_counterfoil_plate(rng: random.Random) -> Dict[str, Any]:
         steps=steps,
         hints={
             "tier_1": "Subtract the cheque payment from the Brought Forward balance.",
-            "tier_2": f"{fmt_r(bf)} - {fmt_r(paid)}.",
-            "tier_3": f"Balance Carried Forward = {ans}.",
+            "tier_2": f"Compute {fmt_r(bf)} - {fmt_r(paid)} carefully and verify the Rand or unit value.",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["adds_cheque_payment_to_brought_forward_balance"],
         question_family_id="visual_counterfoil_calc",
@@ -868,7 +868,7 @@ def _b13_crossed_cheque_security_rules(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Consider the difference between handing notes over a counter vs transferring into a named bank account.",
             "tier_2": "A crossed cheque must be deposited into a bank account, creating a traceable path.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["thinks_crossing_lines_void_a_cheque"],
         question_family_id="crossed_cheque",
@@ -901,11 +901,17 @@ def _b14_stale_post_dated_and_rd_cheques(rng: random.Random) -> Dict[str, Any]:
         ans = "Refer to Drawer (dishonoured cheque due to insufficient funds)"
         exp = f"'R/D' stands for Refer to Drawer — the payer's account lacked funds for the {fmt_r(amt)} cheque."
     opts = [
-        "A stale cheque",
-        "A post-dated cheque",
+        "A stale cheque (presented more than six months after issue date)",
+        "A post-dated cheque (bearing a future date for later deposit)",
         "Refer to Drawer (dishonoured cheque due to insufficient funds)",
-        "A bearer cash deposit",
+        "A bearer cash deposit (paid directly in cash at the teller)",
     ]
+    if case == "stale":
+        ans = opts[0]
+    elif case == "post_dated":
+        ans = opts[1]
+    else:
+        ans = opts[2]
     return _make_mcq(
         rng,
         subskill="14_stale_post_dated_and_rd_cheques",
@@ -917,7 +923,7 @@ def _b14_stale_post_dated_and_rd_cheques(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Match: >6 months = stale; future date = post-dated; bounced/insufficient funds = R/D.",
             "tier_2": f"Case involves {case.replace('_', '-')}.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["confuses_stale_and_post_dated_cheques"],
         question_family_id="special_cheque_terms",
@@ -951,7 +957,7 @@ def _b15_cash_invoice_definition_e_and_oe(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Expand each letter: E = Errors, & = and, O = Omissions, E = Excepted.",
             "tier_2": "It protects the issuer against honest clerical pricing/multiplication mistakes.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["misinterprets_e_and_oe_abbreviation"],
         question_family_id="cash_invoice_e_and_oe",
@@ -999,7 +1005,7 @@ def _b16_visual_cash_invoice_plate_calc(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Verify both line extensions (Qty x Unit Price) before summing.",
             "tier_2": f"Add {fmt_r(t1)} + {fmt_r(t2)}.",
-            "tier_3": f"Total Payable = {ans}.",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["forgets_quantity_multiplication_on_invoice"],
         question_family_id="visual_cash_invoice",
@@ -1018,9 +1024,9 @@ def _b17_eft_proof_of_payment_purpose(rng: random.Random) -> Dict[str, Any]:
     ans = "The printed or digital EFT Proof of Payment confirmation (showing Reference No., Date, Amount, and Beneficiary)"
     opts = [
         "The printed or digital EFT Proof of Payment confirmation (showing Reference No., Date, Amount, and Beneficiary)",
-        "A blank deposit slip without a bank stamp",
-        "The supplier's annual marketing brochure",
-        "A petty cash coin count sheet",
+        "An unvalidated blank cash deposit slip without any bank teller stamp or transaction reference",
+        "The supplier's annual promotional marketing brochure listing seasonal catalogue prices",
+        "An internal petty cash coin count sheet used only to reconcile small till change",
     ]
     exp = f"An EFT Proof of Payment confirmation verifies that {fmt_r(amt)} was electronically transferred to {sup}, serving as the CPJ source document alongside the Bank Statement."
     return _make_mcq(
@@ -1034,7 +1040,7 @@ def _b17_eft_proof_of_payment_purpose(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "What downloadable receipt does an online banking app generate immediately after transferring funds?",
             "tier_2": "The EFT Proof of Payment confirmation serves as the CPJ source document.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["treats_eft_as_needing_no_source_document"],
         question_family_id="eft_source_doc",
@@ -1081,7 +1087,7 @@ def _b18_visual_eft_confirmation_plate(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Check 'From Account' (payer) and 'Payment Reference' on the EFT slip.",
             "tier_2": f"Money left {s['business']}'s bank -> CPJ under {exp_acct}.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["omits_eft_from_cpj"],
         question_family_id="visual_eft_plate",
@@ -1116,7 +1122,7 @@ def _b19_bank_statement_purpose_items(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Ask whose books the Bank Statement is printed from: the business's or the bank's?",
             "tier_2": "Deposits into a bank are Liabilities to the bank (owed back to the customer), so the bank credits them.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["thinks_bank_statement_uses_business_dr_cr_orientation"],
         question_family_id="bank_statement_perspective",
@@ -1164,7 +1170,7 @@ def _b20_visual_bank_statement_extract(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Add Cr deposits to Opening Balance, and subtract Dr payments and bank charges.",
             "tier_2": f"{fmt_r(open_b)} + {fmt_r(dep)} - {fmt_r(eft_out)} - {fmt_r(chg)}.",
-            "tier_3": f"Closing Balance = {ans}.",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["forgets_to_deduct_bank_charges_on_statement"],
         question_family_id="visual_bank_statement",
@@ -1200,7 +1206,7 @@ def _b21_bank_charges_vs_interest_received(rng: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Charges take money OUT of the account; Interest puts money INTO the account.",
             "tier_2": "Outflows (Bank Charges) -> CPJ; Inflows (Interest Received) -> CRJ.",
-            "tier_3": ans,
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["ignores_bank_charges_or_puts_in_crj"],
         question_family_id="bank_stmt_adjustments",
@@ -1228,7 +1234,7 @@ def _b22_petty_cash_voucher_purpose(rng: random.Random) -> Dict[str, Any]:
         explanation=exp,
         hints={
             "tier_1": "Name the voucher tied specifically to small cash-box disbursements.",
-            "tier_2": "Minor cash box payments without formal external receipts use a Petty Cash Voucher.",
+            "tier_2": "Identify the internal authorisation slip used for small cash-box disbursements.",
             "tier_3": "A Petty Cash Voucher.",
         },
         misconception_tags=["omits_voucher_for_petty_cash_payments"],
@@ -1263,7 +1269,7 @@ def _b23_credit_note_vs_debit_note(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Think about the seller's document confirming a credit reduction for returned goods.",
             "tier_2": "Seller issues a Credit Note; buyer sends a Debit Note to request that allowance.",
-            "tier_3": "A Credit Note.",
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).",
         },
         misconception_tags=["confuses_credit_note_with_deposit_slip"],
         question_family_id="credit_note_concept",
@@ -1298,7 +1304,7 @@ def _b24_match_doc_to_holder_table(rng: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Remember the Deposit Slip exception: the BANK teller keeps the original and stamps the duplicate for the business!",
             "tier_2": "Receipts -> Customer gets original; Bank Deposit Slip -> Teller keeps original; Cheque -> Payee gets cheque, business keeps counterfoil.",
-            "tier_3": " | ".join(f"{d}: Orig={o}, Dup={du}" for d, o, du in pool),
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).".join(f"{d}: Orig={o}, Dup={du}" for d, o, du in pool),
         },
         misconception_tags=["mixes_original_and_duplicate_holders"],
         question_family_id="doc_holders_table",
@@ -1337,7 +1343,7 @@ def _b25_match_transaction_to_source_doc_table(rng: random.Random) -> Dict[str, 
         hints={
             "tier_1": "Cash inflows go to CRJ; EFT/bank charge outflows go to CPJ.",
             "tier_2": "Capital = Duplicate Receipt; Takings = CRR; EFT = EFT Proof; Bank Charges = Bank Statement.",
-            "tier_3": " | ".join(f"{sd} ({j})" for _, sd, j in rows_pool),
+            "tier_3": "Match each business transaction to its original source document (receipt, EFT proof, invoice, bank statement).".join(f"{sd} ({j})" for _, sd, j in rows_pool),
         },
         misconception_tags=["mismatches_source_doc_to_journal"],
         question_family_id="tx_doc_table",

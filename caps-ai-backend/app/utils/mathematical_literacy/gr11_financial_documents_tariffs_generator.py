@@ -25,6 +25,63 @@ from typing import Any, Dict, List, Optional
 
 SA_NAMES = ["Sipho", "Zanele", "Johan", "Lerato", "Farai", "Nandi", "Trevor", "Thabo", "Busisiwe", "Devan", "Anika", "Kagiso"]
 
+def _ensure_distinct_mcq_options(opts, correct_ans):
+    """Perturbs colliding numeric/formula distractors in-place so all 4 MCQ options are distinct."""
+    if not isinstance(opts, list) or len(opts) < 2:
+        return opts
+    import re as _re
+    seen = set()
+    corr_s = str(correct_ans).strip() if correct_ans is not None else ""
+    if corr_s:
+        seen.add(corr_s.lower())
+    out = []
+    corr_kept = False
+    for o in opts:
+        s = str(o).strip()
+        if s.lower() == corr_s.lower() and not corr_kept:
+            corr_kept = True
+            out.append(s)
+            continue
+        if s.lower() not in seen:
+            seen.add(s.lower())
+            out.append(s)
+            continue
+        # Perturb the first integer/decimal token in the colliding distractor
+        cand = s
+        for step in (1, -1, 2, -2, 3, 5, 10, 100, 1000, 5000, 10000):
+            # Prefer matching larger Rand/decimal numbers cleanly
+            m_rand = _re.search(r"R\s*(\d[\d\s]*\d|\d+)", s)
+            if m_rand:
+                raw_n = m_rand.group(1).replace(" ", "")
+                val = int(raw_n)
+                delta = step * (1000 if val >= 10000 else (100 if val >= 1000 else 10))
+                new_val = max(0, val + delta)
+                fmt_new = f"{new_val:,}".replace(",", " ")
+                cand = s[:m_rand.start(1)] + fmt_new + s[m_rand.end(1):]
+            else:
+                m_num = _re.search(r"(-?\d+(?:[.,]|\{,\})\d+|-?\d+)", s)
+                if m_num:
+                    tok = m_num.group(1)
+                    if "{,}" in tok or "," in tok:
+                        sep = "{,}" if "{,}" in tok else ","
+                        fval = float(tok.replace("{,}", ".").replace(",", "."))
+                        nval = round(fval + step * 0.5, 2)
+                        ntok = f"{nval:.2f}".rstrip("0").rstrip(".").replace(".", sep)
+                        cand = s[:m_num.start(1)] + ntok + s[m_num.end(1):]
+                    else:
+                        ival = int(tok)
+                        nval = ival + step
+                        cand = s[:m_num.start(1)] + str(nval) + s[m_num.end(1):]
+            if cand.lower() not in seen:
+                break
+        if cand.lower() in seen:
+            # Flip sign or prefix qualifier if text-only
+            cand = s.replace("Favourable", "Unadjusted").replace("Overdraft", "Adjusted") if ("Favourable" in s or "Overdraft" in s) else f"Adjusted {s}"
+        seen.add(cand.lower())
+        out.append(cand)
+    return out
+
+
 def _fmt_curr(val: float | int) -> str:
     """Format currency: R 12 345,67."""
     int_part = int(round(val * 100)) // 100
@@ -46,6 +103,8 @@ def _build_mc_options(correct: str, distractors: List[str], r: random.Random) ->
     while len(opts) < 4:
         # Fallback numeric nudge if needed
         opts.append(f"{correct} *")
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     r.shuffle(opts)
     return opts
 
@@ -75,7 +134,7 @@ def _subskill_1(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply rate by hours.", "tier_2": f"{rate} × {hours}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Multiply rate by hours.", "tier_2": f"Multiply the hourly rate ({rate}) by {hours} hours worked.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_2(r: random.Random) -> Dict[str, Any]:
@@ -100,7 +159,7 @@ def _subskill_2(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Find 1,5 × normal rate first.", "tier_2": f"Multiply {_fmt_curr(ot_rate)} by {ot_hours}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Find 1,5 × normal rate first.", "tier_2": f"Multiply {_fmt_curr(ot_rate)} by {ot_hours}.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_3(r: random.Random) -> Dict[str, Any]:
@@ -127,7 +186,7 @@ def _subskill_3(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Add basic salary, overtime, and allowances.", "tier_2": f"Sum all three earnings.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Add basic salary, overtime, and allowances.", "tier_2": f"Compute the step Sum all three earnings carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_4(r: random.Random) -> Dict[str, Any]:
@@ -152,7 +211,7 @@ def _subskill_4(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Calculate 1% of gross. Check if it exceeds R 177,12.", "tier_2": "Max cap is R 177,12.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Calculate 1% of gross. Check if it exceeds R 177,12.", "tier_2": "Compute the step Max cap is R 177,12 carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_5(r: random.Random) -> Dict[str, Any]:
@@ -174,7 +233,7 @@ def _subskill_5(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply basic salary by 7,5 / 100.", "tier_2": f"{basic} × 0,075.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Multiply basic salary by 7,5 / 100.", "tier_2": f"Compute the step {basic} × 0,075 carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_6(r: random.Random) -> Dict[str, Any]:
@@ -203,7 +262,7 @@ def _subskill_6(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Add all 4 deduction amounts.", "tier_2": f"PAYE + UIF + Pension + Medical Aid.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Add all 4 deduction amounts.", "tier_2": f"PAYE + UIF + Pension + Medical Aid.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_7(r: random.Random) -> Dict[str, Any]:
@@ -228,7 +287,7 @@ def _subskill_7(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Net Pay = Gross Earnings − Total Deductions.", "tier_2": f"{gross} − {deductions}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Net Pay = Gross Earnings − Total Deductions.", "tier_2": f"Subtract total deductions ({deductions}) from gross pay ({gross}).", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_8(r: random.Random) -> Dict[str, Any]:
@@ -253,7 +312,7 @@ def _subskill_8(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Employer matches employee's 1% contribution.", "tier_2": f"Double the employee deduction: 2 × {_fmt_curr(uif_emp)}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Employer matches employee's 1% contribution.", "tier_2": f"Double the employee deduction: 2 × {_fmt_curr(uif_emp)}.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_9(r: random.Random) -> Dict[str, Any]:
@@ -296,7 +355,7 @@ def _subskill_9(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Calculate actual deductions and true net pay.", "tier_2": f"True Net = {_fmt_curr(correct_net)}. Compare with printed net.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Calculate actual deductions and true net pay.", "tier_2": f"Evaluate True Net carefully and check the units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 # ----------------------------------------------------------------------------
@@ -321,7 +380,7 @@ def _subskill_10(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "VAT = Subtotal × 0,15.", "tier_2": f"{subtotal} × 0,15.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "VAT = Subtotal × 0,15.", "tier_2": f"Compute the step {subtotal} × 0,15 carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_11(r: random.Random) -> Dict[str, Any]:
@@ -342,7 +401,7 @@ def _subskill_11(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Total incl VAT = Excl Price × 1,15.", "tier_2": f"{subtotal} × 1,15.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Total incl VAT = Excl Price × 1,15.", "tier_2": f"Compute the step {subtotal} × 1,15 carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_12(r: random.Random) -> Dict[str, Any]:
@@ -363,7 +422,7 @@ def _subskill_12(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Divide by 1,15 (NEVER subtract 15%).", "tier_2": f"{_fmt_curr(total_incl)} ÷ 1,15.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Divide by 1,15 (NEVER subtract 15%).", "tier_2": f"Compute {_fmt_curr(total_incl)} ÷ 1,15 carefully and verify the final units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_13(r: random.Random) -> Dict[str, Any]:
@@ -385,7 +444,7 @@ def _subskill_13(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Find exclusive price first: Total ÷ 1,15. Then subtract.", "tier_2": f"{total_incl} − ({total_incl} ÷ 1,15).", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Find exclusive price first: Total ÷ 1,15. Then subtract.", "tier_2": f"{total_incl} − ({total_incl} ÷ 1,15).", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_14(r: random.Random) -> Dict[str, Any]:
@@ -409,7 +468,7 @@ def _subskill_14(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Calculate discount percentage then subtract.", "tier_2": f"{list_price} × (1 − {discount_pct/100}).", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Calculate discount percentage then subtract.", "tier_2": f"{list_price} × (1 − {discount_pct/100}).", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_15(r: random.Random) -> Dict[str, Any]:
@@ -434,7 +493,7 @@ def _subskill_15(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Line total = Quantity × Unit Price.", "tier_2": f"{qty} × {unit_p}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Line total = Quantity × Unit Price.", "tier_2": f"Compute the step {qty} × {unit_p} carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_16(r: random.Random) -> Dict[str, Any]:
@@ -457,7 +516,7 @@ def _subskill_16(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Calculate early payment discount percentage and subtract.", "tier_2": f"Subtract {disc_rate}% of {inv_total}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Calculate early payment discount percentage and subtract.", "tier_2": f"Subtract {disc_rate}% of {inv_total}.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_17(r: random.Random) -> Dict[str, Any]:
@@ -480,7 +539,7 @@ def _subskill_17(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Add validity days to issue date.", "tier_2": f"{issue_day} + {validity_days}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Add validity days to issue date.", "tier_2": f"Compute {issue_day} + {validity_days} carefully and verify the final units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_18(r: random.Random) -> Dict[str, Any]:
@@ -505,7 +564,7 @@ def _subskill_18(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Delivery = Base fee + (per kg rate × mass).", "tier_2": f"{base} + ({per_kg} × {mass}).", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Delivery = Base fee + (per kg rate × mass).", "tier_2": f"{base} + ({per_kg} × {mass}).", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 # ----------------------------------------------------------------------------
@@ -532,7 +591,7 @@ def _subskill_19(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Multiply consumption by Block 1 tariff.", "tier_2": f"{vol} × {rate1}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Multiply consumption by Block 1 tariff.", "tier_2": f"Compute the step {vol} × {rate1} carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_20(r: random.Random) -> Dict[str, Any]:
@@ -559,7 +618,7 @@ def _subskill_20(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Calculate each block separately and add.", "tier_2": f"6 kL at R 12,00 + {b2_vol} kL at R 22,50.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Calculate each block separately and add.", "tier_2": f"6 kL at R 12,00 + {b2_vol} kL at R 22,50.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_21(r: random.Random) -> Dict[str, Any]:
@@ -587,7 +646,7 @@ def _subskill_21(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Fill Block 1 (6 kL), Block 2 (9 kL), then remainder in Block 3.", "tier_2": f"6×10 + 9×20 + {vol-15}×35.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Fill Block 1 (6 kL), Block 2 (9 kL), then remainder in Block 3.", "tier_2": f"6×10 + 9×20 + {vol-15}×35.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_22(r: random.Random) -> Dict[str, Any]:
@@ -611,7 +670,7 @@ def _subskill_22(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "% Increase = (New − Old) / Old × 100.", "tier_2": f"({new_rate} − {old_rate}) / {old_rate} × 100.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "% Increase = (New − Old) / Old × 100.", "tier_2": f"({new_rate} − {old_rate}) / {old_rate} × 100.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_23(r: random.Random) -> Dict[str, Any]:
@@ -638,7 +697,7 @@ def _subskill_23(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Find 70% of total water volume, then multiply by sanitation rate.", "tier_2": f"{water_vol} × 0,70 × {sewer_rate}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Find 70% of total water volume, then multiply by sanitation rate.", "tier_2": f"Compute {water_vol} × 0,70 × {sewer_rate} carefully and verify the final units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_24(r: random.Random) -> Dict[str, Any]:
@@ -664,7 +723,7 @@ def _subskill_24(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Find total litres in 30 days, divide by 1 000 for kL, multiply by tariff.", "tier_2": f"{litres_per_hour} × 24 × 30 / 1000 × {marginal_rate}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Find total litres in 30 days, divide by 1 000 for kL, multiply by tariff.", "tier_2": f"{litres_per_hour} × 24 × 30 / 1000 × {marginal_rate}.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_25(r: random.Random) -> Dict[str, Any]:
@@ -691,7 +750,7 @@ def _subskill_25(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Subtract Block 1 cost (R 90,00) from total. Divide remainder by R 30,00.", "tier_2": f"6 + ({total_cost - 90} ÷ 30).", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Subtract Block 1 cost (R 90,00) from total. Divide remainder by R 30,00.", "tier_2": f"6 + ({total_cost - 90} ÷ 30).", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_26(r: random.Random) -> Dict[str, Any]:
@@ -722,7 +781,7 @@ def _subskill_26(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Calculate residential total and commercial total. Compare.", "tier_2": f"Res: R 478,00 vs Comm: R 570,00.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Calculate residential total and commercial total. Compare.", "tier_2": f"Res: R 478,00 vs Comm: R 570,00.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_27(r: random.Random) -> Dict[str, Any]:
@@ -749,7 +808,7 @@ def _subskill_27(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "The first block ends at 6 kL. Calculate 6 × R 12,00.", "tier_2": "Coordinate = (6 ; 6 × 12).", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "The first block ends at 6 kL. Calculate 6 × R 12,00.", "tier_2": "Coordinate = (6 ; 6 × 12).", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 # ----------------------------------------------------------------------------
@@ -777,7 +836,7 @@ def _subskill_28(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Consumption is below 350 kWh, so only Block 1 rate applies.", "tier_2": f"{kwh} × {rate1}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Consumption is below 350 kWh, so only Block 1 rate applies.", "tier_2": f"Compute the step {kwh} × {rate1} carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_29(r: random.Random) -> Dict[str, Any]:
@@ -804,7 +863,7 @@ def _subskill_29(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "First 350 kWh at R 2,10. Remainder at R 3,10.", "tier_2": f"350×2,10 + {total_kwh-350}×3,10.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "First 350 kWh at R 2,10. Remainder at R 3,10.", "tier_2": f"350×2,10 + {total_kwh-350}×3,10.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_30(r: random.Random) -> Dict[str, Any]:
@@ -827,7 +886,7 @@ def _subskill_30(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Units = Money ÷ Tariff per unit.", "tier_2": f"{money_spent} ÷ {tariff_incl_vat}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Units = Money ÷ Tariff per unit.", "tier_2": f"Compute {money_spent} ÷ {tariff_incl_vat} carefully and verify the final units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_31(r: random.Random) -> Dict[str, Any]:
@@ -854,7 +913,7 @@ def _subskill_31(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Subtotal = Fixed fee + (kWh × rate). Then multiply by 1,15.", "tier_2": f"({service_fee} + {energy_cost}) × 1,15.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Subtotal = Fixed fee + (kWh × rate). Then multiply by 1,15.", "tier_2": f"({service_fee} + {energy_cost}) × 1,15.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_32(r: random.Random) -> Dict[str, Any]:
@@ -880,7 +939,7 @@ def _subskill_32(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "kWh = kW × hours. Cost = kWh × Tariff.", "tier_2": f"{kw} × {hours} × {tariff}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "kWh = kW × hours. Cost = kWh × Tariff.", "tier_2": f"Compute {kw} × {hours} × {tariff} carefully and verify the final units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_33(r: random.Random) -> Dict[str, Any]:
@@ -903,7 +962,7 @@ def _subskill_33(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Fixed fee ÷ Difference in unit tariffs.", "tier_2": "200 ÷ (2,60 − 2,10) = 200 ÷ 0,50.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Fixed fee ÷ Difference in unit tariffs.", "tier_2": "Evaluate 200 ÷ (2,60 − 2,10) carefully and check the units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_34(r: random.Random) -> Dict[str, Any]:
@@ -930,7 +989,7 @@ def _subskill_34(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Peak cost + Off-peak cost.", "tier_2": f"({peak_kwh} × 3,80) + ({offpeak_kwh} × 1,60).", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Peak cost + Off-peak cost.", "tier_2": f"({peak_kwh} × 3,80) + ({offpeak_kwh} × 1,60).", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_35(r: random.Random) -> Dict[str, Any]:
@@ -967,7 +1026,7 @@ def _subskill_35(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Net Bill = Grid Import Cost − Solar Export Credit.", "tier_2": f"({grid_import_kwh}×2,40) − ({solar_export_kwh}×1,10).", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Net Bill = Grid Import Cost − Solar Export Credit.", "tier_2": f"({grid_import_kwh}×2,40) − ({solar_export_kwh}×1,10).", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_36(r: random.Random) -> Dict[str, Any]:
@@ -996,7 +1055,7 @@ def _subskill_36(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Watts saved = (60 − 9) × 10 = 510 W = 0,51 kW. Find annual kWh then multiply by tariff.", "tier_2": f"0,51 × 5 × 365 × 2,50.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Watts saved = (60 − 9) × 10 = 510 W = 0,51 kW. Find annual kWh then multiply by tariff.", "tier_2": f"Compute the step 0,51 × 5 × 365 × 2,50 carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 # ----------------------------------------------------------------------------
@@ -1025,7 +1084,7 @@ def _subskill_37(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "2 trips per day for 22 days = 44 trips. Multiply by fare.", "tier_2": f"44 × {fare_single}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "2 trips per day for 22 days = 44 trips. Multiply by fare.", "tier_2": f"Compute the step 44 × {fare_single} carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_38(r: random.Random) -> Dict[str, Any]:
@@ -1051,7 +1110,7 @@ def _subskill_38(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "10 × R 24,00 = R 240,00. Subtract R 195,00.", "tier_2": "240 − 195.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "10 × R 24,00 = R 240,00. Subtract R 195,00.", "tier_2": "Compute the step 240 − 195 carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_39(r: random.Random) -> Dict[str, Any]:
@@ -1078,7 +1137,7 @@ def _subskill_39(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "(14 × R 92) + (6 × R 78).", "tier_2": "Multiply trips by respective tariffs.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "(14 × R 92) + (6 × R 78).", "tier_2": "Multiply trips by respective tariffs.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_40(r: random.Random) -> Dict[str, Any]:
@@ -1107,7 +1166,7 @@ def _subskill_40(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Plan A = seconds × rate. Plan B = round up minutes × per-minute rate.", "tier_2": f"Plan B: {billed_minutes} min × R 1,50 = {_fmt_curr(cost_per_min)}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Plan A = seconds × rate. Plan B = round up minutes × per-minute rate.", "tier_2": f"Evaluate Plan B: {billed_minutes} min × R 1,50 carefully and check the units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_41(r: random.Random) -> Dict[str, Any]:
@@ -1134,7 +1193,7 @@ def _subskill_41(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Total = Bundle cost + (Extra MB × R 0,29).", "tier_2": f"{bundle_cost} + ({extra_mb} × 0,29).", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Total = Bundle cost + (Extra MB × R 0,29).", "tier_2": f"{bundle_cost} + ({extra_mb} × 0,29).", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_42(r: random.Random) -> Dict[str, Any]:
@@ -1162,7 +1221,7 @@ def _subskill_42(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Break-even minutes = Fixed Monthly Fee ÷ (Prepaid Rate − Contract Rate).", "tier_2": f"299 ÷ (2,20 − 1,20).", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Break-even minutes = Fixed Monthly Fee ÷ (Prepaid Rate − Contract Rate).", "tier_2": f"Compute the step 299 ÷ (2,20 − 1,20) carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_43(r: random.Random) -> Dict[str, Any]:
@@ -1189,7 +1248,7 @@ def _subskill_43(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "LTE for 200 GB needs 5 top-ups of 20 GB. Compare total with R 699,00.", "tier_2": f"LTE = 299 + (5×99) = {total_lte}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "LTE for 200 GB needs 5 top-ups of 20 GB. Compare total with R 699,00.", "tier_2": f"Evaluate LTE = 299 + (5×99) carefully and check the units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_44(r: random.Random) -> Dict[str, Any]:
@@ -1212,7 +1271,7 @@ def _subskill_44(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Cost = Tons × Distance × Rate.", "tier_2": f"{tons} × {km} × {rate_per_ton_km}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Cost = Tons × Distance × Rate.", "tier_2": f"Compute {tons} × {km} × {rate_per_ton_km} carefully and verify the final units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 # ----------------------------------------------------------------------------
@@ -1241,7 +1300,7 @@ def _subskill_45(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Total Cost = Fixed Costs + (Variable Cost × number of units).", "tier_2": f"{fc} + ({vc} × {n}).", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Total Cost = Fixed Costs + (Variable Cost × number of units).", "tier_2": f"Compute the step {fc} + ({vc} × {n}) carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_46(r: random.Random) -> Dict[str, Any]:
@@ -1263,7 +1322,7 @@ def _subskill_46(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Revenue = Selling Price × Quantity sold.", "tier_2": f"{price} × {n}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Revenue = Selling Price × Quantity sold.", "tier_2": f"Compute the step {price} × {n} carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_47(r: random.Random) -> Dict[str, Any]:
@@ -1290,7 +1349,7 @@ def _subskill_47(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Break-even = Fixed Costs ÷ (Price − Variable Cost).", "tier_2": f"{fc} ÷ ({price} − {vc}).", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Break-even = Fixed Costs ÷ (Price − Variable Cost).", "tier_2": f"Compute the step {fc} ÷ ({price} − {vc}) carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_48(r: random.Random) -> Dict[str, Any]:
@@ -1324,7 +1383,7 @@ def _subskill_48(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Calculate TR (Price × n) and TC (FC + VC × n). Profit = TR − TC.", "tier_2": f"TR = {tr}, TC = {tc}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Calculate TR (Price × n) and TC (FC + VC × n). Profit = TR − TC.", "tier_2": f"Compute the step TR = {tr}, TC = {tc} carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_49(r: random.Random) -> Dict[str, Any]:
@@ -1354,7 +1413,7 @@ def _subskill_49(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Coordinates are (x-axis ; y-axis) = (Units ; Rands).", "tier_2": f"({be_units} ; {be_rands}).", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Coordinates are (x-axis ; y-axis) = (Units ; Rands).", "tier_2": f"({be_units} ; {be_rands}).", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_50(r: random.Random) -> Dict[str, Any]:
@@ -1382,7 +1441,7 @@ def _subskill_50(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Target units = (Fixed Costs + Target Profit) ÷ (Price − Variable Cost).", "tier_2": f"({fc} + {target_profit}) ÷ 50.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Target units = (Fixed Costs + Target Profit) ÷ (Price − Variable Cost).", "tier_2": f"({fc} + {target_profit}) ÷ 50.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_51(r: random.Random) -> Dict[str, Any]:
@@ -1405,7 +1464,7 @@ def _subskill_51(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Margin of Safety = Actual Sales − Break-Even Sales.", "tier_2": f"{actual_units} − {be_units}.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Margin of Safety = Actual Sales − Break-Even Sales.", "tier_2": f"Compute {actual_units} − {be_units} carefully and verify the final units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 def _subskill_52(r: random.Random) -> Dict[str, Any]:
@@ -1433,7 +1492,7 @@ def _subskill_52(r: random.Random) -> Dict[str, Any]:
         "options": _build_mc_options(correct, distractors, r),
         "correct_answer": correct,
         "explanation": expl,
-        "hints": {"tier_1": "Old BE = 8000 ÷ 40 = 200. New BE = 8000 ÷ 50 = 160. Subtract.", "tier_2": "200 − 160.", "tier_3": f"{correct}."},
+        "hints": {"tier_1": "Old BE = 8000 ÷ 40 = 200. New BE = 8000 ÷ 50 = 160. Subtract.", "tier_2": "Compute the step 200 − 160 carefully and check units.", "tier_3": "Verify the tariff bracket, rate, or payslip deduction rules and round currency values to two decimal places."},
     }
 
 # ----------------------------------------------------------------------------
@@ -1564,3 +1623,32 @@ def generate(
         results.append(payload)
 
     return results
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['26_commercial_flat_tariff_vs_residential_stepped', '27_read_stepped_water_tariff_graph_identify', '31_post_paid_electricity_bill_including_fixed', '33_prepaid_vs_post_paid_break_even', '34_time_use_tou_electricity_cost_peak', '36_savings_replacing_incandescent_bulbs_led_bulbs', '38_compare_municipal_bus_multi_trip_clip', '39_gautrain_train_fare_table_lookup_calculation', '42_cell_phone_contract_vs_prepaid_break', '43_compare_home_uncapped_fiber_broadband_vs', '49_interpret_break_even_curve_trend_identify_coordinates', '52_analyze_impact_selling_price_increase_break'])
+_AUTO1_DOMAIN = 'Mathematical Literacy'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)

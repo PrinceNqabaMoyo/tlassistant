@@ -53,7 +53,7 @@ def _gen_meas_mass_scale_instrument_selection(r: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Consider the weight range: grams, kilograms, or tonnes.",
             "tier_2": f"Which instrument has the right precision and design for {task}?",
-            "tier_3": f"Correct instrument: {correct_scale}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         options=opts,
         r=r
@@ -97,8 +97,8 @@ def _gen_meas_mass_analog_kitchen_dial_subdivisions(r: random.Random) -> Dict[st
         rubric=["1 Mark: Method – 1000 ÷ ticks and pointer reading", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Each tick represents 1 000 g ÷ {ticks_per_kg} = {g_per_tick} g.",
-            "tier_2": f"{tick_count} ticks = {tick_count} × {g_per_tick} g = {extra_g} g = {_fmt(round(extra_g/1000.0, 2))} kg.",
-            "tier_3": f"Total mass = {major_kg} + {_fmt(round(extra_g/1000.0, 2))} = {_fmt(total_kg)} kg."
+            "tier_2": f"Evaluate {tick_count} ticks = {tick_count} × {g_per_tick} g = {extra_g} g carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -149,7 +149,7 @@ def _gen_meas_mass_gross_tare_net_calculation(r: random.Random) -> Dict[str, Any
         hints={
             "tier_1": "Net Mass = Gross Mass - Tare Mass.",
             "tier_2": f"Subtract {_fmt(tare_kg)} kg (tare) from {_fmt(gross_kg)} kg (gross).",
-            "tier_3": f"{_fmt(gross_kg)} - {_fmt(tare_kg)} = {_fmt(net_kg)} kg."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -200,7 +200,7 @@ def _gen_meas_mass_bathroom_scale_tracking(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Highest is {_fmt(week1)} kg, lowest is {_fmt(week4)} kg.",
             "tier_2": f"Subtract {_fmt(week4)} from {_fmt(week1)}.",
-            "tier_3": f"{_fmt(week1)} - {_fmt(week4)} = {_fmt(loss)} kg lost."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -240,7 +240,7 @@ def _gen_meas_mass_schoolbag_health_ratio(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Safe bag limit = 10% of {body_mass} kg = {_fmt(safe_bag_limit)} kg.",
             "tier_2": f"Subtract {_fmt(safe_bag_limit)} kg from {_fmt(bag_mass)} kg.",
-            "tier_3": f"{_fmt(bag_mass)} - {_fmt(safe_bag_limit)} = {_fmt(excess)} kg excess."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -277,7 +277,7 @@ def _gen_meas_mass_loose_produce_cost_per_kg(r: random.Random) -> Dict[str, Any]
         hints={
             "tier_1": "Cost = Mass (in kg) × Price per kg.",
             "tier_2": f"Multiply {_fmt(mass_kg)} by {_fmt_curr(price_per_kg)}.",
-            "tier_3": f"{_fmt(mass_kg)} × {_fmt_curr(price_per_kg)} = {ans_str}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -317,8 +317,8 @@ def _gen_meas_mass_fertilizer_field_bulk_cost(r: random.Random) -> Dict[str, Any
         rubric=["1 Mark: Method – bags × kg and bags × price", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Total kg = {bags_count} bags × {kg_per_bag} kg.",
-            "tier_2": f"Total cost = {bags_count} bags × {_fmt_curr(price_per_bag)}.",
-            "tier_3": f"Result: {ans_str}."
+            "tier_2": f"Evaluate Total cost carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -359,8 +359,8 @@ def _gen_meas_mass_building_sand_tonnes_bags(r: random.Random) -> Dict[str, Any]
         rubric=["1 Mark: Method – tonnes to kg, divide by 50, multiply price", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"1 tonne = 1 000 kg. {_fmt(tonnes)} tonnes = {_fmt(kg_needed)} kg.",
-            "tier_2": f"Bags = {_fmt(kg_needed)} ÷ {bag_size} = {bags_needed} bags.",
-            "tier_3": f"Total cost = {bags_needed} × {_fmt_curr(price_per_bag)} = {_fmt_curr(total_cost)}."
+            "tier_2": f"Evaluate Bags = {_fmt(kg_needed)} ÷ {bag_size} carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -399,7 +399,7 @@ def _gen_meas_mass_butchery_meat_portioning(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Convert grams to kg: {mass_g} g ÷ 1 000 = {_fmt(mass_kg)} kg.",
             "tier_2": f"Multiply mass in kg by price per kg: {_fmt(mass_kg)} × {_fmt_curr(price_per_kg)}.",
-            "tier_3": f"Cost = {_fmt_curr(cost)}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -451,7 +451,7 @@ def _gen_meas_mass_postage_courier_tier_pricing(r: random.Random) -> Dict[str, A
         hints={
             "tier_1": f"Locate which bracket {parcel_g} g falls into.",
             "tier_2": f"{parcel_g} g is between {correct_tier[0]} g and {correct_tier[1]} g.",
-            "tier_3": f"Tariff: {tier_label} = {_fmt_curr(price)}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -495,8 +495,8 @@ def _gen_meas_mass_unit_price_best_value(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – unit rates calculation and comparison", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": "Divide total price by kg for each option to find price per 1 kg.",
-            "tier_2": f"Option A: {_fmt_curr(small_price)} ÷ 2,5 = {_fmt_curr(small_unit)}/kg. Option B: {_fmt_curr(large_price)} ÷ 10 = {_fmt_curr(large_unit)}/kg.",
-            "tier_3": f"{cheaper} is cheaper by {_fmt_curr(diff)} per kg."
+            "tier_2": f"Evaluate Evaluate Option A: {_fmt_curr(small_price)} ÷ 2,5 carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -537,7 +537,7 @@ def _gen_meas_mass_baby_clinic_growth_chart(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Total gain = {_fmt(current_kg)} kg - {_fmt(birth_kg)} kg = {_fmt(round(current_kg-birth_kg, 2))} kg = {total_gain_g} g.",
             "tier_2": f"Divide total gain by {weeks} weeks.",
-            "tier_3": f"{total_gain_g} g ÷ {weeks} = {gain_g_per_week} g/week."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -573,7 +573,7 @@ def _gen_meas_mass_animal_veterinary_dosage(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Divide body mass ({mass_kg} kg) by 5 kg.",
             "tier_2": f"Multiply the result ({mass_kg // 5}) by {dose_per_5kg} ml.",
-            "tier_3": f"{mass_kg // 5} × {dose_per_5kg} ml = {total_dose_ml} ml."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )

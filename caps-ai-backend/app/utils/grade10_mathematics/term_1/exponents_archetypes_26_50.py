@@ -203,7 +203,7 @@ def _build_30_evaluate_numeric_power_negative_rational_exponent(r: random.Random
 
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Evaluate: }} {prompt}",
+        prompt_latex=f"\\text{{Evaluate the exponential expression: }} {prompt}",
         answer_expr=ans_frac,
         answer_mode="expression",
         answer_latex=ans_latex,
@@ -237,7 +237,7 @@ def _build_31_simplify_algebraic_expression_rational_exponents(r: random.Random,
 
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\left(x^{{\\frac{{1}}{{2}}}} y^{{\\frac{{2}}{{3}}}}\\right)^{{{outer}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\left(x^{{\\frac{{1}}{{2}}}} y^{{\\frac{{2}}{{3}}}}\\right)^{{{outer}}}",
         answer_expr=ans,
         answer_mode="expression",
         marks=2,
@@ -275,7 +275,7 @@ def _build_32_multiply_powers_with_fractional_exponents(r: random.Random, diffic
 
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} x^{{{f1_l}}} \\cdot x^{{{f2_l}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} x^{{{f1_l}}} \\cdot x^{{{f2_l}}}",
         answer_expr=ans,
         answer_mode="expression",
         answer_latex=ans_latex,
@@ -311,7 +311,7 @@ def _build_33_quotient_powers_with_fractional_exponents(r: random.Random, diffic
 
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\dfrac{{x^{{{f1_l}}}}}{{x^{{{f2_l}}}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\dfrac{{x^{{{f1_l}}}}}{{x^{{{f2_l}}}}}",
         answer_expr=ans,
         answer_mode="expression",
         answer_latex=ans_latex,
@@ -346,7 +346,7 @@ def _build_34_power_of_power_fractional_exponents(r: random.Random, difficulty: 
 
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Simplify: }} \\left(x^{{{f1_l}}}\\right)^{{{f2_l}}}",
+        prompt_latex=f"\\text{{Simplify the expression completely: }} \\left(x^{{{f1_l}}}\\right)^{{{f2_l}}}",
         answer_expr=ans,
         answer_mode="expression",
         answer_latex=ans_latex,
@@ -417,7 +417,7 @@ def _build_36_exponential_equation_simple_integer_power(r: random.Random, diffic
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: {b}^x = {rhs}",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} {b}^x = {rhs}",
         answer_expr=sp.Integer(p),
         answer_mode="value",
         answer_latex=str(p),
@@ -468,7 +468,7 @@ def _build_37_exponential_equation_linear_exponent(r: random.Random, difficulty:
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: {b}^{{{a_lin}x {'+' if c_lin >= 0 else ''} {c_lin}}} = {rhs}",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} {b}^{{{a_lin}x {'+' if c_lin >= 0 else ''} {c_lin}}} = {rhs}",
         answer_expr=sp.Integer(x_val),
         answer_mode="value",
         answer_latex=str(x_val),
@@ -512,7 +512,7 @@ def _build_38_exponential_equation_negative_result(r: random.Random, difficulty:
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: {b}^x = \\dfrac{{1}}{{{rhs_den}}}",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} {b}^x = \\dfrac{{1}}{{{rhs_den}}}",
         answer_expr=sp.Integer(ans_val),
         answer_mode="value",
         answer_latex=str(ans_val),
@@ -560,7 +560,7 @@ def _build_39_exponential_equation_composite_base_both_sides(r: random.Random, d
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: 4^{{x {'+' if k >= 0 else ''} {k}}} = 8",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} 4^{{x {'+' if k >= 0 else ''} {k}}} = 8",
         answer_expr=ans_val,
         answer_mode="expression",
         answer_latex=ans_latex,
@@ -609,7 +609,7 @@ def _build_40_exponential_equation_composite_powers(r: random.Random, difficulty
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: 9^{{x + {a_shift}}} = 27^{{x - {b_shift}}}",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} 9^{{x + {a_shift}}} = 27^{{x - {b_shift}}}",
         answer_expr=sp.Integer(ans_val),
         answer_mode="value",
         answer_latex=str(ans_val),
@@ -641,7 +641,7 @@ def _build_41_exponential_equation_fractional_base(r: random.Random, difficulty:
 
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: \\left(\\dfrac{{1}}{{{b}}}\\right)^x = {rhs}",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} \\left(\\dfrac{{1}}{{{b}}}\\right)^x = {rhs}",
         answer_expr=sp.Integer(ans_val),
         answer_mode="value",
         answer_latex=str(ans_val),
@@ -689,7 +689,7 @@ def _build_42_exponential_equation_zero_exponent_property(r: random.Random, diff
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: {b}^{{{a_coeff}x - {c_val}}} = 1",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} {b}^{{{a_coeff}x - {c_val}}} = 1",
         answer_expr=sp.Integer(ans_val),
         answer_mode="value",
         answer_latex=str(ans_val),
@@ -735,7 +735,7 @@ def _build_43_exponential_equation_coefficient_division(r: random.Random, diffic
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: {c} \\cdot {b}^x = {rhs}",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} {c} \\cdot {b}^x = {rhs}",
         answer_expr=sp.Integer(p),
         answer_mode="value",
         answer_latex=str(p),
@@ -784,7 +784,7 @@ def _build_44_exponential_equation_common_factor_addition(r: random.Random, diff
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: {base_val}^{{x + {p_exp}}} + {base_val}^x = {rhs}",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} {base_val}^{{x + {p_exp}}} + {base_val}^x = {rhs}",
         answer_expr=sp.Integer(x_val),
         answer_mode="value",
         answer_latex=str(x_val),
@@ -833,7 +833,7 @@ def _build_45_exponential_equation_common_factor_subtraction(r: random.Random, d
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: {base_val}^{{x + {p_exp}}} - {base_val}^x = {rhs}",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} {base_val}^{{x + {p_exp}}} - {base_val}^x = {rhs}",
         answer_expr=sp.Integer(x_val),
         answer_mode="value",
         answer_latex=str(x_val),
@@ -881,7 +881,7 @@ def _build_46_exponential_equation_common_factor_negative_shift(r: random.Random
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: 2^x + 2^{{x - 1}} = {rhs}",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} 2^x + 2^{{x - 1}} = {rhs}",
         answer_expr=sp.Integer(x_val),
         answer_mode="value",
         answer_latex=str(x_val),
@@ -924,7 +924,7 @@ def _build_47_equation_rational_exponent_unit_fraction(r: random.Random, difficu
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: x^{{\\frac{{1}}{{{n_val}}}}} = {rhs}",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} x^{{\\frac{{1}}{{{n_val}}}}} = {rhs}",
         answer_expr=sp.Integer(ans_val),
         answer_mode="value",
         answer_latex=str(ans_val),
@@ -973,7 +973,7 @@ def _build_48_equation_rational_exponent_general_fraction(r: random.Random, diff
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: x^{{\\frac{{{m_val}}}{{{n_val}}}}} = {rhs}",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} x^{{\\frac{{{m_val}}}{{{n_val}}}}} = {rhs}",
         answer_expr=sp.Integer(ans_val),
         answer_mode="value",
         answer_latex=str(ans_val),
@@ -1029,7 +1029,7 @@ def _build_49_exponential_equation_quadratic_k_substitution(r: random.Random, di
     )
     q = make_short(
         prefix=TOPIC,
-        prompt_latex=f"\\text{{Solve for }} x: {prompt}",
+        prompt_latex=f"\\text{{Solve for }} x \text{{ in the equation: }} {prompt}",
         answer_expr=ans_str,
         answer_mode="expression",
         answer_latex=ans_str,

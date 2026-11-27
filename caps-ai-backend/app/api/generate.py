@@ -22,6 +22,7 @@ class GenerateRequest(BaseModel):
     difficulty: Optional[str] = Field(default="medium", description="easy | medium | hard")
     mode: Optional[str] = Field(default="compound", description="compound | elementary_<subskill>")
     seed: Optional[int] = Field(default=None, description="Deterministic integer seed")
+    exclude_seed: Optional[int] = Field(default=None, description="Previous seed to exclude (e.g. post-SimuLearn retry)")
     count: Optional[int] = Field(default=1, ge=1, le=50, description="Number of questions to generate")
     exam_type: Optional[str] = Field(default=None, description="topic | term | mock")
     paper: Optional[int] = Field(default=1, description="Paper 1 or Paper 2 for mock exams")
@@ -34,10 +35,47 @@ class GenerateResponse(BaseModel):
     metadata: Dict[str, Any]
 
 
+@router.get("/generate", response_model=GenerateResponse)
+@router.get("/api/generate", response_model=GenerateResponse)
+async def generate_questions_get(
+    subject: str = "Mathematics",
+    grade: str = "10",
+    topic: str = "",
+    subskill: Optional[str] = "mixed",
+    difficulty: Optional[str] = "medium",
+    mode: Optional[str] = "compound",
+    seed: Optional[int] = None,
+    exclude_seed: Optional[int] = None,
+    count: int = 1,
+    exam_type: Optional[str] = None,
+    paper: Optional[int] = 1,
+    term: Optional[int] = 1,
+):
+    req = GenerateRequest(
+        subject=subject,
+        grade=grade,
+        topic=topic or "Algebra",
+        subskill=subskill or "mixed",
+        difficulty=difficulty or "medium",
+        mode=mode or "compound",
+        seed=seed,
+        exclude_seed=exclude_seed,
+        count=max(1, min(50, count)),
+        exam_type=exam_type,
+        paper=paper,
+        term=term,
+    )
+    return await generate_questions(req)
+
+
 @router.post("/generate", response_model=GenerateResponse)
 @router.post("/api/generate", response_model=GenerateResponse)
 async def generate_questions(req: GenerateRequest):
     """Generates seeded questions deterministically using the 6-pillar generator registry."""
+    effective_seed = req.seed
+    if req.exclude_seed is not None and (effective_seed is None or effective_seed == req.exclude_seed):
+        effective_seed = int(req.exclude_seed) + 17
+
     extra_config = {
         "mode": req.mode,
         "exam_type": req.exam_type,
@@ -55,7 +93,7 @@ async def generate_questions(req: GenerateRequest):
                 subskill=req.subskill or "mixed",
                 difficulty=req.difficulty or "medium",
                 count=req.count or 1,
-                seed=req.seed,
+                seed=effective_seed,
                 grade=req.grade,
                 subject=req.subject,
                 extra_config=extra_config,
@@ -70,8 +108,10 @@ async def generate_questions(req: GenerateRequest):
                 "subject": req.subject,
                 "grade": req.grade,
                 "topic": req.topic,
+                "subskill": req.subskill or "mixed",
                 "resolved_key": resolve_generator_key(req.topic, grade=req.grade, subject=req.subject),
-                "seed": req.seed,
+                "seed": effective_seed,
+                "exclude_seed": req.exclude_seed,
                 "total_questions": len(questions),
             }
         )

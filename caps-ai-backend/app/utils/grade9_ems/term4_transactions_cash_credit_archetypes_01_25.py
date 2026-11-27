@@ -1054,7 +1054,7 @@ def _b14_cpj_direct_debit_order_entry_typed(rng: random.Random) -> Dict[str, Any
         misconception_tags=["omitted_bank_statement_debit_order"],
         hints=[
             "Money left the Bank account automatically via debit order -> cash payment.",
-            "Answer in the format `Journal; Account debited` (e.g., `CPJ; Insurance`).",
+            "Answer in the format `Journal; Account debited` using the 3-letter journal code and the expense/asset account name.",
             sol,
         ],
         worked_solution=sol,

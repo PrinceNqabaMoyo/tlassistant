@@ -56,8 +56,8 @@ def make_science_question(
 
     # Standardize 3-tier hints
     standard_hints = {
-        "tier_1": hints.get("nudge") or hints.get("tier_1") or "Inspect the given parameters and units carefully.",
-        "tier_2": hints.get("concept") or hints.get("tier_2") or "Recall the relevant scientific law or formula.",
+        "tier_1": hints.get("nudge") or hints.get("tier_1") or 'Focus on the core quantities and terms linked to science common within Science Common.',
+        "tier_2": hints.get("concept") or hints.get("tier_2") or 'Recall the governing rule, relationship, or classification for science common and write out the setup step.',
         "tier_3": hints.get("breakdown") or hints.get("tier_3") or f"Worked calculation: {answer_latex}",
     }
 

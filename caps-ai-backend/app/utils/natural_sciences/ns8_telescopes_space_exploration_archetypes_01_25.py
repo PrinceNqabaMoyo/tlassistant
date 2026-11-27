@@ -50,7 +50,7 @@ def arch_01_naked_eye_astronomy_pupil_aperture_limitations(rng: random.Random) -
         "hints": {
             "tier_1": "Why can't we see dim stars with our eyes alone?",
             "tier_2": "Our small pupil collects too few photons from faint objects.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for naked eye astronomy pupil aperture limitations, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["naked_eye_aperture_photon_limit"]
     }
@@ -96,7 +96,7 @@ def arch_02_indigenous_starlore_pleiades_isilimela_planting(rng: random.Random) 
         "hints": {
             "tier_1": f"What does the root of {name} relate to in farming?",
             "tier_2": f"It marks {season}.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for indigenous starlore pleiades isilimela planting, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["indigenous_starlore_agricultural_calendar"]
     }
@@ -144,7 +144,7 @@ def arch_03_indigenous_starlore_sirius_inkosazana_harvest(rng: random.Random) ->
         "hints": {
             "tier_1": f"How was {indig_name} used in traditional society?",
             "tier_2": f"It was {role[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for indigenous starlore sirius inkosazana harvest, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["indigenous_starlore_seasonal_forecasting"]
     }
@@ -186,7 +186,7 @@ def arch_04_constellations_definition_and_celestial_mapping(rng: random.Random) 
         "hints": {
             "tier_1": "Are stars in a constellation at the same distance from Earth?",
             "tier_2": "No, they are chance line-of-sight alignments at vastly different distances.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for constellations definition and celestial mapping, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["constellations_3d_depth_misconception"]
     }
@@ -228,7 +228,7 @@ def arch_05_telescope_primary_function_light_gathering_bucket(rng: random.Random
         "hints": {
             "tier_1": "What does a bucket collect?",
             "tier_2": "It collects photons of light.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for telescope primary function light gathering bucket, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["telescope_function_light_bucket_vs_magnification"]
     }
@@ -272,7 +272,7 @@ def arch_06_light_gathering_power_area_diameter_squared_rule(rng: random.Random)
         "hints": {
             "tier_1": "Light-gathering power is proportional to diameter SQUARED (D²).",
             "tier_2": f"Square the factor {factor}: {factor}² = {power_increase}.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for light gathering power area diameter squared rule, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["light_gathering_power_diameter_squared_rule"]
     }
@@ -316,8 +316,8 @@ def arch_07_human_eye_vs_telescope_aperture_comparison_math(rng: random.Random) 
         "marks": 2,
         "hints": {
             "tier_1": f"Divide {tel_d_mm} by {eye_d_mm}, then square the result.",
-            "tier_2": f"({tel_d_mm / eye_d_mm:.0f})² = {int(ratio):,}.",
-            "tier_3": f"Select: {correct}"
+            "tier_2": 'Recall the governing rule, relationship, or classification for human eye vs telescope aperture comparison math and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for human eye vs telescope aperture comparison math, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["aperture_area_ratio_calculation"]
     }
@@ -358,7 +358,7 @@ def arch_08_angular_resolution_and_rayleigh_criterion_concept(rng: random.Random
         "hints": {
             "tier_1": "What does resolving power allow an observer to separate?",
             "tier_2": "Two closely spaced points of light.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for angular resolution and rayleigh criterion concept, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["angular_resolution_resolving_power"]
     }
@@ -400,7 +400,7 @@ def arch_09_magnification_vs_light_gathering_power_misconception(rng: random.Ran
         "hints": {
             "tier_1": "Does magnification add more light or new details?",
             "tier_2": "No, it just spreads existing light over a bigger area.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for magnification vs light gathering power misconception, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["magnification_vs_aperture_misconception"]
     }
@@ -461,7 +461,7 @@ def arch_10_refracting_telescope_optics_objective_and_eyepiece(rng: random.Rando
         "hints": {
             "tier_1": "What lens sits at the front, and what sits at the back?",
             "tier_2": "Objective lens in front to collect light; eyepiece in back to magnify.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for refracting telescope optics objective and eyepiece, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["refracting_telescope_lens_functions"]
     }
@@ -503,7 +503,7 @@ def arch_11_hans_lippershey_and_galileo_telescope_history(rng: random.Random) ->
         "hints": {
             "tier_1": "What did Galileo do with the telescope that changed history?",
             "tier_2": "He pointed it at the night sky and systematically recorded celestial discoveries.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for hans lippershey and galileo telescope history, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["galileo_telescope_astronomy_pioneer"]
     }
@@ -551,7 +551,7 @@ def arch_12_galileo_astronomical_discoveries_jupiter_moons(rng: random.Random) -
         "hints": {
             "tier_1": f"How did discovering {feat[:25]} challenge old ideas?",
             "tier_2": f"It {significance[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for galileo astronomical discoveries jupiter moons, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["galileo_telescopic_discoveries_heliocentrism"]
     }
@@ -565,9 +565,9 @@ def arch_13_chromatic_aberration_lens_dispersion_defect(rng: random.Random) -> D
     correct = "Glass refracts different wavelengths (colors) of light by different amounts (dispersion), causing different colors to focus at different points and creating blurry, rainbow-colored halos around bright objects."
     options = [
         correct,
-        "Telescope mirrors get covered in condensation, turning all stars completely green.",
-        "The observer's eyeball changes color when exposed to cold nighttime air.",
-        "Glass lenses absorb all visible photons and emit dangerous radioactive microwaves."
+        "Telescope mirrors accumulate rapid surface condensation, turning all observed stars completely green.",
+        "The human observer's eyeball changes refractive color when exposed to cold nighttime air.",
+        "Glass objective lenses absorb all visible photons and emit dangerous radioactive microwaves."
     ]
     rng.shuffle(options)
     sol = (
@@ -592,7 +592,7 @@ def arch_13_chromatic_aberration_lens_dispersion_defect(rng: random.Random) -> D
         "hints": {
             "tier_1": "What happens when white light bends through glass (like a prism)?",
             "tier_2": "Different colors focus at different distances, causing rainbow halos.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for chromatic aberration lens dispersion defect, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["chromatic_aberration_dispersion_lens_defect"]
     }
@@ -633,7 +633,7 @@ def arch_14_physical_limits_of_giant_refracting_telescopes(rng: random.Random) -
         "hints": {
             "tier_1": "Can a lens be supported from behind like a mirror?",
             "tier_2": "No, light must pass through, so edge-support makes heavy glass sag.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for physical limits of giant refracting telescopes, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["refractor_physical_size_engineering_limits"]
     }
@@ -695,7 +695,7 @@ def arch_15_reflecting_telescope_optics_concave_primary_mirror(rng: random.Rando
         "hints": {
             "tier_1": "What shape of mirror focuses incoming light rays?",
             "tier_2": "A concave mirror.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for reflecting telescope optics concave primary mirror, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["reflecting_telescope_concave_primary_mirror"]
     }
@@ -737,7 +737,7 @@ def arch_16_isaac_newton_invention_of_reflecting_telescope(rng: random.Random) -
         "hints": {
             "tier_1": "What color-fringing defect in lenses did Newton eliminate with mirrors?",
             "tier_2": "Chromatic aberration.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for isaac newton invention of reflecting telescope, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["newton_invention_reflector_chromatic_aberration"]
     }
@@ -778,7 +778,7 @@ def arch_17_advantages_of_reflectors_over_refracting_telescopes(rng: random.Rand
         "hints": {
             "tier_1": "How are giant mirrors supported from behind?",
             "tier_2": "They can be supported across their entire rear surface to prevent sagging.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for advantages of reflectors over refracting telescopes, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["reflector_structural_advantages_over_refractor"]
     }
@@ -823,7 +823,7 @@ def arch_18_newtonian_vs_cassegrain_optical_pathways(rng: random.Random) -> Dict
         "hints": {
             "tier_1": f"Where does the secondary mirror direct light in a {desig}?",
             "tier_2": f"It {desc[:35]}...",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for newtonian vs cassegrain optical pathways, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["newtonian_vs_cassegrain_optical_design"]
     }
@@ -865,7 +865,7 @@ def arch_19_salt_location_sutherland_altitude_and_climate(rng: random.Random) ->
         "hints": {
             "tier_1": "What happens to the air at high altitudes in a dry climate?",
             "tier_2": "The air is thinner, clearer, and free from clouds and humidity.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for salt location sutherland altitude and climate, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["high_altitude_astronomy_site_benefits"]
     }
@@ -908,7 +908,7 @@ def arch_20_salt_hexagonal_primary_mirror_11_meter_array(rng: random.Random) -> 
         "hints": {
             "tier_1": "How many hexagonal mirror segments make up SALT's primary mirror?",
             "tier_2": "91 segments acting together as an 11-meter array.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for salt hexagonal primary mirror 11 meter array, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["salt_segmented_mirror_active_optics"]
     }
@@ -950,7 +950,7 @@ def arch_21_salt_fixed_altitude_tilt_and_tracker_motion(rng: random.Random) -> D
         "hints": {
             "tier_1": "How does SALT track stars if the main mirror doesn't tilt up and down?",
             "tier_2": "A robotic tracker payload moves across the focal plane above the mirror.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for salt fixed altitude tilt and tracker motion, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["salt_fixed_altitude_tracker_tracking"]
     }
@@ -996,7 +996,7 @@ def arch_22_spectroscopy_starlight_fingerprint_chemical_composition(rng: random.
         "hints": {
             "tier_1": "What acts like a chemical fingerprint in starlight?",
             "tier_2": "Unique spectral lines absorbed or emitted by each element.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for spectroscopy starlight fingerprint chemical composition, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["astronomical_spectroscopy_chemical_fingerprint"]
     }
@@ -1038,7 +1038,7 @@ def arch_23_optical_astronomy_limitations_daylight_and_clouds(rng: random.Random
         "hints": {
             "tier_1": "What does Rayleigh scattering do to the daytime sky?",
             "tier_2": "It illuminates the air, washing out faint starlight.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for optical astronomy limitations daylight and clouds, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["optical_astronomy_daylight_limitations"]
     }
@@ -1080,7 +1080,7 @@ def arch_24_urban_light_pollution_astronomy_impact(rng: random.Random) -> Dict[s
         "hints": {
             "tier_1": "What do bright city lights create in the night sky?",
             "tier_2": "Light pollution / skyglow.",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for urban light pollution astronomy impact, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["light_pollution_astronomy_impact"]
     }
@@ -1122,7 +1122,7 @@ def arch_25_astronomy_geographic_advantage_act_radio_quiet_karoo(rng: random.Ran
         "hints": {
             "tier_1": "What does the AGAA protect against in the Karoo?",
             "tier_2": "Light pollution (Sutherland) and radio frequency interference (Carnarvon).",
-            "tier_3": f"Select: {correct}"
+            "tier_3": 'Execute the full calculation or structured reasoning for astronomy geographic advantage act radio quiet karoo, checking units, signs, and Telescopes Space Exploration conventions.'
         },
         "misconception_tags": ["agaa_astronomy_reserve_protections"]
     }

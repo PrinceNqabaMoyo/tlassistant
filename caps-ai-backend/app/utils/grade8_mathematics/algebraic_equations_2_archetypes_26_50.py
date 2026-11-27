@@ -398,6 +398,10 @@ def arch_36_fraction_equation_single_fraction_equals_binomial(rng: random.Random
             f"Multiply both sides by {denom}: {a}x + {b} = {denom}(x - {d}) [1 mark]",
             f"Expand and solve: {a}x + {b} = {denom}x - {denom * d} => x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply both sides by {denom}: {a}x + {b} = {denom}(x - {d}) [1 mark]",
+            f"Expand and solve: {a}x + {b} = {denom}x - {denom * d} => x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Multiply both sides by {denom} to eliminate the fraction: ${a}x + {b} = {denom}(x - {d})$.",
             f"Expand RHS: ${a}x + {b} = {denom}x - {denom * d}$.",
@@ -429,6 +433,10 @@ def arch_37_fraction_equation_difference_of_fractions(rng: random.Random) -> Dic
             f"Find common denominator 6: 3x/6 - 2x/6 = x/6 = {k} [1 mark]",
             f"Multiply by 6: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Find common denominator 6: 3x/6 - 2x/6 = x/6 = {k} [1 mark]",
+            f"Multiply by 6: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "The lowest common denominator of 2 and 3 is 6.",
             f"$\\frac{{3x}}{{6}} - \\frac{{2x}}{{6}} = \\frac{{x}}{{6}}$.",
@@ -457,6 +465,10 @@ def arch_38_fraction_equation_binomial_numerators(rng: random.Random) -> Dict[st
             "Cross-multiply: 3(x + 1) = 2(x + 5) [1 mark]",
             "Expand and solve: 3x + 3 = 2x + 10 => x = 7 [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Cross-multiply: 3(x + 1) = 2(x + 5) [1 mark]",
+            "Expand and solve: 3x + 3 = 2x + 10 => x = 7 [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{"7"}",
         "hints": [
             "Cross-multiply denominators: $3(x + 1) = 2(x + 5)$.",
             "Expand both sides: $3x + 3 = 2x + 10$.",
@@ -491,6 +503,10 @@ def arch_39_fraction_equation_monomial_denominator_cancelling(rng: random.Random
             f"Multiply by {denom}: {a}(x - {b}) = {denom * rhs} [1 mark]",
             f"Divide by {a} and add {b}: x - {b} = 10 => x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Multiply by {denom}: {a}(x - {b}) = {denom * rhs} [1 mark]",
+            f"Divide by {a} and add {b}: x - {b} = 10 => x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Multiply both sides by {denom}: {a}(x - {b}) = {denom * rhs}.",
             f"Divide by {a}: $x - {b} = {denom * rhs // a}$.",
@@ -644,10 +660,14 @@ def arch_44_equation_with_decimal_coefficients_both_sides(rng: random.Random) ->
             "Subtract 0,5x from both sides: 1,0x + 2 = 6 [1 mark]",
             f"Subtract 2: x = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            "Subtract 0,5x from both sides: 1,0x + 2 = 6 [1 mark]",
+            f"Subtract 2: x = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             "Collect $x$ terms on the left: $1{,}5x - 0{,}5x = 1{,}0x = x$.",
             "Collect constants on the right: $6 - 2 = 4$.",
-            f"$x = {ans}$.",
+            'Execute the full calculation or structured reasoning for equation with decimal coefficients both sides, checking units, signs, and Algebraic Equations 2 conventions.',
         ],
         "misconception_tags": ["decimal_both_sides_arithmetic_error"],
         "diagram_spec": None,
@@ -676,9 +696,13 @@ def arch_45_equation_with_square_root_term(rng: random.Random) -> Dict[str, Any]
             f"Isolate square root: $\\sqrt{{x}} = {c - b} = {k}$ [1 mark]",
             f"Square both sides: x = {k}^2 = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Isolate square root: $\\sqrt{{x}} = {c - b} = {k}$ [1 mark]",
+            f"Square both sides: x = {k}^2 = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Subtract {b} from both sides: $\\sqrt{{x}} = {c} - {b} = {k}$.",
-            f"Square both sides to eliminate the square root: $x = {k}^2 = {ans}$.",
+            'Recall the governing rule, relationship, or classification for equation with square root term and write out the setup step.',
         ],
         "misconception_tags": ["radical_equation_squaring_error"],
         "diagram_spec": None,
@@ -707,9 +731,13 @@ def arch_46_equation_with_cube_root_term(rng: random.Random) -> Dict[str, Any]:
             f"Isolate cube root: $\\sqrt[3]{{x}} = {c + b} = {k}$ [1 mark]",
             f"Cube both sides: x = {k}^3 = {ans} [1 mark]",
         ],
+        "worked_solution": "**Step 1 (Method & Working):**\n" + "\n".join(f"- {(s.get('desc') or s.get('step') or s.get('description') or s.get('criterion') or str(s)) if isinstance(s, dict) else s}" for s in ([
+            f"Isolate cube root: $\\sqrt[3]{{x}} = {c + b} = {k}$ [1 mark]",
+            f"Cube both sides: x = {k}^3 = {ans} [1 mark]",
+        ])) + f"\n\n**Step 2 (Final Answer):**\n{str(ans)}",
         "hints": [
             f"Add {b} to both sides: $\\sqrt[3]{{x}} = {c} + {b} = {k}$.",
-            f"Cube both sides: $x = {k}^3 = {ans}$.",
+            'Recall the governing rule, relationship, or classification for equation with cube root term and write out the setup step.',
         ],
         "misconception_tags": ["cube_root_cubing_inversion_gap"],
         "diagram_spec": None,
@@ -846,7 +874,7 @@ def arch_50_algebraic_equations_2_capstone_synthesis(rng: random.Random) -> Dict
             "Verify by substitution [1 mark]",
         ],
         "hints": [
-            f"LHS = 6x - 3.",
+            'Focus on the core quantities and terms linked to algebraic equations 2 capstone synthesis within Algebraic Equations 2.',
             f"RHS = 2x + 8 {sign} {abs_k} = 2x + {8 + k}.",
             f"Subtract 2x: 4x - 3 = {8 + k}.",
             f"Add 3: 4x = {11 + k} \\implies x = {ans}.",

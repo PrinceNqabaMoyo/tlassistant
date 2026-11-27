@@ -423,7 +423,7 @@ def arch_01_creditor_definition_current_liability_role(rng: random.Random, mode:
     hints = {
         "tier_1": "Ask yourself: does the business receive money or owe money in this transaction?",
         "tier_2": "A supplier who sells to you on credit creates a short-term obligation to pay later (Current Liability).",
-        "tier_3": f"{biz} owes {sup} {fmt_r(amt)} within {days} days, so {sup} is a Creditor (Current Liability).",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_01", subskill="01_creditor_definition_current_liability_role",
@@ -462,7 +462,7 @@ def arch_02_debtor_vs_creditor_perspective_comparison(rng: random.Random, mode: 
     hints = {
         "tier_1": "One business is buying on credit and the other is selling on credit.",
         "tier_2": "Buyer on credit -> Creditors Journal (Creditor). Seller on credit -> Debtors Journal (Debtor).",
-        "tier_3": f"{buyer} buys ({sup} = Creditor in CJ); {sup} sells ({buyer} = Debtor in DJ).",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_02", subskill="02_debtor_vs_creditor_perspective_comparison",
@@ -546,7 +546,7 @@ def arch_04_original_invoice_renumbering_rule_cj(rng: random.Random, mode: str =
     hints = {
         "tier_1": "Think about why two different suppliers' invoice numbers (`#410` and `#2099`) don't form a neat sequence.",
         "tier_2": "A journal's Doc No column needs an unbroken sequence so lost or unrecorded invoices are spotted easily.",
-        "tier_3": f"Original invoices come from external suppliers with unrelated numbers, so {biz} renumbers them C{start_c}, C{start_c + 1} for filing and audit control.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_04", subskill="04_original_invoice_renumbering_rule_cj",
@@ -609,8 +609,8 @@ def arch_05_source_document_card_original_invoice_svg(rng: random.Random, mode: 
     )
     hints = {
         "tier_1": "Check the net amount AFTER subtracting the trade discount, and advance the C-number by 1.",
-        "tier_2": f"Net = List Price x (100% - {disc_pct}%). Only the net amount enters the CJ.",
-        "tier_3": f"Doc No: {next_c}; Net: {list_price} - {list_price * disc_pct // 100} = {net_amt}; Analysis column: Trading Stock.",
+        "tier_2": "Combine the given amounts carefully and verify the final Rand value.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_short(
         rng, qid="g9_cj_05", subskill="05_source_document_card_original_invoice_svg",
@@ -658,7 +658,7 @@ def arch_06_creditors_journal_purpose_and_cash_exclusions(rng: random.Random, mo
     hints = {
         "tier_1": "Only business purchases made ON CREDIT (pay later) belong in the CJ.",
         "tier_2": "Cash/EFT/card payments ALWAYS go to the CPJ, even if paid to a creditor. Private owner expenses stay out.",
-        "tier_3": f"Only Event 1 ({sup1}) is a business credit purchase -> CJ.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_06", subskill="06_creditors_journal_purpose_and_cash_exclusions",
@@ -740,7 +740,7 @@ def arch_08_analysis_columns_selection_by_business_type(rng: random.Random, mode
     hints = {
         "tier_1": "Which items occur repeatedly every week versus once or twice a year?",
         "tier_2": "Dedicated analysis columns save time for frequent transactions; Sundry Accounts handle occasional items.",
-        "tier_3": f"Dedicated columns: {freq_items[0]}. Sundry Accounts: {freq_items[1]}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_08", subskill="08_analysis_columns_selection_by_business_type",
@@ -781,7 +781,7 @@ def arch_09_trade_discount_definition_and_purpose(rng: random.Random, mode: str 
     hints = {
         "tier_1": "Is trade discount ever written in its own column in the Creditors Journal?",
         "tier_2": "Trade discount adjusts the invoice price BEFORE bookkeeping begins. Contrast this with settlement discount later.",
-        "tier_3": f"Deduct {pct}% first and enter ONLY {fmt_r(net_p)} in the CJ.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_09", subskill="09_trade_discount_definition_and_purpose",
@@ -819,8 +819,8 @@ def arch_10_calculate_net_invoice_single_trade_discount(rng: random.Random, mode
     )
     hints = {
         "tier_1": f"First find {pct_str}% of {fmt_r(list_price)}, then subtract it from the list price.",
-        "tier_2": f"Net price = List price x (100% - {pct_str}%).",
-        "tier_3": f"{list_price} - ({list_price} x {pct}/100) = {list_price} - {disc_amt} = {net_amt}.",
+        "tier_2": f"Evaluate Net price carefully and verify the Rand amount.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_short(
         rng, qid="g9_cj_10", subskill="10_calculate_net_invoice_single_trade_discount",
@@ -864,8 +864,8 @@ def arch_11_calculate_original_list_price_before_trade_discount(rng: random.Rand
     )
     hints = {
         "tier_1": f"Do NOT add {pct_str}% onto {fmt_r(net_amt)}! {fmt_r(net_amt)} equals {rem_pct}% of the original price.",
-        "tier_2": f"List price = Net amount x 100 / (100 - {pct_str}).",
-        "tier_3": f"{net_amt} x 100 / {100 - pct} = {list_price}.",
+        "tier_2": f"Evaluate List price carefully and verify the Rand amount.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_short(
         rng, qid="g9_cj_11", subskill="11_calculate_original_list_price_before_trade_discount",
@@ -901,8 +901,8 @@ def arch_12_calculate_implied_trade_discount_percentage(rng: random.Random, mode
     )
     hints = {
         "tier_1": "First find how many Rand were knocked off the list price.",
-        "tier_2": "Trade discount % = (Discount Rand / Original List Price) x 100.",
-        "tier_3": f"({list_price} - {net_amt}) / {list_price} x 100 = {disc_amt} / {list_price} x 100 = {pct}%.",
+        "tier_2": "Evaluate Trade discount % carefully and verify the Rand amount.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_short(
         rng, qid="g9_cj_12", subskill="12_calculate_implied_trade_discount_percentage",
@@ -948,7 +948,7 @@ def arch_13_split_multi_line_invoice_with_mixed_discount_and_sundries(rng: rando
     hints = {
         "tier_1": f"Apply the {disc_str}% trade discount ONLY to Trading Stock, then add Stationery and {sundry_acct}.",
         "tier_2": "Creditors Control on a multi-line invoice equals the sum of all net items on that invoice.",
-        "tier_3": f"Net stock = {net_stock}; + Stationery {stat_amt} + {sundry_acct} {sundry_amt} = {total_cc}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_short(
         rng, qid="g9_cj_13", subskill="13_split_multi_line_invoice_with_mixed_discount_and_sundries",
@@ -1119,7 +1119,7 @@ def arch_16_cj_trading_stock_and_stationery_3row_table(rng: random.Random, mode:
     hints = {
         "tier_1": "Enter each invoice in Creditors Control first, then split across Trading Stock and Stationery.",
         "tier_2": "Row 3 has BOTH Trading Stock and Stationery on one invoice: Creditors Control = their sum.",
-        "tier_3": f"Totals: Creditors Control = {tot_cc}, Trading Stock = {tot_ts}, Stationery = {tot_st}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_16", subskill="16_cj_trading_stock_and_stationery_3row_table",
@@ -1203,7 +1203,7 @@ def arch_17_cj_complete_with_sundry_accounts_and_trade_discount_table(rng: rando
     hints = {
         "tier_1": "Apply trade discounts first, then route Trading Stock, Stationery, or Sundry Accounts (Equipment / Packing material).",
         "tier_2": "Verify that Trading Stock + Stationery + Sundry Amount totals equal Creditors Control total.",
-        "tier_3": f"C1={r1_net}, C2={r2_amt} (Equipment), C3={r3_cc} ({r3_ts}+{r3_st}), C4={r4_net} (Packing material). Total CC = {tot_cc}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_17", subskill="17_cj_complete_with_sundry_accounts_and_trade_discount_table",
@@ -1268,7 +1268,7 @@ def arch_18_cj_multi_item_single_invoice_split_rows_table(rng: random.Random, mo
     hints = {
         "tier_1": "Creditors Control holds the total owed on the invoice once (Row 1), never repeated on Row 2.",
         "tier_2": "Line 1: Full Creditors Control + Trading Stock + Equipment. Line 2: Repairs only.",
-        "tier_3": f"Row 1 CC = {total_inv}, TS = {ts_amt}, Sundry = {eq_amt} Equipment; Row 2 Sundry = {rep_amt} Repairs.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_18", subskill="18_cj_multi_item_single_invoice_split_rows_table",
@@ -1334,7 +1334,7 @@ def arch_19_cj_exclude_personal_drawings_or_cash_purchases_table(rng: random.Ran
     hints = {
         "tier_1": "Check Day 2 carefully: is it a valid business credit purchase?",
         "tier_2": "Exclude cash/EFT purchases (CPJ) and private/personal purchases; enter only C1, C2, and C3.",
-        "tier_3": f"Omit Day {days[1]} ({fmt_r(a_skip)}). Total CC = {a1} + {a2} + {a3} = {tot_cc}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_19", subskill="19_cj_exclude_personal_drawings_or_cash_purchases_table",
@@ -1402,7 +1402,7 @@ def arch_20_cj_cross_check_horizontal_and_vertical_totals_table(rng: random.Rand
     hints = {
         "tier_1": "Each row balances horizontally, and the Totals row balances both vertically and horizontally.",
         "tier_2": "Creditors Control Total = Trading Stock Total + Stationery Total + Sundry Amount Total.",
-        "tier_3": f"C1 TS={r1_ts}, C2 CC={r2_cc}, C3 CC={r3_sun}; Totals: CC={tot_cc}, TS={tot_ts}, Stat={tot_st}, Sundry={tot_sun}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_table(
         rng, qid="g9_cj_20", subskill="20_cj_cross_check_horizontal_and_vertical_totals_table",
@@ -1441,7 +1441,7 @@ def arch_21_cj_find_missing_sundry_amount_from_totals_calc(rng: random.Random, m
     hints = {
         "tier_1": "Creditors Control equals the sum of all analysis columns plus Sundry Accounts.",
         "tier_2": "Sundry Accounts = Creditors Control - Trading Stock - Stationery.",
-        "tier_3": f"{cc_tot} - {ts_tot} - {st_tot} = {sun_tot}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_short(
         rng, qid="g9_cj_21", subskill="21_cj_find_missing_sundry_amount_from_totals_calc",
@@ -1487,7 +1487,7 @@ def arch_22_creditors_allowance_definition_and_reasons(rng: random.Random, mode:
     hints = {
         "tier_1": "Because the original purchase was on credit from a creditor, the return reduces what is owed.",
         "tier_2": "Returns/allowances to suppliers go into the Creditors Allowance Journal (CAJ).",
-        "tier_3": f"Creditors Allowance -> CAJ -> reduces Creditors Control owed to {sup} by {fmt_r(amt)}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_22", subskill="22_creditors_allowance_definition_and_reasons",
@@ -1547,7 +1547,7 @@ def arch_23_debit_note_source_document_card_svg(rng: random.Random, mode: str = 
     hints = {
         "tier_1": "Debit Notes belong to returns/allowances to creditors. Check the net amount after trade discount.",
         "tier_2": "Debit Note -> Creditors Allowance Journal (CAJ); deduct the original trade discount on returned stock.",
-        "tier_3": f"CAJ, {gross_ret} - {gross_ret * disc_pct // 100} = {net_ret}.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_short(
         rng, qid="g9_cj_23", subskill="23_debit_note_source_document_card_svg",
@@ -1589,7 +1589,7 @@ def arch_24_why_document_is_called_debit_note_caj(rng: random.Random, mode: str 
     hints = {
         "tier_1": "Think of the double-entry side (Debit or Credit) that REDUCES a Creditor (Liability) account.",
         "tier_2": "Creditors have Credit balances. To decrease what you owe a creditor, you DEBIT their account.",
-        "tier_3": f"Debiting {sup}'s creditor account reduces {biz}'s debt by {fmt_r(amt)}, so it is a Debit Note.",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_24", subskill="24_why_document_is_called_debit_note_caj",
@@ -1627,7 +1627,7 @@ def arch_25_debit_note_vs_credit_note_perspective_comparison(rng: random.Random,
     hints = {
         "tier_1": "Match Buyer -> Creditor -> Debit Note -> CAJ, and Supplier -> Debtor -> Credit Note -> DAJ.",
         "tier_2": "A buyer's Debit Note matches the supplier's Credit Note for the same return.",
-        "tier_3": f"{buyer}: Debit Note (CAJ). {sup}: Credit Note (DAJ).",
+        "tier_3": "Post credit purchases and payments to the Creditors Journal (CJ), Creditors Allowances Journal (CAJ), and Creditors Ledger.",
     }
     return build_mcq(
         rng, qid="g9_cj_25", subskill="25_debit_note_vs_credit_note_perspective_comparison",

@@ -39,8 +39,8 @@ def gen_subskill_01(r: random.Random) -> Dict[str, Any]:
         f"3. BMI = {_fmt(weight_kg)} ÷ {_fmt(height_m ** 2, 4)} = {correct_ans}."
     )
     t1 = "Square the height first, then divide weight by that number."
-    t2 = f"{weight_kg} ÷ ({height_m} × {height_m}) = {weight_kg} ÷ {round(height_m**2, 4)}."
-    t3 = f"BMI = {correct_ans}."
+    t2 = f"Evaluate {weight_kg} ÷ ({height_m} × {height_m}) carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     # Misconceptions: forgetting to square height (weight / height)
     wrong_unsquared = round(weight_kg / height_m, 2)
@@ -89,8 +89,8 @@ def gen_subskill_02(r: random.Random) -> Dict[str, Any]:
         f"3. BMI = {_fmt(weight_kg)} ÷ {_fmt(height_m ** 2, 4)} = {_fmt(bmi, 2)} kg/m²."
     )
     t1 = "Divide the height in cm by 100 to convert to metres, then calculate Weight ÷ (Height in m)²."
-    t2 = f"Height = {_fmt(height_m, 2)} m. BMI = {weight_kg} ÷ ({height_m})²."
-    t3 = f"Result: {correct_ans}."
+    t2 = f"Evaluate Height = {_fmt(height_m, 2)} m. BMI carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -147,8 +147,8 @@ def gen_subskill_03(r: random.Random) -> Dict[str, Any]:
         f"2. In the table, this value falls into the category: {correct_ans}."
     )
     t1 = "Find the row where the BMI value fits between the upper and lower limits."
-    t2 = f"BMI {_fmt(b, 2)} matches {status}."
-    t3 = f"Weight status = {correct_ans}."
+    t2 = f"Compare the calculated BMI value against the WHO classification intervals."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     all_statuses = [
         "Underweight (< 18,5)",
@@ -202,8 +202,8 @@ def gen_subskill_04(r: random.Random) -> Dict[str, Any]:
         f"3. BMI = {_fmt(kg, 2)} ÷ ({_fmt(m, 3)})² = {correct_ans}."
     )
     t1 = "Divide pounds by 2,2 for kg, multiply inches by 2,54 and divide by 100 for metres, then calculate BMI."
-    t2 = f"Weight = {kg} kg. Height = {m} m. BMI = {kg} ÷ ({m})²."
-    t3 = f"Results: {correct_ans}."
+    t2 = f"Evaluate Weight = {kg} kg. Height = {m} m. BMI carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -249,8 +249,8 @@ def gen_subskill_05(r: random.Random) -> Dict[str, Any]:
         f"2. Substitution: Weight = 30 × ({_fmt(height_m)})² = 30 × {_fmt(h_sq, 4)} = {correct_ans}."
     )
     t1 = "Square the height in metres, then multiply by the threshold BMI of 30."
-    t2 = f"Calculation: 30 × ({height_m} × {height_m}) = 30 × {round(h_sq, 4)}."
-    t3 = f"Weight threshold = {correct_ans}."
+    t2 = f"Evaluate Calculation: 30 × ({height_m} × {height_m}) carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     opts, _ = _build_options(correct_ans, r)
     return _build_question_payload(
@@ -293,8 +293,8 @@ def gen_subskill_06(r: random.Random) -> Dict[str, Any]:
         f"2. Weight Loss Required = {_fmt(current_weight, 1)} kg − {_fmt(target_weight, 1)} kg = {loss_needed} kg."
     )
     t1 = "Multiply target BMI by height squared to find target weight, then subtract target weight from current weight."
-    t2 = f"Target = {target_bmi} × {round(h_sq, 4)} = {_fmt(target_weight, 1)} kg. Loss = {_fmt(loss_needed, 1)} kg."
-    t3 = f"Weight goal: {correct_ans}."
+    t2 = f"Evaluate Target = {target_bmi} × {round(h_sq, 4)} = {_fmt(target_weight, 1)} kg. Loss carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -344,8 +344,8 @@ def gen_subskill_07(r: random.Random) -> Dict[str, Any]:
         f"2. Weight Gain = {_fmt(target_weight, 1)} kg − {_fmt(current_weight, 1)} kg = +{_fmt(gain_needed, 1)} kg."
     )
     t1 = "Calculate target weight (BMI × height²), then subtract current weight from target weight."
-    t2 = f"Target = {target_bmi} × {round(h_sq, 4)} = {_fmt(target_weight, 1)} kg. Gain = +{_fmt(gain_needed, 1)} kg."
-    t3 = f"Gain plan: {correct_ans}."
+    t2 = f"Evaluate Target = {target_bmi} × {round(h_sq, 4)} = {_fmt(target_weight, 1)} kg. Gain carefully and check the units."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,
@@ -386,7 +386,7 @@ def gen_subskill_08(r: random.Random) -> Dict[str, Any]:
     )
     t1 = "Consider what BMI measures: it only looks at total weight, not body composition."
     t2 = "Muscle weighs more than fat, but BMI cannot differentiate between muscle and fat."
-    t3 = f"Primary limitation: {correct_ans}."
+    t3 = "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
 
     custom_opts = [
         correct_ans,

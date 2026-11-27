@@ -249,8 +249,8 @@ def _build_01(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "Photoelectric effect: The process whereby electrons are ejected from a metal surface when light of suitable frequency is shone on the metal; Significance: It provides conclusive experimental proof for the particle (quantum/photon) nature of light."
     steps = [
-        {"rule": "State definition of photoelectric effect", "op": "\\text{{Ejection of electrons by incident light}}", "to": "\\text{{Process whereby electrons are emitted from a metal surface when EM radiation of suitable frequency shines on it}}"},
-        {"rule": "State scientific significance of photoelectric effect", "op": "\\text{{Wave-particle duality}}", "to": "\\text{{Demonstrates the particulate (photon) nature of light, refuting purely classical wave theory}}"},
+        {"rule": "State definition of photoelectric effect", "op": "\\text{Ejection of electrons by incident light}", "to": "\\text{Process whereby electrons are emitted from a metal surface when EM radiation of suitable frequency shines on it}"},
+        {"rule": "State scientific significance of photoelectric effect", "op": "\\text{Wave-particle duality}", "to": "\\text{Demonstrates the particulate (photon) nature of light, refuting purely classical wave theory}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -276,9 +276,9 @@ def _build_02(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "Classical prediction: High intensity would deliver enough energy over time to eject electrons; Observation: No electrons are ejected regardless of intensity or time; Explanation: Energy is delivered in discrete quanta (photons) where E = hf; if f < f0, individual photons lack sufficient energy to overcome the work function W0."
     steps = [
-        {"rule": "State classical wave prediction regarding intensity and emission", "op": "\\text{{Classical wave theory: energy accumulates with intensity}}", "to": "\\text{{Electrons should be ejected if red light intensity is high enough}}"},
-        {"rule": "State experimental outcome", "op": "\\text{{Experimental reality: threshold cutoff}}", "to": "\\text{{Zero electron emission occurs regardless of brightness or exposure time}}"},
-        {"rule": "Apply Einstein's photon model to explain threshold condition", "op": "E = hf < W_0", "to": "\\text{{Each photon interacts one-to-one with an electron; individual red photons have insufficient energy}}"},
+        {"rule": "State classical wave prediction regarding intensity and emission", "op": "\\text{Classical wave theory: energy accumulates with intensity}", "to": "\\text{Electrons should be ejected if red light intensity is high enough}"},
+        {"rule": "State experimental outcome", "op": "\\text{Experimental reality: threshold cutoff}", "to": "\\text{Zero electron emission occurs regardless of brightness or exposure time}"},
+        {"rule": "Apply Einstein's photon model to explain threshold condition", "op": "E = hf < W_0", "to": "\\text{Each photon interacts one-to-one with an electron; individual red photons have insufficient energy}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -392,8 +392,8 @@ def _build_06(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "Work function: The minimum amount of energy needed to emit an electron from the surface of a metal; It depends ONLY on the type of metal."
     steps = [
-        {"rule": "State definition of work function", "op": "\\text{{Definition}}", "to": "\\text{{Minimum energy required to eject an electron from the surface of a metal}}"},
-        {"rule": "State dependency of work function", "op": "\\text{{Material property}}", "to": "\\text{{Depends only on the type of metal (cathode material), independent of light intensity or frequency}}"},
+        {"rule": "State definition of work function", "op": "\\text{Definition}", "to": "\\text{Minimum energy required to eject an electron from the surface of a metal}"},
+        {"rule": "State dependency of work function", "op": "\\text{Material property}", "to": "\\text{Depends only on the type of metal (cathode material), independent of light intensity or frequency}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -422,7 +422,7 @@ def _build_07(rng: random.Random) -> Dict[str, Any]:
     )
     ans = f"Threshold frequency: The minimum frequency of light needed to emit electrons from a certain metal surface; $f_0 = {_fmt_sci(f0)}\\text{{ Hz}}$"
     steps = [
-        {"rule": "State definition of threshold frequency", "op": "\\text{{Definition}}", "to": "\\text{{Minimum frequency of incident radiation needed to eject electrons from a metal surface}}"},
+        {"rule": "State definition of threshold frequency", "op": "\\text{Definition}", "to": "\\text{Minimum frequency of incident radiation needed to eject electrons from a metal surface}"},
         {"rule": "Apply W0 = h f0 to calculate threshold frequency", "op": f"f_0 = \\frac{{W_0}}{{h}} = \\frac{{{_fmt_sci(w0)}}}{{6{{,}}63 \\times 10^{{-34}}}}", "to": f"{_fmt_sci(f0)}\\text{{ Hz}}"},
     ]
     return _base_contract(
@@ -454,7 +454,7 @@ def _build_08(rng: random.Random) -> Dict[str, Any]:
     )
     ans = f"Threshold wavelength: The maximum wavelength of radiation that will emit photoelectrons from a metal surface; $\\lambda_0 = {_fmt_sa(lambda0_nm)}\\text{{ nm}}$"
     steps = [
-        {"rule": "State definition of threshold wavelength", "op": "\\text{{Definition}}", "to": "\\text{{Maximum wavelength of incident light capable of ejecting photoelectrons}}"},
+        {"rule": "State definition of threshold wavelength", "op": "\\text{Definition}", "to": "\\text{Maximum wavelength of incident light capable of ejecting photoelectrons}"},
         {"rule": "Apply lambda0 = hc / W0", "op": f"\\lambda_0 = \\frac{{hc}}{{W_0}} = \\frac{{(6{{,}}63 \\times 10^{{-34}})(3{{,}}0 \\times 10^8)}}{{{_fmt_sci(w0)}}}", "to": f"{_fmt_sci(lambda0_m)}\\text{{ m}} = {_fmt_sa(lambda0_nm)}\\text{{ nm}}"},
     ]
     return _base_contract(
@@ -481,11 +481,11 @@ def _build_09(rng: random.Random) -> Dict[str, Any]:
         "In a laboratory investigation, light of variable frequency is incident on an unknown metal surface. "
         f"Photoelectrons are emitted only when the incident frequency is greater than or equal to ${_fmt_sci(f0)}\\text{{ Hz}}$.\n\n"
         "Reference data for work functions:\n"
-        "- Caesium: $3{{,}}42 \\times 10^{-19}\\text{ J}$\n"
-        "- Sodium: $3{{,}}78 \\times 10^{-19}\\text{ J}$\n"
-        "- Zinc: $6{{,}}88 \\times 10^{-19}\\text{ J}$\n"
-        "- Copper: $7{{,}}52 \\times 10^{-19}\\text{ J}$\n"
-        "- Platinum: $1{{,}}01 \\times 10^{-18}\\text{ J}$\n\n"
+        "- Caesium: $3{,}42 \\times 10^{-19}\\text{ J}$\n"
+        "- Sodium: $3{,}78 \\times 10^{-19}\\text{ J}$\n"
+        "- Zinc: $6{,}88 \\times 10^{-19}\\text{ J}$\n"
+        "- Copper: $7{,}52 \\times 10^{-19}\\text{ J}$\n"
+        "- Platinum: $1{,}01 \\times 10^{-18}\\text{ J}$\n\n"
         "1. Calculate the work function $W_0$ of this unknown metal in Joules.\n"
         "2. Identify the metal from the reference table."
     )
@@ -559,11 +559,11 @@ def _build_11(rng: random.Random) -> Dict[str, Any]:
         f"Ultraviolet radiation of frequency ${_fmt_sci(f_inc)}\\text{{ Hz}}$ is incident on a {metal['name']} cathode "
         f"with a work function of ${_fmt_sci(w0)}\\text{{ J}}$.\n\n"
         "1. Write down Einstein's photoelectric equation in symbols.\n"
-        "2. Calculate the maximum kinetic energy ($K_{{\\max}}$) of the emitted photoelectrons in Joules."
+        "2. Calculate the maximum kinetic energy ($K_{\\max}$) of the emitted photoelectrons in Joules."
     )
     ans = f"$E = W_0 + K_{{\\max}}$ ($hf = W_0 + K_{{\\max}}$); $K_{{\\max}} = {_fmt_sci(k_max)}\\text{{ J}}$"
     steps = [
-        {"rule": "State Einstein's photoelectric equation", "op": "E = W_0 + K_{{\\max}} \\implies hf = W_0 + K_{{\\max}}", "to": "\\text{Conservation of energy for photon-electron interaction}"},
+        {"rule": "State Einstein's photoelectric equation", "op": "E = W_0 + K_{\\max} \\implies hf = W_0 + K_{\\max}", "to": "\\text{Conservation of energy for photon-electron interaction}"},
         {"rule": "Substitute known values and solve for K_max", "op": f"K_{{\\max}} = hf - W_0 = (6{{,}}63 \\times 10^{{-34}})({_fmt_sci(f_inc)}) - {_fmt_sci(w0)}", "to": f"{_fmt_sci(k_max)}\\text{{ J}}"},
     ]
     return _base_contract(
@@ -596,8 +596,8 @@ def _build_12(rng: random.Random) -> Dict[str, Any]:
     prompt = (
         f"Monochromatic light of frequency ${_fmt_sci(f_inc)}\\text{{ Hz}}$ shines on a {metal['name']} surface. "
         f"The work function of the metal is ${_fmt_sa(w0_ev)}\\text{{ eV}}$.\n\n"
-        "1. Calculate the energy of an incident photon in electron-volts ($\\text{{eV}}$).\n"
-        "2. Calculate the maximum kinetic energy ($K_{{\\max}}$) of the emitted photoelectrons in $\\text{{eV}}$."
+        "1. Calculate the energy of an incident photon in electron-volts ($\\text{eV}$).\n"
+        "2. Calculate the maximum kinetic energy ($K_{\\max}$) of the emitted photoelectrons in $\\text{eV}$."
     )
     ans = f"$E_{{\\text{{photon}}}} = {_fmt_sa(e_photon_ev)}\\text{{ eV}}$, $K_{{\\max}} = {_fmt_sa(k_max_ev)}\\text{{ eV}}$"
     steps = [
@@ -630,8 +630,8 @@ def _build_13(rng: random.Random) -> Dict[str, Any]:
 
     prompt = (
         f"A beam of light of frequency ${_fmt_sci(f_inc)}\\text{{ Hz}}$ is directed at a {metal['name']} cathode ($W_0 = {_fmt_sci(w0)}\\text{{ J}}$).\n\n"
-        "1. Calculate the maximum kinetic energy ($K_{{\\max}}$) of the ejected electrons.\n"
-        "2. Calculate the maximum speed ($v_{{\\max}}$) of the emitted photoelectrons. (Take $m_e = 9{{,}}11 \\times 10^{-31}\\text{{ kg}}$.)"
+        "1. Calculate the maximum kinetic energy ($K_{\\max}$) of the ejected electrons.\n"
+        "2. Calculate the maximum speed ($v_{\\max}$) of the emitted photoelectrons. (Take $m_e = 9{,}11 \\times 10^{-31}\\text{ kg}$.)"
     )
     ans = f"$K_{{\\max}} = {_fmt_sci(k_max)}\\text{{ J}}$, $v_{{\\max}} = {_fmt_sci(v_max)}\\text{{ m}}\\cdot\\text{{s}}^{{-1}}$"
     steps = [
@@ -736,7 +736,7 @@ def _build_16(rng: random.Random) -> Dict[str, Any]:
     )
     ans = f"$K_2$ is greater than $2 K_1$ ($K_2 > 2 K_1$); Proof: $K_2 = 2hf_1 - W_0 = 2(W_0 + K_1) - W_0 = 2K_1 + W_0 > 2K_1$"
     steps = [
-        {"rule": "State relationship", "op": "\\text{{Comparison}}", "to": "K_2 > 2 K_1"},
+        {"rule": "State relationship", "op": "\\text{Comparison}", "to": "K_2 > 2 K_1"},
         {"rule": "Formulate algebraic proof using photoelectric equation", "op": "K_2 = h(2f_1) - W_0 = 2hf_1 - W_0 = 2(W_0 + K_1) - W_0 = 2K_1 + W_0", "to": "\\text{Since } W_0 > 0,\\; K_2 > 2K_1"},
     ]
     return _base_contract(
@@ -759,15 +759,15 @@ def _build_17(rng: random.Random) -> Dict[str, Any]:
     prompt = (
         f"Monochromatic blue light shines on a clean {metal} cathode in a vacuum photocell, causing photoelectrons to be ejected.\n\n"
         "The intensity (brightness) of the blue light is now increased while its frequency remains constant.\n\n"
-        "1. State the effect of this change on the maximum kinetic energy ($K_{{\\max}}$) of the emitted photoelectrons. (Choose from *increases*, *decreases*, or *remains unchanged*).\n"
-        "2. State the effect of this change on the maximum speed ($v_{{\\max}}$) of the emitted photoelectrons.\n"
+        "1. State the effect of this change on the maximum kinetic energy ($K_{\\max}$) of the emitted photoelectrons. (Choose from *increases*, *decreases*, or *remains unchanged*).\n"
+        "2. State the effect of this change on the maximum speed ($v_{\\max}$) of the emitted photoelectrons.\n"
         "3. Provide a clear scientific explanation based on the photon model of light."
     )
     ans = "1. Remains unchanged; 2. Remains unchanged; 3. Increasing intensity increases the number of photons per second, but does not alter the energy of individual photons ($E = hf$). Since each electron absorbs only one photon, $K_{\\max}$ and $v_{\\max}$ remain constant."
     steps = [
-        {"rule": "State effect on K_max", "op": "K_{{\\max}} = hf - W_0", "to": "\\text{{Remains unchanged}}"},
-        {"rule": "State effect on v_max", "op": "v_{{\\max}} = \\sqrt{2 K_{{\\max}}/m_e}", "to": "\\text{{Remains unchanged}}"},
-        {"rule": "Explain via photon theory", "op": "\\text{{One-to-one interaction}}", "to": "\\text{{Intensity changes photon arrival rate, not individual photon energy}}"},
+        {"rule": "State effect on K_max", "op": "K_{\\max} = hf - W_0", "to": "\\text{Remains unchanged}"},
+        {"rule": "State effect on v_max", "op": "v_{\\max} = \\sqrt{2 K_{\\max}/m_e}", "to": "\\text{Remains unchanged}"},
+        {"rule": "Explain via photon theory", "op": "\\text{One-to-one interaction}", "to": "\\text{Intensity changes photon arrival rate, not individual photon energy}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -795,7 +795,7 @@ def _build_18(rng: random.Random) -> Dict[str, Any]:
     )
     ans = f"Increases by a factor of {_fmt_sa(factor)}; Photocurrent increases by a factor of {_fmt_sa(factor)}"
     steps = [
-        {"rule": "Relate light intensity to photon arrival rate", "op": "\\text{{Intensity}} \\propto \\text{{photons per second}}", "to": f"\\text{{Ejection rate increases by a factor of }} {_fmt_sa(factor)}"},
+        {"rule": "Relate light intensity to photon arrival rate", "op": "\\text{Intensity} \\propto \\text{photons per second}", "to": f"\\text{{Ejection rate increases by a factor of }} {_fmt_sa(factor)}"},
         {"rule": "Relate emission rate to electric current", "op": f"I = \\frac{{\\Delta q}}{{\\Delta t}} = \\frac{{n_e e}}{{\\Delta t}}", "to": f"\\text{{Photocurrent increases by factor of }} {_fmt_sa(factor)}"},
     ]
     return _base_contract(
@@ -822,9 +822,9 @@ def _build_19(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "1. Instantaneously (within less than $10^{-9}\\text{ s}$ / no time delay); 2. Classical waves spread energy uniformly across the surface, so an electron would have to wait hours to accumulate enough energy; 3. Photon energy is concentrated in localized packets; a single photon delivers all its energy to an electron in an instantaneous one-to-one collision."
     steps = [
-        {"rule": "State observation of instantaneous emission", "op": "\\Delta t < 10^{{-9}}\\text{{ s}}", "to": "\\text{{Instantaneous emission with no time lag}}"},
-        {"rule": "Explain classical wave theory prediction of time lag", "op": "\\text{{Continuous wave energy distribution}}", "to": "\\text{{Low intensity waves spread energy thinly, requiring time to accumulate W_0}}"},
-        {"rule": "Explain quantum photon mechanism", "op": "\\text{{Localized energy packet}}", "to": "\\text{{Instantaneous all-or-nothing energy transfer in one-to-one collision}}"},
+        {"rule": "State observation of instantaneous emission", "op": "\\Delta t < 10^{-9}\\text{ s}", "to": "\\text{Instantaneous emission with no time lag}"},
+        {"rule": "Explain classical wave theory prediction of time lag", "op": "\\text{Continuous wave energy distribution}", "to": "\\text{Low intensity waves spread energy thinly, requiring time to accumulate W_0}"},
+        {"rule": "Explain quantum photon mechanism", "op": "\\text{Localized energy packet}", "to": "\\text{Instantaneous all-or-nothing energy transfer in one-to-one collision}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -851,12 +851,12 @@ def _build_20(rng: random.Random) -> Dict[str, Any]:
         f"A {metal['name']} cathode ($W_0 = {_fmt_sci(w0)}\\text{{ J}}$) is illuminated by radiation of wavelength $\\lambda_1 = {_fmt_sa(lambda1_nm)}\\text{{ nm}}$.\n\n"
         f"The wavelength of the incident radiation is now decreased to $\\lambda_2 = {_fmt_sa(lambda2_nm)}\\text{{ nm}}$.\n\n"
         "1. Explain what happens to the energy of the incident photons when the wavelength decreases.\n"
-        "2. State the effect of this decrease in wavelength on the maximum speed ($v_{{\\max}}$) of the emitted photoelectrons."
+        "2. State the effect of this decrease in wavelength on the maximum speed ($v_{\\max}$) of the emitted photoelectrons."
     )
     ans = "1. Photon energy increases because $E = \\frac{hc}{\\lambda}$; 2. Maximum speed of photoelectrons increases because $K_{\\max} = E - W_0$ increases, and $v_{\\max} = \\sqrt{2K_{\\max}/m_e}$."
     steps = [
-        {"rule": "Relate wavelength to photon energy", "op": "E = \\frac{{hc}}{{\\lambda}}", "to": "\\text{{Decreasing wavelength increases photon energy}}"},
-        {"rule": "Relate photon energy to photoelectron speed", "op": "v_{{\\max}} = \\sqrt{{\\frac{{2(E - W_0)}}{{m_e}}}}", "to": "\\text{{Maximum speed increases}}"},
+        {"rule": "Relate wavelength to photon energy", "op": "E = \\frac{hc}{\\lambda}", "to": "\\text{Decreasing wavelength increases photon energy}"},
+        {"rule": "Relate photon energy to photoelectron speed", "op": "v_{\\max} = \\sqrt{{\\frac{2(E - W_0)}{m_e}}}", "to": "\\text{Maximum speed increases}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -876,15 +876,15 @@ def _build_21(rng: random.Random) -> Dict[str, Any]:
     sub = "21_stopping_potential_definition_and_principle"
     prompt = (
         "In a photoelectric cell experiment, a variable reverse (retarding) voltage is applied between the anode and cathode.\n\n"
-        "1. Define the term **stopping potential** ($V_{{\\text{{stop}}}}$).\n"
-        "2. State the equation that connects the stopping potential ($V_{{\\text{{stop}}}}$) to the maximum kinetic energy ($K_{{\\max}}$) of the photoelectrons.\n"
-        "3. Explain why the photocurrent drops to zero when the applied reverse potential reaches $V_{{\\text{{stop}}}}$."
+        "1. Define the term **stopping potential** ($V_{\\text{stop}}$).\n"
+        "2. State the equation that connects the stopping potential ($V_{\\text{stop}}$) to the maximum kinetic energy ($K_{\\max}$) of the photoelectrons.\n"
+        "3. Explain why the photocurrent drops to zero when the applied reverse potential reaches $V_{\\text{stop}}$."
     )
     ans = "1. Stopping potential: The minimum retarding potential difference needed to stop the fastest emitted photoelectrons from reaching the collector anode; 2. $e V_{\\text{stop}} = K_{\\max}$; 3. The retarding electric field does negative work on the photoelectrons ($W = -e V_{\\text{stop}}$); when this work equals $K_{\\max}$, even the most energetic electrons are brought to rest before touching the anode."
     steps = [
-        {"rule": "Define stopping potential", "op": "\\text{{Definition}}", "to": "\\text{{Minimum reverse potential required to reduce photocurrent to zero}}"},
-        {"rule": "State relationship with maximum kinetic energy", "op": "e V_{{\\text{{stop}}}} = K_{{\\max}}", "to": "V_{{\\text{{stop}}}} = \\frac{{K_{{\\max}}}}{{e}}"},
-        {"rule": "Explain electrostatic stopping mechanism", "op": "W_{{\\text{{electric}}}} = qV = K_{{\\max}}", "to": "\\text{{Fastest electrons lose all kinetic energy against electric field}}"},
+        {"rule": "Define stopping potential", "op": "\\text{Definition}", "to": "\\text{Minimum reverse potential required to reduce photocurrent to zero}"},
+        {"rule": "State relationship with maximum kinetic energy", "op": "e V_{\\text{stop}} = K_{\\max}", "to": "V_{\\text{stop}} = \\frac{K_{\\max}}{e}"},
+        {"rule": "Explain electrostatic stopping mechanism", "op": "W_{\\text{electric}} = qV = K_{\\max}", "to": "\\text{Fastest electrons lose all kinetic energy against electric field}"},
     ]
     return _base_contract(
         subskill=sub,
@@ -907,11 +907,11 @@ def _build_22(rng: random.Random) -> Dict[str, Any]:
 
     prompt = (
         f"Photoelectrons emitted from a photocell surface have a maximum kinetic energy of ${_fmt_sci(k_max_j)}\\text{{ J}}$.\n\n"
-        "Calculate the stopping potential ($V_{{\\text{{stop}}}}$) required to reduce the photocurrent to zero."
+        "Calculate the stopping potential ($V_{\\text{stop}}$) required to reduce the photocurrent to zero."
     )
     ans = f"$V_{{\\text{{stop}}}} = {_fmt_sa(v_stop)}\\text{{ V}}$"
     steps = [
-        {"rule": "Apply stopping potential equation e * V_stop = K_max", "op": "e V_{{\\text{{stop}}}} = K_{{\\max}} \\implies V_{{\\text{{stop}}}} = \\frac{{K_{{\\max}}}}{{e}}", "to": f"V_{{\\text{{stop}}}} = \\frac{{{_fmt_sci(k_max_j)}}}{{1{{,}}6 \\times 10^{{-19}}}}"},
+        {"rule": "Apply stopping potential equation e * V_stop = K_max", "op": "e V_{\\text{stop}} = K_{\\max} \\implies V_{\\text{stop}} = \\frac{K_{\\max}}{e}", "to": f"V_{{\\text{{stop}}}} = \\frac{{{_fmt_sci(k_max_j)}}}{{1{{,}}6 \\times 10^{{-19}}}}"},
         {"rule": "Calculate numerical stopping potential", "op": f"V_{{\\text{{stop}}}} = \\frac{{{_fmt_sci(k_max_j)}}}{{1{{,}}6 \\times 10^{{-19}}}}", "to": f"{_fmt_sa(v_stop)}\\text{{ V}}"},
     ]
     return _base_contract(
@@ -941,8 +941,8 @@ def _build_23(rng: random.Random) -> Dict[str, Any]:
     prompt = (
         f"Radiation of frequency ${_fmt_sci(f_inc)}\\text{{ Hz}}$ shines on a {metal['name']} photocell cathode "
         f"with a work function of ${_fmt_sci(w0)}\\text{{ J}}$.\n\n"
-        "1. Calculate the maximum kinetic energy ($K_{{\\max}}$) of the emitted photoelectrons.\n"
-        "2. Calculate the stopping potential ($V_{{\\text{{stop}}}}$) in Volts."
+        "1. Calculate the maximum kinetic energy ($K_{\\max}$) of the emitted photoelectrons.\n"
+        "2. Calculate the stopping potential ($V_{\\text{stop}}$) in Volts."
     )
     ans = f"$K_{{\\max}} = {_fmt_sci(k_max)}\\text{{ J}}$, $V_{{\\text{{stop}}}} = {_fmt_sa(v_stop)}\\text{{ V}}$"
     steps = [
@@ -973,13 +973,13 @@ def _build_24(rng: random.Random) -> Dict[str, Any]:
         "Refer to the accompanying vector diagram illustrating a vacuum photocell connected in a circuit with a variable retarding potential source and a microammeter.\n\n"
         f"Monochromatic ultraviolet light of frequency ${_fmt_sa(f_inc_14)} \\times 10^{{14}}\\text{{ Hz}}$ strikes the cathode, emitting electrons towards the anode.\n\n"
         "1. Identify the polarity of the anode relative to the cathode in a retarding (stopping potential) circuit.\n"
-        "2. Explain what happens to the reading on the microammeter as the retarding voltage is gradually increased from $0\\text{{ V}}$ up to the stopping potential $V_{{\\text{{stop}}}}$.\n"
+        "2. Explain what happens to the reading on the microammeter as the retarding voltage is gradually increased from $0\\text{ V}$ up to the stopping potential $V_{\\text{stop}}$.\n"
         f"3. If the microammeter reading reaches exactly zero when the reverse voltage is ${_fmt_sa(v_ret)}\\text{{ V}}$, state the maximum kinetic energy of the photoelectrons in electron-volts ($\\text{{eV}}$)."
     )
     ans = f"Anode is negative relative to cathode; Microammeter reading decreases steadily to zero; $K_{{\\max}} = {_fmt_sa(v_ret)}\\text{{ eV}}$"
     steps = [
-        {"rule": "Identify anode polarity in retarding configuration", "op": "\\text{{Retarding configuration}}", "to": "\\text{{Anode is negative, cathode is positive}}"},
-        {"rule": "Explain current decrease as retarding potential opposes electrons", "op": "\\text{{Opposing electric force}}", "to": "\\text{{Fewer electrons reach the anode; current drops to zero at }} V_{{\\text{{stop}}}}"},
+        {"rule": "Identify anode polarity in retarding configuration", "op": "\\text{Retarding configuration}", "to": "\\text{Anode is negative, cathode is positive}"},
+        {"rule": "Explain current decrease as retarding potential opposes electrons", "op": "\\text{Opposing electric force}", "to": "\\text{Fewer electrons reach the anode; current drops to zero at } V_{\\text{stop}}"},
         {"rule": "Convert stopping potential directly to maximum kinetic energy in eV", "op": f"K_{{\\max}} = e V_{{\\text{{stop}}}} \\implies K_{{\\max}} = {_fmt_sa(v_ret)}\\text{{ eV}}", "to": f"{_fmt_sa(v_ret)}\\text{{ eV}}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Photocell Retarding Circuit Diagram"}
@@ -1013,9 +1013,9 @@ def _build_25(rng: random.Random) -> Dict[str, Any]:
     )
     ans = "1. The gold leaf collapses rapidly (UV light ejects electrons, discharging the negative electroscope); 2. The leaf remains diverged (glass absorbs UV radiation); 3. The leaf does not collapse (any ejected electrons are immediately attracted back to the positively charged plate)."
     steps = [
-        {"rule": "Explain discharge of negative electroscope under UV light", "op": "\\text{{Photoelectric ejection of electrons}}", "to": "\\text{{Negatively charged zinc loses excess electrons; leaf collapses}}"},
-        {"rule": "Explain effect of inserting glass plate", "op": "\\text{{UV absorption by glass}}", "to": "\\text{{Glass blocks UV radiation; no electrons ejected; leaf stays diverged}}"},
-        {"rule": "Explain behavior with positively charged electroscope", "op": "\\text{{Electrostatic attraction to positive plate}}", "to": "\\text{{Positive plate pulls ejected electrons back; net positive charge remains}}"},
+        {"rule": "Explain discharge of negative electroscope under UV light", "op": "\\text{Photoelectric ejection of electrons}", "to": "\\text{Negatively charged zinc loses excess electrons; leaf collapses}"},
+        {"rule": "Explain effect of inserting glass plate", "op": "\\text{UV absorption by glass}", "to": "\\text{Glass blocks UV radiation; no electrons ejected; leaf stays diverged}"},
+        {"rule": "Explain behavior with positively charged electroscope", "op": "\\text{Electrostatic attraction to positive plate}", "to": "\\text{Positive plate pulls ejected electrons back; net positive charge remains}"},
     ]
     d_spec = {"kind": "inline_svg", "svg": svg_str, "diagram_role": "context", "title": "Gold-Leaf Electroscope Photoelectric Investigation"}
     return _base_contract(

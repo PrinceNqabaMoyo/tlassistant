@@ -34,7 +34,7 @@ def arch_26_evaluate_expression_with_brackets_substitution(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_26",
-        "hints": {"tier_1": "Calculate 5 + 3 first.", "tier_2": "4 * 8 = 32.", "tier_3": ans},
+        "hints": {"tier_1": "Calculate 5 + 3 first.", "tier_2": 'Recall the governing rule, relationship, or classification for evaluate expression with brackets substitution and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for evaluate expression with brackets substitution, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["brackets_order_of_operations_error"]
     }
 
@@ -67,7 +67,7 @@ def arch_27_evaluate_quadratic_term_x_squared_substitution(rng: random.Random) -
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_27",
-        "hints": {"tier_1": "Square 4 first to get 16.", "tier_2": "2(16) + 3 = 35.", "tier_3": ans},
+        "hints": {"tier_1": "Square 4 first to get 16.", "tier_2": 'Recall the governing rule, relationship, or classification for evaluate quadratic term x squared substitution and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for evaluate quadratic term x squared substitution, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["multiplying_before_squaring_in_substitution"]
     }
 
@@ -98,7 +98,7 @@ def arch_28_evaluate_cubic_term_x_cubed_substitution(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_28",
-        "hints": {"tier_1": "3 * 3 * 3 = 27.", "tier_2": "27 - 5 = 22.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to evaluate cubic term x cubed substitution within Algebraic Expressions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for evaluate cubic term x cubed substitution and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for evaluate cubic term x cubed substitution, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["cubing_evaluated_as_multiplying_by_3"]
     }
 
@@ -127,7 +127,7 @@ def arch_29_evaluate_two_variable_expression_substitution(rng: random.Random) ->
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_29",
-        "hints": {"tier_1": "3(4) = 12 and 2(7) = 14.", "tier_2": "12 + 14 = 26.", "tier_3": ans},
+        "hints": {"tier_1": "3(4) = 12 and 2(7) = 14.", "tier_2": 'Recall the governing rule, relationship, or classification for evaluate two variable expression substitution and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for evaluate two variable expression substitution, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["two_variable_substitution_slip"]
     }
 
@@ -155,7 +155,7 @@ def arch_30_translate_consecutive_numbers_algebraic_expression(rng: random.Rando
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_30",
-        "hints": {"tier_1": "Consecutive numbers differ by 1.", "tier_2": "n + 1.", "tier_3": "n + 1"},
+        "hints": {"tier_1": "Consecutive numbers differ by 1.", "tier_2": 'Recall the governing rule, relationship, or classification for translate consecutive numbers algebraic expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate consecutive numbers algebraic expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["consecutive_number_algebraic_expression_error"]
     }
 
@@ -186,7 +186,7 @@ def arch_31_translate_even_and_odd_numbers_algebraic_representation(rng: random.
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_31",
-        "hints": {"tier_1": "Even numbers are multiples of 2.", "tier_2": "2k and 2k + 1.", "tier_3": ans},
+        "hints": {"tier_1": "Even numbers are multiples of 2.", "tier_2": 'Recall the governing rule, relationship, or classification for translate even and odd numbers algebraic representation and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate even and odd numbers algebraic representation, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["even_odd_algebraic_notation_confusion"]
     }
 
@@ -216,7 +216,7 @@ def arch_32_translate_age_word_problem_to_expression(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_32",
-        "hints": {"tier_1": "3 times x, plus 4.", "tier_2": "3x + 4.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to translate age word problem to expression within Algebraic Expressions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for translate age word problem to expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate age word problem to expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["age_word_problem_translation_slip"]
     }
 
@@ -247,7 +247,7 @@ def arch_33_translate_money_rand_cents_to_expression(rng: random.Random) -> Dict
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_33",
-        "hints": {"tier_1": "How many cents in 1 Rand?", "tier_2": "100r + c.", "tier_3": ans},
+        "hints": {"tier_1": "How many cents in 1 Rand?", "tier_2": 'Recall the governing rule, relationship, or classification for translate money rand cents to expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate money rand cents to expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["currency_conversion_in_algebraic_expression"]
     }
 
@@ -275,7 +275,7 @@ def arch_34_translate_geometric_perimeter_square_to_expression(rng: random.Rando
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_34",
-        "hints": {"tier_1": "Add all 4 sides.", "tier_2": "4s.", "tier_3": ans},
+        "hints": {"tier_1": 'Focus on the core quantities and terms linked to translate geometric perimeter square to expression within Algebraic Expressions 1.', "tier_2": 'Recall the governing rule, relationship, or classification for translate geometric perimeter square to expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate geometric perimeter square to expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["perimeter_vs_area_formula_confusion"]
     }
 
@@ -307,7 +307,7 @@ def arch_35_translate_geometric_perimeter_triangle_to_expression(rng: random.Ran
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_35",
-        "hints": {"tier_1": "Add the 3 sides together.", "tier_2": "3a + 7.", "tier_3": ans},
+        "hints": {"tier_1": "Add the 3 sides together.", "tier_2": 'Recall the governing rule, relationship, or classification for translate geometric perimeter triangle to expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate geometric perimeter triangle to expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["combining_unlike_terms_in_perimeter"]
     }
 
@@ -338,7 +338,7 @@ def arch_36_translate_geometric_area_rectangle_to_expression(rng: random.Random)
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_36",
-        "hints": {"tier_1": "Multiply width by length.", "tier_2": "3(x + 4).", "tier_3": ans},
+        "hints": {"tier_1": "Multiply width by length.", "tier_2": 'Recall the governing rule, relationship, or classification for translate geometric area rectangle to expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate geometric area rectangle to expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["rectangle_area_formula_slip"]
     }
 
@@ -398,7 +398,7 @@ def arch_38_identify_coefficient_in_fractional_algebraic_term(rng: random.Random
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_38",
-        "hints": {"tier_1": "x/4 is the same as (1/4) * x.", "tier_2": "Coefficient is 1/4.", "tier_3": ans},
+        "hints": {"tier_1": "x/4 is the same as (1/4) * x.", "tier_2": 'Recall the governing rule, relationship, or classification for identify coefficient in fractional algebraic term and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify coefficient in fractional algebraic term, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["reporting_denominator_alone_as_coefficient"]
     }
 
@@ -427,7 +427,7 @@ def arch_39_identify_degree_of_linear_expression(rng: random.Random) -> Dict[str
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_39",
-        "hints": {"tier_1": "What is the highest power of x?", "tier_2": "Degree is 1.", "tier_3": ans},
+        "hints": {"tier_1": "What is the highest power of x?", "tier_2": 'Recall the governing rule, relationship, or classification for identify degree of linear expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify degree of linear expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["degree_identification_slip"]
     }
 
@@ -456,7 +456,7 @@ def arch_40_identify_degree_of_quadratic_expression(rng: random.Random) -> Dict[
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_40",
-        "hints": {"tier_1": "Look at the highest power of x.", "tier_2": "Degree is 2.", "tier_3": ans},
+        "hints": {"tier_1": "Look at the highest power of x.", "tier_2": 'Recall the governing rule, relationship, or classification for identify degree of quadratic expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for identify degree of quadratic expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["quadratic_degree_slip"]
     }
 
@@ -518,7 +518,7 @@ def arch_42_evaluate_expression_table_multiple_substitutions(rng: random.Random)
         "canonical_solution": sol,
         "marks": 3,
         "learning_objective_id": "math_g7_alg1_42",
-        "hints": {"tier_1": "Substitute 1, 2, 3 into 2x - 3.", "tier_2": "-1, 1, 3.", "tier_3": ans},
+        "hints": {"tier_1": "Substitute 1, 2, 3 into 2x - 3.", "tier_2": 'Recall the governing rule, relationship, or classification for evaluate expression table multiple substitutions and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for evaluate expression table multiple substitutions, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["multiple_substitution_integer_slip"]
     }
 
@@ -549,7 +549,7 @@ def arch_43_evaluate_expression_comparing_two_expressions_same_input(rng: random
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_43",
-        "hints": {"tier_1": "Substitute 6 into both.", "tier_2": "22 vs 23.", "tier_3": ans},
+        "hints": {"tier_1": "Substitute 6 into both.", "tier_2": 'Recall the governing rule, relationship, or classification for evaluate expression comparing two expressions same input and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for evaluate expression comparing two expressions same input, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["expression_comparison_slip"]
     }
 
@@ -580,7 +580,7 @@ def arch_44_translate_perimeter_of_compound_shape_to_expression(rng: random.Rand
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_44",
-        "hints": {"tier_1": "The perimeter of an L-shape equals 2(width + height).", "tier_2": "2x + 2y.", "tier_3": ans},
+        "hints": {"tier_1": "The perimeter of an L-shape equals 2(width + height).", "tier_2": 'Recall the governing rule, relationship, or classification for translate perimeter of compound shape to expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate perimeter of compound shape to expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["compound_shape_perimeter_inner_edge_miscount"]
     }
 
@@ -611,7 +611,7 @@ def arch_45_translate_discount_and_markup_to_expression(rng: random.Random) -> D
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_45",
-        "hints": {"tier_1": "Markup adds, discount subtracts.", "tier_2": "P + 30 and P - 15.", "tier_3": ans},
+        "hints": {"tier_1": "Markup adds, discount subtracts.", "tier_2": 'Recall the governing rule, relationship, or classification for translate discount and markup to expression and write out the setup step.', "tier_3": ans},
         "misconception_tags": ["markup_discount_operation_inversion"]
     }
 
@@ -639,7 +639,7 @@ def arch_46_translate_speed_distance_time_to_expression(rng: random.Random) -> D
         "canonical_solution": sol,
         "marks": 1,
         "learning_objective_id": "math_g7_alg1_46",
-        "hints": {"tier_1": "Distance divided by time.", "tier_2": "d/t.", "tier_3": ans},
+        "hints": {"tier_1": "Distance divided by time.", "tier_2": 'Recall the governing rule, relationship, or classification for translate speed distance time to expression and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for translate speed distance time to expression, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["speed_formula_fraction_inversion"]
     }
 
@@ -706,7 +706,7 @@ def arch_48_detecting_algebraic_syntax_errors_misconceptions(rng: random.Random)
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_48",
-        "hints": {"tier_1": "3 times x is written without the times sign.", "tier_2": "3x, not 3^x.", "tier_3": ans},
+        "hints": {"tier_1": "3 times x is written without the times sign.", "tier_2": 'Recall the governing rule, relationship, or classification for detecting algebraic syntax errors misconceptions and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for detecting algebraic syntax errors misconceptions, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["confusing_multiplication_with_exponents"]
     }
 
@@ -739,7 +739,7 @@ def arch_49_reverse_evaluation_find_input_for_given_expression_value(rng: random
         "canonical_solution": sol,
         "marks": 2,
         "learning_objective_id": "math_g7_alg1_49",
-        "hints": {"tier_1": "Add 3 to 27, then divide by 5.", "tier_2": "30 / 5 = 6.", "tier_3": ans},
+        "hints": {"tier_1": "Add 3 to 27, then divide by 5.", "tier_2": 'Recall the governing rule, relationship, or classification for reverse evaluation find input for given expression value and write out the setup step.', "tier_3": 'Execute the full calculation or structured reasoning for reverse evaluation find input for given expression value, checking units, signs, and Algebraic Expressions 1 conventions.'},
         "misconception_tags": ["reverse_algebraic_substitution_slip"]
     }
 

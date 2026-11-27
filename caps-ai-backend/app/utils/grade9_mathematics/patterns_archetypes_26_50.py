@@ -393,7 +393,7 @@ def arch_33_contextual_taxi_fare_linear_pattern(rng: random.Random) -> Dict[str,
         "hints": [
             "Fare = (cost per km * distance) + base fee.",
             f"Multiply {per_km} by {km} and add {base_fee}.",
-            f"Fare: R{fare}.",
+            'Execute the full calculation or structured reasoning for contextual taxi fare linear pattern, checking units, signs, and Patterns conventions.',
         ],
     }
 
@@ -438,8 +438,8 @@ def arch_34_contextual_savings_plan_arithmetic_growth(rng: random.Random) -> Dic
         ],
         "hints": [
             f"Balance = {monthly} * months + {init}.",
-            f"Substitute n = 12.",
-            f"Total: R{tot}.",
+            'Recall the governing rule, relationship, or classification for contextual savings plan arithmetic growth and write out the setup step.',
+            'Execute the full calculation or structured reasoning for contextual savings plan arithmetic growth, checking units, signs, and Patterns conventions.',
         ],
     }
 
@@ -632,7 +632,7 @@ def arch_38_two_sequences_find_common_term_and_position(rng: random.Random) -> D
         ],
         "hints": [
             "Set the two formulas equal to each other.",
-            "Solve for n.",
+            'Recall the governing rule, relationship, or classification for two sequences find common term and position and write out the setup step.',
             f"Answers: n = {n_common} and value = {ans_val}.",
         ],
     }
@@ -686,7 +686,7 @@ def arch_39_sequence_with_alternating_addition_and_subtraction(rng: random.Rando
         ],
         "hints": [
             f"Check the difference between consecutive numbers: +{add_s} then -{sub_s}.",
-            f"Next terms: {ans}.",
+            'Recall the governing rule, relationship, or classification for sequence with alternating addition and subtraction and write out the setup step.',
         ],
     }
 
@@ -771,8 +771,8 @@ def arch_41_nested_bracket_pattern_expansion(rng: random.Random) -> Dict[str, An
             {"desc": f"Calculate {target_n} * {target_n+1} = {ans}", "marks": 1},
         ],
         "hints": [
-            f"Multiply {target_n} by {target_n + 1}.",
-            f"Answer: {ans}.",
+            'Focus on the core quantities and terms linked to nested bracket pattern expansion within Patterns.',
+            'Recall the governing rule, relationship, or classification for nested bracket pattern expansion and write out the setup step.',
         ],
     }
 
@@ -865,8 +865,8 @@ def arch_43_geometric_pattern_dot_grid_growth(rng: random.Random) -> Dict[str, A
         ],
         "hints": [
             "Total dots = rows * columns.",
-            f"Multiply {stage_k} by {stage_k + 2}.",
-            f"Answer: {ans}.",
+            'Recall the governing rule, relationship, or classification for geometric pattern dot grid growth and write out the setup step.',
+            'Execute the full calculation or structured reasoning for geometric pattern dot grid growth, checking units, signs, and Patterns conventions.',
         ],
     }
 
@@ -907,9 +907,9 @@ def arch_44_contextual_tiered_staircase_block_pattern(rng: random.Random) -> Dic
             {"desc": f"Calculate total blocks {ans}", "marks": 1},
         ],
         "hints": [
-            f"Multiply {n_steps} by {n_steps + 1}.",
-            "Divide by 2.",
-            f"Total blocks: {ans}.",
+            'Focus on the core quantities and terms linked to contextual tiered staircase block pattern within Patterns.',
+            'Recall the governing rule, relationship, or classification for contextual tiered staircase block pattern and write out the setup step.',
+            'Execute the full calculation or structured reasoning for contextual tiered staircase block pattern, checking units, signs, and Patterns conventions.',
         ],
     }
 
@@ -956,8 +956,8 @@ def arch_45_seating_arrangement_tables_and_chairs(rng: random.Random) -> Dict[st
         ],
         "hints": [
             "Each table adds 2 side seats, plus 2 end seats.",
-            f"Formula: Sn = {ans}.",
-            f"Guests: {ans_seats}.",
+            'Recall the governing rule, relationship, or classification for seating arrangement tables and chairs and write out the setup step.',
+            'Execute the full calculation or structured reasoning for seating arrangement tables and chairs, checking units, signs, and Patterns conventions.',
         ],
     }
 
@@ -1094,8 +1094,8 @@ def arch_48_error_analysis_diagnosing_zeroth_term_omission(rng: random.Random) -
         ],
         "hints": [
             "c is the value before term 1 (the 0th term).",
-            f"c = {t1} - {d} = {c}.",
-            f"Correct: Tn = {correct_rule}.",
+            'Recall the governing rule, relationship, or classification for error analysis diagnosing zeroth term omission and write out the setup step.',
+            'Execute the full calculation or structured reasoning for error analysis diagnosing zeroth term omission, checking units, signs, and Patterns conventions.',
         ],
     }
 

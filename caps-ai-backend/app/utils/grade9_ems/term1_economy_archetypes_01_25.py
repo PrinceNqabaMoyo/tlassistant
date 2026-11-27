@@ -110,7 +110,7 @@ def _svg_spectrum(
             f'<text x="{tx}" y="{axis_y + 22}" text-anchor="middle" font-size="11" fill="#334155">{pct}%</text>'
         )
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">'
         f'<rect x="0" y="0" width="{width}" height="{height}" fill="#ffffff" rx="8"/>'
         f'<text x="{width // 2}" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">'
         f'Economic Systems Spectrum (% Market Allocation)</text>'
@@ -134,7 +134,7 @@ def _svg_public_private_bars(
     pub_w = max(24, round(max_bar * public_bn / total))
     priv_w = max(24, max_bar - pub_w)
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="100%" height="auto">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="100%">'
         f'<rect x="0" y="0" width="600" height="200" fill="#ffffff" rx="8"/>'
         f'<text x="300" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">'
         f'{entity}: Annual Spending Mix (Total R{total} billion)</text>'
@@ -196,7 +196,7 @@ def _build_01_basic_economic_problem_scarcity(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Compare unlimited community wants against finite government funds.",
             "tier_2": "Subtract available funds from total requested funds, then divide available by requested times 100.",
-            "tier_3": f"Shortfall = {wanted_m} - {available_m} = R{shortfall_m} million; Funded = ({available_m}/{wanted_m}) * 100 = {fmt_dec(pct_funded)}%.",
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["confuses_scarcity_with_poverty", "reverses_percentage_ratio"],
     )
@@ -235,7 +235,7 @@ def _build_02_defining_economic_system(rng: random.Random, mode: str) -> Dict[st
         hints={
             "tier_1": "Think at national scale rather than individual business or transport scale.",
             "tier_2": "An economic system answers what, how and for whom scarce goods are produced.",
-            "tier_3": f"Correct answer: {correct_def}.",
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["equates_economic_system_with_banking_only"],
         options=[correct_def] + distractors,
@@ -281,7 +281,7 @@ def _build_03_planned_economy_origin_command(rng: random.Random, mode: str) -> D
         hints={
             "tier_1": "Focus on central state directives and five-year targets.",
             "tier_2": "This command model comes from socialist/communist ideology.",
-            "tier_3": f"{sys_name}, originating in {origin}, seen in {examples}.",
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["confuses_command_with_mixed_economy"],
     )
@@ -321,7 +321,7 @@ def _build_04_planned_economy_ownership_control(rng: random.Random, mode: str) -
         hints={
             "tier_1": "Remember who controls resources when private enterprise is absent.",
             "tier_2": "In a command economy, factors of production belong to the state.",
-            "tier_3": correct,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["assumes_mixed_ownership_in_command_system"],
         options=options,
@@ -365,7 +365,7 @@ def _build_05_planned_economy_advantages(rng: random.Random, mode: str) -> Dict[
         hints={
             "tier_1": "Think about basic services, equality, employment and avoiding duplication.",
             "tier_2": "Focus on how central control allocates goods regardless of ability to pay.",
-            "tier_3": f"Advantages: {adv1}; and {adv2}.",
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["lists_market_advantages_under_planned_economy"],
     )
@@ -404,7 +404,7 @@ def _build_06_planned_economy_disadvantages(rng: random.Random, mode: str) -> Di
         hints={
             "tier_1": "Notice whether the problem stems from bureaucracy, missing incentives or limited variety.",
             "tier_2": "Ask why state managers neither respond to consumers nor fear bankruptcy.",
-            "tier_3": disad.capitalize(),
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["confuses_command_shortages_with_market_inflation"],
         options=[disad.capitalize()] + distractors,
@@ -457,7 +457,7 @@ def _build_07_iron_rice_bowl_incentive_analysis(rng: random.Random, mode: str) -
         hints={
             "tier_1": "Think of a rice bowl that never breaks—even if work performance drops.",
             "tier_2": "Compute (New output - Old output) / Old output * 100.",
-            "tier_3": f"Difference = {diff} units; Gain = ({diff}/{fixed_out}) * 100 = {fmt_dec(pct_gain)}%.",
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["equates_iron_rice_bowl_with_food_rationing_only"],
     )
@@ -493,7 +493,7 @@ def _build_08_market_economy_origin_capitalism(rng: random.Random, mode: str) ->
         hints={
             "tier_1": "Think about private enterprise and voluntary exchange.",
             "tier_2": "Adam Smith argued that self-interest in competitive markets serves society's needs.",
-            "tier_3": meaning.capitalize(),
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["thinks_invisible_hand_means_secret_government_control"],
         options=[meaning.capitalize()] + [d.capitalize() for d in distractors],
@@ -542,7 +542,7 @@ def _build_09_market_economy_price_mechanism(rng: random.Random, mode: str) -> D
         hints={
             "tier_1": "Divide price increase by original price, then link higher prices to firm profits.",
             "tier_2": "Profit-seeking businesses expand output wherever prices rise fastest.",
-            "tier_3": f"+{fmt_dec(pct_rise)}%; higher prices raise profits, drawing resources into producing {item}.",
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["thinks_government_sets_prices_in_pure_market"],
     )
@@ -588,7 +588,7 @@ def _build_10_market_economy_characteristics(rng: random.Random, mode: str) -> D
         hints={
             "tier_1": "Think of ownership, motive, rivalry, and choice.",
             "tier_2": "Who owns firms, why do they operate, and who limits their power?",
-            "tier_3": f"{correct_set}, plus {f4}. Competition prevents monopoly overpricing.",
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["includes_state_price_controls_as_market_trait"],
     )
@@ -624,7 +624,7 @@ def _build_11_market_economy_advantages(rng: random.Random, mode: str) -> Dict[s
         hints={
             "tier_1": "Focus on what rivalry and profit encourage businesses to do.",
             "tier_2": "Market economies reward efficiency, speed, variety and innovation.",
-            "tier_3": adv.capitalize(),
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["confuses_equity_with_efficiency_advantages"],
         options=[adv.capitalize()] + [d.capitalize() for d in distractors],
@@ -669,7 +669,7 @@ def _build_12_market_economy_disadvantages(rng: random.Random, mode: str) -> Dic
         hints={
             "tier_1": "Ask what goes wrong when profit is the *only* rule.",
             "tier_2": "Identify whether the harm is inequality, missing rural services, pollution or monopoly.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["assumes_pure_market_solves_all_externalities"],
     )
@@ -708,7 +708,7 @@ def _build_13_mixed_economy_definition_origin(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Look for a blend rather than an extreme.",
             "tier_2": "Mixed systems keep private markets but add government rules and public services.",
-            "tier_3": definition.capitalize(),
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["thinks_mixed_means_half_barter_half_cash"],
         options=[definition.capitalize()] + [d.capitalize() for d in distractors],
@@ -752,7 +752,7 @@ def _build_14_mixed_economy_government_role(rng: random.Random, mode: str) -> Di
         hints={
             "tier_1": "Recall the four economic roles: legal rules, public goods, redistribution, stabilisation.",
             "tier_2": "Ask why private investors would not willingly fund that activity.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["confuses_state_regulation_with_total_central_planning"],
     )
@@ -794,7 +794,7 @@ def _build_15_mixed_economy_advantages(rng: random.Random, mode: str) -> Dict[st
         hints={
             "tier_1": "Notice both the private-sector side and the government side of the example.",
             "tier_2": "Explain how the system captures strengths of both models.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["claims_mixed_economy_eliminates_all_taxes"],
     )
@@ -830,7 +830,7 @@ def _build_16_mixed_economy_disadvantages(rng: random.Random, mode: str) -> Dict
         hints={
             "tier_1": "Think about what happens when the state portion grows too costly or slow.",
             "tier_2": "Match taxes, SOE inefficiency, or red tape to the description.",
-            "tier_3": disad.capitalize(),
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["assumes_mixed_economies_have_zero_disadvantages"],
         options=[disad.capitalize()] + [d.capitalize() for d in distractors],
@@ -898,7 +898,7 @@ def _build_17_compare_systems_ownership_matrix(rng: random.Random, mode: str) ->
         hints={
             "tier_1": "Compare ownership, profit motive, pricing and state intervention.",
             "tier_2": "Planned = state control; Market = private supply & demand; Mixed = blend of both.",
-            "tier_3": md_table,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["swaps_market_and_planned_price_mechanisms"],
         table_payload={
@@ -964,7 +964,7 @@ def _build_18_compare_systems_allocation_questions(rng: random.Random, mode: str
         hints={
             "tier_1": "Remember: planners command, markets follow prices/ability to pay, mixed combines both.",
             "tier_2": "'For whom' depends on quotas (planned) vs purchasing power (market) vs grants + markets (mixed).",
-            "tier_3": md_table,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["confuses_how_to_produce_with_for_whom"],
         table_payload={
@@ -1016,7 +1016,7 @@ def _build_19_sa_mixed_economy_private_public(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Ask which organisations seek profit for shareholders and which belong to the state.",
             "tier_2": "Public sector handles utilities and welfare; private handles commercial retail and banking.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["classifies_public_companies_listed_on_jse_as_public_sector"],
     )
@@ -1065,7 +1065,7 @@ def _build_20_sa_state_owned_enterprises_evaluation(rng: random.Random, mode: st
         hints={
             "tier_1": "Divide bailout by tariff revenue and multiply by 100.",
             "tier_2": "Consider both national strategic importance and opportunity cost of tax bailouts.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["assumes_soe_bailouts_have_zero_opportunity_cost"],
     )
@@ -1114,7 +1114,7 @@ def _build_21_sa_social_grants_redistribution(rng: random.Random, mode: str) -> 
         hints={
             "tier_1": "Multiply the child grant by the number of children before adding the old-age grant.",
             "tier_2": "Multiply the combined monthly total by 12 months for the annual figure.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["forgets_to_multiply_child_grant_by_number_of_children"],
     )
@@ -1157,7 +1157,7 @@ def _build_22_sa_public_vs_private_goods_budget(rng: random.Random, mode: str) -
         hints={
             "tier_1": "Divide Public Sector Goods spending by total spending (R" + str(total) + "bn) times 100.",
             "tier_2": "Presence of both sizable public and private sectors indicates a mixed system.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["divides_public_by_private_instead_of_total"],
         diagram_spec=diagram,
@@ -1190,7 +1190,7 @@ def _build_23_classifying_economic_decisions_scenario(rng: random.Random, mode: 
         hints={
             "tier_1": "Check whether private enterprise exists and how strongly the state intervenes.",
             "tier_2": "All state = Planned; all private = Market; private + state rules/relief = Mixed.",
-            "tier_3": sys_lbl,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["confuses_regulation_with_total_planned_economy"],
         options=options,
@@ -1233,7 +1233,7 @@ def _build_24_market_failure_and_state_intervention(rng: random.Random, mode: st
         hints={
             "tier_1": "Think about whether a private seller can easily stop non-payers from benefiting.",
             "tier_2": "When private profits fail to reflect social value, public funding steps in.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["thinks_public_goods_means_goods_sold_in_public_malls"],
     )
@@ -1278,7 +1278,7 @@ def _build_25_economic_spectrum_country_positioning(rng: random.Random, mode: st
         hints={
             "tier_1": "Left (0%) represents pure state command; right (100%) represents pure private markets.",
             "tier_2": f"Subtract {c1[1]}% from {c3[1]}% and interpret the middle marker near 60%.",
-            "tier_3": ans,
+            "tier_3": "Apply South African Economic and Management Sciences principles to eliminate distractors and verify your calculation.",
         },
         misconception_tags=["reads_higher_percentage_as_stronger_central_planning"],
         diagram_spec=diagram,

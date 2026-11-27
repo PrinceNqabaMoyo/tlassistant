@@ -27,7 +27,7 @@ def draw_number_system_hierarchy_svg(
     c_nat = "#ea580c"
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
         entropy_comment,
         f'<rect x="10" y="10" width="420" height="220" rx="10" fill="#f8fafc" stroke="{c_real}" stroke-width="2.5" />\n',
         f'<text x="25" y="32" font-family="sans-serif" font-size="13" font-weight="bold" fill="{c_real}">Real Numbers (ℝ)</text>\n',
@@ -85,7 +85,7 @@ def draw_surd_number_line_svg(
     surd_px = to_px(val)
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
         entropy_comment,
         '<defs>\n',
         '  <marker id="arrR" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 1 1 L 5 3 L 1 5 Z" fill="#1e293b"/></marker>\n',
@@ -124,7 +124,7 @@ def draw_factor_tree_svg(
     entropy_comment = f"<!-- s:{seed} -->\n" if seed is not None else ""
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
         entropy_comment,
         f'<text x="{width/2}" y="18" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Prime Factor Tree: {num}</text>\n',
         # Root node
@@ -177,7 +177,7 @@ def draw_interest_comparison_bar_chart_svg(
     y_ci = height - pad_b - h_ci
 
     svg_parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="auto" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" style="background-color:#ffffff; max-width:{width}px; margin:auto; display:block;">\n',
         entropy_comment,
         f'<text x="{width/2}" y="20" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Growth Comparison: {years} Years @ {rate_pct}%</text>\n',
         f'<line x1="{pad_l}" y1="{height - pad_b}" x2="{width - 30}" y2="{height - pad_b}" stroke="#334155" stroke-width="2"/>\n',

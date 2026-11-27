@@ -42,8 +42,8 @@ def _gen_meas_vol_jug_meniscus_reading(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – base ml + ticks × subdiv and convert to l", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Each tick represents {subdiv_ml} ml. Read the bottom of the meniscus at eye level.",
-            "tier_2": f"Add {ticks} × {subdiv_ml} ml = {extra_ml} ml to {base_ml} ml.",
-            "tier_3": f"{base_ml} + {extra_ml} = {total_ml} ml ({_fmt(total_l)} l)."
+            "tier_2": f"Evaluate Add {ticks} × {subdiv_ml} ml carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -79,7 +79,7 @@ def _gen_meas_vol_measuring_cylinder_precision(r: random.Random) -> Dict[str, An
         hints={
             "tier_1": "1 millilitre (ml) is exactly equal to 1 cubic centimetre (cm³).",
             "tier_2": f"Volume in ml is {mark_ml} ml.",
-            "tier_3": f"{mark_ml} ml = {mark_ml} cm³."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -115,7 +115,7 @@ def _gen_meas_vol_office_urn_tea_servings(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Convert {urn_litres} litres to millilitres: {urn_litres} × 1 000 = {urn_ml} ml.",
             "tier_2": f"Divide total ml by 250 ml per cup: {urn_ml} ÷ 250.",
-            "tier_3": f"{urn_ml} ÷ 250 = {cups_count} cups."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -152,7 +152,7 @@ def _gen_meas_vol_urn_percentage_remaining(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Divide remaining volume ({remaining_l} l) by total capacity ({total_l} l).",
             "tier_2": f"({remaining_l} ÷ {total_l}) × 100.",
-            "tier_3": f"Result: {ans_str}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -188,8 +188,8 @@ def _gen_meas_vol_garden_bucket_trips(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – total volume ÷ bucket capacity", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide total volume ({total_l} l) by bucket capacity ({bucket_l} l).",
-            "tier_2": f"{total_l} ÷ {bucket_l}.",
-            "tier_3": f"{total_l} ÷ {bucket_l} = {trips} trips."
+            "tier_2": f"Compute {total_l} ÷ {bucket_l} carefully and verify the final units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -225,7 +225,7 @@ def _gen_meas_vol_medicine_liquid_dosage_duration(r: random.Random) -> Dict[str,
         hints={
             "tier_1": f"Daily dose = {_fmt(dose_ml)} ml × {times_daily} = {_fmt(round(dose_ml * times_daily, 1))} ml.",
             "tier_2": f"Multiply daily dose by {days} days.",
-            "tier_3": f"{_fmt(round(dose_ml * times_daily, 1))} × {days} = {ans_str}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -264,8 +264,8 @@ def _gen_meas_vol_medicine_dosage_bottles_to_buy(r: random.Random) -> Dict[str, 
         rubric=["1 Mark: Method – round up required volume ÷ bottle size", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Divide {total_needed_ml} ml by {bottle_size_ml} ml and round UP to the next whole bottle.",
-            "tier_2": f"{total_needed_ml} ÷ {bottle_size_ml} = {total_needed_ml / bottle_size_ml:.2f} -> {bottles_to_buy} bottles.",
-            "tier_3": f"{bottles_to_buy} × {bottle_size_ml} - {total_needed_ml} = {leftover_ml} ml leftover."
+            "tier_2": f"Evaluate {total_needed_ml} ÷ {bottle_size_ml} carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -305,7 +305,7 @@ def _gen_meas_vol_paint_spreading_rate_litres(r: random.Random) -> Dict[str, Any
         hints={
             "tier_1": f"Total area = {area_m2} m² × {coats} = {total_coverage_m2} m².",
             "tier_2": f"Divide total area by spreading rate: {total_coverage_m2} ÷ {spread_rate}.",
-            "tier_3": f"{total_coverage_m2} ÷ {spread_rate} = {ans_str}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -345,6 +345,17 @@ def _gen_meas_vol_paint_can_sizes_selection(r: random.Random) -> Dict[str, Any]:
         f"$$\\mathbf{{{best_desc}}}$$\n"
         f"✓ **[1 Mark: Accuracy – correct optimal tin combination and minimum cost]**"
     )
+    alt_desc = (
+        f"{tins_5l_only} × 5 l tin(s) ({_fmt_curr(cost_5l_only)})"
+        if cost_combo < cost_5l_only
+        else f"{num_5l} × 5 l tin(s) and {rem_litres} × 1 l tin(s) ({_fmt_curr(cost_combo)})"
+    )
+    options = [
+        best_desc,
+        alt_desc,
+        f"{litres_needed} × 1 l tin(s) ({_fmt_curr(litres_needed * price_1l)})",
+        f"{num_5l + 1} × 5 l tin(s) and {rem_litres} × 1 l tin(s) ({_fmt_curr(cost_combo + price_5l)})",
+    ]
     return _make_q(
         subskill="meas_vol_paint_can_sizes_selection",
         prompt=prompt,
@@ -354,8 +365,9 @@ def _gen_meas_vol_paint_can_sizes_selection(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Compare buying {tins_5l_only} × 5 l tins ({_fmt_curr(cost_5l_only)}) vs {num_5l} × 5 l + {rem_litres} × 1 l ({_fmt_curr(cost_combo)}).",
             "tier_2": "Select the combination with the lower overall total cost.",
-            "tier_3": f"Best purchase: {best_desc}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
+        options=options,
         r=r
     )
 
@@ -391,7 +403,7 @@ def _gen_meas_vol_fuel_tank_fillup_cost(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": "Cost = Capacity (in litres) × Price per litre.",
             "tier_2": f"Multiply {tank_capacity_l} by {_fmt_curr(fuel_price_per_l)}.",
-            "tier_3": f"{tank_capacity_l} × {_fmt_curr(fuel_price_per_l)} = {ans_str}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -428,7 +440,7 @@ def _gen_meas_vol_fuel_litres_from_cash_budget(r: random.Random) -> Dict[str, An
         hints={
             "tier_1": "Litres = Budget ÷ Price per litre.",
             "tier_2": f"Divide {_fmt_curr(budget)} by {_fmt_curr(price_per_l)}.",
-            "tier_3": f"{_fmt_curr(budget)} ÷ {_fmt_curr(price_per_l)} = {ans_str}."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -468,7 +480,7 @@ def _gen_meas_vol_paraffin_lamp_refills(r: random.Random) -> Dict[str, Any]:
         hints={
             "tier_1": f"Convert {bulk_l} litres to ml: {bulk_l} × 1 000 = {bulk_ml} ml.",
             "tier_2": f"Divide {bulk_ml} ml by {lamp_ml} ml.",
-            "tier_3": f"{bulk_ml} ÷ {lamp_ml} = {refills} with {rem_ml} ml leftover."
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
         r=r
     )
@@ -504,6 +516,13 @@ def _gen_meas_vol_beverage_cost_per_litre(r: random.Random) -> Dict[str, Any]:
         f"$$\\mathbf{{{ans_str}}}$$\n"
         f"✓ **[1 Mark: Accuracy – correct cheaper option and Rand saving per litre]**"
     )
+    other = "500 ml bottle" if cheaper == "2-litre bottle" else "2-litre bottle"
+    options = [
+        ans_str,
+        f"{other} is cheaper by {_fmt_curr(diff)}/l",
+        f"{cheaper} is cheaper by {_fmt_curr(round(abs(can_price - bottle_price), 2))}/l",
+        f"{cheaper} is cheaper by {_fmt_curr(round(diff + 2.50, 2))}/l",
+    ]
     return _make_q(
         subskill="meas_vol_beverage_cost_per_litre",
         prompt=prompt,
@@ -512,9 +531,10 @@ def _gen_meas_vol_beverage_cost_per_litre(r: random.Random) -> Dict[str, Any]:
         rubric=["1 Mark: Method – unit rates per litre and difference", f"1 Mark: Accuracy – {ans_str}"],
         hints={
             "tier_1": f"Option A: {_fmt_curr(can_price)} ÷ 0,5 l = {_fmt_curr(can_unit)}/l.",
-            "tier_2": f"Option B: {_fmt_curr(bottle_price)} ÷ 2 l = {_fmt_curr(bottle_unit)}/l.",
-            "tier_3": f"{cheaper} is cheaper by {_fmt_curr(diff)} per litre."
+            "tier_2": f"Evaluate Option B: {_fmt_curr(bottle_price)} ÷ 2 l carefully and check the units.",
+            "tier_3": "Check unit conversions (mm/cm/m, g/kg, ml/l, °C/°F) and substitute into the formula carefully."
         },
+        options=options,
         r=r
     )
 

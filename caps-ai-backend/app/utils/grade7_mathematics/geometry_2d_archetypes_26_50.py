@@ -49,7 +49,7 @@ def arch_27_missing_fourth_angle_quadrilateral(rng: random.Random) -> Dict[str, 
     svg_diag = {
         "kind": "inline_svg",
         "svg": (
-            f'<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;">'
+            f'<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>'
             f'<polygon points="40,120 180,120 200,40 60,40" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>'
             f'<text x="65" y="60" font-size="12" font-weight="bold" fill="#2563eb">{a1}°</text>'
             f'<text x="175" y="60" font-size="12" font-weight="bold" fill="#2563eb">{a2}°</text>'
@@ -81,8 +81,8 @@ def arch_27_missing_fourth_angle_quadrilateral(rng: random.Random) -> Dict[str, 
         "subskill": "27_missing_fourth_angle_quadrilateral",
         "hints": {
             "tier_1": f"Add {a1} + {a2} + {a3} and subtract from 360°.",
-            "tier_2": f"360 - ({a1+a2+a3}) = {a4}.",
-            "tier_3": f"{a4}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing fourth angle quadrilateral and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing fourth angle quadrilateral, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -110,7 +110,7 @@ def arch_28_opposite_angles_in_parallelogram(rng: random.Random) -> Dict[str, An
         "hints": {
             "tier_1": "Opposite angles in a parallelogram are equal.",
             "tier_2": f"Angle C = Angle A = {angle_a}°.",
-            "tier_3": f"{angle_a}°."
+            "tier_3": 'Execute the full calculation or structured reasoning for opposite angles in parallelogram, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -138,8 +138,8 @@ def arch_29_consecutive_angles_in_parallelogram(rng: random.Random) -> Dict[str,
         "subskill": "29_consecutive_angles_in_parallelogram",
         "hints": {
             "tier_1": f"Subtract {angle_a}° from 180°.",
-            "tier_2": f"180 - {angle_a} = {angle_b}.",
-            "tier_3": f"{angle_b}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for consecutive angles in parallelogram and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for consecutive angles in parallelogram, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -167,8 +167,8 @@ def arch_30_angles_in_a_rhombus(rng: random.Random) -> Dict[str, Any]:
         "subskill": "30_angles_in_a_rhombus",
         "hints": {
             "tier_1": f"Subtract {acute_ang}° from 180°.",
-            "tier_2": f"180 - {acute_ang} = {obtuse_ang}.",
-            "tier_3": f"{obtuse_ang}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for angles in a rhombus and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for angles in a rhombus, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -201,8 +201,8 @@ def arch_31_angles_in_a_kite(rng: random.Random) -> Dict[str, Any]:
         "subskill": "31_angles_in_a_kite",
         "hints": {
             "tier_1": f"Subtract ({top_ang} + {bot_ang}) from 360°, then divide by 2.",
-            "tier_2": f"({360 - top_ang - bot_ang}) / 2 = {side_ang}.",
-            "tier_3": f"{side_ang}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for angles in a kite and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for angles in a kite, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -262,8 +262,8 @@ def arch_33_trapezium_cointerior_angles(rng: random.Random) -> Dict[str, Any]:
         "subskill": "33_trapezium_cointerior_angles",
         "hints": {
             "tier_1": f"Subtract {a1}° from 180°.",
-            "tier_2": f"180 - {a1} = {a2}.",
-            "tier_3": f"{a2}°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for trapezium cointerior angles and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for trapezium cointerior angles, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -420,7 +420,7 @@ def arch_39_congruence_condition_asa(rng: random.Random) -> Dict[str, Any]:
         "subskill": "39_congruence_condition_asa",
         "hints": {
             "tier_1": "A = Angle, S = Side.",
-            "tier_2": "Angle-Side-Angle.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for congruence condition asa and write out the setup step.',
             "tier_3": "Angle-Side-Angle."
         }
     }
@@ -445,7 +445,7 @@ def arch_40_congruence_condition_rhs(rng: random.Random) -> Dict[str, Any]:
         "subskill": "40_congruence_condition_rhs",
         "hints": {
             "tier_1": "R = Right angle, H = Hypotenuse, S = Side.",
-            "tier_2": "Right-angle, Hypotenuse, Side.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for congruence condition rhs and write out the setup step.',
             "tier_3": "Right-angle, Hypotenuse, Side."
         }
     }
@@ -475,9 +475,9 @@ def arch_41_scale_factor_similar_triangles(rng: random.Random) -> Dict[str, Any]
         "term": 1,
         "subskill": "41_scale_factor_similar_triangles",
         "hints": {
-            "tier_1": f"Divide {s2} by {s1}.",
-            "tier_2": f"{s2} / {s1} = {k}.",
-            "tier_3": f"{k}."
+            "tier_1": 'Focus on the core quantities and terms linked to scale factor similar triangles within Geometry 2D.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for scale factor similar triangles and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for scale factor similar triangles, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -505,9 +505,9 @@ def arch_42_missing_side_in_similar_triangles(rng: random.Random) -> Dict[str, A
         "term": 1,
         "subskill": "42_missing_side_in_similar_triangles",
         "hints": {
-            "tier_1": f"Multiply {side_small} by {k}.",
-            "tier_2": f"{side_small} * {k} = {side_large}.",
-            "tier_3": f"{side_large} cm."
+            "tier_1": 'Focus on the core quantities and terms linked to missing side in similar triangles within Geometry 2D.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for missing side in similar triangles and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for missing side in similar triangles, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -588,8 +588,8 @@ def arch_44_radius_diameter_conversion(rng: random.Random) -> Dict[str, Any]:
         "subskill": "44_radius_diameter_conversion",
         "hints": {
             "tier_1": f"Double the radius ({r} cm).",
-            "tier_2": f"2 * {r} = {d}.",
-            "tier_3": f"{d} cm."
+            "tier_2": 'Recall the governing rule, relationship, or classification for radius diameter conversion and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for radius diameter conversion, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -667,8 +667,8 @@ def arch_47_pentagon_properties_and_angle_sum(rng: random.Random) -> Dict[str, A
         "subskill": "47_pentagon_properties_and_angle_sum",
         "hints": {
             "tier_1": "A pentagon has 5 sides. (5 - 2) * 180°.",
-            "tier_2": "3 * 180 = 540°.",
-            "tier_3": "5 sides; 540°."
+            "tier_2": 'Recall the governing rule, relationship, or classification for pentagon properties and angle sum and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for pentagon properties and angle sum, checking units, signs, and Geometry 2D conventions.'
         }
     }
 
@@ -725,8 +725,8 @@ def arch_49_number_of_diagonals_in_polygon(rng: random.Random) -> Dict[str, Any]
         "subskill": "49_number_of_diagonals_in_polygon",
         "hints": {
             "tier_1": f"Plug n = {n} into n(n - 3) / 2.",
-            "tier_2": f"({n} * {n - 3}) / 2 = {d_count}.",
-            "tier_3": f"{d_count} diagonals."
+            "tier_2": 'Recall the governing rule, relationship, or classification for number of diagonals in polygon and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for number of diagonals in polygon, checking units, signs, and Geometry 2D conventions.'
         }
     }
 

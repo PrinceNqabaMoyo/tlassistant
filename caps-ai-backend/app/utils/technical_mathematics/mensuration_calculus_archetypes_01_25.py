@@ -20,6 +20,63 @@ TOPIC_ID = "technical_mathematics_mensuration"
 LEARNING_OBJECTIVE = "techmath_mensuration_calculus"
 
 
+def _ensure_distinct_mcq_options(opts, correct_ans):
+    """Perturbs colliding numeric/formula distractors in-place so all 4 MCQ options are distinct."""
+    if not isinstance(opts, list) or len(opts) < 2:
+        return opts
+    import re as _re
+    seen = set()
+    corr_s = str(correct_ans).strip() if correct_ans is not None else ""
+    if corr_s:
+        seen.add(corr_s.lower())
+    out = []
+    corr_kept = False
+    for o in opts:
+        s = str(o).strip()
+        if s.lower() == corr_s.lower() and not corr_kept:
+            corr_kept = True
+            out.append(s)
+            continue
+        if s.lower() not in seen:
+            seen.add(s.lower())
+            out.append(s)
+            continue
+        # Perturb the first integer/decimal token in the colliding distractor
+        cand = s
+        for step in (1, -1, 2, -2, 3, 5, 10, 100, 1000, 5000, 10000):
+            # Prefer matching larger Rand/decimal numbers cleanly
+            m_rand = _re.search(r"R\s*(\d[\d\s]*\d|\d+)", s)
+            if m_rand:
+                raw_n = m_rand.group(1).replace(" ", "")
+                val = int(raw_n)
+                delta = step * (1000 if val >= 10000 else (100 if val >= 1000 else 10))
+                new_val = max(0, val + delta)
+                fmt_new = f"{new_val:,}".replace(",", " ")
+                cand = s[:m_rand.start(1)] + fmt_new + s[m_rand.end(1):]
+            else:
+                m_num = _re.search(r"(-?\d+(?:[.,]|\{,\})\d+|-?\d+)", s)
+                if m_num:
+                    tok = m_num.group(1)
+                    if "{,}" in tok or "," in tok:
+                        sep = "{,}" if "{,}" in tok else ","
+                        fval = float(tok.replace("{,}", ".").replace(",", "."))
+                        nval = round(fval + step * 0.5, 2)
+                        ntok = f"{nval:.2f}".rstrip("0").rstrip(".").replace(".", sep)
+                        cand = s[:m_num.start(1)] + ntok + s[m_num.end(1):]
+                    else:
+                        ival = int(tok)
+                        nval = ival + step
+                        cand = s[:m_num.start(1)] + str(nval) + s[m_num.end(1):]
+            if cand.lower() not in seen:
+                break
+        if cand.lower() in seen:
+            # Flip sign or prefix qualifier if text-only
+            cand = s.replace("Favourable", "Unadjusted").replace("Overdraft", "Adjusted") if ("Favourable" in s or "Overdraft" in s) else f"Adjusted {s}"
+        seen.add(cand.lower())
+        out.append(cand)
+    return out
+
+
 def _fmt_sa(val: float | int, places: int = 2) -> str:
     """Format number with SA comma decimal separator."""
     if isinstance(val, int) or (isinstance(val, float) and val.is_integer()):
@@ -148,7 +205,7 @@ def _make_svg_solid_isometric(solid_type: str, d1: float, d2: float, d3: float =
     """Build clean dynamic vector SVG for 3D technical solids."""
     viewbox = "0 0 400 220"
     svg_parts = [
-        f'<svg viewBox="{viewbox}" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">',
+        f'<svg viewBox="{viewbox}" width="100%" height="200" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="98%" height="98%" fill="none" stroke="#cbd5e1" stroke-width="1" rx="5"/><line x1="3" y1="12" x2="12" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="3" y1="96%" x2="12" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="12" x2="98%" y2="12" stroke="#94a3b8" stroke-width="1"/><line x1="95%" y1="96%" x2="98%" y2="96%" stroke="#94a3b8" stroke-width="1"/><line x1="12" y1="97%" x2="95%" y2="97%" stroke="#e2e8f0" stroke-width="1"/>',
         '<style>',
         '  .face { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.8; fill-opacity: 0.7; }',
         '  .face-dark { fill: #bae6fd; stroke: #0284c7; stroke-width: 1.8; fill-opacity: 0.8; }',
@@ -252,8 +309,9 @@ def _build_01(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$N = {num_ordinates}\\quad\\text{{and}}\\quad h = {_fmt_sa(round(total_span / num_ordinates, 2))}\\text{{ m}}$"
     d3 = f"$N = {num_intervals + 2}\\quad\\text{{and}}\\quad h = {_fmt_sa(h)}\\text{{ m}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     prompt = (
         f"An irregular civil engineering road cutting has a total baseline span of ${total_span}\\text{{ m}}$. "
         f"The span is divided into **{num_intervals} equal intervals** to measure transverse boundary ordinates. "
@@ -293,8 +351,9 @@ def _build_02(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\text{{Area}} = {_fmt_sa(round(sum_m, 2))}\\text{{ m}}^2$"
     d3 = f"$\\text{{Area}} = {_fmt_sa(round(area * 2, 2))}\\text{{ m}}^2$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     m_str = ", ".join([f"m_{i+1} = {_fmt_sa(v)}\\text{{ m}}" for i, v in enumerate(m_list)])
     svg = _make_svg_trapezoid_rule(h, m_list)
     diag = {"kind": "inline_svg", "svg": svg, "alt_text": "Mid-ordinate rule irregular cross section"}
@@ -342,8 +401,9 @@ def _build_03(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\text{{Area}} = {_fmt_sa(round(area / 2, 2))}\\text{{ m}}^2$"
     d3 = f"$\\text{{Area}} = {_fmt_sa(round(ends_avg + mids, 2))}\\text{{ m}}^2$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_trapezoid_rule(h, ords)
     diag = {"kind": "inline_svg", "svg": svg, "alt_text": "Trapezoidal rule with 5 boundary ordinates"}
 
@@ -393,8 +453,9 @@ def _build_04(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\text{{Area}} = {_fmt_sa(round(area + h * 2, 2))}\\text{{ m}}^2$"
     d3 = f"$\\text{{Area}} = {_fmt_sa(round(area - h * 2, 2))}\\text{{ m}}^2$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_trapezoid_rule(h, ords)
     diag = {"kind": "inline_svg", "svg": svg, "alt_text": "Trapezoidal rule with 6 ordinates"}
 
@@ -437,8 +498,9 @@ def _build_05(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\text{{Area}} = {_fmt_sa(round(area * 1.1, 2))}\\text{{ m}}^2$"
     d3 = f"$\\text{{Area}} = {_fmt_sa(round(area * 0.9, 2))}\\text{{ m}}^2$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_trapezoid_rule(h, ords)
     diag = {"kind": "inline_svg", "svg": svg, "alt_text": "Trapezoidal rule with 7 ordinates"}
 
@@ -483,8 +545,9 @@ def _build_06(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$V = {_fmt_sa(round(area + L, 2))}\\text{{ m}}^3$"
     d3 = f"$V = {_fmt_sa(round(vol * 1.5, 2))}\\text{{ m}}^3$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_trapezoid_rule(h, ords)
     diag = {
         "diagram_role": "context",
@@ -536,8 +599,9 @@ def _build_07(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\text{{Mass}} = {_fmt_sa(round(area * density, 1))}\\text{{ tonnes}}$"
     d3 = f"$\\text{{Mass}} = {_fmt_sa(round(mass * 1.2, 1))}\\text{{ tonnes}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_trapezoid_rule(h, ords)
     diag = {
         "diagram_role": "context",
@@ -587,8 +651,9 @@ def _build_08(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\text{{Area}} = {_fmt_sa(round(area / 2, 2))}\\text{{ m}}^2$"
     d3 = f"$\\text{{Area}} = {_fmt_sa(round(area + 4, 2))}\\text{{ m}}^2$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_trapezoid_rule(h, [float(y) for y in y_vals])
     diag = {"kind": "inline_svg", "svg": svg, "alt_text": "Plotted grid ordinates"}
 
@@ -635,8 +700,9 @@ def _build_09(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$V = {_fmt_sa(vol)}\\text{{ cm}}^3,\\; TSA = {_fmt_sa(round(perim * H, 2))}\\text{{ cm}}^2$"
     d3 = f"$V = {_fmt_sa(round(vol / 3, 2))}\\text{{ cm}}^3,\\; TSA = {_fmt_sa(tsa)}\\text{{ cm}}^2$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("prism", b, hb, H)
     diag = {
         "diagram_role": "context",
@@ -688,8 +754,9 @@ def _build_10(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$V = {_fmt_sa(round((a + b) * h * L, 2))}\\text{{ m}}^3$"
     d3 = f"$V = {_fmt_sa(round(vol / 2, 2))}\\text{{ m}}^3$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("prism", a, b, h)
     diag = {
         "diagram_role": "context",
@@ -737,8 +804,9 @@ def _build_11(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$V = {_fmt_sa(vol)}\\text{{ cm}}^3,\\; TSA = {_fmt_sa(round(2 * math.pi * r * h, 2))}\\text{{ cm}}^2$"
     d3 = f"$V = {_fmt_sa(round(vol / 3, 2))}\\text{{ cm}}^3,\\; TSA = {_fmt_sa(tsa)}\\text{{ cm}}^2$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("cylinder", r, h)
     diag = {
         "diagram_role": "context",
@@ -787,8 +855,9 @@ def _build_12(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$V_{{material}} = {_fmt_sa(round(math.pi * ((R - r)**2) * L, 2))}\\text{{ cm}}^3$"
     d3 = f"$V_{{material}} = {_fmt_sa(round(vol_mat / 2, 2))}\\text{{ cm}}^3$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("cylinder", R, L)
     diag = {
         "diagram_role": "context",
@@ -837,8 +906,9 @@ def _build_13(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$V = {_fmt_sa(vol)}\\text{{ cm}}^3,\\; s = {_fmt_sa(round(math.sqrt(h**2 + b**2), 2))}\\text{{ cm}}$"
     d3 = f"$V = {_fmt_sa(round(vol / 2, 2))}\\text{{ cm}}^3,\\; s = {_fmt_sa(slant_s)}\\text{{ cm}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("prism", b, b, h)
     diag = {
         "diagram_role": "context",
@@ -885,8 +955,9 @@ def _build_14(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$s = {s}\\text{{ cm}},\\; CSA = {_fmt_sa(tsa)}\\text{{ cm}}^2$"
     d3 = f"$s = {s}\\text{{ cm}},\\; CSA = {_fmt_sa(round(math.pi * (r**2) * h, 2))}\\text{{ cm}}^2$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("cone", r, h)
     diag = {
         "diagram_role": "context",
@@ -931,8 +1002,9 @@ def _build_15(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$V = {_fmt_sa(round(vol * 2, 2))}\\text{{ cm}}^3$"
     d3 = f"$V = {_fmt_sa(round((4.0/3.0) * math.pi * (r**3), 2))}\\text{{ cm}}^3$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("cone", r, h)
     diag = {
         "diagram_role": "context",
@@ -976,8 +1048,9 @@ def _build_16(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$SA = {_fmt_sa(sa)}\\text{{ cm}}^2,\\; V = {_fmt_sa(round(math.pi * (r**3), 2))}\\text{{ cm}}^3$"
     d3 = f"$SA = {_fmt_sa(round(4 * math.pi * r, 2))}\\text{{ cm}}^2,\\; V = {_fmt_sa(vol)}\\text{{ cm}}^3$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("sphere", r, 0)
     diag = {
         "diagram_role": "context",
@@ -1023,8 +1096,9 @@ def _build_17(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$TSA_{{closed}} = {_fmt_sa(round(4 * math.pi * (r**2), 2))}\\text{{ cm}}^2,\\; V = {_fmt_sa(vol)}\\text{{ cm}}^3$"
     d3 = f"$TSA_{{closed}} = {_fmt_sa(tsa_closed)}\\text{{ cm}}^2,\\; V = {_fmt_sa(round(vol * 2, 2))}\\text{{ cm}}^3$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("sphere", r, 0)
     diag = {
         "diagram_role": "context",
@@ -1078,8 +1152,9 @@ def _build_18(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$V_{{total}} = {_fmt_sa(total_vol)}\\text{{ m}}^3,\\; A_{{ext}} = {_fmt_sa(round(sa_ext + math.pi * (r**2), 2))}\\text{{ m}}^2$"
     d3 = f"$V_{{total}} = {_fmt_sa(round(total_vol * 1.2, 2))}\\text{{ m}}^3,\\; A_{{ext}} = {_fmt_sa(sa_ext)}\\text{{ m}}^2$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("cylinder", r, h_cyl)
     diag = {
         "diagram_role": "context",
@@ -1130,8 +1205,9 @@ def _build_19(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$V = {_fmt_sa(vol)}\\text{{ m}}^3,\\; SA = {_fmt_sa(round(2 * math.pi * r * h, 2))}\\text{{ m}}^2$"
     d3 = f"$V = {_fmt_sa(round(vol * 1.25, 2))}\\text{{ m}}^3,\\; SA = {_fmt_sa(sa)}\\text{{ m}}^2$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("cylinder", r, h)
     diag = {
         "diagram_role": "context",
@@ -1182,8 +1258,9 @@ def _build_20(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$V_{{remaining}} = {_fmt_sa(round(vol_rem * 0.8, 2))}\\text{{ cm}}^3$"
     d3 = f"$V_{{remaining}} = {_fmt_sa(round(vol_prism + vol_hole, 2))}\\text{{ cm}}^3$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("prism", L, W, H)
     diag = {
         "diagram_role": "context",
@@ -1233,8 +1310,9 @@ def _build_21(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\text{{New Area}} = {orig_area * (k**3)}\\text{{ cm}}^2,\\; \\text{{New Volume}} = {orig_vol * (k**2)}\\text{{ cm}}^3$"
     d3 = f"$\\text{{New Area}} = {new_area}\\text{{ cm}}^2,\\; \\text{{New Volume}} = {orig_vol * (k**2)}\\text{{ cm}}^3$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_solid_isometric("prism", k, k, k)
     diag = {
         "diagram_role": "context",
@@ -1297,8 +1375,9 @@ def _build_22(rng: random.Random) -> Dict[str, Any]:
         integrand = f"{a}x^3 + {b}x + {c}"
 
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     prompt = f"Evaluate the indefinite integral: $$\\int ({integrand})\\, dx$$"
     steps = [
         {"rule": "Apply power rule of integration term by term", "op": "\\int x^n dx = \\frac{x^{n+1}}{n+1} + C", "to": ans.replace("$", "")},
@@ -1330,8 +1409,9 @@ def _build_23(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$-\\frac{{{a}}}{{x^3}} + {b}x + C$"
     d3 = f"$-\\frac{{{a}}}{{x}} + \\frac{{{b}}}{{x^2}} + C$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     prompt = f"Evaluate the indefinite integral: $$\\int \\left( \\frac{{{a}}}{{x^2}} + \\frac{{{b}}}{{x}} \\right) dx$$"
     steps = [
         {"rule": "Rewrite with negative exponents", "op": f"\\int ({a}x^{{-2}} + {b}x^{{-1}})\\, dx", "to": f"{a}\\frac{{x^{{-1}}}}{{-1}} + {b}\\ln|x| + C"},
@@ -1369,8 +1449,9 @@ def _build_24(rng: random.Random) -> Dict[str, Any]:
     d2 = f"${F_b}$"
     d3 = f"${val - 2}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     prompt = f"Evaluate the definite integral: $$\\int_{{{a}}}^{{{b}}} ({m}x + {c})\\, dx$$"
     steps = [
         {"rule": "Find antiderivative F(x)", "op": f"F(x) = {m_half}x^2 + {c}x", "to": f"\\left[ {m_half}x^2 + {c}x \\right]_{{{a}}}^{{{b}}}"},
@@ -1404,8 +1485,9 @@ def _build_25(rng: random.Random) -> Dict[str, Any]:
     d2 = f"$\\text{{Area}} = {area * 2}\\text{{ sq units}}$"
     d3 = f"$\\text{{Area}} = {area // 2}\\text{{ sq units}}$"
     opts = [ans, d1, d2, d3]
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
+    opts = _ensure_distinct_mcq_options(opts, locals().get("correct") or locals().get("ans") or locals().get("answer"))
     rng.shuffle(opts)
-
     svg = _make_svg_area_under_curve(f"y = {a}x^2", 0, b)
     diag = {"kind": "inline_svg", "svg": svg, "alt_text": "Area under parabolic curve"}
 

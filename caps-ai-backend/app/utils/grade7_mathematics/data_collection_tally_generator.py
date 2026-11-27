@@ -130,3 +130,41 @@ def generate_question(
 
 
 generate = generate_question
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['01_population_vs_sample_definitions', '02_identify_population_and_sample_in_context', '03_sample_bias_identification_and_critique', '04_sample_size_sufficiency_critique', '05_data_collection_methods_comparison_questionnaire_vs_interview', '06_questionnaire_design_avoiding_leading_questions', '07_questionnaire_design_multiple_choice_categories', '08_discrete_vs_continuous_data_in_statistics', '10_reading_tally_table_frequencies', '11_completing_frequency_table_from_raw_data', '12_frequency_table_finding_total_sample_size', '13_grouped_frequency_table_equal_interval_widths', '14_grouped_frequency_table_tallying_scores', '15_stem_and_leaf_display_reading_values', '16_stem_and_leaf_display_constructing_from_data', '17_stem_and_leaf_identifying_key', '20_mode_from_frequency_table', '21_median_odd_number_of_data_values', '22_median_even_number_of_data_values', '23_median_from_ordered_stem_and_leaf', '25_mean_calculation_with_decimal_result', '26_mean_from_frequency_table_ungrouped', '27_median_from_frequency_table', '28_mode_from_frequency_table', '29_range_from_frequency_table', '30_missing_frequency_given_total_count', '31_find_missing_value_given_mean', '32_find_missing_value_given_median', '33_find_missing_value_given_range', '34_effect_of_outlier_on_mean', '35_effect_of_outlier_on_median', '36_effect_of_outlier_on_mode', '37_choosing_appropriate_measure_mean_vs_median_with_outlier', '38_choosing_appropriate_measure_mode_for_shoe_size', '39_stem_and_leaf_find_range', '40_stem_and_leaf_find_median', '41_stem_and_leaf_find_mode', '42_stem_and_leaf_find_mean', '43_grouped_data_class_intervals_frequency', '44_grouped_data_modal_class_identification', '45_grouped_data_tally_and_counts', '46_comparing_two_data_sets_using_mean_and_range', '47_comparing_two_data_sets_using_median_and_mode', '48_data_collection_survey_questionnaire_bias_detection', '49_data_collection_designing_unbiased_questions', '50_data_reporting_and_summarising_conclusions'])
+_AUTO1_DOMAIN = 'Mathematics'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _maybe_ctx(_q, _idx=0):
+            if not isinstance(_q, dict):
+                return
+            _sub = str(_q.get('subskill') or _q.get('subskill_id') or _q.get('archetype') or '')
+            if not _sub or _sub in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_q, _eff_seed + _idx, _AUTO1_DOMAIN)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    _maybe_ctx(_q, _idx)
+            else:
+                _maybe_ctx(_res, 0)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                _maybe_ctx(_q, _idx)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_question = _auto1_wrap_gen(generate_question)

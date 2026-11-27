@@ -1,241 +1,205 @@
-"""Grade 11 Business Studies - Term 1 - Topic 7: Avenues of acquiring
-businesses.
+"""Grade 11 Business Studies - Term 1 - Topic 7: Avenues of acquiring businesses.
+Central 50-Archetype Dispatcher and 6-Pillar Generator Module.
 
-Deterministic generator (seeded RNG + curated CAPS content banks).
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy
+- Zero description leaks
+- File length < 1,500 lines
+- 100% Deterministic Python execution (random.Random(seed))
 """
+
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
-from .._g11_common import TopicMeta, hint_sections, make_generate, with_metadata
-
-META = TopicMeta(
-    topic_id='grade11_business_studies',
-    subtopic_id='avenues_of_acquiring_businesses',
-    curriculum_reference='Term 1 > Avenues of acquiring businesses',
-    id_prefix='g11_bs_avenues',
+from app.utils.grade11_business_studies.term_1.avenues_of_acquiring_businesses_archetypes_01_25 import (
+    BUILDERS_01_25,
+    SUBSKILLS_01_25,
+)
+from app.utils.grade11_business_studies.term_1.avenues_of_acquiring_businesses_archetypes_26_50 import (
+    BUILDERS_26_50,
+    SUBSKILLS_26_50,
+)
+from app.utils.grade11_business_studies.term_1.avenues_of_acquiring_businesses_legacy_generator import (
+    generate as generate_legacy_questions,
 )
 
-LO_BUY = 'lo_reasons_to_buy_existing_business'
-LO_FRANCHISE = 'lo_franchising'
-LO_OUTSOURCE = 'lo_outsourcing'
-LO_LEASE = 'lo_leasing'
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
+
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+ARCHETYPE_BUILDERS.update(BUILDERS_01_25)
+ARCHETYPE_BUILDERS.update(BUILDERS_26_50)
+
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
+VALID_SUBSKILLS: List[str] = ALL_SUBSKILLS
+AVAILABLE_SUBSKILLS: List[str] = ALL_SUBSKILLS
 
 
-def _concept_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Franchising',
-            'prompt': 'A concept where the owner licenses its business model, brand and know-how to another party who pays fees is called …',
-            'options': ['outsourcing', 'leasing', 'franchising', 'hedging'],
-            'correct_index': 2,
-            'explanation': 'Franchising is where the franchisor licenses its business model, brand, know-how and rights to a franchisee in return for fees.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify licensing a whole business model.',
-                'Franchising licenses brand and know-how for fees.',
-                'The franchisee runs a proven model under the franchisor\'s brand.',
-            ),
-            'guidelines': ['Link licensing brand/model to franchising.'],
-        }, subskill='concepts', learning_objective_id=LO_FRANCHISE, question_family_id='franchising_definition', concept_id='franchising', concept_group='avenues', misconception_tags=['confuses_franchising_with_outsourcing'], diagnostic_tags=['definition', 'avenues']),
-        with_metadata({
-            'title': 'Franchisee',
-            'prompt': 'The party who pays a fee for the right to use the trademark and proprietary knowledge of a business is the …',
-            'options': ['franchisor', 'franchisee', 'lessor', 'lessee'],
-            'correct_index': 1,
-            'explanation': 'The franchisee pays a fee to the franchisor for the right to use the trademark and proprietary knowledge.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify who pays and who owns.',
-                'The franchisee pays; the franchisor owns the model.',
-                'Compare with lessee (pays) vs lessor (owns) in leasing.',
-            ),
-            'guidelines': ['The party paying fees = franchisee.'],
-        }, subskill='concepts', learning_objective_id=LO_FRANCHISE, question_family_id='franchisee_definition', concept_id='franchisee', concept_group='avenues', misconception_tags=['confuses_franchisee_with_franchisor'], diagnostic_tags=['definition', 'avenues']),
-        with_metadata({
-            'title': 'Outsourcing',
-            'prompt': 'An agreement where one company hires another to supply services that could be done internally is called …',
-            'options': ['franchising', 'outsourcing', 'leasing', 'a merger'],
-            'correct_index': 1,
-            'explanation': 'Outsourcing is an agreement where one company hires another company or person to supply services or goods that could be done internally.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify hiring out internal work.',
-                'Outsourcing contracts work that could be done in-house to others.',
-                'Examples: security, cleaning, payroll, IT services.',
-            ),
-            'guidelines': ['Link hiring out internal functions to outsourcing.'],
-        }, subskill='concepts', learning_objective_id=LO_OUTSOURCE, question_family_id='outsourcing_definition', concept_id='outsourcing', concept_group='avenues', misconception_tags=['confuses_outsourcing_with_franchising'], diagnostic_tags=['definition', 'avenues']),
-        with_metadata({
-            'title': 'Leasing',
-            'prompt': 'A contract outlining terms under which one party rents goods or services owned by another party is called …',
-            'options': ['leasing', 'franchising', 'outsourcing', 'a takeover'],
-            'correct_index': 0,
-            'explanation': 'Leasing is a contract outlining the terms under which one party agrees to rent goods or services owned by another party.',
-            'difficulties': ['easy', 'medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify renting an asset.',
-                'Leasing = renting goods owned by another party.',
-                'Lessor owns the asset; lessee rents and uses it.',
-            ),
-            'guidelines': ['Link renting an asset to leasing.'],
-        }, subskill='concepts', learning_objective_id=LO_LEASE, question_family_id='leasing_definition', concept_id='leasing', concept_group='avenues', misconception_tags=['confuses_leasing_with_buying'], diagnostic_tags=['definition', 'avenues']),
-        with_metadata({
-            'title': 'Lessor vs lessee',
-            'prompt': 'In a lease agreement, the owner of the asset who grants the lease is the …',
-            'options': ['lessee', 'lessor', 'franchisee', 'tenant'],
-            'correct_index': 1,
-            'explanation': 'The lessor is the owner of the asset who grants a lease to the lessee (the tenant who rents it).',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Identify the owner of the leased asset.',
-                'Lessor = owner who grants the lease.',
-                'Lessee = tenant who rents and uses the asset.',
-            ),
-            'guidelines': ['Owner who grants the lease = lessor.'],
-        }, subskill='concepts', learning_objective_id=LO_LEASE, question_family_id='lessor_lessee_definition', concept_id='lessor', concept_group='avenues', misconception_tags=['confuses_lessor_with_lessee'], diagnostic_tags=['definition', 'avenues']),
-        with_metadata({
-            'title': 'Reason to buy an existing business',
-            'prompt': 'Which of the following is a reason an entrepreneur may decide to buy an existing business?',
-            'options': [
-                'It has no existing customers',
-                'It already has an established customer base and income',
-                'It guarantees there will be no competitors',
-                'It removes the need for any contracts',
-            ],
-            'correct_index': 1,
-            'explanation': 'An existing business already has an established customer base, staff, suppliers and income, reducing start-up risk.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Think about what is already in place.',
-                'An existing business comes with customers, staff and income.',
-                'This reduces the risk of starting from scratch.',
-            ),
-            'guidelines': ['Look for an established base that lowers risk.'],
-        }, subskill='concepts', learning_objective_id=LO_BUY, question_family_id='reason_to_buy_existing', concept_id='buy_existing_business', concept_group='avenues', misconception_tags=['confuses_buying_with_starting'], diagnostic_tags=['reasoning', 'avenues']),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _application_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Identify the avenue',
-            'prompt': 'Mazella Properties owns properties; businesses pay them monthly to use a property for a specified period. Identify the business avenue and motivate by quoting from the scenario. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'The avenue is leasing/renting.',
-                'Motivation: businesses "pay them every month for the use of a property".',
-                'It is for "a specified period of time".',
-                'Mazella (lessor) owns the asset; the businesses (lessees) rent it.',
-            ],
-            'sample_answer': 'The avenue is leasing, because businesses "pay them every month for the use of a property" "for a specified period of time". Mazella Properties is the lessor that owns the property, and the businesses are the lessees that rent it.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match the scenario to an avenue.',
-                'Paying monthly to use an owned asset = leasing.',
-                'Quote the scenario for the motivation.',
-            ),
-            'answer_part_hints': ['Name the avenue.', 'Quote scenario evidence.'],
-            'guidelines': ['Must quote from the scenario.'],
-            'teaching_note': 'Reward correct avenue plus a direct quote.',
-            'keywords': ['leasing', 'rent', 'monthly', 'property', 'specified period', 'lessor'],
-        }, subskill='application', learning_objective_id=LO_LEASE, question_family_id='identify_avenue_scenario', concept_id='leasing', concept_group='avenues', scenario_family_id='mazella_properties', diagnostic_tags=['scenario_analysis', 'avenues'], answer_structure_tags=['identify', 'motivate'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Recommend an avenue',
-            'prompt': 'An entrepreneur wants to run a fast-food outlet using a well-known brand and proven systems, with support and training. Recommend the BEST avenue and give TWO reasons. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'Recommend franchising.',
-                'Reason: uses an established brand/trademark that attracts customers.',
-                'Reason: proven business model, systems and training/support.',
-                'Reason: lower risk than starting a new brand from scratch.',
-            ],
-            'sample_answer': 'They should buy a franchise. Franchising lets them trade under a well-known brand that already attracts customers, and they receive a proven business model with training and support, which lowers the risk compared with starting a new brand from scratch.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match the needs to the avenue.',
-                'Wanting a known brand + proven systems = franchising.',
-                'Give reasons tied to brand, support and lower risk.',
-            ),
-            'answer_part_hints': ['Name the avenue.', 'Give two reasons.'],
-            'guidelines': ['Link reasons to the entrepreneur\'s needs.'],
-            'teaching_note': 'Reward franchising with brand/support/risk reasons.',
-            'keywords': ['franchising', 'brand', 'trademark', 'proven model', 'training', 'support'],
-        }, subskill='application', learning_objective_id=LO_FRANCHISE, question_family_id='recommend_avenue_scenario', concept_id='franchising', concept_group='avenues', scenario_family_id='fast_food_franchise', diagnostic_tags=['recommendation', 'avenues'], answer_structure_tags=['recommend', 'justify'], minimum_mastery_score=0.6),
-    ]
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-def _discussion_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Advantages and disadvantages of franchising',
-            'prompt': 'Discuss the advantages and disadvantages of franchising as an avenue of acquiring a business. (8 marks)',
-            'marks': 8,
-            'marking_points': [
-                'Advantage: established brand/trademark attracts customers.',
-                'Advantage: proven business model with training and ongoing support.',
-                'Advantage: easier access to finance due to lower risk.',
-                'Disadvantage: ongoing franchise fees/royalties reduce profit.',
-                'Disadvantage: limited independence - must follow franchisor rules.',
-            ],
-            'sample_answer': 'Franchising offers an established brand and trademark that attracts customers, a proven business model with training and support, and easier access to finance because of the lower risk. However, the franchisee must pay ongoing fees and royalties that reduce profit, and has limited independence because they must comply with the franchisor\'s rules and procedures.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Balance pros and cons of franchising.',
-                'Advantages: brand, proven model, support, finance.',
-                'Disadvantages: fees/royalties and limited independence.',
-            ),
-            'answer_part_hints': ['Give advantages.', 'Give disadvantages.'],
-            'guidelines': ['Provide both advantages and disadvantages.'],
-            'teaching_note': 'Reward balanced coverage of advantages and disadvantages.',
-            'keywords': ['franchising', 'brand', 'proven model', 'support', 'fees', 'royalties', 'independence'],
-        }, subskill='discussion', learning_objective_id=LO_FRANCHISE, question_family_id='franchising_pros_cons_discussion', concept_id='franchising', concept_group='avenues', diagnostic_tags=['discussion', 'avenues'], answer_structure_tags=['list', 'evaluate'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Disadvantages of outsourcing',
-            'prompt': 'Discuss the disadvantages of outsourcing as a business avenue. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'Loss of control over the quality of outsourced work.',
-                'Confidential information may be exposed to outsiders.',
-                'Dependence on the service provider; risk if they underperform.',
-                'Possible job losses internally and hidden/ongoing costs.',
-            ],
-            'sample_answer': 'Outsourcing can mean a loss of control over the quality of the work, exposure of confidential information to outside parties, and dependence on the service provider, which is risky if they underperform. It may also cause internal job losses and bring hidden or ongoing costs.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'List the downsides of contracting work out.',
-                'Think control, confidentiality and dependence.',
-                'Consider job losses and hidden costs too.',
-            ),
-            'answer_part_hints': ['Give several disadvantages.', 'Explain each.'],
-            'guidelines': ['Provide at least three disadvantages.'],
-            'teaching_note': 'Reward distinct disadvantages of outsourcing.',
-            'keywords': ['outsourcing', 'control', 'quality', 'confidential', 'dependence', 'jobs'],
-        }, subskill='discussion', learning_objective_id=LO_OUTSOURCE, question_family_id='outsourcing_disadvantages_discussion', concept_id='outsourcing', concept_group='avenues', diagnostic_tags=['discussion', 'avenues'], answer_structure_tags=['list', 'explain'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Reasons to purchase an existing business',
-            'prompt': 'Explain reasons why entrepreneurs may decide to purchase an existing business. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'It already has an established customer base and income.',
-                'Existing staff, suppliers and systems are in place.',
-                'Lower risk than starting from scratch; track record is visible.',
-                'Easier to obtain finance because the business has a trading history.',
-            ],
-            'sample_answer': 'Entrepreneurs may buy an existing business because it already has an established customer base and income, existing staff, suppliers and systems, and a visible track record that lowers risk. Its trading history also makes it easier to obtain finance than for a brand-new start-up.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'List reasons for buying rather than starting.',
-                'Existing customers, staff and income reduce risk.',
-                'A track record helps with finance.',
-            ),
-            'answer_part_hints': ['Give several reasons.', 'Explain each.'],
-            'guidelines': ['Provide at least three reasons.'],
-            'teaching_note': 'Reward distinct reasons linked to lower risk.',
-            'keywords': ['existing business', 'customer base', 'income', 'staff', 'lower risk', 'finance'],
-        }, subskill='discussion', learning_objective_id=LO_BUY, question_family_id='reasons_to_buy_discussion', concept_id='buy_existing_business', concept_group='avenues', diagnostic_tags=['discussion', 'avenues'], answer_structure_tags=['list', 'explain'], minimum_mastery_score=0.6),
-    ]
+def generate(
+    seed: Optional[int] = None,
+    subskill_id: Optional[str] = None,
+    subskill: Optional[str] = None,
+    archetype: Optional[str] = None,
+    mode: Optional[str] = None,
+    count: int = 1,
+    difficulty: str = "medium",
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 11 Business Studies: Avenues of Acquiring Businesses.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        subskill: Alias for subskill_id.
+        archetype: Alias for subskill_id.
+        mode: Optional mode filter.
+        count: Number of questions.
+        difficulty: Question difficulty setting.
+        **kwargs: Optional parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    target_subskill = (
+        subskill_id
+        or subskill
+        or archetype
+        or (mode if mode in ARCHETYPE_BUILDERS else None)
+    )
+
+    if target_subskill and target_subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[target_subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
 
 
-generate = make_generate(META, _concept_pool, _application_pool, _discussion_pool)
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}. Must be one of {len(ALL_SUBSKILLS)} archetypes.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a question variant for a specific subskill (test suite alias)."""
+    return generate_single_archetype(subskill_id, seed)
+
+
+def generate_batch(subskill_id: str, count: int = 5, start_seed: int = 100) -> List[Dict[str, Any]]:
+    """Generates a batch of distinct variants for a given subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}")
+    return [ARCHETYPE_BUILDERS[subskill_id](start_seed + i) for i in range(count)]
+
+
+def generate_questions(
+    seed: Optional[int] = None,
+    count: int = 1,
+    subskill: Optional[str] = None,
+    **kwargs: Any,
+) -> List[Dict[str, Any]]:
+    """Multi-item generator adapter."""
+    if seed is None:
+        seed = random.randint(100, 999_999)
+    rng = random.Random(seed)
+    questions = []
+    for _ in range(count):
+        s = rng.randint(1, 1_000_000)
+        questions.append(generate(seed=s, subskill_id=subskill, **kwargs))
+    return questions
+
+
+# Backward compatibility aliases for legacy route registrations
+generate_avenues_of_acquiring_businesses = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['15_franchising_definition_and_business_model_licence', '16_franchisor_vs_franchisee_roles_and_relationships', '17_franchising_as_distribution_and_marketing_system', '19_franchise_advantages_brand_recognition_and_trademarks', '20_franchise_advantages_bulk_buying_discounts', '22_franchise_advantages_easier_commercial_financing', '23_franchise_advantages_shared_national_advertising', '24_franchise_disadvantages_high_initial_setup_costs', '25_franchise_disadvantages_ongoing_royalties_burden', '28_franchise_contractual_implications_and_termination', '39_outsourcing_contractual_implications_sla_clauses', '41_lessor_vs_lessee_rights_and_responsibilities', '43_leasing_advantages_tax_deductible_operating_expenses', '46_leasing_disadvantages_no_asset_ownership_or_equity', '47_leasing_disadvantages_long_term_cost_reduces_net_profit', '48_leasing_disadvantages_treated_as_debt_by_lenders', '49_leasing_contractual_implications_terms_and_insurance', '50_comparative_avenues_decision_matrix_evaluation'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+generate_questions = _auto1_wrap_gen(generate_questions)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_avenues_of_acquiring_businesses = _auto2_wrap_pedagogy(generate_avenues_of_acquiring_businesses)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_questions = _auto2_wrap_pedagogy(generate_questions)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

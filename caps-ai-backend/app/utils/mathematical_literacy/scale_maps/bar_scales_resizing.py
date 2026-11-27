@@ -62,7 +62,7 @@ def _gen_map_bar_scale_segment_measurement_reading(r: random.Random) -> Dict[str
         s1, s2, s3, r,
         tier_1_hint=f"How many {_fmt(bar_len_cm)} cm segments fit into {_fmt(map_measured_cm)} cm? ({_fmt(map_measured_cm)} ÷ {_fmt(bar_len_cm)} = {segments}).",
         tier_2_hint=f"Multiply the number of segments ({segments}) by {bar_km} km.",
-        tier_3_hint=f"Distance = {_fmt(real_distance_km)} km.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -101,7 +101,7 @@ def _gen_map_bar_scale_ratio_conversion_to_number_scale(r: random.Random) -> Dic
         s1, s2, s3, r,
         tier_1_hint=f"Convert {bar_km} km to cm: {bar_km} × 100 000 = {_fmt(real_cm)} cm.",
         tier_2_hint=f"Divide {_fmt(real_cm)} cm by {_fmt(bar_cm)} cm to find 1 cm on the map.",
-        tier_3_hint=f"Scale = 1 : {_fmt(scale_denominator)}.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -145,7 +145,7 @@ def _gen_map_bar_scale_resizing_photocopy_advantage(r: random.Random) -> Dict[st
         custom_options=opts,
         tier_1_hint="What happens to the bar scale on the paper when you photocopy and resize it?",
         tier_2_hint="The bar scale shrinks or grows with the rest of the map, keeping the proportion identical.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -171,7 +171,7 @@ def _gen_map_bar_scale_resizing_photocopy_advantage(r: random.Random) -> Dict[st
         custom_options=opts,
         tier_1_hint="What happens to a picture of a line when you enlarge a picture? The line gets longer.",
         tier_2_hint="The bar scale expands together with the map, so it still measures correctly.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -217,7 +217,7 @@ def _gen_map_number_scale_distortion_under_magnification(r: random.Random) -> Di
         custom_options=opts,
         tier_1_hint=f"When an image is enlarged {mag_factor}×, features look bigger, so the scale denominator decreases.",
         tier_2_hint=f"Divide {_fmt(orig_scale)} by {mag_factor}.",
-        tier_3_hint=f"New scale is 1 : {_fmt(new_scale)}.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -252,8 +252,8 @@ def _gen_map_number_scale_distortion_under_magnification(r: random.Random) -> Di
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Multiply {_fmt(enlarged_cm)} by 50 000, then divide by 100 000 to get km.",
-        tier_2_hint=f"Erroneous distance = {_fmt(erroneous_km)} km. Subtract the true 2,5 km.",
-        tier_3_hint=f"{ans}.",
+        tier_2_hint=f"Evaluate Erroneous distance carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -293,8 +293,8 @@ def _gen_map_contour_lines_and_elevation_height(r: random.Random) -> Dict[str, A
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Each contour line adds {interval} m.",
-        tier_2_hint=f"Climb = {lines_crossed} × {interval} = {lines_crossed * interval} m. Add to {base_elevation} m.",
-        tier_3_hint=f"{base_elevation} + {lines_crossed * interval} = {final_elevation} m above sea level.",
+        tier_2_hint=f"Evaluate Climb = {lines_crossed} × {interval} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -330,8 +330,8 @@ def _gen_map_contour_lines_and_elevation_height(r: random.Random) -> Dict[str, A
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Each contour line crossed adds {contour_interval} m of height.",
-        tier_2_hint=f"Total height climbed = {rings} × {contour_interval} = {rings * contour_interval} m.",
-        tier_3_hint=f"Summit elevation = {base_elevation} + {rings * contour_interval} = {peak_elevation} m.",
+        tier_2_hint=f"Evaluate Total height climbed = {rings} × {contour_interval} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -372,8 +372,8 @@ def _gen_map_gradient_slope_vertical_rise_horizontal_distance(r: random.Random) 
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"Divide the horizontal distance ({horizontal_dist_m} m) by vertical rise ({vertical_rise_m} m).",
-        tier_2_hint=f"{horizontal_dist_m} ÷ {vertical_rise_m} = {ratio}.",
-        tier_3_hint=f"Gradient = 1 : {ratio}.",
+        tier_2_hint=f"Evaluate {horizontal_dist_m} ÷ {vertical_rise_m} carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -417,7 +417,7 @@ def _gen_map_inset_scale_comparison_overview_vs_detail(r: random.Random) -> Dict
         custom_options=opts,
         tier_1_hint="Why do city maps zoom into the city centre in a corner box?",
         tier_2_hint="The inset provides clear detail for busy areas without needing the entire map to be huge.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -441,8 +441,8 @@ def _gen_map_inset_scale_comparison_overview_vs_detail(r: random.Random) -> Dict
         ans,
         s1, s2, s3, r,
         tier_1_hint="Divide 1 500 000 by 15 000.",
-        tier_2_hint=f"1 500 000 ÷ 15 000 = {factor}.",
-        tier_3_hint=f"{factor} times more magnified.",
+        tier_2_hint=f"Evaluate 1 500 000 ÷ 15 000 carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -483,8 +483,8 @@ def _gen_map_winding_distance_using_string_or_paper_edge(r: random.Random) -> Di
         ans,
         s1, s2, s3, r,
         tier_1_hint=f"How many {_fmt(bar_scale_cm)} cm segments fit into {_fmt(string_cm)} cm?",
-        tier_2_hint=f"Segments = {_fmt(string_cm)} ÷ {_fmt(bar_scale_cm)}. Multiply by {_fmt(bar_scale_km)} km.",
-        tier_3_hint=f"Distance = {_fmt(real_km)} km.",
+        tier_2_hint=f"Evaluate Segments carefully and check the units.",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )
 
@@ -513,6 +513,6 @@ def _gen_map_winding_distance_using_string_or_paper_edge(r: random.Random) -> Di
         custom_options=opts,
         tier_1_hint="How can you follow a curving line using a straight measuring tool?",
         tier_2_hint="Use a piece of flexible string or paper edge to trace the curves, then straighten it against the scale.",
-        tier_3_hint=f"{ans}",
+        tier_3_hint="Use the map scale ratio and compass direction convention ('from A to B') to verify your answer.",
         diagram_spec=diagram_spec,
     )

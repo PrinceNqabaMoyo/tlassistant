@@ -69,7 +69,7 @@ def arch_26_forms_of_industrial_action_classification_table(rng: random.Random) 
         hints={
             "tier_1": "Distinguish total stoppage (strike), slower pace (go-slow), placard protest (picketing), strict rules (work-to-rule), and employer closure (lock-out).",
             "tier_2": "Use exact terms: Strike, Go-slow, Work-to-rule, Picketing, Lock-out.",
-            "tier_3": sample,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Identifies {chosen[i][1]}", "marks": 1, "editable": True}
@@ -105,7 +105,7 @@ def arch_27_picket_rules_and_non_intimidation_duty(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "Picketing protects peaceful expression while forbidding violence or intimidation.",
             "tier_2": "Peaceful placards outside gates = lawful; damage/intimidation/blockades = unlawful.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["equating_strike_rights_with_right_to_damage_property"],
     )
@@ -139,7 +139,7 @@ def arch_28_employer_lockout_defensive_industrial_action(rng: random.Random) -> 
         hints={
             "tier_1": "Notice management — not employees — is closing the gates.",
             "tier_2": "Called a lock-out; used to protect operations or pressure union acceptance.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Lock-out", "marks": 1, "editable": True},
@@ -176,7 +176,7 @@ def arch_29_secret_ballot_requirement_before_strikes(rng: random.Random) -> Dict
         hints={
             "tier_1": "Why vote privately on paper instead of raising hands in front of everyone?",
             "tier_2": "Secret ballots prevent peer intimidation and verify true majority consent.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["ignoring_internal_union_democracy"],
     )
@@ -209,7 +209,7 @@ def arch_30_unprotected_wildcat_strike_consequences(rng: random.Random) -> Dict[
         hints={
             "tier_1": "Without LRA protection, job security and pay protections drop away.",
             "tier_2": "Mention (1) risk of dismissal and (2) no-work-no-pay / court interdict or damages.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Loss of job protection / fair dismissal risk", "marks": 2, "editable": True},
@@ -259,8 +259,8 @@ def arch_31_no_work_no_pay_principle_and_wage_calculation(rng: random.Random) ->
         marks=4,
         hints={
             "tier_1": "Multiply daily wage by working days; deduct unworked strike days.",
-            "tier_2": f"Gross = {monthly_days} x {daily_wage}; Deduction = {strike_days} x {daily_wage}.",
-            "tier_3": expected,
+            "tier_2": f"Evaluate Evaluate Gross carefully and verify the Rand amount.",
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Gross monthly wage {_fmt_r(gross_monthly)}", "marks": 1, "editable": True},
@@ -310,8 +310,8 @@ def arch_32_wage_increase_percentage_and_payroll_cost_calc(rng: random.Random) -
         marks=5,
         hints={
             "tier_1": "Find each percentage of the base wage first, then multiply the per-worker gap by total workers.",
-            "tier_2": f"{union_pct}% - {offer_pct}% = {union_pct - offer_pct}% of {_fmt_r(base_wage)} x {workers} workers.",
-            "tier_3": expected,
+            "tier_2": f"Evaluate {union_pct}% - {offer_pct}% carefully and verify the Rand amount.",
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Union {_fmt_r(union_inc)} and Offer {_fmt_r(offer_inc)}", "marks": 2, "editable": True},
@@ -332,7 +332,7 @@ def arch_33_lost_output_and_productivity_cost_during_strike_svg(rng: random.Rand
     strike_h = int(140 * (strike_rev / normal_rev))
     strike_y = 185 - strike_h
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%">'
         '<rect x="0" y="0" width="640" height="240" fill="#f8fafc" rx="10"/>'
         f'<text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Daily Production Revenue: {_esc(sc["business"])} ({days}-Day Strike)</text>'
         '<line x1="90" y1="185" x2="430" y2="185" stroke="#475569" stroke-width="2"/>'
@@ -378,7 +378,7 @@ def arch_33_lost_output_and_productivity_cost_during_strike_svg(rng: random.Rand
         hints={
             "tier_1": "Subtract strike-day revenue from normal-day revenue, then multiply by the strike duration.",
             "tier_2": f"({_fmt_r(normal_rev)} - {_fmt_r(strike_rev)}) x {days} days + explain downstream business/job risk.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Daily loss {_fmt_r(lost_per_day)}", "marks": 1, "editable": True},
@@ -417,7 +417,7 @@ def arch_34_reasonable_vs_unreasonable_wage_demands_tradeoff(rng: random.Random)
         hints={
             "tier_1": "What happens to costs, prices, and employment if wages soar without matching productivity?",
             "tier_2": "Excessive wage demands risk business closure, inflation, and job losses.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["ignoring_wage_productivity_and_employment_tradeoff"],
     )
@@ -451,7 +451,7 @@ def arch_35_retrenchment_consultation_section_189_process(rng: random.Random) ->
         hints={
             "tier_1": "Under the LRA (Section 189), employers cannot just fire operational staff overnight.",
             "tier_2": "Include written consultation, fair selection/severance pay, and alternatives like short-time or redeployment.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Prior written consultation with union", "marks": 1, "editable": True},
@@ -467,7 +467,7 @@ def arch_36_disciplinary_hearings_and_fair_dismissal_procedure(rng: random.Rando
     emp = rng.choice(NAMES)
     prompt = (
         f"Management at **{sc['business']}** accuses **{emp}** of repeated lateness and wants immediate dismissal without a hearing.\n\n"
-        "How does the **Labour Relations Act** protect **{emp}** against **unfair dismissal**?"
+        f"How does the **Labour Relations Act** protect **{emp}** against **unfair dismissal**?"
     )
     correct = "Management must prove a valid fair reason (substantive fairness) AND hold a formal disciplinary hearing where the employee can be represented by a shop steward or colleague (procedural fairness)."
     distractors = [
@@ -489,7 +489,7 @@ def arch_36_disciplinary_hearings_and_fair_dismissal_procedure(rng: random.Rando
         hints={
             "tier_1": "Look for both a fair reason AND a fair hearing procedure.",
             "tier_2": "LRA requires substantive + procedural fairness and representation rights.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["assuming_employers_have_unilateral_spot_dismissal_power"],
     )
@@ -523,7 +523,7 @@ def arch_37_minimum_wage_policy_and_employment_effects(rng: random.Random) -> Di
         hints={
             "tier_1": "Weigh poverty protection against higher payroll costs for small employers.",
             "tier_2": "Benefit = worker dignity/spending; Challenge = higher small-business cost/slower hiring.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Benefit: prevents exploitation / lifts worker income & demand", "marks": 2, "editable": True},
@@ -560,7 +560,7 @@ def arch_38_workplace_health_and_safety_union_oversight(rng: random.Random) -> D
         hints={
             "tier_1": "Think of injuries, PPE, and safe working conditions.",
             "tier_2": "Safety oversight enforces protective gear and safe procedures to prevent harm.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["limiting_unions_solely_to_wage_bargaining"],
     )
@@ -603,7 +603,7 @@ def arch_39_union_subscriptions_percentage_dues_calculation(rng: random.Random) 
         hints={
             "tier_1": "Find 1 member's monthly fee first, then multiply by total members and 12 months.",
             "tier_2": f"{dues_pct}% of {_fmt_r(monthly_pay)} x {members} x 12 months.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": f"Per-member fee {_fmt_r(dues_per_member)}", "marks": 1, "editable": True},
@@ -640,7 +640,7 @@ def arch_40_benefits_of_trade_unions_to_businesses(rng: random.Random) -> Dict[s
         hints={
             "tier_1": "How does speaking to one elected team help management better than unorganised chaos?",
             "tier_2": "Structured communication, higher worker morale, lower staff turnover, fewer wildcat stoppages.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["assuming_unions_have_zero_benefits_for_employers"],
     )
@@ -673,7 +673,7 @@ def arch_41_challenges_posed_by_unions_to_businesses(rng: random.Random) -> Dict
         hints={
             "tier_1": "Consider production stoppages and rising payroll expenses.",
             "tier_2": "Mention (1) disrupted production/lost clients and (2) higher labour costs/reduced investment.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Production stoppages / missed orders / lost clients", "marks": 2, "editable": True},
@@ -697,7 +697,7 @@ def arch_42_economic_effects_of_strikes_on_gdp_and_communities(rng: random.Rando
     sol = (
         f"**Macro & Community Impact ({sector} around {area}) [4 marks]:**\n\n"
         "1. **National Output & Investment:** Disrupted supply chains reduce exports and **GDP growth**, making foreign investors cautious about funding local projects **[2]**.\n"
-        "2. **Community Livelihoods:** Striking families lose pay, shrinking spending at local spaza shops, taxis, and supermarkets around **{area}** **[2]**."
+        f"2. **Community Livelihoods:** Striking families lose pay, shrinking spending at local spaza shops, taxis, and supermarkets around **{area}** **[2]**."
     )
     return _build_short(
         rng,
@@ -711,7 +711,7 @@ def arch_42_economic_effects_of_strikes_on_gdp_and_communities(rng: random.Rando
         hints={
             "tier_1": "Look beyond the factory fence to national exports/GDP and nearby households/shops.",
             "tier_2": "Explain impact on (1) GDP/exports/investors and (2) community household spending.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Lower GDP/exports or weakened investor confidence", "marks": 2, "editable": True},
@@ -747,7 +747,7 @@ def arch_43_sustainable_growth_and_skills_development(rng: random.Random) -> Dic
         hints={
             "tier_1": "Link worker skills -> higher productivity -> sustainable wages & business growth.",
             "tier_2": "Higher skill raises output quality/efficiency so wages and profits grow together.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["separating_productivity_growth_from_sustainable_wages"],
     )
@@ -765,7 +765,7 @@ def arch_44_equitable_wealth_distribution_and_consumer_spending(rng: random.Rand
     sol = (
         f"**Fair Wages & Equitable Growth ({area}) [3 marks]:**\n\n"
         "- **Inequality Reduction:** Prevents profits from flowing solely to top owners while workers remain in poverty **[1]**.\n"
-        "- **Multiplier Demand:** Workers spend higher disposable income at local shops, builders, and clinics in **{area}**, growing aggregate demand and creating jobs **[2]**."
+        f"- **Multiplier Demand:** Workers spend higher disposable income at local shops, builders, and clinics in **{area}**, growing aggregate demand and creating jobs **[2]**."
     )
     return _build_short(
         rng,
@@ -779,7 +779,7 @@ def arch_44_equitable_wealth_distribution_and_consumer_spending(rng: random.Rand
         hints={
             "tier_1": "What do working families do with fairer wages inside their community?",
             "tier_2": "Explain reduced inequality plus increased consumer spending supporting local businesses.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Narrows income inequality / shares wealth fairly", "marks": 1, "editable": True},
@@ -794,7 +794,7 @@ def arch_45_peaceful_industrial_dialogue_and_investor_confidence(rng: random.Ran
     invest_amt = rng.choice([4500000, 6000000, 8500000])
     new_jobs = rng.choice([35, 50, 65])
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 205" width="100%" height="auto">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 205" width="100%">'
         '<rect x="0" y="0" width="680" height="205" fill="#f8fafc" rx="10"/>'
         f'<text x="340" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Industrial Dialogue &amp; Sustainable Growth: {_esc(sc["area"])}</text>'
         '<rect x="20" y="60" width="142" height="82" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>'
@@ -847,7 +847,7 @@ def arch_45_peaceful_industrial_dialogue_and_investor_confidence(rng: random.Ran
         hints={
             "tier_1": "Trace the four stages from left to right in the causal diagram.",
             "tier_2": "Dialogue -> stability -> investor capital -> sustainable job creation.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Dialogue brings workplace stability / predictable operations", "marks": 1, "editable": True},
@@ -904,7 +904,7 @@ def arch_46_employer_vs_employee_rights_balance_table(rng: random.Random) -> Dic
         hints={
             "tier_1": "Distinguish duties owed to business owners (Employer) vs workers (Employee).",
             "tier_2": "Write exact words: Employer or Employee.",
-            "tier_3": sample,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": f"mp_{i+1}", "desc": f"Identifies {chosen[i][1]} right", "marks": 1, "editable": True}
@@ -946,7 +946,7 @@ def arch_47_case_study_sa_mining_wage_deadlock_resolution(rng: random.Random) ->
         hints={
             "tier_1": "Apply the CCMA referral rule, union duty of peaceful conduct, and realistic bargaining compromises.",
             "tier_2": "Include (1) CCMA/Bargaining Council, (2) peaceful strike/secret ballot/48h notice, (3) productivity bonus or staged midpoint.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "CCMA or Bargaining Council referral", "marks": 1, "editable": True},
@@ -984,7 +984,7 @@ def arch_48_essential_services_strike_prohibition_and_arbitration(rng: random.Ra
         hints={
             "tier_1": "Public safety prevents strikes here, so how are deadlocks settled fairly?",
             "tier_2": "May join unions, cannot strike, settled via compulsory binding arbitration.",
-            "tier_3": correct,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         misconception_tags=["assuming_essential_service_workers_have_no_union_rights_or_can_strike"],
     )
@@ -1018,7 +1018,7 @@ def arch_49_informal_and_seasonal_farm_worker_unionisation(rng: random.Random) -
         hints={
             "tier_1": "Compare an urban 500-person factory with scattered short-term seasonal farm work.",
             "tier_2": "Mention physical dispersion/access limits and seasonal contract insecurity.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Remote dispersion / limited access on farms", "marks": 2, "editable": True},
@@ -1059,7 +1059,7 @@ def arch_50_holistic_sa_labour_relations_sustainable_economy_synthesis(rng: rand
         hints={
             "tier_1": "Link legal foundation (Sec 23 + LRA) -> role/responsibility -> productivity & growth.",
             "tier_2": "Cover (1) Sec 23 & LRA, (2) bargaining/welfare role + realistic/peaceful responsibility, (3) investment/demand/jobs.",
-            "tier_3": expected,
+            "tier_3": "Evaluate collective bargaining, workplace grievance procedures, and LRA protections for workers and employers.",
         },
         marking_points=[
             {"id": "mp_1", "desc": "Constitution Section 23", "marks": 1, "editable": True},

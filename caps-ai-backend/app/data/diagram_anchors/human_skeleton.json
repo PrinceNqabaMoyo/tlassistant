@@ -1,0 +1,559 @@
+{
+  "master": "human_skeleton",
+  "view": "anterior_anatomical_position",
+  "viewBox": "0 0 600 480",
+  "anchors": {
+    "cranium": {
+      "name": "Cranium",
+      "synonyms": [
+        "cranium",
+        "skull cap",
+        "braincase",
+        "cranial bones"
+      ],
+      "anchor": [
+        293.5,
+        43.9
+      ],
+      "default_box": [
+        60,
+        45
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Eight flat cranial bones fused by immovable sutures, enclosing and protecting the brain."
+    },
+    "facial_bones": {
+      "name": "Facial Bones",
+      "synonyms": [
+        "facial bones",
+        "viscerocranium",
+        "face bones"
+      ],
+      "anchor": [
+        293.5,
+        60.4
+      ],
+      "default_box": [
+        60,
+        75
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Fourteen irregular bones forming the anterior framework of the face, eye orbits, and nasal cavities."
+    },
+    "mandible": {
+      "name": "Mandible",
+      "synonyms": [
+        "mandible",
+        "lower jaw",
+        "jaw bone"
+      ],
+      "anchor": [
+        294.1,
+        78.5
+      ],
+      "default_box": [
+        60,
+        105
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Strongest and only movable bone of the skull, articulating at the temporomandibular joint for mastication and speech."
+    },
+    "cervical_vertebrae": {
+      "name": "Cervical Vertebrae (C1-C7)",
+      "synonyms": [
+        "cervical vertebrae",
+        "neck vertebrae",
+        "cervical spine",
+        "atlas",
+        "axis"
+      ],
+      "anchor": [
+        290.7,
+        68.5
+      ],
+      "default_box": [
+        60,
+        135
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Seven neck vertebrae supporting the head and facilitating head rotation (atlas and axis)."
+    },
+    "clavicle": {
+      "name": "Clavicle (Collarbone)",
+      "synonyms": [
+        "clavicle",
+        "collarbone",
+        "clavicula"
+      ],
+      "anchor": [
+        314.5,
+        96.1
+      ],
+      "default_box": [
+        540,
+        85
+      ],
+      "side": "right",
+      "grades": [
+        "g10"
+      ],
+      "description": "S-shaped strut bone of the pectoral girdle transmitting upper limb forces to the axial skeleton."
+    },
+    "scapula": {
+      "name": "Scapula (Shoulder Blade)",
+      "synonyms": [
+        "scapula",
+        "shoulder blade"
+      ],
+      "anchor": [
+        325.8,
+        111.7
+      ],
+      "default_box": [
+        540,
+        115
+      ],
+      "side": "right",
+      "grades": [
+        "g10"
+      ],
+      "description": "Flat triangular bone of the pectoral girdle providing socket (glenoid cavity) for the humerus."
+    },
+    "sternum": {
+      "name": "Sternum (Breastbone)",
+      "synonyms": [
+        "sternum",
+        "breastbone",
+        "manubrium",
+        "xiphoid"
+      ],
+      "anchor": [
+        293.1,
+        119.4
+      ],
+      "default_box": [
+        60,
+        165
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Flat central anterior bone of the chest cage anchoring true costal cartilages and protecting the heart."
+    },
+    "ribs": {
+      "name": "Rib Cage (Costae)",
+      "synonyms": [
+        "ribs",
+        "rib cage",
+        "costae",
+        "costal cage"
+      ],
+      "anchor": [
+        309.2,
+        131.5
+      ],
+      "default_box": [
+        540,
+        145
+      ],
+      "side": "right",
+      "grades": [
+        "g10"
+      ],
+      "description": "Twelve pairs of curved bones (true, false, floating) protecting thoracic organs and mediating pulmonary ventilation."
+    },
+    "thoracic_vertebrae": {
+      "name": "Thoracic Vertebrae (T1-T12)",
+      "synonyms": [
+        "thoracic vertebrae",
+        "dorsal vertebrae",
+        "thoracic spine"
+      ],
+      "anchor": [
+        290.7,
+        108.5
+      ],
+      "default_box": [
+        60,
+        195
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Twelve thoracic vertebrae articulating with the ribs to form the rigid posterior thoracic cage."
+    },
+    "humerus": {
+      "name": "Humerus",
+      "synonyms": [
+        "humerus",
+        "upper arm bone"
+      ],
+      "anchor": [
+        351.8,
+        168.9
+      ],
+      "default_box": [
+        540,
+        175
+      ],
+      "side": "right",
+      "grades": [
+        "g10"
+      ],
+      "description": "Long bone of the brachium articulating proximally at the shoulder glenoid cavity and distally at the elbow."
+    },
+    "lumbar_vertebrae": {
+      "name": "Lumbar Vertebrae (L1-L5)",
+      "synonyms": [
+        "lumbar vertebrae",
+        "lumbar spine",
+        "lower back vertebrae"
+      ],
+      "anchor": [
+        289.8,
+        172.4
+      ],
+      "default_box": [
+        60,
+        225
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Five robust vertebrae with heavy vertebral bodies adapted to bear upper body mass."
+    },
+    "radius": {
+      "name": "Radius",
+      "synonyms": [
+        "radius",
+        "lateral forearm bone"
+      ],
+      "anchor": [
+        363.8,
+        198.5
+      ],
+      "default_box": [
+        540,
+        205
+      ],
+      "side": "right",
+      "grades": [
+        "g10"
+      ],
+      "description": "Lateral forearm bone rotating around the ulna to allow pronation and supination of the hand."
+    },
+    "ulna": {
+      "name": "Ulna",
+      "synonyms": [
+        "ulna",
+        "medial forearm bone"
+      ],
+      "anchor": [
+        353.5,
+        191.6
+      ],
+      "default_box": [
+        540,
+        235
+      ],
+      "side": "right",
+      "grades": [
+        "g10"
+      ],
+      "description": "Medial forearm bone featuring the olecranon process that forms the hinge joint of the elbow."
+    },
+    "pelvic_girdle": {
+      "name": "Pelvic Girdle (Pelvis)",
+      "synonyms": [
+        "pelvic girdle",
+        "pelvis",
+        "hip bone",
+        "innominate bone",
+        "ilium",
+        "ischium",
+        "pubis"
+      ],
+      "anchor": [
+        313.9,
+        206.9
+      ],
+      "default_box": [
+        60,
+        255
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Fused ilium, ischium, and pubis providing acetabular socket for femur and supporting abdominal viscera."
+    },
+    "sacrum": {
+      "name": "Sacrum",
+      "synonyms": [
+        "sacrum",
+        "sacral vertebrae"
+      ],
+      "anchor": [
+        288.9,
+        214.0
+      ],
+      "default_box": [
+        60,
+        285
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Five fused triangular vertebrae anchoring the pelvic girdle at the sacroiliac joint."
+    },
+    "coccyx": {
+      "name": "Coccyx (Tailbone)",
+      "synonyms": [
+        "coccyx",
+        "tailbone"
+      ],
+      "anchor": [
+        288.9,
+        221.6
+      ],
+      "default_box": [
+        60,
+        315
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Four fused vestigial caudal vertebrae providing pelvic floor muscular attachment."
+    },
+    "carpals": {
+      "name": "Carpals (Wrist Bones)",
+      "synonyms": [
+        "carpals",
+        "wrist bones",
+        "carpus"
+      ],
+      "anchor": [
+        368.5,
+        236.9
+      ],
+      "default_box": [
+        540,
+        265
+      ],
+      "side": "right",
+      "grades": [
+        "g10"
+      ],
+      "description": "Eight small gliding carpal bones arranged in two rows providing multi-axial wrist flexibility."
+    },
+    "metacarpals": {
+      "name": "Metacarpals (Palm Bones)",
+      "synonyms": [
+        "metacarpals",
+        "palm bones",
+        "metacarpus"
+      ],
+      "anchor": [
+        375.5,
+        248.5
+      ],
+      "default_box": [
+        540,
+        295
+      ],
+      "side": "right",
+      "grades": [
+        "g10"
+      ],
+      "description": "Five miniature long bones radiating across the palm of the hand."
+    },
+    "phalanges_hand": {
+      "name": "Phalanges (Finger Bones)",
+      "synonyms": [
+        "phalanges of hand",
+        "finger bones",
+        "digits"
+      ],
+      "anchor": [
+        379.0,
+        258.3
+      ],
+      "default_box": [
+        540,
+        325
+      ],
+      "side": "right",
+      "grades": [
+        "g10"
+      ],
+      "description": "Fourteen digital bones (two in pollex, three in each finger) enabling dexterous manipulation."
+    },
+    "femur": {
+      "name": "Femur (Thighbone)",
+      "synonyms": [
+        "femur",
+        "thighbone",
+        "thigh bone"
+      ],
+      "anchor": [
+        308.2,
+        315.2
+      ],
+      "default_box": [
+        60,
+        345
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Longest, heaviest, and strongest bone in the human body bearing the full weight of bipedal locomotion."
+    },
+    "patella": {
+      "name": "Patella (Kneecap)",
+      "synonyms": [
+        "patella",
+        "kneecap",
+        "knee cap"
+      ],
+      "anchor": [
+        309.3,
+        333.0
+      ],
+      "default_box": [
+        60,
+        375
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Sesamoid bone embedded within the quadriceps tendon protecting the knee joint and increasing quadriceps leverage."
+    },
+    "tibia": {
+      "name": "Tibia (Shinbone)",
+      "synonyms": [
+        "tibia",
+        "shinbone",
+        "shin bone",
+        "medial leg bone"
+      ],
+      "anchor": [
+        305.5,
+        349.4
+      ],
+      "default_box": [
+        60,
+        405
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Large weight-bearing medial bone of the lower leg articulating with femur, fibula, and talus."
+    },
+    "fibula": {
+      "name": "Fibula (Calf Bone)",
+      "synonyms": [
+        "fibula",
+        "calf bone",
+        "lateral leg bone"
+      ],
+      "anchor": [
+        312.5,
+        368.6
+      ],
+      "default_box": [
+        60,
+        435
+      ],
+      "side": "left",
+      "grades": [
+        "g10"
+      ],
+      "description": "Slender lateral non-weight-bearing leg bone providing muscle attachment and lateral ankle stabilization."
+    },
+    "tarsals": {
+      "name": "Tarsals (Ankle Bones)",
+      "synonyms": [
+        "tarsals",
+        "ankle bones",
+        "tarsus",
+        "talus",
+        "calcaneus"
+      ],
+      "anchor": [
+        307.9,
+        425.2
+      ],
+      "default_box": [
+        540,
+        355
+      ],
+      "side": "right",
+      "grades": [
+        "g10"
+      ],
+      "description": "Seven tarsal bones including talus and calcaneus (heel) absorbing impact and forming longitudinal foot arches."
+    },
+    "metatarsals": {
+      "name": "Metatarsals (Foot Bones)",
+      "synonyms": [
+        "metatarsals",
+        "instep bones",
+        "metatarsus"
+      ],
+      "anchor": [
+        307.9,
+        436.2
+      ],
+      "default_box": [
+        540,
+        385
+      ],
+      "side": "right",
+      "grades": [
+        "g10"
+      ],
+      "description": "Five long bones of the foot instep supporting body weight during propulsion."
+    },
+    "phalanges_foot": {
+      "name": "Phalanges (Toe Bones)",
+      "synonyms": [
+        "phalanges of foot",
+        "toe bones",
+        "toes"
+      ],
+      "anchor": [
+        311.0,
+        448.8
+      ],
+      "default_box": [
+        540,
+        415
+      ],
+      "side": "right",
+      "grades": [
+        "g10"
+      ],
+      "description": "Fourteen digital bones of the toes providing terminal balance and push-off lever during walking."
+    }
+  }
+}

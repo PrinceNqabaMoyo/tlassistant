@@ -259,8 +259,8 @@ def arch_29_histogram_count_learners_above_threshold(rng: random.Random) -> Dict
         "learning_objective_id": "math_g7_dm_29",
         "hints": {
             "tier_1": "Add the counts for the two intervals 60-79% and 80-100%.",
-            "tier_2": f"24 + 12 = {total_passed}.",
-            "tier_3": f"{total_passed} learners."
+            "tier_2": 'Recall the governing rule, relationship, or classification for histogram count learners above threshold and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for histogram count learners above threshold, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["omitting_highest_bin_in_threshold"],
         "marking_schema": {
@@ -309,7 +309,7 @@ def arch_30_pie_chart_interpretation_percentage_sectors_svg(rng: random.Random) 
         "hints": {
             "tier_1": "All sectors in a pie chart add up to 100%.",
             "tier_2": "100 - (30 + 40 + 20) = 10%. 10% of R5 000 is R500.",
-            "tier_3": "10% and R500."
+            "tier_3": 'Execute the full calculation or structured reasoning for pie chart interpretation percentage sectors svg, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["pie_chart_not_summing_to_100"],
         "marking_schema": {
@@ -399,8 +399,8 @@ def arch_32_pie_chart_convert_percentage_to_raw_frequency(rng: random.Random) ->
         "learning_objective_id": "math_g7_dm_32",
         "hints": {
             "tier_1": f"Calculate {pct} / 100 × {total_learners}.",
-            "tier_2": f"{pct} × 4 = {raw_count}.",
-            "tier_3": f"{raw_count} learners."
+            "tier_2": 'Recall the governing rule, relationship, or classification for pie chart convert percentage to raw frequency and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for pie chart convert percentage to raw frequency, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["percentage_multiplication_error"],
         "marking_schema": {
@@ -443,7 +443,7 @@ def arch_33_pie_chart_fractional_shares_budget(rng: random.Random) -> Dict[str, 
         "hints": {
             "tier_1": "Add 1/2 + 1/4 = 3/4.",
             "tier_2": "Subtract 3/4 from the whole 1.",
-            "tier_3": "1/4 (or 25%)."
+            "tier_3": 'Execute the full calculation or structured reasoning for pie chart fractional shares budget, checking units, signs, and Data Measures conventions.'
         },
         "misconception_tags": ["fraction_subtraction_from_whole_error"],
         "marking_schema": {

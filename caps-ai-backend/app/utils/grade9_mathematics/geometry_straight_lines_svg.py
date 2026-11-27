@@ -45,7 +45,7 @@ def draw_intersecting_lines_svg(
     left_label = angle_labels.get("O4") or angle_labels.get("left", "")
 
     elements = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
         entropy,
         # Line AB
         f'<line x1="{x1a:.1f}" y1="{y1a:.1f}" x2="{x1b:.1f}" y2="{y1b:.1f}" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>',
@@ -93,7 +93,7 @@ def draw_straight_line_adjacent_angles_svg(
     line_w = 180
 
     elements = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
         entropy,
         # Baseline AB
         f'<line x1="{bx - line_w}" y1="{by}" x2="{bx + line_w}" y2="{by}" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>',
@@ -158,7 +158,7 @@ def draw_angles_around_point_svg(
     colors = ["#38bdf8", "#facc15", "#34d399", "#f43f5e"]
 
     elements = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
         entropy,
         f'<circle cx="{cx}" cy="{cy}" r="4" fill="#cbd5e1"/>',
         f'<text x="{cx + 10}" y="{cy + 15}" font-size="13" font-weight="700" fill="#94a3b8">{center_label}</text>',
@@ -212,7 +212,7 @@ def draw_parallel_transversal_svg(
     hx, hy = 310, y2
 
     elements = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
         entropy,
         # Line 1 (AB)
         f'<line x1="{x_start}" y1="{y1}" x2="{x_end}" y2="{y1}" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>',
@@ -272,7 +272,7 @@ def draw_parallel_zigzag_svg(
     px, py = 200, 130
 
     elements = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" class="rounded-lg bg-slate-900 border border-slate-700/60 p-2">',
         entropy,
         # Line 1 (AB)
         f'<line x1="60" y1="{y1}" x2="420" y2="{y1}" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>',

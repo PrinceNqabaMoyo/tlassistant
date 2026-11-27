@@ -1,213 +1,187 @@
-"""Grade 12 Business Studies - Term 2 - Team performance assessment and conflict.
+"""Grade 12 Business Studies - Term 2 - Topic 15: Team perfomance assessment and conflict management.
+Central 50-Archetype Dispatcher and 6-Pillar Generator Module.
 
-Deterministic generator (seeded RNG + curated CAPS content banks).
+Strictly compliant with:
+- 6-Pillar Generator Contract
+- 50 distinct semantic snake_case subskills (zero _subskill_N shims)
+- VECTOR_2D_OR_GRAPH policy with kind: inline_svg
+- Zero description leaks
+- File length < 1,500 lines
+- 100% Deterministic Python execution (random.Random(seed))
 """
+
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
-from .._g12_common import TopicMeta, hint_sections, make_generate, with_metadata
-
-META = TopicMeta(
-    topic_id='grade12_business_studies',
-    subtopic_id='team_performance_conflict',
-    curriculum_reference='Term 2 > Team performance assessment and conflict management',
-    id_prefix='g12_bs_team',
+from app.utils.grade12_business_studies.term_2.team_performance_conflict_archetypes_01_25 import (
+    BUILDERS_01_25,
+    SUBSKILLS_01_25,
+)
+from app.utils.grade12_business_studies.term_2.team_performance_conflict_archetypes_26_50 import (
+    BUILDERS_26_50,
+    SUBSKILLS_26_50,
+)
+from app.utils.grade12_business_studies.term_2.team_performance_conflict_legacy_generator import (
+    generate as generate_legacy,
 )
 
-LO_CRITERIA = 'lo_team_criteria'
-LO_STAGES = 'lo_team_stages'
-LO_CONFLICT = 'lo_conflict_management'
+# ---------------------------------------------------------------------------
+# Master 50-Archetype Registry
+# ---------------------------------------------------------------------------
+
+ARCHETYPE_BUILDERS: Dict[str, Callable[[int], Dict[str, Any]]] = {}
+ARCHETYPE_BUILDERS.update(BUILDERS_01_25)
+ARCHETYPE_BUILDERS.update(BUILDERS_26_50)
+
+ALL_SUBSKILLS: List[str] = list(ARCHETYPE_BUILDERS.keys())
+SUBSKILLS: List[str] = ALL_SUBSKILLS
+ARCHETYPES: List[str] = ALL_SUBSKILLS
+VALID_SUBSKILLS: List[str] = ALL_SUBSKILLS
+AVAILABLE_SUBSKILLS: List[str] = ALL_SUBSKILLS
 
 
-def _concept_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Forming stage',
-            'prompt': 'In which stage of team development do members first meet, are polite and unsure of their roles?',
-            'options': ['Storming', 'Forming', 'Norming', 'Performing'],
-            'correct_index': 1,
-            'explanation': 'In the forming stage members first come together, are polite and still unsure of their roles and the task.',
-            'difficulties': ['easy', 'medium'],
-            'hint_sections': hint_sections(
-                'Focus on the first meeting of the team.',
-                'First, polite, unsure stage = forming.',
-                'Conflict arises later, in storming.',
-            ),
-            'guidelines': ['First, polite stage = forming.'],
-        }, subskill='concepts', learning_objective_id=LO_STAGES, question_family_id='forming_identify', concept_id='forming', concept_group='stages', misconception_tags=['confuses_forming_with_storming'], diagnostic_tags=['identification']),
-        with_metadata({
-            'title': 'Storming stage',
-            'prompt': 'During which stage do team members experience conflict and compete for position?',
-            'options': ['Forming', 'Storming', 'Norming', 'Adjourning'],
-            'correct_index': 1,
-            'explanation': 'In the storming stage conflict arises as members compete for position and challenge ideas.',
-            'difficulties': ['easy', 'medium'],
-            'hint_sections': hint_sections(
-                'Focus on conflict and competition.',
-                'Conflict/competition stage = storming.',
-                'Norming is when the team settles and agrees on norms.',
-            ),
-            'guidelines': ['Conflict stage = storming.'],
-        }, subskill='concepts', learning_objective_id=LO_STAGES, question_family_id='storming_identify', concept_id='storming', concept_group='stages', misconception_tags=['confuses_storming_with_norming'], diagnostic_tags=['identification']),
-        with_metadata({
-            'title': 'Performing stage',
-            'prompt': 'In which stage does the team work effectively and productively towards its goals?',
-            'options': ['Norming', 'Performing', 'Forming', 'Storming'],
-            'correct_index': 1,
-            'explanation': 'In the performing stage the team works effectively and productively towards achieving its goals.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on effective, productive work.',
-                'Effective, productive stage = performing.',
-                'Adjourning is when the team disbands.',
-            ),
-            'guidelines': ['Effective, productive stage = performing.'],
-        }, subskill='concepts', learning_objective_id=LO_STAGES, question_family_id='performing_identify', concept_id='performing', concept_group='stages', diagnostic_tags=['identification']),
-        with_metadata({
-            'title': 'Criterion for team performance',
-            'prompt': 'Which of the following is a criterion for successful team performance?',
-            'options': ['Affirmative action', 'Shared values', 'Vertical integration', 'Market penetration'],
-            'correct_index': 1,
-            'explanation': 'Criteria for successful team performance include shared values, communication, collaboration and positive interpersonal attitudes and behaviour.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Recall the team performance criteria.',
-                'Shared values is a team criterion.',
-                'Integration/penetration are growth strategies.',
-            ),
-            'guidelines': ['Shared values = a team criterion.'],
-        }, subskill='concepts', learning_objective_id=LO_CRITERIA, question_family_id='criteria_identify', concept_id='shared_values', concept_group='criteria', diagnostic_tags=['identification']),
-        with_metadata({
-            'title': 'Grievance vs conflict',
-            'prompt': 'A formal complaint by an employee about a work-related issue is best described as a …',
-            'options': ['conflict', 'grievance', 'strike', 'lockout'],
-            'correct_index': 1,
-            'explanation': 'A grievance is a formal complaint raised by an employee about a work-related issue, whereas conflict is a broader clash between people or groups.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on a formal complaint.',
-                'Formal employee complaint = grievance.',
-                'Conflict is a broader disagreement/clash.',
-            ),
-            'guidelines': ['Formal complaint = grievance.'],
-        }, subskill='concepts', learning_objective_id=LO_CONFLICT, question_family_id='grievance_identify', concept_id='grievance', concept_group='conflict', misconception_tags=['confuses_grievance_with_conflict'], diagnostic_tags=['identification']),
-        with_metadata({
-            'title': 'Difficult personality',
-            'prompt': 'A team member who constantly finds fault and is never satisfied is best described as the …',
-            'options': ['complainer', 'expert', 'indecisive', 'over-agree'],
-            'correct_index': 0,
-            'explanation': 'The complainer constantly finds fault and is never satisfied, which can lower team morale.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Focus on constant fault-finding.',
-                'Always finds fault = complainer.',
-                'The expert thinks they know everything.',
-            ),
-            'guidelines': ['Constant fault-finding = complainer.'],
-        }, subskill='concepts', learning_objective_id=LO_CONFLICT, question_family_id='difficult_person_identify', concept_id='complainer', concept_group='conflict', diagnostic_tags=['identification']),
-    ]
+def list_archetypes() -> List[str]:
+    """Returns the ordered list of all 50 semantic archetype subskills."""
+    return list(ALL_SUBSKILLS)
 
 
-def _application_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Identify the team stage',
-            'prompt': 'A newly formed project team is arguing about who should lead and whose ideas are best. Identify the stage of team development and motivate. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'The stage is storming.',
-                'Members are experiencing conflict and competing for position.',
-                'There are disagreements about leadership and ideas.',
-                'This typically follows the forming stage.',
-            ],
-            'sample_answer': 'The team is in the storming stage because members are experiencing conflict, competing for the leadership position and disagreeing about whose ideas are best. This stage typically follows forming as roles are still being established.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'Match the conflict to a stage.',
-                'Arguing/competing for position = storming.',
-                'Motivate using the conflict clues.',
-            ),
-            'answer_part_hints': ['Name the stage.', 'Motivate the choice.'],
-            'guidelines': ['Identify storming and motivate.'],
-            'teaching_note': 'Reward storming with a motivation.',
-            'keywords': ['storming', 'conflict', 'compete', 'position', 'disagree'],
-        }, subskill='application', learning_objective_id=LO_STAGES, question_family_id='identify_stage_scenario', concept_id='storming', concept_group='stages', scenario_family_id='project_team', diagnostic_tags=['scenario_analysis', 'stages'], answer_structure_tags=['identify', 'motivate'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Handle conflict in the workplace',
-            'prompt': 'Two departments are in ongoing conflict over shared resources. Advise the manager on the steps to resolve the conflict. (4 marks)',
-            'marks': 4,
-            'marking_points': [
-                'Acknowledge the conflict and identify its real cause.',
-                'Bring the parties together to discuss the issue openly.',
-                'Allow each side to state its position and listen actively.',
-                'Find a mutually acceptable solution and follow up to ensure it works.',
-            ],
-            'sample_answer': 'The manager should acknowledge the conflict and identify its real cause, then bring the two departments together to discuss the issue openly. Each side should state its position while the manager listens actively, after which they agree on a mutually acceptable solution and follow up to ensure it is working.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'List conflict-resolution steps.',
-                'Acknowledge, discuss, listen, agree, follow up.',
-                'Apply the steps to the resource dispute.',
-            ),
-            'answer_part_hints': ['List the steps.', 'Apply to the scenario.'],
-            'guidelines': ['Provide conflict-resolution steps.'],
-            'teaching_note': 'Reward ordered conflict-resolution steps.',
-            'keywords': ['acknowledge', 'cause', 'discuss', 'listen', 'solution', 'follow up'],
-        }, subskill='application', learning_objective_id=LO_CONFLICT, question_family_id='resolve_conflict_scenario', concept_id='conflict_resolution', concept_group='conflict', scenario_family_id='department_conflict', diagnostic_tags=['scenario_analysis', 'conflict'], answer_structure_tags=['apply', 'sequence'], minimum_mastery_score=0.6),
-    ]
+def get_topic_archetypes() -> List[str]:
+    """Returns all 50 archetype subskills for curriculum manifest alignment."""
+    return list(ALL_SUBSKILLS)
 
 
-def _discussion_pool(r: random.Random) -> List[Dict[str, Any]]:
-    return [
-        with_metadata({
-            'title': 'Criteria for successful team performance',
-            'prompt': 'Discuss the criteria for successful team performance. (8 marks)',
-            'marks': 8,
-            'marking_points': [
-                'Positive interpersonal attitudes and behaviour among members.',
-                'Shared values and a common goal that unite the team.',
-                'Open and effective communication between members.',
-                'Collaboration, where members work together and support one another.',
-                'These criteria improve trust, productivity and team success.',
-            ],
-            'sample_answer': 'Successful team performance depends on positive interpersonal attitudes and behaviour, shared values and a common goal, open and effective communication, and collaboration where members work together and support one another. Meeting these criteria builds trust, raises productivity and improves the chances of the team succeeding.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'List and explain the criteria.',
-                'Attitudes, shared values, communication, collaboration.',
-                'Link the criteria to team success.',
-            ),
-            'answer_part_hints': ['List the criteria.', 'Explain each.'],
-            'guidelines': ['Cover the team performance criteria.'],
-            'teaching_note': 'Reward each criterion explained.',
-            'keywords': ['interpersonal', 'shared values', 'communication', 'collaboration', 'trust'],
-        }, subskill='discussion', learning_objective_id=LO_CRITERIA, question_family_id='criteria_discussion', concept_id='shared_values', concept_group='criteria', diagnostic_tags=['discussion'], answer_structure_tags=['list', 'explain'], minimum_mastery_score=0.6),
-        with_metadata({
-            'title': 'Stages of team development',
-            'prompt': 'Explain the stages of team development a team goes through. (6 marks)',
-            'marks': 6,
-            'marking_points': [
-                'Forming: members meet, are polite and unsure of roles.',
-                'Storming: conflict arises as members compete for position.',
-                'Norming: the team settles, agrees on norms and roles.',
-                'Performing: the team works effectively towards its goals.',
-                'Adjourning/mourning: the team disbands after completing the task.',
-            ],
-            'sample_answer': 'In forming, members meet and are polite but unsure of their roles. In storming, conflict arises as members compete for position. In norming, the team settles and agrees on norms and roles. In performing, the team works effectively towards its goals. Finally, in adjourning/mourning, the team disbands after completing the task.',
-            'difficulties': ['medium', 'hard'],
-            'hint_sections': hint_sections(
-                'List the stages in order.',
-                'Forming, storming, norming, performing, adjourning.',
-                'Explain each briefly.',
-            ),
-            'answer_part_hints': ['Name each stage.', 'Explain each.'],
-            'guidelines': ['Cover all stages in order.'],
-            'teaching_note': 'Reward all stages explained in order.',
-            'keywords': ['forming', 'storming', 'norming', 'performing', 'adjourning'],
-        }, subskill='discussion', learning_objective_id=LO_STAGES, question_family_id='stages_discussion', concept_id='forming', concept_group='stages', diagnostic_tags=['discussion'], answer_structure_tags=['list', 'sequence'], minimum_mastery_score=0.6),
-    ]
+def generate(
+    seed: Optional[int] = None,
+    subskill_id: Optional[str] = None,
+    subskill: Optional[str] = None,
+    archetype: Optional[str] = None,
+    mode: Optional[str] = None,
+    count: int = 1,
+    difficulty: str = "medium",
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    """Primary 6-pillar generator dispatcher for Grade 12 Business Studies:
+    Team perfomance assessment and conflict management.
+
+    Args:
+        seed: Deterministic integer seed.
+        subskill_id: Specific subskill identifier (01_... to 50_...).
+        subskill: Alias for subskill_id.
+        archetype: Alias for subskill_id.
+        mode: Optional mode filter.
+        count: Number of questions.
+        difficulty: Question difficulty setting.
+        **kwargs: Optional parameter forwarding.
+
+    Returns:
+        Fully-formed question dictionary conforming to the 6-pillar contract.
+    """
+    if seed is None:
+        seed = random.randint(100, 999_999)
+
+    rng = random.Random(seed)
+
+    target_subskill = (
+        subskill_id
+        or subskill
+        or archetype
+        or (mode if mode in ARCHETYPE_BUILDERS else None)
+    )
+
+    if target_subskill and target_subskill in ARCHETYPE_BUILDERS:
+        builder = ARCHETYPE_BUILDERS[target_subskill]
+    else:
+        chosen_subskill = rng.choice(ALL_SUBSKILLS)
+        builder = ARCHETYPE_BUILDERS[chosen_subskill]
+
+    return builder(seed)
 
 
-generate = make_generate(META, _concept_pool, _application_pool, _discussion_pool)
+def generate_single_archetype(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a single question for a given archetype subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}. Must be one of {len(ALL_SUBSKILLS)} archetypes.")
+    return ARCHETYPE_BUILDERS[subskill_id](seed)
+
+
+def generate_variant(subskill_id: str, seed: int = 101) -> Dict[str, Any]:
+    """Generates a question variant for a specific subskill (test suite alias)."""
+    return generate_single_archetype(subskill_id, seed)
+
+
+def generate_batch(subskill_id: str, count: int = 5, start_seed: int = 100) -> List[Dict[str, Any]]:
+    """Generates a batch of distinct variants for a given subskill."""
+    if subskill_id not in ARCHETYPE_BUILDERS:
+        raise ValueError(f"Unknown subskill: {subskill_id}")
+    return [ARCHETYPE_BUILDERS[subskill_id](start_seed + i) for i in range(count)]
+
+
+# Backwards compatibility alias
+generate_question = generate
+
+# --- AUTO-1 Deterministic SA Context Variation for Static-Prompt Subskills ---
+from app.utils._sa_context_entropy import apply_sa_seed_context as _auto1_apply_sa_ctx
+_AUTO1_STATIC_SUBSKILLS = set(['22_belbin_team_roles_theory_concept', '36_conflict_vs_grievance_distinction'])
+_AUTO1_DOMAIN = 'Business Studies'
+_AUTO1_ENTROPY_WIRED = True
+
+def _auto1_wrap_gen(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None and args and isinstance(args[0], int):
+            _seed = args[0]
+        _res = _orig_fn(*args, **kwargs)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _idx, _q in enumerate(_res['questions']):
+                    if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                        _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+            elif str(_res.get('subskill') or _res.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                _auto1_apply_sa_ctx(_res, _seed if _seed is not None else 101, _AUTO1_DOMAIN)
+        elif isinstance(_res, list):
+            for _idx, _q in enumerate(_res):
+                if isinstance(_q, dict) and str(_q.get('subskill') or _q.get('archetype') or '') in _AUTO1_STATIC_SUBSKILLS:
+                    _auto1_apply_sa_ctx(_q, (_seed if _seed is not None else 101) + _idx, _AUTO1_DOMAIN)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = _orig_fn
+    return _wrapped
+generate = _auto1_wrap_gen(generate)
+
+# --- AUTO-2 Critical Topic Pedagogy (MCQ Shuffle + [M]/[A] Memo + SimuLearn Steps) ---
+from app.utils._sa_context_entropy import shuffle_mcq_options as _auto2_shuffle_mcq, enrich_stepped_memo_and_simulearn as _auto2_enrich_memo
+
+def _auto2_wrap_pedagogy(_orig_fn):
+    def _wrapped(*args, **kwargs):
+        _seed = kwargs.get('seed')
+        if _seed is None:
+            for _a in args:
+                if isinstance(_a, int) and not isinstance(_a, bool):
+                    _seed = _a
+                    break
+        _eff_seed = _seed if _seed is not None else 101
+        _res = _orig_fn(*args, **kwargs)
+        def _apply(_q, _idx=0):
+            if isinstance(_q, dict):
+                _auto2_shuffle_mcq(_q, _eff_seed + _idx)
+                _auto2_enrich_memo(_q)
+        if isinstance(_res, dict):
+            if isinstance(_res.get('questions'), list):
+                for _i, _q in enumerate(_res['questions']):
+                    _apply(_q, _i)
+            else:
+                _apply(_res, 0)
+        elif isinstance(_res, list):
+            for _i, _q in enumerate(_res):
+                _apply(_q, _i)
+        return _res
+    _wrapped.__name__ = getattr(_orig_fn, '__name__', '_wrapped')
+    _wrapped._wrapped_func = getattr(_orig_fn, '_wrapped_func', _orig_fn)
+    return _wrapped
+generate = _auto2_wrap_pedagogy(generate)
+generate_batch = _auto2_wrap_pedagogy(generate_batch)
+generate_question = _auto2_wrap_pedagogy(generate_question)
+generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
+generate_variant = _auto2_wrap_pedagogy(generate_variant)

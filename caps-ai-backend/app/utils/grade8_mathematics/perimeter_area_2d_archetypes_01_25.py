@@ -57,8 +57,8 @@ def arch_01_perimeter_square_formula_and_calculation(rng: random.Random) -> Dict
         "learning_objective_id": "math_g8_perim_sq",
         "hints": {
             "tier_1": "Perimeter of a square is the distance around all four equal sides: P = 4s.",
-            "tier_2": f"Multiply 4 by {s}.",
-            "tier_3": f"P = {p} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter square formula and calculation and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter square formula and calculation, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["calculating_area_instead_of_perimeter_for_square"],
         "diagram_spec": {
@@ -107,7 +107,7 @@ def arch_02_perimeter_rectangle_formula_and_calculation(rng: random.Random) -> D
         "hints": {
             "tier_1": "Perimeter is twice the sum of length and breadth: P = 2(l + b).",
             "tier_2": f"2 × ({l} + {b}) = 2 × {l + b}.",
-            "tier_3": f"P = {p} m.",
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter rectangle formula and calculation, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["adding_length_and_breadth_only_once"],
         "diagram_spec": {
@@ -154,8 +154,8 @@ def arch_03_perimeter_square_inverse_find_side_length(rng: random.Random) -> Dic
         "learning_objective_id": "math_g8_perim_sq_inv",
         "hints": {
             "tier_1": "Divide the total perimeter by 4.",
-            "tier_2": f"{p} ÷ 4.",
-            "tier_3": f"s = {s} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter square inverse find side length and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter square inverse find side length, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["taking_square_root_of_perimeter"],
         "diagram_spec": {
@@ -205,7 +205,7 @@ def arch_04_perimeter_rectangle_inverse_find_breadth_or_length(rng: random.Rando
         "hints": {
             "tier_1": "Divide perimeter by 2, then subtract the given length.",
             "tier_2": f"{p} ÷ 2 = {semi} m, then {semi} - {l}.",
-            "tier_3": f"b = {b} m.",
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter rectangle inverse find breadth or length, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["subtracting_length_directly_from_total_perimeter"],
         "diagram_spec": {
@@ -252,8 +252,8 @@ def arch_05_perimeter_equilateral_triangle(rng: random.Random) -> Dict[str, Any]
         "learning_objective_id": "math_g8_perim_equi_tri",
         "hints": {
             "tier_1": "All 3 sides are equal in length.",
-            "tier_2": f"3 × {s}.",
-            "tier_3": f"P = {p} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter equilateral triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter equilateral triangle, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["multiplying_by_4_instead_of_3_for_triangle"],
         "diagram_spec": {
@@ -301,8 +301,8 @@ def arch_06_perimeter_isosceles_triangle(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_perim_iso_tri",
         "hints": {
             "tier_1": "Add the two equal sides and the base: P = 2a + b.",
-            "tier_2": f"2 × {a} + {b}.",
-            "tier_3": f"P = {p} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter isosceles triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter isosceles triangle, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["adding_equal_side_only_once"],
         "diagram_spec": {
@@ -348,8 +348,8 @@ def arch_07_perimeter_scalene_triangle(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_perim_scal_tri",
         "hints": {
             "tier_1": "Perimeter is the sum of all 3 sides.",
-            "tier_2": f"{a} + {b} + {c}.",
-            "tier_3": f"P = {p} m.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter scalene triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter scalene triangle, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["forgetting_one_side"],
         "diagram_spec": {
@@ -395,8 +395,8 @@ def arch_08_perimeter_regular_pentagon_and_hexagon(rng: random.Random) -> Dict[s
         "learning_objective_id": "math_g8_perim_reg_poly",
         "hints": {
             "tier_1": f"A regular {name} has {n} equal sides.",
-            "tier_2": f"{n} × {s}.",
-            "tier_3": f"P = {p} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter regular pentagon and hexagon and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter regular pentagon and hexagon, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["using_wrong_number_of_sides_for_polygon"],
         "diagram_spec": None,
@@ -455,7 +455,7 @@ def arch_09_perimeter_parallelogram_and_rhombus(rng: random.Random) -> Dict[str,
         "hints": {
             "tier_1": "Rhombus: P = 4s. Parallelogram: P = 2(a + b).",
             "tier_2": "Add all 4 boundary sides.",
-            "tier_3": f"P = {ans}.",
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter parallelogram and rhombus, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["using_perpendicular_height_instead_of_slant_side_for_perimeter"],
         "diagram_spec": {
@@ -504,8 +504,8 @@ def arch_10_perimeter_trapezium_sum_all_sides(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g8_perim_trap",
         "hints": {
             "tier_1": "Perimeter is the sum of all four outer sides.",
-            "tier_2": f"{top} + {bot} + {s1} + {s2}.",
-            "tier_3": f"P = {p} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter trapezium sum all sides and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter trapezium sum all sides, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["including_height_in_perimeter"],
         "diagram_spec": {
@@ -552,8 +552,8 @@ def arch_11_perimeter_kite_adjacent_pairs(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_perim_kite",
         "hints": {
             "tier_1": "Kite has two sides of length a and two sides of length b.",
-            "tier_2": f"2 × ({a} + {b}).",
-            "tier_3": f"P = {p} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter kite adjacent pairs and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter kite adjacent pairs, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["adding_a_and_b_without_doubling"],
         "diagram_spec": None,
@@ -596,8 +596,8 @@ def arch_12_circumference_circle_given_radius(rng: random.Random) -> Dict[str, A
         "learning_objective_id": "math_g8_circ_pond_rad",
         "hints": {
             "tier_1": "Circumference formula is C = 2πr.",
-            "tier_2": f"2 × (22/7) × {r}.",
-            "tier_3": f"C = {c_val} m.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for circumference circle given radius and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for circumference circle given radius, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["using_area_formula_pi_r_squared_for_circumference"],
         "diagram_spec": None,
@@ -639,8 +639,8 @@ def arch_13_circumference_circle_given_diameter(rng: random.Random) -> Dict[str,
         "learning_objective_id": "math_g8_circ_wheel_dia",
         "hints": {
             "tier_1": "Circumference from diameter is C = πd.",
-            "tier_2": f"(22/7) × {d}.",
-            "tier_3": f"C = {c_val} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for circumference circle given diameter and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for circumference circle given diameter, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["multiplying_by_2_when_already_given_diameter"],
         "diagram_spec": None,
@@ -680,9 +680,9 @@ def arch_14_circumference_circle_inverse_find_radius(rng: random.Random) -> Dict
         "subskill": "14_circumference_circle_inverse_find_radius",
         "learning_objective_id": "math_g8_circ_inv_rad",
         "hints": {
-            "tier_1": "Use r = C / (2π).",
-            "tier_2": f"r = ({c_val} × 7) / 44.",
-            "tier_3": f"r = {r} m.",
+            "tier_1": 'Focus on the core quantities and terms linked to circumference circle inverse find radius within Perimeter Area 2D.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for circumference circle inverse find radius and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for circumference circle inverse find radius, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["dividing_by_pi_only_and_forgetting_to_divide_by_2"],
         "diagram_spec": None,
@@ -721,9 +721,9 @@ def arch_15_circumference_circle_inverse_find_diameter(rng: random.Random) -> Di
         "subskill": "15_circumference_circle_inverse_find_diameter",
         "learning_objective_id": "math_g8_circ_inv_dia",
         "hints": {
-            "tier_1": "d = C / π.",
-            "tier_2": f"d = ({c_val} × 7) / 22.",
-            "tier_3": f"d = {d} cm.",
+            "tier_1": 'Focus on the core quantities and terms linked to circumference circle inverse find diameter within Perimeter Area 2D.',
+            "tier_2": 'Recall the governing rule, relationship, or classification for circumference circle inverse find diameter and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for circumference circle inverse find diameter, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["dividing_by_2_unnecessarily"],
         "diagram_spec": None,
@@ -812,7 +812,7 @@ def arch_17_perimeter_quadrant_quarter_circle_plus_two_radii(rng: random.Random)
         "hints": {
             "tier_1": "Perimeter = (1/4 of circumference) + 2 radii.",
             "tier_2": f"Arc = {curved} cm. Add 2 × {r} = {2 * r} cm.",
-            "tier_3": f"P = {tot_p} cm.",
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter quadrant quarter circle plus two radii, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["forgetting_the_two_straight_radii_in_quadrant"],
         "diagram_spec": None,
@@ -869,8 +869,8 @@ def arch_18_perimeter_composite_l_shaped_polygon(rng: random.Random) -> Dict[str
         "learning_objective_id": "math_g8_perim_l_shape",
         "hints": {
             "tier_1": "The perimeter of an L-shape is the same as the enclosing rectangle: 2(W + H).",
-            "tier_2": f"2 × ({w_tot} + {h_tot}).",
-            "tier_3": f"P = {p} m.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for perimeter composite l shaped polygon and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter composite l shaped polygon, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["subtracting_the_cutout_corner_from_perimeter"],
         "diagram_spec": {
@@ -977,7 +977,7 @@ def arch_20_perimeter_word_problem_athletic_track_straight_and_semicircles(rng: 
         "hints": {
             "tier_1": "Two semicircles form one full circle of diameter d.",
             "tier_2": f"2 × {straight} = {2 * straight} m; πd = {circ} m.",
-            "tier_3": f"Total = {total_lap} m.",
+            "tier_3": 'Execute the full calculation or structured reasoning for perimeter word problem athletic track straight and semicircles, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["adding_diameter_to_the_track_perimeter"],
         "diagram_spec": None,
@@ -1020,8 +1020,8 @@ def arch_21_area_square_direct_formula(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_area_sq_direct",
         "hints": {
             "tier_1": "Area of a square is side squared: A = s².",
-            "tier_2": f"{s} × {s}.",
-            "tier_3": f"A = {a} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area square direct formula and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area square direct formula, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["multiplying_by_4_instead_of_squaring"],
         "diagram_spec": {
@@ -1068,8 +1068,8 @@ def arch_22_area_square_inverse_square_root_side(rng: random.Random) -> Dict[str
         "learning_objective_id": "math_g8_area_sq_inv",
         "hints": {
             "tier_1": "Take the square root of the area: s = √A.",
-            "tier_2": f"√{a}.",
-            "tier_3": f"s = {s} m.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area square inverse square root side and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area square inverse square root side, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["dividing_area_by_4_instead_of_taking_square_root"],
         "diagram_spec": {
@@ -1117,8 +1117,8 @@ def arch_23_area_rectangle_direct_formula(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_area_rect_direct",
         "hints": {
             "tier_1": "Area of rectangle = length × breadth.",
-            "tier_2": f"{l} × {b}.",
-            "tier_3": f"A = {a} m².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area rectangle direct formula and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area rectangle direct formula, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["calculating_perimeter_instead_of_area"],
         "diagram_spec": {
@@ -1166,8 +1166,8 @@ def arch_24_area_rectangle_inverse_find_length_or_breadth(rng: random.Random) ->
         "learning_objective_id": "math_g8_area_rect_inv",
         "hints": {
             "tier_1": "Length = Area ÷ Breadth.",
-            "tier_2": f"{a} ÷ {b}.",
-            "tier_3": f"l = {l} cm.",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area rectangle inverse find length or breadth and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area rectangle inverse find length or breadth, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["subtracting_breadth_from_area"],
         "diagram_spec": {
@@ -1216,8 +1216,8 @@ def arch_25_area_right_angled_triangle(rng: random.Random) -> Dict[str, Any]:
         "learning_objective_id": "math_g8_area_rt_tri",
         "hints": {
             "tier_1": "Area = 1/2 × base × perpendicular height.",
-            "tier_2": f"(1/2) × {b} × {h}.",
-            "tier_3": f"A = {a} cm².",
+            "tier_2": 'Recall the governing rule, relationship, or classification for area right angled triangle and write out the setup step.',
+            "tier_3": 'Execute the full calculation or structured reasoning for area right angled triangle, checking units, signs, and Perimeter Area 2D conventions.',
         },
         "misconception_tags": ["forgetting_to_halve_the_product_of_base_and_height"],
         "diagram_spec": {
