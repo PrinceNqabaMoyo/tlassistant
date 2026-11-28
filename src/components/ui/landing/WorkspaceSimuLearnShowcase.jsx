@@ -1,17 +1,37 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { PanelLeftClose, PanelLeftOpen, Play, Pause } from 'lucide-react';
 import { HOW_IT_WORKS } from '../../../app/constants/landingCopy';
 import { SIMULEARN_SCENES } from './simuLearnScenesData';
 
 const SUBJECT_ORDER = ['maths', 'accounting', 'sciences'];
-const BEAT_DURATIONS = [2800, 3200, 3800, 3100, 4600];
+const BEAT_DURATIONS = [2600, 2700, 3200, 4600];
 
-const BEAT_PILLS = [
-  { label: '01 · Question Shown', barColor: 'bg-[#13519C]' },
-  { label: '02 · Type & Submit', barColor: 'bg-[#FF9100]' },
-  { label: '03 · Guided Hint', barColor: 'bg-amber-500' },
-  { label: '04 · Fix & Submit', barColor: 'bg-[#13519C]' },
-  { label: '05 · Verdict & Memo', barColor: 'bg-emerald-600' },
-];
+const SCENE_TRANSITION = {
+  enter: {
+    opacity: 0,
+    y: 18,
+    scale: 0.96,
+  },
+  center: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.46,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+  exit: {
+    opacity: 0,
+    y: -14,
+    scale: 0.97,
+    transition: {
+      duration: 0.3,
+      ease: [0.4, 0, 1, 1],
+    },
+  },
+};
 
 function FundileCapMark({ className = 'h-5 w-5 shrink-0' }) {
   return (
@@ -34,12 +54,38 @@ export default function WorkspaceSimuLearnShowcase() {
   const [subject, setSubject] = useState('maths');
   const [beatIdx, setBeatIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [deviceMode, setDeviceMode] = useState('both'); // 'both' | 'desktop' | 'mobile'
+  const [deviceMode, setDeviceMode] = useState('desktop'); // 'desktop' | 'mobile'
+  const [isRailCollapsed, setIsRailCollapsed] = useState(false);
+  const [manualRailOverride, setManualRailOverride] = useState(false);
 
+  const scene = SIMULEARN_SCENES[subject];
+  const beatCount = scene.beats.length;
+  const activeBeat = scene.beats[Math.min(beatIdx, beatCount - 1)];
+  const hasSpatialCompanion = Boolean(activeBeat?.companion) && deviceMode === 'desktop';
+
+  // Auto-collapse the Command Rail ~0.8s after scene fade-in completes (mirrors DesktopCommandRail.jsx)
+  useEffect(() => {
+    setManualRailOverride(false);
+    setIsRailCollapsed(false);
+    const collapseTimer = setTimeout(() => {
+      setIsRailCollapsed(true);
+    }, 1120);
+    return () => clearTimeout(collapseTimer);
+  }, [subject]);
+
+  // If beat advances beyond beat 0 and user hasn't manually opened the rail, ensure it stays tucked away
+  useEffect(() => {
+    if (beatIdx > 0 && !manualRailOverride) {
+      setIsRailCollapsed(true);
+    }
+  }, [beatIdx, manualRailOverride]);
+
+  // Choreographed beat + scene progression
   useEffect(() => {
     if (!isPlaying) return undefined;
+    const duration = BEAT_DURATIONS[beatIdx] || 3400;
     const timer = setTimeout(() => {
-      if (beatIdx < 4) {
+      if (beatIdx < beatCount - 1) {
         setBeatIdx((b) => b + 1);
       } else {
         setBeatIdx(0);
@@ -48,16 +94,22 @@ export default function WorkspaceSimuLearnShowcase() {
           return SUBJECT_ORDER[nextIdx];
         });
       }
-    }, BEAT_DURATIONS[beatIdx]);
+    }, duration);
     return () => clearTimeout(timer);
-  }, [isPlaying, beatIdx, subject]);
+  }, [isPlaying, beatIdx, beatCount, subject]);
 
-  const scene = SIMULEARN_SCENES[subject];
-  const activeBeat = scene.beats[beatIdx];
-
-  const handleSelectSubject = (subj) => {
-    setSubject(subj);
+  const handleSelectSubject = (targetSubj) => {
+    if (targetSubj === subject) {
+      setBeatIdx(0);
+      return;
+    }
+    setSubject(targetSubj);
     setBeatIdx(0);
+  };
+
+  const handleToggleRail = () => {
+    setManualRailOverride(true);
+    setIsRailCollapsed((prev) => !prev);
   };
 
   return (
@@ -80,38 +132,68 @@ export default function WorkspaceSimuLearnShowcase() {
         </p>
       </div>
 
-      {/* Control Row: Subject Pills + Viewport Toggle + Play/Pause */}
-      <div className="mt-8 flex flex-col md:flex-row items-center justify-between gap-3 max-w-5xl mx-auto">
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {[
-            { id: 'maths', label: 'Mathematics', dot: 'bg-[#93C5FD]' },
-            { id: 'accounting', label: 'Accounting (2D Ledger)', dot: 'bg-[#047857]' },
-            { id: 'sciences', label: 'Physical Sciences (Diagram)', dot: 'bg-[#0E7490]' },
-          ].map((item) => {
-            const active = subject === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                data-testid={`simu-subj-${item.id}`}
-                onClick={() => handleSelectSubject(item.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
-                  active
-                    ? 'bg-[#13519C] text-white shadow-sm'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:border-[#13519C]/40'
-                }`}
-              >
-                <span className={`w-2 h-2 rounded-full ${item.dot}`} />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
+      {/* Antigravity-Inspired Rounded Dark Cinema Stage */}
+      <div
+        data-testid="simu-cinema-stage"
+        className="mt-9 relative rounded-[32px] bg-[#060B16] border border-slate-800/90 shadow-[0_40px_100px_-32px_rgba(6,11,22,0.58)] overflow-hidden px-3 sm:px-7 lg:px-10 pt-5 pb-16 sm:pt-7 sm:pb-18 min-h-[600px] flex flex-col justify-between"
+      >
+        {/* Subtle Dot-Matrix Depth Field */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-35"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px)',
+            backgroundSize: '22px 22px',
+            maskImage: 'radial-gradient(ellipse 80% 72% at 50% 50%, #000 35%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 80% 72% at 50% 50%, #000 35%, transparent 100%)',
+          }}
+        />
 
-        <div className="flex items-center gap-2">
-          <div className="inline-flex items-center p-1 rounded-full bg-slate-100/90 border border-slate-200/80 text-xs font-semibold">
+        {/* Tight Antigravity-Style Luminous Edge Halo Hugging Active Product Window */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-8 sm:inset-x-16 top-16 bottom-16 rounded-[36px] transition-all duration-700 ${
+            activeBeat.haloActive ? 'opacity-100 scale-100' : 'opacity-55 scale-95'
+          }`}
+          style={{
+            background: hasSpatialCompanion
+              ? 'radial-gradient(46% 58% at 32% 50%, rgba(29, 104, 196, 0.62) 0%, rgba(56, 189, 248, 0.24) 44%, transparent 74%), radial-gradient(44% 58% at 74% 50%, rgba(255, 145, 0, 0.56) 0%, rgba(29, 104, 196, 0.26) 48%, transparent 76%)'
+              : 'radial-gradient(50% 62% at 50% 50%, rgba(29, 104, 196, 0.58) 0%, rgba(56, 189, 248, 0.22) 38%, rgba(255, 145, 0, 0.36) 62%, transparent 78%)',
+            filter: 'blur(30px)',
+          }}
+        />
+
+        {/* Minimal Stage Top Whisper Row: Unnumbered Subject Dots + Compact Device Pill */}
+        <div className="relative z-20 flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-md">
             {[
-              { id: 'both', label: 'Both' },
+              { id: 'maths', dot: 'bg-[#60A5FA]' },
+              { id: 'accounting', dot: 'bg-[#34D399]' },
+              { id: 'sciences', dot: 'bg-[#FF9100]' },
+            ].map((item) => {
+              const sc = SIMULEARN_SCENES[item.id];
+              const active = subject === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  data-testid={`simu-subj-${item.id}`}
+                  onClick={() => handleSelectSubject(item.id)}
+                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+                    active
+                      ? 'bg-white text-[#0B2E5A] shadow-sm'
+                      : 'text-slate-300/85 hover:text-white hover:bg-white/[0.06]'
+                  }`}
+                >
+                  <span className={`w-2 h-2 rounded-full ${item.dot}`} />
+                  <span>{sc.tabLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="inline-flex items-center p-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-md text-xs font-semibold">
+            {[
               { id: 'desktop', label: 'Desktop' },
               { id: 'mobile', label: 'Mobile' },
             ].map((mode) => (
@@ -120,233 +202,280 @@ export default function WorkspaceSimuLearnShowcase() {
                 type="button"
                 data-testid={`simu-dev-${mode.id}`}
                 onClick={() => setDeviceMode(mode.id)}
-                className={`px-3 py-1.5 rounded-full transition cursor-pointer ${
+                className={`px-3 py-1 rounded-full transition cursor-pointer ${
                   deviceMode === mode.id
-                    ? 'bg-white text-[#13519C] shadow-xs'
-                    : 'text-slate-500 hover:text-[#13519C]'
+                    ? 'bg-white text-[#0B2E5A] shadow-xs'
+                    : 'text-slate-300/80 hover:text-white'
                 }`}
               >
                 {mode.label}
               </button>
             ))}
           </div>
+        </div>
+
+        {/* Center Spatial Stage: Seamless Scene Transitions + Spatial Camera Pull-Back */}
+        <div className="relative z-10 my-auto py-5 flex items-center justify-center">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${subject}-${deviceMode}`}
+              variants={SCENE_TRANSITION}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              data-testid="simu-active-subject-screen"
+              data-subject-screen={subject}
+              className={`w-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                hasSpatialCompanion ? 'max-w-[1060px]' : 'max-w-[820px]'
+              }`}
+            >
+              {deviceMode === 'desktop' ? (
+                <div
+                  className={`grid grid-cols-1 items-stretch transition-all duration-500 ${
+                    hasSpatialCompanion ? 'lg:grid-cols-12 gap-4 xl:gap-5' : ''
+                  }`}
+                >
+                  {/* Primary Product Window: Collapsible Command Rail + Clean Workspace */}
+                  <motion.div
+                    layout
+                    transition={{ type: 'spring', stiffness: 250, damping: 30 }}
+                    data-testid="simu-desktop-shell"
+                    className={`${
+                      hasSpatialCompanion ? 'lg:col-span-7' : ''
+                    } rounded-[24px] border border-white/80 bg-white shadow-[0_28px_80px_-20px_rgba(0,0,0,0.62)] overflow-hidden flex min-h-[410px]`}
+                  >
+                    {/* Authentic Collapsible Command Rail (Collapses to w-0 like DesktopCommandRail.jsx) */}
+                    <aside
+                      data-testid="simu-collapsible-rail"
+                      data-collapsed={isRailCollapsed ? 'true' : 'false'}
+                      className={`hidden md:flex flex-col justify-between bg-gradient-to-b from-[#081326] to-[#0A1933] text-white shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden select-none ${
+                        isRailCollapsed && !hasSpatialCompanion
+                          ? 'w-0 opacity-0 pointer-events-none border-r-0'
+                          : hasSpatialCompanion
+                          ? 'w-0 opacity-0 pointer-events-none border-r-0'
+                          : 'w-52 opacity-100 border-r border-slate-800'
+                      }`}
+                    >
+                      <div className="w-52 p-3.5 flex flex-col h-full justify-between">
+                        <div>
+                          <div className="flex items-center justify-between pb-3 border-b border-slate-800/90">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <FundileCapMark className="h-5 w-5 shrink-0" />
+                              <span className="font-bold text-xs text-white truncate">Phindile Mncube</span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={handleToggleRail}
+                              className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+                              title="Collapse Sidebar"
+                            >
+                              <PanelLeftClose className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+
+                          <div className="mt-3 grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-slate-800/90 text-[10px] font-bold">
+                            <div className="text-center py-1 rounded-md bg-[#13519C] text-white">Self-Paced</div>
+                            <div className="text-center py-1 rounded-md text-slate-400">Classwork</div>
+                          </div>
+
+                          <div className="mt-4 space-y-1 text-xs font-semibold">
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1.5 mb-1">
+                              My Subjects
+                            </div>
+                            {[
+                              { id: 'maths', name: 'Mathematics', dot: 'bg-[#60A5FA]' },
+                              { id: 'accounting', name: 'Accounting', dot: 'bg-[#34D399]' },
+                              { id: 'sciences', name: 'Physical Sci', dot: 'bg-[#FF9100]' },
+                            ].map((s) => (
+                              <button
+                                key={s.id}
+                                type="button"
+                                onClick={() => handleSelectSubject(s.id)}
+                                className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg transition cursor-pointer text-left ${
+                                  subject === s.id
+                                    ? 'bg-white/12 text-white'
+                                    : 'text-slate-400 hover:text-white hover:bg-white/[0.06]'
+                                }`}
+                              >
+                                <span className={`w-2 h-2 rounded-full ${s.dot}`} />
+                                <span className="truncate">{s.name}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="pt-2.5 border-t border-slate-800/90 flex items-center justify-between text-[10px] text-slate-400">
+                          <span>Personal LMS</span>
+                          <span className="text-emerald-400 font-semibold">● Offline Ready</span>
+                        </div>
+                      </div>
+                    </aside>
+
+                    {/* Clean Full-Width Question & Answer Workspace */}
+                    <div className="flex-1 p-4 sm:p-5 flex flex-col gap-3 bg-white min-w-0">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          {(isRailCollapsed || hasSpatialCompanion) && !hasSpatialCompanion && (
+                            <button
+                              type="button"
+                              data-testid="simu-rail-expand-btn"
+                              onClick={handleToggleRail}
+                              className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#081326] text-white text-[11px] font-bold hover:bg-[#13519C] transition cursor-pointer shrink-0"
+                              title="Toggle Sidebar"
+                            >
+                              <PanelLeftOpen className="w-3.5 h-3.5 text-[#FF9100]" />
+                              <span>Sidebar</span>
+                            </button>
+                          )}
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-[#13519C]">
+                                {scene.eyebrow}
+                              </span>
+                              <span
+                                data-testid="simu-inline-mastery"
+                                className="font-mono text-[11px] font-semibold text-slate-400"
+                              >
+                                · {activeBeat.mastery}% Mastery
+                              </span>
+                            </div>
+                            <div
+                              style={{ fontFamily: 'Afacad, sans-serif' }}
+                              className="text-lg sm:text-xl font-bold text-[#0B2E5A] leading-tight truncate"
+                            >
+                              {scene.heading}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                          {activeBeat.examReady && (
+                            <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+                              Exam Unlocked
+                            </span>
+                          )}
+                          <span
+                            data-testid="simu-desktop-beat-badge"
+                            className="px-2.5 py-0.5 rounded-full bg-[#FFF6EB] text-[#FF9100] border border-[#FF9100]/25 text-[11px] font-bold"
+                          >
+                            {activeBeat.badge}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div data-testid="simu-desktop-canvas" className="space-y-3 flex-1 flex flex-col justify-center">
+                        {activeBeat.desktop}
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  {/* Spatial Pull-Back Companion Window (Appears Side-by-Side on Beat 4 like Antigravity 00:05–00:09) */}
+                  <AnimatePresence>
+                    {hasSpatialCompanion && (
+                      <motion.div
+                        key={`${subject}-companion`}
+                        initial={{ opacity: 0, x: 34, scale: 0.95 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        exit={{ opacity: 0, x: 24, scale: 0.96 }}
+                        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                        data-testid="simu-spatial-companion"
+                        className="lg:col-span-5 rounded-[24px] border border-white/90 bg-white p-4 sm:p-5 shadow-[0_28px_80px_-20px_rgba(0,0,0,0.65),0_0_40px_-10px_rgba(255,145,0,0.28)] flex flex-col justify-between"
+                      >
+                        {activeBeat.companion}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ) : (
+                <div data-testid="simu-mobile-shell" className="mx-auto w-full max-w-[350px]">
+                  <div className="rounded-[34px] border-[5px] border-slate-700/90 bg-white shadow-[0_28px_80px_-18px_rgba(0,0,0,0.7)] overflow-hidden flex flex-col min-h-[450px]">
+                    <div className="px-5 pt-2.5 pb-2 bg-white flex items-center justify-between text-[10px] font-bold text-slate-700">
+                      <span>18:04</span>
+                      <span className="w-16 h-3.5 rounded-full bg-[#060B16]" />
+                      <span className="text-emerald-600">Offline</span>
+                    </div>
+
+                    <div className="px-4 py-2 border-b border-slate-100 flex items-center justify-between bg-white">
+                      <div className="flex items-center gap-1.5">
+                        <FundileCapMark className="h-5 w-5" />
+                        <span style={{ fontFamily: 'Afacad, sans-serif' }} className="font-bold text-base text-[#13519C]">
+                          {scene.mobileChip}
+                        </span>
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#FFF6EB] text-[#FF9100]">
+                        {activeBeat.badge}
+                      </span>
+                    </div>
+
+                    <div className="p-3.5 flex-1 flex flex-col justify-start gap-2.5 bg-[#FAFBFD]">
+                      {activeBeat.mobile}
+                    </div>
+
+                    <div className="px-3 py-2 bg-white border-t border-slate-100 grid grid-cols-4 gap-1 text-center text-[9px] font-bold text-slate-400">
+                      <div className="text-[#13519C] flex flex-col items-center gap-0.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF9100]" />
+                        <span>Desk</span>
+                      </div>
+                      <div className="flex flex-col items-center gap-0.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-transparent" />
+                        <span>Practice</span>
+                      </div>
+                      <div className="flex flex-col items-center gap-0.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-transparent" />
+                        <span>Progress</span>
+                      </div>
+                      <div className="flex flex-col items-center gap-0.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-transparent" />
+                        <span>Profile</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Bottom Antigravity Floating Glass Context Pill + Minimal Corner Play/Pause */}
+        <div className="absolute inset-x-0 bottom-4 px-5 sm:px-8 z-20 flex items-center justify-center pointer-events-none">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${subject}-pill`}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.24 }}
+              data-testid="simu-floating-context-pill"
+              className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/18 backdrop-blur-md text-xs font-semibold text-white shadow-lg"
+            >
+              <span>{scene.floatingPill}</span>
+              <span className="flex items-center gap-1 ml-1">
+                {scene.beats.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    data-testid={`simu-beat-pill-${idx}`}
+                    onClick={() => setBeatIdx(idx)}
+                    aria-label={`Jump to moment ${idx + 1}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      idx === beatIdx ? 'w-5 bg-[#FF9100]' : 'w-1.5 bg-white/35 hover:bg-white/65'
+                    }`}
+                  />
+                ))}
+              </span>
+            </motion.div>
+          </AnimatePresence>
 
           <button
             type="button"
             data-testid="simu-play-toggle"
             onClick={() => setIsPlaying((p) => !p)}
-            className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-[#F4F8FD] text-xs font-bold text-[#13519C] transition cursor-pointer"
-            aria-label="Pause or play SimuLearn walkthrough"
+            aria-label={isPlaying ? 'Pause walkthrough' : 'Play walkthrough'}
+            className="pointer-events-auto absolute right-5 sm:right-8 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/18 text-white backdrop-blur-md transition cursor-pointer"
           >
-            <span>{isPlaying ? '⏸' : '▶'}</span>
-            <span className="hidden sm:inline">{isPlaying ? 'Pause' : 'Play'}</span>
+            {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 translate-x-0.5" />}
           </button>
         </div>
-      </div>
-
-      {/* Dual-Device Stage: Desktop UniversalWorkspace + Synced Mobile WebAPK */}
-      <div className="mt-5 relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {deviceMode !== 'mobile' && (
-          <div
-            data-testid="simu-desktop-shell"
-            className={`${
-              deviceMode === 'both' ? 'lg:col-span-9' : 'lg:col-span-12'
-            } rounded-[26px] border border-slate-200/90 bg-white shadow-[0_30px_80px_-32px_rgba(11,46,90,0.22)] overflow-hidden transition-all duration-300`}
-          >
-            <div className="px-4 py-2.5 bg-slate-50/90 border-b border-slate-200/80 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-                <span className="ml-2 text-[11px] font-semibold text-slate-400 hidden sm:inline">
-                  app.fundile.co.za · Question Workspace
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-[11px] font-semibold">
-                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                  ● Synced · 1.4 MB
-                </span>
-                <span
-                  data-testid="simu-desktop-beat-badge"
-                  className="px-2.5 py-0.5 rounded-full bg-[#FFF6EB] text-[#FF9100] font-bold"
-                >
-                  {activeBeat.badge}
-                </span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-12 min-h-[430px]">
-              {/* Left Command Rail */}
-              <aside className="hidden md:flex md:col-span-3 flex-col justify-between bg-[#F8FAFD] border-r border-slate-200/70 p-3.5">
-                <div>
-                  <div className="flex items-center gap-2 px-1.5 pb-3 border-b border-slate-200/70">
-                    <FundileCapMark className="h-6 w-6 shrink-0" />
-                    <span
-                      style={{ fontFamily: 'Afacad, sans-serif' }}
-                      className="font-bold text-lg text-[#13519C] leading-none"
-                    >
-                      fundile
-                    </span>
-                    <span className="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F4F8FD] text-[#13519C]">
-                      Gr 10
-                    </span>
-                  </div>
-
-                  <div className="mt-3 grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-slate-200/60 text-[10px] font-bold">
-                    <div className="text-center py-1 rounded-md bg-white text-[#13519C] shadow-2xs">Self-Paced</div>
-                    <div className="text-center py-1 rounded-md text-slate-500">Classwork</div>
-                  </div>
-
-                  <div className="mt-4 space-y-1.5 text-xs font-semibold">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1.5 mb-1">
-                      My Subjects
-                    </div>
-                    {[
-                      { id: 'maths', name: 'Mathematics', dot: 'bg-[#93C5FD]', pct: subject === 'maths' ? `${activeBeat.mastery}%` : '72%' },
-                      { id: 'accounting', name: 'Accounting', dot: 'bg-[#047857]', pct: subject === 'accounting' ? `${activeBeat.mastery}%` : '84%' },
-                      { id: 'sciences', name: 'Physical Sci', dot: 'bg-[#0E7490]', pct: subject === 'sciences' ? `${activeBeat.mastery}%` : '76%' },
-                    ].map((s) => (
-                      <button
-                        key={s.id}
-                        type="button"
-                        onClick={() => handleSelectSubject(s.id)}
-                        className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl transition cursor-pointer ${
-                          subject === s.id ? 'bg-[#13519C] text-white' : 'text-slate-600 hover:bg-white'
-                        }`}
-                      >
-                        <span className="flex items-center gap-2">
-                          <span className={`w-2 h-2 rounded-full ${s.dot}`} />
-                          {s.name}
-                        </span>
-                        <span className={`font-mono text-[11px] ${subject === s.id ? 'opacity-90' : 'text-slate-400'}`}>
-                          {s.pct}
-                        </span>
-                      </button>
-                    ))}
-                    <div className="flex items-center justify-between px-2.5 py-2 rounded-xl text-slate-400">
-                      <span className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-[#4D7C0F]" />
-                        Life Sciences
-                      </span>
-                      <span className="font-mono text-[11px]">81%</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* South African Learner Persona Footer */}
-                <div className="pt-3 border-t border-slate-200/70 flex items-center gap-2.5 px-1">
-                  <div className="w-7 h-7 rounded-full bg-[#13519C] text-white text-xs font-bold flex items-center justify-center">
-                    PM
-                  </div>
-                  <div className="leading-tight">
-                    <div className="text-xs font-bold text-[#0B2E5A]">Phindile Mncube</div>
-                    <div className="text-[10px] text-slate-400">Personal LMS · Active</div>
-                  </div>
-                </div>
-              </aside>
-
-              {/* Main UniversalWorkspace Canvas (Zero Circular BKT Dial) */}
-              <div className="md:col-span-9 p-4 sm:p-6 flex flex-col justify-between gap-3.5 bg-[#FAFBFD]">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80 bg-white rounded-xl px-3.5 py-2.5 border shadow-2xs">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#13519C]">{scene.eyebrow}</span>
-                      <span data-testid="simu-inline-mastery" className="font-mono text-[11px] font-semibold text-slate-500">
-                        • {scene.marks} Marks • {activeBeat.mastery}% Mastery
-                      </span>
-                    </div>
-                    <div style={{ fontFamily: 'Afacad, sans-serif' }} className="text-lg sm:text-xl font-bold text-[#0B2E5A] leading-tight">
-                      {scene.heading}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-1 text-[10px] sm:text-[11px] font-bold">
-                    <span className="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70">0. Diagnostic ✓</span>
-                    <span className="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70">1. Scaffold ✓</span>
-                    <span className="px-2 py-1 rounded-lg bg-[#13519C] text-white">2. Practice ●</span>
-                    <span className={activeBeat.examReady ? 'px-2 py-1 rounded-lg bg-[#FFF6EB] text-[#FF9100] border border-[#FF9100]/30' : 'px-2 py-1 rounded-lg bg-slate-100 text-slate-400'}>
-                      {activeBeat.examReady ? '3. Exam Unlocked' : '3. Exam'}
-                    </span>
-                    <span className="hidden sm:inline-flex items-center gap-1 ml-1 px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-600">💡 Hints</span>
-                  </div>
-                </div>
-
-                <div data-testid="simu-desktop-canvas" className="space-y-3 flex-1">
-                  {activeBeat.desktop}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {deviceMode !== 'desktop' && (
-          <div
-            data-testid="simu-mobile-shell"
-            className={`${
-              deviceMode === 'both'
-                ? 'lg:col-span-3 mx-auto w-full max-w-[300px] lg:max-w-none'
-                : 'lg:col-span-12 mx-auto w-full max-w-[340px]'
-            } transition-all duration-300`}
-          >
-            <div className="rounded-[34px] border-[6px] border-[#0B2E5A] bg-white shadow-[0_28px_70px_-24px_rgba(11,46,90,0.32)] overflow-hidden flex flex-col h-full min-h-[470px]">
-              <div className="px-5 pt-2.5 pb-2 bg-white flex items-center justify-between text-[10px] font-bold text-slate-700">
-                <span>18:04</span>
-                <span className="w-16 h-3.5 rounded-full bg-[#0B2E5A]" />
-                <span className="text-emerald-600">Offline Ready</span>
-              </div>
-
-              <div className="px-4 py-2 border-b border-slate-100 flex items-center justify-between bg-white">
-                <div className="flex items-center gap-1.5">
-                  <FundileCapMark className="h-5 w-5" />
-                  <span style={{ fontFamily: 'Afacad, sans-serif' }} className="font-bold text-base text-[#13519C]">Question Desk</span>
-                </div>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F4F8FD] text-[#13519C]">{scene.mobileChip}</span>
-              </div>
-
-              <div className="p-3.5 flex-1 flex flex-col justify-between gap-2.5 bg-[#FAFBFD]">
-                {activeBeat.mobile}
-              </div>
-
-              <div className="px-3 py-2 bg-white border-t border-slate-100 grid grid-cols-4 gap-1 text-center text-[9px] font-bold text-slate-400">
-                <div className="text-[#13519C] flex flex-col items-center gap-0.5"><span className="w-1.5 h-1.5 rounded-full bg-[#FF9100]" /><span>Desk</span></div>
-                <div className="flex flex-col items-center gap-0.5"><span className="w-1.5 h-1.5 rounded-full bg-transparent" /><span>Practice</span></div>
-                <div className="flex flex-col items-center gap-0.5"><span className="w-1.5 h-1.5 rounded-full bg-transparent" /><span>Progress</span></div>
-                <div className="flex flex-col items-center gap-0.5"><span className="w-1.5 h-1.5 rounded-full bg-transparent" /><span>Profile</span></div>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* 5-Beat Interactive Scrubber */}
-      <div className="mt-5 max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-        {BEAT_PILLS.map((pill, idx) => {
-          const isCompleted = idx < beatIdx;
-          const isCurrent = idx === beatIdx;
-          return (
-            <button
-              key={pill.label}
-              type="button"
-              data-testid={`simu-beat-pill-${idx}`}
-              onClick={() => setBeatIdx(idx)}
-              className={`${idx === 4 ? 'col-span-2 sm:col-span-1 ' : ''}group text-left px-3 py-2 rounded-xl transition cursor-pointer relative overflow-hidden ${
-                isCurrent ? 'bg-[#F4F8FD] border border-[#13519C]/30' : 'bg-white border border-slate-200/80 hover:border-[#13519C]/30'
-              }`}
-            >
-              <div className={`text-[11px] font-bold ${isCurrent ? 'text-[#0B2E5A]' : 'text-slate-600'}`}>{pill.label}</div>
-              <div className="mt-1.5 h-1 w-full rounded-full bg-slate-200/80 overflow-hidden">
-                <div
-                  key={`${subject}-${idx}-${isCurrent ? 'active' : isCompleted ? 'done' : 'idle'}-${isPlaying}`}
-                  className={`h-full ${pill.barColor} rounded-full ${isCurrent && isPlaying ? 'beat-progress-active' : ''}`}
-                  style={{
-                    width: isCompleted ? '100%' : isCurrent && !isPlaying ? '100%' : '0%',
-                    '--beat-duration': `${BEAT_DURATIONS[idx]}ms`,
-                  }}
-                />
-              </div>
-            </button>
-          );
-        })}
       </div>
     </div>
   );

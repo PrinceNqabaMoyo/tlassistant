@@ -2,8 +2,8 @@
   "_meta": {
     "app": "Fundile",
     "tagline": "Adaptive learning aligned with South African National Curriculum Standards for Grades 7\u201312",
-    "lastUpdated": "2026-11-27 16:15:00 UTC",
-    "version": "0.9.48",
+    "lastUpdated": "2026-11-28 03:30:00 UTC",
+    "version": "0.9.49",
     "maintainedBy": "owner",
     "updateProtocol": "Update this file when a layer, service, route, data model, or external dependency is added or its build status changes. Do NOT update for internal function changes or bug fixes.",
     "agentInstruction": "Read this file at session start to understand the full system. Do not ask the owner to explain the architecture \u2014 it is here. Cross-reference planning documents for detail on planned items."
@@ -198,7 +198,11 @@
         "TeacherParentNoticeModal.jsx",
         "SchoolParentBroadcastPanel.jsx",
         "WorkspaceSimuLearnShowcase.jsx",
-        "simuLearnScenesData.jsx"
+        "simuLearnScenesData.jsx",
+        "questionIssueService.js",
+        "ReportQuestionIssueModal.jsx",
+        "SuperAdminIssueReportsView.jsx",
+        "WorkbenchDiagramReviewPanel.jsx"
       ],
       "dependsOn": [
         "A"
@@ -4170,6 +4174,10 @@
       {
         "collection": "schools/{schoolId}/announcements/{announcementId}",
         "description": "Institutional school-wide structured parent and department announcements authored by verified School Admins."
+      },
+      {
+        "collection": "question_issue_reports/{reportId}",
+        "description": "POPIA-safe deterministic learner question issue reports storing exact PRNG replay coordinates (grade, subject, topic, generatorKey, subskill, seed), prompt/answer snapshots, offline sync metadata, and Super Admin 1-click Workbench seed replay status."
       }
     ],
     "planned": []
@@ -4674,8 +4682,8 @@
       "sizeKB": 12.4
     }
   ],
-  "lastUpdated": "2026-11-27T18:15:00+02:00",
-  "version": "0.9.48",
+  "lastUpdated": "2026-11-28T05:30:00+02:00",
+  "version": "0.9.49",
   "diagramArchetypesCatalog": {
     "totalDiagramMasters": 47,
     "totalCurriculumTracksTested": 55,
