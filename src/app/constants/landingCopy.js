@@ -3,7 +3,7 @@
 // (zero examining-body acronyms) and POPIA Section 35 child-privacy standards.
 
 export const HERO_COPY = {
-  leadLine: 'High-school personalized learning management system',
+  leadLine: 'Grade 7-12 personalized learning management system',
   titlePrefix: 'for excellence in',
   typingSubjects: [
     'Mathematics',
@@ -143,7 +143,7 @@ export const HOW_IT_WORKS = {
   titleLead: 'Know where you stand. Fix where you slip.',
   titleHighlight: 'Walk into every exam ready.',
   subtitle:
-    'See the exact workspace Phindile uses to answer exam-standard questions: read the prompt, type working, click Submit Answer, fix slips with guided step hints, and review the marked step-by-step memorandum.',
+    'Each subject runs inside its own self-contained workspace screen: read the prompt, enter your working, click Submit Answer, and see real part-mark verdicts, SimuLearn replays, or guided retries appended right below your answer.',
   steps: [
     {
       step: '01',
