@@ -9,9 +9,9 @@ import { BookOpen, User, Target, BarChart2, PenTool, ClipboardEdit, BrainCircuit
 // Local imports
 import { curriculumData } from './curriculumData';
 
-// Import extracted components
-import AuthScreen from './components/auth/AuthScreen';
-import VerificationScreen from './components/auth/VerificationScreen';
+// Import extracted components (lazy-loaded to keep entry bundle < 450 KB)
+const AuthScreen = React.lazy(() => import('./components/auth/AuthScreen'));
+const VerificationScreen = React.lazy(() => import('./components/auth/VerificationScreen'));
 
 // Import extracted form components
 
@@ -44,22 +44,22 @@ import { useFreeformProblemFlow } from './app/hooks/useFreeformProblemFlow';
 import { useAppSessionReset } from './app/hooks/useAppSessionReset';
 import { useTopLevelRouting } from './app/hooks/useTopLevelRouting';
 import { useWorkspaceSubmissionFlow } from './app/hooks/useWorkspaceSubmissionFlow';
-import RenderRoleContent from './app/render/renderRoleContent';
-import AppShell from './app/shell/AppShell';
+const RenderRoleContent = React.lazy(() => import('./app/render/renderRoleContent'));
+const AppShell = React.lazy(() => import('./app/shell/AppShell'));
 
 // Import new UI components
 import SplashScreen from './components/ui/SplashScreen';
-import LandingPage from './components/ui/LandingPage';
-import CountrySkeletonLanding from './components/ui/CountrySkeletonLanding';
-import SubscriptionPage from './components/ui/SubscriptionPage';
-import PrivacyStatementView from './components/ui/PrivacyStatementView';
-import LearnerAppContainer from './components/student/LearnerAppContainer';
 import Header from './components/ui/Header';
-import PersonaSwitcherModal from './components/dev/PersonaSwitcherModal';
-import UniversalWorkspaceHarness from './components/dev/UniversalWorkspaceHarness';
-import { MOCK_FACULTY, MOCK_SCHOOL_PARENTS, getTeacherById } from './data/mock/mockEnvironment';
 import studentStore from './services/studentStore';
 import { buildApiUrl } from './utils/apiBaseUrl';
+
+const LandingPage = React.lazy(() => import('./components/ui/LandingPage'));
+const CountrySkeletonLanding = React.lazy(() => import('./components/ui/CountrySkeletonLanding'));
+const SubscriptionPage = React.lazy(() => import('./components/ui/SubscriptionPage'));
+const PrivacyStatementView = React.lazy(() => import('./components/ui/PrivacyStatementView'));
+const LearnerAppContainer = React.lazy(() => import('./components/student/LearnerAppContainer'));
+const PersonaSwitcherModal = React.lazy(() => import('./components/dev/PersonaSwitcherModal'));
+const UniversalWorkspaceHarness = React.lazy(() => import('./components/dev/UniversalWorkspaceHarness'));
 
 // Import accounting validation utilities
 
@@ -124,11 +124,7 @@ import {
 
 
 
-// --- Exam Generators (Imported from modular components) ---
-import {
-  PracticeExamGenerator,
-  CompetitionExamGenerator,
-} from './components/exam/PracticeExamGenerator';
+// --- Exam Generators are lazy-loaded inside renderStudentContent.jsx ---
 
 
 const parseFlexibleNumber = (value) => {
@@ -563,6 +559,19 @@ export default function App() {
   const assignments = useAssignmentsPractice();
   const workspace = useWorkspaceUI();
   const teacherAdmin = useTeacherAdminViews();
+  const [isWorkspaceFocusMode, setIsWorkspaceFocusMode] = useState(false);
+  const [isGlobalChromePeekOpen, setIsGlobalChromePeekOpen] = useState(false);
+
+  const handleQuestionFocusChange = React.useCallback((isActive) => {
+    setIsWorkspaceFocusMode(Boolean(isActive));
+    if (!isActive) {
+      setIsGlobalChromePeekOpen(false);
+    }
+  }, []);
+
+  const handleToggleGlobalChromePeek = React.useCallback(() => {
+    setIsGlobalChromePeekOpen((prev) => !prev);
+  }, []);
   const chat = useChatFunctionality();
   const freeform = useFreeformTopics();
 
@@ -653,38 +662,41 @@ export default function App() {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const personaParam = params.get('persona');
-    if (personaParam === 'teacher') {
-      const teacher = (typeof getTeacherById === 'function' ? getTeacherById('fac-03') : null) || MOCK_FACULTY?.[2] || {
-        id: 'fac-03',
-        name: 'Mr. N. Sithole',
-        title: 'HOD: Accounting & Commercial Studies',
-        role: 'teacher',
-        subject: 'Accounting',
-        assignedClassName: 'Grade 10A (Accounting)',
-        joinCode: 'ACC10A'
-      };
-      handleSwitchPersona({ ...teacher, role: 'teacher', type: 'teacher' });
-    } else if (personaParam === 'parent') {
-      const parent = MOCK_SCHOOL_PARENTS?.[0] || {
-        id: 'sch-par-001',
-        name: 'Mrs. Nomsa Khumalo',
-        role: 'parent',
-        title: 'Mrs.',
-        firstName: 'Nomsa',
-        lastName: 'Khumalo',
-        email: 'nomsa.khumalo.parent@fundile.test'
-      };
-      handleSwitchPersona({ ...parent, role: 'parent', type: 'parent' });
-    } else if (personaParam === 'school' || personaParam === 'principal' || personaParam === 'school_admin') {
-      const principal = (typeof getTeacherById === 'function' ? getTeacherById('fac-01') : null) || MOCK_FACULTY?.[0] || {
-        id: 'fac-01',
-        name: 'Dr. V. Naidoo',
-        title: 'Headmaster & Executive Principal',
-        role: 'school',
-        schoolName: 'Westville High School'
-      };
-      handleSwitchPersona({ ...principal, role: 'school', type: 'school' });
-    }
+    if (!personaParam) return;
+    import('./data/mock/mockEnvironment').then(({ MOCK_FACULTY, MOCK_SCHOOL_PARENTS, getTeacherById }) => {
+      if (personaParam === 'teacher') {
+        const teacher = (typeof getTeacherById === 'function' ? getTeacherById('fac-03') : null) || MOCK_FACULTY?.[2] || {
+          id: 'fac-03',
+          name: 'Mr. N. Sithole',
+          title: 'HOD: Accounting & Commercial Studies',
+          role: 'teacher',
+          subject: 'Accounting',
+          assignedClassName: 'Grade 10A (Accounting)',
+          joinCode: 'ACC10A'
+        };
+        handleSwitchPersona({ ...teacher, role: 'teacher', type: 'teacher' });
+      } else if (personaParam === 'parent') {
+        const parent = MOCK_SCHOOL_PARENTS?.[0] || {
+          id: 'sch-par-001',
+          name: 'Mrs. Nomsa Khumalo',
+          role: 'parent',
+          title: 'Mrs.',
+          firstName: 'Nomsa',
+          lastName: 'Khumalo',
+          email: 'nomsa.khumalo.parent@fundile.test'
+        };
+        handleSwitchPersona({ ...parent, role: 'parent', type: 'parent' });
+      } else if (personaParam === 'school' || personaParam === 'principal' || personaParam === 'school_admin') {
+        const principal = (typeof getTeacherById === 'function' ? getTeacherById('fac-01') : null) || MOCK_FACULTY?.[0] || {
+          id: 'fac-01',
+          name: 'Dr. V. Naidoo',
+          title: 'Headmaster & Executive Principal',
+          role: 'school',
+          schoolName: 'Westville High School'
+        };
+        handleSwitchPersona({ ...principal, role: 'school', type: 'school' });
+      }
+    }).catch(() => {});
   }, [handleSwitchPersona]);
 
   useEffect(() => {
@@ -776,7 +788,7 @@ export default function App() {
           ...activePersona,
           role: activePersona.role,
           tier: effectiveTier,
-          isSuperAdmin: true,
+          isSuperAdmin: activePersona.isSuperAdmin !== undefined ? Boolean(activePersona.isSuperAdmin) : true,
         };
       }
       return currentUser ? { ...currentUser, role: effectiveRole, tier: effectiveTier } : null;
@@ -1440,31 +1452,36 @@ export default function App() {
     if (effectiveCurrentUser) {
       return (
         <div className="h-[100dvh] md:min-h-screen flex flex-col bg-slate-50 overflow-hidden md:overflow-visible">
-          <div className="hidden md:block">
-            <Header
-              currentUser={effectiveCurrentUser}
-              onLogout={handleAppLogout}
-              onNavigateToSubscription={handleNavigateToSubscriptionPage}
-              onStartTrial={handleNavigateToSubscriptionPage}
-              onMarkAllNotificationsRead={shellProps.onMarkAllNotificationsRead}
-              onMarkNotificationRead={shellProps.onMarkNotificationRead}
-              pendingAssignments={pendingAssignments}
-              studentNotifications={studentNotifications}
-              superAdminMode={superAdminMode}
-              setSuperAdminMode={setSuperAdminMode}
-              superAdminTier={superAdminTier}
-              setSuperAdminTier={setSuperAdminTier}
-              brandPalette={brandPalette}
-              setBrandPalette={setBrandPalette}
-              onOpenPersonaSwitcher={() => setShowPersonaSwitcher(true)}
-              onOpenArchetypeWorkbench={handleOpenArchetypeWorkbench}
-            />
-          </div>
+          {(!isWorkspaceFocusMode || isGlobalChromePeekOpen) && (
+            <div data-testid="global-header-wrapper" className="hidden md:block">
+              <Header
+                currentUser={effectiveCurrentUser}
+                onLogout={handleAppLogout}
+                onNavigateToSubscription={handleNavigateToSubscriptionPage}
+                onStartTrial={handleNavigateToSubscriptionPage}
+                onMarkAllNotificationsRead={shellProps.onMarkAllNotificationsRead}
+                onMarkNotificationRead={shellProps.onMarkNotificationRead}
+                pendingAssignments={pendingAssignments}
+                studentNotifications={studentNotifications}
+                superAdminMode={superAdminMode}
+                setSuperAdminMode={setSuperAdminMode}
+                superAdminTier={superAdminTier}
+                setSuperAdminTier={setSuperAdminTier}
+                brandPalette={brandPalette}
+                setBrandPalette={setBrandPalette}
+                onOpenPersonaSwitcher={() => setShowPersonaSwitcher(true)}
+                onOpenArchetypeWorkbench={handleOpenArchetypeWorkbench}
+              />
+            </div>
+          )}
           <div className="flex-1 min-h-0">
             <LearnerAppContainer 
               isSandboxMode={true} 
               currentUser={effectiveCurrentUser} 
               onOpenPersonaSwitcher={() => setShowPersonaSwitcher(true)}
+              onQuestionFocusChange={handleQuestionFocusChange}
+              isGlobalChromePeekOpen={isGlobalChromePeekOpen}
+              onToggleGlobalChromePeek={handleToggleGlobalChromePeek}
             />
           </div>
           <PersonaSwitcherModal
@@ -1563,7 +1580,8 @@ export default function App() {
           onClick={handleExitParentDualUse}
           className="bg-white text-[#13519C] hover:bg-slate-100 font-bold px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 transition shadow-xs cursor-pointer active:scale-95"
         >
-          <span>👨‍👩‍👧 Return to Guardian Portal</span>
+          <Users className="w-3.5 h-3.5" />
+          <span>Return to Guardian Portal</span>
         </button>
       </aside>
     ) : null;
@@ -1571,27 +1589,29 @@ export default function App() {
     return (
       <div className="h-[100dvh] md:min-h-screen flex flex-col bg-slate-50 overflow-hidden md:overflow-visible">
         {parentReturnRibbon}
-        <div className="hidden md:block">
-          <Header
-            currentUser={effectiveCurrentUser}
-            onLogout={handleAppLogout}
-            onNavigateHome={handleNavigateHome}
-            onNavigateToSubscription={handleNavigateToSubscriptionPage}
-            onStartTrial={handleNavigateToSubscriptionPage}
-            onMarkAllNotificationsRead={shellProps.onMarkAllNotificationsRead}
-            onMarkNotificationRead={shellProps.onMarkNotificationRead}
-            pendingAssignments={pendingAssignments}
-            studentNotifications={studentNotifications}
-            superAdminMode={superAdminMode}
-            setSuperAdminMode={handleSetSuperAdminMode}
-            superAdminTier={superAdminTier}
-            setSuperAdminTier={setSuperAdminTier}
-            brandPalette={brandPalette}
-            setBrandPalette={setBrandPalette}
-            onOpenPersonaSwitcher={() => setShowPersonaSwitcher(true)}
-            onOpenArchetypeWorkbench={handleOpenArchetypeWorkbench}
-          />
-        </div>
+        {(!isWorkspaceFocusMode || isGlobalChromePeekOpen) && (
+          <div data-testid="global-header-wrapper" className="hidden md:block">
+            <Header
+              currentUser={effectiveCurrentUser}
+              onLogout={handleAppLogout}
+              onNavigateHome={handleNavigateHome}
+              onNavigateToSubscription={handleNavigateToSubscriptionPage}
+              onStartTrial={handleNavigateToSubscriptionPage}
+              onMarkAllNotificationsRead={shellProps.onMarkAllNotificationsRead}
+              onMarkNotificationRead={shellProps.onMarkNotificationRead}
+              pendingAssignments={pendingAssignments}
+              studentNotifications={studentNotifications}
+              superAdminMode={superAdminMode}
+              setSuperAdminMode={handleSetSuperAdminMode}
+              superAdminTier={superAdminTier}
+              setSuperAdminTier={setSuperAdminTier}
+              brandPalette={brandPalette}
+              setBrandPalette={setBrandPalette}
+              onOpenPersonaSwitcher={() => setShowPersonaSwitcher(true)}
+              onOpenArchetypeWorkbench={handleOpenArchetypeWorkbench}
+            />
+          </div>
+        )}
         <div className="flex-1 min-h-0">
           <LearnerAppContainer 
             isSandboxMode={false} 
@@ -1602,6 +1622,9 @@ export default function App() {
             setSuperAdminMode={handleSetSuperAdminMode}
             superAdminTier={superAdminTier}
             setSuperAdminTier={setSuperAdminTier}
+            onQuestionFocusChange={handleQuestionFocusChange}
+            isGlobalChromePeekOpen={isGlobalChromePeekOpen}
+            onToggleGlobalChromePeek={handleToggleGlobalChromePeek}
           />
         </div>
         <PersonaSwitcherModal

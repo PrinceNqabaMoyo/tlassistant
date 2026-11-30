@@ -108,3 +108,7 @@ def generate_questions(
         s = rng.randint(1, 1_000_000)
         questions.append(generate(seed=s, subskill_id=subskill, **kwargs))
     return questions
+
+# Interactive 2D Accounting Stationery Hook (Grades 10-12)
+from app.utils.accounting_ledger_builder import wrap_accounting_module_exports
+wrap_accounting_module_exports(globals(), grade=12, topic_family='reconciliations')

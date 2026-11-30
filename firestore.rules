@@ -170,10 +170,16 @@ service cloud.firestore {
       }
     }
 
-    // 3. Classes Collection (Teacher LMS Cockpit & Learner 6-Char Join Codes)
+    // 3. Classes Collection (Teacher LMS Cockpit & Scoped Membership Read)
     match /classes/{classId} {
-      // Learners can read class metadata to join via joinCode
-      allow read: if signedIn();
+      // Scoped read: teacher owner, school admin of same school, enrolled student, or platform admin
+      allow read: if signedIn() && (
+        resource.data.teacherId == request.auth.uid
+        || isAdminUser()
+        || isSameSchoolAdmin(resource.data)
+        || (resource.data.enrolledStudentIds is list && request.auth.uid in resource.data.enrolledStudentIds)
+        || (resource.data.studentIds is list && request.auth.uid in resource.data.studentIds)
+      );
       // Teachers can create classes where they are the owner
       allow create: if isTeacherUser() && request.resource.data.teacherId == request.auth.uid;
       // Teachers can update or delete their own classes
@@ -449,6 +455,22 @@ service cloud.firestore {
       );
       allow create, update: if isTeacherUser() || isAdminUser();
       allow delete: if isAdminUser();
+    }
+
+    // 14. Question Issue Reports (Deterministic Seed Triage & POPIA-Safe Diagnostics)
+    match /question_issue_reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.category in [
+          'diagram_glitch',
+          'answer_or_memo_error',
+          'question_typo_or_unclear',
+          'input_or_grading_bug'
+        ]
+        && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 300));
+      allow read: if isAdminUser() || (signedIn() && resource.data.reporterUid == request.auth.uid);
+      allow update, delete: if isAdminUser();
     }
   }
 }

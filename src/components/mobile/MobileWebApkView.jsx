@@ -83,7 +83,12 @@ export default function MobileWebApkView({
   onCheckAnswer = () => {},
   onNextQuestion = () => {},
   onStartMicroDrill = null,
+  onStartMathBridgeDrill = null,
+  onPopRegressionReturn = null,
+  onDismissClimbUpNotice = null,
   prerequisiteBanner = null,
+  regressionStack = [],
+  climbUpNotice = null,
   result = null,
   onOpenProfilePhoto = () => {},
   onOpenLinkGuardian = () => {},
@@ -825,7 +830,12 @@ export default function MobileWebApkView({
               onNext={onNextQuestion}
               onSelectTopic={onSelectTopic}
               onStartMicroDrill={onStartMicroDrill}
+              onStartMathBridgeDrill={onStartMathBridgeDrill}
+              onPopRegressionReturn={onPopRegressionReturn}
+              onDismissClimbUpNotice={onDismissClimbUpNotice}
               prerequisiteBanner={prerequisiteBanner}
+              regressionStack={regressionStack}
+              climbUpNotice={climbUpNotice}
               result={result}
               isEmbedded={true}
               formativeMastery={currentSubData?.formativeMastery || 0}

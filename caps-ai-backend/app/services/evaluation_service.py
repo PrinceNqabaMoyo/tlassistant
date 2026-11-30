@@ -34,19 +34,32 @@ from typing import Any, Dict, List, Optional, Tuple
 # ---------------------------------------------------------------------------
 
 def _clean_number_str(s: Any) -> str:
-    """Remove spaces inside numbers like '26 000' → '26000', handle R prefix and mixed numbers."""
+    """Normalize numeric & currency strings including South African comma decimals ('11 500,00', 'R11 500,00') and dot decimals."""
     if s is None:
         return ""
     if isinstance(s, (list, tuple)):
         s = s[0] if s else ""
     s = str(s).strip()
-    s = re.sub(r'^[Rr]\s*', '', s)           # strip currency prefix
+    s = re.sub(r'^[Rr\$€£]\s*', '', s)        # strip currency prefix
+    # Accounting bracketed negative: '(1 500,00)' -> '-1 500,00'
+    if re.match(r'^\(\s*\d[\d\s,\.]*\)$', s):
+        s = '-' + s[1:-1].strip()
     # Mixed numbers: '1 3/10' or '2 \frac{3}{4}' → '(1 + 3/10)'
     s = re.sub(r'(-?\d+)\s*\\frac\{(\d+)\}\{(\d+)\}', lambda m: f"({m.group(1)} + ({m.group(2)}/{m.group(3)}))" if not m.group(1).startswith('-') else f"({m.group(1)} - ({m.group(2)}/{m.group(3)}))", s)
     s = re.sub(r'^(-?\d+)\s+(\d+)\s*/\s*(\d+)$', lambda m: f"({m.group(1)} + ({m.group(2)}/{m.group(3)}))" if not m.group(1).startswith('-') else f"({m.group(1)} - ({m.group(2)}/{m.group(3)}))", s)
     s = re.sub(r'\\frac\{([^}]+)\}\{([^}]+)\}', r'((\1)/(\2))', s)
-    s = re.sub(r'[,\s]+(?=\d{3}(?:\b|\D))', '', s)  # '26 000' → '26000'
-    s = s.replace('(', '-').replace(')', '') if re.match(r'^\(\d[\d\s,\.]*\)$', s) else s
+    # South African decimal comma ('11 500,00', '11.500,00', '12,5') vs US thousand comma ('11,500.00')
+    if ',' in s and '.' in s:
+        if s.rfind(',') > s.rfind('.'):
+            s = s.replace('.', '').replace(',', '.')
+        else:
+            s = s.replace(',', '')
+    elif ',' in s:
+        if re.search(r',\d{1,2}$', s):
+            s = re.sub(r'\s+', '', s).replace(',', '.')
+        else:
+            s = re.sub(r'[,\s]+(?=\d{3}(?:\b|\D))', '', s)
+    s = re.sub(r'(?<=\d)\s+(?=\d)', '', s)    # '26 000' -> '26000'
     return s
 
 
@@ -459,9 +472,22 @@ async def _grade_table(question: Dict[str, Any], answer: Any) -> Dict[str, Any]:
 
     rubric_map = question.get('rubric_map', {})   # per-cell rubrics
     dep_map = question.get('dependency_map', {})   # per-cell dependencies
+    journal_dict = question.get('journal') if isinstance(question.get('journal'), dict) else {}
+    if not correct_map and isinstance(journal_dict.get('correct_map'), dict):
+        correct_map = {str(k): v for k, v in journal_dict['correct_map'].items()}
+    cell_marks_map = dict(journal_dict.get('cell_marks') or {})
+    if isinstance(question.get('cell_marks'), dict):
+        cell_marks_map.update(question['cell_marks'])
+    has_explicit_cell_marks = len(cell_marks_map) > 0
 
-    # If answer is dict of cell_id → value submitted by student
-    student_answers = answer if isinstance(answer, dict) else {}
+    # If answer is dict of cell_id → value submitted by student (unwrap nested `cells` from LedgerModalityRenderer)
+    student_answers: Dict[str, Any] = {}
+    if isinstance(answer, dict):
+        if isinstance(answer.get('cells'), dict):
+            student_answers.update(answer['cells'])
+        for k_ans, v_ans in answer.items():
+            if k_ans != 'cells' and not isinstance(v_ans, dict):
+                student_answers[k_ans] = v_ans
 
     total_score = 0.0
     total_max = 0.0
@@ -530,12 +556,27 @@ async def _grade_table(question: Dict[str, Any], answer: Any) -> Dict[str, Any]:
         if sn is not None:
             student_context[cell_id] = sn
 
-        cell_results[cell_id] = res
-        total_score += res['score']
-        total_max += res['max_score']
+        # Weight cell by explicit cell_marks (if declared per Mark Allocation Doctrine)
+        cell_weight = float(cell_marks_map.get(cell_id, 1.0)) if has_explicit_cell_marks else 1.0
+        raw_cell_max = float(res.get('max_score') or 1.0)
+        weighted_cell_score = (float(res.get('score') or 0.0) / raw_cell_max) * cell_weight if raw_cell_max > 0 else 0.0
+        res['score'] = round(weighted_cell_score, 1) if weighted_cell_score % 1 != 0 else int(weighted_cell_score)
+        res['max_score'] = round(cell_weight, 1) if cell_weight % 1 != 0 else int(cell_weight)
 
-    declared_marks = max(1, int(question.get('marks') or round(total_max) or 1))
-    if total_max > 0:
+        cell_results[cell_id] = res
+        total_score += weighted_cell_score
+        total_max += cell_weight
+
+    raw_declared = question.get('marks')
+    declared_marks = float(raw_declared) if raw_declared is not None else float(total_max or 1.0)
+    if has_explicit_cell_marks and total_max > 0:
+        scaled_score = float(total_score)
+        final_max = float(total_max)
+    elif total_max == 1.0 and declared_marks > 3.0:
+        # Prevent single direct-entry cells from inflating 1 mark -> 6 marks
+        scaled_score = float(total_score)
+        final_max = 1.0
+    elif total_max > 0:
         if abs(total_score - total_max) < 1e-6:
             scaled_score = float(declared_marks)
         elif total_score == 0:
@@ -547,7 +588,7 @@ async def _grade_table(question: Dict[str, Any], answer: Any) -> Dict[str, Any]:
         final_max = float(declared_marks)
     else:
         scaled_score = 0.0
-        final_max = float(declared_marks)
+        final_max = max(1.0, float(declared_marks))
 
     is_correct = scaled_score >= final_max * 0.8 if final_max > 0 else False
     misconception = (question.get('misconception_tags') or ['ledger_posting_error'])[0]

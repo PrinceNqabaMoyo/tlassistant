@@ -320,3 +320,7 @@ def generate_questions(
         out.append(r.choice(pool))
 
     return out
+
+# Interactive 2D Accounting Stationery Hook (Grades 10-12)
+from app.utils.accounting_ledger_builder import wrap_accounting_module_exports
+wrap_accounting_module_exports(globals(), grade=11, topic_family='concepts')

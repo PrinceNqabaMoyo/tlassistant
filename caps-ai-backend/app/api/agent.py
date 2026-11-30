@@ -2,21 +2,21 @@ from flask import Blueprint, request, jsonify
 
 from app.services.agent_service import run_agent
 from app.services.teach_back_evaluator import evaluate_teach_back
+from app.utils.auth_guard import require_auth
+from app.utils.http_rate_limiter import rate_limit
 
 agent_bp = Blueprint('agent', __name__)
 
 
 @agent_bp.route('/teach-back', methods=['POST'])
+@rate_limit('agent_teach_back', max_requests=40, window_seconds=60)
 def handle_teach_back():
-    """Cognitive Teach-Back Evaluator endpoint. Zero-LLM deterministic semantic matching.
-    Required keys: subject, topic, subskill, explanation.
-    Optional: misconception_tag, user_id.
-    """
+    """Cognitive Teach-Back Evaluator endpoint. Zero-LLM deterministic semantic matching."""
     data = request.get_json() or {}
     subject = data.get("subject", "")
     topic = data.get("topic", "")
     subskill = data.get("subskill", "")
-    explanation = data.get("explanation", "")
+    explanation = str(data.get("explanation", ""))[:1500]
     misconception_tag = data.get("misconception_tag")
 
     if not explanation:
@@ -36,18 +36,15 @@ def handle_teach_back():
 
 
 @agent_bp.route('/chat', methods=['POST'])
+@require_auth(require_pro=True)
+@rate_limit('agent_pro_chat', max_requests=20, window_seconds=60)
 def handle_agent_chat():
-    """Topic-bound agent endpoint. No freeform chat.
-
-    Required context keys: subject, grade, topic, subskill.
-    Optional context keys: sample_answer, marking_points, wiki_content.
-    """
+    """Topic-bound Pro Agent endpoint. Tier verified strictly server-side from Firebase token + Firestore."""
+    profile = getattr(request, "auth_profile", {}) or {}
     data = request.get_json() or {}
-    user_input = data.get("input")
-    user_tier = data.get("subscription", "standard")
-    user_id = data.get("user_id")
-    context = data.get("context", {})
-    chat_history = data.get("chat_history", [])
+    user_input = str(data.get("input") or "")[:1000]
+    context = data.get("context", {}) or {}
+    chat_history = (data.get("chat_history") or [])[-10:]
 
     if not user_input:
         return jsonify({"error": "Missing input"}), 400
@@ -55,19 +52,21 @@ def handle_agent_chat():
     if not all(k in context for k in ("subject", "grade", "topic", "subskill")):
         return jsonify({"error": "Missing agent context. Required: subject, grade, topic, subskill"}), 400
 
-    if user_tier != "pro":
-        return jsonify({"error": "AI Chat requires Pro subscription"}), 403
+    # POPIA Sec 35 PII egress sanitization: pass only curriculum context keys
+    sanitized_context = {
+        k: context[k]
+        for k in ("subject", "grade", "topic", "subskill", "sample_answer", "marking_points", "wiki_content")
+        if k in context
+    }
 
     try:
         response = run_agent(
             user_input=user_input,
-            context=context,
+            context=sanitized_context,
             chat_history=chat_history,
-            user_id=user_id,
-            tier=user_tier,
+            user_id=profile.get("uid"),
+            tier="pro",
         )
         return jsonify(response)
     except Exception as e:
-        print(f"Error during agent invocation: {e}")
         return jsonify({"error": str(e)}), 500
-

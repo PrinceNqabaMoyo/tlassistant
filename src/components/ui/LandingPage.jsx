@@ -9,10 +9,16 @@ import {
   Check,
   AlertTriangle,
   CheckCircle2,
+  BookOpen,
+  Trophy,
+  Zap,
+  Play,
+  Tag,
 } from 'lucide-react';
 import FundileLogo from './FundileLogo';
 import DemandCaptureForm from './DemandCaptureForm';
 import ScrollReveal from './landing/ScrollReveal';
+import HeroSilkRibbonCanvas from './landing/HeroSilkRibbonCanvas';
 import WorkspaceSimuLearnShowcase from './landing/WorkspaceSimuLearnShowcase';
 import PerspectiveShowcase from './landing/PerspectiveShowcase';
 import InstallAppModal from './InstallAppModal';
@@ -25,23 +31,57 @@ import {
   FAQ,
 } from '../../app/constants/landingCopy';
 
-const LANDING_V7_STYLES = `
+const LANDING_V9_STYLES = `
   .text-brand-gradient {
-    background: linear-gradient(90deg, #13519C 0%, #1D68C4 46%, #FF9100 100%);
+    background: linear-gradient(92deg, #0A58EB 0%, #1B6EF3 52%, #FF7B00 64%, #FFA000 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     color: transparent;
   }
-  .ambient-bloom-hero {
-    background:
-      radial-gradient(48% 42% at 20% 18%, rgba(19, 81, 156, 0.065) 0%, transparent 72%),
-      radial-gradient(44% 40% at 82% 22%, rgba(255, 145, 0, 0.075) 0%, transparent 70%);
+  .btn-luminous-orange {
+    background: linear-gradient(135deg, #FFA000 0%, #FF7700 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.38),
+      0 12px 28px -6px rgba(255, 122, 0, 0.50);
   }
-  .ambient-bloom-stage {
+  .btn-luminous-orange:hover {
+    filter: brightness(1.04);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.48),
+      0 16px 34px -6px rgba(255, 122, 0, 0.60);
+  }
+  .btn-luminous-blue {
+    background: linear-gradient(135deg, #1E70FF 0%, #0D4ED8 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.32),
+      0 12px 28px -8px rgba(21, 94, 239, 0.46);
+  }
+  .card-ice-luminous {
+    background: linear-gradient(180deg, #F3F8FF 0%, #E7F1FF 100%);
+    border: 1px solid #CFE2FF;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 20px 50px -24px rgba(21, 94, 239, 0.20);
+  }
+  .card-white-pop {
+    background: #FFFFFF;
+    border: 1px solid #D6E6FF;
+    box-shadow: 0 22px 56px -26px rgba(15, 75, 206, 0.18);
+  }
+  .section-ice-glow {
     background:
-      radial-gradient(50% 45% at 15% 45%, rgba(19, 81, 156, 0.06) 0%, transparent 72%),
-      radial-gradient(46% 45% at 88% 55%, rgba(255, 145, 0, 0.07) 0%, transparent 72%);
+      radial-gradient(52% 48% at 12% 38%, rgba(21, 94, 239, 0.075) 0%, transparent 72%),
+      radial-gradient(46% 44% at 88% 62%, rgba(255, 138, 0, 0.08) 0%, transparent 72%);
+  }
+  .sapphire-showcase-stage {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(56% 64% at 86% 18%, rgba(56, 189, 248, 0.42) 0%, transparent 66%),
+      radial-gradient(48% 58% at 16% 86%, rgba(255, 145, 0, 0.34) 0%, transparent 66%),
+      linear-gradient(128deg, #072563 0%, #1050D8 52%, #1D72FA 100%);
+    box-shadow: 0 34px 85px -28px rgba(13, 78, 216, 0.46);
   }
   .header-scroll-veil {
     opacity: 0;
@@ -65,7 +105,10 @@ const LANDING_V7_STYLES = `
   .royal-chapter-band {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(116deg, #0B3470 0%, #13519C 58%, #1B67B8 100%);
+    background:
+      radial-gradient(45% 65% at 92% 16%, rgba(56, 189, 248, 0.34) 0%, transparent 68%),
+      radial-gradient(42% 58% at 10% 90%, rgba(255, 148, 0, 0.28) 0%, transparent 66%),
+      linear-gradient(118deg, #062158 0%, #1150D4 55%, #2278FF 100%);
   }
   .royal-chapter-band::before {
     content: "";
@@ -73,22 +116,10 @@ const LANDING_V7_STYLES = `
     width: 580px;
     height: 580px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    right: -200px;
-    top: -230px;
-    box-shadow: 0 0 0 56px rgba(255, 255, 255, 0.025), 0 0 0 116px rgba(255, 255, 255, 0.02);
-    pointer-events: none;
-  }
-  .royal-chapter-band::after {
-    content: "";
-    position: absolute;
-    width: 340px;
-    height: 340px;
-    border-radius: 50%;
-    background: rgba(255, 145, 0, 0.14);
-    filter: blur(24px);
-    left: -130px;
-    bottom: -170px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    right: -190px;
+    top: -220px;
+    box-shadow: 0 0 0 56px rgba(255, 255, 255, 0.04), 0 0 0 116px rgba(255, 255, 255, 0.025);
     pointer-events: none;
   }
   @keyframes caretBlink {
@@ -99,15 +130,15 @@ const LANDING_V7_STYLES = `
     display: inline-block;
     width: 2px;
     height: 1.05em;
-    background-color: #13519C;
+    background-color: #155EEF;
     vertical-align: -0.15em;
     margin-left: 2px;
     animation: caretBlink 0.9s infinite;
   }
   @keyframes submitClickPulse {
-    0%, 55% { transform: scale(1); box-shadow: 0 2px 8px rgba(19, 81, 156, 0.22); }
-    68% { transform: scale(0.96); box-shadow: 0 0 0 6px rgba(255, 145, 0, 0.28); }
-    82%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(19, 81, 156, 0.30); }
+    0%, 55% { transform: scale(1); box-shadow: 0 2px 10px rgba(21, 94, 239, 0.28); }
+    68% { transform: scale(0.96); box-shadow: 0 0 0 6px rgba(255, 138, 0, 0.34); }
+    82%, 100% { transform: scale(1); box-shadow: 0 4px 16px rgba(21, 94, 239, 0.36); }
   }
   .btn-simulated-click {
     animation: submitClickPulse 1.8s ease-in-out infinite;
@@ -156,7 +187,6 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
   }, []);
 
   const isDirectAuthMode = landingCtaMode === 'direct_auth';
-  const primaryCtaLabel = isDirectAuthMode ? 'Create Account' : HERO_COPY.primaryCta;
 
   // Upward infinite slot-machine reel (1,400ms per subject, 10,000ms pause on 'every subject.')
   const [slotIdx, setSlotIdx] = useState(0);
@@ -186,6 +216,18 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
     return undefined;
   }, [slotIdx, isReelResetting]);
 
+  // Deterministic inspection hook for Playwright slot-state verification
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    window.__setLandingSlotIndex = (idx) => {
+      setIsReelResetting(true);
+      setSlotIdx(idx);
+    };
+    return () => {
+      delete window.__setLandingSlotIndex;
+    };
+  }, []);
+
   // Option C borderless top-fade frosted scroll veil on scrollY > 24px & floating install reveal > 320px
   useEffect(() => {
     const handleScroll = () => {
@@ -208,14 +250,12 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
   return (
     <div
       id="top"
-      className="relative min-h-screen bg-white text-slate-800 font-sans antialiased selection:bg-[#13519C]/15 selection:text-[#13519C] overflow-x-hidden"
+      className="relative min-h-screen bg-white text-[#061B3A] font-sans antialiased selection:bg-[#155EEF]/15 selection:text-[#155EEF] overflow-x-hidden"
     >
-      <style>{LANDING_V7_STYLES}</style>
+      <style>{LANDING_V9_STYLES}</style>
 
       {/* ===================================================================== */}
-      {/* FLOATING TOP HEADER + OPTION C BORDERLESS FROSTED SCROLL VEIL         */}
-      {/* Mobile (<640px): Flush-left Logo + Sign in + compact Free trial       */}
-      {/* Desktop (>=640px): Flush-left 2x Logo + Pricing + Sign in + 2-wk CTA  */}
+      {/* FLOATING TOP HEADER: Original Logo + [Sign in] + 2-Line [2-week free] */}
       {/* ===================================================================== */}
       <header id="floating-header" className="fixed top-0 left-0 right-0 z-40 pointer-events-none">
         <div
@@ -226,17 +266,17 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
           }`}
         />
 
-        <div className="relative z-10 w-full px-3.5 sm:px-8 pt-3 sm:pt-4 flex items-center justify-between gap-2">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-3.5 sm:px-8 pt-3 sm:pt-4 flex items-center justify-between gap-2">
           <button
             type="button"
             aria-label="Fundile home"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="text-[#13519C] flex items-center pointer-events-auto -ml-1 sm:-ml-2 shrink-0 cursor-pointer"
+            className="text-[#13519C] flex items-center pointer-events-auto -ml-1 sm:-ml-2 shrink-0 cursor-pointer drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)]"
           >
             <FundileLogo
               viewBox="112 15 2010 710"
               wordmarkColor="#13519C"
-              className="h-12 sm:h-16 md:h-20 w-auto transition-transform duration-200"
+              className="h-11 sm:h-16 md:h-[4.5rem] w-auto transition-transform duration-200"
               style={{
                 transform: isScrolled ? 'scale(0.92)' : 'scale(1)',
                 transformOrigin: 'left center',
@@ -244,21 +284,13 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
             />
           </button>
 
-          <div className="flex items-center gap-1.5 sm:gap-3 pointer-events-auto shrink-0">
-            <button
-              type="button"
-              data-testid="btn-landing-pricing"
-              onClick={() => scrollToSection('pricing')}
-              className="hidden sm:inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 hover:text-[#13519C] hover:bg-[#F4F8FD]/80 transition whitespace-nowrap cursor-pointer"
-            >
-              Pricing
-            </button>
-
+          {/* Decluttered Top Actions: Sign in + Compact 2-Line 2-week free trial ONLY */}
+          <div className="flex items-center gap-2 sm:gap-3 pointer-events-auto shrink-0">
             <button
               type="button"
               data-testid="btn-landing-signin"
               onClick={onSignIn}
-              className="inline-flex items-center justify-center rounded-xl border border-slate-200/90 bg-white/95 backdrop-blur-md px-3 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#13519C] shadow-xs hover:bg-[#F4F8FD] hover:border-[#13519C]/30 transition whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center rounded-2xl border border-white/95 bg-white/95 backdrop-blur-md px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-bold text-[#061B3A] shadow-[0_10px_26px_-6px_rgba(6,27,58,0.22)] hover:bg-[#EEF5FF] hover:text-[#155EEF] transition whitespace-nowrap cursor-pointer"
             >
               Sign in
             </button>
@@ -267,21 +299,23 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
               type="button"
               data-testid="btn-landing-signup"
               onClick={onGetStarted}
-              className="bg-[#FF9100] hover:brightness-95 text-white px-3.5 py-2 sm:px-4.5 sm:py-2 rounded-xl shadow-[0_6px_20px_rgba(255,145,0,0.36)] transition-all duration-200 hover:scale-105 active:scale-95 text-center leading-tight flex flex-col items-center justify-center shrink-0 whitespace-nowrap cursor-pointer"
+              className="btn-luminous-orange text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-2xl transition-all duration-200 hover:scale-[1.03] active:scale-95 text-center leading-tight flex flex-col items-center justify-center shrink-0 whitespace-nowrap cursor-pointer"
             >
               {isDirectAuthMode ? (
-                <span className="text-xs sm:text-sm font-extrabold tracking-tight">
-                  Create Account
-                </span>
+                <>
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-amber-100 tracking-tight leading-tight">
+                    Create
+                  </span>
+                  <span className="text-xs sm:text-sm font-extrabold tracking-tight leading-tight">
+                    account
+                  </span>
+                </>
               ) : (
                 <>
-                  <span className="sm:hidden text-xs font-extrabold tracking-tight">
-                    Free trial
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-amber-100 tracking-tight leading-tight">
+                    2-week
                   </span>
-                  <span className="hidden sm:block text-xs font-semibold text-amber-100 tracking-tight leading-tight">
-                    Start 2-week
-                  </span>
-                  <span className="hidden sm:block text-sm font-extrabold tracking-tight leading-tight">
+                  <span className="text-xs sm:text-sm font-extrabold tracking-tight leading-tight">
                     free trial
                   </span>
                 </>
@@ -293,136 +327,201 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
 
       <main>
         {/* ===================================================================== */}
-        {/* 1. HERO STAGE: Continuous Daylight Canvas + Upward Slot Machine       */}
+        {/* 1. HERO STAGE: Flowing 3D Silk Ribbon + Left-Aligned Afacad Headline  */}
+        {/*    + Iterating Slot Machine (Orange Fullstop on 'every subject.')     */}
         {/* ===================================================================== */}
         <section
           id="learner-screen-top"
-          className="relative overflow-hidden ambient-bloom-hero pt-32 sm:pt-40 pb-14 scroll-mt-28"
+          className="relative overflow-hidden bg-white pt-28 sm:pt-36 lg:pt-40 pb-10 sm:pb-14 scroll-mt-28"
         >
-          <div className="relative max-w-5xl mx-auto px-6 text-center">
-            <h1
-              style={{ fontFamily: 'Afacad, sans-serif' }}
-              className="font-bold tracking-tight text-[#0B2E5A]"
-            >
-              <span className="block text-xl sm:text-3xl xl:text-4xl font-semibold text-[#13519C] leading-tight">
-                {HERO_COPY.leadLine}
-              </span>
+          <HeroSilkRibbonCanvas />
 
-              <span className="block text-4xl sm:text-5xl xl:text-6xl mt-2 leading-[1.15]">
-                {HERO_COPY.titlePrefix}
-              </span>
+          <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="max-w-2xl text-left">
+              {/* Eyebrow + Short Orange Accent Bar */}
+              <p className="text-sm sm:text-lg font-semibold text-[#155EEF] leading-snug tracking-tight">
+                Grade 7–12 personalized
+                <br className="sm:hidden" /> learning management system
+              </p>
+              <div className="mt-2.5 mb-5 sm:mb-6 w-14 h-1 rounded-full bg-gradient-to-r from-[#FFA000] to-[#FF7300]" />
 
-              <span
-                className="block overflow-hidden text-4xl sm:text-5xl xl:text-6xl mt-0.5 mx-auto"
-                style={{ height: '1.15em', lineHeight: '1.15' }}
-                aria-live="polite"
-                aria-label={SLOT_ITEMS[slotIdx]}
+              {/* Left-Aligned Afacad H1 + Upward Slot Machine */}
+              <h1
+                style={{ fontFamily: 'Afacad, sans-serif' }}
+                className="font-bold tracking-tight text-[#061B3A]"
               >
-                <span
-                  className="block"
-                  style={{
-                    transform: `translateY(calc(${-slotIdx} * 1.15em))`,
-                    transition: isReelResetting
-                      ? 'none'
-                      : 'transform 0.35s cubic-bezier(0.4,0,0.2,1)',
-                    lineHeight: '1.15',
-                    willChange: 'transform',
-                  }}
-                >
-                  {SLOT_ITEMS.map((item, i) => {
-                    const isEverySubject = item === 'every subject.';
-                    return (
-                      <span
-                        key={`${item}-${i}`}
-                        className={`block ${
-                          isEverySubject ? 'text-[#13519C]' : 'text-[#FF9100]'
-                        }`}
-                        style={{ height: '1.15em', lineHeight: '1.15' }}
-                      >
-                        {item}
-                      </span>
-                    );
-                  })}
+                <span className="block text-[2.85rem] sm:text-6xl lg:text-[4.5rem] leading-[1.04] text-[#061B3A]">
+                  {HERO_COPY.titlePrefix}
                 </span>
-              </span>
 
-              <span className="block text-2xl sm:text-3xl xl:text-4xl font-bold mt-3 text-brand-gradient">
-                {HERO_COPY.tagline}
-              </span>
-            </h1>
+                <span
+                  className="block overflow-hidden text-[2.75rem] sm:text-6xl lg:text-[4.5rem] mt-0.5"
+                  style={{ height: '1.15em', lineHeight: '1.15' }}
+                  aria-live="polite"
+                  aria-label={SLOT_ITEMS[slotIdx]}
+                >
+                  <span
+                    className="relative block"
+                    style={{
+                      transform: `translateY(calc(${-slotIdx} * 1.15em))`,
+                      transition: isReelResetting
+                        ? 'none'
+                        : 'transform 0.35s cubic-bezier(0.4,0,0.2,1)',
+                      lineHeight: '1.15',
+                      willChange: 'transform',
+                    }}
+                  >
+                    {SLOT_ITEMS.map((item, i) => {
+                      const isEverySubject = item === 'every subject.';
+                      const isLongTitle =
+                        item === 'Mathematical Literacy' || item === 'Technical Mathematics';
+                      return (
+                        <span
+                          key={`${item}-${i}`}
+                          data-testid={
+                            isEverySubject && i === SLOT_ITEMS_BASE.length - 1
+                              ? 'slot-every-subject'
+                              : undefined
+                          }
+                          className="flex items-center whitespace-nowrap"
+                          style={{ height: '1.15em' }}
+                        >
+                          {isEverySubject ? (
+                            <>
+                              <span className="text-[#155EEF]">every subject</span>
+                              <span className="text-[#FF8A00]">.</span>
+                            </>
+                          ) : isLongTitle ? (
+                            <span className="text-[#FF8A00] text-[0.78em] sm:text-[0.86em] leading-none">
+                              {item}
+                            </span>
+                          ) : (
+                            <span className="text-[#FF8A00]">{item}</span>
+                          )}
+                        </span>
+                      );
+                    })}
+                  </span>
+                </span>
+              </h1>
 
-            <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-medium">
-              {HERO_COPY.summary}
-            </p>
+              {/* High-Contrast Summary Copy */}
+              <p className="mt-4 sm:mt-5 text-base sm:text-xl text-[#243B5A] max-w-xl leading-relaxed font-medium">
+                {HERO_COPY.summary}
+              </p>
 
-            {/* Primary Actions */}
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <button
-                type="button"
-                data-testid="btn-hero-primary-cta"
-                onClick={onGetStarted}
-                className="w-full sm:w-auto rounded-full bg-[#FF9100] px-8 py-3.5 text-base font-semibold text-white shadow-[0_14px_34px_-8px_rgba(255,145,0,0.48)] hover:brightness-95 transition transform hover:-translate-y-0.5 cursor-pointer"
-              >
-                {primaryCtaLabel}
-              </button>
+              {/* Hero Bottom Exploration Pills: ONLY [How it works ↓] + [Pricing] */}
+              <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+                <button
+                  type="button"
+                  data-testid="btn-landing-how-it-works"
+                  onClick={() => scrollToSection('glimpse')}
+                  className="inline-flex items-center gap-2.5 rounded-full bg-white px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base font-bold text-[#061B3A] border border-[#CFE2FF] shadow-[0_14px_30px_-10px_rgba(21,94,239,0.24)] hover:border-[#155EEF] hover:bg-[#EEF5FF]/70 hover:-translate-y-0.5 transition cursor-pointer"
+                >
+                  <span className="w-6 h-6 rounded-full bg-[#155EEF] text-white inline-flex items-center justify-center shrink-0 shadow-[0_4px_10px_rgba(21,94,239,0.38)]">
+                    <Play className="w-3 h-3 ml-0.5 fill-current" />
+                  </span>
+                  <span>{HERO_COPY.secondaryCta}</span>
+                </button>
 
-              <button
-                type="button"
-                data-testid="btn-landing-how-it-works"
-                onClick={() => scrollToSection('glimpse')}
-                className="w-full sm:w-auto rounded-full border border-slate-200 bg-white/90 px-7 py-3.5 text-base font-semibold text-[#13519C] hover:bg-[#F4F8FD] hover:border-[#13519C]/30 transition shadow-xs cursor-pointer"
-              >
-                {HERO_COPY.secondaryCta}
-              </button>
+                <button
+                  type="button"
+                  data-testid="btn-landing-pricing"
+                  onClick={() => scrollToSection('pricing')}
+                  className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-sm px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base font-bold text-[#061B3A] border-[1.5px] border-[#155EEF]/65 shadow-[0_12px_26px_-10px_rgba(21,94,239,0.18)] hover:bg-[#EEF5FF] hover:border-[#155EEF] hover:-translate-y-0.5 transition cursor-pointer"
+                >
+                  <Tag className="w-4 h-4 text-[#155EEF] shrink-0" />
+                  <span>{HERO_COPY.pricingPillCta}</span>
+                </button>
+              </div>
+
+              {/* Hero Closing Line: Free trial — No card required. Plans from R80/month */}
+              <div className="mt-7 sm:mt-8 flex items-center gap-3 max-w-lg">
+                <span className="h-px w-8 sm:w-12 bg-[#CFE2FF] shrink-0" />
+                <p className="text-xs sm:text-sm font-medium text-[#476082]">
+                  <button
+                    type="button"
+                    data-testid="btn-hero-primary-cta"
+                    onClick={onGetStarted}
+                    className="font-bold text-[#FF7A00] hover:underline underline-offset-4 cursor-pointer"
+                  >
+                    {isDirectAuthMode ? 'Create account' : 'Free trial'}
+                  </button>
+                  {!isDirectAuthMode && <span> — {HERO_COPY.trialNote} </span>}
+                  {isDirectAuthMode && <span> · </span>}
+                  <button
+                    type="button"
+                    data-testid="hero-pricing-anchor"
+                    onClick={() => scrollToSection('pricing')}
+                    className="font-bold text-[#155EEF] hover:underline underline-offset-4 cursor-pointer"
+                  >
+                    {HERO_COPY.pricingAnchorLabel}
+                  </button>
+                </p>
+                <span className="h-px flex-1 bg-[#CFE2FF] hidden sm:block" />
+              </div>
             </div>
-
-            <p className="mt-4 text-xs sm:text-sm text-slate-500">
-              {!isDirectAuthMode && <>{HERO_COPY.trialNote} · </>}
-              <button
-                type="button"
-                data-testid="hero-pricing-anchor"
-                onClick={() => scrollToSection('pricing')}
-                className="font-semibold text-[#13519C] underline decoration-[#13519C]/35 underline-offset-4 hover:decoration-[#13519C] cursor-pointer"
-              >
-                {HERO_COPY.pricingAnchorLabel}
-              </button>{' '}
-              · {HERO_COPY.alignmentBadge}
-            </p>
           </div>
         </section>
 
         {/* ===================================================================== */}
-        {/* 2. INSTITUTIONAL SCALE & ENGINEERING CREDIBILITY STRIP                */}
+        {/* 2. PROOF STRIP HEADED BY "Use Fundile, become a top student."         */}
         {/* ===================================================================== */}
         <ScrollReveal delay={0.05}>
-          <section id="proof-strip" className="py-6 px-6">
-            <div className="max-w-5xl mx-auto rounded-2xl border border-slate-200/80 bg-white/90 shadow-[0_16px_45px_-28px_rgba(11,46,90,0.16)] px-6 py-5">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-slate-100 text-center">
-                {PROOF_STRIP_METRICS.map((metric) => (
-                  <div key={metric.value} className="px-3">
-                    <div
-                      style={{ fontFamily: 'Afacad, sans-serif' }}
-                      className={`text-3xl sm:text-4xl font-bold tracking-tight ${metric.accentClass}`}
-                    >
-                      {metric.value}
-                    </div>
-                    <div className="mt-0.5 text-xs text-slate-500 font-medium">
-                      {metric.caption}
-                    </div>
-                  </div>
-                ))}
+          <section id="proof-strip" className="pt-4 pb-10 px-5 sm:px-6">
+            <div className="max-w-5xl mx-auto">
+              <h2
+                data-testid="proof-strip-heading"
+                style={{ fontFamily: 'Afacad, sans-serif' }}
+                className="text-2xl sm:text-4xl font-bold tracking-tight text-center text-[#061B3A] mb-5 sm:mb-6"
+              >
+                Use Fundile, <span className="text-brand-gradient">become a top student</span>
+                <span className="text-[#FF8A00]">.</span>
+              </h2>
+
+              <div className="card-ice-luminous rounded-[26px] px-5 sm:px-8 py-6 sm:py-7">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-4 lg:gap-0 lg:divide-x lg:divide-[#CFE2FF] text-center">
+                  {PROOF_STRIP_METRICS.map((metric) => {
+                    const isAmber = metric.key === 'verified';
+                    return (
+                      <div key={metric.value} className="px-3 flex flex-col items-center">
+                        <div
+                          className={`w-9 h-9 rounded-xl bg-white flex items-center justify-center mb-2.5 ${
+                            isAmber
+                              ? 'text-[#FF7A00] border border-[#FFE0B2] shadow-[0_6px_16px_-4px_rgba(255,122,0,0.25)]'
+                              : 'text-[#155EEF] border border-[#D6E6FF] shadow-[0_6px_16px_-4px_rgba(21,94,239,0.22)]'
+                          }`}
+                        >
+                          {metric.key === 'subjects' && <BookOpen className="w-5 h-5" />}
+                          {metric.key === 'topics' && <Trophy className="w-5 h-5" />}
+                          {metric.key === 'verified' && <ShieldCheck className="w-5 h-5" />}
+                          {metric.key === 'data' && <Zap className="w-5 h-5" />}
+                        </div>
+                        <div
+                          style={{ fontFamily: 'Afacad, sans-serif' }}
+                          className={`text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight ${metric.accentClass}`}
+                        >
+                          {metric.value}
+                        </div>
+                        <div className="mt-0.5 text-xs text-[#476082] font-medium">
+                          {metric.caption}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </section>
         </ScrollReveal>
 
         {/* ===================================================================== */}
-        {/* 3. CENTERPIECE: 5-BEAT UNIVERSALWORKSPACE + VERDICT/MEMO SIMULEARN    */}
+        {/* 3. CENTERPIECE: SELF-CONTAINED SUBJECT SCREENS + SIMULEARN STAGE      */}
         {/* ===================================================================== */}
         <ScrollReveal delay={0.08}>
           <section
             id="glimpse"
-            className="relative py-20 px-4 sm:px-6 ambient-bloom-stage scroll-mt-28"
+            className="relative py-20 px-4 sm:px-6 section-ice-glow scroll-mt-28"
           >
             <WorkspaceSimuLearnShowcase />
           </section>
@@ -446,7 +545,7 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
         </ScrollReveal>
 
         {/* ===================================================================== */}
-        {/* 5. ROYAL BRAND BLUE CHAPTER BAND: WHY A PERSONAL LMS WINS             */}
+        {/* 5. ELECTRIC ROYAL-COBALT CHAPTER BAND: WHY A PERSONAL LMS WINS        */}
         {/* ===================================================================== */}
         <ScrollReveal delay={0.08}>
           <section
@@ -455,7 +554,7 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
           >
             <div className="relative z-10 max-w-6xl mx-auto">
               <div className="max-w-3xl">
-                <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#FFB64D]">
+                <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#FFB84D]">
                   {HIDDEN_CURRICULUM.eyebrow}
                 </p>
                 <h2
@@ -464,16 +563,16 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                 >
                   {HIDDEN_CURRICULUM.title}
                 </h2>
-                <p className="mt-4 text-base text-blue-100 leading-relaxed">
+                <p className="mt-4 text-base text-sky-100 leading-relaxed">
                   {HIDDEN_CURRICULUM.body}
                 </p>
               </div>
 
               <div className="mt-12 grid gap-6 md:grid-cols-2">
                 {/* The Old Way */}
-                <div className="rounded-[28px] bg-white/10 backdrop-blur-sm p-8 border border-white/15">
+                <div className="rounded-[28px] bg-white/12 backdrop-blur-md p-8 border border-white/22">
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 text-rose-200 flex items-center justify-center border border-white/15">
+                    <div className="w-10 h-10 rounded-xl bg-white/15 text-rose-200 flex items-center justify-center border border-white/20">
                       <AlertTriangle className="w-5 h-5" />
                     </div>
                     <div>
@@ -488,7 +587,7 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                       </h3>
                     </div>
                   </div>
-                  <ul className="space-y-3.5 text-sm text-blue-100">
+                  <ul className="space-y-3.5 text-sm text-sky-100">
                     {HIDDEN_CURRICULUM.oldWayPoints.map((pt) => (
                       <li key={pt.lead} className="flex items-start gap-3">
                         <span className="text-rose-300 font-bold mt-0.5">✕</span>
@@ -501,29 +600,29 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                 </div>
 
                 {/* The Fundile Way */}
-                <div className="rounded-[28px] bg-white text-slate-800 p-8 border-2 border-[#FF9100]/70 shadow-[0_28px_70px_-20px_rgba(3,20,48,0.4)]">
+                <div className="rounded-[28px] bg-white text-[#061B3A] p-8 border-2 border-[#FFA000] shadow-[0_28px_70px_-18px_rgba(3,18,48,0.46)]">
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 rounded-xl bg-[#FFF6EB] text-[#FF9100] flex items-center justify-center border border-[#FF9100]/25">
+                    <div className="w-10 h-10 rounded-xl bg-[#FFF4E5] text-[#FF7A00] flex items-center justify-center border border-[#FFD699]">
                       <CheckCircle2 className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#FF9100]">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#FF7A00]">
                         The Fundile Way
                       </p>
                       <h3
                         style={{ fontFamily: 'Afacad, sans-serif' }}
-                        className="text-2xl font-bold text-[#0B2E5A] leading-tight"
+                        className="text-2xl font-bold text-[#061B3A] leading-tight"
                       >
                         {HIDDEN_CURRICULUM.fundileWayTitle}
                       </h3>
                     </div>
                   </div>
-                  <ul className="space-y-3.5 text-sm text-slate-700">
+                  <ul className="space-y-3.5 text-sm text-[#243B5A]">
                     {HIDDEN_CURRICULUM.fundileWayPoints.map((pt) => (
                       <li key={pt.lead} className="flex items-start gap-3">
-                        <span className="text-emerald-600 font-bold mt-0.5">✓</span>
+                        <span className="text-emerald-600 font-extrabold mt-0.5">✓</span>
                         <span>
-                          <strong>{pt.lead}</strong> {pt.detail}
+                          <strong className="text-[#061B3A]">{pt.lead}</strong> {pt.detail}
                         </span>
                       </li>
                     ))}
@@ -542,16 +641,16 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
             <div className="max-w-6xl mx-auto">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                 <div className="lg:col-span-5">
-                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#13519C]">
+                  <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#155EEF]">
                     {NATIONAL_CURRICULUM_ALIGNMENT.eyebrow}
                   </p>
                   <h2
                     style={{ fontFamily: 'Afacad, sans-serif' }}
-                    className="mt-3 text-4xl sm:text-5xl font-bold text-[#0B2E5A] tracking-tight leading-[1.08]"
+                    className="mt-3 text-4xl sm:text-5xl font-bold text-[#061B3A] tracking-tight leading-[1.08]"
                   >
                     {NATIONAL_CURRICULUM_ALIGNMENT.title}
                   </h2>
-                  <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  <p className="mt-4 text-sm sm:text-base text-[#243B5A] leading-relaxed">
                     {NATIONAL_CURRICULUM_ALIGNMENT.intro}
                   </p>
                 </div>
@@ -560,29 +659,29 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                   {NATIONAL_CURRICULUM_ALIGNMENT.cards.map((card) => {
                     const iconWrap =
                       card.key === 'public'
-                        ? 'bg-[#F4F8FD] text-[#13519C]'
+                        ? 'bg-white text-[#155EEF] border border-[#D6E6FF]'
                         : card.key === 'independent'
-                        ? 'bg-[#FFF6EB] text-[#FF9100]'
-                        : 'bg-emerald-50 text-emerald-700';
+                        ? 'bg-white text-[#FF7A00] border border-[#FFD699]'
+                        : 'bg-white text-emerald-600 border border-emerald-200';
                     return (
                       <div
                         key={card.key}
-                        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:shadow-md transition"
+                        className="rounded-2xl card-ice-luminous p-6 hover:-translate-y-1 transition duration-200"
                       >
                         <div
-                          className={`w-9 h-9 rounded-xl flex items-center justify-center mb-4 ${iconWrap}`}
+                          className={`w-10 h-10 rounded-xl shadow-2xs flex items-center justify-center mb-4 ${iconWrap}`}
                         >
-                          {card.key === 'public' && <Landmark className="w-4.5 h-4.5" />}
-                          {card.key === 'independent' && <ShieldCheck className="w-4.5 h-4.5" />}
-                          {card.key === 'home' && <Home className="w-4.5 h-4.5" />}
+                          {card.key === 'public' && <Landmark className="w-5 h-5" />}
+                          {card.key === 'independent' && <ShieldCheck className="w-5 h-5" />}
+                          {card.key === 'home' && <Home className="w-5 h-5" />}
                         </div>
                         <h3
                           style={{ fontFamily: 'Afacad, sans-serif' }}
-                          className="text-xl font-bold text-[#0B2E5A]"
+                          className="text-xl font-bold text-[#061B3A]"
                         >
                           {card.title}
                         </h3>
-                        <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <p className="mt-2 text-xs sm:text-sm text-[#243B5A] leading-relaxed">
                           {card.body}
                         </p>
                       </div>
@@ -598,21 +697,21 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
         {/* 7. PRICING: R80 / MONTH · R150 / TERM · R500 / YEAR + SCHOOLS CARD    */}
         {/* ===================================================================== */}
         <ScrollReveal delay={0.08}>
-          <section id="pricing" className="py-20 px-6 scroll-mt-28">
+          <section id="pricing" className="py-20 px-6 section-ice-glow scroll-mt-28">
             <div className="max-w-5xl mx-auto">
               <div className="text-center max-w-2xl mx-auto">
-                <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#13519C]">
+                <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#155EEF]">
                   {PRICING_COPY.eyebrow}
                 </p>
                 <h2
                   style={{ fontFamily: 'Afacad, sans-serif' }}
-                  className="mt-3 text-4xl sm:text-5xl font-bold text-[#0B2E5A] tracking-tight leading-[1.08]"
+                  className="mt-3 text-4xl sm:text-5xl font-bold text-[#061B3A] tracking-tight leading-[1.08]"
                 >
                   {PRICING_COPY.titleLead}
                   <br />
                   <span className="text-brand-gradient">{PRICING_COPY.titleHighlight}</span>
                 </h2>
-                <p className="mt-4 text-sm sm:text-base text-slate-500">{PRICING_COPY.anchor}</p>
+                <p className="mt-4 text-sm sm:text-base text-[#476082]">{PRICING_COPY.anchor}</p>
               </div>
 
               <div className="mt-14 grid gap-6 md:grid-cols-3 items-stretch">
@@ -620,10 +719,10 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                   const isFeatured = Boolean(tier.featured);
                   const badgeCls =
                     tier.key === 'monthly'
-                      ? 'bg-[#F4F8FD] text-[#13519C]'
+                      ? 'bg-[#EEF5FF] text-[#155EEF]'
                       : tier.key === 'term'
-                      ? 'bg-[#FFF6EB] text-[#FF9100]'
-                      : 'bg-emerald-50 text-emerald-700';
+                      ? 'bg-[#FFF4E5] text-[#FF7A00] border border-[#FFD699]'
+                      : 'bg-emerald-50 text-emerald-700 border border-emerald-200';
 
                   return (
                     <div
@@ -631,12 +730,12 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                       data-testid={`pricing-card-${tier.key}`}
                       className={
                         isFeatured
-                          ? 'rounded-3xl bg-white p-8 border-2 border-[#13519C] relative shadow-[0_24px_60px_-24px_rgba(19,81,156,0.28)] flex flex-col justify-between md:-translate-y-1.5'
-                          : 'rounded-3xl bg-white p-8 border border-slate-200 shadow-xs hover:shadow-md transition flex flex-col justify-between'
+                          ? 'rounded-3xl bg-gradient-to-b from-[#FFFFFF] via-[#F7FAFF] to-[#EDF4FF] p-8 border-2 border-[#155EEF] relative shadow-[0_28px_68px_-20px_rgba(21,94,239,0.34)] flex flex-col justify-between md:-translate-y-2'
+                          : 'rounded-3xl card-white-pop p-8 hover:-translate-y-1 transition flex flex-col justify-between'
                       }
                     >
                       {tier.ribbon && (
-                        <span className="absolute -top-3.5 left-8 rounded-full bg-[#FF9100] px-4 py-1 text-xs font-bold text-white shadow-sm">
+                        <span className="absolute -top-3.5 left-8 rounded-full btn-luminous-orange px-4 py-1 text-xs font-extrabold text-white">
                           {tier.ribbon}
                         </span>
                       )}
@@ -648,8 +747,8 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                           }`}
                         >
                           <p
-                            className={`text-sm font-bold ${
-                              isFeatured ? 'text-[#FF9100]' : 'text-[#13519C]'
+                            className={`text-sm font-extrabold ${
+                              isFeatured ? 'text-[#FF7A00]' : 'text-[#155EEF]'
                             }`}
                           >
                             {tier.name}
@@ -665,25 +764,27 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                           <span
                             style={{ fontFamily: 'Afacad, sans-serif' }}
                             className={`text-5xl font-bold ${
-                              isFeatured ? 'text-[#13519C]' : 'text-[#0B2E5A]'
+                              isFeatured ? 'text-[#155EEF]' : 'text-[#061B3A]'
                             }`}
                           >
                             {tier.price}
                           </span>
-                          <span className="text-slate-400"> {tier.cadence}</span>
+                          <span className="text-[#476082]"> {tier.cadence}</span>
                         </p>
 
-                        <p className="mt-2 text-xs sm:text-sm text-slate-500">{tier.summary}</p>
+                        <p className="mt-2 text-xs sm:text-sm text-[#476082]">{tier.summary}</p>
 
-                        <ul className="mt-6 pt-6 border-t border-slate-100 space-y-2.5 text-xs sm:text-sm text-slate-700">
+                        <ul className="mt-6 pt-6 border-t border-[#CFE2FF]/60 space-y-2.5 text-xs sm:text-sm text-[#243B5A]">
                           {tier.features.map((feat, idx) => (
                             <li key={feat} className="flex items-start gap-2">
                               <Check
                                 className={`w-4 h-4 shrink-0 mt-0.5 ${
-                                  isFeatured ? 'text-[#FF9100]' : 'text-emerald-600'
+                                  isFeatured ? 'text-[#FF7A00]' : 'text-emerald-600'
                                 }`}
                               />
-                              <span>{idx === 0 && tier.key !== 'monthly' ? <strong>{feat}</strong> : feat}</span>
+                              <span>
+                                {idx === 0 && tier.key !== 'monthly' ? <strong>{feat}</strong> : feat}
+                              </span>
                             </li>
                           ))}
                         </ul>
@@ -698,8 +799,8 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                         }
                         className={
                           isFeatured
-                            ? 'mt-8 w-full rounded-full bg-[#FF9100] py-3 text-center text-sm font-bold text-white shadow-[0_10px_25px_-6px_rgba(255,145,0,0.45)] hover:brightness-95 transition cursor-pointer'
-                            : 'mt-8 w-full rounded-full border border-slate-200 py-3 text-center text-sm font-semibold text-[#13519C] hover:bg-[#F4F8FD] transition cursor-pointer'
+                            ? 'mt-8 w-full rounded-full btn-luminous-orange py-3.5 text-center text-sm font-extrabold text-white transition cursor-pointer'
+                            : 'mt-8 w-full rounded-full border-[1.5px] border-[#CFE2FF] bg-[#EEF5FF]/55 py-3 text-center text-sm font-bold text-[#155EEF] hover:bg-[#EEF5FF] hover:border-[#155EEF] transition cursor-pointer'
                         }
                       >
                         {isDirectAuthMode ? tier.directCta : tier.cta}
@@ -710,23 +811,23 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
               </div>
 
               {/* Schools & SGB Institutional Card */}
-              <div className="mt-10 rounded-3xl border border-[#13519C]/20 bg-gradient-to-r from-[#F4F8FD] via-white to-[#FFF6EB] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-xs">
+              <div className="mt-10 rounded-3xl border border-[#CFE2FF] bg-gradient-to-r from-[#E9F2FF] via-[#F6FAFF] to-[#FFF2DE] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-[0_18px_45px_-24px_rgba(21,94,239,0.22)]">
                 <div className="space-y-1.5 max-w-2xl">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#13519C] text-white">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#155EEF] text-white">
                       {PRICING_COPY.schools.badge}
                     </span>
-                    <span className="text-sm font-bold text-[#0B2E5A]">
+                    <span className="text-sm font-bold text-[#061B3A]">
                       {PRICING_COPY.schools.title}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#243B5A] leading-relaxed">
                     {PRICING_COPY.schools.body}
                   </p>
                 </div>
                 <a
                   href={PRICING_COPY.schools.href}
-                  className="shrink-0 inline-flex items-center justify-center rounded-full bg-[#13519C] hover:bg-[#0B2E5A] text-white px-6 py-3 text-xs sm:text-sm font-bold transition shadow-sm whitespace-nowrap"
+                  className="shrink-0 inline-flex items-center justify-center rounded-full btn-luminous-blue text-white px-6 py-3 text-xs sm:text-sm font-bold transition whitespace-nowrap"
                 >
                   {PRICING_COPY.schools.cta}
                 </a>
@@ -742,39 +843,44 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
           <section id="faq" className="py-16 px-6 scroll-mt-28">
             <div className="max-w-3xl mx-auto">
               <div className="text-center mb-10">
-                <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#13519C]">
+                <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#155EEF]">
                   {FAQ.eyebrow}
                 </p>
                 <h2
                   style={{ fontFamily: 'Afacad, sans-serif' }}
-                  className="mt-2 text-3xl sm:text-4xl font-bold text-[#0B2E5A] tracking-tight"
+                  className="mt-2 text-3xl sm:text-4xl font-bold text-[#061B3A] tracking-tight"
                 >
                   {FAQ.title}
                 </h2>
               </div>
 
-              <div className="divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
+              <div className="divide-y divide-[#CFE2FF]/70 border-t border-b border-[#CFE2FF]/70">
                 {FAQ.items.map((item, idx) => {
                   const isOpen = openFaqIdx === idx;
                   return (
-                    <div key={item.q} className="py-4">
+                    <div
+                      key={item.q}
+                      className={`py-4 transition-all ${
+                        isOpen ? 'bg-gradient-to-r from-[#EEF5FF]/80 to-transparent rounded-2xl px-4' : ''
+                      }`}
+                    >
                       <button
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
                         className="w-full flex items-center justify-between gap-4 text-left cursor-pointer py-1"
                       >
-                        <span className="text-sm sm:text-base font-semibold text-[#0B2E5A]">
+                        <span className="text-sm sm:text-base font-bold text-[#061B3A]">
                           {item.q}
                         </span>
                         <ChevronDown
-                          className={`w-5 h-5 text-[#13519C] shrink-0 transition-transform duration-200 ${
+                          className={`w-5 h-5 text-[#155EEF] shrink-0 transition-transform duration-200 ${
                             isOpen ? 'rotate-180' : ''
                           }`}
                         />
                       </button>
                       {isOpen && (
-                        <p className="pt-2.5 pb-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <p className="pt-2.5 pb-1 text-xs sm:text-sm text-[#243B5A] leading-relaxed">
                           {item.a}
                         </p>
                       )}
@@ -796,13 +902,13 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
         </ScrollReveal>
 
         {/* ===================================================================== */}
-        {/* 8C. ROYAL BRAND BLUE CLOSING CTA BANNER                               */}
+        {/* 8C. ELECTRIC ROYAL-COBALT CLOSING CTA BANNER                          */}
         {/* ===================================================================== */}
         <ScrollReveal delay={0.08}>
           <section id="final-cta" className="px-4 sm:px-6 pt-6 pb-8">
-            <div className="max-w-6xl mx-auto royal-chapter-band rounded-[32px] px-6 py-16 sm:py-20 text-center text-white shadow-[0_28px_75px_-28px_rgba(11,46,90,0.38)]">
+            <div className="max-w-6xl mx-auto royal-chapter-band rounded-[32px] px-6 py-16 sm:py-20 text-center text-white shadow-[0_30px_80px_-24px_rgba(13,78,216,0.48)]">
               <div className="relative z-10 max-w-2xl mx-auto">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFB64D]">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFB84D]">
                   Your Next Step Starts Here
                 </p>
                 <h2
@@ -811,7 +917,7 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                 >
                   The future belongs to learners who own their learning.
                 </h2>
-                <p className="mt-4 text-sm sm:text-base text-blue-100 leading-relaxed">
+                <p className="mt-4 text-sm sm:text-base text-sky-100 leading-relaxed">
                   Start your 2-week free trial today—all 9 subjects across Grades 7–12 included, no
                   card required. Plans from R80/month.
                 </p>
@@ -819,14 +925,14 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                   <button
                     type="button"
                     onClick={onGetStarted}
-                    className="w-full sm:w-auto rounded-full bg-[#FF9100] hover:brightness-95 px-8 py-3.5 text-base font-bold text-white shadow-[0_14px_34px_-8px_rgba(255,145,0,0.5)] transition transform hover:-translate-y-0.5 cursor-pointer"
+                    className="w-full sm:w-auto rounded-full btn-luminous-orange px-8 py-3.5 text-base font-extrabold text-white transition transform hover:-translate-y-0.5 cursor-pointer"
                   >
-                    {isDirectAuthMode ? 'Create Account →' : 'Start your 2-week free trial →'}
+                    {isDirectAuthMode ? 'Create Account →' : '2-week free trial →'}
                   </button>
                   <button
                     type="button"
                     onClick={() => scrollToSection('pricing')}
-                    className="w-full sm:w-auto rounded-full border border-white/25 bg-white/10 hover:bg-white/20 px-7 py-3.5 text-base font-semibold text-white transition cursor-pointer"
+                    className="w-full sm:w-auto rounded-full border border-white/30 bg-white/12 hover:bg-white/22 px-7 py-3.5 text-base font-semibold text-white transition cursor-pointer"
                   >
                     Compare Passes (R80 · R150 · R500)
                   </button>
@@ -838,9 +944,9 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
       </main>
 
       {/* ===================================================================== */}
-      {/* 9. STREAMLINED FOOTER                                                 */}
+      {/* 9. STREAMLINED FOOTER (Original Logo Font Color Preserved)            */}
       {/* ===================================================================== */}
-      <footer className="mt-16 border-t border-slate-200 pt-12 pb-8 px-6">
+      <footer className="mt-16 border-t border-[#CFE2FF]/70 bg-gradient-to-b from-white to-[#F5F9FF] pt-12 pb-8 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-10">
             <div className="space-y-4">
@@ -851,12 +957,12 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
               />
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-200">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-bold border border-emerald-200">
                   <ShieldCheck className="w-3.5 h-3.5 mr-1 text-emerald-600" />
                   POPIA Compliant (Sec 35)
                 </span>
-                <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-blue-50 text-[#13519C] text-[11px] font-semibold border border-blue-200">
-                  <Check className="w-3.5 h-3.5 mr-1 text-[#FF9100]" />
+                <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#EEF5FF] text-[#155EEF] text-[11px] font-bold border border-[#CFE2FF]">
+                  <Check className="w-3.5 h-3.5 mr-1 text-[#FF8A00]" />
                   100% National Standard
                 </span>
               </div>
@@ -866,7 +972,7 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                   type="button"
                   data-testid="btn-footer-install-app"
                   onClick={() => setShowInstallModal(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13519C] hover:bg-blue-800 text-white text-xs font-bold transition shadow-xs cursor-pointer border border-[#13519C]/30"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-luminous-blue text-white text-xs font-bold transition cursor-pointer"
                 >
                   <span>📲 Install App on Mobile &amp; Desktop</span>
                 </button>
@@ -874,22 +980,22 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#061B3A] mb-3">
                 Institutional &amp; Legal
               </h4>
-              <ul className="space-y-2 text-xs text-slate-600">
+              <ul className="space-y-2 text-xs text-[#243B5A]">
                 <li>
                   <a
                     href="mailto:info@fundile.com"
-                    className="hover:text-[#13519C] transition flex items-center gap-1.5"
+                    className="hover:text-[#155EEF] transition flex items-center gap-1.5"
                   >
-                    <Mail className="w-3.5 h-3.5 text-slate-400" /> info@fundile.com
+                    <Mail className="w-3.5 h-3.5 text-[#476082]" /> info@fundile.com
                   </a>
                 </li>
                 <li>
                   <a
                     href="mailto:info@fundile.com?subject=School%20Pricing%20%26%20Institutional%20Inquiry"
-                    className="hover:text-[#13519C] transition flex items-center gap-1.5 font-semibold text-[#13519C]"
+                    className="hover:text-[#155EEF] transition flex items-center gap-1.5 font-bold text-[#155EEF]"
                   >
                     <Building2 className="w-3.5 h-3.5" /> Institutional Inquiries
                   </a>
@@ -904,16 +1010,16 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
                         window.location.href = '/privacy';
                       }
                     }}
-                    className="hover:text-[#13519C] transition flex items-center gap-1.5 cursor-pointer text-left"
+                    className="hover:text-[#155EEF] transition flex items-center gap-1.5 cursor-pointer text-left"
                   >
-                    <ShieldCheck className="w-3.5 h-3.5 text-slate-400" /> Privacy Policy (POPIA)
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#476082]" /> Privacy Policy (POPIA)
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    className="hover:text-[#13519C] transition cursor-pointer"
+                    className="hover:text-[#155EEF] transition cursor-pointer font-semibold"
                   >
                     Back to Top
                   </button>
@@ -922,12 +1028,12 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
             </div>
           </div>
 
-          <div className="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-xs">
+          <div className="border-t border-[#CFE2FF]/70 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#476082] text-xs">
             <div>
               © {new Date().getFullYear()} Fundile. All rights reserved. 100% Aligned with South
               African National Curriculum Standards.
             </div>
-            <div className="text-slate-400 text-[11px]">
+            <div className="text-[#647D9E] text-[11px]">
               Trusted preparation for public, private, and independent school examinations
               nationwide.
             </div>
@@ -949,7 +1055,7 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
           type="button"
           data-testid="btn-floating-install-app"
           onClick={() => setShowInstallModal(true)}
-          className="group relative flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4.5 sm:py-3 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-[0_10px_25px_-5px_rgba(5,150,105,0.45)] border border-emerald-300/40 backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+          className="group relative flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4.5 sm:py-3 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-[0_12px_28px_-5px_rgba(5,150,105,0.48)] border border-emerald-300/40 backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
           title="Install Free Fundile App on Phone, Tablet or Computer"
         >
           <span className="relative flex h-2 w-2">
@@ -966,7 +1072,6 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
         </button>
       </div>
 
-      {/* Direct Device Install Modal (PWA & WebAPK) */}
       <InstallAppModal isOpen={showInstallModal} onClose={() => setShowInstallModal(false)} />
     </div>
   );

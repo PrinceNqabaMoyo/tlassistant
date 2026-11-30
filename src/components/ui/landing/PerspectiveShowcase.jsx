@@ -64,24 +64,24 @@ export default function PerspectiveShowcase({
     <div data-testid="perspective-showcase" className="max-w-6xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto">
-        <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#13519C]">
+        <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#155EEF]">
           Built for Every Role in Education
         </p>
         <h2
           style={{ fontFamily: 'Afacad, sans-serif' }}
-          className="mt-3 text-4xl sm:text-5xl font-bold text-[#0B2E5A] tracking-tight leading-[1.08]"
+          className="mt-3 text-4xl sm:text-5xl font-bold text-[#061B3A] tracking-tight leading-[1.08]"
         >
           Built around the learner.
           <br />
           <span className="text-brand-gradient">Clear for everyone around them.</span>
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-slate-500">
+        <p className="mt-3 text-sm sm:text-base text-[#476082]">
           Select your role below to see the exact interface and workflow Fundile delivers to you.
         </p>
       </div>
 
       {/* 4-Role Segmented Switcher */}
-      <div className="mt-9 flex flex-wrap items-center justify-center gap-2">
+      <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
         {ROLE_TABS.map((tab) => {
           const isActive = currentRole === tab.id;
           return (
@@ -90,10 +90,10 @@ export default function PerspectiveShowcase({
               type="button"
               data-testid={`role-tab-${tab.id}`}
               onClick={() => handleSelectRole(tab.id)}
-              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
                 isActive
-                  ? 'bg-[#13519C] text-white shadow-sm'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:border-[#13519C]/40'
+                  ? 'btn-luminous-blue text-white'
+                  : 'bg-[#EEF5FF] text-[#061B3A] border border-[#CFE2FF] hover:border-[#155EEF]'
               }`}
             >
               {tab.label}
@@ -103,7 +103,7 @@ export default function PerspectiveShowcase({
       </div>
 
       {/* Role Panels Container */}
-      <div className="mt-8 rounded-[30px] border border-slate-200/90 bg-white shadow-[0_26px_75px_-34px_rgba(11,46,90,0.18)] p-6 sm:p-10">
+      <div className="mt-8 rounded-[30px] card-white-pop p-6 sm:p-10">
         {/* ROLE 1: STUDENTS */}
         {currentRole === 'learners' && (
           <div
@@ -111,26 +111,26 @@ export default function PerspectiveShowcase({
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
           >
             <div className="lg:col-span-5 space-y-4">
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#FFF6EB] text-[#FF9100]">
+              <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#FFF4E5] text-[#FF7A00] border border-[#FFD699]">
                 For High-School Learners · Grades 7–12
               </span>
               <h3
                 style={{ fontFamily: 'Afacad, sans-serif' }}
-                className="text-3xl sm:text-4xl font-bold text-[#0B2E5A] leading-tight"
+                className="text-3xl sm:text-4xl font-bold text-[#061B3A] leading-tight"
               >
                 Own your mastery path—never be surprised by an exam again.
               </h3>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#243B5A] leading-relaxed">
                 Start each topic with a quick diagnostic baseline, build confidence with guided
                 Socratic hints, and unlock timed exam papers once you cross 80% mastery.
               </p>
-              <ul className="space-y-2.5 text-sm text-slate-700 pt-2">
+              <ul className="space-y-2.5 text-sm text-[#243B5A] pt-2">
                 <li className="flex items-start gap-2.5">
-                  <span className="text-[#FF9100] font-bold">✓</span>
+                  <span className="text-[#FF7A00] font-extrabold">✓</span>
                   <span>Fresh, exam-standard question numbers generated every session</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="text-[#13519C] font-bold">✓</span>
+                  <span className="text-[#155EEF] font-extrabold">✓</span>
                   <span>
                     Fair step-by-step method marks{' '}
                     <strong className="font-mono text-xs">[M]</strong> &amp; consequential accuracy{' '}
@@ -138,74 +138,83 @@ export default function PerspectiveShowcase({
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="text-[#FF9100] font-bold">✓</span>
+                  <span className="text-[#FF7A00] font-extrabold">✓</span>
                   <span>Targeted 5-minute Focus Fixes isolate and repair exact weak spots</span>
                 </li>
               </ul>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-slate-200 bg-[#FAFBFD] p-5 space-y-4">
+              <div className="rounded-2xl card-ice-luminous p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#13519C]">
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#155EEF]">
                       My Personal LMS Desk · Synced Offline &amp; Online
                     </div>
                     <div
                       style={{ fontFamily: 'Afacad, sans-serif' }}
-                      className="text-xl font-bold text-[#0B2E5A]"
+                      className="text-xl font-bold text-[#061B3A]"
                     >
                       Phindile Mncube · Grade 10
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-2xs">
                     Exam Mode Unlocked
                   </span>
                 </div>
 
                 <div className="space-y-3">
-                  <div className="bg-white rounded-xl p-3 border border-slate-200/70">
+                  <div className="bg-white rounded-xl p-3.5 border border-[#D6E6FF] shadow-2xs">
                     <div className="flex justify-between text-xs font-bold mb-1.5">
-                      <span className="text-[#1E40AF]">Mathematics · Quadratic Equations</span>
-                      <span className="font-mono text-[#0B2E5A]">86% · Level 7</span>
+                      <span className="text-[#155EEF]">Mathematics · Quadratic Equations</span>
+                      <span className="font-mono text-[#061B3A]">86% · Level 7</span>
                     </div>
-                    <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-                      <div className="h-full rounded-full bg-[#2563EB]" style={{ width: '86%' }} />
+                    <div className="h-2 rounded-full bg-[#EEF5FF] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#155EEF] to-[#38BDF8]"
+                        style={{ width: '86%' }}
+                      />
                     </div>
                   </div>
 
-                  <div className="bg-white rounded-xl p-3 border border-slate-200/70">
+                  <div className="bg-white rounded-xl p-3.5 border border-[#D6E6FF] shadow-2xs">
                     <div className="flex justify-between text-xs font-bold mb-1.5">
-                      <span className="text-[#065F46]">Accounting · General Ledger &amp; VAT</span>
-                      <span className="font-mono text-[#0B2E5A]">84% · Level 7</span>
+                      <span className="text-emerald-700">Accounting · General Ledger &amp; VAT</span>
+                      <span className="font-mono text-[#061B3A]">84% · Level 7</span>
                     </div>
-                    <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-                      <div className="h-full rounded-full bg-[#047857]" style={{ width: '84%' }} />
+                    <div className="h-2 rounded-full bg-[#EEF5FF] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#059669] to-[#34D399]"
+                        style={{ width: '84%' }}
+                      />
                     </div>
                   </div>
 
-                  <div className="bg-white rounded-xl p-3 border border-slate-200/70">
+                  <div className="bg-white rounded-xl p-3.5 border border-[#D6E6FF] shadow-2xs">
                     <div className="flex justify-between text-xs font-bold mb-1.5">
-                      <span className="text-[#155E75]">Physical Sciences · Galvanic Cells</span>
-                      <span className="font-mono text-[#FF9100]">74% · +12% this week</span>
+                      <span className="text-[#0369A1]">Physical Sciences · Galvanic Cells</span>
+                      <span className="font-mono text-[#FF7A00]">74% · +12% this week</span>
                     </div>
-                    <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-                      <div className="h-full rounded-full bg-[#0E7490]" style={{ width: '74%' }} />
+                    <div className="h-2 rounded-full bg-[#EEF5FF] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8]"
+                        style={{ width: '74%' }}
+                      />
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#FFF6EB] border border-[#FF9100]/25 px-4 py-3 flex items-center justify-between gap-3">
+                <div className="rounded-xl bg-white border border-[#FFD699] px-4 py-3 flex items-center justify-between gap-3 shadow-2xs">
                   <div>
-                    <div className="text-xs font-bold text-[#0B2E5A]">5-Minute Focus Fix Queued</div>
-                    <div className="text-[11px] text-slate-600">
+                    <div className="text-xs font-bold text-[#061B3A]">5-Minute Focus Fix Queued</div>
+                    <div className="text-[11px] text-[#476082]">
                       3 targeted questions on Salt Bridge ion migration
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={onGetStarted}
-                    className="px-3.5 py-1.5 rounded-full bg-[#FF9100] hover:brightness-95 text-white text-xs font-bold shrink-0 cursor-pointer transition"
+                    className="px-4 py-1.5 rounded-full btn-luminous-orange text-white text-xs font-bold shrink-0 cursor-pointer transition"
                   >
                     Start Fix →
                   </button>
@@ -325,39 +334,39 @@ export default function PerspectiveShowcase({
               </div>
 
               <div className="sm:col-span-7">
-                <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] shadow-[0_20px_50px_-24px_rgba(11,46,90,0.2)] overflow-hidden">
-                  <div className="bg-white border-b border-slate-200/80 px-4 py-3 flex items-center justify-between">
+                <div className="rounded-2xl card-ice-luminous overflow-hidden">
+                  <div className="bg-white border-b border-[#CFE2FF] px-4 py-3 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="w-7 h-7 rounded-lg bg-[#F4F8FD] text-[#13519C] flex items-center justify-center text-xs font-bold">
+                      <span className="w-7 h-7 rounded-lg bg-[#EEF5FF] text-[#155EEF] flex items-center justify-center text-xs font-bold">
                         🔔
                       </span>
                       <div>
-                        <div className="text-xs font-bold text-[#0B2E5A]">Parent Academic Inbox</div>
-                        <div className="text-[10px] text-slate-500">
+                        <div className="text-xs font-bold text-[#061B3A]">Parent Academic Inbox</div>
+                        <div className="text-[10px] text-[#476082]">
                           In-App Guardian Cockpit · POPIA Protected
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold bg-[#FFF6EB] text-[#FF9100] border border-[#FF9100]/25 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold bg-[#FFF4E5] text-[#FF7A00] border border-[#FFD699] px-2.5 py-0.5 rounded-full">
                       2 New Pulses
                     </span>
                   </div>
                   <div className="p-4 space-y-3">
-                    <div className="rounded-xl bg-white border border-slate-200/90 p-4 shadow-2xs text-xs text-slate-700 space-y-2 leading-relaxed">
+                    <div className="rounded-xl bg-white border border-[#D6E6FF] p-4 shadow-2xs text-xs text-[#243B5A] space-y-2 leading-relaxed">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="font-bold text-[#0B2E5A]">
+                        <p className="font-bold text-[#061B3A]">
                           Weekly Academic Pulse · {childData.fullName} ({childData.gradeLabel})
                         </p>
-                        <span className="text-[10px] font-mono text-slate-400">Sun 18:00</span>
+                        <span className="text-[10px] font-mono text-[#476082]">Sun 18:00</span>
                       </div>
                       <p>
                         Completed <strong>{childData.questionsText}</strong> this week across{' '}
                         {childData.subjectsText}.
                       </p>
-                      <p className="text-amber-800 font-medium">{childData.gapCaught}</p>
-                      <p className="text-emerald-800 font-medium">{childData.gapRepaired}</p>
-                      <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-[11px] text-[#13519C] font-medium">
+                      <p className="text-[#FF7A00] font-semibold">{childData.gapCaught}</p>
+                      <p className="text-emerald-700 font-semibold">{childData.gapRepaired}</p>
+                      <div className="pt-2.5 border-t border-[#EEF5FF] flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[11px] text-[#155EEF] font-semibold">
                           {childData.teacherNotice}
                         </span>
                         <button
@@ -369,7 +378,7 @@ export default function PerspectiveShowcase({
                           className={`px-3 py-1.5 rounded-full text-white text-[11px] font-bold transition cursor-pointer ${
                             isChildAcked
                               ? 'bg-emerald-600'
-                              : 'bg-[#13519C] hover:bg-[#0B2E5A]'
+                              : 'btn-luminous-blue'
                           }`}
                         >
                           {isChildAcked

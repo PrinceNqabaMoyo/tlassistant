@@ -21,23 +21,24 @@ import {
   getDispatchedNoticesHistory,
 } from '../../services/parentPulseService';
 import { removeStudentFromClassRoster } from '../../services/schoolEnrollmentService';
+import { isDemoOrTestPersona } from '../../utils/isDemoOrTestPersona';
 
 /**
  * TeacherDashboard Component (Educator LMS Cockpit — Clean 3-Tab Architecture)
  * Visuals: Option 1 Light Palette (bg-slate-50 canvas, bg-white cards, #13519C, #FF9100, #10B981, Afacad headings)
  * 3 Primary Tabs:
- *   1. 📋 Rosters (Class cards, 6-char join codes, WhatsApp invites, learner mark book with real photos & POPIA initials)
- *   2. 📊 Analytics (Class Diagnostic Weakness Heatmap, systemic misconception drills, ATP Pacing, Grade distribution)
- *   3. 📝 Assessments & Activities (Author & Generate with diagram blanking & mark lock-in + Submissions review & release toggle)
+ *   1. Rosters (Class cards, 6-char join codes, learner mark book with real photos & POPIA initials)
+ *   2. Analytics (Class Diagnostic Weakness Heatmap, systemic misconception drills, ATP Pacing, Grade distribution)
+ *   3. Assessments & Activities (Author & Generate with diagram blanking & mark lock-in + Submissions review & release toggle)
  */
 export default function TeacherDashboard({
   currentUser = { name: 'Mr. N. Sithole', email: 'sithole@school.co.za' },
   onNavigate = () => {},
   db = null
 }) {
-  // 1. Dynamic class roster state with scoped seeding
+  // 1. Dynamic class roster state: real newly registered educators see a clean empty state (0 fictional classes)
   const [classes, setClasses] = useState(() => {
-    return getInitialTeacherClasses(currentUser);
+    return isDemoOrTestPersona(currentUser) ? getInitialTeacherClasses(currentUser) : [];
   });
 
   // Active Tab State: 'rosters' | 'analytics' | 'assessments'
@@ -462,10 +463,7 @@ export default function TeacherDashboard({
               <Users className="w-4 h-4" />
             </div>
           </div>
-          <div 
-            style={{ fontFamily: "'Afacad', sans-serif" }} 
-            className="text-3xl font-bold text-slate-900 mt-2 font-mono"
-          >
+          <div className="text-3xl font-bold text-slate-900 mt-2 font-mono tabular-nums">
             {totalLearners}
           </div>
           <p className="text-xs text-slate-500 mt-1">Across {classes.length} registered class rosters</p>
@@ -479,10 +477,7 @@ export default function TeacherDashboard({
               <ShieldCheck className="w-4 h-4" />
             </div>
           </div>
-          <div 
-            style={{ fontFamily: "'Afacad', sans-serif" }} 
-            className="text-3xl font-bold text-emerald-600 mt-2 font-mono"
-          >
+          <div className="text-3xl font-bold text-emerald-600 mt-2 font-mono tabular-nums">
             {overallMastery}%
           </div>
           <div className="w-full bg-slate-100 rounded-full h-1.5 mt-2 overflow-hidden">
@@ -502,10 +497,7 @@ export default function TeacherDashboard({
               <Clock className="w-4 h-4 text-[#FF9100]" />
             </div>
           </div>
-          <div 
-            style={{ fontFamily: "'Afacad', sans-serif" }} 
-            className="text-3xl font-bold text-amber-700 mt-2 font-mono"
-          >
+          <div className="text-3xl font-bold text-amber-700 mt-2 font-mono tabular-nums">
             {totalHomeworkDue} Submissions
           </div>
           <p className="text-xs text-slate-500 mt-1">Due Friday 23:59 • Auto-marked</p>
@@ -519,17 +511,14 @@ export default function TeacherDashboard({
               <AlertTriangle className="w-4 h-4" />
             </div>
           </div>
-          <div 
-            style={{ fontFamily: "'Afacad', sans-serif" }} 
-            className="text-3xl font-bold text-rose-600 mt-2 font-mono"
-          >
+          <div className="text-3xl font-bold text-rose-600 mt-2 font-mono tabular-nums">
             {activeMisconceptionsCount} Flagged
           </div>
           <p className="text-xs text-slate-500 mt-1">Ready for 1-click remedial drill</p>
         </div>
       </section>
 
-      {/* 3. PRIMARY 3-TAB NAVIGATION BAR (Item 4) */}
+      {/* 3. PRIMARY 3-TAB NAVIGATION BAR (100% Vector Iconography, Zero Emojis) */}
       <nav className="bg-white border border-slate-200/90 rounded-2xl p-1.5 shadow-xs flex items-center justify-start gap-1">
         <button
           onClick={() => setActiveTab('rosters')}
@@ -540,8 +529,8 @@ export default function TeacherDashboard({
           }`}
         >
           <BookOpen className="w-4 h-4" />
-          <span>📋 Rosters</span>
-          <span className={`px-2 py-0.2 rounded-full text-[10px] font-mono ${
+          <span>Rosters</span>
+          <span className={`px-2 py-0.2 rounded-full text-[10px] font-mono tabular-nums ${
             activeTab === 'rosters' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
           }`}>
             {classes.length}
@@ -557,7 +546,7 @@ export default function TeacherDashboard({
           }`}
         >
           <BarChart3 className="w-4 h-4" />
-          <span>📊 Analytics</span>
+          <span>Analytics</span>
         </button>
 
         <button
@@ -569,7 +558,7 @@ export default function TeacherDashboard({
           }`}
         >
           <FileText className="w-4 h-4" />
-          <span>📝 Assessments &amp; Activities</span>
+          <span>Assessments &amp; Activities</span>
         </button>
       </nav>
 

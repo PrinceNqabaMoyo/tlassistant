@@ -1342,10 +1342,10 @@ def print_table(results):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--plan', type=str, default='gp', choices=['gp', 'mathlit_audit', 'mathlit_remediation', 'universal_50'], help='Plan to verify')
+    ap.add_argument('--plan', type=str, default='gp', choices=['gp', 'mathlit_audit', 'mathlit_remediation', 'universal_50', 'workspace_fet_remediation', 'holistic_sota_upgrade', 'concept_dag_handoff'], help='Plan to verify')
     ap.add_argument('--list', action='store_true', help='List all plan items and exit 0')
     ap.add_argument('--batch', type=int, help='Run all items in specified batch')
-    ap.add_argument('--item', type=str, help='Run specific item (e.g. GP-0, AUD-0, REM-0, or U50-0)')
+    ap.add_argument('--item', type=str, help='Run specific item (e.g. GP-0, AUD-0, REM-0, U50-0, WFR-0, HPS-0, or CDG-0)')
     ap.add_argument('--all', action='store_true', help='Run all items')
     args = ap.parse_args()
 
@@ -1358,6 +1358,18 @@ def main():
     elif args.plan == 'universal_50':
         active_items = UNIVERSAL_50_ITEMS
         title = "Universal 50-Archetype & Diagram Master Plan Items"
+    elif args.plan == 'workspace_fet_remediation':
+        from verify_workspace_fet_plan import WFR_ITEMS
+        active_items = WFR_ITEMS
+        title = "Workspace UX, Mark Doctrine, SimuLearn & FET Accounting Overhaul Plan Items"
+    elif args.plan == 'holistic_sota_upgrade':
+        from verify_holistic_sota_plan import HPS_ITEMS
+        active_items = HPS_ITEMS
+        title = "Holistic Pedagogy, Progressive Depth, Live Process Simulations, SOTA UI & Security Plan Items"
+    elif args.plan == 'concept_dag_handoff':
+        from verify_concept_dag_plan import CDG_ITEMS
+        active_items = CDG_ITEMS
+        title = "Curriculum Concept-DAG v2.0, Grade-Handoff Entry Frontier & Closed-Loop Archetype Regression Plan Items"
     else:
         active_items = ITEMS
         title = "Grade 8 Remediation Plan Items"

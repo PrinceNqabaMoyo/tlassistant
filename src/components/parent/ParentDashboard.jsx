@@ -32,6 +32,7 @@ import {
 import { INITIAL_LEARNERS, KHUMALO_LESEDI_LEARNER } from './parentDemoLearners';
 import ParentPulseInbox from './ParentPulseInbox';
 import { AddChildModal, TaxInvoiceModal } from './ParentModals';
+import { isDemoOrTestPersona } from '../../utils/isDemoOrTestPersona';
 
 /**
  * ParentDashboard Component — Unified Daylight Executive Cockpit
@@ -51,8 +52,12 @@ export default function ParentDashboard({
   const effectiveParentEmail = currentUser?.email || 'guardian@fundile.co.za';
 
   const isKhumaloParent = Boolean(effectiveParentName && effectiveParentName.includes('Khumalo'));
+  const useDemoLearners = isDemoOrTestPersona(currentUser);
 
   const [learners, setLearners] = useState(() => {
+    if (!useDemoLearners) {
+      return {};
+    }
     if (isKhumaloParent) {
       return {
         lesedi: KHUMALO_LESEDI_LEARNER,
@@ -63,6 +68,7 @@ export default function ParentDashboard({
   });
 
   const [selectedLearnerId, setSelectedLearnerId] = useState(() => {
+    if (!useDemoLearners) return '';
     if (isKhumaloParent) return 'lesedi';
     return INITIAL_LEARNERS[initialLearnerId] ? initialLearnerId : 'phindile';
   });
@@ -118,11 +124,11 @@ export default function ParentDashboard({
   }, [parentId]);
 
   const activeLearner =
-    learners[selectedLearnerId] || learners.lesedi || learners.phindile || Object.values(learners)[0];
+    learners[selectedLearnerId] || learners.lesedi || learners.phindile || Object.values(learners)[0] || null;
 
   // In-App Parent Academic Inbox State (synchronously seeded on frame 0 so zero empty-inbox flash)
   const [inboxMessages, setInboxMessages] = useState(() =>
-    getLocalParentInboxMessages(parentId, activeLearner)
+    activeLearner ? getLocalParentInboxMessages(parentId, activeLearner) : []
   );
   const [activeSection, setActiveSection] = useState('overview'); // 'overview' | 'inbox' | 'billing'
   const [isAddChildModalOpen, setIsAddChildModalOpen] = useState(false);
@@ -153,6 +159,10 @@ export default function ParentDashboard({
   const [addChildError, setAddChildError] = useState('');
 
   const refreshInbox = useCallback(async () => {
+    if (!activeLearner) {
+      setInboxMessages([]);
+      return;
+    }
     setInboxMessages(getLocalParentInboxMessages(parentId, activeLearner));
     const items = await getParentInboxMessages(db, parentId, activeLearner);
     setInboxMessages(items);
@@ -456,6 +466,42 @@ export default function ParentDashboard({
 
       {/* ── MAIN COCKPIT BODY ── */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+        {!activeLearner ? (
+          <section
+            data-testid="parent-empty-onboarding-state"
+            className="bg-white border border-slate-200/90 rounded-2xl p-8 sm:p-12 shadow-xs text-center max-w-2xl mx-auto space-y-4"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 text-[#13519C] flex items-center justify-center mx-auto">
+              <UserPlus className="w-6 h-6" />
+            </div>
+            <div className="space-y-1.5">
+              <h2
+                style={{ fontFamily: "'Afacad', sans-serif" }}
+                className="text-2xl font-bold text-slate-900"
+              >
+                Welcome to Your Guardian Portal
+              </h2>
+              <p className="text-sm text-slate-500 max-w-md mx-auto">
+                No learners are linked to this account yet. Add a hosted learner profile for shared-device learning or enter your child&apos;s 6-digit linking code.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                data-testid="btn-empty-add-child"
+                onClick={() => {
+                  setAddChildMode('direct');
+                  setIsAddChildModalOpen(true);
+                }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#13519C] hover:bg-[#0f3e77] text-white text-xs font-semibold transition cursor-pointer shadow-xs"
+              >
+                <UserPlus className="w-4 h-4" />
+                <span>Add or Link Learner</span>
+              </button>
+            </div>
+          </section>
+        ) : (
+          <>
         {/* 1. HOUSEHOLD CHILD SWITCHER & 1-CLICK WORKSPACE LAUNCH */}
         <section className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -516,12 +562,12 @@ export default function ParentDashboard({
                   if (onLaunchLearnerWorkspace) {
                     onLaunchLearnerWorkspace(activeLearner);
                   } else {
-                    showToast(`🎒 Launching ${activeLearner.name}'s Personal LMS workspace...`);
+                    showToast(`Launching ${activeLearner.name}'s Personal LMS workspace...`);
                   }
                 }}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF9100] hover:brightness-95 text-white text-xs font-bold shadow-xs transition cursor-pointer active:scale-95"
               >
-                <span>🎒 Launch {activeLearner.name.split(' ')[0]}&apos;s Workspace</span>
+                <span>Launch {activeLearner.name.split(' ')[0]}&apos;s Workspace</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -818,6 +864,8 @@ export default function ParentDashboard({
             </div>
           </div>
         </section>
+          </>
+        )}
       </main>
 
       <AddChildModal

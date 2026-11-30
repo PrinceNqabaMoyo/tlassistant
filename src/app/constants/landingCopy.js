@@ -3,8 +3,8 @@
 // (zero examining-body acronyms) and POPIA Section 35 child-privacy standards.
 
 export const HERO_COPY = {
-  leadLine: 'Grade 7-12 personalized learning management system',
-  titlePrefix: 'for excellence in',
+  leadLine: 'Grade 7–12 personalized learning management system',
+  titlePrefix: 'Excellence in',
   typingSubjects: [
     'Mathematics',
     'Physical Sciences',
@@ -19,34 +19,39 @@ export const HERO_COPY = {
   ],
   tagline: 'Use Fundile, become a top student.',
   summary:
-    'Unlimited practice, personalised progression and weakness detection, step by step remediation.',
-  primaryCta: 'Start 2-week free trial',
-  secondaryCta: 'See how it works ↓',
-  pricingAnchorLabel: 'See pricing (from R80/mo) ↓',
-  trialNote: 'No card required',
+    'Personalised learning. Unlimited practice. Step-by-step progression and weakness remediation.',
+  primaryCta: '2-week free trial',
+  secondaryCta: 'How it works ↓',
+  pricingPillCta: 'Pricing',
+  pricingAnchorLabel: 'Plans from R80/month',
+  trialNote: 'No card required.',
   alignmentBadge: '100% Aligned with South African National Curriculum Standards',
 };
 
 export const PROOF_STRIP_METRICS = [
   {
+    key: 'subjects',
     value: '9 Core Subjects',
     caption: 'Grades 7–12 National Syllabus',
-    accentClass: 'text-[#13519C]',
+    accentClass: 'text-[#061B3A]',
   },
   {
+    key: 'topics',
     value: '476+ Topics',
     caption: 'Fresh exam variants every session',
-    accentClass: 'text-[#0B2E5A]',
+    accentClass: 'text-[#061B3A]',
   },
   {
+    key: 'verified',
     value: '100% Verified',
     caption: 'Deterministic marking · Zero AI guessing',
-    accentClass: 'text-[#FF9100]',
+    accentClass: 'text-[#FF7A00]',
   },
   {
+    key: 'data',
     value: '< 2 MB / Week',
     caption: 'Ultra-lean data · Phone & laptop ready',
-    accentClass: 'text-[#13519C]',
+    accentClass: 'text-[#061B3A]',
   },
 ];
 

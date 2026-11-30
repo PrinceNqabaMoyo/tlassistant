@@ -2,7 +2,75 @@ from typing import Dict, Any, List, Optional
 
 from app.services.student_model import StudentModel
 from app.services.generator_registry import generate_variant
-from app.services.prerequisite_tree import get_prerequisite, get_intra_topic_foundation
+from app.services.prerequisite_tree import (
+    get_prerequisite,
+    get_intra_topic_foundation,
+    resolve_archetype_regression,
+)
+
+
+def decide_next_step(
+    student_model: Any = None,
+    *,
+    subject: str,
+    topic: str,
+    subskill: str = "",
+    current_stage: str = "practice",
+    grade: str = "10",
+    score: float = 0.0,
+    max_score: float = 1.0,
+    consecutive_errors: int = 0,
+    misconception_tags: Optional[List[str]] = None,
+    missed_criteria: Optional[List[str]] = None,
+) -> Dict[str, Any]:
+    """Deterministic Concept-DAG v2.0 progression & archetype-brick regression selector."""
+    mastery = (float(score) / float(max_score)) if float(max_score or 0) > 0 else 0.0
+    if mastery >= 0.50 and consecutive_errors <= 0:
+        return evaluate_standard_progression(current_stage, score, max_score)
+
+    err_count = max(1, int(consecutive_errors or 1))
+    brick = resolve_archetype_regression(
+        subject=subject,
+        grade=grade,
+        topic=topic,
+        failing_subskill=subskill,
+        consecutive_errors=err_count,
+        misconception_tags=misconception_tags,
+        missed_criteria=missed_criteria,
+    )
+    if not brick:
+        return evaluate_standard_progression(current_stage, score, max_score)
+
+    action = (
+        "regress_intra_topic_foundation"
+        if brick.get("brick_role") == "same_grade_component" and err_count <= 1
+        else "regress_prerequisite"
+    )
+    return_frame = {
+        "returnSubject": subject,
+        "returnGrade": str(grade),
+        "returnTopic": topic,
+        "returnSubskill": subskill,
+        "returnStage": current_stage or "practice",
+    }
+    return {
+        "action": action,
+        "next_mode": "scaffold" if action == "regress_prerequisite" else "practice",
+        "mastery": round(mastery, 3),
+        "streak": err_count,
+        "target_subject": brick.get("target_subject") or subject,
+        "target_grade": brick.get("target_grade") or str(grade),
+        "target_topic": brick.get("target_topic") or topic,
+        "target_subskill": brick.get("target_subskill") or "",
+        "expected_grade": brick.get("expected_grade") or str(grade),
+        "concept_label": brick.get("concept_label") or topic,
+        "brick_role": brick.get("brick_role") or "prior_grade_prerequisite",
+        "gap_title": brick.get("gap_title") or brick.get("concept_label") or topic,
+        "explanation": brick.get("explanation") or "",
+        "math_tool_bridge": brick.get("math_tool_bridge"),
+        "prerequisite": brick,
+        "return_frame": return_frame,
+    }
 
 
 # Standard package thresholds

@@ -1,6 +1,6 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import * as THREE from 'three';
-import { ExternalLink, Dna, Sparkles, BookOpen } from 'lucide-react';
+import { ExternalLink, Dna, Sparkles, BookOpen, Play, Pause, ChevronRight } from 'lucide-react';
 import AtlasCanvas3D from '../shared/atlas3d/AtlasCanvas3D';
 import CalculationPopoverCard from '../shared/atlas3d/CalculationPopoverCard';
 import { createSphereAtom3D, createBondCylinder3D, createHelixCoil3D } from '../shared/atlas3d/atlasPartsKit';
@@ -112,9 +112,28 @@ const MOLECULES = [
   },
 ];
 
+const CODON_STEPS = [
+  { idx: 0, dna: 'TAC', mrna: 'AUG', trna: 'UAC', aa: 'Met (Start)', bondNote: 'Initiator tRNA binds AUG start codon at Ribosome P-site' },
+  { idx: 1, dna: 'GGA', mrna: 'CCU', trna: 'GGA', aa: 'Pro', bondNote: 'Peptide bond #1 forms between Met and Pro; ribosome translocates 1 triplet' },
+  { idx: 2, dna: 'CTT', mrna: 'GAA', trna: 'CUU', aa: 'Glu', bondNote: 'Peptide bond #2 elongates polypeptide (Met — Pro — Glu)' },
+  { idx: 3, dna: 'TCG', mrna: 'AGC', trna: 'UCG', aa: 'Ser', bondNote: 'Peptide bond #3 adds Serine; complementary H-bonds verify codon fidelity' },
+  { idx: 4, dna: 'ACT', mrna: 'UGA', trna: 'Release Factor', aa: 'STOP', bondNote: 'Stop codon UGA releases completed polypeptide chain from ribosome' },
+];
+
 export default function BiomolecularStructureAid() {
   const [selectedMolId, setSelectedMolId] = useState('dna');
+  const [labMode, setLabMode] = useState('structures');
+  const [codonStep, setCodonStep] = useState(0);
+  const [playingRibosome, setPlayingRibosome] = useState(false);
   const mol = MOLECULES.find((m) => m.id === selectedMolId) || MOLECULES[0];
+
+  useEffect(() => {
+    if (!playingRibosome) return undefined;
+    const t = setTimeout(() => {
+      setCodonStep((prev) => (prev + 1) % CODON_STEPS.length);
+    }, 1250);
+    return () => clearTimeout(t);
+  }, [playingRibosome, codonStep]);
 
   const calculationsMap = useMemo(() => {
     return { [mol.calc.id]: mol.calc };
@@ -195,25 +214,149 @@ export default function BiomolecularStructureAid() {
     return { interactiveObjects: [root] };
   }, [mol]);
 
+  const activeCodon = CODON_STEPS[codonStep] || CODON_STEPS[0];
+
   return (
     <div data-testid="biomolecular-structure-aid" className="space-y-4 text-slate-800">
-      {/* Molecule Selection Pills */}
-      <div className="flex flex-wrap gap-1.5 p-2 bg-slate-50 rounded-xl border border-slate-200">
-        {MOLECULES.map((item) => (
-          <button
-            key={item.id}
-            data-testid={`btn-select-mol-${item.id}`}
-            onClick={() => setSelectedMolId(item.id)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              selectedMolId === item.id
-                ? 'bg-[#13519C] text-white shadow-sm'
-                : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
-            }`}
-          >
-            {item.name}
-          </button>
-        ))}
+      {/* Top Mode Switcher: 3D Macromolecules vs Live Transcription & Ribosome Translation */}
+      <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs font-bold">
+        <button
+          type="button"
+          data-testid="btn-mode-3d-structures"
+          onClick={() => {
+            setPlayingRibosome(false);
+            setLabMode('structures');
+          }}
+          className={`flex-1 py-1.5 px-3 rounded-lg transition cursor-pointer ${
+            labMode === 'structures' ? 'bg-white text-[#13519C] shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          3D Macromolecule Atlas
+        </button>
+        <button
+          type="button"
+          data-testid="btn-mode-transcription-translation"
+          onClick={() => setLabMode('translation')}
+          className={`flex-1 py-1.5 px-3 rounded-lg transition cursor-pointer ${
+            labMode === 'translation' ? 'bg-[#13519C] text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          Live Transcription &amp; Ribosome Lab
+        </button>
       </div>
+
+      {labMode === 'translation' ? (
+        <div data-testid="ribosome-translation-lab" className="p-3.5 bg-white border border-slate-200 rounded-xl space-y-3 shadow-2xs">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h4 className="text-sm font-bold text-slate-900">Central Dogma: DNA → mRNA → Ribosome Polypeptide</h4>
+              <p className="text-[11px] text-slate-500">Step codon-by-codon from nuclear transcription to cytoplasmic translation</p>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                data-testid="btn-play-translation"
+                onClick={() => setPlayingRibosome((p) => !p)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#13519C] text-white text-[11px] font-bold cursor-pointer"
+              >
+                {playingRibosome ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 fill-white" />}
+                <span>{playingRibosome ? 'Pause' : 'Play'}</span>
+              </button>
+              <button
+                type="button"
+                data-testid="btn-step-codon"
+                onClick={() => {
+                  setPlayingRibosome(false);
+                  setCodonStep((prev) => (prev + 1) % CODON_STEPS.length);
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-[11px] font-bold cursor-pointer"
+              >
+                <span>Next Codon</span>
+                <ChevronRight className="w-3 h-3" />
+              </button>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 540 230" className="w-full h-auto rounded-lg bg-[#FAF8F3] border border-slate-200">
+            {/* Nucleus Transcription Track */}
+            <rect x="14" y="12" width="512" height="58" rx="8" fill="#EEF2FF" stroke="#C7D2FE" />
+            <text x="26" y="29" fontSize="10" fontWeight="800" fill="#3730A3">1. NUCLEUS — DNA 3′→5′ TEMPLATE TRANSCRIBED BY RNA POLYMERASE</text>
+            {CODON_STEPS.map((st, idx) => {
+              const cx = 68 + idx * 96;
+              const active = idx === codonStep;
+              return (
+                <g key={st.dna}>
+                  <rect x={cx - 32} y="36" width="64" height="26" rx="5" fill={active ? '#13519C' : '#FFFFFF'} stroke="#93C5FD" />
+                  <text x={cx} y="53" textAnchor="middle" fontFamily="monospace" fontSize="12" fontWeight="800" fill={active ? '#FFFFFF' : '#1E293B'}>
+                    {st.dna}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Cytoplasm mRNA + Sliding Ribosome */}
+            <rect x="14" y="80" width="512" height="84" rx="8" fill="#F0FDF4" stroke="#BBF7D0" />
+            <text x="26" y="96" fontSize="10" fontWeight="800" fill="#166534">2. CYTOPLASM — mRNA 5′→3′ CODONS &amp; DOCKING tRNA ANTICODON</text>
+            {/* Sliding Ribosome Dome */}
+            <ellipse
+              cx={68 + codonStep * 96}
+              cy="128"
+              rx="46"
+              ry="30"
+              fill="#FDE68A"
+              fillOpacity="0.65"
+              stroke="#D97706"
+              strokeWidth="2"
+            />
+            {CODON_STEPS.map((st, idx) => {
+              const cx = 68 + idx * 96;
+              const active = idx === codonStep;
+              return (
+                <g key={st.mrna}>
+                  <rect x={cx - 32} y="103" width="64" height="24" rx="5" fill={active ? '#059669' : '#FFFFFF'} stroke="#86EFAC" />
+                  <text x={cx} y="119" textAnchor="middle" fontFamily="monospace" fontSize="12" fontWeight="800" fill={active ? '#FFFFFF' : '#065F46'}>
+                    {st.mrna}
+                  </text>
+                  {active && (
+                    <text x={cx} y="149" textAnchor="middle" fontFamily="monospace" fontSize="10.5" fontWeight="800" fill="#92400E">
+                      tRNA: {st.trna}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+
+            {/* Growing Polypeptide Chain */}
+            <rect x="14" y="174" width="512" height="44" rx="8" fill="#FFFBEB" stroke="#FDE68A" />
+            <text x="26" y="191" fontSize="10" fontWeight="800" fill="#92400E">3. GROWING POLYPEPTIDE CHAIN (PEPTIDE BONDS):</text>
+            <text x="26" y="209" fontFamily="monospace" fontSize="12" fontWeight="800" fill="#0F172A" data-testid="polypeptide-chain-readout">
+              {CODON_STEPS.slice(0, codonStep + 1).map((s) => s.aa).join(' — ')}
+            </text>
+          </svg>
+
+          <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 font-medium">
+            <strong>Codon {codonStep + 1} of {CODON_STEPS.length} ({activeCodon.dna} → {activeCodon.mrna}):</strong> {activeCodon.bondNote}
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Molecule Selection Pills */}
+          <div className="flex flex-wrap gap-1.5 p-2 bg-slate-50 rounded-xl border border-slate-200">
+            {MOLECULES.map((item) => (
+              <button
+                key={item.id}
+                data-testid={`btn-select-mol-${item.id}`}
+                onClick={() => setSelectedMolId(item.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  selectedMolId === item.id
+                    ? 'bg-[#13519C] text-white shadow-sm'
+                    : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+                }`}
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
 
       {/* Molecule Hero Card & 3D Paper & Ink Representation */}
       <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-3">
@@ -292,6 +435,8 @@ export default function BiomolecularStructureAid() {
           <p className="mt-0.5 text-emerald-800">{mol.curriculumRelevance}</p>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 }

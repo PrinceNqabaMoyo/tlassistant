@@ -1,4 +1,9 @@
 @import "tailwindcss"; /* <--- ONLY THIS LINE FOR TAILWIND CSS V4 */
+@source not "../caps-ai-backend";
+@source not "../curriculum_source_files";
+@source not "../scripts";
+@source not "../e2e";
+@source not "../public";
 
 @theme {
   --color-brand-blue: #13519C;

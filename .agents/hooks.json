@@ -1,0 +1,24 @@
+{
+  "anti-shortcut-gatekeeper": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python hooks/anti_shortcut_hook.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python hooks/anti_shortcut_hook.py",
+        "timeout": 15
+      }
+    ]
+  }
+}

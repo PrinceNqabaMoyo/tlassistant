@@ -462,5 +462,54 @@ export function extractMemorandumContent(question) {
         sections.push('**Marking Guidelines:**\n' + question.guidelines.join('\n'));
     }
 
+    // Reconstruct a 4-layer Ledger / Tabular Memorandum if no rich worked_solution was provided
+    const journalObj = (question.journal && typeof question.journal === 'object' && question.journal) || null;
+    const tableSchemaObj = (question.table_schema && typeof question.table_schema === 'object' && question.table_schema) || null;
+    const ledgerHeaders = question.headers || journalObj?.headers || tableSchemaObj?.headers || [];
+    const ledgerRows = question.rows || journalObj?.rows || tableSchemaObj?.rows || [];
+    const ledgerMap = question.correct_map || journalObj?.correct_map || {};
+    const joinedCheck = sections.join('\n');
+
+    if (Array.isArray(ledgerRows) && ledgerRows.length > 0 && !joinedCheck.includes('| ---')) {
+        const colCount = Math.max(
+            Array.isArray(ledgerHeaders) ? ledgerHeaders.length : 0,
+            ...ledgerRows.map((r) => (Array.isArray(r) ? r.length : 0))
+        );
+        if (colCount > 0) {
+            const hdrs = Array.from({ length: colCount }, (_, i) =>
+                String(ledgerHeaders[i] ?? `Col ${i + 1}`).replace(/\|/g, '/').trim()
+            );
+            const mdLines = [
+                `| ${hdrs.join(' | ')} |`,
+                `| ${hdrs.map(() => '---').join(' | ')} |`,
+            ];
+            ledgerRows.forEach((row, rIdx) => {
+                if (!Array.isArray(row)) return;
+                const cells = Array.from({ length: colCount }, (_, cIdx) => {
+                    const cell = row[cIdx];
+                    if (cell && typeof cell === 'object') {
+                        const cid = cell.cell_id || cell.coordinate || `r${rIdx}_c${cIdx}`;
+                        const exp = ledgerMap[cid] ?? ledgerMap[`r${rIdx}_c${cIdx}`] ?? cell.expected ?? cell.value ?? '';
+                        const isReq = Boolean(cell.editable || cell.type === 'required' || ledgerMap[cid] !== undefined);
+                        const clean = String(exp).replace(/\|/g, '/').trim();
+                        return isReq && clean ? `**${clean}** ✓` : clean;
+                    }
+                    return String(cell ?? '').replace(/\|/g, '/').trim();
+                });
+                mdLines.push(`| ${cells.join(' | ')} |`);
+            });
+
+            const ruleHint = [question.hints?.tier_1 || question.hints?.tier1, question.hints?.tier_2 || question.hints?.tier2]
+                .filter(Boolean)
+                .join(' ');
+            const calcStep = question.hints?.tier_3 || question.hints?.tier3 || '';
+            const ledgerMemoParts = [];
+            if (ruleHint) ledgerMemoParts.push(`**Accounting Principle & Double-Entry Rule:**\n${ruleHint}`);
+            if (calcStep) ledgerMemoParts.push(`**Step-by-Step Calculation:**\n${calcStep}`);
+            ledgerMemoParts.push(`**Completed Official Marking Table:**\n\n${mdLines.join('\n')}`);
+            sections.push(ledgerMemoParts.join('\n\n'));
+        }
+    }
+
     return sections.length > 0 ? sections.join('\n\n---\n\n') : 'Complete standard marking steps.';
 }

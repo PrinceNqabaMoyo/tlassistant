@@ -269,6 +269,22 @@ export const VISUAL_AIDS = {
       'responding to the environment', 'receptor', 'vision',
     ],
   },
+  aid_plant_transport_transpiration: {
+    id: 'aid_plant_transport_transpiration',
+    title: 'Xylem Transpiration Pull, Phloem Translocation & Stomata Lab',
+    shortTitle: 'Plant Transport & Xylem',
+    category: 'Life & Natural Sciences',
+    description: 'Live upward H₂O cohesion-tension stream in lignified xylem, bidirectional sucrose translocation in phloem, and K⁺ guard-cell stomatal aperture sliders.',
+    icon: Wind,
+    testId: 'plant-transport-aid',
+    component: React.lazy(() => import('./PlantTransportTranspirationAid')),
+    matchKeywords: [
+      'support and transport systems in plants', 'transport in plants', 'transpiration',
+      'xylem', 'phloem', 'stomata', 'guard cell', 'potometer', 'plant organs',
+      'leaf', 'dicot', 'translocation', 'root hair', 'water potential',
+      'plant and animal tissues', 'biodiversity of plants', 'plant responses', 'photosynthesis',
+    ],
+  },
   aid_physiology_exchange: {
     id: 'aid_physiology_exchange',
     title: '3D Breathing, Nephron Osmoregulation & Carrying Capacity',
@@ -282,9 +298,9 @@ export const VISUAL_AIDS = {
       'gaseous exchange', 'breathing', 'ventilation', 'diaphragm', 'alveol',
       'excretion', 'kidney', 'nephron', 'loop of henle', 'osmoregulation',
       'adh', 'homeostasis', 'population ecology', 'carrying capacity', 'logistic',
-      'photosynthesis', 'cellular respiration', 'respiration', 'human impact',
-      'environment', 'biodiversity', 'ecology', 'ecosystem', 'biosphere',
-      'support systems', 'plant', 'animal', 'microorganism', 'classification',
+      'cellular respiration', 'respiration', 'human impact',
+      'environment', 'biodiversity and classification', 'ecology', 'ecosystem', 'biosphere',
+      'support systems in animals', 'biodiversity of animals', 'microorganism',
     ],
   },
   aid_genetics_meiosis: {
@@ -586,12 +602,51 @@ export function getAvailableVisualAids(subject = '', topic = '', modality = '', 
     }
   }
 
-  // 2. Keyword Topic Grounding
+  // 2. Subject-Isolated Keyword Topic Grounding (Zero Cross-Subject Bleed)
+  const isAidAllowedForSubject = (aid) => {
+    const cat = String(aid.category || '').toLowerCase();
+    if (!normSubject) return true;
+    const isCommerce =
+      normSubject.includes('accounting') ||
+      normSubject.includes('economic') ||
+      normSubject.includes('ems') ||
+      normSubject.includes('business');
+    if (isCommerce) {
+      return cat.includes('commerce') || cat.includes('accounting');
+    }
+    if (normSubject.includes('mathematical_literacy') || normSubject.includes('math_lit')) {
+      return cat.includes('mathematical literacy');
+    }
+    if (normSubject.includes('life_sciences') || normSubject.includes('life sciences')) {
+      return cat.includes('life') || aid.id === 'aid_periodic_table';
+    }
+    if (normSubject.includes('physical_sciences') || normSubject.includes('physical sciences')) {
+      return cat.includes('physical') || cat.includes('chemistry') || aid.id === 'aid_unit_circle_trig';
+    }
+    if (normSubject.includes('natural_sciences') || normSubject.includes('natural sciences')) {
+      return cat.includes('natural') || cat.includes('chemistry') || cat.includes('planet') || cat.includes('life') || cat.includes('physical');
+    }
+    if (normSubject.includes('mathematics') || normSubject.includes('technical_mathematics')) {
+      return cat.includes('mathematics') && !cat.includes('mathematical literacy');
+    }
+    return true;
+  };
+
+  const keywordMatchesCleanly = (text, kw) => {
+    if (!text || !kw) return false;
+    if (kw.length <= 4) {
+      const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
+    }
+    return text.includes(kw);
+  };
+
   Object.values(VISUAL_AIDS).forEach((aid) => {
     if (results.some((r) => r.id === aid.id)) return;
+    if (!isAidAllowedForSubject(aid)) return;
 
     const matchesKeyword = aid.matchKeywords.some((kw) =>
-      normTopic.includes(kw) || normModality.includes(kw)
+      keywordMatchesCleanly(normTopic, kw) || keywordMatchesCleanly(normModality, kw)
     );
 
     if (matchesKeyword) {
@@ -599,57 +654,25 @@ export function getAvailableVisualAids(subject = '', topic = '', modality = '', 
     }
   });
 
-  // 3. Subject-Level Contextual Fallbacks (Ensure rich 3D sidecars are always accessible)
-  if (normSubject.includes('mathematical_literacy')) {
-    [
-      VISUAL_AIDS.aid_mathlit_maps_and_plans,
-      VISUAL_AIDS.aid_mathlit_tariffs_and_taxation,
-      VISUAL_AIDS.aid_mathlit_measurement_and_packaging,
-    ].forEach((aid) => {
-      if (aid && !results.some((r) => r.id === aid.id)) results.push(aid);
-    });
-  } else if (normSubject.includes('physical_sciences') || normSubject.includes('natural_sciences')) {
-    [
-      VISUAL_AIDS.aid_circuit_potential_atlas,
-      VISUAL_AIDS.aid_newton_mechanics_atlas,
-      VISUAL_AIDS.aid_atomic_bonding_lattice,
-      VISUAL_AIDS.aid_kinetic_matter_states,
-      VISUAL_AIDS.aid_periodic_table,
-    ].forEach((aid) => {
-      if (!results.some((r) => r.id === aid.id)) results.push(aid);
-    });
-  } else if (normSubject.includes('mathematics') || normSubject.includes('technical_mathematics')) {
-    [
-      VISUAL_AIDS.aid_polynomial_functions_atlas,
-      VISUAL_AIDS.aid_number_patterns_growth,
-      VISUAL_AIDS.aid_geometric_nets_3d,
-      VISUAL_AIDS.aid_trig_3d_elevation,
-      VISUAL_AIDS.aid_calculus_first_principles,
-      VISUAL_AIDS.aid_euclidean_circle_theorem,
-      VISUAL_AIDS.aid_unit_circle_trig,
-    ].forEach((aid) => {
-      if (!results.some((r) => r.id === aid.id)) results.push(aid);
-    });
-  } else if (normSubject.includes('life_sciences')) {
-    [
-      VISUAL_AIDS.aid_digestive_peristalsis,
-      VISUAL_AIDS.aid_human_eye_accommodation,
-      VISUAL_AIDS.aid_physiology_exchange,
-      VISUAL_AIDS.aid_genetics_meiosis,
-      VISUAL_AIDS.aid_biomolecular_structure,
-      VISUAL_AIDS.aid_cardiovascular_atlas,
-    ].forEach((aid) => {
-      if (!results.some((r) => r.id === aid.id)) results.push(aid);
-    });
-  } else if (
-    normSubject.includes('accounting') ||
-    normSubject.includes('economic') ||
-    normSubject.includes('ems') ||
-    normSubject.includes('business')
-  ) {
-    [VISUAL_AIDS.aid_commerce_and_accounting].forEach((aid) => {
-      if (aid && !results.some((r) => r.id === aid.id)) results.push(aid);
-    });
+  // 3. Subject-Level Contextual Fallbacks ONLY when no topic-specific aid matched (`results.length === 0`).
+  // Never append unrelated organ systems or off-topic models (e.g. never attach Heart Atlas to a Plant Leaf question).
+  if (results.length === 0) {
+    if (normSubject.includes('mathematical_literacy')) {
+      results.push(VISUAL_AIDS.aid_mathlit_maps_and_plans);
+    } else if (normSubject.includes('physical_sciences') || normSubject.includes('natural_sciences')) {
+      results.push(VISUAL_AIDS.aid_periodic_table);
+    } else if (normSubject.includes('mathematics') || normSubject.includes('technical_mathematics')) {
+      results.push(VISUAL_AIDS.aid_polynomial_functions_atlas);
+    } else if (normSubject.includes('life_sciences')) {
+      results.push(VISUAL_AIDS.aid_biomolecular_structure);
+    } else if (
+      normSubject.includes('accounting') ||
+      normSubject.includes('economic') ||
+      normSubject.includes('ems') ||
+      normSubject.includes('business')
+    ) {
+      results.push(VISUAL_AIDS.aid_commerce_and_accounting);
+    }
   }
 
   return results;

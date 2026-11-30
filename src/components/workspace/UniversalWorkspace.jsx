@@ -20,7 +20,12 @@ import {
     ChevronUp,
     Activity,
     RotateCcw,
-    Play
+    Play,
+    Flag,
+    PanelTopOpen,
+    PanelTopClose,
+    Compass,
+    FileSpreadsheet
 } from 'lucide-react';
 import MathText from './shared/mathx/MathText';
 import DiagramRenderer from './shared/mathx/DiagramRenderer';
@@ -29,6 +34,7 @@ import {
     formatHumanSubskill
 } from './shared/PromptMarkdownRenderer';
 import WorkspaceVerdictAndMemo from './shared/WorkspaceVerdictAndMemo';
+import ReportQuestionIssueModal from './shared/ReportQuestionIssueModal';
 import { getBankedDiagramComponent } from './modalities/diagram_bank';
 import MathModalityRenderer from './modalities/MathModalityRenderer';
 import LedgerModalityRenderer from './modalities/LedgerModalityRenderer';
@@ -42,6 +48,7 @@ import FbdModalityRenderer from './modalities/FbdModalityRenderer';
 import OpticsRayModalityRenderer from './modalities/OpticsRayModalityRenderer';
 import MasteryDial from '../student/MasteryDial';
 import TopicScopeModal from '../curriculum/TopicScopeModal';
+import RegressionClimbBanner from './RegressionClimbBanner';
 import studentStore from '../../services/studentStore';
 
 import CognitiveSidecarDrawer from './visual_aids/CognitiveSidecarDrawer';
@@ -74,8 +81,13 @@ export default function UniversalWorkspace({
     onCompare,
     onNext,
     onStartMicroDrill,
+    onStartMathBridgeDrill,
+    onPopRegressionReturn,
+    onDismissClimbUpNotice,
     onSelectTopic,
     prerequisiteBanner,
+    regressionStack = [],
+    climbUpNotice = null,
     generationError,
     result,
     isEmbedded = false,
@@ -85,6 +97,8 @@ export default function UniversalWorkspace({
     onProgressionModeChange,
     forceShowMemo = false,
     studentFirstName = '',
+    isGlobalChromePeekOpen = false,
+    onToggleGlobalChromePeek = null,
 }) {
     const subjectTitle = typeof subject === 'string' ? subject : subject?.name || 'Subject';
     const normalizedSubId = String(subjectTitle).toLowerCase().replace(/\s+/g, '_');
@@ -156,6 +170,7 @@ export default function UniversalWorkspace({
     const [unassistedPracticeWins, setUnassistedPracticeWins] = useState(0);
     const [lastSubmittedAnswer, setLastSubmittedAnswer] = useState(null);
     const [sessionQuestionCount, setSessionQuestionCount] = useState(1);
+    const [showIssueModal, setShowIssueModal] = useState(false);
 
     const resolvedFirstName = (() => {
         if (studentFirstName && studentFirstName.trim()) return studentFirstName.trim();
@@ -434,17 +449,17 @@ export default function UniversalWorkspace({
 
     const hints = {
         tier_1: sanitizeHint(
-            (typeof rawHints === 'object' && rawHints?.tier_1) || rawHints?.[0],
+            (typeof rawHints === 'object' && (rawHints?.tier_1 || rawHints?.tier1)) || rawHints?.[0],
             1,
             defaultHints.tier_1
         ),
         tier_2: sanitizeHint(
-            (typeof rawHints === 'object' && rawHints?.tier_2) || rawHints?.[1],
+            (typeof rawHints === 'object' && (rawHints?.tier_2 || rawHints?.tier2)) || rawHints?.[1],
             2,
             defaultHints.tier_2
         ),
         tier_3: sanitizeHint(
-            (typeof rawHints === 'object' && rawHints?.tier_3) || rawHints?.[2],
+            (typeof rawHints === 'object' && (rawHints?.tier_3 || rawHints?.tier3)) || rawHints?.[2],
             3,
             defaultHints.tier_3
         )
@@ -537,12 +552,13 @@ export default function UniversalWorkspace({
         else if (availableAids.length > 0 && (!activeSidecarAidId || !availableAids.some(a => a.id === activeSidecarAidId))) {
             setActiveSidecarAidId(availableAids[0].id);
         }
-    }, [modality, question?.id, availableAids]);
+    }, [modality, topic, question?.id, availableAids]);
 
     const effectivePrerequisiteBanner = prerequisiteBanner || (
-        subData.prerequisiteGapDetected
+        subData.prerequisiteGapDetected && (!Array.isArray(regressionStack) || regressionStack.length === 0)
             ? {
                 target_grade: Math.max(7, (Number(grade) || 10) - 1),
+                expected_grade: Math.max(7, (Number(grade) || 10) - 1),
                 target_topic: topic || 'Foundational Micro-Drill',
                 explanation: `Repeated difficulty detected in ${topic || 'current topic'}. A 5-minute foundational micro-drill is recommended to rebuild the prerequisite schema.`
             }
@@ -614,7 +630,7 @@ export default function UniversalWorkspace({
                             ? 'bg-slate-800 text-slate-200 border border-slate-700'
                             : 'bg-blue-50 text-[#13519C] border border-blue-200/70'
                     }`}>
-                        Grade {grade || 10} · {subjectTitle}
+                        Grade {(Array.isArray(regressionStack) && regressionStack.length > 0 ? regressionStack[regressionStack.length - 1]?.repairGrade : null) || grade || 10} · {subjectTitle}
                     </span>
 
                     <button
@@ -643,12 +659,6 @@ export default function UniversalWorkspace({
                             }`}
                         >
                             {humanizedSubskill || question.subskill}
-                        </span>
-                    )}
-
-                    {showFullMemo && (
-                        <span data-testid="badge-memo-unlocked-header" className="px-2 py-0.5 rounded-full bg-[#13519C] text-white font-mono text-[10px] font-bold shadow-2xs flex items-center gap-1 shrink-0 animate-in fade-in">
-                            <span>📖 Memo Open</span>
                         </span>
                     )}
 
@@ -758,7 +768,7 @@ export default function UniversalWorkspace({
                     </button>
                 </div>
 
-                {/* Right: Marks, Mastery & Hints Toggle / Timer */}
+                {/* Right: Marks, Hints, Official Exam Data Sheet (Sci/Math only) & Subtle Top-Right Chrome Toggle */}
                 <div className="flex flex-wrap items-center gap-2 max-w-full">
                     {progressionMode === 'assessment' ? (
                         <div data-testid="exam-timer-display" className="flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-bold font-mono text-xs">
@@ -787,55 +797,57 @@ export default function UniversalWorkspace({
                                 title="Toggle 3-Tier Pre-calculated Hints"
                             >
                                 <Lightbulb className="w-3 h-3 text-amber-600" />
-                                <span>{showHints ? 'Hide Hints' : '💡 Hints'}</span>
+                                <span>{showHints ? 'Hide Hints' : 'Hints'}</span>
                             </button>
                         )
                     )}
 
-                    {/* Exploratory Visual Aids are available in Scaffold & Practice (or Periodic Table / Exam Data Sheet in Exam Mode) */}
-                    {availableAids.length > 0 && (progressionMode === 'scaffold' || progressionMode === 'practice' || primaryAid?.id?.includes('periodic_table')) && (
-                        <button
-                            type="button"
-                            data-testid="btn-toggle-visual-aid"
-                            onClick={() => {
-                                setSidecarCompanionTab('atlas');
-                                setIsSidecarOpen((prev) => !prev);
-                            }}
-                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                                isSidecarOpen
-                                    ? 'bg-[#13519C] text-white shadow-2xs'
-                                    : 'bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100'
-                            }`}
-                            title={`Open Archetype Enhancement Companion: ${primaryAid?.title || 'Visual Aid'}`}
-                        >
-                            <Sparkles className="w-3 h-3 text-indigo-500" />
-                            <span className="hidden sm:inline">Companion:</span>
-                            <span>{primaryAid?.shortTitle || 'Explore'}</span>
-                        </button>
-                    )}
+                    {/* Official Exam Data / Formula Sheet (Sci/Math) — calm top bar; Interactive Models open inline on the Question Card (Scaffold) or Verdict Bar (Practice) */}
+                    {(() => {
+                        const sNorm = String(subject || '').toLowerCase();
+                        const isExamDataSheetSubject =
+                            sNorm === 'physical_sciences' ||
+                            sNorm === 'physical sciences' ||
+                            sNorm === 'mathematics' ||
+                            sNorm === 'technical_mathematics' ||
+                            sNorm === 'technical mathematics' ||
+                            ((sNorm === 'natural_sciences' || sNorm === 'natural sciences') && primaryAid?.id === 'aid_periodic_table');
+                        const canShowRefSheet =
+                            progressionMode !== 'diagnostic' &&
+                            availableAids.length > 0 &&
+                            isExamDataSheetSubject;
+                        if (!canShowRefSheet) return null;
+                        const sheetLabel =
+                            primaryAid?.id === 'aid_periodic_table'
+                                ? 'Periodic Table'
+                                : (sNorm.includes('math') && !sNorm.includes('literacy'))
+                                ? 'Formula Sheet'
+                                : 'Data Sheet';
+                        return (
+                            <button
+                                type="button"
+                                data-testid="btn-toggle-visual-aid"
+                                onClick={() => {
+                                    setSidecarCompanionTab('atlas');
+                                    setIsSidecarOpen((prev) => !prev);
+                                }}
+                                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                                    isSidecarOpen
+                                        ? 'bg-[#13519C] text-white shadow-2xs'
+                                        : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/80'
+                                }`}
+                                title={`Open ${sheetLabel}`}
+                            >
+                                <FileSpreadsheet className="w-3 h-3 text-[#13519C]" />
+                                <span>{sheetLabel}</span>
+                            </button>
+                        );
+                    })()}
 
                     {question?.calculator_allowed === false && (
                         <span data-testid="badge-no-calculator" className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-mono text-[10px] font-bold">
                             <span>🚫 No Calculator</span>
                         </span>
-                    )}
-
-                    {(progressionMode === 'scaffold' || (progressionMode === 'practice' && (isChecked || Boolean(result)))) && (
-                        <button
-                            type="button"
-                            data-testid="btn-top-simulearn"
-                            onClick={() => {
-                                if (!isChecked && !result) {
-                                    setSimulearnOpenedPreSubmit(true);
-                                }
-                                setShowSimuLearn(true);
-                            }}
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold transition cursor-pointer bg-purple-50 text-purple-900 border border-purple-200 hover:bg-purple-100 shadow-2xs"
-                            title="Watch SimuLearn Step-by-Step Interactive Process Replay"
-                        >
-                            <Play className="w-3 h-3 text-purple-600 fill-purple-600" />
-                            <span>SimuLearn</span>
-                        </button>
                     )}
 
                     <div className="flex items-center gap-2 pl-1 border-l border-slate-200 text-xs">
@@ -846,6 +858,29 @@ export default function UniversalWorkspace({
                             • {currentFormative}% Mastery
                         </span>
                     </div>
+
+                    {typeof onToggleGlobalChromePeek === 'function' && (
+                        <button
+                            type="button"
+                            data-testid="btn-toggle-global-chrome"
+                            onClick={onToggleGlobalChromePeek}
+                            className={`p-1.5 rounded-lg border transition cursor-pointer shrink-0 ${
+                                isGlobalChromePeekOpen
+                                    ? 'bg-blue-50 border-blue-200 text-[#13519C]'
+                                    : isExamMode
+                                    ? 'border-slate-700 text-slate-400 hover:text-white hover:bg-slate-800'
+                                    : 'border-transparent text-slate-400 hover:text-slate-700 hover:bg-slate-100'
+                            }`}
+                            title={isGlobalChromePeekOpen ? 'Hide Top Navigation & Sidebar' : 'Show Top Navigation & Sidebar'}
+                            aria-label={isGlobalChromePeekOpen ? 'Hide Top Navigation & Sidebar' : 'Show Top Navigation & Sidebar'}
+                        >
+                            {isGlobalChromePeekOpen ? (
+                                <PanelTopClose className="w-3.5 h-3.5" />
+                            ) : (
+                                <PanelTopOpen className="w-3.5 h-3.5" />
+                            )}
+                        </button>
+                    )}
                 </div>
             </div>
 
@@ -961,60 +996,21 @@ export default function UniversalWorkspace({
                                 <strong className="text-amber-800 font-bold">Tier 3 (Worked Step Calculation):</strong> {hints.tier_3}
                             </div>
                         )}
-                        {(progressionMode === 'scaffold' || (progressionMode === 'practice' && (isChecked || Boolean(result)))) && (
-                            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-200/60 mt-2 text-[11px]">
-                                <span className="text-slate-600 font-medium">Stuck on this concept? Watch step-by-step vector replay:</span>
-                                <button
-                                    type="button"
-                                    data-testid="btn-launch-simulearn"
-                                    onClick={() => {
-                                        if (!isChecked && !result) {
-                                            setSimulearnOpenedPreSubmit(true);
-                                        }
-                                        setShowSimuLearn(true);
-                                    }}
-                                    className="text-indigo-700 hover:text-indigo-900 font-bold flex items-center gap-1 cursor-pointer bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded shadow-2xs"
-                                >
-                                    ▶ Watch SimuLearn Worked Solution
-                                </button>
-                            </div>
-                        )}
                     </div>
                 </div>
             )}
 
-            {/* Prerequisite Regression Banner (If triggered) */}
-            {effectivePrerequisiteBanner && (
-                <div data-testid="banner-prerequisite-gap" className="mt-2 rounded-2xl border border-amber-300 bg-amber-50/80 p-4 space-y-2 text-xs shadow-xs font-sans">
-                    <div className="flex items-center gap-2">
-                        <GitBranch className="w-4 h-4 text-amber-600" />
-                        <span className="font-bold text-slate-900" style={{ fontFamily: 'Afacad, sans-serif' }}>
-                            Prerequisite Gap Identified (Grade {effectivePrerequisiteBanner.target_grade})
-                        </span>
-                    </div>
-                    <p className="text-slate-600 leading-relaxed">
-                        {effectivePrerequisiteBanner.explanation || 'Step down recommended to master foundational rules.'}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-3 pt-1">
-                        <button
-                            type="button"
-                            data-testid="btn-start-micro-drill"
-                            onClick={() => onStartMicroDrill && onStartMicroDrill(effectivePrerequisiteBanner)}
-                            className="text-xs font-bold text-[#13519C] hover:underline flex items-center gap-1 cursor-pointer"
-                        >
-                            Start 5-Min Prerequisite Drill →
-                        </button>
-                        <button
-                            type="button"
-                            data-testid="btn-launch-simulearn"
-                            onClick={() => setShowSimuLearn(true)}
-                            className="text-xs font-bold text-indigo-700 bg-indigo-100/90 hover:bg-indigo-200/90 px-2.5 py-1 rounded-md flex items-center gap-1 cursor-pointer transition shadow-2xs"
-                        >
-                            ▶ Watch SimuLearn Worked Solution
-                        </button>
-                    </div>
-                </div>
-            )}
+            {/* Concept-DAG v2.0 Regression Climb-Back Trail & Prerequisite Brick Banner */}
+            <RegressionClimbBanner
+                regressionStack={regressionStack}
+                climbUpNotice={climbUpNotice}
+                onDismissClimbUpNotice={onDismissClimbUpNotice}
+                onPopRegressionReturn={onPopRegressionReturn}
+                prerequisiteBanner={effectivePrerequisiteBanner}
+                onStartMicroDrill={onStartMicroDrill}
+                onStartMathBridgeDrill={onStartMathBridgeDrill}
+                onLaunchSimuLearn={() => setShowSimuLearn(true)}
+            />
 
             {/* ── MAIN QUESTION WORKSPACE (Mode-Adaptive Canvas: Paper-Light Studio vs Formal Exam Paper) ── */}
             <div className="mt-3 w-full max-w-5xl mx-auto space-y-4">
@@ -1045,6 +1041,16 @@ export default function UniversalWorkspace({
                                     <span className="px-2 py-0.5 border border-slate-900 text-slate-900">
                                         [{question?.marks || 6} MARKS]
                                     </span>
+                                    <button
+                                        type="button"
+                                        data-testid="btn-report-question-issue"
+                                        onClick={() => setShowIssueModal(true)}
+                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[10px] font-sans font-semibold text-slate-600 normal-case tracking-normal cursor-pointer"
+                                        title="Report an issue with this question seed"
+                                    >
+                                        <Flag className="w-3 h-3 text-[#FF9100]" />
+                                        <span>Report Issue</span>
+                                    </button>
                                 </div>
                             </div>
                         )}
@@ -1109,9 +1115,34 @@ export default function UniversalWorkspace({
                                                     );
                                                 })}
                                             </div>
-                                            <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-mono text-[11px] font-bold">
+                                            <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-mono tabular-nums text-[11px] font-bold">
                                                 [{question?.marks || 6} Mark{(question?.marks || 6) === 1 ? '' : 's'}]
                                             </span>
+                                            {progressionMode === 'scaffold' && availableAids.length > 0 && (
+                                                <button
+                                                    type="button"
+                                                    data-testid="btn-inline-explore-model"
+                                                    onClick={() => {
+                                                        setSidecarCompanionTab('atlas');
+                                                        setIsSidecarOpen(true);
+                                                    }}
+                                                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100 text-[11px] font-semibold text-[#13519C] transition cursor-pointer"
+                                                    title="Open Interactive Reference Model & Live Simulation anytime in Scaffold Mode"
+                                                >
+                                                    <Compass className="w-3 h-3 text-[#13519C]" />
+                                                    <span>Explore Interactive Model</span>
+                                                </button>
+                                            )}
+                                            <button
+                                                type="button"
+                                                data-testid="btn-report-question-issue"
+                                                onClick={() => setShowIssueModal(true)}
+                                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-200 text-[11px] font-semibold text-slate-500 hover:text-amber-900 transition cursor-pointer"
+                                                title="Report an issue with this question"
+                                            >
+                                                <Flag className="w-3 h-3 text-[#FF9100]" />
+                                                <span className="hidden sm:inline">Report Issue</span>
+                                            </button>
                                         </div>
                                     </div>
                                 )}
@@ -1447,6 +1478,11 @@ export default function UniversalWorkspace({
                                     onOpenTriageModal={() => setShowTriageModal(true)}
                                     onOpenSimuLearn={() => setShowSimuLearn(true)}
                                     onTrySimilarVariant={onNext ? handleTrySimilarVariant : null}
+                                    availableAids={availableAids}
+                                    onExploreInteractiveModel={() => {
+                                        setSidecarCompanionTab('atlas');
+                                        setIsSidecarOpen(true);
+                                    }}
                                 />
 
                                 {/* 🎯 Diagnostic Calibration Complete Milestone Card */}
@@ -1712,6 +1748,21 @@ export default function UniversalWorkspace({
                     />
                 )}
             </React.Suspense>
+
+            {/* Per-Question Issue Triage & Deterministic Seed Flag Modal */}
+            <ReportQuestionIssueModal
+                isOpen={showIssueModal}
+                onClose={() => setShowIssueModal(false)}
+                question={question}
+                grade={grade}
+                subject={subjectTitle}
+                topic={topic}
+                progressionMode={progressionMode}
+                modality={modality}
+                lastSubmittedAnswer={lastSubmittedAnswer}
+                result={result}
+                onSkipToFreshVariant={onNext && !isExamMode ? handleTrySimilarVariant : null}
+            />
 
             {/* Cognitive Visual Aid & SimuLearn Companion Drawer */}
             <CognitiveSidecarDrawer

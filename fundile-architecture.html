@@ -131,8 +131,8 @@
     <h1>&#9889; Fundile &#8212; Architecture Map &amp; Interactive Test Hub</h1>
     <p>Adaptive learning aligned with South African National Curriculum Standards for Grades 7–12</p>
     <div class="meta">
-      <span>v0.9.49</span>
-      <span>Last updated: 2026-11-28 03:30:00 UTC</span>
+      <span>v0.9.53</span>
+      <span>Last updated: 2026-11-30 04:35:00 UTC</span>
       <span>Source of truth for agents: fundile-architecture.json</span>
       <span>&#9888; Edit JSON only &#8212; this file is generated</span>
     </div>
@@ -183,7 +183,7 @@
         <span class="status-badge status-built">Built</span>
         <div class="layer-name">Complete App</div>
         <div class="layer-desc">Session audit files, student profile, teacher/admin mode, notification system, trial/paywall, PDF reports &amp; printable tests, profile pictures, student dashboard with clean student monogram initials and authentic academic standing indicators.</div>
-        <div class="layer-deps">Built: <span>ClassDiagnosticHeatmap.jsx, AssessmentGenerator.jsx, PrintableTestModal.jsx, pdf_memo_generator.py, session_file_writer.py, report_generator.py, trial_manager.py, class_service.py, session.py, trial.py, classes.py, ParentReportModal.jsx, WhatsAppReportShare.jsx, TrialCountdownBanner.jsx, SubscriptionModal.jsx, OfflineStatusBadge.jsx, ClassManagerModal.jsx, JoinClassModal.jsx, StudentDashboard.jsx, NotificationBell.jsx, notification_service.py, notifications.py, assignment_service.py, ParentLinkModal.jsx, InstallAppModal.jsx, MobileWebApkView.jsx, navigationHistoryService.js, Header.jsx, InAppPaymentModal.jsx, ComplexPlaneExplorer.jsx, subjectPalette.js, check_subject_palette.py, DesktopCommandRail.jsx, SubjectManagerModal.jsx, TodaysDeskView.jsx, PromptMarkdownRenderer.jsx, WorkspaceVerdictAndMemo.jsx, caps_term_curriculum_registry.py, exam_engine.py, GeometricNets3DViewer.jsx, ElectrodynamicsMotorViewer.jsx, OrganicChemistry3DViewer.jsx, audit_terms_against_atp.py, capsTopicTaxonomy.js, authenticDiagnosticBank.js, audit_generators_preservation.py, PostExamTriageModal.jsx, telemetryBuffer.js, parentPulseService.js, ParentPulseInbox.jsx, ParentModals.jsx, TeacherParentNoticeModal.jsx, SchoolParentBroadcastPanel.jsx, WorkspaceSimuLearnShowcase.jsx, simuLearnScenesData.jsx, questionIssueService.js, ReportQuestionIssueModal.jsx, SuperAdminIssueReportsView.jsx, WorkbenchDiagramReviewPanel.jsx</span></div>
+        <div class="layer-deps">Built: <span>ClassDiagnosticHeatmap.jsx, AssessmentGenerator.jsx, PrintableTestModal.jsx, pdf_memo_generator.py, session_file_writer.py, report_generator.py, trial_manager.py, class_service.py, session.py, trial.py, classes.py, ParentReportModal.jsx, WhatsAppReportShare.jsx, TrialCountdownBanner.jsx, SubscriptionModal.jsx, OfflineStatusBadge.jsx, ClassManagerModal.jsx, JoinClassModal.jsx, StudentDashboard.jsx, NotificationBell.jsx, notification_service.py, notifications.py, assignment_service.py, ParentLinkModal.jsx, InstallAppModal.jsx, MobileWebApkView.jsx, navigationHistoryService.js, Header.jsx, InAppPaymentModal.jsx, ComplexPlaneExplorer.jsx, subjectPalette.js, check_subject_palette.py, DesktopCommandRail.jsx, SubjectManagerModal.jsx, TodaysDeskView.jsx, PromptMarkdownRenderer.jsx, WorkspaceVerdictAndMemo.jsx, caps_term_curriculum_registry.py, exam_engine.py, GeometricNets3DViewer.jsx, ElectrodynamicsMotorViewer.jsx, OrganicChemistry3DViewer.jsx, audit_terms_against_atp.py, capsTopicTaxonomy.js, authenticDiagnosticBank.js, audit_generators_preservation.py, PostExamTriageModal.jsx, telemetryBuffer.js, parentPulseService.js, ParentPulseInbox.jsx, ParentModals.jsx, TeacherParentNoticeModal.jsx, SchoolParentBroadcastPanel.jsx, WorkspaceSimuLearnShowcase.jsx, simuLearnScenesData.jsx, HeroSilkRibbonCanvas.jsx, questionIssueService.js, ReportQuestionIssueModal.jsx, SuperAdminIssueReportsView.jsx, WorkbenchDiagramReviewPanel.jsx</span></div>
         <div class="layer-deps">Depends on: <span>A</span></div>
         <div class="layer-deps">Plan: <span>Complete-App-Implementation-Plan.md</span></div>
       </div>
@@ -230,9 +230,9 @@
             <p>Live sandbox to test every frontend component, backend service, paywall rule, offline sync queue, and deterministic engine without leaving the architecture report.</p>
           </div>
           <div class="testhub-stats">
-            <div class="testhub-stat">Built Components: <strong>157</strong></div>
-            <div class="testhub-stat">Backend Services: <strong>42</strong></div>
-            <div class="testhub-stat">API Endpoints: <strong>35</strong></div>
+            <div class="testhub-stat">Built Components: <strong>162</strong></div>
+            <div class="testhub-stat">Backend Services: <strong>45</strong></div>
+            <div class="testhub-stat">API Endpoints: <strong>36</strong></div>
             <div class="testhub-stat">PWA Offline: <strong>Active (sw.js)</strong></div>
           </div>
         </div>
@@ -876,7 +876,7 @@
         <div class="test-card-header">
           <div class="test-card-title">
             <span>📁 Complete Frontend Component Directory &amp; Quick-Launch Matrix</span>
-            <span class="test-card-tag">157 Built Production Components</span>
+            <span class="test-card-tag">162 Built Production Components</span>
           </div>
           <div style="display:flex;gap:0.4rem;align-items:center;">
             <input type="text" id="comp-filter-input" class="test-input" placeholder="Filter components by name..." style="width:220px;padding:0.3rem 0.6rem;" oninput="filterComponentTable()">
@@ -1184,7 +1184,13 @@
           <td><strong>LandingPage</strong></td>
           <td><span class="status-badge status-built">Layer D</span></td>
           <td class="mono muted" style="font-size:0.75rem">src/components/ui/LandingPage.jsx</td>
-          <td class="muted" style="font-size:0.78rem">High-conversion landing page with streamlined 3-bullet value propositions, continuous upward slot-machine ticker across all 10 subjects, right-to-left running audience highlight for mobile, single-line mobile eyebrow pill, and footer Install App CTA.</td>
+          <td class="muted" style="font-size:0.78rem">V9 high-key luminous landing page featuring procedural 3D-lit flowing sapphire &amp; amber silk ribbon (HeroSilkRibbonCanvas.jsx), original #13519C/#FF9100 FundileLogo preservation, compact 2-line 2-week free trial header pill, left-aligned Afacad Hero with upward 9-subject slot machine resting on 'every subject.' with an orange fullstop, Hero-bottom How it works + Pricing exploration pills ending on 'Free trial — No card required. Plans from R80/month', Proof Strip headed by 'Use Fundile, become a top student.', Electric Sapphire SimuLearn stage, and 4-stakeholder luminous cockpits.</td>
+          <td><button class="test-btn test-btn-sm" onclick="scrollToTestModule('track1')">⚡ Test Module</button></td>
+        </tr><tr class="comp-row" data-name="herosilkribboncanvas" data-layer="d">
+          <td><strong>HeroSilkRibbonCanvas</strong></td>
+          <td><span class="status-badge status-built">Layer D</span></td>
+          <td class="mono muted" style="font-size:0.75rem">src/components/ui/landing/HeroSilkRibbonCanvas.jsx</td>
+          <td class="muted" style="font-size:0.78rem">Zero-bandwidth procedural WebGL + 2D fallback 3D-lit translucent sapphire, cobalt, and tangerine-gold silk ribbon sculpture with IntersectionObserver offscreen pause and prefers-reduced-motion support.</td>
           <td><button class="test-btn test-btn-sm" onclick="scrollToTestModule('track1')">⚡ Test Module</button></td>
         </tr><tr class="comp-row" data-name="perspectiveshowcase" data-layer="d">
           <td><strong>PerspectiveShowcase</strong></td>
@@ -1828,6 +1834,30 @@
           <td class="mono muted" style="font-size:0.75rem">src/components/workspace/shared/mathx/MathLitDiagramRenderer.jsx</td>
           <td class="muted" style="font-size:0.78rem">High-fidelity vector diagram renderer for Mathematical Literacy questions (floor plans, bar scales, strip maps, seating charts, packaging cartons, mensuration 2D/3D).</td>
           <td><button class="test-btn test-btn-sm" onclick="scrollToTestModule('generator')">⚡ Test Module</button></td>
+        </tr><tr class="comp-row" data-name="accountingtablesimstage" data-layer="a">
+          <td><strong>AccountingTableSimStage</strong></td>
+          <td><span class="status-badge status-built">Layer A</span></td>
+          <td class="mono muted" style="font-size:0.75rem">src/components/simulearn/AccountingTableSimStage.jsx</td>
+          <td class="muted" style="font-size:0.78rem">Paper-Light (#FFFFFF / slate-50) step-by-step Accounting &amp; EMS 2D stationery SimuLearn replay stage animating cell_fill_sequence directly on the active question's table columns with formula callouts and method/accuracy tick badges.</td>
+          <td><button class="test-btn test-btn-sm" onclick="scrollToTestModule('track1')">⚡ Test Module</button></td>
+        </tr><tr class="comp-row" data-name="workbenchiterationcard" data-layer="a">
+          <td><strong>WorkbenchIterationCard</strong></td>
+          <td><span class="status-badge status-built">Layer A</span></td>
+          <td class="mono muted" style="font-size:0.75rem">src/components/admin/WorkbenchIterationCard.jsx</td>
+          <td class="muted" style="font-size:0.78rem">Super Admin Archetype Iteration Studio card rendering 2D LedgerModalityRenderer stationery, interactive vector diagrams, marking rubrics, and 4-layer memorandums across 1..N linear subskill cycles.</td>
+          <td><button class="test-btn test-btn-sm" onclick="scrollToTestModule('track1')">⚡ Test Module</button></td>
+        </tr><tr class="comp-row" data-name="ledgerofflinegrader" data-layer="a">
+          <td><strong>ledgerOfflineGrader</strong></td>
+          <td><span class="status-badge status-built">Layer A</span></td>
+          <td class="mono muted" style="font-size:0.75rem">src/utils/ledgerOfflineGrader.js</td>
+          <td class="muted" style="font-size:0.78rem">Deterministic offline 2D ledger grader matching evaluation_service.py cell_marks weighting and South African space-thousands + comma-decimal (R11 500,00 / 11500.00 / 11 500) numeric parity.</td>
+          <td><button class="test-btn test-btn-sm" onclick="scrollToTestModule('track2')">⚡ Test Module</button></td>
+        </tr><tr class="comp-row" data-name="regressionclimbbanner" data-layer="a">
+          <td><strong>RegressionClimbBanner</strong></td>
+          <td><span class="status-badge status-built">Layer A</span></td>
+          <td class="mono muted" style="font-size:0.75rem">src/components/workspace/RegressionClimbBanner.jsx</td>
+          <td class="muted" style="font-size:0.78rem">Concept-DAG v2.0 prerequisite decomposition &amp; return-stack UI rendering Expected in Grade X badges, specific concept_label bricks, optional secondary Quantitative Mathematics Tool Bridge chips, and the 0/2 -&gt; 2/2 Mastered climb-back-up progress trail with manual [Return Now] escape hatch.</td>
+          <td><button class="test-btn test-btn-sm" onclick="scrollToTestModule('track1')">⚡ Test Module</button></td>
         </tr>
             </tbody>
           </table>
@@ -2532,7 +2562,13 @@
           <td><strong>curriculum_concept_graph</strong></td>
           <td><span class="status-badge status-built">Built</span></td>
           <td class="mono">caps-ai-backend/app/data/curriculum_concept_graph.json</td>
-          <td class="muted">Authoritative 458-topic Concept Knowledge Graph DAG with 1,832 intra-topic K/R/C/P prerequisite clusters (MV-6), 402 vertical prerequisite descent edges (G_target &lt; G_source), and 316 horizontal bridges. Wired into prerequisite_tree.py and adaptive_progression.py (MV-8).</td>
+          <td class="muted">Authoritative 458-topic (23,533-archetype) Concept Knowledge Graph DAG v2.0.0 with discipline-pure vertical strand lineages (402 edges, 0 cross-subject leaks), Grade G-1 -&gt; Grade G handoff_entry_index &amp; subskill_provenance across all 9 subjects, 39,863 concrete archetype_prerequisites bricks covering 100% of exam-synthesis archetypes (7,010 exam items), and 175 curated horizontal bridges.</td>
+        </tr>
+<tr>
+          <td><strong>curated_subject_strands</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td class="mono">caps-ai-backend/app/data/curated_subject_strands.py</td>
+          <td class="muted">Authoritative South African National Curriculum vertical strand classifier, FET-to-Senior discipline-pure parent resolver (Accounting -&gt; EMS Financial Literacy only; Physical Sciences -&gt; NS Matter/Energy only; Life Sciences -&gt; NS Life &amp; Living only), and 12 Quantitative Mathematics Tool Bridges for Sciences &amp; Commerce.</td>
         </tr>
 <tr>
           <td><strong>hint_system_specification</strong></td>
@@ -2545,6 +2581,18 @@
           <td><span class="status-badge status-built">Built</span></td>
           <td class="mono">scripts/audit_23k_quality.py</td>
           <td class="muted">Comprehensive quality audit engine certifying semantic integrity, answer correctness (strong SymPy/ledger + weak round-trip grader), memorandum contracts, and SimuLearn Tier B multi-frame visual synthesis across all 458 topics.</td>
+        </tr>
+<tr>
+          <td><strong>accounting_ledger_builder</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td class="mono">caps-ai-backend/app/utils/accounting_ledger_builder.py</td>
+          <td class="muted">Deterministic 2D South African Accounting Stationery Builder (Grades 10-12: 49 topics, 2,450 archetypes) emitting interactive LedgerModalityRenderer stationery (CRJ, CPJ, DJ, CJ, Salaries &amp; Wages, General/Subsidiary Ledgers, Reconciliations, Age Analysis, Tangible Asset Notes, Production Cost, FIFO Inventory, Retained Income, Indicators, Cash Budgets &amp; Cash Flow) with per-cell cell_marks, cell_hints, and 4-layer Official Marking Memorandums.</td>
+        </tr>
+<tr>
+          <td><strong>mark_allocation_doctrine_auditor</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td class="mono">scripts/audit_mark_allocation_doctrine.py</td>
+          <td class="muted">Cross-subject Mark Allocation Doctrine &amp; Diagnostic Bank Auditor enforcing docs/mark_allocation_doctrine.md (marks == sum(cell_marks), zero 1-cell mark inflation, tier_1..3 hint keys, Grade 10 Sole Trader entity purity, and 4-layer tabular memorandums) across all 23,533+ generator archetypes and authenticDiagnosticBank.js.</td>
         </tr></tbody></table></div></section></div><div id="tab-routes" class="tab-panel"><section><h2>API Routes</h2><div class="table-wrap">
           <table><thead><tr><th>Method</th><th>Route</th><th>Status</th><th>Description</th></tr></thead>
           <tbody><tr>
@@ -2756,6 +2804,12 @@
           <td class="mono">/api/admin/vet/save-review</td>
           <td><span class="status-badge status-built">Built</span></td>
           <td class="muted">Persists Super Admin certification verdicts and rubric ratings into Firestore.</td>
+        </tr>
+<tr>
+          <td class="mono">GET</td>
+          <td class="mono">/api/curriculum/topic-frontier</td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td class="muted">Returns the Grade G-1 -&gt; Grade G handoff_entry_index, handoff_entry_subskill, exam_synthesis_start_index, subskill_provenance, and Diagnostic-to-Frontier recommended entry cursor for any of the 458 topics.</td>
         </tr></tbody></table></div></section></div><div id="tab-generators" class="tab-panel"><section><h2>Question Generators</h2>
           <div class="gen-grid"><div class="gen-card">
           <div class="gen-subject">Accounting</div>
@@ -3809,7 +3863,13 @@
           <td><strong>LandingPage</strong></td>
           <td><span class="status-badge status-built">Built</span></td>
           <td>D</td>
-          <td class="muted">High-conversion landing page with streamlined 3-bullet value propositions, continuous upward slot-machine ticker across all 10 subjects, right-to-left running audience highlight for mobile, single-line mobile eyebrow pill, and footer Install App CTA.</td>
+          <td class="muted">V9 high-key luminous landing page featuring procedural 3D-lit flowing sapphire &amp; amber silk ribbon (HeroSilkRibbonCanvas.jsx), original #13519C/#FF9100 FundileLogo preservation, compact 2-line 2-week free trial header pill, left-aligned Afacad Hero with upward 9-subject slot machine resting on 'every subject.' with an orange fullstop, Hero-bottom How it works + Pricing exploration pills ending on 'Free trial — No card required. Plans from R80/month', Proof Strip headed by 'Use Fundile, become a top student.', Electric Sapphire SimuLearn stage, and 4-stakeholder luminous cockpits.</td>
+        </tr>
+<tr>
+          <td><strong>HeroSilkRibbonCanvas</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td>D</td>
+          <td class="muted">Zero-bandwidth procedural WebGL + 2D fallback 3D-lit translucent sapphire, cobalt, and tangerine-gold silk ribbon sculpture with IntersectionObserver offscreen pause and prefers-reduced-motion support.</td>
         </tr>
 <tr>
           <td><strong>PerspectiveShowcase</strong></td>
@@ -4452,6 +4512,30 @@
           <td><span class="status-badge status-built">Built</span></td>
           <td>A</td>
           <td class="muted">High-fidelity vector diagram renderer for Mathematical Literacy questions (floor plans, bar scales, strip maps, seating charts, packaging cartons, mensuration 2D/3D).</td>
+        </tr>
+<tr>
+          <td><strong>AccountingTableSimStage</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td>A</td>
+          <td class="muted">Paper-Light (#FFFFFF / slate-50) step-by-step Accounting &amp; EMS 2D stationery SimuLearn replay stage animating cell_fill_sequence directly on the active question's table columns with formula callouts and method/accuracy tick badges.</td>
+        </tr>
+<tr>
+          <td><strong>WorkbenchIterationCard</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td>A</td>
+          <td class="muted">Super Admin Archetype Iteration Studio card rendering 2D LedgerModalityRenderer stationery, interactive vector diagrams, marking rubrics, and 4-layer memorandums across 1..N linear subskill cycles.</td>
+        </tr>
+<tr>
+          <td><strong>ledgerOfflineGrader</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td>A</td>
+          <td class="muted">Deterministic offline 2D ledger grader matching evaluation_service.py cell_marks weighting and South African space-thousands + comma-decimal (R11 500,00 / 11500.00 / 11 500) numeric parity.</td>
+        </tr>
+<tr>
+          <td><strong>RegressionClimbBanner</strong></td>
+          <td><span class="status-badge status-built">Built</span></td>
+          <td>A</td>
+          <td class="muted">Concept-DAG v2.0 prerequisite decomposition &amp; return-stack UI rendering Expected in Grade X badges, specific concept_label bricks, optional secondary Quantitative Mathematics Tool Bridge chips, and the 0/2 -&gt; 2/2 Mastered climb-back-up progress trail with manual [Return Now] escape hatch.</td>
         </tr></tbody></table></div></section></div><div id="tab-firestore" class="tab-panel"><section><h2>Firestore Collections</h2><div class="table-wrap">
           <table><thead><tr><th>Collection</th><th>Status</th><th>Description</th></tr></thead>
           <tbody><tr>
@@ -4633,7 +4717,9 @@
 <div class="principle"><span class="principle-num">48</span>Pan-African Regional Curriculum &amp; Skeleton Routing Architecture: All incoming root traffic (/) is directed to /za (the fully live South African national curriculum platform). Skeleton landing pages for upcoming national curricula (/zw for Zimbabwe ZIMSEC, /tz for Tanzania NECTA, /ke for Kenya CBC, /gh for Ghana NaCCA/WAEC, /ng for Nigeria WAEC/JAMB) provide localized curriculum specifications, planned subject roadmaps, and early access waitlist capture via DemandCaptureForm while allowing visitors to switch to the active South African platform at any time.</div>
 <div class="principle"><span class="principle-num">49</span>Scientific, Anatomical &amp; Geographic Diagram Authenticity Law (The Heart Standard / Zero-Clip-Art Invariant): Any diagram depicting biological anatomy (cytology, organ systems, histology, botany, reproduction, genetics), geographic features (landforms, tectonic plates, rock strata, atmospheric profiles), or complex laboratory apparatus (distillation, titration, galvanic cells) MUST strictly follow the Heart architecture gold standard: high-resolution, unlabelled visual plates stored in public/diagrams/ (pure white #FFFFFF background, 0 baked labels/letters/arrows; Campbell Biology / OpenStax textbook master + NSC exam black-and-white pen-and-ink stipple line-art) overlaid with transparent SVG InteractiveCallouts (horizontal elbow pins, collision-free margin badges), server-side anchor manifests (app/data/diagram_anchors/&lt;diagram&gt;.json), and anti-leak security tokens (ref_1). Drawing synthetic SVG polygon/path/CSS gradient approximations in JSX to represent organic anatomy or apparatus is permanently banned.</div>
 <div class="principle"><span class="principle-num">50</span>Unified Two-Surface Diagram Doctrine (diagram_doctrine.md): Enforces strict separation between Surface 1 (Static, question-dedicated 2D exam figures on pure white #FFFFFF with zero permanent cross-grade labels and dynamic grade_mask pin isolation) and Surface 2 (Unified 2-Tab Archetype Enhancement Companion in CognitiveSidecarDrawer.jsx housing Tab 1 Annotated Master Atlas and Tab 2 Live Process Simulation &amp; SimuLearn Replay).</div>
-<div class="principle"><span class="principle-num">51</span>Mathematics Dual-Capacity Visual Standard (diagram_doctrine.md Section 2): In Question Cards, Cartesian graphs, Euclidean geometry figures, number patterns, and 3D mensuration solids render as 100% static 2D exam figures so students deduce properties algebraically/geometrically. In the Enhancement Companion, these same concepts unlock both an Annotated Master Atlas and Live Interactive Parameter Sliders (PolynomialFunctionsAtlasAid.jsx for coefficients a, b, c, d / p, q and derivative tangent scrubbing; EuclideanCircleTheoremAtlasAid.jsx for circle proof layers; NumberPatternsGrowthAtlasAid.jsx for stage n growth decomposition).</div></div></section></div><div id="tab-oq" class="tab-panel"><section><h2>Open Questions</h2>
+<div class="principle"><span class="principle-num">51</span>Mathematics Dual-Capacity Visual Standard (diagram_doctrine.md Section 2): In Question Cards, Cartesian graphs, Euclidean geometry figures, number patterns, and 3D mensuration solids render as 100% static 2D exam figures so students deduce properties algebraically/geometrically. In the Enhancement Companion, these same concepts unlock both an Annotated Master Atlas and Live Interactive Parameter Sliders (PolynomialFunctionsAtlasAid.jsx for coefficients a, b, c, d / p, q and derivative tangent scrubbing; EuclideanCircleTheoremAtlasAid.jsx for circle proof layers; NumberPatternsGrowthAtlasAid.jsx for stage n growth decomposition).</div>
+<div class="principle"><span class="principle-num">52</span>Holistic Security, Progressive Depth, Live Biological Simulations &amp; SOTA Calm UI Standard (holistic_sota_upgrade HPS-0..HPS-18): Enforces Firebase Bearer token + Firestore role/tier verification on sensitive Flask routes (auth_guard.py), sliding-window IP rate limiting (http_rate_limiter.py), strict CSP/HSTS/X-Frame-Options: DENY headers, HMAC-signed exam_token server-side answer stripping in Exam/Diagnostic modes, atomic shared-device logout storage purge, &lt;450 KB initial JS bundle splitting (244 KB index chunk), calm 4-control Header.jsx + AccountMenuPopover.jsx, real-user empty states (isDemoOrTestPersona.js), progressive 1-&gt;6-&gt;12 multi-transaction FET Accounting scaling (accounting_multi_tx_builder.py) with authentic 2D Source Document SVGs (accounting_source_docs_svg.py), live Pumping Heart/ECG + Plant Xylem Transpiration (PlantTransportTranspirationAid.jsx) + DNA Transcription/Ribosome Translation simulations, calm 3-stage [Explore Interactive Model] access, and 35/35 pixel-verified diagram anchor calibration (audit_diagram_pin_calibration.py + HumanSkeletonSvg.jsx).</div>
+<div class="principle"><span class="principle-num">53</span>Concept-DAG v2.0, Grade-Handoff Entry Frontier &amp; Closed-Loop Archetype Regression (concept_dag_handoff CDG-0..CDG-16): Separates Prior-Grade Bridge (01..k), Grade-G Handoff Entry Frontier (k+1..m), and Exam-Level Synthesis (m+1..50) across all 458 topics and 23,533 archetypes so &gt;=60% Diagnostic learners start Practice directly where Grade G-1 left off while &lt;60% consolidate the bridge. Decomposes all 7,010 exam archetypes into 39,863 concrete prerequisite bricks stamped with Expected Grade (7..12) and 0 cross-subject leaks, pairs Science/Commerce quantitative bricks with optional Mathematics Tool Bridges, and tracks repair mastery on a persistent per-subject regressionStack that automatically climbs the learner back up to a fresh seed of the parent Grade-G archetype after 2 consecutive &gt;=75% passes.</div></div></section></div><div id="tab-oq" class="tab-panel"><section><h2>Open Questions</h2>
           <div class="questions"></div></section></div><div id="tab-workflow" class="tab-panel"><section><h2>Agent Workflow Protocol</h2>
           <div class="questions"><div class="question"><span class="q-id">1</span>STEP 1 — SESSION START: Read fundile-architecture.json in full before writing any code. This file is the single source of truth for what is built, what is planned, and what the system constraints are. Do not ask the owner to explain the architecture.</div><div class="question"><span class="q-id">2</span>STEP 2 — DURING SESSION: Whenever you build, partially build, or change the status of any layer, service, API route, frontend component, Firestore collection, or generator — update fundile-architecture.json immediately. Change the 'status' field from 'planned' to 'partial' or 'built'. Move items between 'built' and 'planned' arrays. Update 'lastUpdated'.</div><div class="question"><span class="q-id">3</span>STEP 3 — WHAT TRIGGERS A JSON UPDATE: New service created → add to backendServices.built. New route added → add to apiRoutes.built. Generator completed → move from generators.planned to generators.built. Firestore collection created → update firestoreCollections. New design principle agreed with owner → append to designPrinciples. Open question resolved → remove from openQuestions.</div><div class="question"><span class="q-id">4</span>STEP 4 — WHAT DOES NOT TRIGGER A JSON UPDATE: Internal function refactors. Bug fixes. Comment additions. Variable renames. Test additions. File moves within a service that does not change its interface.</div><div class="question"><span class="q-id">5</span>STEP 5 — SESSION END: After all code changes are complete and before ending the session, run this command from the project root: python generate_architecture_html.py — This regenerates fundile-architecture.html from the updated JSON. Always run this last.</div><div class="question"><span class="q-id">6</span>STEP 6 — NEVER EDIT HTML DIRECTLY: fundile-architecture.html is a generated file. Any direct edit will be overwritten by the next script run. All changes go through fundile-architecture.json.</div></div><div style="margin-top:0.8rem;padding:0.8rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;"><h3 style="margin-bottom:0.4rem;color:var(--accent)">HTML Generator Command</h3><code style="color:var(--built)">python generate_architecture_html.py</code></div></section></div>
 

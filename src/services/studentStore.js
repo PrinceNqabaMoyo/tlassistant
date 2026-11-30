@@ -51,17 +51,17 @@ const createInitialState = () => {
   }
 
   return {
-    studentName: 'Nqobile Dlamini',
+    studentName: 'Learner',
     grade: 10,
-    school: 'Westville High School',
+    school: '',
     isIndependent: false,
     subscription: {
-      plan: 'term_pass',
+      plan: 'standard',
       status: 'active',
-      totalMonths: 3,
-      paidAmountRands: 349,
-      activatedAt: new Date(Date.now() - 20 * 86400000).toISOString(),
-      expiresAt: new Date(Date.now() + 70 * 86400000).toISOString()
+      totalMonths: 1,
+      paidAmountRands: 0,
+      activatedAt: new Date().toISOString(),
+      expiresAt: new Date(Date.now() + 14 * 86400000).toISOString()
     },
     familyWallet: {
       creditBalanceRands: 0,
@@ -70,25 +70,18 @@ const createInitialState = () => {
     phase: 'FET Phase (Gr 10–12)',
     photoURL: storedPhoto || null,
     enabledSubjects: initialEnabledSubjects,
-    streakDays: 5,
-    totalXp: 1420,
-    deskDues: 2,
-    unviewedTaskIds: ['task_acc_1', 'task_math_1'],
-    parentLinks: [
-      {
-        id: 'parent_1',
-        name: 'Sipho Dlamini',
-        contact: '+27 82 456 7890',
-        relationship: 'Father',
-        status: 'Linked',
-        verified: true,
-      }
-    ],
+    streakDays: 0,
+    totalXp: 0,
+    deskDues: 0,
+    unviewedTaskIds: [],
+    parentLinks: [],
     teacherLinks: [],
     messages: [],
+    subskillCursors: {},
+    regressionStacks: {},
     activeSession: {
       subjectId: 'accounting',
-      topic: 'Cash Receipts Journal (VAT 15%)',
+      topic: 'Financial accounting of a sole trader',
       progressionMode: 'diagnostic',
       lastActiveTab: 'desk',
       lastUpdated: new Date().toISOString()
@@ -129,6 +122,7 @@ class StudentStore {
         // Ensure all registered subjects exist
         const initial = createInitialState();
         parsed.subjects = { ...initial.subjects, ...(parsed.subjects || {}) };
+        parsed.regressionStacks = parsed.regressionStacks && typeof parsed.regressionStacks === 'object' ? parsed.regressionStacks : {};
         parsed.photoURL = parsed.photoURL || (typeof window !== 'undefined' ? localStorage.getItem('fundile_user_photoURL') : null);
         parsed.activeSession = parsed.activeSession || initial.activeSession;
         parsed.enabledSubjects = (Array.isArray(parsed.enabledSubjects) && parsed.enabledSubjects.length > 0)
@@ -955,6 +949,220 @@ class StudentStore {
         subjects
       });
     }
+  }
+  /**
+   * POPIA Section 35 Shared-Device Logout Purge:
+   * Atomically wipes all fundile_* keys from localStorage and sessionStorage
+   * and resets in-memory state so no minor PII, selfies, or drafts persist on shared PCs/phones.
+   */
+  purgeAllClientStorageOnLogout() {
+    if (typeof localStorage !== 'undefined') {
+      try {
+        const keys = [];
+        for (let i = 0; i < localStorage.length; i += 1) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('fundile_')) keys.push(k);
+        }
+        keys.forEach((k) => localStorage.removeItem(k));
+      } catch {}
+    }
+    if (typeof sessionStorage !== 'undefined') {
+      try {
+        const sKeys = [];
+        for (let i = 0; i < sessionStorage.length; i += 1) {
+          const k = sessionStorage.key(i);
+          if (k && k.startsWith('fundile_')) sKeys.push(k);
+        }
+        sKeys.forEach((k) => sessionStorage.removeItem(k));
+      } catch {}
+    }
+    this.state = createInitialState();
+    this.listeners.forEach((fn) => {
+      try { fn(this.state); } catch {}
+    });
+  }
+
+  /**
+   * Frontier-Aware K -> R -> C -> P Curriculum Subskill Cursor (CDG-11):
+   * Uses Concept-DAG v2.0 `handoff_entry_index` and `exam_synthesis_start_index` when available
+   * so Diagnostic >= 60% learners start Practice directly where Grade G-1 left off (`handoff_entry_index`),
+   * while `< 60%` learners consolidate the Prior-Grade Bridge (`0 .. handoff_entry_index - 1`) in Scaffold.
+   */
+  getNextSubskillIndex(subjectId, topic, stage = 'scaffold', arg4 = false, arg5 = undefined, arg6 = null) {
+    let totalCount = 50;
+    let advance = false;
+    let frontier = null;
+    if (typeof arg4 === 'number') {
+      totalCount = Math.max(1, arg4);
+      advance = Boolean(arg5);
+      frontier = arg6 && typeof arg6 === 'object' ? arg6 : null;
+    } else {
+      advance = Boolean(arg4);
+      frontier = arg5 && typeof arg5 === 'object' ? arg5 : null;
+      if (frontier && typeof frontier.total_subskills === 'number') {
+        totalCount = Math.max(1, frontier.total_subskills);
+      }
+    }
+
+    const hIdx = typeof frontier?.handoff_entry_index === 'number' ? frontier.handoff_entry_index : 15;
+    const exIdx = typeof frontier?.exam_synthesis_start_index === 'number' ? frontier.exam_synthesis_start_index : 38;
+    const lastIdx = Math.max(exIdx, totalCount - 1);
+    const scafMax = Math.max(7, hIdx > 0 ? hIdx - 1 : 14);
+    const pracMin = Math.min(hIdx, Math.max(0, exIdx - 1));
+    const pracMax = Math.max(pracMin, exIdx - 1);
+
+    const stageNorm = stage === 'exam' ? 'assessment' : stage;
+    const stageRanges = {
+      diagnostic: [0, lastIdx],
+      scaffold: [0, scafMax],
+      micro_drill: [0, Math.min(scafMax, 9)],
+      practice: [pracMin, pracMax],
+      assessment: [exIdx, lastIdx],
+    };
+    const [minIdx, maxIdx] = stageRanges[stageNorm] || [0, lastIdx];
+    const cursorKey = `${this.normalizeSubjectId(subjectId) || 'gen'}::${topic || 'default'}::${stageNorm}`;
+    const cursors = { ...(this.state.subskillCursors || {}) };
+
+    let current = typeof cursors[cursorKey] === 'number' ? cursors[cursorKey] : minIdx;
+    if (current < minIdx || current > maxIdx) {
+      current = minIdx;
+    }
+    if (advance) {
+      current = current + 1 > maxIdx ? minIdx : current + 1;
+      cursors[cursorKey] = current;
+      this.saveState({ ...this.state, subskillCursors: cursors });
+    } else if (cursors[cursorKey] !== current) {
+      cursors[cursorKey] = current;
+      this.saveState({ ...this.state, subskillCursors: cursors });
+    }
+    return current;
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // CLOSED-LOOP CONCEPT-DAG REGRESSION RETURN STACK (CDG-12)
+  // ═══════════════════════════════════════════════════════════
+
+  getRegressionStack(subjectId) {
+    const key = this.normalizeSubjectId(subjectId);
+    const stacks = this.state.regressionStacks || {};
+    return Array.isArray(stacks[key]) ? [...stacks[key]] : [];
+  }
+
+  pushRegressionFrame(subjectId, frame = {}) {
+    const key = this.normalizeSubjectId(subjectId);
+    const currentStack = this.getRegressionStack(key);
+    const top = currentStack[currentStack.length - 1];
+    if (
+      top &&
+      String(top.repairGrade) === String(frame.repairGrade) &&
+      String(top.repairTopic) === String(frame.repairTopic) &&
+      String(top.repairSubskill) === String(frame.repairSubskill)
+    ) {
+      return currentStack;
+    }
+    const normalizedFrame = {
+      returnSubject: frame.returnSubject || key,
+      returnGrade: String(frame.returnGrade || this.state.grade || 10),
+      returnTopic: frame.returnTopic || '',
+      returnSubskill: frame.returnSubskill || '',
+      returnStage: frame.returnStage || 'practice',
+      repairSubject: frame.repairSubject || key,
+      repairGrade: String(frame.repairGrade || frame.expectedGrade || this.state.grade || 10),
+      repairTopic: frame.repairTopic || '',
+      repairSubskill: frame.repairSubskill || '',
+      expectedGrade: String(frame.expectedGrade || frame.repairGrade || this.state.grade || 10),
+      conceptLabel: frame.conceptLabel || frame.repairTopic || 'Foundational Concept',
+      isMathBridge: Boolean(frame.isMathBridge),
+      consecutiveWins: 0,
+      requiredWins: Number(frame.requiredWins) || 2,
+      pushedAt: new Date().toISOString(),
+    };
+    const nextStack = [...currentStack, normalizedFrame].slice(-5);
+    this.saveState({
+      ...this.state,
+      regressionStacks: {
+        ...(this.state.regressionStacks || {}),
+        [key]: nextStack,
+      },
+    });
+    return nextStack;
+  }
+
+  recordRepairProgress(subjectId, scorePctOrPass) {
+    const key = this.normalizeSubjectId(subjectId);
+    const currentStack = this.getRegressionStack(key);
+    if (currentStack.length === 0) {
+      return { active: false, consecutiveWins: 0, readyToClimbUp: false, poppedFrame: null };
+    }
+    const passed = typeof scorePctOrPass === 'number'
+      ? scorePctOrPass >= 75
+      : Boolean(scorePctOrPass);
+
+    const top = { ...currentStack[currentStack.length - 1] };
+    const reqWins = Number(top.requiredWins) || 2;
+    top.consecutiveWins = passed ? (Number(top.consecutiveWins) || 0) + 1 : 0;
+
+    if (top.consecutiveWins >= reqWins) {
+      const remaining = currentStack.slice(0, -1);
+      this.saveState({
+        ...this.state,
+        regressionStacks: {
+          ...(this.state.regressionStacks || {}),
+          [key]: remaining,
+        },
+      });
+      return {
+        active: remaining.length > 0,
+        consecutiveWins: top.consecutiveWins,
+        readyToClimbUp: true,
+        poppedFrame: top,
+        remainingStack: remaining,
+      };
+    }
+
+    const updatedStack = [...currentStack.slice(0, -1), top];
+    this.saveState({
+      ...this.state,
+      regressionStacks: {
+        ...(this.state.regressionStacks || {}),
+        [key]: updatedStack,
+      },
+    });
+    return {
+      active: true,
+      consecutiveWins: top.consecutiveWins,
+      readyToClimbUp: false,
+      poppedFrame: null,
+      activeFrame: top,
+    };
+  }
+
+  popRegressionFrame(subjectId) {
+    const key = this.normalizeSubjectId(subjectId);
+    const currentStack = this.getRegressionStack(key);
+    if (currentStack.length === 0) return null;
+    const popped = currentStack[currentStack.length - 1];
+    const remaining = currentStack.slice(0, -1);
+    this.saveState({
+      ...this.state,
+      regressionStacks: {
+        ...(this.state.regressionStacks || {}),
+        [key]: remaining,
+      },
+    });
+    return popped;
+  }
+
+  clearRegressionStack(subjectId) {
+    const key = this.normalizeSubjectId(subjectId);
+    if (!this.state.regressionStacks?.[key]?.length) return;
+    this.saveState({
+      ...this.state,
+      regressionStacks: {
+        ...(this.state.regressionStacks || {}),
+        [key]: [],
+      },
+    });
   }
 }
 

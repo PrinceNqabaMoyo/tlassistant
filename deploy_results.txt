@@ -1,0 +1,787 @@
+
+PS C:\Users\princ> cd fundile-tlassistant-vite
+PS C:\Users\princ\fundile-tlassistant-vite> python -c "import json,hashlib; p='scripts/.referee_hashes.json'; d=json.loads(open(p).read()); d['scripts/topic_diagram_policy_manifest.json']=hashlib.sha256(open('scripts/topic_diagram_policy_manifest.json','rb').read()).hexdigest(); open(p,'w').write(json.dumps(d,indent=2)+'\n')"
+PS C:\Users\princ\fundile-tlassistant-vite> git add .
+warning: in the working copy of 'caps-ai-backend/app/api/accounting/grade11_fixed_assets_routes.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/api/accounting/grade11_routes.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/api/generate.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/services/evaluation_service.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/services/exam_engine.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/services/prerequisite_tree.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/budgeting_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/cost_accounting_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/internal_control_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/sole_trader_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/term2/final_accounts_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/term2/salaries_wages_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_1/business_functions_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_3/business_plans_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_mathematics/term_3/finance_growth_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_physical_sciences/chemical_change_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_physical_sciences/chemical_change_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_physical_sciences/matter_materials_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_physical_sciences/motion_energy_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_accounting/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_accounting/budgeting_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_accounting/control_accounts_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_accounting/debtors_age_analysis_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_accounting/fixed_assets_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/business_plan_transformation_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/citizenship_responsibilities_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/human_resources_function_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/presentation_of_information_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/start_business_venture_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_mathematics/functions_graphs_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_physical_sciences/chemical_bonding_intermolecular_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_physical_sciences/chemical_bonding_intermolecular_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_physical_sciences/vectors_newton_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/analysis_interpretation_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/cash_budget_variance_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/concepts_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/cost_accounting_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/term2/inventory_systems_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/term2/reconciliation_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/vat_analysis_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_1/human_resources_function_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_mathematics/euclidean_geometry_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_mathematics/euclidean_geometry_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_physical_sciences/electrodynamics_circuits_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_physical_sciences/electrodynamics_circuits_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_physical_sciences/momentum_impulse_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_physical_sciences/momentum_impulse_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_physical_sciences/organic_chemistry_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade8_mathematics/geometry_2d_shapes_svg.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade8_mathematics/interpret_data_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade8_mathematics/transformation_geometry_svg.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade9_mathematics/area_perimeter_2d_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade9_mathematics/data_interpret_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_animal_nutrition_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_plant_responses_environment_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/natural_sciences/ns7_acids_bases_neutrals_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/natural_sciences/ns7_acids_bases_neutrals_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/natural_sciences/ns7_heat_insulation_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/physical_sciences/electrostatics_electromagnetism_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/physical_sciences/electrostatics_electromagnetism_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/physical_sciences/ideal_gases_thermal_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/physical_sciences/ps11_acids_bases_stoichiometry_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/physical_sciences/ps12_electrochemistry_galvanic_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/physical_sciences/ps12_electrochemistry_galvanic_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/physical_sciences/work_energy_power_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/technical_mathematics/circles_angular_movement_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/technical_mathematics/circles_angular_movement_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/technical_mathematics/mensuration_calculus_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/technical_mathematics/mensuration_calculus_archetypes_26_38.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firestore.rules', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'public/manifest.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/run_universal_comprehensive_diagram_audit.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/topic_diagram_policy_manifest.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/constants/landingCopy.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/admin/AdminView.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/admin/SchoolAdminView.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/dev/UniversalWorkspaceHarness.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/exam/PostExamTriageModal.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/parent/ParentDashboard.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/student/LearnerAppContainer.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/student/TodaysDeskView.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/teacher/AssessmentGenerator.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/teacher/ClassManagerModal.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/teacher/PrintableTestModal.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/teacher/TeacherDashboard.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/teacher/sampleClassesData.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/teacher/tabs/TeacherRostersTab.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/LandingPage.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/landing/CapsNscClarity.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/landing/PerspectiveShowcase.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/workspace/modalities/MathModalityRenderer.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/workspace/shared/mathx/MathAnswerArea.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/workspace/shared/mathx/MathLitDiagramRenderer.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/workspace/visual_aids/CognitiveSidecarDrawer.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/workspace/visual_aids/visualAidRegistry.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/firebase-config.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/hooks/useAuthentication.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/views/StudentWorkspaceView.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'vite.config.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.agents/hooks.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.agents/hooks/anti_shortcut_hook.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'all_subjects_50_archetype_and_diagram_master_plan.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/_sa_context_entropy.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/cost_accounting_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/ethics_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/final_accounts_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/final_accounts_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/financial_info_concepts_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/gaap_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/internal_control_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/internal_control_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/sole_trader_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/vat_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_accounting/vat_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_1/business_functions_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_1/interrelationship_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_1/macro_environment_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_1/macro_environment_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_2/concept_of_quality_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_2/concept_of_quality_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_2/forms_of_ownership_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_2/forms_of_ownership_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_2/social_responsibility_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_2/social_responsibility_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_2/socio_economic_issues_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_3/business_opportunities_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_3/contracts_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_3/creative_thinking_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_3/creative_thinking_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_3/presentation_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_4/relationships_team_performance_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade10_business_studies/term_4/self_management_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_accounting/bank_reconciliation_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_accounting/budgeting_legacy_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_accounting/clubs_nonprofit_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_accounting/cost_accounting_legacy_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_accounting/ethics_legacy_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_accounting/internal_control_legacy_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/adapting_to_challenges_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/avenues_of_acquiring_businesses_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/benefits_of_a_company_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/benefits_of_a_company_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/business_sectors_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/business_sectors_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/business_sectors_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/influences_on_business_environments_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/influences_on_business_environments_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/influences_on_business_environments_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/influences_on_business_environments_legacy_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/socio_economic_issues_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/socio_economic_issues_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/the_challenges_of_the_business_environments_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/the_challenges_of_the_business_environments_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/the_challenges_of_the_business_environments_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_1/the_challenges_of_the_business_environments_legacy_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_2/creative_thinking_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_2/marketing_function_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_2/marketing_function_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_2/professionalism_and_ethics_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_2/professionalism_and_ethics_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_2/stress_crisis_change_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_2/stress_crisis_change_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_2/stress_crisis_change_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/business_plan_transformation_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/business_plan_transformation_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/citizenship_responsibilities_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/citizenship_responsibilities_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/citizenship_responsibilities_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/human_resources_function_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/human_resources_function_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/presentation_of_information_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/presentation_of_information_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/presentation_of_information_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/start_business_venture_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_3/start_business_venture_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_4/team_dynamics_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_4/team_dynamics_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade11_business_studies/term_4/team_dynamics_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/accounting_equation_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/accounting_equation_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/budgets_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/cash_budget_variance_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/cash_budget_variance_legacy_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/cost_accounting_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/cost_accounting_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/debtors_age_analysis_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/disposal_of_tangible_assets_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/disposal_of_tangible_assets_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/disposal_of_tangible_assets_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/disposal_of_tangible_assets_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/disposal_of_tangible_assets_legacy_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/financial_statements_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/term2/creditors_reconciliation_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/term2/fixed_assets_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/term2/inventories_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/vat_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_accounting/vat_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_1/creative_thinking_problem_solving_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_1/creative_thinking_problem_solving_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_1/ethics_and_professionalism_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_1/ethics_and_professionalism_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_1/human_resources_function_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_1/impact_of_legislation_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_1/impact_of_legislation_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_1/macro_environment_strategies_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_1/macro_environment_strategies_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_2/business_sectors_environments_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_2/business_sectors_environments_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_2/investment_securities_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_2/management_and_leadership_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_2/quality_of_performance_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_2/quality_of_performance_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_2/quality_of_performance_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_2/team_performance_conflict_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_3/forms_of_ownership_success_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_3/forms_of_ownership_success_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_3/forms_of_ownership_success_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_3/human_rights_inclusivity_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_3/human_rights_inclusivity_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_3/presentation_data_responses_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_3/presentation_data_responses_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_3/presentation_data_responses_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_3/social_responsibility_csr_csi_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/grade12_business_studies/term_3/social_responsibility_csr_csi_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls10_biodiversity_classification_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls10_biodiversity_classification_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls10_biospheres_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls10_biospheres_to_ecosystems_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls10_biospheres_to_ecosystems_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls10_history_of_life_earth_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls10_support_systems_animals_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls10_support_systems_animals_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls10_transport_systems_animals_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls10_transport_systems_animals_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_animal_nutrition_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_animal_nutrition_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_animal_nutrition_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_biodiversity_animals_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_biodiversity_animals_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_biodiversity_animals_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_biodiversity_animals_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_biodiversity_plants_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_biodiversity_plants_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_biodiversity_plants_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_cellular_respiration_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_cellular_respiration_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_excretion_humans_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_excretion_humans_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_gaseous_exchange_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_gaseous_exchange_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_gaseous_exchange_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_human_impact_environment_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_microorganisms_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_population_ecology_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls11_population_ecology_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_dna_code_of_life_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_dna_code_of_life_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_endocrine_homeostasis_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_endocrine_homeostasis_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_endocrine_homeostasis_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_evolution_natural_selection_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_evolution_natural_selection_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_evolution_natural_selection_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_evolution_natural_selection_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_genetics_inheritance_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_genetics_inheritance_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_genetics_inheritance_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_human_evolution_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_human_evolution_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_human_evolution_generator.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_human_reproduction_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_human_reproduction_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_human_reproduction_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_human_responses_environment_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_human_responses_environment_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_human_responses_environment_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_meiosis_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_meiosis_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_meiosis_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_plant_responses_environment_archetypes_01_25.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_plant_responses_environment_archetypes_26_50.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_plant_responses_environment_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/app/utils/life_sciences/ls12_reproductive_strategies_vertebrates_common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/tests/test_ped6_teacher_assessment.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'caps-ai-backend/tests/test_ped7_part_marks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'chat gpt landing page concept.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'e2e/engine/hint_progression.spec.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'e2e/engine/post_exam_triage_dynamic.spec.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'e2e/engine/pre_submit_memo_isolation.spec.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'hint_system_specification.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'landing-page-preview.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'public/diagrams/source_plates/human_skeleton_raw.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'public/landing-page-preview.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/audit_23k_quality.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/audit_coherence_cloud_judge.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/audit_concept_knowledge_graph.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/audit_exam_lifecycle.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/audit_pedagogical_funnel.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/audit_ui_playwright_gallery.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/auto4_recheck_and_factcheck_workflow.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/build_auto2_recheck_packets.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/build_curriculum_concept_graph.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/build_stage_b_packets.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/build_stage_c_payloads.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/pedagogical_referee_workflow.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/prepare_skeleton_plate.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/render_skeleton_plate.cjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/verify_23k_no_shortcuts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/verify_no_normalizer_masking.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/verify_ped4_simulearn_retry.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/verify_ped5_visual_aids.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/verify_ped7_breakdown_ui.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/verify_ui_polish_flows.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/admin/school/SchoolPacingAndFacultyPanels.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/admin/school/SchoolParentBroadcastPanel.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/admin/school/SchoolSasamsAndPaymentsPanels.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/admin/school/schoolAdminStaticData.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/parent/ParentModals.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/parent/ParentPulseInbox.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/parent/parentDemoLearners.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/teacher/TeacherParentNoticeModal.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/landing/WorkspaceSimuLearnShowcase.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/landing/simuLearnScenesData.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/workspace/shared/PromptMarkdownRenderer.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/workspace/shared/WorkspaceVerdictAndMemo.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/services/parentPulseService.js', LF will be replaced by CRLF the next time Git touches it
+PS C:\Users\princ\fundile-tlassistant-vite> git commit -m "feat(v7): Landing Page V7, offline PWA auth, Unified Daylight cockpits & POPIA In-App Parent Inbox"
+
+=== Validating Gr10 Accounting | 'Cost accounting' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Ethics' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Financial accounts and year end adjustments of a sole trader' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Financial Information and GAAP' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Difference between financial and managerial accounting' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Accounting principles' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Informal or indigenous bookkeeping systems' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Internal control' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Managing Resources' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Salaries and wages journal' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Analysis and Interpretation of financial statements of a sole trader' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Financial accounting of a sole trader' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Analysis and Interpretation of financial statements of a sole trader' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+=== Validating Gr10 Accounting | 'Financial statements of a sole trader' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Accounting | 'Valued Added Tax' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Business functions & the activities of business' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Business sectors' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'The interrelationship of the micro market & macro environments' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'The macro environment' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'The market environment' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Micro environment' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'The concept of quality' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Entrepreneurial qualities' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Forms of ownership' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Social responsibility' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Contemporary socio economic issues' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Business location decisions' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Business opportunities & related factors' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Understanding business plans & implications' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Contracts' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Creative thinking and problem solving' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Presentation of business information' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Business Studies | 'Self management' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Mathematics | 'Algebraic expressions' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Technical Mathematics | 'Introduction' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Technical Mathematics | 'Number Systems' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Technical Mathematics | 'Algebraic expressions' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Mathematics | 'Equations and inequalities' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Technical Mathematics | 'Equalities and inequalities' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Mathematics | 'Exponents' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Technical Mathematics | 'Exponents' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Mathematics | 'Trigonometry 1' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Mathematics | 'Trigonometry 2' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Technical Mathematics | 'Trigonometry' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Mathematics | 'Analytical geometry' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Mathematics | 'Euclidean geometry 1' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Mathematics | 'Euclidean geometry 2' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Mathematics | 'Statistics' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Mathematics | 'Measurements' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Mathematical Literacy | 'Probability' (52 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 52/52 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr10 Mathematics | 'Probability' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Non profit Organisations or Clubs' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Control accounts' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Cost accounting Manufacturing' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Reconciliations' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Debtors age analysis' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Ethics' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Fixed Tangible Assets' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Partnerships: Income Statement' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Internal Control' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Inventory systems' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Partnerships: Income Statement' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+=== Validating Gr11 Accounting | 'Partnerships' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Analysis and Intepretation of financial statements' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Accounting | 'Value added tax' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Adapting to challenges in the business environment' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Avenues of acquiring businesses' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Benefits of a company over other forms of ownership' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Business sectors' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Influencies on business environments' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Contemporary socio economic factors & businesses' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Creative thinking & problem solving' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'The marketing function' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'The production function' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Ethics and professionalism' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Stress crisis & change management' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Transformation of a business plan into an action plan' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Citizenship & responsibilities' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Assessment of enterpreneural qualities in business' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Introduction to the human resources function' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Presentation of business information' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'A business venture based on a business plan' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Business Studies | 'Team dynamics & conflict management' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Mathematics | 'Analytical geometry' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 50/50 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Mathematics | 'Euclidean geometry' (55 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 55/55 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Mathematics | 'Equations and inequalities' (59 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 59/59 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Technical Mathematics | 'Equations' (59 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 59/59 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Mathematics | 'Exponents and surds' (58 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 58/58 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Technical Mathematics | 'Exponents and surds' (58 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 58/58 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Technical Mathematics | 'Logarithms' (58 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [PASS] 50/50 semantic subskills | 0 GNR | 0 MISSING | 58/58 seed-varied
+
+OVERALL RESULT: PASS (Exit Code 0)
+
+=== Validating Gr11 Mathematics | 'Linear programming' (50 subskills, 0 shims, policy=VECTOR_2D_OR_GRAPH) ===
+  [FAIL] GENERATED_NOT_RENDERED (23): ["01_translate_at_most_and_maximum_resource_constraint -> ['invalid_or_unsupported_schema_for_linear_programming', 'static_diagram_spec_across_seeds', 'unrecognized_diagram_kind_linear_programming']", "02_translate_at_least_and_minimum_demand_constraint -> ['invalid_or_unsupported_schema_for_linear_programming', 'static_diagram_spec_across_seeds', 'unrecognized_diagram_kind_linear_programming']", "03_translate_ratio_and_proportional_production_constraint -> ['invalid_or_unsupported_schema_for_linear_programming', 'static_diagram_spec_across_seeds', 'unrecognized_diagram_kind_linear_programming']", "04_translate_at_least_twice_as_many_y_as_x_constraint -> ['invalid_or_unsupported_schema_for_linear_programming', 'static_diagram_spec_across_seeds', 'unrecognized_diagram_kind_linear_programming']", "05_implicit_non_negativity_and_integer_domain_constraints -> ['invalid_or_unsupported_schema_for_linear_programming', 'static_diagram_spec_across_seeds', 'unrecognized_diagram_kind_linear_programming']", "06_formulate_two_resource_manufacturing_system_from_table -> ['invalid_or_unsupported_schema_for_linear_programming', 'static_diagram_spec_across_seeds', 'unrecognized_diagram_kind_linear_programming']", "07_formulate_dietary_and_nutritional_minimum_constraints -> ['invalid_or_unsupported_schema_for_linear_programming', 'static_diagram_spec_across_seeds', 'unrecognized_diagram_kind_linear_programming']", "08_formulate_transport_fleet_capacity_and_budget_constraints -> ['invalid_or_unsupported_schema_for_linear_programming', 'static_diagram_spec_across_seeds', 'unrecognized_diagram_kind_linear_programming']"]
+
+OVERALL RESULT: FAIL (1 error groups detected)
+[POLICY GATE FAIL] Staged topic failed validation: Gr11 Mathematics - 'Linear programming'
+PS C:\Users\princ\fundile-tlassistant-vite> git push origin main
+Everything up-to-date
+PS C:\Users\princ\fundile-tlassistant-vite>

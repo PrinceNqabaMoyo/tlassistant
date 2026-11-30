@@ -23,20 +23,24 @@ GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 if not GOOGLE_API_KEY:
     print("Warning: GOOGLE_API_KEY not found. The application will not be able to connect to the Gemini API.")
 
+from app.utils.auth_guard import get_allowed_cors_origins, apply_security_headers
+
 app = Flask(__name__)
-CORS(app)
+CORS(app, resources={r"/*": {"origins": get_allowed_cors_origins()}}, supports_credentials=True)
+app.after_request(apply_security_headers)
 
 # --- FastAPI Sub-Applications for specialized modules ---
 grade10_acct_app = FastAPI(title="Grade 10 Accounting API")
 
-# Setup CORS for FastAPI as well
+# Setup strict origin-scoped CORS for FastAPI (never '*' with allow_credentials=True)
 from fastapi.middleware.cors import CORSMiddleware
 grade10_acct_app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[o for o in get_allowed_cors_origins() if isinstance(o, str)],
+    allow_origin_regex=r"^http://(?:192\.168|10)\.\d{1,3}\.\d{1,3}:(?:5173|4173)$",
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 from app.api.grade10_accounting import router as grade10_acct_router

@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ShieldAlert } from 'lucide-react';
 import { AdminDashboard, PendingPayments, UserManagement, InterestSubmissions } from '../forms/AdminForms';
 import SchoolAdminView from './SchoolAdminView';
 import SuperAdminArchetypeWorkbench from './SuperAdminArchetypeWorkbench';
+import SuperAdminIssueReportsView from './SuperAdminIssueReportsView';
 import {
   SystemAnalyticsView,
   ContentManagementView,
@@ -14,17 +15,27 @@ import {
 const AdminView = ({ view, setView, db, currentUser }) => {
   const canManageSubscribers = Boolean(currentUser?.isOwner || currentUser?.isSuperAdmin);
   const isOfflineLocked = Boolean(currentUser?.offlinePrivilegedLock);
+  const [replayTarget, setReplayTarget] = useState(null);
 
   useEffect(() => {
     console.log('[AdminView] Current view state:', view);
   }, [view]);
 
   const handleNavigateDashboard = () => {
+    setReplayTarget(null);
     setView('dashboard');
   };
 
   const handleSelectView = (key) => {
+    if (key !== 'archetypeIteration' && key !== 'archetype_iteration') {
+      setReplayTarget(null);
+    }
     setView(key);
+  };
+
+  const handleReplayReportedSeed = (target) => {
+    setReplayTarget(target);
+    setView('archetypeIteration');
   };
 
   const renderAdminContent = () => {
@@ -43,10 +54,31 @@ const AdminView = ({ view, setView, db, currentUser }) => {
         return <SchoolAdminView currentUser={currentUser} db={db} onBack={handleNavigateDashboard} />;
       case 'archetypeIteration':
       case 'archetype_iteration':
-        return <SuperAdminArchetypeWorkbench currentUser={currentUser} onBack={handleNavigateDashboard} initialTab="iteration" />;
+        return (
+          <SuperAdminArchetypeWorkbench
+            currentUser={currentUser}
+            onBack={handleNavigateDashboard}
+            initialTab="iteration"
+            initialReplayTarget={replayTarget}
+            onClearReplayTarget={() => setReplayTarget(null)}
+          />
+        );
       case 'archetypeVetting':
       case 'archetype_vetting':
         return <SuperAdminArchetypeWorkbench currentUser={currentUser} onBack={handleNavigateDashboard} initialTab="diagrams" />;
+      case 'issueReports':
+      case 'questionIssues':
+        if (!canManageSubscribers) {
+          return <AdminDashboard setView={setView} onSelect={handleSelectView} currentUser={currentUser} db={db} />;
+        }
+        return (
+          <SuperAdminIssueReportsView
+            currentUser={currentUser}
+            db={db}
+            onBack={handleNavigateDashboard}
+            onReplaySeed={handleReplayReportedSeed}
+          />
+        );
       case 'systemAnalytics':
         return <SystemAnalyticsView onBack={handleNavigateDashboard} />;
       case 'contentManagement':

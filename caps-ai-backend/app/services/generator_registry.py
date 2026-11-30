@@ -687,7 +687,18 @@ def _adapt_multi_item_generator(gen_func: Callable) -> Callable:
             sub = None
         qtype = kw.get("question_type", "mixed")
 
+        stage_val = kw.get("stage")
+        stg = {"stage": stage_val} if stage_val is not None else {}
         attempts = [
+            *(
+                [
+                    lambda: gen_func(count=count, seed=seed_val, difficulty=diff, subskill=sub, question_type=qtype, **stg),
+                    lambda: gen_func(count=count, seed=seed_val, difficulty=diff, subskill=sub, **stg),
+                    lambda: gen_func(count=count, seed=seed_val, difficulty=diff, **stg),
+                    lambda: gen_func(count=count, seed=seed_val, **stg),
+                ]
+                if stg else []
+            ),
             lambda: gen_func(count=count, seed=seed_val, difficulty=diff, subskill=sub, question_type=qtype),
             lambda: gen_func(count=count, seed=seed_val, difficulty=diff, subskill=None, question_type=qtype),
             lambda: gen_func(count=count, seed=seed_val, difficulty=diff),
@@ -1734,6 +1745,28 @@ def resolve_generator_key(topic: str, grade: str = "10", subject: str = "Mathema
         if resolved in ALL_GENERATORS:
             return resolved
 
+    # 3b. Subject- & Grade-scoped Accounting bookkeeping aliases (prevents 'journal' token misrouting to Salaries & Wages)
+    if s == "accounting":
+        if "vat" in t or "value added tax" in t or "valued added tax" in t:
+            vat_key = f"grade{g}_accounting_vat"
+            if vat_key in ALL_GENERATORS:
+                return vat_key
+        if g == "10" and any(
+            phrase in t
+            for phrase in (
+                "cash receipts",
+                "cash payments",
+                "debtors journal",
+                "creditors journal",
+                "petty cash",
+                "general ledger",
+                "trial balance",
+                "sole trader",
+            )
+        ):
+            if "grade10_accounting_sole_trader" in ALL_GENERATORS:
+                return "grade10_accounting_sole_trader"
+
     # 4. Strict scoped match within the exact same (subject, grade) in manifest
     # (Matches only within the requested subject/grade; NEVER leaks cross-subject)
     for (ms, mg, mt), mkey in CURRICULUM_MANIFEST.items():
@@ -2751,6 +2784,7 @@ def generate_variant(
         "seed": seed,
         "grade": grade_int,
         "topic": topic,
+        "stage": stage_name,
         "mode": effective_subskill if (_mod_pre and hasattr(_mod_pre, "BUILDERS") and effective_subskill in getattr(_mod_pre, "BUILDERS", {})) else effective_mode,
     }
     if subskill and subskill not in ("mixed", "all", "default"):

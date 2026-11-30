@@ -13,13 +13,13 @@ import random
 from typing import Any, Dict, List, Optional
 
 _SA_COMMERCE_CONTEXTS: List[str] = [
-    "Ubuntu Logistics (Pty) Ltd in Johannesburg",
+    "Ubuntu Commercial Traders in Johannesburg",
     "Karoo Fresh Foods in Cape Town",
     "eThekwini Solar Works in Durban",
     "Highveld Timber Traders in Pretoria",
     "Algoa Marine Supplies in Gqeberha",
-    "Mangaung Agri-Coop in Bloemfontein",
-    "Lowveld Citrus Exports in Mbombela",
+    "Mangaung Agri-Supplies in Bloemfontein",
+    "Lowveld Citrus Traders in Mbombela",
     "Limpopo Craft Textiles in Polokwane",
 ]
 

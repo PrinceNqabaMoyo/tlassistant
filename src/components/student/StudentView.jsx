@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect } from 'react';
-import { Workspace } from '../workspace';
 import { CurriculumHelper } from '../curriculum';
 import { CurriculumSelector } from '../forms/StudentForms';
 import { GradeSelector } from '../forms/StudentForms';
@@ -9,6 +8,10 @@ import ClassworkView from './ClassworkView';
 import StudentDashboard from './StudentDashboard';
 import { Loader2 } from 'lucide-react';
 import { CLASS_ASSIGNMENTS_BLOCKED_MESSAGE, isOwnerEmail } from '../../app/constants/access';
+
+const Workspace = React.lazy(() =>
+    import('../workspace').then((m) => ({ default: m.Workspace }))
+);
 
 const StudentView = ({
     view, setView, allCurricula, getAgentResponse, navigationStack, setNavigationStack, updateHelperNavigationLabel,

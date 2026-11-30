@@ -188,3 +188,7 @@ def list_archetypes() -> List[str]:
 def get_topic_archetypes() -> List[str]:
     """Returns the ordered list of all 50 semantic archetype keys for registry inspection."""
     return list(ORDERED_SUBSKILLS)
+
+# Interactive 2D Accounting Stationery Hook (Grades 10-12)
+from app.utils.accounting_ledger_builder import wrap_accounting_module_exports
+wrap_accounting_module_exports(globals(), grade=11, topic_family='clubs_nonprofit')

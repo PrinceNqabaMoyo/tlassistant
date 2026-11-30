@@ -33,15 +33,15 @@ const DemandCaptureForm = ({
     const [submitSuccess, setSubmitSuccess] = useState('');
 
     const containerClass = isLightPalette
-        ? 'rounded-[28px] border border-sky-100 bg-white p-6 shadow-lg shadow-sky-100/30 sm:p-8'
+        ? 'rounded-[28px] border border-[#CFE2FF] bg-gradient-to-b from-[#F5F9FF] to-[#EBF3FF] p-6 shadow-[0_20px_50px_-24px_rgba(21,94,239,0.20)] sm:p-8'
         : 'rounded-[28px] border border-white/10 bg-slate-900/90 p-6 shadow-2xl backdrop-blur-md sm:p-8';
-    const titleClass = isLightPalette ? 'text-slate-950' : 'text-white';
-    const bodyClass = isLightPalette ? 'text-slate-600' : 'text-slate-300';
-    const labelClass = isLightPalette ? 'block text-sm font-medium text-slate-700' : 'block text-sm font-medium text-slate-300';
+    const titleClass = isLightPalette ? 'text-[#061B3A]' : 'text-white';
+    const bodyClass = isLightPalette ? 'text-[#243B5A]' : 'text-slate-300';
+    const labelClass = isLightPalette ? 'block text-sm font-semibold text-[#061B3A]' : 'block text-sm font-medium text-slate-300';
     const inputClass = isLightPalette
-        ? 'mt-2 block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-[#2B7BD8] focus:ring-2 focus:ring-[#2B7BD8]/15'
+        ? 'mt-2 block w-full rounded-2xl border border-[#CFE2FF] bg-white px-4 py-3 text-[#061B3A] outline-none transition focus:border-[#155EEF] focus:ring-2 focus:ring-[#155EEF]/20'
         : 'mt-2 block w-full rounded-2xl border border-slate-700/80 bg-slate-950/80 px-4 py-3 text-white placeholder-slate-500 outline-none transition focus:border-[#2B7BD8] focus:ring-2 focus:ring-[#2B7BD8]/30';
-    const mutedClass = isLightPalette ? 'text-xs leading-6 text-slate-500' : 'text-xs leading-6 text-slate-400';
+    const mutedClass = isLightPalette ? 'text-xs leading-6 text-[#476082]' : 'text-xs leading-6 text-slate-400';
 
     const formTitle = useMemo(() => title || 'Tell Fundile what you need next', [title]);
     const formDescription = useMemo(
@@ -110,8 +110,8 @@ const DemandCaptureForm = ({
 
     return (
         <div className={containerClass}>
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#FFD166]">Interest form</p>
-            <h3 className={`mt-4 text-2xl font-semibold ${titleClass}`} style={{ fontFamily: 'Afacad, sans-serif' }}>
+            <p className={`text-xs sm:text-sm font-bold uppercase tracking-[0.22em] ${isLightPalette ? 'text-[#FF7A00]' : 'text-[#FFD166]'}`}>Interest form</p>
+            <h3 className={`mt-3 text-2xl sm:text-3xl font-bold ${titleClass}`} style={{ fontFamily: 'Afacad, sans-serif' }}>
                 {formTitle}
             </h3>
             <p className={`mt-3 text-sm leading-7 ${bodyClass}`}>

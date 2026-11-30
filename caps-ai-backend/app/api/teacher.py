@@ -7,10 +7,21 @@ from flask import Blueprint, request, jsonify
 from app.utils.firebase_admin_client import get_firestore_client
 from app.services.generator_registry import generate_variant, ALL_GENERATORS, resolve_generator_key
 from app.services.llm_provider import get_llm_provider
+from app.utils.auth_guard import require_auth
+from app.utils.http_rate_limiter import rate_limit
 
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
 teacher_bp = Blueprint('teacher', __name__)
+
+
+def _assert_teacher_self_or_admin(target_teacher_id: str):
+    profile = getattr(request, "auth_profile", {}) or {}
+    if profile.get("is_owner"):
+        return None
+    if str(profile.get("uid") or "") != str(target_teacher_id):
+        return jsonify({"error": "Forbidden: cannot access another educator's records."}), 403
+    return None
 
 def get_teacher_tier_status(teacher_id, firestore_db):
     """Check if teacher qualifies for free tier (average 15+ subscribed students per class)."""
@@ -46,8 +57,13 @@ def get_teacher_tier_status(teacher_id, firestore_db):
         return {'qualifies': False, 'average': 0, 'total_classes': 0}
 
 @teacher_bp.route('/tier-status/<teacher_id>', methods=['GET'])
+@require_auth(roles=('admin', 'teacher'))
+@rate_limit('teacher_read', max_requests=40, window_seconds=60)
 def get_teacher_tier(teacher_id):
     """Returns whether the teacher qualifies for the free tier."""
+    deny = _assert_teacher_self_or_admin(teacher_id)
+    if deny is not None:
+        return deny
     try:
         firestore_db = get_firestore_client()
         result = get_teacher_tier_status(teacher_id, firestore_db)
@@ -56,8 +72,13 @@ def get_teacher_tier(teacher_id):
         return jsonify({"error": str(e)}), 500
 
 @teacher_bp.route('/classes/<teacher_id>', methods=['GET'])
+@require_auth(roles=('admin', 'teacher'))
+@rate_limit('teacher_read', max_requests=40, window_seconds=60)
 def get_teacher_classes(teacher_id):
     """Get all classes for a teacher."""
+    deny = _assert_teacher_self_or_admin(teacher_id)
+    if deny is not None:
+        return deny
     try:
         firestore_db = get_firestore_client()
         classes_ref = firestore_db.collection('artifacts').document('tlassistant').collection('users').document(teacher_id).collection('teacher_classes')
@@ -492,6 +513,8 @@ def regenerate_question():
 
 
 @teacher_bp.route('/copilot-assist', methods=['POST'])
+@require_auth(roles=('admin', 'teacher'))
+@rate_limit('teacher_copilot', max_requests=20, window_seconds=60)
 def copilot_assist():
     """
     Grounded Teacher AI Copilot:

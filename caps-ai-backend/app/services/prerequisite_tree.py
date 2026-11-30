@@ -18,12 +18,24 @@ import re
 
 _GRAPH_PATH = pathlib.Path(__file__).resolve().parent.parent / "data" / "curriculum_concept_graph.json"
 CONCEPT_GRAPH: Dict[str, Any] = {}
-if _GRAPH_PATH.exists():
-    try:
-        with open(_GRAPH_PATH, "r", encoding="utf-8") as _f:
-            CONCEPT_GRAPH = json.load(_f)
-    except Exception:
-        CONCEPT_GRAPH = {}
+_GRAPH_MTIME: float = 0.0
+
+
+def _ensure_concept_graph_loaded() -> Dict[str, Any]:
+    global CONCEPT_GRAPH, _GRAPH_MTIME
+    if _GRAPH_PATH.exists():
+        try:
+            mtime = _GRAPH_PATH.stat().st_mtime
+            if not CONCEPT_GRAPH or mtime > _GRAPH_MTIME:
+                with open(_GRAPH_PATH, "r", encoding="utf-8") as _f:
+                    CONCEPT_GRAPH = json.load(_f)
+                _GRAPH_MTIME = mtime
+        except Exception:
+            pass
+    return CONCEPT_GRAPH
+
+
+_ensure_concept_graph_loaded()
 
 
 def canonical_node_id(subject: str, grade: Any, topic: str) -> str:
@@ -358,12 +370,258 @@ def normalize_key(subject: str, grade: str, topic: str) -> str:
     return f"{norm_subj}:{norm_grade}:{norm_topic}"
 
 
+def resolve_topic_node(subject: str, grade: Any, topic: str) -> Optional[Dict[str, Any]]:
+    """Resolves (subject, grade, topic) to its authoritative node in curriculum_concept_graph.json v2.0."""
+    graph = _ensure_concept_graph_loaded()
+    nodes = graph.get("nodes", {})
+    if not nodes:
+        return None
+    can_id = canonical_node_id(subject, grade, topic)
+    if can_id in nodes:
+        return nodes[can_id]
+
+    subj_prefix = can_id.split(":")[0]
+    g_str = str(grade or "").strip()
+    t_low = str(topic or "").strip().lower()
+    # Scoped fuzzy match within (subject_key, grade)
+    best = None
+    best_overlap = 0
+    t_words = set(re.findall(r"[a-z0-9]{3,}", t_low))
+    for k, n in nodes.items():
+        if n.get("grade") != g_str or not k.startswith(subj_prefix + ":"):
+            continue
+        n_name = n.get("topic_name", "").lower()
+        if t_low and (t_low in n_name or n_name in t_low):
+            return n
+        nw = set(re.findall(r"[a-z0-9]{3,}", n_name))
+        ov = len(t_words & nw)
+        if ov > best_overlap:
+            best_overlap = ov
+            best = n
+    if best:
+        return best
+    # Fallback to first topic in (subject_key, grade)
+    for k, n in nodes.items():
+        if n.get("grade") == g_str and k.startswith(subj_prefix + ":"):
+            return n
+    return None
+
+
+def get_topic_handoff_frontier(
+    subject: str,
+    grade: Any,
+    topic: str,
+    diagnostic_pct: Optional[float] = None,
+) -> Optional[Dict[str, Any]]:
+    """Returns the Grade G-1 -> Grade G handoff frontier and Diagnostic-to-Frontier entry cursor."""
+    node = resolve_topic_node(subject, grade, topic)
+    if not node:
+        return None
+
+    subs = node.get("subskills", [])
+    h_idx = int(node.get("handoff_entry_index", 0))
+    ex_idx = int(node.get("exam_synthesis_start_index", max(1, int(len(subs) * 0.72))))
+    h_sub = node.get("handoff_entry_subskill") or (subs[h_idx] if h_idx < len(subs) else subs[0])
+    ex_sub = node.get("exam_synthesis_entry_subskill") or (subs[ex_idx] if ex_idx < len(subs) else subs[-1])
+    prov = node.get("subskill_provenance", [])
+
+    if diagnostic_pct is not None:
+        pct = float(diagnostic_pct)
+        if pct >= 80.0:
+            rec_stage = "assessment"
+            rec_idx = ex_idx
+            rec_sub = ex_sub
+        elif pct >= 60.0:
+            rec_stage = "practice"
+            rec_idx = h_idx
+            rec_sub = h_sub
+        else:
+            rec_stage = "scaffold"
+            rec_idx = 0
+            rec_sub = subs[0] if subs else ""
+    else:
+        rec_stage = "practice"
+        rec_idx = h_idx
+        rec_sub = h_sub
+
+    return {
+        "node_id": node.get("node_id"),
+        "subject": node.get("subject"),
+        "subject_key": node.get("subject_key"),
+        "grade": str(node.get("grade")),
+        "topic": node.get("topic_name"),
+        "total_subskills": len(subs),
+        "handoff_entry_index": h_idx,
+        "handoff_entry_subskill": h_sub,
+        "exam_synthesis_start_index": ex_idx,
+        "exam_synthesis_entry_subskill": ex_sub,
+        "prior_grade_bridge_subskills": subs[:h_idx],
+        "recommended_stage": rec_stage,
+        "recommended_start_index": rec_idx,
+        "recommended_start_subskill": rec_sub,
+        "subskill_provenance": prov,
+        "math_tool_bridge": node.get("math_tool_bridge"),
+    }
+
+
+def resolve_archetype_regression(
+    subject: str,
+    grade: Any,
+    topic: str,
+    failing_subskill: str = "",
+    consecutive_errors: int = 1,
+    misconception_tags: Optional[List[str]] = None,
+    missed_criteria: Optional[List[str]] = None,
+) -> Optional[Dict[str, Any]]:
+    """Misconception- & step-keyword-aware brick selector on the Concept-DAG v2.0.
+
+    - Strike 1 (consecutive_errors <= 1): targets same-grade component subskill (unless already in bridge).
+    - Strike 2 (consecutive_errors == 2): steps down to Grade G-1 prerequisite brick specific to the archetype.
+    - Strike 3+ (consecutive_errors >= 3): steps down to deep_root_prerequisite (Grade G-2) if available.
+    - Attaches optional secondary `math_tool_bridge` for quantitative Science/Commerce topics.
+    """
+    graph = _ensure_concept_graph_loaded()
+    nodes = graph.get("nodes", {})
+    node = resolve_topic_node(subject, grade, topic)
+    if not node:
+        return None
+
+    from app.data.curated_subject_strands import find_math_tool_bridge
+
+    subs = node.get("subskills", [])
+    ap = node.get("archetype_prerequisites") or {}
+    h_idx = int(node.get("handoff_entry_index", 0))
+    ex_idx = int(node.get("exam_synthesis_start_index", 0))
+    src_gr = int(node.get("grade", 10))
+
+    effective_sub = str(failing_subskill or "").strip()
+    if not effective_sub or effective_sub not in subs:
+        effective_sub = subs[ex_idx] if ex_idx < len(subs) else (subs[-1] if subs else "")
+
+    sub_idx = subs.index(effective_sub) if effective_sub in subs else ex_idx
+    bricks = list(ap.get(effective_sub, []))
+
+    # If failing subskill is an early bridge item without its own bricks, synthesize vertical descent brick
+    if not bricks:
+        v_edge = graph.get("vertical_prerequisites", {}).get(node["node_id"])
+        if v_edge:
+            bricks = [{
+                "brick_role": "prior_grade_prerequisite",
+                "expected_grade": str(v_edge.get("expected_grade") or v_edge.get("target_grade")),
+                "target_node": v_edge["target_node"],
+                "target_subject": v_edge.get("target_subject") or node["subject"],
+                "target_grade": str(v_edge["target_grade"]),
+                "target_topic": v_edge["target_topic"],
+                "target_subskill": v_edge["target_subskill"],
+                "concept_label": v_edge.get("gap_title") or v_edge["target_topic"],
+                "trigger_keywords": [],
+            }]
+        elif subs:
+            bricks = [{
+                "brick_role": "same_grade_component",
+                "expected_grade": str(src_gr),
+                "target_node": node["node_id"],
+                "target_subject": node["subject"],
+                "target_grade": str(src_gr),
+                "target_topic": node["topic_name"],
+                "target_subskill": subs[0],
+                "concept_label": f"Core foundation ({node['topic_name']})",
+                "trigger_keywords": [],
+            }]
+
+    if not bricks:
+        return None
+
+    signal_text = " ".join((misconception_tags or []) + (missed_criteria or []) + [effective_sub]).lower()
+    signal_tokens = set(re.findall(r"[a-z0-9]{3,}", signal_text))
+
+    already_in_bridge = sub_idx < h_idx
+    if consecutive_errors <= 1 and not already_in_bridge:
+        desired_roles = ("same_grade_component", "prior_grade_prerequisite", "deep_root_prerequisite")
+    elif consecutive_errors == 2 or (consecutive_errors <= 2 and already_in_bridge):
+        desired_roles = ("prior_grade_prerequisite", "deep_root_prerequisite", "same_grade_component")
+    else:
+        desired_roles = ("deep_root_prerequisite", "prior_grade_prerequisite", "same_grade_component")
+
+    chosen = None
+    for role in desired_roles:
+        role_cands = [b for b in bricks if b.get("brick_role") == role]
+        if not role_cands:
+            continue
+        best_b = role_cands[0]
+        best_sc = -1.0
+        for b in role_cands:
+            kw_toks = set(b.get("trigger_keywords") or []) | set(re.findall(r"[a-z0-9]{3,}", str(b.get("target_subskill", "")).lower()))
+            sc = len(signal_tokens & kw_toks) * 5.0
+            if sc > best_sc:
+                best_sc = sc
+                best_b = b
+        chosen = dict(best_b)
+        break
+
+    if not chosen:
+        chosen = dict(bricks[0])
+
+    # Normalize expected_grade for same_grade_component vs prior_grade_prerequisite
+    t_node_id = chosen.get("target_node", node["node_id"])
+    t_subj_key = t_node_id.split(":")[0]
+    if chosen.get("brick_role") == "same_grade_component":
+        exp_gr = str(chosen.get("expected_grade") or src_gr)
+        action = "regress_intra_topic_foundation"
+    else:
+        exp_gr = str(chosen.get("expected_grade") or chosen.get("target_grade") or max(7, src_gr - 1))
+        action = "regress_to_prerequisite"
+
+    math_bridge = find_math_tool_bridge(
+        subject_key=node.get("subject_key") or node["node_id"].split(":")[0],
+        grade=str(src_gr),
+        topic_name=node["topic_name"],
+        subskill_id=effective_sub,
+        misconception_tags=misconception_tags,
+        nodes=nodes,
+    )
+
+    explanation = (
+        f"Stepping to foundational skill: {chosen.get('concept_label')} "
+        f"before returning to Grade {src_gr} {node['topic_name']}."
+    )
+
+    return {
+        "action": action,
+        "brick_role": chosen.get("brick_role", "prior_grade_prerequisite"),
+        "expected_grade": exp_gr,
+        "concept_label": chosen.get("concept_label") or chosen.get("target_topic"),
+        "gap_title": chosen.get("concept_label") or chosen.get("target_topic"),
+        "subject_key": t_subj_key,
+        "target_node": t_node_id,
+        "target_subject": chosen.get("target_subject") or node["subject"],
+        "target_grade": str(chosen.get("target_grade") or exp_gr),
+        "target_topic": chosen.get("target_topic") or node["topic_name"],
+        "target_subskill": chosen.get("target_subskill") or "",
+        "explanation": explanation,
+        "micro_drill_title": f"Grade {chosen.get('target_grade') or exp_gr} {chosen.get('target_topic')} Prerequisite Drill",
+        "math_tool_bridge": math_bridge,
+    }
+
+
 def get_prerequisite(subject: str, grade: str, topic: str, subskill: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """Look up direct prerequisite for the given subject, grade, and topic across all 458 topics.
-    Returns dictionary with target_grade, target_topic, target_subskill, gap_title, explanation, route.
+    When `subskill` is supplied, returns the archetype-specific prior-grade prerequisite brick.
     """
+    graph = _ensure_concept_graph_loaded()
+    if subskill:
+        arch_reg = resolve_archetype_regression(
+            subject=subject,
+            grade=grade,
+            topic=topic,
+            failing_subskill=subskill,
+            consecutive_errors=2,
+        )
+        if arch_reg and int(arch_reg.get("target_grade", 99)) < int(str(grade) if str(grade).isdigit() else 10):
+            return arch_reg
+
     can_id = canonical_node_id(subject, grade, topic)
-    vert_edges = CONCEPT_GRAPH.get("vertical_prerequisites", {})
+    vert_edges = graph.get("vertical_prerequisites", {})
     if can_id in vert_edges:
         return dict(vert_edges[can_id])
 

@@ -154,6 +154,7 @@ def normalize_memo(q: Dict[str, Any]) -> str:
             if isinstance(c_idx, int) and 0 <= c_idx < len(options):
                 c_ans = str(options[c_idx])
         c_ans = re.sub(r'^[A-D]\s*[\).]\s*', '', c_ans).strip()
+        c_ans = " ".join(ln.strip() for ln in c_ans.splitlines() if ln.strip())
         mark_tag = f"[{marks} mark{'s' if marks != 1 else ''}]"
         header = f"({letter}) **{c_ans}** {mark_tag}"
 
@@ -166,16 +167,50 @@ def normalize_memo(q: Dict[str, Any]) -> str:
         return header
 
     # -------------------------------------------------------------
-    # 2. Accounting / Tabular Journals & Statements
+    # 2. Accounting / Tabular Journals & Statements (4-Layer Official Memorandum)
     # -------------------------------------------------------------
     md_table = _build_completed_markdown_table(q)
-    correct_map = q.get("correct_map")
+    journal_obj = q.get("journal") if isinstance(q.get("journal"), dict) else {}
+    correct_map = q.get("correct_map") or journal_obj.get("correct_map")
+    cell_marks = q.get("cell_marks") or journal_obj.get("cell_marks") or {}
+    cell_hints = q.get("cell_hints") or journal_obj.get("cell_hints") or {}
+
     if md_table:
         mark_tag = f"[{marks} mark{'s' if marks != 1 else ''}]"
-        table_block = f"**Completed Memorandum Table** {mark_tag}\n\n{md_table}"
+        if existing_ws and "Official Marking Memorandum & Completed Table" in existing_ws:
+            return existing_ws
+
+        table_header = f"**Completed Memorandum Table** {mark_tag}"
+        rule_text = ""
+        hints_obj = q.get("hints") if isinstance(q.get("hints"), dict) else {}
+        t1 = _clean_str(hints_obj.get("tier_1") or hints_obj.get("tier1") or "")
+        t2 = _clean_str(hints_obj.get("tier_2") or hints_obj.get("tier2") or "")
+        if t1 or t2:
+            rule_text = " ".join(x for x in (t1, t2) if x)
+
+        calc_lines: List[str] = []
+        if isinstance(cell_hints, dict) and cell_hints:
+            for cid, ch in list(cell_hints.items())[:8]:
+                calc_lines.append(f"• `{cid}`: {_clean_str(ch)}")
+        elif isinstance(correct_map, dict) and correct_map:
+            for cid, val in list(correct_map.items())[:8]:
+                if str(cid).startswith("title_"):
+                    continue
+                cm = int(cell_marks.get(cid, 1)) if isinstance(cell_marks, dict) else 1
+                tick = "✓✓" if cm >= 2 else "✓"
+                calc_lines.append(f"• `{cid}` → **{val}** {tick} `[{cm} mark{'s' if cm != 1 else ''}]`")
+
+        sections_out = [table_header]
+        if rule_text:
+            sections_out.append(f"**1. Accounting Rule & Double-Entry Principle:**\n{rule_text}")
         if existing_ws and "Completed Accounting" not in existing_ws and "Completed Memorandum Table" not in existing_ws:
-            return f"{table_block}\n\n**Journal Derivations & Ledger Rules:**\n{existing_ws}"
-        return table_block
+            sections_out.append(f"**2. Step-by-Step Calculations & Procedural Working:**\n{existing_ws}")
+        elif calc_lines:
+            sections_out.append("**2. Step-by-Step Calculations & Cell Derivations:**\n" + "\n".join(calc_lines))
+        sections_out.append(f"**3. Completed Official Stationery Table:**\n\n{md_table}")
+        if calc_lines and existing_ws:
+            sections_out.append("**4. Cell-by-Cell Mark Allocation:**\n" + "\n".join(calc_lines))
+        return "\n\n".join(sections_out)
 
     if isinstance(correct_map, dict) and correct_map:
         entries = []

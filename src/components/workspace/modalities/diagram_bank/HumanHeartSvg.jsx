@@ -193,6 +193,73 @@ export default function HumanHeartSvg({
           </g>
         )}
 
+        {/* LIVE CARDIAC CYCLE ANIMATION OVERLAY (Exploratory Companion Mode Only — Question Mode stays 100% Static) */}
+        {allowViewSwitch && state !== 'static' && (
+          <g data-testid="heart-live-cycle-overlay" data-phase={state} className="pointer-events-none">
+            {state === 'atrial_systole' && (
+              <>
+                <circle cx="220" cy="225" r="28" fill="none" stroke="#2563EB" strokeWidth="3" strokeDasharray="5 3">
+                  <animate attributeName="r" values="32;22;32" dur="0.9s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="372" cy="212" r="26" fill="none" stroke="#DC2626" strokeWidth="3" strokeDasharray="5 3">
+                  <animate attributeName="r" values="30;20;30" dur="0.9s" repeatCount="indefinite" />
+                </circle>
+                <path id="ra_to_rv_path" d="M 222 225 Q 242 280 268 345" fill="none" stroke="#2563EB" strokeWidth="2.5" strokeOpacity="0.45" />
+                <path id="la_to_lv_path" d="M 372 215 Q 368 275 362 340" fill="none" stroke="#DC2626" strokeWidth="2.5" strokeOpacity="0.45" />
+                <circle r="6" fill="#2563EB">
+                  <animateMotion dur="0.85s" repeatCount="indefinite" path="M 222 225 Q 242 280 268 345" />
+                </circle>
+                <circle r="6" fill="#DC2626">
+                  <animateMotion dur="0.85s" repeatCount="indefinite" path="M 372 215 Q 368 275 362 340" />
+                </circle>
+                <rect x="195" y="438" width="210" height="24" rx="6" fill="#0F172A" fillOpacity="0.86" />
+                <text x="300" y="454" textAnchor="middle" fontSize="10.5" fontWeight="700" fontFamily="monospace" fill="#86EFAC">
+                  AV VALVES OPEN • SEMILUNAR CLOSED
+                </text>
+              </>
+            )}
+
+            {state === 'ventricular_systole' && (
+              <>
+                <ellipse cx="268" cy="350" rx="34" ry="44" fill="none" stroke="#2563EB" strokeWidth="3.5">
+                  <animate attributeName="rx" values="36;25;36" dur="0.8s" repeatCount="indefinite" />
+                </ellipse>
+                <ellipse cx="364" cy="340" rx="36" ry="48" fill="none" stroke="#DC2626" strokeWidth="4">
+                  <animate attributeName="rx" values="38;26;38" dur="0.8s" repeatCount="indefinite" />
+                </ellipse>
+                <circle r="6.5" fill="#2563EB">
+                  <animateMotion dur="0.8s" repeatCount="indefinite" path="M 268 345 Q 295 235 345 145" />
+                </circle>
+                <circle r="6.5" fill="#DC2626">
+                  <animateMotion dur="0.8s" repeatCount="indefinite" path="M 362 340 Q 325 215 300 95" />
+                </circle>
+                <rect x="172" y="438" width="256" height="24" rx="6" fill="#881337" fillOpacity="0.92" />
+                <text x="300" y="454" textAnchor="middle" fontSize="10.5" fontWeight="700" fontFamily="monospace" fill="#FDE68A">
+                  &quot;LUBB&quot; (AV SHUT) • SEMILUNAR OPEN → EJECTION
+                </text>
+              </>
+            )}
+
+            {state === 'general_diastole' && (
+              <>
+                <circle cx="308" cy="295" r="88" fill="none" stroke="#0EA5E9" strokeWidth="2.5" strokeDasharray="6 4">
+                  <animate attributeName="r" values="78;92;78" dur="1.2s" repeatCount="indefinite" />
+                </circle>
+                <circle r="5.5" fill="#2563EB">
+                  <animateMotion dur="1.1s" repeatCount="indefinite" path="M 210 120 Q 214 175 222 230" />
+                </circle>
+                <circle r="5.5" fill="#DC2626">
+                  <animateMotion dur="1.1s" repeatCount="indefinite" path="M 418 195 Q 395 205 372 215" />
+                </circle>
+                <rect x="175" y="438" width="250" height="24" rx="6" fill="#1E293B" fillOpacity="0.9" />
+                <text x="300" y="454" textAnchor="middle" fontSize="10.5" fontWeight="700" fontFamily="monospace" fill="#93C5FD">
+                  &quot;DUBB&quot; (SEMILUNAR SHUT) • PASSIVE REFILLING
+                </text>
+              </>
+            )}
+          </g>
+        )}
+
         {/* Dynamic Interactive Callouts Layer (Elbow leader lines + Pins + Landmark labels) */}
         <InteractiveCallouts
           pins={effectivePins}

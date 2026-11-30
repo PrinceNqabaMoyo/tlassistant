@@ -9,58 +9,67 @@ from typing import Dict, Any, List, Optional
 
 
 CANONICAL_SCRIPTS: Dict[str, Dict[str, Any]] = {
-    # 1. Accounting / EMS: Cash Receipts Journal & VAT Split
+    # 1. Accounting / EMS: Cash Receipts Journal & VAT Split (Sole Trader)
     "accounting_crj_vat": {
         "archetype": "crj_vat_split",
-        "title": "Recording Cash Sales with 15% VAT in the CRJ",
+        "title": "Recording Cash Sales with 15% VAT in the Cash Receipts Journal",
         "subject": "Accounting",
-        "total_duration_ms": 12000,
-        "grid_type": "journal_table",
-        "headers": ["Day", "Details", "Bank (Gross)", "Sales (Excl)", "VAT (15%)", "Cost of Sales"],
+        "total_duration_ms": 11000,
+        "grid_type": "accounting_table",
+        "business_title": "Cash Receipts Journal of Phambili Traders — March 2026 (CRJ1)",
+        "headers": ["Doc", "Day", "Details", "Fol", "Bank", "Sales", "Output VAT", "Cost of Sales"],
+        "initial_rows": [
+            [
+                {"cell_id": "r0_c0", "given_value": "CRT 01", "is_required": False},
+                {"cell_id": "r0_c1", "given_value": "4", "is_required": False},
+                {"cell_id": "r0_c2", "given_value": "Cash Sales", "is_required": False},
+                {"cell_id": "r0_c3", "given_value": "N1", "is_required": False},
+                {"cell_id": "r0_c4", "expected": "11500.00", "is_required": True, "tick": "✓"},
+                {"cell_id": "r0_c5", "expected": "10000.00", "is_required": True, "tick": "✓✓"},
+                {"cell_id": "r0_c6", "expected": "1500.00", "is_required": True, "tick": "☑"},
+                {"cell_id": "r0_c7", "given_value": "8000.00", "is_required": False},
+            ]
+        ],
         "frames": [
             {
                 "time_ms": 0,
-                "action": "highlight_prompt",
-                "target": "prompt_text",
-                "narrative": "Transaction: Sold merchandise for R1,150 cash. Cost of sales is R800. (VAT rate is 15%)."
+                "action": "introduce_ledger",
+                "operation_badge": "Step 1: Read Source Document",
+                "formula_note": "Cash Register Roll CRT 01: Total cash received = R11 500 (inclusive of 15% VAT). Cost of sales = R8 000.",
+                "narrative": "Inspect the pre-filled source document details (CRT 01, Day 4, Cash Sales). Identify which columns require entries."
             },
             {
-                "time_ms": 2500,
+                "time_ms": 2800,
                 "action": "type_cell",
-                "cell_id": "r0_c0",
-                "value": "12",
-                "label": "Day of transaction",
-                "narrative": "Record the date (12) in the Day column."
+                "cell_id": "r0_c4",
+                "value": "11500.00",
+                "target_header": "Bank",
+                "mark_badge": "1 Mark [A] ✓",
+                "operation_badge": "Step 2: Post Gross Bank Receipt",
+                "formula_note": "$\\text{Bank (Asset Dr)} = R11\\,500{,}00$ (full cash deposited)",
+                "narrative": "Bank always records the total VAT-inclusive cash received from customers: R11 500,00."
             },
             {
-                "time_ms": 4500,
+                "time_ms": 5800,
                 "action": "type_cell",
-                "cell_id": "r0_c1",
-                "value": "Cash",
-                "label": "Details column",
-                "narrative": "Details is 'Cash' (or CRT for cash register tape)."
+                "cell_id": "r0_c5",
+                "value": "10000.00",
+                "target_header": "Sales",
+                "mark_badge": "2 Marks [M+A] ✓✓",
+                "operation_badge": "Step 3: Extract Exclusive Sales",
+                "formula_note": "$\\text{Sales} = R11\\,500 \\times \\frac{100}{115} = R10\\,000{,}00$",
+                "narrative": "Since R11 500 represents 115% (100% Sales + 15% VAT), multiply by 100/115 to record exclusive Sales of R10 000,00."
             },
             {
-                "time_ms": 6500,
+                "time_ms": 8800,
                 "action": "type_cell",
-                "cell_id": "r0_c2",
-                "value": "1150.00",
-                "label": "Bank Gross (VAT Inclusive)",
-                "narrative": "Bank always receives the total gross cash amount: R1,150.00."
-            },
-            {
-                "time_ms": 8500,
-                "action": "formula_callout",
-                "latex": r"\text{Sales (Excl)} = 1150 \times \frac{100}{115} = 1000.00",
-                "narrative": "Extract VAT: Divide gross by 1.15 to find net Sales of R1,000.00."
-            },
-            {
-                "time_ms": 10000,
-                "action": "type_cell",
-                "cell_id": "r0_c3",
-                "value": "1000.00",
-                "label": "Sales Column (Exclusive)",
-                "narrative": "Record R1,000.00 in Sales and R150.00 in Output VAT."
+                "cell_id": "r0_c6",
+                "value": "1500.00",
+                "target_header": "Output VAT",
+                "mark_badge": "1 Mark [CA] ☑",
+                "operation_badge": "Step 4: Record Output VAT Liability",
+                "formula_note": "$\\text{Output VAT} = R11\\,500{,}00 - R10\\,000{,}00 = R1\\,500{,}00$",
+                "narrative": "Subtract exclusive Sales from Bank (or multiply R11 500 × 15/115) to post R1 500,00 to Output VAT. Verify Bank = Sales + Output VAT!"
             }
         ]
     },

@@ -174,3 +174,7 @@ def _auto1_wrap_gen(_orig_fn):
     return _wrapped
 generate = _auto1_wrap_gen(generate)
 generate_questions = _auto1_wrap_gen(generate_questions)
+
+# Interactive 2D Accounting Stationery Hook (Grades 10-12)
+from app.utils.accounting_ledger_builder import wrap_accounting_module_exports
+wrap_accounting_module_exports(globals(), grade=11, topic_family='partnerships')

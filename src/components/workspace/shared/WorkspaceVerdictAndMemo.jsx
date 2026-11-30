@@ -9,6 +9,7 @@ import {
     RotateCcw,
     Lightbulb,
     Award,
+    Compass,
     X
 } from 'lucide-react';
 import MathText from './mathx/MathText';
@@ -153,6 +154,8 @@ export default function WorkspaceVerdictAndMemo({
     onOpenTriageModal = () => {},
     onOpenSimuLearn = () => {},
     onTrySimilarVariant = null,
+    availableAids = [],
+    onExploreInteractiveModel = null,
 }) {
     const isVisible = !practiceRetryMode && (isChecked || Boolean(result));
     const maxMarks = Number(result?.max_marks ?? result?.max_score ?? result?.total ?? question?.marks ?? 6);
@@ -301,6 +304,19 @@ export default function WorkspaceVerdictAndMemo({
                                 )
                             )}
 
+                            {progressionMode === 'practice' && Array.isArray(availableAids) && availableAids.length > 0 && typeof onExploreInteractiveModel === 'function' && (
+                                <button
+                                    type="button"
+                                    data-testid="btn-verdict-explore-model"
+                                    onClick={onExploreInteractiveModel}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#13519C] border border-indigo-200 text-xs font-bold shadow-2xs transition cursor-pointer"
+                                    title="Open Interactive Reference Model & Simulation (Available whether right or wrong)"
+                                >
+                                    <Compass className="w-3.5 h-3.5 text-[#13519C]" />
+                                    <span>Explore Interactive Model</span>
+                                </button>
+                            )}
+
                             {!isFullMarks && (
                                 <button
                                     type="button"
@@ -424,18 +440,8 @@ export default function WorkspaceVerdictAndMemo({
                                 </div>
                             </div>
 
-                            <div className="flex flex-col gap-2">
-                                <button
-                                    type="button"
-                                    data-testid="btn-memo-simulearn"
-                                    onClick={onOpenSimuLearn}
-                                    className="w-full py-2 px-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer"
-                                >
-                                    <Play className="w-3.5 h-3.5 text-purple-600 fill-purple-600" />
-                                    <span>Watch SimuLearn Replay</span>
-                                </button>
-
-                                {onTrySimilarVariant && (
+                            {onTrySimilarVariant && (
+                                <div className="flex flex-col gap-2">
                                     <button
                                         type="button"
                                         data-testid="btn-try-similar-variant"
@@ -445,8 +451,8 @@ export default function WorkspaceVerdictAndMemo({
                                         <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
                                         <span>Try Similar Question</span>
                                     </button>
-                                )}
-                            </div>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>

@@ -43,6 +43,8 @@ export default function DesktopCommandRail({
   isCollapsed = false,
   onToggleCollapse = () => {},
   assignedTasks = [],
+  isHiddenInQuestionFocus = false,
+  isGlobalChromePeekOpen = false,
 }) {
   const isSeniorPhase = currentGrade <= 9;
   const fullPhaseList = isSeniorPhase ? ALL_SENIOR_PHASE_SUBJECTS : ALL_FET_PHASE_SUBJECTS;
@@ -59,12 +61,17 @@ export default function DesktopCommandRail({
   const isSelfPacedActive = activeDeskMode === 'self_paced' || activeTab !== 'desk';
   const isClassworkActive = activeDeskMode === 'classwork' && activeTab === 'desk';
 
+  if (isHiddenInQuestionFocus && !isGlobalChromePeekOpen) {
+    return null;
+  }
+
   return (
     <>
-      {/* 1. FLOATING EXPAND TRIGGER BUTTON (Visible when rail is collapsed) */}
+      {/* 1. FLOATING EXPAND TRIGGER BUTTON (Visible when rail is collapsed outside active question focus) */}
       {isCollapsed && (
         <button
           type="button"
+          data-testid="btn-expand-command-rail"
           onClick={onToggleCollapse}
           className="fixed top-3 left-3 z-40 px-3 py-2 bg-[#081326] text-white rounded-xl shadow-xl border border-slate-700/80 hover:bg-[#13519C] hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer group text-xs font-bold font-sans"
           title="Expand Command Rail (Sidebar)"
@@ -76,6 +83,7 @@ export default function DesktopCommandRail({
 
       {/* 2. THE MAIN COMMAND RAIL ASIDE */}
       <aside
+        data-testid="desktop-command-rail"
         className={`bg-gradient-to-b from-[#081326] to-[#0A1933] text-white shrink-0 flex flex-col justify-between transition-all duration-300 ease-in-out select-none font-sans ${
           isCollapsed 
             ? 'w-0 opacity-0 pointer-events-none border-r-0' 

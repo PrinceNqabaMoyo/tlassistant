@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
-import { ChevronLeft, BarChart2 } from 'lucide-react';
+import { ChevronLeft, BarChart2, Loader2 } from 'lucide-react';
 import SubjectShelf from '../../components/navigation/SubjectShelf';
 import { StudentView } from '../../components/student';
-import { Workspace } from '../../components/workspace';
 import MicroBenchmarkModal from '../../components/student/MicroBenchmarkModal';
 import FeatureGatePanel from '../../components/ui/FeatureGatePanel';
 import { canAccessSavedProblems, SAVED_PROBLEMS_PRO_MESSAGE } from '../constants/access';
 import { getSubjectKeyFromSelection } from '../utils/subjectKeys';
+
+const LazyLegacyWorkspace = React.lazy(() =>
+  import('../../components/workspace').then((m) => ({ default: m.Workspace }))
+);
 
 export default function RenderStudentContent({ studentContentProps }) {
   const [showWorkspaceBenchmark, setShowWorkspaceBenchmark] = useState(false);
@@ -179,32 +182,40 @@ export default function RenderStudentContent({ studentContentProps }) {
           </div>
 
           <div className="flex-1 p-2 sm:p-4 max-w-7xl mx-auto w-full">
-            <Workspace
-              topic={activeTopic?.name || activeTopic}
-              practiceQuestions={practiceQuestions}
-              workspaceMode={workspaceMode}
-              setWorkspaceMode={setWorkspaceMode}
-              freeformWorkAreaRef={freeformWorkAreaRef}
-              currentUser={currentUser}
-              getAgentResponse={getAgentResponse}
-              handleAnswerInput={handleAnswerInput}
-              handleSubmit={handleSubmit}
-              setView={setView}
-              activeAssignment={activeAssignment}
-              handleAssignmentSubmit={handleAssignmentSubmit}
-              handleExplainMistake={handleExplainMistake}
-              loading={loading}
-              setLoading={setLoading}
-              selectedSubject={selectedSubject}
-              selectedGrade={selectedGrade}
-              addQuestionToChat={addQuestionToChat}
-              updateAnswerInChat={updateAnswerInChat}
-              handleSendFreeformQuery={handleSendFreeformQuery}
-              freeformAnswer={freeformAnswer}
-              setFreeformAnswer={setFreeformAnswer}
-              currentProblemThreadId={currentProblemThreadId}
-              setSelectedFreeformTopic={setSelectedFreeformTopic}
-            />
+            <React.Suspense
+              fallback={
+                <div className="flex items-center justify-center py-16">
+                  <Loader2 className="w-6 h-6 animate-spin text-[#13519C]" />
+                </div>
+              }
+            >
+              <LazyLegacyWorkspace
+                topic={activeTopic?.name || activeTopic}
+                practiceQuestions={practiceQuestions}
+                workspaceMode={workspaceMode}
+                setWorkspaceMode={setWorkspaceMode}
+                freeformWorkAreaRef={freeformWorkAreaRef}
+                currentUser={currentUser}
+                getAgentResponse={getAgentResponse}
+                handleAnswerInput={handleAnswerInput}
+                handleSubmit={handleSubmit}
+                setView={setView}
+                activeAssignment={activeAssignment}
+                handleAssignmentSubmit={handleAssignmentSubmit}
+                handleExplainMistake={handleExplainMistake}
+                loading={loading}
+                setLoading={setLoading}
+                selectedSubject={selectedSubject}
+                selectedGrade={selectedGrade}
+                addQuestionToChat={addQuestionToChat}
+                updateAnswerInChat={updateAnswerInChat}
+                handleSendFreeformQuery={handleSendFreeformQuery}
+                freeformAnswer={freeformAnswer}
+                setFreeformAnswer={setFreeformAnswer}
+                currentProblemThreadId={currentProblemThreadId}
+                setSelectedFreeformTopic={setSelectedFreeformTopic}
+              />
+            </React.Suspense>
           </div>
 
           {showWorkspaceBenchmark && (

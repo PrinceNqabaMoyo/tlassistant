@@ -546,3 +546,7 @@ def generate_questions(
         questions.append(q)
 
     return questions
+
+# Interactive 2D Accounting Stationery Hook (Grades 10-12)
+from app.utils.accounting_ledger_builder import wrap_accounting_module_exports
+wrap_accounting_module_exports(globals(), grade=10, topic_family='bank_reconciliation')

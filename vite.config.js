@@ -13,6 +13,8 @@ export default defineConfig({
         '**/test-results/**',
         '**/.playwright-artifacts*/**',
         '**/caps-ai-backend/**',
+        '**/curriculum_source_files/**',
+        '**/curriculum_docs/**',
         '**/.git/**',
       ],
     },
@@ -107,6 +109,10 @@ export default defineConfig({
       },
     }),
   ],
+  esbuild: {
+    pure: ['console.log', 'console.debug'],
+    drop: ['debugger'],
+  },
   build: {
     sourcemap: false,
     rollupOptions: {
@@ -135,6 +141,30 @@ export default defineConfig({
             if (normId.includes('react') || normId.includes('react-dom') || normId.includes('scheduler')) {
               return 'vendor-react';
             }
+          }
+          if (normId.includes('/src/curriculumData')) {
+            return 'data-curriculum';
+          }
+          if (normId.includes('/src/data/mock/')) {
+            return 'data-mock-school';
+          }
+          if (normId.includes('/src/components/workspace/modalities/diagram_bank/')) {
+            return 'workspace-diagrams';
+          }
+          if (normId.includes('/src/components/workspace/shared/mathx/')) {
+            return 'workspace-mathx';
+          }
+          if (normId.includes('/src/components/workspace/grade') || normId.includes('/src/components/math/') || normId.includes('/src/components/visual-aids/')) {
+            return 'workspace-legacy-grades';
+          }
+          if (normId.includes('/src/components/ui/landing/') || normId.includes('/src/components/ui/LandingPage') || normId.includes('/src/components/ui/SubscriptionPage')) {
+            return 'public-landing';
+          }
+          if (normId.includes('/src/components/workspace/UniversalWorkspace') || normId.includes('/src/components/workspace/modalities/LedgerModalityRenderer')) {
+            return 'workspace-universal';
+          }
+          if (normId.includes('/src/components/forms/') || normId.includes('/src/components/exam/') || normId.includes('/src/components/curriculum/')) {
+            return 'legacy-forms-exams';
           }
         },
       },

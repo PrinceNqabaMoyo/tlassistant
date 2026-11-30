@@ -47,49 +47,49 @@ const SUBJECT_ICON_MAP = {
 
 const SUBJECT_DETAILS = {
   accounting: {
-    topic: 'Cash Receipts Journal (VAT 15%)',
+    topic: 'Financial accounting of a sole trader',
     stage: 'Stage 2: Practice',
-    desc: 'Cash sales, 40% mark-up on cost, and debtor ledger posting.',
+    desc: 'Cash Receipts & Payments Journals, General Ledger posting, and Trial Balance.',
   },
   mathematics: {
-    topic: 'Algebraic Trinomial Factorisation',
+    topic: 'Algebraic expressions',
     stage: 'Stage 2: Practice',
-    desc: 'Stepwise symbolic factoring & KaTeX procedure verification.',
+    desc: 'Stepwise symbolic factorisation, algebraic fractions & KaTeX verification.',
   },
   technical_mathematics: {
-    topic: 'Complex Numbers & Technical Trigonometry',
+    topic: 'Algebraic expressions',
     stage: 'Stage 0: Diagnostic Required',
-    desc: 'Applied engineering calculations & radian angular velocities.',
+    desc: 'Applied engineering algebra, mensuration & radian angular velocities.',
   },
   mathematical_literacy: {
-    topic: 'Tariffs, Municipal Budgets & Break-Even Analysis',
+    topic: 'Tariff systems',
     stage: 'Stage 2: Practice',
-    desc: 'Real-world South African municipal sliding scale tariffs.',
+    desc: 'Real-world South African municipal sliding-scale tariffs & budgets.',
   },
   physical_sciences: {
-    topic: 'Motion in 1D & Constant Acceleration',
+    topic: 'Motion in one dimension',
     stage: 'Stage 1: Scaffold',
-    desc: 'Equations of motion, displacement vectors, acceleration.',
+    desc: 'Equations of motion, displacement vectors, and constant acceleration.',
   },
   life_sciences: {
-    topic: 'Cell Division: Mitosis & Microscope Slides',
+    topic: 'Cell division: mitosis',
     stage: 'Stage 0: Diagnostic Required',
-    desc: 'Chromosome identification, prophase to telophase biological diagrams.',
+    desc: 'Chromosome identification and prophase-to-telophase biological diagrams.',
   },
   business_studies: {
-    topic: 'Micro, Market & Macro Environments',
+    topic: 'Micro environment',
     stage: 'Stage 2: Practice',
-    desc: 'Legislation impact rubrics & PESTLE business analysis.',
+    desc: 'Business functions, management levels & legislation rubrics.',
   },
   ems: {
-    topic: 'Financial Literacy & Cash Receipts',
+    topic: 'Cash Receipts Journal and Cash Payments Journal (service)',
     stage: 'Stage 2: Practice',
-    desc: 'Accounting equation analysis and service enterprise ledgers.',
+    desc: 'Accounting equation analysis and service enterprise subsidiary journals.',
   },
   natural_sciences: {
-    topic: 'Matter & Materials: Periodic Table',
+    topic: 'Atoms',
     stage: 'Stage 1: Scaffold',
-    desc: 'Atomic structure, chemical equations and particle model.',
+    desc: 'Atomic structure, Periodic Table elements, and particle model of matter.',
   },
 };
 

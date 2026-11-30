@@ -202,3 +202,7 @@ def get_topic_archetypes() -> Dict[str, Any]:
         "archetypes": list(ARCHETYPE_KEYS),
         "count": len(ARCHETYPE_KEYS),
     }
+
+# Interactive 2D Accounting Stationery Hook (Grades 10-12)
+from app.utils.accounting_ledger_builder import wrap_accounting_module_exports
+wrap_accounting_module_exports(globals(), grade=10, topic_family='vat')

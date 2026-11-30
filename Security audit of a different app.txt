@@ -1,0 +1,34 @@
+Once again congratulations on your launch of the sloppy vibe coded project.
+
+I've completed a security audit. The results are not acceptable for a platform that takes orders and handles billing. A number of these are basic hygiene failures that should never have reached production.
+
+POS app (pos.euler.co.zw) this is the serious one
+1The till is protected by nothing more than a username and a 6-digit numeric passcode, and there is no visible brute-force protection whatsoever. I ran seven consecutive failed sign-ins against a made-up account and the app never locked out, never issued a CAPTCHA, never slowed down. If the backend isn't throttling, the entire staff authentication layer can be walked through in minutes. You need to prove to me this is handled server-side, because from the outside it looks wide open.
+2Customer and business data is sitting unencrypted in the browser on every till. billing_account, pending_orders, held_tickets, menu_snapshots and, worst of all, receipt_email_queue, which means customer email addresses are cached in plain form on the device. That is personal data left exposed on shared hardware. This is a data protection liability, not a nice-to-have. For someone who is an engineer of your calibre, this is really unacceptable.
+3There is no Content-Security-Policy at all. A payment-adjacent web app with zero defence against script injection is indefensible.
+4No HSTS header on the POS host. The marketing site has one. The app that touches money does not. That is backwards.
+5The API is hanging off the raw DigitalOcean origin, takeaway-qromt.ondigitalocean.app, directly reachable, no custom domain, no WAF, nothing in front of it. The backend is fully exposed to the open internet.
+6The static host serves Access-Control-Allow-Origin: *, and I have no evidence the API's CORS is any tighter. If the API is doing the same thing, cross-origin data exposure is on the table.
+7Production is leaking internals through the console. It prints every local data store by name and openly advertises how the RevenueCat API key is injected at build time. Debug output like this has no business in a live build.
+8The whole Flutter bundle is 1.87 MB in a single file, around 1.9 MB cold load, on hardware that runs in restaurants over mobile data. That is sloppy and it shows.
+Marketing site (euler.co.zw)
+9X-Frame-Options is broken. The value is literally the string Header alwayse=block", a copy-paste error, which means browsers ignore it and clickjacking protection is effectively off. This is the kind of mistake that only survives when nobody checked the output.
+10No Content-Security-Policy and no X-Content-Type-Options header.
+11The stack is advertising itself to anyone looking: WordPress 7.1.4, Site Kit 1.191.0 and LiteSpeed are all disclosed, handing an attacker a CVE shopping list.
+12HSTS is set on the apex only, with no includeSubDomains, so the POS subdomain isn't covered.
+13Performance is poor: roughly 818 KB of CSS across five files, roughly 1 MB of unoptimised images, 30 scripts, HTML not even cached at the edge, a 2.5 second load.
+Open questions I expect answered from the code, not hand-waved
+14Exact rate-limiting and account-lockout logic on the login handler.
+15The API's real CORS configuration: allowed origins and whether credentials are combined with a wildcard.
+16Server-side role enforcement: can a staff token reach owner or admin endpoints, or is access control only in the UI?
+17Input validation and injection handling on the order and user endpoints.
+18Whether any secrets are committed to the repo or shipped in .env.
+19The dependency state of both projects.
+For the record, two things did hold up: the API rejects unauthenticated calls properly and the login error is generic enough not to leak which usernames exist.
+
+This is your front end
+
+1Customer PII cached unencrypted on the till. DevTools → Application → IndexedDB → receipt_email_queue, billing_account, pending_orders sit in plaintext. Client-side storage is a 100% frontend decision. This is a real data-protection exposure and the strongest single finding.
+21.87 MB single main.dart.js + CanvasKit boot. Network tab, one file, main.dart.js = 1,871,553 bytes. That's the actual load cost, and it's an architecture choice the frontend owns.
+3Verbose production console leaking every internal store name plus WARN [revenuecat] ... Pass --dart-define=REVENUECAT_API_KEY=.... Open the console on the live site. Debug output shouldn't ship in a release build.
+4.Malformed header, confirmed twice: x-frame-options: Header alwayse=block" invalid, so clickjacking protection is off. curl -I euler.co.zw proves it in one line. 5. No CSP, no x-content-type-options, version disclosure (WordPress 7.1.4, Site Kit 1.191.0). Header/infra config, not frontend code.

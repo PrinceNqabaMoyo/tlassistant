@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundile — Learn with purpose. Prepare with confidence.</title>
+<style>
+:root{
+  --blue:#13519C; --blue2:#0B3470; --orange:#FF9100; --ink:#10233F;
+  --muted:#61718A; --paper:#F7FAFF; --line:#E4ECF6; --white:#fff;
+  --pale:#EAF2FF; --pale-orange:#FFF2DF; --teal:#1B9A91;
+  --shadow:0 24px 70px rgba(12,43,84,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:850;letter-spacing:-1.1px;color:#172B49}
+.brand-mark{width:35px;height:35px;display:grid;place-items:center}
+.brand-mark svg{width:100%;height:100%}
+.navlinks{display:flex;align-items:center;gap:30px;color:#52647D;font-size:13px;font-weight:650}
+.nav-actions{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:700}
+.login{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 21px;font-size:13px;font-weight:800;transition:.2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.btn-orange{background:var(--orange);color:#172B49;box-shadow:0 9px 22px rgba(255,145,0,.25)}
+.btn-blue{background:var(--blue);color:white;box-shadow:0 9px 22px rgba(19,81,156,.2)}
+.btn-white{background:white;color:var(--blue)}
+.btn-ghost{background:transparent;border:1px solid #D5E0EF;color:var(--blue)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(116deg,#0B3470 0%,#13519C 58%,#1B67B8 100%);color:white;padding:74px 0 84px}
+.hero:before{content:"";position:absolute;width:650px;height:650px;border:1px solid rgba(255,255,255,.11);border-radius:50%;right:-160px;top:-330px;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 115px rgba(255,255,255,.02)}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,145,0,.12);filter:blur(2px);left:-180px;bottom:-240px}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns: .94fr 1.06fr;align-items:center;gap:56px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:1.6px;font-size:10px;font-weight:850;color:#BFD8FA}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(255,145,0,.15)}
+h1{font-size:clamp(42px,5.3vw,65px);line-height:1.02;letter-spacing:-2.8px;margin:22px 0 20px;max-width:580px}
+h1 em{font-style:normal;color:#FFB64D}
+.hero-copy{font-size:16px;line-height:1.75;color:#DCEAFF;max-width:480px;margin:0 0 28px}
+.hero-buttons{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+.hero-note{font-size:11px;color:#BBD1EB;margin-top:17px}
+.hero-note strong{color:white}
+.visual{position:relative;min-width:0;padding:18px 12px 22px 0}
+.visual-glow{position:absolute;inset:10% 3% 4% 8%;background:rgba(255,255,255,.12);filter:blur(42px);border-radius:40%}
+.app-window{position:relative;background:#F8FAFE;border:1px solid rgba(255,255,255,.5);border-radius:18px;box-shadow:0 30px 75px rgba(3,20,48,.34);color:var(--ink);overflow:hidden;transform:rotate(1.2deg)}
+.window-top{height:43px;background:#fff;border-bottom:1px solid #E8EDF5;display:flex;align-items:center;padding:0 15px;gap:7px}
+.win-dot{width:7px;height:7px;border-radius:50%;background:#D8E1ED}
+.window-title{font-size:9px;color:#8290A3;margin-left:8px;font-weight:700}
+.window-body{display:grid;grid-template-columns:125px 1fr;min-height:335px}
+.sidebar{background:#F0F5FC;padding:19px 12px;border-right:1px solid #E3EAF4}
+.side-brand{font-size:11px;font-weight:900;color:var(--blue);margin-bottom:24px}
+.side-item{font-size:9px;color:#75849A;padding:9px 8px;border-radius:7px;margin:4px 0}
+.side-item.active{background:#DDEAFF;color:var(--blue);font-weight:800}
+.workspace{padding:22px 22px 18px}
+.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.welcome small{font-size:8px;color:#8593A6}
+.welcome strong{font-size:13px;display:block}
+.avatar{width:27px;height:27px;border-radius:50%;background:#FFE0B4;color:#945400;display:grid;place-items:center;font-size:10px;font-weight:900}
+.progress-card{background:white;border:1px solid #E8EDF5;border-radius:10px;padding:13px 14px;margin-bottom:12px}
+.card-label{font-size:8px;color:#8190A4;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.progress-row{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+.progress-row strong{font-size:13px}
+.progress-row span{font-size:9px;color:var(--teal);font-weight:800}
+.progress-track{height:6px;border-radius:9px;background:#EAF0F8;margin-top:10px;overflow:hidden}
+.progress-track i{display:block;width:72%;height:100%;background:linear-gradient(90deg,var(--blue),#4D9BEA);border-radius:9px}
+.question-card{background:white;border:1px solid #E8EDF5;border-radius:10px;padding:14px;margin-bottom:12px}
+.q-top{display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:8px;padding:5px 8px;border-radius:20px;background:#EAF2FF;color:var(--blue);font-weight:850}
+.q-title{font-size:11px;font-weight:850;margin:10px 0 5px}
+.q-text{font-size:9px;color:#63738B;line-height:1.5}
+.answer{display:flex;align-items:center;justify-content:space-between;border:1px solid #DCE6F3;border-radius:7px;padding:8px 10px;margin-top:9px;font-size:9px;color:#53647B}
+.answer b{color:var(--teal);font-size:9px}
+.feedback{background:#E9F8F4;color:#16776F;border-radius:7px;padding:8px 10px;font-size:8px;margin-top:8px}
+.float-tag{position:absolute;background:white;color:var(--ink);border-radius:12px;padding:11px 14px;box-shadow:0 15px 35px rgba(5,25,55,.22);font-size:10px;font-weight:800}
+.float-tag span{display:block;color:#8290A3;font-size:8px;font-weight:600;margin-top:2px}
+.tag-one{right:-12px;top:7px;transform:rotate(3deg)}
+.tag-two{left:-27px;bottom:0;transform:rotate(-3deg)}
+.tag-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#FFF0D9;color:#B86A00;margin-right:6px}
+.trust-strip{border-bottom:1px solid var(--line);background:#fff}
+.trust-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:21px 0;color:#74839A;font-size:10px;font-weight:750;letter-spacing:.4px}
+.trust-inner strong{color:var(--blue);font-size:11px}
+.trust-item{display:flex;align-items:center;gap:8px}
+.trust-check{width:19px;height:19px;border-radius:50%;background:#EAF2FF;color:var(--blue);display:grid;place-items:center;font-size:11px}
+.section{padding:94px 0}
+.section-soft{background:var(--paper)}
+.section-head{text-align:center;max-width:690px;margin:0 auto 46px}
+.kicker{color:var(--orange);font-size:10px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}
+h2{font-size:clamp(30px,3.7vw,43px);line-height:1.12;letter-spacing:-1.7px;margin:13px 0;color:var(--ink)}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.75;margin:0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 23px;min-height:205px;transition:.2s}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.feature-icon{width:42px;height:42px;border-radius:12px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-size:20px;margin-bottom:17px}
+.feature:nth-child(2) .feature-icon{background:var(--pale-orange);color:#B86A00}
+.feature:nth-child(3) .feature-icon{background:#E6F7F4;color:#16877E}
+.feature h3{font-size:16px;margin:0 0 8px;letter-spacing:-.3px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.product-section{background:#0D2E5B;color:white;position:relative;overflow:hidden}
+.product-section:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(255,255,255,.1);right:-210px;top:-200px;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02)}
+.product-grid{position:relative;display:grid;grid-template-columns:.82fr 1.18fr;gap:65px;align-items:center}
+.product-section h2{color:white}
+.product-section .section-copy{color:#BBD0E9;font-size:14px;line-height:1.8}
+.step-list{display:grid;gap:15px;margin-top:28px}
+.step{display:flex;gap:13px;align-items:flex-start}
+.step-num{width:27px;height:27px;flex:0 0 27px;border-radius:9px;background:rgba(255,145,0,.16);color:#FFB64D;display:grid;place-items:center;font-size:11px;font-weight:900}
+.step strong{font-size:12px;display:block;margin:1px 0 3px}
+.step span{font-size:10px;color:#AFC5E0;line-height:1.6;display:block}
+.sample-board{background:#F7FAFE;color:var(--ink);border-radius:17px;padding:17px;box-shadow:0 28px 65px rgba(0,0,0,.25);transform:rotate(-1deg)}
+.sample-head{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 14px}
+.sample-head strong{font-size:12px}
+.sample-head span{font-size:9px;color:#8290A3}
+.sample-main{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.sample-panel{background:white;border:1px solid #E5ECF5;border-radius:11px;padding:13px}
+.sample-panel h4{font-size:10px;margin:0 0 10px}
+.mini-line{height:7px;border-radius:6px;background:#EAF0F8;margin:8px 0}
+.mini-line.short{width:62%}
+.mini-line.mid{width:82%}
+.mini-line.blue{background:#D6E7FF}
+.mini-table{width:100%;border-collapse:collapse;font-size:8px}
+.mini-table td{padding:7px 4px;border-bottom:1px solid #EDF1F6;color:#60718A}
+.mini-table td:last-child{text-align:right;font-weight:800;color:#16776F}
+.correct{display:inline-block;background:#E5F6F0;color:#16776F;border-radius:5px;padding:4px 6px;font-size:8px;font-weight:800;margin-top:7px}
+.sample-bottom{margin-top:11px;background:#FFF2DF;border-radius:10px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center}
+.sample-bottom strong{font-size:10px}
+.sample-bottom span{font-size:9px;color:#9A5C00}
+.audience-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.audience{padding:22px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.audience .aud-icon{font-size:22px;margin-bottom:13px}
+.audience h3{font-size:14px;margin:0 0 7px}
+.audience p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
+.subject-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.subject-card{border-radius:18px;padding:26px;min-height:190px;position:relative;overflow:hidden}
+.subject-card.blue{background:linear-gradient(130deg,#13519C,#2878C6);color:white}
+.subject-card.orange{background:linear-gradient(130deg,#FFF0D9,#FFE0AE);color:#563500}
+.subject-card .subject-kicker{font-size:9px;text-transform:uppercase;letter-spacing:1.3px;font-weight:900;opacity:.75}
+.subject-card h3{font-size:24px;letter-spacing:-.7px;margin:9px 0}
+.subject-card p{font-size:11px;max-width:280px;line-height:1.7;opacity:.85}
+.subject-orb{position:absolute;width:145px;height:145px;border:1px solid currentColor;border-radius:50%;right:-23px;bottom:-45px;opacity:.15;box-shadow:0 0 0 18px rgba(255,255,255,.06),0 0 0 38px rgba(255,255,255,.05)}
+.subject-symbol{position:absolute;right:27px;top:30px;font-size:48px;opacity:.22;font-weight:900}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:auto}
+.price-card{border:1px solid var(--line);border-radius:16px;padding:23px;background:white}
+.price-card.featured{border:2px solid var(--blue);box-shadow:0 15px 40px rgba(19,81,156,.1);position:relative}
+.price-card .plan{font-size:11px;color:#65758B;font-weight:850}
+.price{font-size:32px;font-weight:900;letter-spacing:-1.3px;margin:12px 0 2px;color:var(--blue)}
+.price small{font-size:11px;letter-spacing:0;color:#7C8A9D;font-weight:600}
+.price-note{font-size:10px;color:#8592A4;margin-bottom:17px}
+.price-card ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px}
+.price-card li{font-size:10px;color:#5F7088}
+.price-card li:before{content:"✓";color:var(--teal);font-weight:900;margin-right:8px}
+.price-card .btn{width:100%;font-size:11px;padding:11px}
+.price-ribbon{position:absolute;right:15px;top:14px;background:#FFF0D9;color:#9A5C00;font-size:8px;font-weight:900;padding:5px 8px;border-radius:20px}
+.final-cta{padding:70px 0;background:linear-gradient(110deg,#13519C,#0D3673);color:white;text-align:center;position:relative;overflow:hidden}
+.final-cta:before,.final-cta:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);width:270px;height:270px;border-radius:50%;top:-180px;left:-80px}
+.final-cta:after{left:auto;right:-100px;top:auto;bottom:-200px;width:360px;height:360px}
+.final-cta h2{color:white;max-width:670px;margin:0 auto 13px}
+.final-cta p{color:#D3E4F8;font-size:13px;margin:0 auto 23px}
+footer{background:#09264E;color:#B9CBE0;padding:28px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:10px}
+.footer-brand{color:white;font-size:18px;font-weight:900}
+.footer-links{display:flex;gap:20px}
+@media(max-width:850px){
+ .navlinks{display:none}.hero-grid,.product-grid{grid-template-columns:1fr;gap:35px}
+ .hero{padding:58px 0 66px}.hero-copy{max-width:600px}
+ .visual{max-width:620px;margin:auto;width:100%}
+ .product-grid{gap:35px}.product-grid>div:first-child{max-width:600px}
+ .audience-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .wrap{width:min(100% - 32px,1160px)}
+ .nav{height:70px}.brand{font-size:22px}.nav-actions{gap:11px}.nav-actions .btn{padding:10px 13px;font-size:11px}
+ .hero{padding:48px 0 58px}h1{font-size:46px;letter-spacing:-2px}
+ .hero-copy{font-size:14px}.hero-buttons{gap:11px}.hero-buttons .btn{padding:12px 15px}
+ .visual{padding:8px 0 22px}.window-body{grid-template-columns:85px 1fr;min-height:290px}
+ .sidebar{padding:15px 7px}.side-item{font-size:8px;padding:8px 5px}.side-brand{font-size:9px}
+ .workspace{padding:14px 11px}.tag-one{right:-4px;top:-3px}.tag-two{left:-5px;bottom:-4px}
+ .trust-inner{flex-wrap:wrap;justify-content:center;padding:17px 0;gap:12px 20px}
+ .section{padding:68px 0}.section-head{margin-bottom:32px}
+ .feature-grid{grid-template-columns:1fr}.feature{min-height:0}
+ .sample-main{grid-template-columns:1fr}.sample-board{padding:12px}
+ .audience-grid{grid-template-columns:1fr 1fr;gap:10px}.audience{padding:17px 13px}
+ .subject-row,.pricing-grid{grid-template-columns:1fr}
+ .subject-card{min-height:165px}.price-card{padding:20px}
+ .footer-inner{flex-direction:column;text-align:center}.footer-links{flex-wrap:wrap;justify-content:center}
+}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="#">
+    <span class="brand-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 11.5 20 3l16 8.5v17L20 37 4 28.5v-17Z" fill="#FF9100"/><path d="m10 13 10-5.3L30 13v12L20 30.3 10 25V13Z" fill="#fff"/><path d="M20 8v22.3" stroke="#13519C" stroke-width="2"/><path d="m10 13 10 5.4L30 13" stroke="#13519C" stroke-width="2"/></svg></span>
+    fundile
+  </a>
+  <nav class="navlinks"><a href="#how">How it works</a><a href="#experience">The experience</a><a href="#who">Who it's for</a><a href="#pricing">Pricing</a></nav>
+  <div class="nav-actions"><a class="login" href="#login">Sign in</a><a class="btn btn-orange" href="#pricing">Start your free trial <span>→</span></a></div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow"><i class="dot"></i> A smarter way to prepare</div>
+   <h1>Know more.<br><em>Do better.</em><br>Go further.</h1>
+   <p class="hero-copy">Learning is not just about what you know. It's about knowing where you stand, understanding what needs work, and having the practice to move forward.</p>
+   <div class="hero-buttons"><a class="btn btn-orange" href="#pricing">Start your 2-week free trial <span>→</span></a><a class="btn btn-white" href="#how">See how Fundile works <span>↗</span></a></div>
+   <div class="hero-note">For Grades 7–12 <strong>·</strong> Built for confident, independent learning</div>
+  </div>
+  <div class="visual">
+   <div class="visual-glow"></div>
+   <div class="app-window">
+    <div class="window-top"><i class="win-dot"></i><i class="win-dot"></i><i class="win-dot"></i><span class="window-title">fundile.com / learner workspace</span></div>
+    <div class="window-body">
+     <aside class="sidebar"><div class="side-brand">fundile</div><div class="side-item active">◈ My learning</div><div class="side-item">▤ Practice</div><div class="side-item">◷ My progress</div><div class="side-item">▧ My subjects</div><div class="side-item">⚙ Settings</div></aside>
+     <div class="workspace">
+      <div class="welcome"><div><small>MONDAY · YOUR LEARNING SPACE</small><strong>You're making progress.</strong></div><div class="avatar">L</div></div>
+      <div class="progress-card"><div class="card-label">Your progress · Accounting</div><div class="progress-row"><strong>Income Statements</strong><span>↑ Improving</span></div><div class="progress-track"><i></i></div></div>
+      <div class="question-card"><div class="q-top"><span class="pill">PRACTICE · MEDIUM</span><span class="card-label">Question 04 / 10</span></div><div class="q-title">Calculate the gross profit</div><div class="q-text">Use the information provided to complete the missing figure in the income statement.</div><div class="answer"><span>Gross profit</span><b>R 18 450 ✓</b></div><div class="feedback">✓ Correct. Your calculation and method are on track.</div></div>
+      <div class="progress-card"><div class="card-label">Up next</div><div class="progress-row"><strong>Review: Cost of sales</strong><span style="color:#13519C">Continue →</span></div></div>
+     </div>
+    </div>
+   </div>
+   <div class="float-tag tag-one"><span class="tag-icon">✦</span>Progress you can see<span>Every practice session counts</span></div>
+   <div class="float-tag tag-two">✓ A better way to prepare<span>Learn. Practise. Improve.</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="trust-strip"><div class="wrap trust-inner">
+ <div class="trust-item"><span class="trust-check">✓</span> Curriculum aligned</div>
+ <div class="trust-item"><span class="trust-check">↗</span> Personalised practice</div>
+ <div class="trust-item"><span class="trust-check">◎</span> Step-by-step learning</div>
+ <div class="trust-item"><strong>Grades 7–12</strong> <span>· South African learners</span></div>
+</div></div>
+
+<section class="section" id="how">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">More than question practice</div><h2>Make every practice session count.</h2><p>Fundile helps learners move beyond repeating questions. It makes practice purposeful, progress visible, and improvement something they can work towards.</p></div>
+  <div class="feature-grid">
+   <article class="feature"><div class="feature-icon">⌖</div><h3>Know where you stand</h3><p>See what you understand, identify the subskills that need attention, and get a clearer picture of your progress.</p></article>
+   <article class="feature"><div class="feature-icon">↗</div><h3>Practise with purpose</h3><p>Work through questions at the right level, build confidence through repetition, and strengthen the areas that matter.</p></article>
+   <article class="feature"><div class="feature-icon">✦</div><h3>Learn from every attempt</h3><p>Use marking and step-by-step feedback to understand mistakes—not simply discover whether an answer is right or wrong.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section product-section" id="experience">
+ <div class="wrap product-grid">
+  <div><div class="kicker">Inside the learning experience</div><h2>Don't just get the answer. Understand how to get there.</h2><p class="section-copy">From structured practice to detailed marking, Fundile turns working through a question into an opportunity to understand, correct and improve.</p>
+   <div class="step-list">
+    <div class="step"><div class="step-num">01</div><div><strong>Choose what you want to strengthen</strong><span>Focus on a subject, topic or specific skill.</span></div></div>
+    <div class="step"><div class="step-num">02</div><div><strong>Work through the question</strong><span>Practise at your level and build fluency through doing.</span></div></div>
+    <div class="step"><div class="step-num">03</div><div><strong>Mark, understand and improve</strong><span>See where you went wrong and use the feedback to make your next attempt better.</span></div></div>
+   </div>
+  </div>
+  <div class="sample-board">
+   <div class="sample-head"><strong>Your working, made meaningful</strong><span>Illustrative learning workspace</span></div>
+   <div class="sample-main">
+    <div class="sample-panel"><h4>Question · Income statement</h4><div class="mini-line mid"></div><div class="mini-line"></div><div class="mini-line short"></div><table class="mini-table"><tr><td>Sales</td><td>R 42 000</td></tr><tr><td>Cost of sales</td><td>R 23 550</td></tr><tr><td>Gross profit</td><td>R 18 450</td></tr></table></div>
+    <div class="sample-panel"><h4>Your answer</h4><div class="mini-line blue"></div><div class="mini-line mid"></div><div class="mini-line short"></div><div class="correct">✓ Correct calculation</div><div class="mini-line" style="margin-top:14px"></div><div class="mini-line short"></div></div>
+   </div>
+   <div class="sample-bottom"><strong>Good work. Keep building on it.</strong><span>Next skill →</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section section-soft" id="who">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">One learning journey. A shared view.</div><h2>Built around the learner.<br>Clear for everyone around them.</h2><p>When learners, parents and educators can see where learning is going well—and where support is needed—better conversations become possible.</p></div>
+  <div class="audience-grid">
+   <article class="audience"><div class="aud-icon">🎓</div><h3>Students</h3><p>Take ownership of your learning, practise independently and prepare with greater confidence.</p></article>
+   <article class="audience"><div class="aud-icon">⌂</div><h3>Parents</h3><p>Get a clearer view of learning progress and where encouragement or support can make a difference.</p></article>
+   <article class="audience"><div class="aud-icon">▤</div><h3>Teachers</h3><p>Support practice beyond the classroom and help learners focus on the skills they need to strengthen.</p></article>
+   <article class="audience"><div class="aud-icon">◎</div><h3>Schools</h3><p>Bring a more structured, progress-conscious approach to independent learner preparation.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">A growing learning platform</div><h2>Build confidence, one subject at a time.</h2><p>Start with the subjects you need today. Keep building your skills as Fundile grows.</p></div>
+  <div class="subject-row">
+   <article class="subject-card blue"><div class="subject-kicker">Build your foundations</div><h3>Mathematics</h3><p>Develop fluency, strengthen core concepts and practise the skills behind each problem.</p><div class="subject-symbol">∑</div><div class="subject-orb"></div></article>
+   <article class="subject-card orange"><div class="subject-kicker">Learn to think it through</div><h3>Business Studies & Accounting</h3><p>Practise applying concepts, working with figures and preparing for assessment.</p><div class="subject-symbol">＋</div><div class="subject-orb"></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section section-soft" id="pricing">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Start small. Keep progressing.</div><h2>Make room for better learning.</h2><p>Choose the access period that works for you. Start with a two-week free trial.</p></div>
+  <div class="pricing-grid">
+   <article class="price-card"><div class="plan">MONTHLY</div><div class="price">R80<small> / month</small></div><div class="price-note">Flexible month-to-month access</div><ul><li>Access to available subjects</li><li>Practice and marking tools</li><li>Progress-focused learning</li></ul><a class="btn btn-ghost" href="#trial">Start free trial</a></article>
+   <article class="price-card featured"><span class="price-ribbon">POPULAR</span><div class="plan">TERM</div><div class="price">R150<small> / term</small></div><div class="price-note">A term of consistent practice</div><ul><li>Everything in Monthly</li><li>Keep a steady learning rhythm</li><li>Great for term preparation</li></ul><a class="btn btn-blue" href="#trial">Start free trial</a></article>
+   <article class="price-card"><div class="plan">ANNUAL</div><div class="price">R500<small> / year</small></div><div class="price-note">The best value for long-term learning</div><ul><li>Everything in Term</li><li>Year-round access</li><li>Build skills over time</li></ul><a class="btn btn-ghost" href="#trial">Start free trial</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="final-cta" id="trial"><div class="wrap"><div class="kicker">Your next step starts here</div><h2>Every learner can make progress. Give yours the tools to do it.</h2><p>Start your two-week free trial and discover a more purposeful way to practise.</p><a class="btn btn-orange" href="#pricing">Start your free trial <span>→</span></a></div></section>
+</main>
+<footer><div class="wrap footer-inner"><div class="footer-brand">fundile</div><div>Learn with purpose. Prepare with confidence.</div><div class="footer-links"><a href="#how">How it works</a><a href="#who">For learners & schools</a><a href="#pricing">Pricing</a></div><div>© Fundile</div></div></footer>
+</body>
+</html>

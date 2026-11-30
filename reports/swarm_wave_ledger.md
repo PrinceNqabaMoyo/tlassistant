@@ -11,7 +11,7 @@
 | `2026-11-27 16:09:53` | Gr 9 | Mathematics | Interpret analyse and report on data | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:53` | Gr 9 | Mathematics | Probability | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:35` | Gr 7 | Natural Sciences | Sources of energy | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:09:34` | Gr 7 | Natural Sciences | The Biosphere | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-27 16:14:46` | Gr 7 | Natural Sciences | The Biosphere | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:35` | Gr 7 | Natural Sciences | Properties of materials | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:36` | Gr 7 | Natural Sciences | Relationship of the moon to the earth | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:34` | Gr 7 | Natural Sciences | Biodiversity | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
@@ -119,8 +119,8 @@
 | `2026-11-27 16:10:23` | Gr 10 | Mathematics | Euclidean geometry 2 | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:51` | Gr 11 | Mathematics | Functions | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:51` | Gr 11 | Mathematics | Equations and inequalities | `59/50` | `59/59` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:11:14` | Gr 12 | Mathematics | Functions | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:11:14` | Gr 12 | Mathematics | Polynomials | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-27 16:14:43` | Gr 12 | Mathematics | Functions | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-27 16:14:43` | Gr 12 | Mathematics | Polynomials | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:11:15` | Gr 12 | Mathematics | Differential calculus | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:22` | Gr 10 | Mathematics | Analytical geometry | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:11:15` | Gr 12 | Mathematics | Finance | `57/50` | `57/57` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
@@ -228,7 +228,7 @@
 | `2026-11-27 16:10:44` | Gr 11 | Life Sciences | Cellular respiration | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:44` | Gr 11 | Life Sciences | Gaseous exchange | `50/50` | `50/50` | `CAMPBELL_CURATED_PLATE` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:44` | Gr 11 | Life Sciences | Excretion in humans | `50/50` | `50/50` | `CAMPBELL_CURATED_PLATE` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:45` | Gr 11 | Life Sciences | Population ecology | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-27 16:14:46` | Gr 11 | Life Sciences | Population ecology | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:45` | Gr 11 | Life Sciences | Human impact on the environment | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:11:08` | Gr 12 | Life Sciences | DNA The code of life | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:11:08` | Gr 12 | Life Sciences | Meiosis | `50/50` | `50/50` | `CAMPBELL_CURATED_PLATE` | `PASS (Exit Code 0)` |
@@ -415,14 +415,14 @@
 | `2026-11-27 16:09:31` | Gr 7 | Mathematics | Fractions | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:33` | Gr 7 | Mathematics | Geometry of 3D objects | `50/50` | `50/50` | `BLENDER_3D_FOUNDRY` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:42` | Gr 8 | Mathematics | Surface area and volume of 3D objects | `50/50` | `50/50` | `BLENDER_3D_FOUNDRY` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:09:52` | Gr 9 | Mathematics | Construction of geometric figures | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-27 16:14:44` | Gr 9 | Mathematics | Construction of geometric figures | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:52` | Gr 9 | Mathematics | Area and perimeter of 2D shapes | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:11:12` | Gr 12 | Mathematical Literacy | lengths perimeter area and volume | `52/50` | `52/52` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-27 16:14:46` | Gr 12 | Mathematical Literacy | lengths perimeter area and volume | `52/50` | `52/52` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:31` | Gr 7 | Mathematics | Geometry of straight lines | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:09:41` | Gr 8 | Mathematics | Construction of geometric figures | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-27 16:14:43` | Gr 8 | Mathematics | Construction of geometric figures | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:33` | Gr 7 | Mathematics | Surface area and volume of 3D objects | `50/50` | `50/50` | `BLENDER_3D_FOUNDRY` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:42` | Gr 8 | Mathematics | Geometry of 3D objects | `50/50` | `50/50` | `BLENDER_3D_FOUNDRY` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:16` | Gr 10 | Life Sciences | support systems in animals | `50/50` | `50/50` | `CAMPBELL_CURATED_PLATE` | `PASS (Exit Code 0)` |
+| `2026-11-27 16:14:46` | Gr 10 | Life Sciences | support systems in animals | `50/50` | `50/50` | `CAMPBELL_CURATED_PLATE` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:30` | Gr 7 | Mathematics | Represent data | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:31` | Gr 7 | Mathematics | Numeric and geometric patterns | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:31` | Gr 7 | Mathematics | Geometry of 2D shapes | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
@@ -441,7 +441,7 @@
 | `2026-11-27 16:09:52` | Gr 9 | Mathematics | Geometry of straight lines | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:09:52` | Gr 9 | Mathematics | Geometry of 2D shapes | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:11` | Gr 10 | Life Sciences | History of life on earth | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:12` | Gr 10 | Life Sciences | Introduction to life sciences | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-27 16:14:44` | Gr 10 | Life Sciences | Introduction to life sciences | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:12` | Gr 10 | Life Sciences | The chemistry of life | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:13` | Gr 10 | Life Sciences | Cell division | `50/50` | `50/50` | `CAMPBELL_CURATED_PLATE` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:13` | Gr 10 | Life Sciences | Plant and animal tissues | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |

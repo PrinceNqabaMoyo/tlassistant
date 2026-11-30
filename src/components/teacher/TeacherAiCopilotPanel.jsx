@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, X, Check, BarChart3, RefreshCw, ShieldCheck, BookOpen, AlertCircle } from 'lucide-react';
 import { buildApiUrl } from '../../utils/apiBaseUrl';
+import { getOptionalAuthHeaders } from '../../utils/authHeaders';
 
 export default function TeacherAiCopilotPanel({
   isOpen = false,
@@ -30,9 +31,10 @@ export default function TeacherAiCopilotPanel({
 
     try {
       const themeToSend = customTheme.trim() || selectedTheme;
+      const headers = await getOptionalAuthHeaders();
       const res = await fetch(buildApiUrl('/api/teacher/copilot-assist'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           action: 'reskin_context',
           question,
@@ -58,9 +60,10 @@ export default function TeacherAiCopilotPanel({
     setAuditResult(null);
 
     try {
+      const headers = await getOptionalAuthHeaders();
       const res = await fetch(buildApiUrl('/api/teacher/copilot-assist'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           action: 'audit_balance',
           questions: allQuestions
@@ -84,9 +87,10 @@ export default function TeacherAiCopilotPanel({
     setPolishedScheme(null);
 
     try {
+      const headers = await getOptionalAuthHeaders();
       const res = await fetch(buildApiUrl('/api/teacher/copilot-assist'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           action: 'polish_rubric',
           question

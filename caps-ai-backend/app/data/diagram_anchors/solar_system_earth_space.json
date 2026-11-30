@@ -5,7 +5,7 @@
   "anchors": {
     "the_sun": {
       "name": "The Sun (Central Star)",
-      "anchor": [146, 240],
+      "anchor": [156, 244],
       "default_box": [60, 85],
       "side": "left",
       "grades": ["g7", "g8", "g9"],

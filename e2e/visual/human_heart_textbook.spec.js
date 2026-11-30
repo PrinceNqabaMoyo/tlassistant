@@ -222,11 +222,14 @@ test.describe('Human Heart Textbook & Examination Inspection Suite', () => {
     const cardiacCanvas = page.locator('[data-testid="bio-diagram-canvas"]:visible').first();
     await expect(cardiacCanvas).toBeVisible({ timeout: 20000 });
 
-    // Launch SimuLearn Process Simulation
-    const simulearnBtn = page.locator('[data-testid="btn-top-simulearn"]:visible').first();
-    await expect(simulearnBtn).toBeVisible({ timeout: 15000 });
-    await glideCursorTo(page, simulearnBtn);
-    await simulearnBtn.click();
+    // Launch Reference Sidecar -> Live Process Simulation Tab
+    const toggleAidCardiac = page.locator('[data-testid="btn-toggle-visual-aid"]:visible').first();
+    await expect(toggleAidCardiac).toBeVisible({ timeout: 15000 });
+    await glideCursorTo(page, toggleAidCardiac);
+    await toggleAidCardiac.click();
+    const simTabBtn = page.locator('[data-testid="companion-tab-simulation"]:visible').first();
+    await expect(simTabBtn).toBeVisible({ timeout: 10000 });
+    await simTabBtn.click();
 
     // Verify SimuLearn Modal & Phase 1: Atrial Systole
     const simModal = page.locator('[data-testid="modal-simulearn-player"]:visible').first();

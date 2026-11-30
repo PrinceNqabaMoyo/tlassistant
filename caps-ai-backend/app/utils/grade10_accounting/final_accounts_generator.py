@@ -187,3 +187,7 @@ def generate_questions(
     if count == 1:
         return generate(subskill=subskill, difficulty=difficulty, mode=mode, seed=seed, **kwargs)
     return generate_batch(seed=seed or random.randint(1, 999999), count=count, mode=mode)
+
+# Interactive 2D Accounting Stationery Hook (Grades 10-12)
+from app.utils.accounting_ledger_builder import wrap_accounting_module_exports
+wrap_accounting_module_exports(globals(), grade=10, topic_family='final_accounts')

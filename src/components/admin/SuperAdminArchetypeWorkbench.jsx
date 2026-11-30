@@ -17,6 +17,9 @@ import { buildApiUrl } from '../../utils/apiBaseUrl';
 import DiagramRenderer from '../workspace/shared/mathx/DiagramRenderer';
 
 import MathText from '../workspace/shared/mathx/MathText';
+import WorkbenchDiagramReviewPanel from './workbench/WorkbenchDiagramReviewPanel';
+import WorkbenchIterationCard from './WorkbenchIterationCard';
+import { normalizeCanonicalSubject } from '../../services/questionIssueService';
 
 
 
@@ -62,7 +65,13 @@ function formatQuestionSolutionText(q) {
 
 
 
-export default function SuperAdminArchetypeWorkbench({ currentUser, onBack, initialTab = 'iteration' }) {
+export default function SuperAdminArchetypeWorkbench({
+    currentUser,
+    onBack,
+    initialTab = 'iteration',
+    initialReplayTarget = null,
+    onClearReplayTarget = null,
+}) {
 
     const isOwner = OWNER_EMAILS.includes(currentUser?.email?.toLowerCase()) || Boolean(currentUser?.isOwner);
 
@@ -70,7 +79,7 @@ export default function SuperAdminArchetypeWorkbench({ currentUser, onBack, init
 
     // Primary Workbench Tab: 'iteration' (Archetype Iteration Studio) vs 'diagrams' (Diagram Visual Desk)
 
-    const [workbenchTab, setWorkbenchTab] = useState(initialTab || 'iteration');
+    const [workbenchTab, setWorkbenchTab] = useState(initialReplayTarget ? 'iteration' : (initialTab || 'iteration'));
 
 
 
@@ -94,11 +103,13 @@ export default function SuperAdminArchetypeWorkbench({ currentUser, onBack, init
 
     // Iteration Selection Filters
 
-    const [iterationSubject, setIterationSubject] = useState('Mathematical Literacy');
+    const [iterationSubject, setIterationSubject] = useState(
+        initialReplayTarget?.subject ? normalizeCanonicalSubject(initialReplayTarget.subject) : 'Mathematical Literacy'
+    );
 
-    const [iterationGrade, setIterationGrade] = useState('10');
+    const [iterationGrade, setIterationGrade] = useState(String(initialReplayTarget?.grade || '10'));
 
-    const [iterationTopicName, setIterationTopicName] = useState('Conversions and time');
+    const [iterationTopicName, setIterationTopicName] = useState(initialReplayTarget?.topic || 'Conversions and time');
 
 
 
@@ -114,7 +125,9 @@ export default function SuperAdminArchetypeWorkbench({ currentUser, onBack, init
 
     const [searchQuery, setSearchQuery] = useState('');
 
-    const [selectedTopic, setSelectedTopic] = useState('grade10_mathlit_conversions_and_time');
+    const [selectedTopic, setSelectedTopic] = useState(
+        initialReplayTarget?.generatorKey || initialReplayTarget?.topic || 'grade10_mathlit_conversions_and_time'
+    );
 
     const [selectedArchetype, setSelectedArchetype] = useState(null);
 
@@ -122,7 +135,11 @@ export default function SuperAdminArchetypeWorkbench({ currentUser, onBack, init
 
     // PRNG Generator states
 
-    const [seed, setSeed] = useState(() => Math.floor(Math.random() * 900000) + 100000);
+    const [seed, setSeed] = useState(() =>
+        initialReplayTarget?.seed !== undefined && initialReplayTarget?.seed !== null && Number.isFinite(Number(initialReplayTarget.seed))
+            ? Number(initialReplayTarget.seed)
+            : Math.floor(Math.random() * 900000) + 100000
+    );
 
     const [generatingKey, setGeneratingKey] = useState(null);
 
@@ -234,7 +251,54 @@ export default function SuperAdminArchetypeWorkbench({ currentUser, onBack, init
 
 
 
-                if (initialTab === 'iteration' && defaultTopic) {
+                if (initialReplayTarget) {
+                    const targetSubj = normalizeCanonicalSubject(initialReplayTarget.subject || 'Mathematics');
+                    const targetGr = String(initialReplayTarget.grade || '10');
+                    const matchedTopic =
+                        cTopics.find(
+                            (t) =>
+                                String(t.subject || '').toLowerCase() === targetSubj.toLowerCase() &&
+                                String(t.grade) === targetGr &&
+                                (t.generator_key === initialReplayTarget.generatorKey ||
+                                    t.name.toLowerCase() === String(initialReplayTarget.topic || '').toLowerCase())
+                        ) || {
+                            subject: targetSubj,
+                            grade: targetGr,
+                            name: initialReplayTarget.topic || 'General',
+                            generator_key: initialReplayTarget.generatorKey || initialReplayTarget.topic || 'Algebra',
+                        };
+
+                    setWorkbenchTab('iteration');
+                    setIterationSubject(matchedTopic.subject);
+                    setIterationGrade(String(matchedTopic.grade));
+                    setIterationTopicName(matchedTopic.name);
+                    const replayTopicKey = matchedTopic.generator_key || matchedTopic.name;
+                    setSelectedTopic(replayTopicKey);
+
+                    const replaySeed =
+                        Number.isFinite(Number(initialReplayTarget.seed)) && initialReplayTarget.seed !== null
+                            ? Number(initialReplayTarget.seed)
+                            : 101;
+                    setSeed(replaySeed);
+
+                    const subs = await fetchTopicArchetypes(replayTopicKey, String(matchedTopic.grade), matchedTopic.subject);
+                    const requestedSubskill =
+                        initialReplayTarget.subskill && initialReplayTarget.subskill !== 'mixed'
+                            ? initialReplayTarget.subskill
+                            : subs?.[0] || null;
+                    if (subs && subs.length > 0 && requestedSubskill) {
+                        const foundIdx = subs.indexOf(requestedSubskill);
+                        if (foundIdx >= 0) setIterationIndex(foundIdx);
+                    }
+                    handleGenerate(
+                        replaySeed,
+                        null,
+                        replayTopicKey,
+                        requestedSubskill,
+                        String(matchedTopic.grade),
+                        matchedTopic.subject
+                    );
+                } else if (initialTab === 'iteration' && defaultTopic) {
 
                     setIterationSubject(defaultTopic.subject);
 
@@ -282,7 +346,7 @@ export default function SuperAdminArchetypeWorkbench({ currentUser, onBack, init
 
         fetchCatalog();
 
-    }, [isOwner, initialTab]);
+    }, [isOwner, initialTab, initialReplayTarget]);
 
 
 
@@ -935,6 +999,30 @@ export default function SuperAdminArchetypeWorkbench({ currentUser, onBack, init
     return (
 
         <div data-testid="super-admin-archetype-workbench" className="min-h-screen bg-slate-100 text-slate-800">
+            {initialReplayTarget && (
+                <div
+                    data-testid="banner-workbench-seed-replay"
+                    className="bg-[#FFF6EB] border-b border-[#FF9100]/30 px-6 py-2 text-xs text-[#0B2E5A] flex flex-wrap items-center justify-between gap-2"
+                >
+                    <div className="flex items-center gap-2 font-semibold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#FF9100] text-white font-mono text-[10px] font-bold">
+                            SEED REPLAY
+                        </span>
+                        <span>
+                            Inspecting Reported Question: <strong>Grade {initialReplayTarget.grade} · {initialReplayTarget.subject}</strong> ({initialReplayTarget.topic} → <code className="font-mono">{initialReplayTarget.subskill}</code> · <strong className="font-mono">Seed #{initialReplayTarget.seed}</strong>)
+                        </span>
+                    </div>
+                    {onClearReplayTarget && (
+                        <button
+                            type="button"
+                            onClick={onClearReplayTarget}
+                            className="text-xs font-bold text-[#13519C] hover:underline cursor-pointer"
+                        >
+                            Clear Replay Pin
+                        </button>
+                    )}
+                </div>
+            )}
 
             {/* TOP APPLICATION HEADER */}
 
@@ -1002,11 +1090,40 @@ export default function SuperAdminArchetypeWorkbench({ currentUser, onBack, init
 
                                 data-testid="tab-archetype-iteration"
 
-                                onClick={() => {
+                                onClick={async () => {
 
                                     setWorkbenchTab('iteration');
 
                                     setIsIterationMode(true);
+
+                                    setSelectedArchetype(null);
+
+                                    if (currentQuestions.length === 0 || iterationSubskills.length === 0) {
+                                        const fallbackTopic =
+                                            (curriculumTopics || []).find(
+                                                (t) =>
+                                                    t.subject === 'Mathematical Literacy' &&
+                                                    String(t.grade) === '10' &&
+                                                    t.name.toLowerCase().includes('conversion')
+                                            ) ||
+                                            (curriculumTopics || []).find((t) => t.subject === iterationSubject && String(t.grade) === String(iterationGrade)) ||
+                                            (curriculumTopics || [])[0];
+
+                                        const nextSubj = fallbackTopic?.subject || iterationSubject || 'Mathematical Literacy';
+                                        const nextGrade = String(fallbackTopic?.grade || iterationGrade || '10');
+                                        const nextTopicName = fallbackTopic?.name || iterationTopicName || 'Conversions and time';
+                                        const nextTopicKey = fallbackTopic?.generator_key || selectedTopic || nextTopicName;
+
+                                        setIterationSubject(nextSubj);
+                                        setIterationGrade(nextGrade);
+                                        setIterationTopicName(nextTopicName);
+                                        setSelectedTopic(nextTopicKey);
+                                        setIterationIndex(0);
+
+                                        const subs = await fetchTopicArchetypes(nextTopicKey, nextGrade, nextSubj);
+                                        const initSeed = seed || 101;
+                                        handleGenerate(initSeed, null, nextTopicKey, subs?.[0] || null, nextGrade, nextSubj);
+                                    }
 
                                 }}
 
@@ -1498,357 +1615,23 @@ export default function SuperAdminArchetypeWorkbench({ currentUser, onBack, init
 
 
 
-                    {!activeQuestion ? (
-
-                        <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm">
-
-                            <RefreshCw className="w-8 h-8 text-purple-600 animate-spin mx-auto mb-3" />
-
-                            <h3 className="text-base font-bold text-slate-800 mb-1">Generating Question...</h3>
-
-                            <p className="text-xs text-slate-500">
-
-                                Executing deterministic generator for <code className="font-mono text-purple-700">{iterationTopicName}</code> ({iterationSubskills[iterationIndex] || 'default'})
-
-                            </p>
-
-                        </div>
-
-                    ) : (
-
-                        <div data-testid="workbench-question-card" className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-
-                            {/* Card Status Header */}
-
-                            <div data-testid="iteration-status-badge" className="bg-purple-50/80 border-b border-purple-100 p-4 flex flex-wrap items-center justify-between gap-3">
-
-                                <div className="flex flex-wrap items-center gap-2">
-
-                                    <span className="px-2.5 py-1 rounded-md bg-purple-200/70 text-purple-900 font-mono text-xs font-bold">
-
-                                        Step {iterationIndex + 1} of {iterationSubskills.length || 1}
-
-                                    </span>
-
-                                    <span className="px-2.5 py-1 rounded-md bg-white border border-purple-200 text-purple-800 font-mono text-xs font-semibold">
-
-                                        {activeQuestion.subskill || iterationSubskills[iterationIndex] || 'default'}
-
-                                    </span>
-
-                                    <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 font-mono text-xs">
-
-                                        Seed: {seed}
-
-                                    </span>
-
-                                    <span className="px-2 py-0.5 rounded text-[11px] bg-purple-100 text-purple-900 font-bold">
-
-                                        Cycle {iterationCycle}
-
-                                    </span>
-
-                                </div>
-
-                                <div className="flex items-center gap-2">
-
-                                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-900">
-
-                                        {activeQuestion.marks || 2} Marks
-
-                                    </span>
-
-                                    <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 uppercase tracking-wider text-[10px]">
-
-                                        {activeQuestion.question_type || 'Multiple Choice'}
-
-                                    </span>
-
-                                    <button
-
-                                        type="button"
-
-                                        onClick={() => setShowRawJson(!showRawJson)}
-
-                                        className="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition flex items-center gap-1 cursor-pointer"
-
-                                        title="Toggle Raw JSON Payload"
-
-                                    >
-
-                                        <Code className="w-3.5 h-3.5" />
-
-                                        <span>JSON</span>
-
-                                    </button>
-
-                                </div>
-
-                            </div>
-
-
-
-                            <div className="p-8 space-y-8">
-
-                                {/* Question Prompt */}
-
-                                <div>
-
-                                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Question Prompt</span>
-
-                                    <div
-
-                                        data-testid="workbench-question-prompt"
-
-                                        className="text-base leading-relaxed text-slate-900 font-sans whitespace-pre-line p-5 rounded-xl bg-slate-50/70 border border-slate-200"
-
-                                    >
-
-                                        <MathText text={activeQuestion.prompt || activeQuestion.question || 'No prompt available'} />
-
-                                    </div>
-
-                                </div>
-
-                                {/* Attached Diagram Stimulus (Static Examination Vector / Orthogonal Figure) */}
-                                {Boolean(activeQuestion.diagram_spec || activeQuestion.diagram || activeQuestion.svg_data) && (
-                                    <div data-testid="workbench-iteration-diagram-container" className="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs flex flex-col items-center justify-center">
-                                        <DiagramRenderer
-                                            spec={activeQuestion.diagram_spec || activeQuestion.diagram || { kind: 'inline_svg', svg: activeQuestion.svg_data }}
-                                            interactive={false}
-                                        />
-                                    </div>
-                                )}
-
-
-
-                                {/* Options Matrix (if options present) */}
-
-                                {Array.isArray(activeQuestion.options) && activeQuestion.options.length > 0 && (
-
-                                    <div>
-
-                                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2.5">
-
-                                            Multiple Choice Options (4 Distractors Calibrated)
-
-                                        </span>
-
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-
-                                            {activeQuestion.options.map((opt, idx) => {
-
-                                                const isCorrect = (activeQuestion.correct_answer && String(opt).trim() === String(activeQuestion.correct_answer).trim()) || (activeQuestion.correct_index === idx);
-
-                                                return (
-
-                                                    <div
-
-                                                        key={idx}
-
-                                                        className={`p-3.5 rounded-xl border text-sm font-medium flex items-center justify-between transition ${
-
-                                                            isCorrect
-
-                                                                ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold ring-1 ring-emerald-400 shadow-2xs'
-
-                                                                : 'bg-white border-slate-200 text-slate-700'
-
-                                                        }`}
-
-                                                    >
-
-                                                        <div className="flex items-center gap-2.5">
-
-                                                            <span className={`w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${
-
-                                                                isCorrect ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'
-
-                                                            }`}>
-
-                                                                {String.fromCharCode(65 + idx)}
-
-                                                            </span>
-
-                                                            <MathText text={String(opt)} />
-
-                                                        </div>
-
-                                                        {isCorrect && (
-
-                                                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-200/80 text-emerald-900 flex items-center gap-1">
-
-                                                                <Check className="w-3 h-3" /> Correct Answer
-
-                                                            </span>
-
-                                                        )}
-
-                                                    </div>
-
-                                                );
-
-                                            })}
-
-                                        </div>
-
-                                    </div>
-
-                                )}
-
-
-
-                                {/* Expected Answer Badge */}
-
-                                <div>
-
-                                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Expected Correct Answer</span>
-
-                                    <div className="inline-flex items-center gap-2 p-3 rounded-xl bg-emerald-100/70 border border-emerald-300 text-emerald-950 font-mono text-sm font-bold shadow-2xs">
-
-                                        <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-
-                                        <MathText text={String(activeQuestion.correct_answer || activeQuestion.expected_answer || 'N/A')} />
-
-                                    </div>
-
-                                </div>
-
-
-
-                                {/* Unified Official Examination Memo: Step-by-Step Worked Procedure & Mark Breakdown */}
-                                <div>
-                                    <div className="flex items-center justify-between mb-2">
-                                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                                            <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-                                            Official Memorandum: Step-by-Step Worked Procedure & Mark Breakdown
-                                        </span>
-                                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200">
-                                            Total: {activeQuestion.marks || activeQuestion.total_marks || 2} Marks
-                                        </span>
-                                    </div>
-
-                                    {/* Worked Solution with calculations & thought process */}
-                                    <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm leading-relaxed text-slate-900 whitespace-pre-line shadow-2xs font-sans">
-                                        <MathText text={formatQuestionSolutionText(activeQuestion)} />
-                                    </div>
-
-                                    {/* Itemized Marking Rubric */}
-                                    {(() => {
-                                        const rawRubric = activeQuestion.grading_rubric || activeQuestion.marking_schema;
-                                        let items = [];
-                                        if (Array.isArray(rawRubric)) {
-                                            items = rawRubric;
-                                        } else if (rawRubric && Array.isArray(rawRubric.marking_points)) {
-                                            items = rawRubric.marking_points.map(mp => `${mp.desc || mp.criterion} [${mp.marks || 1} Mark]`);
-                                        } else if (typeof rawRubric === 'string') {
-                                            items = [rawRubric];
-                                        }
-
-                                        if (!items.length) return null;
-
-                                        return (
-                                            <div className="mt-3 p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
-                                                <span className="text-[10px] font-bold text-amber-900 uppercase tracking-wider block">
-                                                    Mark Allocation Rubric (Assessment Guide)
-                                                </span>
-                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                                    {items.map((crit, idx) => {
-                                                        const critStr = typeof crit === 'object' ? (crit.desc || crit.criterion || JSON.stringify(crit)) : String(crit);
-                                                        const isMethod = critStr.toLowerCase().includes('method') || critStr.includes('[M]');
-                                                        const isAccuracy = critStr.toLowerCase().includes('accuracy') || critStr.includes('[A]');
-                                                        return (
-                                                            <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-white border border-amber-200 text-xs text-amber-950 shadow-2xs">
-                                                                <div className="flex items-center gap-2">
-                                                                    <span className="w-5 h-5 rounded bg-amber-200 text-amber-900 font-bold text-[10px] flex items-center justify-center shrink-0">
-                                                                        {idx + 1}
-                                                                    </span>
-                                                                    <span className="font-medium">{critStr}</span>
-                                                                </div>
-                                                                {isMethod && (
-                                                                    <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-100 text-blue-800 shrink-0">Method</span>
-                                                                )}
-                                                                {isAccuracy && (
-                                                                    <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800 shrink-0">Accuracy</span>
-                                                                )}
-                                                            </div>
-                                                        );
-                                                    })}
-                                                </div>
-                                            </div>
-                                        );
-                                    })()}
-                                </div>
-
-                                {/* 3-Tier Pre-baked Hints */}
-
-                                {activeQuestion.hints && (
-
-                                    <div>
-
-                                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2.5">
-
-                                            3-Tier Diagnostic Hints (Pedagogical Scaffolding)
-
-                                        </span>
-
-                                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-
-                                            <div className="p-4 rounded-xl bg-blue-50/60 border border-blue-200 text-xs">
-
-                                                <span className="font-bold text-blue-900 block mb-1">Tier 1: Conceptual</span>
-
-                                                <p className="text-slate-700 leading-relaxed">{activeQuestion.hints.tier_1 || 'N/A'}</p>
-
-                                            </div>
-
-                                            <div className="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 text-xs">
-
-                                                <span className="font-bold text-indigo-900 block mb-1">Tier 2: Operational</span>
-
-                                                <p className="text-slate-700 leading-relaxed">{activeQuestion.hints.tier_2 || 'N/A'}</p>
-
-                                            </div>
-
-                                            <div className="p-4 rounded-xl bg-purple-50/60 border border-purple-200 text-xs">
-
-                                                <span className="font-bold text-purple-900 block mb-1">Tier 3: Step-by-Step</span>
-
-                                                <p className="text-slate-700 leading-relaxed">{activeQuestion.hints.tier_3 || 'N/A'}</p>
-
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                )}
-
-
-
-                                {/* Collapsible JSON Inspector */}
-
-                                {showRawJson && (
-
-                                    <div>
-
-                                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Raw Question Contract Payload</span>
-
-                                        <pre className="p-4 rounded-xl bg-slate-900 text-emerald-400 font-mono text-xs overflow-x-auto max-h-96">
-
-                                            {JSON.stringify(activeQuestion, null, 2)}
-
-                                        </pre>
-
-                                    </div>
-
-                                )}
-
-                            </div>
-
-                        </div>
-
-                    )}
+                    <WorkbenchIterationCard
+                        activeQuestion={activeQuestion}
+                        generatingKey={generatingKey}
+                        errorMsg={errorMsg}
+                        iterationTopicName={iterationTopicName}
+                        iterationSubskills={iterationSubskills}
+                        iterationIndex={iterationIndex}
+                        iterationCycle={iterationCycle}
+                        seed={seed}
+                        showRawJson={showRawJson}
+                        setShowRawJson={setShowRawJson}
+                        onGenerateNow={() => {
+                            const sub = iterationSubskills[iterationIndex] || null;
+                            handleGenerate(seed, null, selectedTopic || iterationTopicName, sub, iterationGrade, iterationSubject);
+                        }}
+                        formatQuestionSolutionText={formatQuestionSolutionText}
+                    />
 
                 </div>
 
@@ -1857,350 +1640,30 @@ export default function SuperAdminArchetypeWorkbench({ currentUser, onBack, init
 
 
             {/* TAB 2: SPECIALIZED DIAGRAM VISUAL DESK (HEART STANDARD & SVG PLATES) */}
-
             {workbenchTab === 'diagrams' && (
-
-                <main className="max-w-7xl mx-auto px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-                    {/* LEFT COLUMN: Diagram Catalogue & Review Desk (4 cols) */}
-
-                    <div className="lg:col-span-4 space-y-5">
-
-                        <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-
-                            <div className="flex items-center justify-between mb-3 border-b border-slate-100 pb-2">
-
-                                <span className="font-bold text-xs text-slate-800">Visual Diagram Catalogue</span>
-
-                                <span className="text-[11px] font-mono text-slate-500">{filteredArchetypes.length} plates</span>
-
-                            </div>
-
-
-
-                            {/* Grade filter buttons (AUD-04 verified) */}
-
-                            <div className="mb-2.5">
-
-                                <label className="block text-xs font-medium text-slate-600 mb-1">Grade Filter</label>
-
-                                <div className="grid grid-cols-7 gap-1">
-
-                                    {['all', '7', '8', '9', '10', '11', '12'].map(g => (
-
-                                        <button
-
-                                            key={g}
-
-                                            type="button"
-
-                                            data-testid={`btn-workbench-grade-${g}`}
-
-                                            onClick={() => setSelectedGrade(g === 'all' ? 'ALL' : g)}
-
-                                            className={`py-1 text-xs rounded font-medium transition cursor-pointer ${
-
-                                                selectedGrade === (g === 'all' ? 'ALL' : g) 
-
-                                                    ? 'bg-blue-600 text-white shadow-2xs font-bold' 
-
-                                                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-
-                                            }`}
-
-                                        >
-
-                                            {g === 'all' ? 'All' : `G${g}`}
-
-                                        </button>
-
-                                    ))}
-
-                                </div>
-
-                            </div>
-
-
-
-                            <div className="mb-2.5">
-
-                                <label className="block text-xs font-medium text-slate-600 mb-1">Diagram Master Plate</label>
-
-                                <select
-
-                                    value={selectedDiagramMaster}
-
-                                    onChange={(e) => setSelectedDiagramMaster(e.target.value)}
-
-                                    className="w-full text-xs rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
-
-                                >
-
-                                    <option value="ALL">All 47 Diagram Masters</option>
-
-                                    {diagramMasters.map(m => (
-
-                                        <option key={m.diagram_id} value={m.diagram_id}>
-
-                                            {m.title} ({m.archetypes?.length || 1} arch)
-
-                                        </option>
-
-                                    ))}
-
-                                </select>
-
-                            </div>
-
-
-
-                            <div className="max-h-80 overflow-y-auto space-y-1.5 pr-1 border-t border-slate-100 pt-2">
-
-                                {loadingCatalog ? (
-
-                                    <div className="py-8 text-center text-xs text-slate-500">Loading catalog...</div>
-
-                                ) : filteredArchetypes.length === 0 ? (
-
-                                    <div className="py-6 text-center text-xs text-slate-500">No matching archetypes found</div>
-
-                                ) : (
-
-                                    filteredArchetypes.map(item => {
-
-                                        const isSelected = selectedArchetype?.archetype_id === item.archetype_id;
-
-                                        return (
-
-                                            <button
-
-                                                key={item.archetype_id}
-
-                                                data-testid={`archetype-item-${item.archetype_id}`}
-
-                                                type="button"
-
-                                                onClick={() => {
-
-                                                    setSelectedArchetype(item);
-
-                                                    setSelectedTopic(item.topic);
-
-                                                    handleGenerate(seed, item);
-
-                                                }}
-
-                                                className={`w-full text-left p-2.5 rounded-lg text-xs transition border cursor-pointer ${isSelected ? 'bg-blue-50/80 border-blue-300 ring-1 ring-blue-400 shadow-xs' : 'border-slate-100 hover:bg-slate-50 text-slate-700'}`}
-
-                                            >
-
-                                                <div className="flex items-center justify-between gap-1 mb-1">
-
-                                                    <span className="font-mono font-bold text-blue-900 truncate">{item.archetype_id}</span>
-
-                                                    <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-slate-100 text-slate-500">{item.verdict || 'PENDING'}</span>
-
-                                                </div>
-
-                                                <div className="font-medium text-slate-800 line-clamp-1 mb-1">{item.title}</div>
-
-                                                <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500">
-
-                                                    <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">{item.subject} Gr {item.grade}</span>
-
-                                                    <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-mono">{item.view} view</span>
-
-                                                </div>
-
-                                            </button>
-
-                                        );
-
-                                    })
-
-                                )}
-
-                            </div>
-
-                        </div>
-
-
-
-                        {/* Seed Controls in Diagram Desk */}
-
-                        <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
-
-                            <label className="block text-xs font-medium text-slate-600">PRNG Seed</label>
-
-                            <input
-
-                                type="number"
-
-                                value={seed}
-
-                                onChange={(e) => setSeed(Number(e.target.value))}
-
-                                className="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-200"
-
-                            />
-
-                            <button
-
-                                type="button"
-
-                                data-testid="btn-vet-generate"
-                                onClick={() => handleGenerate(seed, selectedArchetype, selectedTopic)}
-
-                                className="w-full py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition"
-
-                            >
-
-                                {selectedArchetype ? `Generate ${selectedArchetype.archetype_id}` : 'Generate Live Question'}
-
-                            </button>
-
-                        </div>
-
-
-
-                        {/* Super Admin Vetting Verdict Desk */}
-
-                        <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3.5">
-
-                            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-
-                                <FileCheck className="w-4 h-4 text-emerald-600" /> Super Admin Vetting Verdict
-
-                            </h2>
-
-                            <div className="grid grid-cols-3 gap-1.5">
-
-                                {[
-
-                                    { id: 'CERTIFIED', label: 'Certified', bg: 'bg-emerald-600', active: verdict === 'CERTIFIED' },
-
-                                    { id: 'NEEDS_ADJUSTMENT', label: 'Needs Fix', bg: 'bg-amber-600', active: verdict === 'NEEDS_ADJUSTMENT' },
-
-                                    { id: 'REJECTED', label: 'Rejected', bg: 'bg-red-600', active: verdict === 'REJECTED' }
-
-                                ].map(btn => (
-
-                                    <button
-
-                                        key={btn.id}
-
-                                        type="button"
-
-                                        onClick={() => setVerdict(btn.id)}
-
-                                        className={`py-1.5 text-xs rounded-lg font-medium transition text-center ${btn.active ? `${btn.bg} text-white shadow-sm` : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-
-                                    >
-
-                                        {btn.label}
-
-                                    </button>
-
-                                ))}
-
-                            </div>
-
-                            <button
-
-                                type="button"
-
-                                data-testid="btn-save-vetting"
-
-                                onClick={handleSaveReview}
-
-                                disabled={savingReview || (!selectedArchetype && !selectedTopic)}
-
-                                className="w-full py-2 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5 disabled:opacity-50"
-
-                            >
-
-                                <Check className="w-4 h-4" />
-
-                                {savingReview ? 'Persisting to Firestore...' : 'Save Vetting Verdict'}
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-
-
-                    {/* RIGHT COLUMN: Question & Diagram Canvas (8 cols) */}
-
-                    <div className="lg:col-span-8 space-y-6">
-
-                        {activeQuestion && (
-
-                            <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
-
-                                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-
-                                    <span className="font-mono text-xs font-bold text-blue-900">{selectedArchetype?.archetype_id || selectedTopic}</span>
-
-                                    <div className="flex items-center gap-2">
-
-                                        <button
-
-                                            type="button"
-
-                                            data-testid="btn-toggle-workbench-view-mode"
-
-                                            onClick={() => setWorkbenchAllowViewSwitch(!workbenchAllowViewSwitch)}
-
-                                            className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition cursor-pointer"
-
-                                        >
-
-                                            {workbenchAllowViewSwitch ? 'Lock View' : 'Multi-View Switcher'}
-
-                                        </button>
-
-                                        <span className="px-2.5 py-1 rounded bg-blue-50 text-blue-700 text-xs font-semibold">Seed: {seed}</span>
-
-                                    </div>
-
-                                </div>
-
-                                <div className="text-sm leading-relaxed text-slate-800">
-
-                                    <MathText text={activeQuestion.prompt || activeQuestion.question || ''} />
-
-                                </div>
-
-                                {(activeQuestion.diagram_spec || activeQuestion.diagram) && (
-
-                                    <div data-testid="workbench-diagram-container" className="mt-4 pt-4 border-t border-slate-100">
-
-                                        <DiagramRenderer
-
-                                            spec={activeQuestion.diagram_spec || activeQuestion.diagram}
-
-                                            selectedPin={null}
-
-                                            onPinClick={() => {}}
-
-                                            allowViewSwitch={workbenchAllowViewSwitch}
-
-                                        />
-
-                                    </div>
-
-                                )}
-
-                            </div>
-
-                        )}
-
-                    </div>
-
-                </main>
-
+                <WorkbenchDiagramReviewPanel
+                    filteredArchetypes={filteredArchetypes}
+                    selectedGrade={selectedGrade}
+                    setSelectedGrade={setSelectedGrade}
+                    selectedDiagramMaster={selectedDiagramMaster}
+                    setSelectedDiagramMaster={setSelectedDiagramMaster}
+                    diagramMasters={diagramMasters}
+                    loadingCatalog={loadingCatalog}
+                    selectedArchetype={selectedArchetype}
+                    setSelectedArchetype={setSelectedArchetype}
+                    selectedTopic={selectedTopic}
+                    setSelectedTopic={setSelectedTopic}
+                    seed={seed}
+                    setSeed={setSeed}
+                    handleGenerate={handleGenerate}
+                    verdict={verdict}
+                    setVerdict={setVerdict}
+                    handleSaveReview={handleSaveReview}
+                    savingReview={savingReview}
+                    activeQuestion={activeQuestion}
+                    workbenchAllowViewSwitch={workbenchAllowViewSwitch}
+                    setWorkbenchAllowViewSwitch={setWorkbenchAllowViewSwitch}
+                />
             )}
 
         </div>

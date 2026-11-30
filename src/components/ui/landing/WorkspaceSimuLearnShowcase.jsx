@@ -116,60 +116,60 @@ export default function WorkspaceSimuLearnShowcase() {
     <div data-testid="workspace-simulearn-showcase" className="max-w-6xl mx-auto">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto">
-        <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#13519C]">
+        <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#155EEF]">
           {HOW_IT_WORKS.eyebrow}
         </p>
         <h2
           style={{ fontFamily: 'Afacad, sans-serif' }}
-          className="mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-[#0B2E5A] leading-[1.08]"
+          className="mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-[#061B3A] leading-[1.08]"
         >
           {HOW_IT_WORKS.titleLead}
           <br />
           <span className="text-brand-gradient">{HOW_IT_WORKS.titleHighlight}</span>
         </h2>
-        <p className="mt-3.5 text-sm sm:text-base text-slate-500 max-w-2xl mx-auto">
+        <p className="mt-3.5 text-sm sm:text-base text-[#476082] max-w-2xl mx-auto">
           {HOW_IT_WORKS.subtitle}
         </p>
       </div>
 
-      {/* Antigravity-Inspired Rounded Dark Cinema Stage */}
+      {/* Luminous Electric-Sapphire Stage (Replaces dark black slab) */}
       <div
         data-testid="simu-cinema-stage"
-        className="mt-9 relative rounded-[32px] bg-[#060B16] border border-slate-800/90 shadow-[0_40px_100px_-32px_rgba(6,11,22,0.58)] overflow-hidden px-3 sm:px-7 lg:px-10 pt-5 pb-16 sm:pt-7 sm:pb-18 min-h-[600px] flex flex-col justify-between"
+        className="mt-9 relative rounded-[32px] sapphire-showcase-stage border border-[#60A5FA]/40 overflow-hidden px-3 sm:px-7 lg:px-10 pt-5 pb-16 sm:pt-7 sm:pb-18 min-h-[600px] flex flex-col justify-between"
       >
-        {/* Subtle Dot-Matrix Depth Field */}
+        {/* Subtle Luminous Dot-Matrix Depth Field */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-35"
+          className="pointer-events-none absolute inset-0 opacity-30"
           style={{
-            backgroundImage: 'radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1px)',
             backgroundSize: '22px 22px',
-            maskImage: 'radial-gradient(ellipse 80% 72% at 50% 50%, #000 35%, transparent 100%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 80% 72% at 50% 50%, #000 35%, transparent 100%)',
+            maskImage: 'radial-gradient(ellipse 82% 74% at 50% 50%, #000 38%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 82% 74% at 50% 50%, #000 38%, transparent 100%)',
           }}
         />
 
-        {/* Tight Antigravity-Style Luminous Edge Halo Hugging Active Product Window */}
+        {/* Luminous Sky & Amber Silk Edge Halo Hugging Active Product Window */}
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-x-8 sm:inset-x-16 top-16 bottom-16 rounded-[36px] transition-all duration-700 ${
-            activeBeat.haloActive ? 'opacity-100 scale-100' : 'opacity-55 scale-95'
+            activeBeat.haloActive ? 'opacity-100 scale-100' : 'opacity-65 scale-95'
           }`}
           style={{
             background: hasSpatialCompanion
-              ? 'radial-gradient(46% 58% at 32% 50%, rgba(29, 104, 196, 0.62) 0%, rgba(56, 189, 248, 0.24) 44%, transparent 74%), radial-gradient(44% 58% at 74% 50%, rgba(255, 145, 0, 0.56) 0%, rgba(29, 104, 196, 0.26) 48%, transparent 76%)'
-              : 'radial-gradient(50% 62% at 50% 50%, rgba(29, 104, 196, 0.58) 0%, rgba(56, 189, 248, 0.22) 38%, rgba(255, 145, 0, 0.36) 62%, transparent 78%)',
+              ? 'radial-gradient(46% 58% at 32% 50%, rgba(125, 211, 252, 0.48) 0%, rgba(56, 189, 248, 0.18) 44%, transparent 74%), radial-gradient(44% 58% at 74% 50%, rgba(255, 160, 0, 0.52) 0%, rgba(56, 189, 248, 0.22) 48%, transparent 76%)'
+              : 'radial-gradient(50% 62% at 50% 50%, rgba(125, 211, 252, 0.44) 0%, rgba(56, 189, 248, 0.20) 38%, rgba(255, 160, 0, 0.34) 62%, transparent 78%)',
             filter: 'blur(30px)',
           }}
         />
 
         {/* Minimal Stage Top Whisper Row: Unnumbered Subject Dots + Compact Device Pill */}
         <div className="relative z-20 flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-md">
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-md">
             {[
-              { id: 'maths', dot: 'bg-[#60A5FA]' },
+              { id: 'maths', dot: 'bg-[#2563EB]' },
               { id: 'accounting', dot: 'bg-[#34D399]' },
-              { id: 'sciences', dot: 'bg-[#FF9100]' },
+              { id: 'sciences', dot: 'bg-[#FFA000]' },
             ].map((item) => {
               const sc = SIMULEARN_SCENES[item.id];
               const active = subject === item.id;
@@ -179,10 +179,10 @@ export default function WorkspaceSimuLearnShowcase() {
                   type="button"
                   data-testid={`simu-subj-${item.id}`}
                   onClick={() => handleSelectSubject(item.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
                     active
-                      ? 'bg-white text-[#0B2E5A] shadow-sm'
-                      : 'text-slate-300/85 hover:text-white hover:bg-white/[0.06]'
+                      ? 'bg-white text-[#061B3A] shadow-sm'
+                      : 'text-white/90 hover:text-white hover:bg-white/15'
                   }`}
                 >
                   <span className={`w-2 h-2 rounded-full ${item.dot}`} />
@@ -192,7 +192,7 @@ export default function WorkspaceSimuLearnShowcase() {
             })}
           </div>
 
-          <div className="inline-flex items-center p-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-md text-xs font-semibold">
+          <div className="inline-flex items-center p-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-xs font-bold">
             {[
               { id: 'desktop', label: 'Desktop' },
               { id: 'mobile', label: 'Mobile' },
@@ -204,8 +204,8 @@ export default function WorkspaceSimuLearnShowcase() {
                 onClick={() => setDeviceMode(mode.id)}
                 className={`px-3 py-1 rounded-full transition cursor-pointer ${
                   deviceMode === mode.id
-                    ? 'bg-white text-[#0B2E5A] shadow-xs'
-                    : 'text-slate-300/80 hover:text-white'
+                    ? 'bg-white text-[#061B3A] shadow-xs'
+                    : 'text-white/90 hover:text-white'
                 }`}
               >
                 {mode.label}

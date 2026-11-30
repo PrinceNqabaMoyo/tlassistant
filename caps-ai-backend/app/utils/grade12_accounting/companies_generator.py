@@ -234,3 +234,7 @@ generate_companies_questions = _auto2_wrap_pedagogy(generate_companies_questions
 generate_questions = _auto2_wrap_pedagogy(generate_questions)
 generate_single_archetype = _auto2_wrap_pedagogy(generate_single_archetype)
 generate_variant = _auto2_wrap_pedagogy(generate_variant)
+
+# Interactive 2D Accounting Stationery Hook (Grades 10-12)
+from app.utils.accounting_ledger_builder import wrap_accounting_module_exports
+wrap_accounting_module_exports(globals(), grade=12, topic_family='companies')

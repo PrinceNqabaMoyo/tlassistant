@@ -19,6 +19,8 @@ import { getAuthenticDiagnosticQuestion } from '../../data/authenticDiagnosticBa
 import OfflineStudyPackModal from './OfflineStudyPackModal';
 import offlineStorageService from '../../services/offlineStorageService';
 import { gradeSemanticOffline, flushOfflineSemanticQueue } from '../../utils/offlineSemanticGrader';
+import { gradeLedgerOffline } from '../../utils/ledgerOfflineGrader';
+import { flushOfflineIssueReports } from '../../services/questionIssueService';
 
 /**
  * LearnerAppContainer
@@ -34,15 +36,15 @@ import { gradeSemanticOffline, flushOfflineSemanticQueue } from '../../utils/off
 
 const getDefaultTopicForSubject = (subjectId) => {
   const s = String(subjectId || '').toLowerCase();
-  if (s.includes('accounting')) return 'Cash Receipts Journal';
-  if (s.includes('literacy') || s.includes('lit') || s === 'mathematical_literacy') return 'Tariffs and Break-even Analysis';
-  if (s.includes('math') && !s.includes('tech')) return 'Algebraic Expressions';
-  if (s.includes('physics') || s.includes('physical')) return 'Motion in 1D';
-  if (s.includes('business')) return 'Business Environments';
-  if (s.includes('life') || s.includes('bio')) return 'Cell Division & Mitosis';
-  if (s.includes('tech')) return 'Mensuration & Trigonometry';
-  if (s.includes('ems')) return 'Financial Literacy';
-  if (s.includes('natural') || s.includes('natsci')) return 'Matter and Materials';
+  if (s.includes('accounting')) return 'Financial accounting of a sole trader';
+  if (s.includes('literacy') || s.includes('lit') || s === 'mathematical_literacy') return 'Tariff systems';
+  if (s.includes('math') && !s.includes('tech')) return 'Algebraic expressions';
+  if (s.includes('physics') || s.includes('physical')) return 'Motion in one dimension';
+  if (s.includes('business')) return 'Micro environment';
+  if (s.includes('life') || s.includes('bio')) return 'Cell division: mitosis';
+  if (s.includes('tech')) return 'Algebraic expressions';
+  if (s.includes('ems')) return 'Cash Receipts Journal and Cash Payments Journal (service)';
+  if (s.includes('natural') || s.includes('natsci')) return 'Atoms';
   return null;
 };
 
@@ -56,6 +58,9 @@ export default function LearnerAppContainer({
   setSuperAdminMode = null,
   superAdminTier = 'standard',
   setSuperAdminTier = null,
+  onQuestionFocusChange = null,
+  isGlobalChromePeekOpen = false,
+  onToggleGlobalChromePeek = null,
 }) {
   const savedSession = studentStore.getActiveSession();
   const [activeTab, setActiveTab] = useState(initialTab);
@@ -83,8 +88,22 @@ export default function LearnerAppContainer({
   const [exitToast, setExitToast] = useState('');
   const [consecutiveErrors, setConsecutiveErrors] = useState(0);
   const [prerequisiteBanner, setPrerequisiteBanner] = useState(null);
+  const [climbUpNotice, setClimbUpNotice] = useState(null);
   const [showOfflinePackModal, setShowOfflinePackModal] = useState(false);
   const [isOfflineWorkspace, setIsOfflineWorkspace] = useState(() => !offlineStorageService.isOnline());
+
+  const isQuestionFocusActive = activeTab !== 'desk' && Boolean(question);
+
+  useEffect(() => {
+    if (typeof onQuestionFocusChange === 'function') {
+      onQuestionFocusChange(isQuestionFocusActive);
+    }
+    return () => {
+      if (typeof onQuestionFocusChange === 'function') {
+        onQuestionFocusChange(false);
+      }
+    };
+  }, [isQuestionFocusActive, onQuestionFocusChange]);
 
   useEffect(() => {
     const handleOnline = () => {
@@ -94,6 +113,7 @@ export default function LearnerAppContainer({
           console.log(`[OfflineSync] Synced ${res.synced} offline attempts.`);
         }
       });
+      flushOfflineIssueReports().catch(() => {});
       flushOfflineSemanticQueue(buildApiUrl(''), (entry, llmRes) => {
         if (llmRes && typeof llmRes.score === 'number' && llmRes.score > (entry.provisionalScore || 0)) {
           const delta = llmRes.score - (entry.provisionalScore || 0);
@@ -234,17 +254,69 @@ export default function LearnerAppContainer({
   }, []);
 
   const lastFetchedKeyRef = useRef('');
+  const archetypesCacheRef = useRef({});
+  const frontierCacheRef = useRef({});
+
+  const resolveOrderedSubskill = useCallback(async (subjectId, topicName, resolvedStage, advanceCursor = false, gradeForLookup = null) => {
+    const g = gradeForLookup || currentGrade;
+    const cacheKey = `${subjectId}:${g}:${topicName || ''}`;
+    let list = archetypesCacheRef.current[cacheKey];
+    let frontier = frontierCacheRef.current[cacheKey];
+    if (!Array.isArray(list) || !frontier) {
+      try {
+        const [catRes, frontRes] = await Promise.all([
+          !Array.isArray(list)
+            ? fetch(buildApiUrl(`/api/curriculum/archetypes?subject=${encodeURIComponent(subjectId)}&grade=${g}&topic=${encodeURIComponent(topicName || '')}`))
+            : Promise.resolve(null),
+          !frontier
+            ? fetch(buildApiUrl(`/api/curriculum/topic-frontier?subject=${encodeURIComponent(subjectId)}&grade=${g}&topic=${encodeURIComponent(topicName || '')}`))
+            : Promise.resolve(null),
+        ]);
+        if (catRes && catRes.ok) {
+          const catData = await catRes.json();
+          const firstTopic = Array.isArray(catData?.topics) ? catData.topics[0] : null;
+          list = Array.isArray(firstTopic?.archetypes) ? firstTopic.archetypes : [];
+          archetypesCacheRef.current[cacheKey] = list;
+        }
+        if (frontRes && frontRes.ok) {
+          const frontData = await frontRes.json();
+          if (frontData?.success) {
+            frontier = frontData;
+            frontierCacheRef.current[cacheKey] = frontData;
+          }
+        }
+      } catch {
+        list = Array.isArray(list) ? list : [];
+      }
+    }
+    if (Array.isArray(list) && list.length > 0) {
+      const idx = studentStore.getNextSubskillIndex(
+        subjectId,
+        topicName,
+        resolvedStage,
+        list.length,
+        advanceCursor,
+        frontier || null
+      );
+      return list[idx % list.length];
+    }
+    return null;
+  }, [currentGrade]);
 
   // Fetch / Generate a real question from caps-ai-backend or offline pack
   const fetchQuestion = useCallback(async (subjectId, topicName, force = false, options = {}) => {
     const subDataNow = studentStore.getSubject(subjectId);
+    const activeStack = studentStore.getRegressionStack(subjectId);
+    const topRepairFrame = activeStack.length > 0 ? activeStack[activeStack.length - 1] : null;
     const resolvedStage = options.stage || (
+      topRepairFrame ? 'scaffold' :
       subDataNow.status === 'diagnostic_required' ? 'diagnostic' :
       subDataNow.status === 'exam_ready' ? 'assessment' :
       subDataNow.status === 'practice' ? 'practice' : 'scaffold'
     );
     const resolvedDiagStep = options.diagnosticStep || 1;
-    const key = `${subjectId}:${topicName || ''}:${currentGrade}:${resolvedStage}:${resolvedDiagStep}`;
+    const effectiveTargetGrade = options.gradeOverride || topRepairFrame?.repairGrade || currentGrade;
+    const key = `${subjectId}:${topicName || ''}:${effectiveTargetGrade}:${resolvedStage}:${resolvedDiagStep}`;
     if (!force && (lastFetchedKeyRef.current === key || lastFetchedKeyRef.current === '__LOADED_VIA_TEST_HOOK__')) {
       return;
     }
@@ -275,10 +347,21 @@ export default function LearnerAppContainer({
 
     try {
       const seedParam = options.seed !== undefined && options.seed !== null ? options.seed : Date.now();
-      const subskillQuery = options.subskill ? `&subskill=${encodeURIComponent(options.subskill)}` : '';
+      let effectiveSubskill = options.subskill || topRepairFrame?.repairSubskill || null;
+      if (!effectiveSubskill && resolvedStage !== 'diagnostic') {
+        effectiveSubskill = await resolveOrderedSubskill(
+          subjectId,
+          topicName,
+          resolvedStage,
+          Boolean(options.advanceCursor),
+          effectiveTargetGrade
+        );
+      }
+      const subskillQuery = effectiveSubskill ? `&subskill=${encodeURIComponent(effectiveSubskill)}` : '';
       const excludeSeedQuery = options.excludeSeed !== undefined && options.excludeSeed !== null ? `&exclude_seed=${encodeURIComponent(options.excludeSeed)}` : '';
+      const targetGrade = effectiveTargetGrade;
       const url = buildApiUrl(
-        `/api/generate?subject=${encodeURIComponent(subjectId)}&grade=${currentGrade}&topic=${encodeURIComponent(topicName || '')}&stage=${encodeURIComponent(resolvedStage)}&diagnostic_step=${encodeURIComponent(resolvedDiagStep)}&seed=${encodeURIComponent(seedParam)}${subskillQuery}${excludeSeedQuery}`
+        `/api/generate?subject=${encodeURIComponent(subjectId)}&grade=${targetGrade}&topic=${encodeURIComponent(topicName || '')}&stage=${encodeURIComponent(resolvedStage)}&diagnostic_step=${encodeURIComponent(resolvedDiagStep)}&seed=${encodeURIComponent(seedParam)}${subskillQuery}${excludeSeedQuery}`
       );
       const res = await fetch(url, { signal: controller.signal });
       if (res.ok) {
@@ -289,7 +372,14 @@ export default function LearnerAppContainer({
         const extracted = Array.isArray(data?.questions) && data.questions.length > 0 
           ? data.questions[0] 
           : (data?.questions || data);
-        setQuestion(extracted);
+        const stampedQuestion = extracted && typeof extracted === 'object'
+          ? {
+              ...extracted,
+              seed: extracted.seed ?? data?.metadata?.seed ?? seedParam,
+              generator_key: extracted.generator_key ?? data?.metadata?.resolved_key ?? (topicName || ''),
+            }
+          : extracted;
+        setQuestion(stampedQuestion);
         setIsOfflineWorkspace(false);
       } else {
         if (lastFetchedKeyRef.current === '__LOADED_VIA_TEST_HOOK__') {
@@ -319,11 +409,14 @@ export default function LearnerAppContainer({
       clearTimeout(timeoutId);
       setIsGenerating(false);
     }
-  }, [currentGrade, generateLocalFallback]);
+  }, [currentGrade, generateLocalFallback, resolveOrderedSubskill]);
 
   // Handle switching topic / exam scope
   const handleSelectTopic = useCallback((newTopic) => {
     if (!newTopic) return;
+    studentStore.clearRegressionStack(activeTab);
+    setPrerequisiteBanner(null);
+    setClimbUpNotice(null);
     setActiveTopic(newTopic);
     setResult(null);
     studentStore.setActiveSession({
@@ -335,7 +428,19 @@ export default function LearnerAppContainer({
   }, [activeTab, activeReelSubjectId, fetchQuestion]);
 
   const handleNextQuestion = useCallback((nextOptions = {}) => {
-    fetchQuestion(activeTab, activeTopic, true, nextOptions);
+    const activeStack = studentStore.getRegressionStack(activeTab);
+    const topRepair = activeStack.length > 0 ? activeStack[activeStack.length - 1] : null;
+    if (topRepair) {
+      fetchQuestion(activeTab, activeTopic, true, {
+        stage: 'scaffold',
+        subskill: topRepair.repairSubskill || undefined,
+        gradeOverride: topRepair.repairGrade || undefined,
+        seed: Date.now() + 19,
+        ...nextOptions,
+      });
+      return;
+    }
+    fetchQuestion(activeTab, activeTopic, true, { advanceCursor: true, ...nextOptions });
   }, [activeTab, activeTopic, fetchQuestion]);
 
   // Jump from Today's Desk directly into a specific assignment
@@ -376,21 +481,155 @@ export default function LearnerAppContainer({
     }
   }, [activeTab, activeTopic, fetchQuestion]);
 
-  // Handle starting adaptive prerequisite micro-drill
-  const handleStartMicroDrill = useCallback((banner) => {
-    if (!banner) return;
-    const microTopic = banner.target_topic || activeTopic || 'Foundational Micro-Drill';
-    setActiveTopic(microTopic);
+  const climbUpToParentFrame = useCallback((frame, noticeMessage) => {
+    if (!frame) return;
+    const retSubj = studentStore.normalizeSubjectId(frame.returnSubject || activeTab);
+    const retTopic = frame.returnTopic || activeTopic;
+    const retStage = frame.returnStage || 'practice';
+    const retGrade = frame.returnGrade || currentGrade;
+
+    // Restore subject progression status if learner repaired back into Practice / Exam
+    const subNow = studentStore.getSubject(retSubj);
+    if (retStage === 'practice' && (subNow.formativeMastery < 60 || subNow.status === 'scaffold')) {
+      studentStore.setState({
+        subjects: {
+          ...studentStore.getState().subjects,
+          [retSubj]: {
+            ...subNow,
+            formativeMastery: Math.max(62, subNow.formativeMastery || 0),
+            status: 'practice',
+            consecutiveErrors: 0,
+            prerequisiteGapDetected: false,
+          },
+        },
+      });
+    }
+
     setPrerequisiteBanner(null);
     setConsecutiveErrors(0);
-    fetchQuestion(activeTab, microTopic, true, { stage: 'micro_drill' });
-  }, [activeTab, activeTopic, fetchQuestion]);
+    setClimbUpNotice(
+      noticeMessage ||
+        `Foundation Repaired — Returned to Grade ${retGrade} ${retTopic}!`
+    );
+    if (retSubj !== activeTab) {
+      setActiveTab(retSubj);
+      setActiveReelSubjectId(retSubj);
+    }
+    setActiveTopic(retTopic);
+    fetchQuestion(retSubj, retTopic, true, {
+      stage: retStage,
+      subskill: frame.returnSubskill || undefined,
+      gradeOverride: retGrade,
+      seed: Date.now() + 37,
+    });
+  }, [activeTab, activeTopic, currentGrade, fetchQuestion]);
+
+  // Handle starting adaptive prerequisite micro-drill (pushes frame onto regressionStack)
+  const handleStartMicroDrill = useCallback((banner) => {
+    if (!banner) return;
+    const targetSubj = studentStore.normalizeSubjectId(banner.target_subject || activeTab);
+    const microTopic = banner.target_topic || activeTopic || 'Foundational Micro-Drill';
+    const subNow = studentStore.getSubject(activeTab);
+    const activeStackNow = studentStore.getRegressionStack(activeTab);
+    const currentEffectiveGrade = activeStackNow.length > 0
+      ? activeStackNow[activeStackNow.length - 1].repairGrade
+      : currentGrade;
+    const retStage =
+      banner?.return_frame?.returnStage ||
+      (subNow.status === 'exam_ready' ? 'assessment' : subNow.status === 'practice' ? 'practice' : 'practice');
+
+    studentStore.pushRegressionFrame(targetSubj, {
+      returnSubject: activeTab,
+      returnGrade: String(currentEffectiveGrade),
+      returnTopic: activeTopic,
+      returnSubskill: banner?.return_frame?.returnSubskill || question?.subskill || '',
+      returnStage: retStage,
+      repairSubject: targetSubj,
+      repairGrade: String(banner.target_grade || banner.expected_grade || currentEffectiveGrade),
+      repairTopic: microTopic,
+      repairSubskill: banner.target_subskill || '',
+      expectedGrade: String(banner.expected_grade || banner.target_grade || currentEffectiveGrade),
+      conceptLabel: banner.concept_label || banner.gap_title || microTopic,
+      isMathBridge: false,
+    });
+
+    setClimbUpNotice(null);
+    setPrerequisiteBanner(null);
+    setConsecutiveErrors(0);
+    if (targetSubj !== activeTab) {
+      setActiveTab(targetSubj);
+      setActiveReelSubjectId(targetSubj);
+    }
+    setActiveTopic(microTopic);
+    fetchQuestion(targetSubj, microTopic, true, {
+      stage: 'scaffold',
+      subskill: banner.target_subskill || undefined,
+      gradeOverride: banner.target_grade || banner.expected_grade || undefined,
+      seed: Date.now() + 11,
+    });
+  }, [activeTab, activeTopic, currentGrade, fetchQuestion, question?.subskill]);
+
+  // Handle optional secondary Quantitative Mathematics Tool Bridge drill
+  const handleStartMathBridgeDrill = useCallback((mathBridge) => {
+    if (!mathBridge) return;
+    const targetSubj = studentStore.normalizeSubjectId(mathBridge.target_subject || 'mathematics');
+    const mathTopic = mathBridge.target_topic || 'Equations and inequalities';
+    const subNow = studentStore.getSubject(activeTab);
+    // Ensure target Maths subject is past diagnostic so learner lands directly on the repair drill
+    const mathSubNow = studentStore.getSubject(targetSubj);
+    if (mathSubNow.status === 'diagnostic_required') {
+      studentStore.completeDiagnostic(targetSubj, 50);
+    }
+
+    studentStore.pushRegressionFrame(targetSubj, {
+      returnSubject: activeTab,
+      returnGrade: String(currentGrade),
+      returnTopic: activeTopic,
+      returnSubskill: question?.subskill || '',
+      returnStage: subNow.status === 'exam_ready' ? 'assessment' : 'practice',
+      repairSubject: targetSubj,
+      repairGrade: String(mathBridge.target_grade || mathBridge.expected_grade || currentGrade),
+      repairTopic: mathTopic,
+      repairSubskill: mathBridge.target_subskill || '',
+      expectedGrade: String(mathBridge.expected_grade || mathBridge.target_grade || currentGrade),
+      conceptLabel: mathBridge.title || mathTopic,
+      isMathBridge: true,
+    });
+
+    setClimbUpNotice(null);
+    setPrerequisiteBanner(null);
+    setConsecutiveErrors(0);
+    setActiveTab(targetSubj);
+    setActiveReelSubjectId(targetSubj);
+    setActiveTopic(mathTopic);
+    fetchQuestion(targetSubj, mathTopic, true, {
+      stage: 'scaffold',
+      subskill: mathBridge.target_subskill || undefined,
+      gradeOverride: mathBridge.target_grade || mathBridge.expected_grade || undefined,
+      seed: Date.now() + 17,
+    });
+  }, [activeTab, activeTopic, currentGrade, fetchQuestion, question?.subskill]);
+
+  // Manual [Return Now] escape hatch on regression stack
+  const handlePopRegressionReturn = useCallback(() => {
+    const popped = studentStore.popRegressionFrame(activeTab);
+    if (popped) {
+      climbUpToParentFrame(
+        popped,
+        `Returned to Grade ${popped.returnGrade} ${popped.returnTopic}.`
+      );
+    }
+  }, [activeTab, climbUpToParentFrame]);
 
   // Handle checking answers
   const handleCheckAnswer = async (userAnswer) => {
     setIsChecking(true);
     try {
       const url = buildApiUrl('/api/mark');
+      const activeStackBefore = studentStore.getRegressionStack(activeTab);
+      const topRepairBefore = activeStackBefore.length > 0 ? activeStackBefore[activeStackBefore.length - 1] : null;
+      const effectiveMarkGrade = topRepairBefore?.repairGrade || currentGrade;
+      const nextErrCount = consecutiveErrors + 1;
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -398,7 +637,10 @@ export default function LearnerAppContainer({
           question_id: question?.id,
           user_answer: userAnswer,
           subject: activeTab,
-          grade: currentGrade,
+          grade: effectiveMarkGrade,
+          topic: activeTopic,
+          subskill: question?.subskill,
+          consecutive_errors: nextErrCount,
           question: question,
         }),
       });
@@ -406,6 +648,14 @@ export default function LearnerAppContainer({
       if (res.ok) {
         const markResult = await res.json();
         setResult(markResult);
+        if (markResult?.worked_solution && !question?.worked_solution) {
+          setQuestion((prev) => (prev ? {
+            ...prev,
+            worked_solution: markResult.worked_solution,
+            explanation: prev.explanation || markResult.explanation || markResult.worked_solution,
+            correct_answer: prev.correct_answer || markResult.correct_answer,
+          } : prev));
+        }
         const maxMarks = markResult?.max_score ?? markResult?.total ?? question?.marks ?? 5;
         const rawScore = typeof markResult?.score === 'number' ? markResult.score : 0;
         const pct = typeof markResult?.percentage === 'number'
@@ -414,7 +664,10 @@ export default function LearnerAppContainer({
         const isPass = Boolean(markResult?.is_correct) || pct >= 50;
 
         const currentSubState = studentStore.getSubject(activeTab);
-        const inDiagnostic = currentSubState.status === 'diagnostic_required' && (currentSubState.questionsAttempted || 0) === 0;
+        const inDiagnostic =
+          !topRepairBefore &&
+          currentSubState.status === 'diagnostic_required' &&
+          (currentSubState.questionsAttempted || 0) === 0;
 
         if (!inDiagnostic) {
           studentStore.recordAttempt(activeTab, {
@@ -426,18 +679,52 @@ export default function LearnerAppContainer({
           });
         }
 
+        // Closed-Loop Repair Tracking: 2 consecutive >=75% wins automatically pop back up to parent Grade G archetype!
+        if (topRepairBefore) {
+          const repairOutcome = studentStore.recordRepairProgress(activeTab, isPass ? Math.max(pct, markResult?.is_correct ? 100 : pct) : 0);
+          if (repairOutcome.readyToClimbUp && repairOutcome.poppedFrame) {
+            setConsecutiveErrors(0);
+            setPrerequisiteBanner(null);
+            climbUpToParentFrame(
+              repairOutcome.poppedFrame,
+              `Foundation Repaired (2/2 Mastered) — Climbed back up to Grade ${repairOutcome.poppedFrame.returnGrade} ${repairOutcome.poppedFrame.returnTopic}!`
+            );
+            return markResult;
+          }
+        }
+
         if (isPass) {
           setConsecutiveErrors(0);
           setPrerequisiteBanner(null);
         } else if (!inDiagnostic) {
+          const decision = markResult?.progression_decision;
           setConsecutiveErrors((prev) => {
             const next = prev + 1;
-            if (next >= 2) {
+            if (decision && String(decision.action || '').startsWith('regress_')) {
               setPrerequisiteBanner({
-                target_grade: Math.max(7, currentGrade - 1),
-                target_topic: activeTopic || (activeTab === 'mathematics' ? 'Factorising Trinomials & HCF' : 'VAT Net vs Gross Calculations'),
-                target_subskill: question?.subskill || (activeTab === 'mathematics' ? 'common_factor_extraction' : 'net_vs_gross_calculation'),
-                explanation: `Repeated difficulty detected in ${activeTopic || 'current topic'}. A 5-minute foundational micro-drill in Grade ${Math.max(7, currentGrade - 1)} is recommended to rebuild the prerequisite schema.`,
+                action: decision.action,
+                brick_role: decision.brick_role || decision.prerequisite?.brick_role,
+                expected_grade: decision.expected_grade || decision.prerequisite?.expected_grade || decision.target_grade || effectiveMarkGrade,
+                concept_label: decision.concept_label || decision.prerequisite?.concept_label || decision.gap_title || decision.target_topic,
+                gap_title: decision.gap_title || decision.concept_label,
+                target_subject: decision.target_subject || decision.prerequisite?.target_subject || activeTab,
+                target_grade: decision.target_grade || effectiveMarkGrade,
+                target_topic: decision.target_topic || activeTopic,
+                target_subskill: decision.target_subskill || question?.subskill,
+                explanation: decision.explanation,
+                math_tool_bridge: decision.math_tool_bridge || decision.prerequisite?.math_tool_bridge || null,
+                return_frame: decision.return_frame || null,
+              });
+            } else if (next >= 2) {
+              setPrerequisiteBanner({
+                action: 'regress_intra_topic_foundation',
+                expected_grade: effectiveMarkGrade,
+                concept_label: `${activeTopic || 'Topic'} Foundation`,
+                target_subject: activeTab,
+                target_grade: effectiveMarkGrade,
+                target_topic: activeTopic,
+                target_subskill: '01',
+                explanation: `Repeated difficulty detected in ${activeTopic || 'this topic'}. Step back to a foundational Level-1 subskill within ${activeTopic || 'this topic'} before re-attempting multi-step synthesis.`,
               });
             }
             return next;
@@ -460,18 +747,6 @@ export default function LearnerAppContainer({
           totalMarks: question?.marks || 5,
           xp: 0,
         });
-        setConsecutiveErrors((prev) => {
-          const next = prev + 1;
-          if (next >= 2) {
-            setPrerequisiteBanner({
-              target_grade: Math.max(8, currentGrade - 2),
-              target_topic: activeTab === 'mathematics' ? 'Factorising Trinomials & HCF' : 'VAT Net vs Gross Calculations',
-              target_subskill: activeTab === 'mathematics' ? 'common_factor_extraction' : 'net_vs_gross_calculation',
-              explanation: `Repeated difficulty detected in ${activeTopic || 'current topic'}. A 5-minute foundational micro-drill in Grade ${Math.max(8, currentGrade - 2)} is recommended to rebuild the prerequisite schema.`,
-            });
-          }
-          return next;
-        });
       }
     } catch (err) {
       console.warn('[Mark API] Network error, checking offline validation:', err?.message || err);
@@ -480,7 +755,23 @@ export default function LearnerAppContainer({
       const totalMarks = question?.marks || question?.marking_schema?.total_marks || 5;
       let earnedScore = 0;
 
-      if (question?.correct_index !== undefined && Array.isArray(question?.options) && question.options.length > 0) {
+      let offlineCellResults = undefined;
+      let offlineBreakdown = undefined;
+      const isLedgerQuestion = Boolean(
+        question?.modality === 'ledger' ||
+        question?.correct_map ||
+        question?.journal?.correct_map ||
+        question?.journal?.rows ||
+        question?.table_schema?.rows
+      );
+
+      if (isLedgerQuestion) {
+        const ledRes = gradeLedgerOffline(question, userAnswer);
+        isCorrect = ledRes.isCorrect;
+        earnedScore = ledRes.score;
+        offlineCellResults = ledRes.cellResults;
+        offlineBreakdown = ledRes.markingBreakdown;
+      } else if (question?.correct_index !== undefined && Array.isArray(question?.options) && question.options.length > 0) {
         isCorrect = Number(userAnswer) === Number(question.correct_index);
         earnedScore = isCorrect ? totalMarks : 0;
       } else if (
@@ -504,13 +795,23 @@ export default function LearnerAppContainer({
         earnedScore = semOffline.score;
       }
 
+      const effectiveTotalMarks = isLedgerQuestion
+        ? (offlineBreakdown?.reduce((acc, p) => acc + Number(p.max_marks || 0), 0) || totalMarks)
+        : totalMarks;
+
       const offlineResult = {
+        is_correct: isCorrect,
         score: earnedScore,
-        total: totalMarks,
-        percentage: Math.round((earnedScore / totalMarks) * 100),
+        max_score: effectiveTotalMarks,
+        earned_marks: earnedScore,
+        max_marks: effectiveTotalMarks,
+        total: effectiveTotalMarks,
+        percentage: Math.round((earnedScore / Math.max(1, effectiveTotalMarks)) * 100),
+        cell_results: offlineCellResults,
+        marking_breakdown: offlineBreakdown,
         feedback: isCorrect 
-          ? '✓ Correct! Offline attempt recorded locally and queued for synchronization.' 
-          : 'Offline Review: Compare your working with the sample solution.',
+          ? `Scored ${earnedScore} out of ${effectiveTotalMarks}.` 
+          : `Scored ${earnedScore} out of ${effectiveTotalMarks}. Review cell workings and memorandum.`,
         isOfflineEvaluated: true,
         sampleAnswer: question?.sample_answer || question?.correct_answer
       };
@@ -590,6 +891,8 @@ export default function LearnerAppContainer({
         onOpenOfflinePacks={() => setShowOfflinePackModal(true)}
         isCollapsed={isRailCollapsed}
         onToggleCollapse={() => setIsRailCollapsed(!isRailCollapsed)}
+        isHiddenInQuestionFocus={isQuestionFocusActive}
+        isGlobalChromePeekOpen={isGlobalChromePeekOpen}
       />
 
       {/* Right Main Stage: Expands smoothly to 100% when rail collapses */}
@@ -646,12 +949,19 @@ export default function LearnerAppContainer({
               onNext={handleNextQuestion}
               onSelectTopic={handleSelectTopic}
               onStartMicroDrill={handleStartMicroDrill}
+              onStartMathBridgeDrill={handleStartMathBridgeDrill}
+              onPopRegressionReturn={handlePopRegressionReturn}
+              onDismissClimbUpNotice={() => setClimbUpNotice(null)}
               prerequisiteBanner={prerequisiteBanner}
+              regressionStack={studentStore.getRegressionStack(activeTab)}
+              climbUpNotice={climbUpNotice}
               result={result}
               isEmbedded={true}
               formativeMastery={activeSubData.formativeMastery}
               evaluativeScore={activeSubData.evaluativeScore}
               studentFirstName={String(studentName || '').trim().split(/\s+/)[0] || ''}
+              isGlobalChromePeekOpen={isGlobalChromePeekOpen}
+              onToggleGlobalChromePeek={onToggleGlobalChromePeek}
             />
           </div>
         )}
@@ -681,7 +991,12 @@ export default function LearnerAppContainer({
     onCheckAnswer: handleCheckAnswer,
     onNextQuestion: handleNextQuestion,
     onStartMicroDrill: handleStartMicroDrill,
+    onStartMathBridgeDrill: handleStartMathBridgeDrill,
+    onPopRegressionReturn: handlePopRegressionReturn,
+    onDismissClimbUpNotice: () => setClimbUpNotice(null),
     prerequisiteBanner,
+    regressionStack: studentStore.getRegressionStack(activeTab),
+    climbUpNotice,
     result,
     onOpenProfilePhoto: () => {
       navigationHistoryService.pushModal('profilePhoto');

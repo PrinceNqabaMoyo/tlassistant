@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/afacad'
 import './index.css'
@@ -11,6 +11,8 @@ if (typeof window !== 'undefined') {
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
+      <App />
+    </Suspense>
   </StrictMode>,
 )

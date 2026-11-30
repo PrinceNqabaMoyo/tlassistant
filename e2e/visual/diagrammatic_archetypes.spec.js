@@ -776,11 +776,14 @@ test.describe('Diagrammatic Archetypes Live Visual Inspection Suite', () => {
     const cardiacBioCanvas = page.locator('[data-testid="bio-diagram-canvas"]:visible').first();
     await expect(cardiacBioCanvas).toBeVisible({ timeout: 20000 });
 
-    // Launch SimuLearn Process Simulation
-    const simulearnTopBtn = page.locator('[data-testid="btn-top-simulearn"]:visible').first();
-    await expect(simulearnTopBtn).toBeVisible({ timeout: 15000 });
-    await glideCursorTo(page, simulearnTopBtn);
-    await simulearnTopBtn.click();
+    // Launch Reference Sidecar -> Live Process Simulation Tab
+    const toggleAidCardiac = page.locator('[data-testid="btn-toggle-visual-aid"]:visible').first();
+    await expect(toggleAidCardiac).toBeVisible({ timeout: 15000 });
+    await glideCursorTo(page, toggleAidCardiac);
+    await toggleAidCardiac.click();
+    const simTabBtn = page.locator('[data-testid="companion-tab-simulation"]:visible').first();
+    await expect(simTabBtn).toBeVisible({ timeout: 10000 });
+    await simTabBtn.click();
 
     // Verify SimuLearn Player Modal & Diagram Process Workspace
     const simModal = page.locator('[data-testid="modal-simulearn-player"]:visible').first();

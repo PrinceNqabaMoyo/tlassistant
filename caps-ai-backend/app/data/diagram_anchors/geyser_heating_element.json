@@ -5,8 +5,8 @@
   "anchors": {
     "heating_element": {
       "name": "Coiled Electric Heating Element",
-      "anchor": [300, 380],
-      "default_box": [540, 380],
+      "anchor": [300, 382],
+      "default_box": [540, 385],
       "side": "right",
       "grades": ["g8", "g9", "g10"],
       "acceptable": ["Heating element", "Resistor element", "Copper heating coil", "Electric element"],
@@ -14,8 +14,8 @@
     },
     "thermostat_sensor": {
       "name": "Thermostat & Bimetallic Sensor Probe",
-      "anchor": [330, 335],
-      "default_box": [540, 335],
+      "anchor": [335, 325],
+      "default_box": [540, 315],
       "side": "right",
       "grades": ["g8", "g9", "g10"],
       "acceptable": ["Thermostat", "Thermostat sensor", "Bimetallic strip", "Temperature sensor probe"],
@@ -23,8 +23,8 @@
     },
     "cold_water_inlet": {
       "name": "Cold Water Inlet Pipe with Dip Tube",
-      "anchor": [205, 410],
-      "default_box": [60, 410],
+      "anchor": [263, 280],
+      "default_box": [60, 310],
       "side": "left",
       "grades": ["g8", "g9", "g10"],
       "acceptable": ["Cold water inlet", "Dip tube", "Cold water pipe", "Inlet pipe"],
@@ -32,17 +32,17 @@
     },
     "hot_water_outlet": {
       "name": "Hot Water Outlet Pipe",
-      "anchor": [395, 75],
-      "default_box": [540, 75],
-      "side": "right",
+      "anchor": [263, 34],
+      "default_box": [60, 55],
+      "side": "left",
       "grades": ["g8", "g9", "g10"],
       "acceptable": ["Hot water outlet", "Hot water pipe", "Outlet pipe"],
       "description": "Outlet drawing less dense, buoyant heated water from the very top of the cylinder for distribution throughout the domestic plumbing system."
     },
     "sacrificial_anode": {
       "name": "Sacrificial Magnesium Anode Rod",
-      "anchor": [260, 240],
-      "default_box": [60, 240],
+      "anchor": [300, 195],
+      "default_box": [60, 195],
       "side": "left",
       "grades": ["g9", "g10"],
       "acceptable": ["Sacrificial anode", "Magnesium anode rod", "Anode rod", "Sacrificial metal"],
@@ -50,8 +50,8 @@
     },
     "insulation_casing": {
       "name": "Polyurethane Foam Thermal Insulation",
-      "anchor": [140, 240],
-      "default_box": [60, 160],
+      "anchor": [228, 240],
+      "default_box": [60, 130],
       "side": "left",
       "grades": ["g8", "g9", "g10"],
       "acceptable": ["Thermal insulation", "Polyurethane foam", "Insulating casing", "Insulation layer"],
@@ -59,8 +59,8 @@
     },
     "safety_relief_valve": {
       "name": "Temperature & Pressure (T&P) Safety Valve",
-      "anchor": [445, 140],
-      "default_box": [540, 140],
+      "anchor": [402, 112],
+      "default_box": [540, 112],
       "side": "right",
       "grades": ["g8", "g9", "g10"],
       "acceptable": ["Safety relief valve", "Temperature and pressure valve", "Pressure valve", "T&P valve"],

@@ -6,6 +6,7 @@ import AlveolusGasExchangeSvg from '../workspace/modalities/diagram_bank/Alveolu
 import ParticleModelSvg from '../workspace/modalities/diagram_bank/ParticleModelSvg';
 import GeyserHeatingElementSvg from '../workspace/modalities/diagram_bank/GeyserHeatingElementSvg';
 import OpticalTelescopesSvg from '../workspace/modalities/diagram_bank/OpticalTelescopesSvg';
+import AccountingTableSimStage from './AccountingTableSimStage';
 
 // Pre-packaged canonical scripts for instantaneous zero-latency offline playback
 const DEFAULT_SCRIPTS = {
@@ -255,55 +256,65 @@ const DEFAULT_SCRIPTS = {
   },
   accounting_crj_vat: {
     archetype: 'crj_vat_split',
-    title: 'Recording Cash Sales with 15% VAT in the CRJ',
+    title: 'Recording Cash Sales with 15% VAT in the Cash Receipts Journal',
     subject: 'Accounting',
-    grid_type: 'journal_table',
-    headers: ['Day', 'Details', 'Bank (Gross)', 'Sales (Excl)', 'Output VAT (15%)', 'Cost of Sales'],
+    grid_type: 'accounting_table',
+    business_title: 'Cash Receipts Journal of Phambili Traders — March 2026',
+    headers: ['Doc', 'Day', 'Details', 'Fol', 'Bank', 'Sales', 'Output VAT', 'Cost of Sales'],
+    initial_rows: [
+      [
+        { cell_id: 'r0_c0', given_value: 'CRT 01', is_required: false },
+        { cell_id: 'r0_c1', given_value: '4', is_required: false },
+        { cell_id: 'r0_c2', given_value: 'Cash Sales', is_required: false },
+        { cell_id: 'r0_c3', given_value: 'N1', is_required: false },
+        { cell_id: 'r0_c4', expected: '11500.00', is_required: true, tick: '✓' },
+        { cell_id: 'r0_c5', expected: '10000.00', is_required: true, tick: '✓✓' },
+        { cell_id: 'r0_c6', expected: '1500.00', is_required: true, tick: '☑' },
+        { cell_id: 'r0_c7', given_value: '8000.00', is_required: false },
+      ],
+    ],
     frames: [
       {
         time_ms: 0,
-        action: 'highlight_prompt',
-        narrative: 'Transaction: Sold merchandise for R1,150 cash. Cost of sales is R800. (VAT rate is 15%).'
+        action: 'introduce_ledger',
+        operation_badge: 'Step 1: Read Source Document',
+        formula_note: 'Cash Register Roll CRT 01: Total cash received = R11 500 (incl. 15% VAT). Cost of sales = R8 000.',
+        narrative: 'Inspect the pre-filled source document details (CRT 01, Day 4, Cash Sales) and identify the required columns.',
       },
       {
-        time_ms: 2000,
+        time_ms: 2500,
         action: 'type_cell',
-        cell_id: 'r0_c0',
-        value: '12',
-        label: 'Day',
-        narrative: 'Record the day (12) in the Day column.'
+        cell_id: 'r0_c4',
+        value: '11500.00',
+        target_header: 'Bank',
+        mark_badge: '1 Mark [A] ✓',
+        operation_badge: 'Step 2: Post Gross Bank',
+        formula_note: '$\\text{Bank} = R11\\,500{,}00$ (full cash deposited)',
+        narrative: 'Bank always receives the full gross VAT-inclusive cash amount: R11 500,00.',
       },
       {
-        time_ms: 4000,
+        time_ms: 5500,
         action: 'type_cell',
-        cell_id: 'r0_c1',
-        value: 'Cash',
-        label: 'Details',
-        narrative: "Details is 'Cash' (or CRT for cash register tape)."
-      },
-      {
-        time_ms: 6000,
-        action: 'type_cell',
-        cell_id: 'r0_c2',
-        value: '1150.00',
-        label: 'Bank Gross',
-        narrative: 'Bank always receives the full gross cash amount: R1,150.00.'
+        cell_id: 'r0_c5',
+        value: '10000.00',
+        target_header: 'Sales',
+        mark_badge: '2 Marks [M+A] ✓✓',
+        operation_badge: 'Step 3: Extract Exclusive Sales',
+        formula_note: '$\\text{Sales} = R11\\,500 \\times \\frac{100}{115} = R10\\,000{,}00$',
+        narrative: 'Extract VAT using 100/115 to record exclusive Sales of R10 000,00.',
       },
       {
         time_ms: 8500,
-        action: 'formula_callout',
-        latex: '\\text{Sales (Excl)} = 1150 \\times \\frac{100}{115} = 1000.00',
-        narrative: 'Extract VAT: Divide gross by 1.15 to find net Sales of R1,000.00.'
-      },
-      {
-        time_ms: 10500,
         action: 'type_cell',
-        cell_id: 'r0_c3',
-        value: '1000.00',
-        label: 'Sales Excl',
-        narrative: 'Record R1,000.00 in Sales and R150.00 in Output VAT.'
-      }
-    ]
+        cell_id: 'r0_c6',
+        value: '1500.00',
+        target_header: 'Output VAT',
+        mark_badge: '1 Mark [CA] ☑',
+        operation_badge: 'Step 4: Post Output VAT',
+        formula_note: '$\\text{Output VAT} = R11\\,500{,}00 - R10\\,000{,}00 = R1\\,500{,}00$',
+        narrative: 'Record R1 500,00 in Output VAT and verify Bank = Sales + Output VAT.',
+      },
+    ],
   },
   math_quadratic_trinomial: {
     archetype: 'quadratic_factorisation',
@@ -501,84 +512,153 @@ export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathema
     }
   }
 
-  // Dynamic synthesis from canonical_solution.steps, table_data, or worked_solution lines
+  // Dynamic synthesis from journal/table_schema/rows, canonical_solution.steps, or worked_solution lines
   const dSpec = question.diagram_spec || question.diagram || question.graph || question.function_graph || null;
 
-  // 1. 2D Table / Ledger Synthesizer (Tier B)
-  const tableData = question.table_data || question.tables || question.rows || null;
-  if (tableData && (typeof tableData === 'object' || Array.isArray(tableData))) {
-    const rows = Array.isArray(tableData) ? tableData : (tableData.rows || tableData.data || []);
-    const headers = Array.isArray(tableData?.headers) ? tableData.headers : [];
-    
+  // 1. 2D Accounting / EMS Stationery Synthesizer (question.journal || question.table_schema || question.rows)
+  const journalObj = (question.journal && typeof question.journal === 'object' && question.journal) || null;
+  const schemaObj = (question.table_schema && typeof question.table_schema === 'object' && question.table_schema) || null;
+  const rawTableObj = question.table_data || question.tables || null;
+
+  const rawRows =
+    (Array.isArray(question.rows) && question.rows) ||
+    (Array.isArray(journalObj?.rows) && journalObj.rows) ||
+    (Array.isArray(schemaObj?.rows) && schemaObj.rows) ||
+    (Array.isArray(rawTableObj) ? rawTableObj : rawTableObj?.rows || rawTableObj?.data) ||
+    [];
+
+  const rawHeaders =
+    (Array.isArray(question.headers) && question.headers) ||
+    (Array.isArray(journalObj?.headers) && journalObj.headers) ||
+    (Array.isArray(schemaObj?.headers) && schemaObj.headers) ||
+    (Array.isArray(schemaObj?.columns) && schemaObj.columns) ||
+    (Array.isArray(rawTableObj?.headers) && rawTableObj.headers) ||
+    [];
+
+  const cmap = { ...(journalObj?.correct_map || {}), ...(question.correct_map || {}) };
+  const cMarks = { ...(journalObj?.cell_marks || {}), ...(question.cell_marks || {}) };
+  const cHints = { ...(journalObj?.cell_hints || {}), ...(question.cell_hints || {}) };
+
+  if (Array.isArray(rawRows) && rawRows.length > 0) {
+    const colCount = Math.max(
+      rawHeaders.length,
+      ...rawRows.map((r) => (Array.isArray(r) ? r.length : 0))
+    );
+    const headers = Array.from({ length: colCount }, (_, idx) => String(rawHeaders[idx] ?? `Col ${idx + 1}`));
     const requiredCells = [];
-    rows.forEach((r, rIdx) => {
-      const cells = Array.isArray(r) ? r : (r.cells || Object.values(r));
-      cells.forEach((c, cIdx) => {
-        if (typeof c === 'object' && c !== null) {
-          if (c.status === 'required' || c.required || c.is_input) {
+
+    const initialRows = rawRows.map((r, rIdx) => {
+      const cellsArr = Array.isArray(r) ? r : (r?.cells || Object.values(r || {}));
+      return Array.from({ length: colCount }, (_, cIdx) => {
+        const c = cellsArr[cIdx];
+        if (c && typeof c === 'object') {
+          const cid = String(c.cell_id || c.coordinate || `r${rIdx}_c${cIdx}`);
+          const expectedVal = cmap[cid] ?? cmap[`r${rIdx}_c${cIdx}`] ?? c.expected ?? c.solution ?? '';
+          const isReq = Boolean(
+            c.editable ||
+            c.type === 'required' ||
+            c.status === 'required' ||
+            c.required ||
+            c.is_input ||
+            cmap[cid] !== undefined
+          );
+          const weight = Number(cMarks[cid] || 1);
+          const tick = weight >= 2 ? '✓✓' : '✓';
+          if (isReq && String(expectedVal).trim() !== '') {
             requiredCells.push({
+              cell_id: cid,
               rIdx,
               cIdx,
-              val: c.expected || c.value || c.val || '',
-              label: c.label || headers[cIdx] || `Row ${rIdx + 1}, Col ${cIdx + 1}`
+              val: String(expectedVal),
+              header: headers[cIdx] || `Col ${cIdx + 1}`,
+              weight,
+              tick,
+              hint: cHints[cid] || '',
             });
           }
+          return {
+            cell_id: cid,
+            given_value: isReq ? '' : String(c.value ?? c.val ?? ''),
+            expected: String(expectedVal),
+            is_required: isReq && String(expectedVal).trim() !== '',
+            tick,
+          };
         }
+        return {
+          cell_id: `r${rIdx}_c${cIdx}`,
+          given_value: String(c ?? ''),
+          expected: '',
+          is_required: false,
+          tick: '✓',
+        };
       });
     });
 
-    if (requiredCells.length > 0 || rows.length >= 2) {
-      const t1 = (typeof question.hints === 'object' && question.hints?.tier_1) || question.hints?.[0] || 'Inspect the source document and transaction parameters.';
-      const t2 = (typeof question.hints === 'object' && question.hints?.tier_2) || question.hints?.[1] || 'Apply the governing accounting equation or journal classification rule.';
-      const t3 = (typeof question.hints === 'object' && question.hints?.tier_3) || question.hints?.[2] || 'Calculate the required cell amounts and balance the ledger.';
+    if (requiredCells.length > 0 || initialRows.length >= 1) {
+      const t1 =
+        (typeof question.hints === 'object' && (question.hints?.tier_1 || question.hints?.tier1)) ||
+        question.hints?.[0] ||
+        'Inspect the source document details and pre-filled columns on the accounting stationery.';
+      const t2 =
+        (typeof question.hints === 'object' && (question.hints?.tier_2 || question.hints?.tier2)) ||
+        question.hints?.[1] ||
+        'Apply the double-entry accounting rule and extract any VAT or cost-of-sales percentages.';
+      const t3 =
+        (typeof question.hints === 'object' && (question.hints?.tier_3 || question.hints?.tier3)) ||
+        question.hints?.[2] ||
+        'Verify that debit and credit columns cross-cast accurately.';
+
+      const businessTitle =
+        journalObj?.title_fields?.[0]?.value ||
+        question.title ||
+        `${topic} Stationery`;
 
       const frames = [
         {
           time_ms: 0,
           action: 'introduce_ledger',
-          latex: `\\text{Transaction & Ledger Setup: } ${String(question.prompt || topic).slice(0, 80).replace(/[{}]/g, '')}`,
-          operation_badge: 'Step 1: Inspect Source Transaction',
-          narrative: `Step 1: ${t1}`
-        }
+          operation_badge: 'Step 1: Inspect Source Document & Columns',
+          formula_note: t1,
+          narrative: `Read the transaction carefully and inspect the pre-filled stationery columns before posting. ${t1}`,
+        },
       ];
 
-      if (requiredCells.length > 0) {
-        requiredCells.slice(0, 4).forEach((cell, idx) => {
-          frames.push({
-            time_ms: (idx + 1) * 2800,
-            action: 'fill_cell',
-            latex: `\\mathbf{\\text{${cell.label}: }} ${String(cell.val).replace(/\$/g, '')}`,
-            operation_badge: `Step ${idx + 2}: Calculate ${cell.label}`,
-            narrative: `Step ${idx + 2}: Enter ${cell.label}. ${t2}`
-          });
-        });
-      } else {
+      requiredCells.slice(0, 8).forEach((cell, idx) => {
+        const markType = cell.weight >= 2 ? 'M+A' : 'A';
         frames.push({
-          time_ms: 2800,
-          action: 'apply_rule',
-          latex: `\\text{Governing Classification: } ${String(t2).slice(0, 85).replace(/[{}]/g, '')}`,
-          operation_badge: 'Step 2: Accounting Rule',
-          narrative: `Step 2: ${t2}`
+          time_ms: (idx + 1) * 2800,
+          action: 'type_cell',
+          cell_id: cell.cell_id,
+          value: cell.val,
+          target_header: cell.header,
+          mark_badge: `${cell.weight} Mark${cell.weight > 1 ? 's' : ''} [${markType}] ${cell.tick}`,
+          operation_badge: `Step ${idx + 2}: Post ${cell.header}`,
+          formula_note: cell.hint || `${cell.header} = ${cell.val} (${t2})`,
+          narrative: cell.hint
+            ? `Step ${idx + 2} (${cell.header}): ${cell.hint}`
+            : `Step ${idx + 2}: Enter ${cell.val} in the ${cell.header} column. ${t2}`,
         });
-      }
+      });
 
       frames.push({
         time_ms: frames.length * 2800,
         action: 'final_solution',
-        latex: `\\mathbf{\\text{Verified Balance / Total: }} ${String(question.expected_answer || question.correct_answer || 'Balanced').slice(0, 75).replace(/[{}]/g, '')}`,
-        operation_badge: 'Step Final: Balance & Verification',
-        narrative: `Final Step: Verify the complete ledger entries. ${t3}`
+        operation_badge: 'Final Check: Cross-Cast & Double-Entry Balance',
+        formula_note: t3,
+        narrative: `Stationery complete! Cross-check every required entry and verify your totals: ${t3}`,
       });
 
       return {
-        archetype: arch || 'dynamic_ledger_table',
-        title: `SimuLearn Walkthrough • ${topic}`,
+        archetype: arch || 'dynamic_accounting_table',
+        title: `SimuLearn Worked Stationery • ${topic}`,
         subject,
         grade,
-        grid_type: 'journal_table',
+        grid_type: 'accounting_table',
+        business_title: businessTitle,
+        headers,
+        initial_rows: initialRows,
         diagram_spec: dSpec,
-        table_data: tableData,
-        frames
+        frames,
       };
     }
   }
@@ -587,30 +667,31 @@ export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathema
   const canonicalSteps = question.canonical_solution?.steps;
   if (Array.isArray(canonicalSteps) && canonicalSteps.length > 0) {
     const frames = canonicalSteps.map((st, idx) => {
-      const fromLtx = st.from_latex ? `${st.from_latex} \\;\\longrightarrow\\; ` : '';
+      const fromLtx = st.from_latex || null;
       const toLtx = st.to_latex || st.latex || st.step || '';
       return {
         time_ms: idx * 2800,
         action: idx === canonicalSteps.length - 1 ? 'final_solution' : 'show_step',
-        latex: `${fromLtx}${toLtx}`,
-        operation_badge: st.justification || `Step ${idx + 1}`,
+        from_latex: fromLtx,
+        latex: toLtx,
+        operation_badge: st.justification || st.rule || `Step ${idx + 1}`,
         narrative: st.justification
           ? `Step ${idx + 1}: ${st.justification}`
-          : `Step ${idx + 1}: Evaluate and simplify to obtain ${String(toLtx).replace(/\\/g, '')}.`
+          : `Step ${idx + 1}: Apply algebraic/scientific rule to obtain ${String(toLtx).replace(/\\/g, '')}.`,
       };
     });
     return {
       archetype: arch || 'dynamic_canonical',
-      title: `SimuLearn Walkthrough • ${topic}`,
+      title: `SimuLearn Worked Solution • ${topic}`,
       subject,
       grade,
       grid_type: dSpec ? 'diagram_and_steps' : 'stepwise_math',
       diagram_spec: dSpec,
-      frames
+      frames,
     };
   }
 
-  // 3. Diagram + 3-Tier Hint + Memo Synthesizer (Tier B — always question-driven whenever prompt/hints/memo/diagram exist)
+  // 3. Diagram + 3-Tier Hint + Memo Synthesizer
   const rawWorked = String(question.worked_solution || question.explanation || question.sample_answer || '').trim();
   const hasQuestionContext = Boolean(dSpec || rawWorked || question.prompt || question.question_text || question.hints || question.expected_answer || question.correct_answer);
   if (hasQuestionContext) {
@@ -618,7 +699,7 @@ export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathema
       ? rawWorked
           .split(/\n+/)
           .map((l) => l.replace(/^\*\*.*?\*\*:?\s*/, '').trim())
-          .filter((l) => l.length > 2)
+          .filter((l) => l.length > 2 && !l.startsWith('| ---'))
       : [];
 
     if (rawLines.length >= 3) {
@@ -626,38 +707,27 @@ export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathema
         const cleanMath = line.replace(/\$/g, '');
         return {
           time_ms: idx * 2800,
-          action: idx === rawLines.length - 1 ? 'final_solution' : 'show_step',
+          action: idx === Math.min(6, rawLines.length) - 1 ? 'final_solution' : 'show_step',
           latex: `\\text{${cleanMath.slice(0, 95).replace(/[{}]/g, '')}}`,
           operation_badge: `Step ${idx + 1} of ${Math.min(6, rawLines.length)}`,
-          narrative: line.replace(/\$/g, '')
+          narrative: line.replace(/\$/g, ''),
         };
       });
-      if (question.expected_answer || question.correct_answer) {
-        const finalAns = String(question.expected_answer || question.correct_answer).replace(/\$/g, '');
-        frames.push({
-          time_ms: frames.length * 2800,
-          action: 'final_solution',
-          latex: `\\mathbf{\\text{Final Answer: } ${finalAns.slice(0, 75).replace(/[{}]/g, '')}}`,
-          operation_badge: 'Verified Final Result',
-          narrative: `Final Answer: ${finalAns}`
-        });
-      }
       return {
         archetype: arch || 'dynamic_worked_solution',
-        title: `SimuLearn Walkthrough • ${topic}`,
+        title: `SimuLearn Worked Solution • ${topic}`,
         subject,
         grade,
         grid_type: dSpec ? 'diagram_and_steps' : 'stepwise_math',
         diagram_spec: dSpec,
-        frames
+        frames,
       };
     }
 
-    // Synthesize structured 4-step walkthrough from hints + memo
-    const t1 = (typeof question.hints === 'object' && question.hints?.tier_1) || question.hints?.[0] || 'Carefully inspect the given parameters and identify the knowns and unknowns.';
-    const t2 = (typeof question.hints === 'object' && question.hints?.tier_2) || question.hints?.[1] || 'Identify the governing scientific, mathematical, or curriculum rule.';
-    const t3 = (typeof question.hints === 'object' && question.hints?.tier_3) || question.hints?.[2] || 'Substitute the given values into the governing relation and evaluate.';
-    const finalAns = String(question.expected_answer || question.correct_answer || (rawLines[0] || 'Verified')).replace(/\$/g, '');
+    const t1 = (typeof question.hints === 'object' && (question.hints?.tier_1 || question.hints?.tier1)) || question.hints?.[0] || 'Carefully inspect the given parameters and identify the knowns and unknowns.';
+    const t2 = (typeof question.hints === 'object' && (question.hints?.tier_2 || question.hints?.tier2)) || question.hints?.[1] || 'Identify the governing scientific, mathematical, or curriculum rule.';
+    const t3 = (typeof question.hints === 'object' && (question.hints?.tier_3 || question.hints?.tier3)) || question.hints?.[2] || 'Substitute the given values into the governing relation and evaluate.';
+    const finalAns = String(question.expected_answer || question.correct_answer || question.ideal_answer || (rawLines[0] || 'Verified')).replace(/\$/g, '');
 
     const frames = [
       {
@@ -665,39 +735,39 @@ export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathema
         action: 'setup_givens',
         latex: `\\text{Problem Setup: } ${String(question.prompt || topic).slice(0, 85).replace(/[{}]/g, '')}`,
         operation_badge: 'Step 1: Inspect Givens',
-        narrative: `Step 1: ${t1}`
+        narrative: `Step 1: ${t1}`,
       },
       {
         time_ms: 2800,
         action: 'governing_rule',
         latex: `\\text{Governing Principle: } ${String(t2).slice(0, 85).replace(/[{}]/g, '')}`,
         operation_badge: 'Step 2: Core Concept',
-        narrative: `Step 2: ${t2}`
+        narrative: `Step 2: ${t2}`,
       },
       {
         time_ms: 5600,
         action: 'procedural_application',
         latex: `\\text{Application: } ${String(rawLines[0] || t3).slice(0, 85).replace(/[{}]/g, '')}`,
         operation_badge: 'Step 3: Execute Working',
-        narrative: `Step 3: ${rawLines[0] || t3}`
+        narrative: `Step 3: ${rawLines[0] || t3}`,
       },
       {
         time_ms: 8400,
         action: 'final_solution',
         latex: `\\mathbf{\\text{Verified Result: } ${finalAns.slice(0, 75).replace(/[{}]/g, '')}}`,
         operation_badge: 'Step 4: Verified Conclusion',
-        narrative: `Step 4: Final conclusion is ${finalAns}. ${rawLines.slice(1).join(' ') || ''}`.trim()
-      }
+        narrative: `Step 4: Final conclusion is ${finalAns}.`,
+      },
     ];
 
     return {
       archetype: arch || 'dynamic_structured_4step',
-      title: `SimuLearn Walkthrough • ${topic}`,
+      title: `SimuLearn Worked Solution • ${topic}`,
       subject,
       grade,
       grid_type: dSpec ? 'diagram_and_steps' : 'stepwise_math',
       diagram_spec: dSpec,
-      frames
+      frames,
     };
   }
 
@@ -714,7 +784,7 @@ export default function SimuLearnPlayer({
   isOpen = true,
   embedded = false,
   onClose,
-  onComplete
+  onComplete,
 }) {
   const dynamicQuestionScript = React.useMemo(
     () => buildDynamicSimuLearnScript(activeQuestion, subject, grade, topic),
@@ -729,7 +799,6 @@ export default function SimuLearnPlayer({
   const [tableValues, setTableValues] = useState({});
   const timerRef = useRef(null);
 
-  // Reset playback and frames whenever modal opens or active question/script changes
   useEffect(() => {
     if (isOpen) {
       setCurrentFrameIndex(0);
@@ -741,22 +810,21 @@ export default function SimuLearnPlayer({
     }
   }, [isOpen, archetypeKey, activeQuestion?.id, activeQuestion?.seed, script?.archetype]);
 
-  const currentFrame = frames[currentFrameIndex] || frames[0];
+  const currentFrame = frames[currentFrameIndex] || frames[0] || {};
   const isFinished = currentFrameIndex >= frames.length - 1;
 
-  // Sync table values up to current frame
+  // Sync table values up to current frame (unifying type_cell and fill_cell)
   useEffect(() => {
     const newValues = {};
     for (let i = 0; i <= currentFrameIndex; i++) {
       const f = frames[i];
-      if (f && f.action === 'type_cell' && f.cell_id) {
+      if (f && (f.action === 'type_cell' || f.action === 'fill_cell') && f.cell_id) {
         newValues[f.cell_id] = f.value;
       }
     }
     setTableValues(newValues);
   }, [currentFrameIndex, frames]);
 
-  // Autoplay step timer (only active when modal is open and isPlaying is true)
   useEffect(() => {
     if (!isOpen || !isPlaying || isFinished) {
       if (timerRef.current) clearTimeout(timerRef.current);
@@ -770,7 +838,7 @@ export default function SimuLearnPlayer({
 
     timerRef.current = setTimeout(() => {
       if (currentFrameIndex < frames.length - 1) {
-        setCurrentFrameIndex(prev => prev + 1);
+        setCurrentFrameIndex((prev) => prev + 1);
       } else {
         setIsPlaying(false);
       }
@@ -779,7 +847,7 @@ export default function SimuLearnPlayer({
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [isOpen, isPlaying, currentFrameIndex, frames, playbackSpeed, isFinished]);
+  }, [isOpen, isPlaying, currentFrameIndex, frames, playbackSpeed, isFinished, currentFrame?.time_ms]);
 
   if (!isOpen) return null;
 
@@ -791,41 +859,46 @@ export default function SimuLearnPlayer({
 
   const handleNext = () => {
     if (currentFrameIndex < frames.length - 1) {
-      setCurrentFrameIndex(prev => prev + 1);
+      setCurrentFrameIndex((prev) => prev + 1);
     }
   };
 
   const handlePrev = () => {
     if (currentFrameIndex > 0) {
-      setCurrentFrameIndex(prev => prev - 1);
+      setCurrentFrameIndex((prev) => prev - 1);
     }
   };
 
+  const isAccountingTableStage = script.grid_type === 'accounting_table' || script.grid_type === 'journal_table';
+
   return (
     <div
-      data-testid={embedded ? "embedded-simulearn-player" : "modal-simulearn-player"}
+      data-testid={embedded ? 'embedded-simulearn-player' : 'modal-simulearn-player'}
       data-simulearn-archetype={script.archetype || activeQuestion?.subskill || activeQuestion?.archetype || archetypeKey || ''}
+      data-canvas-register="paper_light_simulearn"
       className={
         embedded
-          ? "w-full flex flex-col animate-fade-in"
-          : "fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-fade-in"
+          ? 'w-full flex flex-col animate-fade-in'
+          : 'fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/55 backdrop-blur-xs animate-fade-in'
       }
     >
-      <div className="bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl max-w-3xl w-full flex flex-col overflow-hidden text-slate-100">
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-950/50">
+      <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl max-w-4xl w-full flex flex-col overflow-hidden text-slate-900 font-sans">
+        {/* Paper-Light Studio Header */}
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-slate-50">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-sm border border-indigo-500/30">
+            <div className="w-8 h-8 rounded-lg bg-[#13519C] text-white flex items-center justify-center font-bold text-sm shadow-2xs">
               ▶
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-900/60 text-indigo-300 font-semibold border border-indigo-700/50">
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-blue-50 text-[#13519C] font-bold border border-blue-200">
                   SimuLearn • {script.subject}
                 </span>
-                <span className="text-xs text-slate-400">Step {currentFrameIndex + 1} of {frames.length}</span>
+                <span className="text-xs font-mono font-semibold text-slate-500">
+                  Step {currentFrameIndex + 1} of {frames.length}
+                </span>
               </div>
-              <h3 className="text-sm sm:text-base font-semibold text-slate-100 mt-0.5">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
                 {script.title}
               </h3>
             </div>
@@ -835,74 +908,44 @@ export default function SimuLearnPlayer({
               type="button"
               data-testid="btn-simulearn-close"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200/70 transition-colors cursor-pointer"
+              aria-label="Close SimuLearn"
             >
               ✕
             </button>
           )}
         </div>
 
-        {/* Dynamic Simulation Stage */}
-        <div className="p-6 bg-slate-950/90 flex flex-col items-center justify-center min-h-[260px] relative">
-          {/* Modal content based on grid_type */}
-          {script.grid_type === 'journal_table' && (
-            <div className="w-full overflow-x-auto">
-              <table className="w-full text-xs text-left border-collapse border border-slate-700 rounded-lg overflow-hidden">
-                <thead className="bg-slate-800/90 text-slate-300 text-[11px] uppercase tracking-wider">
-                  <tr>
-                    {script.headers?.map((h, i) => (
-                      <th key={i} className="p-2.5 border-b border-r border-slate-700 font-semibold">
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="bg-slate-900/60">
-                    <td className={`p-2.5 border-r border-slate-700 font-mono transition-all duration-300 ${currentFrame.cell_id === 'r0_c0' ? 'bg-amber-500/20 text-amber-300 ring-2 ring-amber-400' : 'text-slate-200'}`}>
-                      {tableValues['r0_c0'] || '—'}
-                    </td>
-                    <td className={`p-2.5 border-r border-slate-700 font-mono transition-all duration-300 ${currentFrame.cell_id === 'r0_c1' ? 'bg-amber-500/20 text-amber-300 ring-2 ring-amber-400' : 'text-slate-200'}`}>
-                      {tableValues['r0_c1'] || '—'}
-                    </td>
-                    <td className={`p-2.5 border-r border-slate-700 font-mono transition-all duration-300 ${currentFrame.cell_id === 'r0_c2' ? 'bg-amber-500/20 text-amber-300 ring-2 ring-amber-400' : 'text-slate-200'}`}>
-                      {tableValues['r0_c2'] || '—'}
-                    </td>
-                    <td className={`p-2.5 border-r border-slate-700 font-mono transition-all duration-300 ${currentFrame.cell_id === 'r0_c3' ? 'bg-amber-500/20 text-amber-300 ring-2 ring-amber-400' : 'text-slate-200'}`}>
-                      {tableValues['r0_c3'] || '—'}
-                    </td>
-                    <td className="p-2.5 border-r border-slate-700 font-mono text-slate-400">
-                      {tableValues['r0_c3'] ? (parseFloat(tableValues['r0_c3']) * 0.15).toFixed(2) : '—'}
-                    </td>
-                    <td className="p-2.5 font-mono text-slate-400">
-                      800.00
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        {/* Dynamic Paper-Light Simulation Stage */}
+        <div className="p-5 sm:p-6 bg-slate-50/60 flex flex-col items-center justify-center min-h-[260px] relative">
+          {isAccountingTableStage && (
+            <AccountingTableSimStage
+              script={script}
+              currentFrame={currentFrame}
+              tableValues={tableValues}
+            />
           )}
 
           {script.grid_type === 'punnett_grid' && (
             <div className="flex flex-col items-center gap-3">
               <div className="grid grid-cols-3 gap-2 text-center text-sm font-semibold">
-                <div className="p-2 text-slate-400">♀ \ ♂</div>
-                <div className="p-2 bg-indigo-950/60 rounded text-indigo-300">B</div>
-                <div className="p-2 bg-indigo-950/60 rounded text-indigo-300">b</div>
+                <div className="p-2 text-slate-500">♀ \ ♂</div>
+                <div className="p-2 bg-blue-50 border border-blue-200 rounded text-[#13519C] font-bold">B</div>
+                <div className="p-2 bg-blue-50 border border-blue-200 rounded text-[#13519C] font-bold">b</div>
 
-                <div className="p-2 bg-purple-950/60 rounded text-purple-300">B</div>
-                <div className={`p-3 rounded border font-mono transition-all duration-300 ${currentFrame.cell_id === 'r0_c0' ? 'bg-amber-500/20 border-amber-400 text-amber-300 ring-2 ring-amber-400' : 'bg-slate-800/80 border-slate-700 text-slate-200'}`}>
+                <div className="p-2 bg-purple-50 border border-purple-200 rounded text-purple-900 font-bold">B</div>
+                <div className={`p-3 rounded border font-mono transition-all duration-300 ${currentFrame.cell_id === 'r0_c0' ? 'bg-amber-50 border-[#FF9100] text-amber-950 ring-2 ring-[#FF9100]' : 'bg-white border-slate-200 text-slate-800'}`}>
                   {tableValues['r0_c0'] || '—'}
                 </div>
-                <div className={`p-3 rounded border font-mono transition-all duration-300 ${currentFrame.cell_id === 'r0_c1' ? 'bg-amber-500/20 border-amber-400 text-amber-300 ring-2 ring-amber-400' : 'bg-slate-800/80 border-slate-700 text-slate-200'}`}>
+                <div className={`p-3 rounded border font-mono transition-all duration-300 ${currentFrame.cell_id === 'r0_c1' ? 'bg-amber-50 border-[#FF9100] text-amber-950 ring-2 ring-[#FF9100]' : 'bg-white border-slate-200 text-slate-800'}`}>
                   {tableValues['r0_c1'] || '—'}
                 </div>
 
-                <div className="p-2 bg-purple-950/60 rounded text-purple-300">b</div>
-                <div className={`p-3 rounded border font-mono transition-all duration-300 ${currentFrame.cell_id === 'r1_c0' ? 'bg-amber-500/20 border-amber-400 text-amber-300 ring-2 ring-amber-400' : 'bg-slate-800/80 border-slate-700 text-slate-200'}`}>
+                <div className="p-2 bg-purple-50 border border-purple-200 rounded text-purple-900 font-bold">b</div>
+                <div className={`p-3 rounded border font-mono transition-all duration-300 ${currentFrame.cell_id === 'r1_c0' ? 'bg-amber-50 border-[#FF9100] text-amber-950 ring-2 ring-[#FF9100]' : 'bg-white border-slate-200 text-slate-800'}`}>
                   {tableValues['r1_c0'] || '—'}
                 </div>
-                <div className={`p-3 rounded border font-mono transition-all duration-300 ${currentFrame.cell_id === 'r1_c1' ? 'bg-amber-500/20 border-amber-400 text-amber-300 ring-2 ring-amber-400' : 'bg-slate-800/80 border-slate-700 text-slate-200'}`}>
+                <div className={`p-3 rounded border font-mono transition-all duration-300 ${currentFrame.cell_id === 'r1_c1' ? 'bg-amber-50 border-[#FF9100] text-amber-950 ring-2 ring-[#FF9100]' : 'bg-white border-slate-200 text-slate-800'}`}>
                   {tableValues['r1_c1'] || '—'}
                 </div>
               </div>
@@ -915,30 +958,30 @@ export default function SimuLearnPlayer({
                 {(currentFrame.raw_numbers || []).map((num, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 font-mono text-xs text-slate-200"
+                    className="px-2.5 py-1 rounded-md bg-white border border-slate-300 font-mono text-xs text-slate-800 shadow-2xs"
                   >
-                    <span className="text-amber-400 font-bold">{Math.floor(num / 10)}</span>
-                    <span className="text-sky-300 font-bold">{num % 10}</span>
+                    <span className="text-[#13519C] font-bold">{Math.floor(num / 10)}</span>
+                    <span className="text-amber-700 font-bold">{num % 10}</span>
                   </span>
                 ))}
               </div>
               {currentFrame.active_num && (
-                <div className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-mono font-bold">
+                <div className="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-mono font-bold">
                   {currentFrame.active_num}
                 </div>
               )}
-              <table className="w-full max-w-xs border-collapse border border-slate-700 rounded-lg overflow-hidden text-sm font-mono">
-                <thead className="bg-slate-800 text-slate-200">
+              <table className="w-full max-w-xs border-collapse border border-slate-300 bg-white rounded-lg overflow-hidden text-sm font-mono">
+                <thead className="bg-slate-100 text-slate-800">
                   <tr>
-                    <th className="p-2 border-r border-slate-700 text-center w-24 text-amber-300">Stem (10s)</th>
-                    <th className="p-2 text-left pl-4 text-sky-300">Leaf (Units)</th>
+                    <th className="p-2 border-r border-slate-300 text-center w-24 text-[#13519C]">Stem (10s)</th>
+                    <th className="p-2 text-left pl-4 text-amber-800">Leaf (Units)</th>
                   </tr>
                 </thead>
                 <tbody>
                   {Object.entries(currentFrame.stems || {}).map(([stemKey, leaves]) => (
-                    <tr key={stemKey} className="border-t border-slate-800 bg-slate-900/70">
-                      <td className="p-2.5 border-r border-slate-700 text-center font-bold text-amber-300">{stemKey}</td>
-                      <td className="p-2.5 pl-4 tracking-widest text-sky-200 font-bold">
+                    <tr key={stemKey} className="border-t border-slate-200 bg-white">
+                      <td className="p-2.5 border-r border-slate-300 text-center font-bold text-[#13519C]">{stemKey}</td>
+                      <td className="p-2.5 pl-4 tracking-widest text-slate-800 font-bold">
                         {Array.isArray(leaves) && leaves.length > 0 ? leaves.join('   ') : '—'}
                       </td>
                     </tr>
@@ -949,54 +992,75 @@ export default function SimuLearnPlayer({
           )}
 
           {(script.grid_type === 'stepwise_math' || script.grid_type === 'diagram_and_steps') && (
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-4 w-full max-w-4xl" data-testid="simulearn-stepwise-stage">
+            <div className="flex flex-col lg:flex-row items-start justify-center gap-4 w-full max-w-4xl" data-testid="simulearn-stepwise-stage">
               {script.diagram_spec && (
-                <div className="w-full lg:w-1/2 p-3 bg-white rounded-xl border border-slate-300 shadow-sm text-slate-900" data-testid="simulearn-embedded-diagram">
+                <div className="w-full lg:w-1/2 p-3 bg-white rounded-xl border border-slate-300 shadow-xs text-slate-900" data-testid="simulearn-embedded-diagram">
                   <DiagramRenderer diagram={script.diagram_spec} />
                 </div>
               )}
-              <div className="flex flex-col items-center gap-3 text-center w-full max-w-xl">
-                {currentFrame.from_latex && (
-                  <div className="p-2.5 bg-slate-900/60 rounded-lg border border-slate-800 text-slate-400 text-sm">
-                    <KaTeXRenderer latex={currentFrame.from_latex} />
-                  </div>
-                )}
-                {currentFrame.operation_badge && (
-                  <div className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold flex items-center gap-1.5">
-                    <span>⇣</span>
-                    <span>{currentFrame.operation_badge}</span>
-                  </div>
-                )}
-                {currentFrame.latex && (
-                  <div className="p-3.5 bg-slate-900/90 rounded-xl border border-indigo-500/30 text-indigo-200 text-lg shadow-inner w-full overflow-x-auto">
-                    <KaTeXRenderer latex={currentFrame.latex} />
-                  </div>
-                )}
+              <div className="flex flex-col gap-2.5 w-full max-w-xl bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    Step-by-Step Working Pad
+                  </span>
+                  {currentFrame.operation_badge && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-[11px] font-bold">
+                      {currentFrame.operation_badge}
+                    </span>
+                  )}
+                </div>
+                {frames.slice(0, currentFrameIndex + 1).map((fItem, idx) => {
+                  const isCurrent = idx === currentFrameIndex;
+                  return (
+                    <div
+                      key={idx}
+                      className={`p-3 rounded-xl border transition-all ${
+                        isCurrent
+                          ? 'bg-blue-50/70 border-[#13519C] text-slate-950 ring-1 ring-[#13519C]/30 shadow-2xs'
+                          : 'bg-slate-50/80 border-slate-200 text-slate-600'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="font-mono text-[10px] font-bold text-[#13519C]">
+                          Line {idx + 1}
+                        </span>
+                        {fItem.operation_badge && (
+                          <span className="text-[10px] font-medium text-slate-500">
+                            {fItem.operation_badge}
+                          </span>
+                        )}
+                      </div>
+                      {fItem.latex && (
+                        <div className="text-sm sm:text-base overflow-x-auto text-slate-900">
+                          <KaTeXRenderer latex={fItem.latex} />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
 
           {script.grid_type === 'diagram_process' && (
             <div className="flex flex-col items-center gap-4 w-full" data-testid="simulearn-diagram-process">
-              {/* Dynamic Phase HUD */}
               <div className="flex flex-wrap items-center justify-center gap-2">
-                <span className="px-3 py-1 rounded-full text-xs font-bold font-mono uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/30" data-testid="sim-phase-badge">
+                <span className="px-3 py-1 rounded-full text-xs font-bold font-mono uppercase bg-blue-50 text-[#13519C] border border-blue-200" data-testid="sim-phase-badge">
                   Phase: {currentFrame.state ? currentFrame.state.replace(/_/g, ' ') : 'Static'}
                 </span>
                 {currentFrame.sound && (
-                  <span className="px-3 py-1 rounded-full text-xs font-bold font-mono uppercase bg-rose-500/20 text-rose-300 border border-rose-500/30 animate-pulse" data-testid="sim-sound-badge">
+                  <span className="px-3 py-1 rounded-full text-xs font-bold font-mono uppercase bg-rose-50 text-rose-800 border border-rose-200 animate-pulse" data-testid="sim-sound-badge">
                     Heart Sound: {currentFrame.sound}
                   </span>
                 )}
                 {currentFrame.ecg_segment && (
-                  <span className="px-3 py-1 rounded-full text-xs font-mono text-cyan-300 bg-cyan-950/60 border border-cyan-800" data-testid="sim-ecg-badge">
+                  <span className="px-3 py-1 rounded-full text-xs font-mono text-cyan-900 bg-cyan-50 border border-cyan-200" data-testid="sim-ecg-badge">
                     ECG Trace: {currentFrame.ecg_segment}
                   </span>
                 )}
               </div>
 
-              {/* Master Diagram Vector Canvas */}
-              <div className="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 w-full flex justify-center max-w-xl shadow-inner">
+              <div className="bg-white p-4 rounded-2xl border border-slate-200 w-full flex justify-center max-w-xl shadow-xs">
                 {script.diagram_type === 'alveolus_gas_exchange' ? (
                   <AlveolusGasExchangeSvg
                     state={currentFrame.state || 'alive'}
@@ -1037,7 +1101,7 @@ export default function SimuLearnPlayer({
                     landmarks={[
                       { text: 'Aorta', anchor: [320, 65], side: 'right' },
                       { text: 'Pulmonary Artery', anchor: [270, 110], side: 'left' },
-                      { text: 'Superior Vena Cava', anchor: [140, 90], side: 'left' }
+                      { text: 'Superior Vena Cava', anchor: [140, 90], side: 'left' },
                     ]}
                     gradeMask="g10"
                   />
@@ -1046,38 +1110,37 @@ export default function SimuLearnPlayer({
             </div>
           )}
 
-          {/* Formula overlay / Callout */}
-          {currentFrame.latex && script.grid_type !== 'stepwise_math' && (
-            <div className="mt-4 p-2.5 px-4 bg-slate-900/90 rounded-xl border border-indigo-500/30 text-indigo-200 text-sm animate-fade-in shadow-lg">
+          {currentFrame.latex && !isAccountingTableStage && script.grid_type !== 'stepwise_math' && script.grid_type !== 'diagram_and_steps' && (
+            <div className="mt-4 p-2.5 px-4 bg-white rounded-xl border border-slate-200 text-slate-900 text-sm animate-fade-in shadow-2xs">
               <KaTeXRenderer latex={currentFrame.latex} />
             </div>
           )}
         </div>
 
-        {/* Narrative & Insight Bar */}
-        <div className="px-6 py-3.5 bg-slate-900 border-t border-slate-800/80 flex items-start gap-3">
-          <span className="text-amber-400 text-base mt-0.5">💡</span>
-          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
+        {/* Procedural Thinking & Commentary Bar */}
+        <div className="px-6 py-3.5 bg-amber-50/80 border-t border-amber-200/80 flex items-start gap-3">
+          <span className="text-amber-600 text-base mt-0.5">💡</span>
+          <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
             {currentFrame.narrative}
           </p>
         </div>
 
         {/* Progress Scrub Bar */}
-        <div className="w-full bg-slate-800 h-1.5 cursor-pointer">
+        <div className="w-full bg-slate-200 h-1.5 cursor-pointer">
           <div
-            className="bg-indigo-500 h-full transition-all duration-300"
-            style={{ width: `${((currentFrameIndex + 1) / frames.length) * 100}%` }}
+            className="bg-[#13519C] h-full transition-all duration-300"
+            style={{ width: `${((currentFrameIndex + 1) / Math.max(1, frames.length)) * 100}%` }}
           />
         </div>
 
-        {/* Playback Controls & Actions */}
-        <div className="p-4 bg-slate-950 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80">
+        {/* Playback Controls */}
+        <div className="p-4 bg-white flex flex-wrap items-center justify-between gap-3 border-t border-slate-200">
           <div className="flex items-center gap-2">
             <button
               type="button"
               data-testid="btn-simulearn-restart"
               onClick={handleRestart}
-              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer"
+              className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
               title="Restart"
             >
               ↺
@@ -1087,7 +1150,7 @@ export default function SimuLearnPlayer({
               data-testid="btn-simulearn-prev"
               onClick={handlePrev}
               disabled={currentFrameIndex === 0}
-              className="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-200 text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1"
+              className="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1"
               title="Previous Step"
             >
               ⏮ Prev Step
@@ -1096,7 +1159,7 @@ export default function SimuLearnPlayer({
               type="button"
               data-testid="btn-simulearn-play-pause"
               onClick={() => setIsPlaying(!isPlaying)}
-              className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-md shadow-indigo-900/40 cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#13519C] hover:bg-[#0f4280] text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
             >
               {isPlaying ? '⏸ Pause' : '▶ Auto-Play'}
             </button>
@@ -1105,7 +1168,7 @@ export default function SimuLearnPlayer({
               data-testid="btn-simulearn-next"
               onClick={handleNext}
               disabled={isFinished}
-              className="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-200 text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1"
+              className="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1"
               title="Next Step"
             >
               Next Step ⏭
@@ -1113,17 +1176,16 @@ export default function SimuLearnPlayer({
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Speed pills */}
-            <div className="flex items-center bg-slate-900 rounded-lg p-0.5 border border-slate-800 text-[11px]">
-              {[0.5, 1, 1.5, 2].map(speed => (
+            <div className="flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200 text-[11px]">
+              {[0.5, 1, 1.5, 2].map((speed) => (
                 <button
                   key={speed}
                   type="button"
                   onClick={() => setPlaybackSpeed(speed)}
                   className={`px-2 py-1 rounded transition-colors cursor-pointer ${
                     playbackSpeed === speed
-                      ? 'bg-slate-700 text-indigo-300 font-semibold'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-white text-[#13519C] font-bold shadow-2xs'
+                      : 'text-slate-500 hover:text-slate-800'
                   }`}
                 >
                   {speed}x
@@ -1131,7 +1193,6 @@ export default function SimuLearnPlayer({
               ))}
             </div>
 
-            {/* Complete / Try Practice button */}
             <button
               type="button"
               data-testid="btn-simulearn-complete"
@@ -1139,7 +1200,7 @@ export default function SimuLearnPlayer({
                 if (onComplete) onComplete();
                 if (onClose) onClose();
               }}
-              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-colors shadow-md shadow-emerald-900/40 cursor-pointer font-bold"
+              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs transition-colors shadow-2xs cursor-pointer font-bold"
             >
               Try Question Now →
             </button>

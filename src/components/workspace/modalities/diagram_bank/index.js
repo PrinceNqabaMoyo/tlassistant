@@ -32,6 +32,7 @@ import EarthLithosphereLayersSvg from './EarthLithosphereLayersSvg';
 import ArchitecturalFloorPackagingPlanSvg from './ArchitecturalFloorPackagingPlanSvg';
 import GeyserHeatingElementSvg from './GeyserHeatingElementSvg';
 import OpticalTelescopesSvg from './OpticalTelescopesSvg';
+import HumanSkeletonSvg from './HumanSkeletonSvg';
 
 export const DIAGRAM_BANK = {
   transverse_wave: TransverseWaveSvg,
@@ -137,6 +138,9 @@ export const DIAGRAM_BANK = {
   salt_telescope: OpticalTelescopesSvg,
   reflecting_telescope: OpticalTelescopesSvg,
   refracting_telescope: OpticalTelescopesSvg,
+  human_skeleton: HumanSkeletonSvg,
+  skeleton: HumanSkeletonSvg,
+  axial_appendicular_skeleton: HumanSkeletonSvg,
 };
 
 export function getBankedDiagramComponent(imageType) {
@@ -180,4 +184,5 @@ export {
   ArchitecturalFloorPackagingPlanSvg,
   GeyserHeatingElementSvg,
   OpticalTelescopesSvg,
+  HumanSkeletonSvg,
 };

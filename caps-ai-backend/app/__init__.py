@@ -14,9 +14,18 @@ def create_app():
             "Missing optional dependency required to run the API server configuration. Install 'python-dotenv' to use create_app()."
         ) from e
 
+    from .utils.auth_guard import (
+        get_allowed_cors_origins,
+        apply_security_headers,
+        strip_answers_for_exam,
+        verify_exam_token,
+    )
+    from .utils.http_rate_limiter import rate_limit
+
     app = Flask(__name__)
     app.config.from_object(Config)
-    CORS(app)
+    CORS(app, resources={r"/*": {"origins": get_allowed_cors_origins()}}, supports_credentials=True)
+    app.after_request(apply_security_headers)
 
     # Initialize Firebase Admin SDK and Firestore
     try:
@@ -90,6 +99,7 @@ def create_app():
         return {"status": "ok", "message": "TLAssistant Backend API is running."}
 
     @app.route('/api/generate', methods=['GET', 'POST'])
+    @rate_limit('api_generate', max_requests=120, window_seconds=60)
     def unified_generate():
         from flask import request, jsonify
         from .services.generator_registry import generate_variant, resolve_generator_key
@@ -100,7 +110,7 @@ def create_app():
         subject = data.get('subject', 'Mathematics')
         grade = str(data.get('grade', '10'))
         topic = data.get('topic', 'Algebraic Expressions')
-        count = int(data.get('count', 1))
+        count = max(1, min(int(data.get('count', 1)), 50))
         seed_raw = data.get('seed')
         try:
             seed = int(seed_raw) if seed_raw is not None else None
@@ -139,9 +149,28 @@ def create_app():
                 log_question_generation(subject, grade, topic, questions, seed=seed)
             except Exception:
                 pass
+
+            stage_norm = str(stage or '').strip().lower()
+            is_exam_stage = stage_norm in ('assessment', 'exam', 'diagnostic') and str(data.get('include_answers', '')).lower() != 'true_internal'
+            out_questions = (
+                [
+                    strip_answers_for_exam(
+                        q,
+                        subject=subject,
+                        grade=grade,
+                        topic=topic,
+                        seed=(seed + idx) if isinstance(seed, int) else q.get('seed'),
+                        stage=stage_norm,
+                    )
+                    if isinstance(q, dict) else q
+                    for idx, q in enumerate(questions)
+                ]
+                if is_exam_stage
+                else questions
+            )
             return jsonify({
                 "success": True,
-                "questions": questions,
+                "questions": out_questions,
                 "metadata": {
                     "subject": subject,
                     "grade": grade,
@@ -149,7 +178,8 @@ def create_app():
                     "resolved_key": resolve_generator_key(topic, grade=grade, subject=subject),
                     "seed": seed,
                     "stage": stage or "practice",
-                    "total_questions": len(questions),
+                    "exam_stripped": is_exam_stage,
+                    "total_questions": len(out_questions),
                 }
             })
         except Exception as e:
@@ -176,6 +206,23 @@ def create_app():
             })
         except Exception as e:
             return jsonify({"success": False, "error": str(e)}), 400
+
+    @app.route('/api/curriculum/topic-frontier', methods=['GET'])
+    def curriculum_topic_frontier_endpoint():
+        from flask import request, jsonify
+        from .services.prerequisite_tree import get_topic_handoff_frontier
+        subject = request.args.get('subject', 'Mathematics')
+        grade = request.args.get('grade', '10')
+        topic = request.args.get('topic', '')
+        diag_raw = request.args.get('diagnostic_pct')
+        try:
+            diag_pct = float(diag_raw) if diag_raw is not None and str(diag_raw).strip() != '' else None
+        except (ValueError, TypeError):
+            diag_pct = None
+        frontier = get_topic_handoff_frontier(subject=subject, grade=str(grade), topic=topic, diagnostic_pct=diag_pct)
+        if not frontier:
+            return jsonify({"success": False, "error": "Topic node not found in Concept-DAG v2.0"}), 404
+        return jsonify({"success": True, **frontier})
 
     @app.route('/api/offline/pack', methods=['POST'])
     def generate_offline_pack_endpoint():
@@ -214,23 +261,51 @@ def create_app():
         })
 
     @app.route('/api/mark', methods=['POST'])
+    @rate_limit('api_mark', max_requests=90, window_seconds=60)
     def unified_mark():
         import asyncio
         from flask import request, jsonify
         from .services.evaluation_service import grade_submission
+        from .services.generator_registry import generate_variant
+        from .services.adaptive_progression import decide_next_step
 
         data = request.get_json() or {}
-        user_answer = data.get('user_answer')
-        question = data.get('question') or {}
+        question = data.get('question')
+        if not question and isinstance(data.get('questions'), list) and data['questions']:
+            question = data['questions'][0]
+        question = question or {}
         q_id = str(data.get('question_id') or question.get('id') or 'q_active')
+        user_answer = data.get('user_answer')
+        if user_answer is None and isinstance(data.get('answers'), dict):
+            user_answer = data['answers'].get(q_id)
+            if user_answer is None and data['answers']:
+                user_answer = next(iter(data['answers'].values()))
 
         # Clean answer first so clean_answer is always bound
         clean_answer = user_answer
         if isinstance(user_answer, dict) and 'cells' in user_answer and isinstance(user_answer['cells'], dict):
             clean_answer = {**user_answer.get('cells', {}), **{k: v for k, v in user_answer.items() if k != 'cells'}}
 
-        # Ensure question has required fields for evaluation_service
+        # Server-Side Anti-Cheat: if question carries an exam_token (or answers were stripped),
+        # deterministically re-derive the authoritative question + answer key on the server!
         q_copy = dict(question)
+        exam_tok = q_copy.get('exam_token') or data.get('exam_token')
+        if exam_tok:
+            verified_meta = verify_exam_token(str(exam_tok))
+            if not verified_meta:
+                return jsonify({"success": False, "error": "Invalid or expired exam_token."}), 400
+            regen_list = generate_variant(
+                topic=verified_meta['topic'],
+                grade=verified_meta['grade'],
+                subject=verified_meta['subject'],
+                seed=int(verified_meta['seed']),
+                subskill=verified_meta.get('subskill') or 'mixed',
+                count=1,
+                extra_config={'stage': verified_meta.get('stage', 'assessment')},
+            )
+            if regen_list and isinstance(regen_list[0], dict):
+                q_copy = dict(regen_list[0])
+
         q_copy['id'] = q_id
 
         # Normalize question_type and correct keys
@@ -251,6 +326,44 @@ def create_app():
             max_score = res.get('max_score', q_copy.get('marks', 1))
             is_correct = res.get('is_correct', False)
             pct = round((score / max_score) * 100) if max_score > 0 else 0
+
+            # Authoritative Curriculum Concept-DAG v2.0 Archetype Regression Decision
+            subj_str = str(data.get('subject') or q_copy.get('subject') or '')
+            grade_str = str(data.get('grade') or q_copy.get('grade') or '10')
+            topic_str = str(data.get('topic') or q_copy.get('topic') or '')
+            subskill_str = str(data.get('subskill') or q_copy.get('subskill') or q_copy.get('subskill_id') or '')
+            stage_str = str(data.get('stage') or 'practice')
+            consec_err = int(data.get('consecutive_errors') or (0 if is_correct or pct >= 50 else 1))
+
+            m_tags = []
+            if res.get('misconception_tag'):
+                m_tags.append(str(res['misconception_tag']))
+            for mt in (q_copy.get('misconception_tags') or data.get('misconception_tags') or []):
+                if mt and str(mt) not in m_tags:
+                    m_tags.append(str(mt))
+
+            missed_crit = []
+            for mp in (res.get('marking_breakdown') or []):
+                if isinstance(mp, dict) and not mp.get('awarded', True):
+                    lbl = mp.get('criterion') or mp.get('label') or mp.get('step') or ''
+                    if lbl:
+                        missed_crit.append(str(lbl))
+
+            progression_decision = {"action": "advance" if (is_correct or pct >= 60) else "stay"}
+            if not is_correct and pct < 50 and topic_str:
+                progression_decision = decide_next_step(
+                    subject=subj_str,
+                    topic=topic_str,
+                    subskill=subskill_str,
+                    current_stage=stage_str,
+                    grade=grade_str,
+                    score=score,
+                    max_score=max_score,
+                    consecutive_errors=max(1, consec_err),
+                    misconception_tags=m_tags,
+                    missed_criteria=missed_crit,
+                )
+
             eval_res = {
                 "success": True,
                 "score": score,
@@ -261,6 +374,8 @@ def create_app():
                 "feedback": res.get('feedback', report.get('overall_feedback', '')),
                 "cell_results": res.get('cell_results', {}),
                 "misconception_tag": res.get('misconception_tag'),
+                "worked_solution": q_copy.get('worked_solution'),
+                "progression_decision": progression_decision,
             }
             try:
                 from .services.audit_logger import log_answer_evaluation

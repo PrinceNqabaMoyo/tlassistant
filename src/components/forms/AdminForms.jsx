@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { getAuth } from 'firebase/auth';
 import { collection, getDocs, getDoc, doc, updateDoc, setDoc, query, where, Timestamp } from 'firebase/firestore';
-import { Users, Settings, BarChart3, Shield, Database, Activity, FileText, Plus, Edit, Trash2, Eye, CheckCircle, XCircle, ChevronLeft, School, Sparkles } from 'lucide-react';
+import { Users, Settings, BarChart3, Shield, Database, Activity, FileText, Plus, Edit, Trash2, Eye, CheckCircle, XCircle, ChevronLeft, School, Sparkles, Flag } from 'lucide-react';
 import { buildApiUrl } from '../../utils/apiBaseUrl';
 
 const getDateValue = (value) => {
@@ -190,6 +190,26 @@ export const AdminDashboard = ({ currentUser, db, onSelect }) => {
                         </button>
                         <div className="mt-3 text-sm text-gray-500">
                             Strict Super Admin clearance
+                        </div>
+                    </div>
+                )}
+
+                {canManageSubscribers && (
+                    <div className="bg-white rounded-lg shadow-md p-6 border-2 border-amber-200" data-testid="card-question-issue-triage">
+                        <div className="flex items-center justify-between mb-4">
+                            <h3 className="text-xl font-semibold text-gray-800">Question Issue Triage</h3>
+                            <Flag className="h-6 w-6 text-[#FF9100]" />
+                        </div>
+                        <p className="text-gray-600 mb-4">Review learner-flagged questions and replay exact deterministic PRNG seeds in 1 click</p>
+                        <button
+                            data-testid="btn-open-issue-reports"
+                            onClick={() => onSelect('issueReports')}
+                            className="w-full bg-[#13519C] text-white py-2 px-4 rounded-lg hover:bg-[#0F4280] transition-colors font-medium shadow-xs cursor-pointer"
+                        >
+                            Open Issue Triage Desk
+                        </button>
+                        <div className="mt-3 text-sm text-[#13519C] font-medium">
+                            Exact Seed Pinpointing • Offline Sync
                         </div>
                     </div>
                 )}

@@ -179,9 +179,11 @@ export const useWorkspaceSubmissionFlow = ({
 
     try {
       const sampleAnswer = questionToSubmit.sample_answer || questionSolution || '';
+      const { getOptionalAuthHeaders } = await import('../../utils/authHeaders');
+      const authHeaders = await getOptionalAuthHeaders();
       const evalResponse = await fetch(buildApiUrl('/api/evaluate-typed'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders,
         body: JSON.stringify({
           question_prompt: questionText,
           sample_answer: sampleAnswer,

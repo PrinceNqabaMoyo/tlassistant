@@ -48,6 +48,7 @@ import {
   EnrollStudentModal,
   BulkPopUploadModal,
 } from './school/SchoolSasamsAndPaymentsPanels';
+import { isDemoOrTestPersona } from '../../utils/isDemoOrTestPersona';
 
 /**
  * SchoolAdminView Component — Unified Daylight Institutional Executive Cockpit
@@ -181,7 +182,8 @@ const SchoolAdminView = ({ currentUser, onBack, db: propDb }) => {
   const [inspectingSubject, setInspectingSubject] = useState(null);
   const [interventionRequested, setInterventionRequested] = useState({});
 
-  const [facultyRoster, setFacultyRoster] = useState(INITIAL_FACULTY_ROSTER);
+  const isDemoSchool = isDemoOrTestPersona(currentUser);
+  const [facultyRoster, setFacultyRoster] = useState(() => (isDemoSchool ? INITIAL_FACULTY_ROSTER : []));
   const [facultySearch, setFacultySearch] = useState('');
   const [facultyDeptFilter, setFacultyDeptFilter] = useState('all');
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
@@ -194,13 +196,14 @@ const SchoolAdminView = ({ currentUser, onBack, db: propDb }) => {
     grades: 'Gr 10–12',
   });
 
-  const [misconceptions] = useState(INITIAL_MISCONCEPTIONS);
+  const [misconceptions] = useState(() => (isDemoSchool ? INITIAL_MISCONCEPTIONS : []));
   const [misconceptionGradeFilter, setMisconceptionGradeFilter] = useState('all');
   const [broadcastedDrills, setBroadcastedDrills] = useState({});
   const [activePreviewDrill, setActivePreviewDrill] = useState(null);
 
   // Role-State Decoupled SASAMS Registry (Rule 0d-3: zero studentStore reads)
   const [marksData, setMarksData] = useState(() => {
+    const baseDemoMarks = isDemoSchool ? INITIAL_STUDENT_MARKS : [];
     try {
       const savedSchoolMarks = JSON.parse(
         localStorage.getItem('fundile_school_admin_enrolled_marks') || '[]'
@@ -230,9 +233,9 @@ const SchoolAdminView = ({ currentUser, onBack, db: propDb }) => {
           capsLevel: m.capsLevel || getCapsLevel(term).level,
         };
       });
-      return [...normalizedSavedMarks, ...INITIAL_STUDENT_MARKS];
+      return [...normalizedSavedMarks, ...baseDemoMarks];
     } catch {
-      return [...INITIAL_STUDENT_MARKS];
+      return [...baseDemoMarks];
     }
   });
 
@@ -254,7 +257,7 @@ const SchoolAdminView = ({ currentUser, onBack, db: propDb }) => {
     formalExamScore: 70,
   });
 
-  const [popSubmissions, setPopSubmissions] = useState(INITIAL_POP_SUBMISSIONS);
+  const [popSubmissions, setPopSubmissions] = useState(() => (isDemoSchool ? INITIAL_POP_SUBMISSIONS : []));
   const [popStatusFilter, setPopStatusFilter] = useState('all');
   const [popSearch, setPopSearch] = useState('');
   const [selectedSlipModal, setSelectedSlipModal] = useState(null);

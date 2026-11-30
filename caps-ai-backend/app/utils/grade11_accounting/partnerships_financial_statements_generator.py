@@ -654,3 +654,7 @@ def generate_questions(
     """Alternative signature returning question list directly for adapter compatibility."""
     res = generate(subskill=subskill, difficulty=difficulty, count=count, seed=seed, mode=mode, **kwargs)
     return res.get("questions", [])
+
+# Interactive 2D Accounting Stationery Hook (Grades 10-12)
+from app.utils.accounting_ledger_builder import wrap_accounting_module_exports
+wrap_accounting_module_exports(globals(), grade=11, topic_family='partnerships_financial_statements')

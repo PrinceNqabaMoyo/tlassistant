@@ -5,6 +5,7 @@ Adheres to Systems Security rules: CPU offloading to worker threads with 2.5s ti
 from __future__ import annotations
 
 import asyncio
+import random
 from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
@@ -73,8 +74,12 @@ async def generate_questions_get(
 async def generate_questions(req: GenerateRequest):
     """Generates seeded questions deterministically using the 6-pillar generator registry."""
     effective_seed = req.seed
-    if req.exclude_seed is not None and (effective_seed is None or effective_seed == req.exclude_seed):
+    if effective_seed is None:
+        effective_seed = random.SystemRandom().randint(100_000, 999_999)
+    if req.exclude_seed is not None and effective_seed == req.exclude_seed:
         effective_seed = int(req.exclude_seed) + 17
+
+    resolved_key = resolve_generator_key(req.topic, grade=req.grade, subject=req.subject)
 
     extra_config = {
         "mode": req.mode,
@@ -101,18 +106,32 @@ async def generate_questions(req: GenerateRequest):
             timeout=2.5,
         )
 
+        stamped_questions: List[Dict[str, Any]] = []
+        for idx, q in enumerate(questions):
+            if isinstance(q, dict):
+                q_copy = dict(q)
+                if q_copy.get("seed") is None:
+                    q_copy["seed"] = int(effective_seed) + idx
+                q_copy.setdefault("generator_key", resolved_key)
+                q_copy.setdefault("grade", str(req.grade))
+                q_copy.setdefault("subject", req.subject)
+                q_copy.setdefault("topic", req.topic)
+                stamped_questions.append(q_copy)
+            else:
+                stamped_questions.append(q)
+
         return GenerateResponse(
             success=True,
-            questions=questions,
+            questions=stamped_questions,
             metadata={
                 "subject": req.subject,
                 "grade": req.grade,
                 "topic": req.topic,
                 "subskill": req.subskill or "mixed",
-                "resolved_key": resolve_generator_key(req.topic, grade=req.grade, subject=req.subject),
+                "resolved_key": resolved_key,
                 "seed": effective_seed,
                 "exclude_seed": req.exclude_seed,
-                "total_questions": len(questions),
+                "total_questions": len(stamped_questions),
             }
         )
 

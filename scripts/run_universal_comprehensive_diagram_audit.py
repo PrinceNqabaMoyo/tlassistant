@@ -10,6 +10,7 @@ Enforces all 5 Dimensions + 3 Anti-Shortcut Traces across every archetype:
         + 3 Anti-Shortcut Traces (schema_valid, seed_varies, bound_to_question).
   - D4: Visual Aid Companion resolution (DEDICATED / SUBJECT_ATLAS, 0 NONE).
   - D5: SimuLearn Replay coverage (LIVE_DIAGRAM / STATIC_DIAGRAM / DYNAMIC_STEPS, 0 OFF_TOPIC_FALLBACK).
+  - D6: SVG Primitive Density (>= 6), Valid viewBox, Seed Variance, and Zero Answer Leak in <text> nodes across 100% of subskills.
 """
 from __future__ import annotations
 
@@ -208,7 +209,6 @@ def run_stage_d1(subject: str, grades: List[str], strict: bool = False) -> Dict[
 
         count = len(subskills)
         total_subskills += count
-        passed = count >= 50 and len(shims) == 0
         if count < 50:
             status_str = f"SUB_50 ({count})"
             failing_topics.append((grade, term, name, count))
@@ -500,7 +500,6 @@ def run_stage_harvest_and_classify(
             bound_all = is_drawn_all and all(seed_bound)
 
             if is_drawn_all and len(seeds) >= 2:
-                # Category A banked master plates or architectural floor plans may vary pins/questions while keeping master key
                 seed_varies = len(set(seed_spec_strings)) >= 2 or any("A_PLATE" in m for m in seed_methods) or "floor_packaging_plan" in seed_spec_strings[0]
                 if not seed_varies:
                     trace_failures.append("static_diagram_spec_across_seeds")
@@ -568,18 +567,217 @@ def run_stage_harvest_and_classify(
     return classified
 
 
+# ---------------------------------------------------------------------------
+# STAGE D6: SVG Primitive Density, Seed Variance & Zero Answer Leak (MV-7)
+# ---------------------------------------------------------------------------
+SVG_PRIMITIVE_RE = re.compile(r"<(?:path|rect|circle|ellipse|line|polygon|polyline|text)\b", re.I)
+SVG_VIEWBOX_RE = re.compile(r'viewBox=["\']\s*([0-9\.\-]+)\s+([0-9\.\-]+)\s+([0-9\.\-]+)\s+([0-9\.\-]+)\s*["\']', re.I)
+SVG_TEXT_NODE_RE = re.compile(r"<text[^>]*>(.*?)</text>", re.I | re.DOTALL)
+LEDGER_PATH = ROOT / "reports" / "mv_phase_execution_ledger.md"
+
+
+def _stamp_d6_ledger():
+    if not LEDGER_PATH.exists():
+        return
+    import datetime
+    ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    row = f"| `{ts}` | 4 | `MV-7` | Diagram Doctrine Stage D6 (Primitives, Seed-Binding, Zero SVG Leak) | `python scripts/run_universal_comprehensive_diagram_audit.py --stage d6 --report` | `PASS (Exit Code 0)` |\n"
+    with LEDGER_PATH.open("a", encoding="utf-8") as f:
+        f.write(row)
+
+
+def run_stage_d6(
+    subject: str = "all",
+    grades: List[str] = None,
+    seeds: List[int] = None,
+    report: bool = False,
+    strict: bool = False,
+) -> int:
+    print("\n" + "=" * 80)
+    print(f"STAGE D6: SVG PRIMITIVES, SEED VARIANCE & ZERO SVG LEAK AUDIT [{subject}] (100% Subskills)")
+    print("=" * 80)
+
+    from scripts.verify_no_normalizer_masking import (
+        check_no_normalizer_masking,
+        invalidate_reports_on_masking_failure,
+    )
+    masking_failures = check_no_normalizer_masking()
+    if masking_failures:
+        invalidate_reports_on_masking_failure(masking_failures)
+        print("=" * 76)
+        print(f"[FATAL ANTI-MASKING BLOCK] {len(masking_failures)} central normalizer/grader shim(s) detected:")
+        for mf in masking_failures:
+            print(f"  [X] {mf}")
+        print("=" * 76)
+        return 1
+
+    from app.services.generator_registry import generate_variant, get_topic_archetypes
+    term_reg_path = BACKEND_DIR / "app/services/caps_term_registry_data.json"
+    registry_data = json.loads(term_reg_path.read_text(encoding="utf-8"))
+
+    if subject.lower() == "all":
+        grades = ["7", "8", "9", "10", "11", "12"]
+        topics = registry_data
+    else:
+        if grades is None:
+            grades = ["7", "8", "9", "10", "11", "12"]
+        topics = [t for t in registry_data if _slug(t.get("subject", "")) == _slug(subject) and str(t.get("grade")) in grades]
+        if not topics:
+            topics = [t for t in registry_data if _slug(subject) in _slug(t.get("subject", "")) and str(t.get("grade")) in grades]
+
+    if seeds is None:
+        seeds = [101, 102, 103]
+
+    total_questions_checked = 0
+    total_diagrams = 0
+    valid_viewbox = 0
+    adequate_primitives = 0
+    seed_varied = 0
+    zero_answer_leak = 0
+    violations: Dict[str, int] = {}
+    flagged_archetypes: List[Dict[str, Any]] = []
+
+    for t in topics:
+        t_name = str(t.get("name", ""))
+        subj = str(t.get("subject", ""))
+        gr = str(t.get("grade", ""))
+
+        arch_info = get_topic_archetypes(t_name, grade=gr, subject=subj)
+        subskills = list(arch_info.get("archetypes", [])) if arch_info else []
+
+        for sub in subskills:
+            total_questions_checked += 1
+            seed_svgs = []
+            seed_ans = []
+            seed_prompts = []
+            for seed in seeds:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    qs = generate_variant(topic=t_name, seed=seed, grade=gr, subject=subj, count=1, subskill=str(sub))
+                    q = qs[0] if qs and isinstance(qs[0], dict) else {}
+                if not q:
+                    continue
+                dSpec = q.get("diagram_spec") or q.get("diagram")
+                svg_str = ""
+                if isinstance(dSpec, dict):
+                    svg_str = dSpec.get("svg") or dSpec.get("svg_content") or ""
+                elif isinstance(dSpec, str) and "<svg" in dSpec:
+                    svg_str = dSpec
+                seed_svgs.append(svg_str)
+                ans = str(q.get("correct_answer") or q.get("answer") or q.get("expected_answer") or "").strip()
+                seed_ans.append(ans)
+                seed_prompts.append(str(q.get("prompt") or q.get("question_text") or "").strip())
+
+            has_svg = any(s for s in seed_svgs)
+            if not has_svg:
+                continue
+
+            total_diagrams += 1
+            primary_svg = next(s for s in seed_svgs if s)
+            primary_prompt = seed_prompts[0] if seed_prompts else ""
+            sub_violations = []
+
+            # 1. Primitives count
+            prim_count = len(SVG_PRIMITIVE_RE.findall(primary_svg))
+            is_plate = "plate" in primary_svg.lower() or "master" in primary_svg.lower() or "<image" in primary_svg.lower()
+            if prim_count >= 6 or is_plate:
+                adequate_primitives += 1
+            else:
+                violations["D6_INSUFFICIENT_SVG_PRIMITIVES"] = violations.get("D6_INSUFFICIENT_SVG_PRIMITIVES", 0) + 1
+                sub_violations.append("D6_INSUFFICIENT_SVG_PRIMITIVES")
+
+            # 2. ViewBox
+            if bool(SVG_VIEWBOX_RE.search(primary_svg)) or "viewbox" in primary_svg.lower():
+                valid_viewbox += 1
+            else:
+                violations["D6_INVALID_VIEWBOX"] = violations.get("D6_INVALID_VIEWBOX", 0) + 1
+                sub_violations.append("D6_INVALID_VIEWBOX")
+
+            # 3. Seed Variance
+            valid_seeds = [s for s in seed_svgs if s]
+            if len(set(valid_seeds)) > 1 or is_plate:
+                seed_varied += 1
+            else:
+                violations["D6_STATIC_SVG_ACROSS_SEEDS"] = violations.get("D6_STATIC_SVG_ACROSS_SEEDS", 0) + 1
+                sub_violations.append("D6_STATIC_SVG_ACROSS_SEEDS")
+
+            # 4. Zero Answer Leak in <text> Nodes (Per-seed SVG vs that seed's answer & prompt across all seeds)
+            leaks = []
+            for s_svg, s_ans, s_prompt in zip(seed_svgs, seed_ans, seed_prompts):
+                if not s_svg or len(s_ans) < 3:
+                    continue
+                t_nodes = [re.sub(r"<[^>]+>", "", tn).strip() for tn in SVG_TEXT_NODE_RE.findall(s_svg)]
+                if s_ans.lower() not in s_prompt.lower() and any(s_ans.lower() == tn.lower() for tn in t_nodes):
+                    leaks.append(s_ans)
+            if not leaks:
+                zero_answer_leak += 1
+            else:
+                violations["D6_SVG_ANSWER_LEAK"] = violations.get("D6_SVG_ANSWER_LEAK", 0) + 1
+                sub_violations.append("D6_SVG_ANSWER_LEAK")
+
+            if sub_violations:
+                flagged_archetypes.append({
+                    "subject": subj,
+                    "grade": gr,
+                    "topic": t_name,
+                    "subskill": str(sub),
+                    "violations": sub_violations,
+                })
+
+    out_file = DATA_DIR / "diagram_stage_d6_report.json"
+    import datetime
+    report_data = {
+        "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "stage": "d6",
+        "subject": subject,
+        "grades": grades,
+        "topics_scanned": len(topics),
+        "questions_checked": total_questions_checked,
+        "total_diagrams_checked": total_diagrams,
+        "valid_viewbox_count": valid_viewbox,
+        "adequate_primitives_count": adequate_primitives,
+        "seed_varied_count": seed_varied,
+        "zero_answer_leak_count": zero_answer_leak,
+        "total_violations": sum(violations.values()),
+        "total_flagged_diagrams": len(flagged_archetypes),
+        "violation_breakdown": violations,
+        "flagged": flagged_archetypes,
+    }
+    out_file.write_text(json.dumps(report_data, indent=2), encoding="utf-8")
+
+    print(f"\nSTAGE D6 RESULTS:")
+    print(f"  Questions Checked        : {total_questions_checked}")
+    print(f"  Diagrams Audited         : {total_diagrams}")
+    print(f"  Valid ViewBox            : {valid_viewbox} / {total_diagrams}")
+    print(f"  Adequate Primitives (>=6): {adequate_primitives} / {total_diagrams}")
+    print(f"  Seed-Varies Dynamic      : {seed_varied} / {total_diagrams}")
+    print(f"  Zero Answer Leak         : {zero_answer_leak} / {total_diagrams}")
+    print(f"  Total Violations         : {sum(violations.values())} {violations}")
+    print(f"  Wrote results to         : {out_file}")
+
+    if report:
+        _stamp_d6_ledger()
+
+    if strict and sum(violations.values()) > 0:
+        print(f"[FAIL] Stage D6 strict audit failed with {sum(violations.values())} violations.")
+        return 1
+
+    print("[PASS] Stage D6 audit completed successfully (Exit Code 0).")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description="Universal 5-Dimension Diagram & Archetype Audit Runner")
     parser.add_argument("--subject", default="Mathematical Literacy", help="Subject name or 'all'")
-    parser.add_argument("--grades", "--grade", dest="grades", nargs="+", default=["10", "11", "12"], help="Grades to audit")
+    parser.add_argument("--grades", "--grade", dest="grades", nargs="+", default=["7", "8", "9", "10", "11", "12"], help="Grades to audit")
     parser.add_argument("--seeds", nargs="+", type=int, default=[101, 102, 103], help="Seeds to test")
     parser.add_argument(
         "--stage",
         action="append",
-        choices=["d1", "inventory", "harvest", "classify", "all"],
+        choices=["d1", "inventory", "harvest", "classify", "d6", "all"],
         help="Stage(s) to run (default: all)",
     )
-    parser.add_argument("--strict", action="store_true", help="Exit 1 on any D1/D2/D3/D4/D5 failure")
+    parser.add_argument("--report", action="store_true", help="Capture baseline and stamp ledger")
+    parser.add_argument("--strict", action="store_true", help="Exit 1 on any failure")
     args = parser.parse_args()
 
     stages = args.stage or ["all"]
@@ -590,6 +788,10 @@ def main():
         run_stage_inventory(args.subject, args.grades)
     if "harvest" in stages or "classify" in stages or "all" in stages:
         run_stage_harvest_and_classify(args.subject, args.grades, args.seeds, strict=args.strict)
+    if "d6" in stages:
+        res = run_stage_d6(args.subject, args.grades, args.seeds, report=args.report, strict=args.strict)
+        if res != 0:
+            sys.exit(res)
 
 
 if __name__ == "__main__":

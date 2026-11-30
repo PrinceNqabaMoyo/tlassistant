@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 import json
 import datetime
+import random
 from flask import Blueprint, jsonify, request
 from app.utils.firebase_admin_client import get_firestore_client, verify_firebase_id_token
 
