@@ -3490,7 +3490,7 @@
       {
         "name": "offlineAuthVault",
         "path": "src/utils/offlineAuthVault.js",
-        "description": "Web Crypto PBKDF2-SHA256 (150k iterations) + AES-256-GCM authenticated offline login vault with 14-day lease, zero plaintext PII at rest, atomic logout preservation, and strict Rule 0d-2 Super Admin offline lock.",
+        "description": "Installed-App-Only (isVerifiedInstalledApp: display-mode standalone / iOS standalone / Android TWA; zero URL query spoofing) Web Crypto PBKDF2-SHA256 (150k iterations) + AES-256-GCM v2 offline vault with AAD lease binding, 5-strike self-shredding, constant-work anti-enumeration, authentic emailVerified preservation, OWNER_EMAILS exclusion, and 100% browser vault prohibition.",
         "layer": "D"
       },
       {

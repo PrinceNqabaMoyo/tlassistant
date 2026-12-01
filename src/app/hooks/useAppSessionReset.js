@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { getCurriculumRootNavigationStack } from '../utils/navigationReset';
 import studentStore from '../../services/studentStore';
+import offlineStorageService from '../../services/offlineStorageService';
 
 export const useAppSessionReset = ({
   handleLogout,
@@ -30,6 +31,7 @@ export const useAppSessionReset = ({
     }
 
     studentStore.purgeAllClientStorageOnLogout();
+    offlineStorageService.clearSensitiveDraftsOnLogout().catch(() => {});
     resetTopLevelRouting();
     setShowSplash(false);
     setView('curriculum');

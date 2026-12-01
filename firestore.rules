@@ -473,10 +473,23 @@ service cloud.firestore {
       allow update, delete: if isAdminUser();
     }
 
-    // 15. Public Platform Academic Calendar (Landing Page Countdown Read; Super Admin Write Only)
+    // 15. Public Platform Academic Calendar (Landing Page Countdown Read; Strict Schema-Validated Super Admin Write)
     match /platform_config/academic_calendar {
       allow read: if true;
-      allow write: if isAdminUser();
+      allow create, update: if isAdminUser()
+        && request.resource.data.keys().size() <= 16
+        && request.resource.data.academicYear is int
+        && request.resource.data.academicYear >= 2026
+        && request.resource.data.academicYear <= 2035
+        && request.resource.data.term1Start is string && request.resource.data.term1Start.size() == 10
+        && request.resource.data.term1End is string && request.resource.data.term1End.size() == 10
+        && request.resource.data.term2Start is string && request.resource.data.term2Start.size() == 10
+        && request.resource.data.term2End is string && request.resource.data.term2End.size() == 10
+        && request.resource.data.term3Start is string && request.resource.data.term3Start.size() == 10
+        && request.resource.data.term3End is string && request.resource.data.term3End.size() == 10
+        && request.resource.data.term4Start is string && request.resource.data.term4Start.size() == 10
+        && request.resource.data.term4End is string && request.resource.data.term4End.size() == 10;
+      allow delete: if isAdminUser();
     }
   }
 }

@@ -257,8 +257,10 @@ const AuthScreen = ({ auth, db, authService, initialMode = 'signin', onToggleMod
                     const signInResult = await authService.signIn(normalizedEmail, password);
                     if (!signInResult?.success) {
                         if (
-                            signInResult?.code === 'auth/offline-not-enrolled' ||
-                            signInResult?.code === 'auth/offline-lease-expired'
+                            signInResult?.code === 'auth/browser-requires-online' ||
+                            signInResult?.code === 'auth/offline-auth-failed' ||
+                            signInResult?.code === 'auth/offline-lease-expired' ||
+                            signInResult?.code === 'auth/owner-requires-online'
                         ) {
                             setError(signInResult.error);
                             return;
@@ -370,7 +372,10 @@ const AuthScreen = ({ auth, db, authService, initialMode = 'signin', onToggleMod
                 }
 
                 await setDoc(doc(db, 'users', user.uid), userData);
-                enrollOfflineAuthVault(normalizedEmail, password, user.uid, userData).catch(() => {});
+                enrollOfflineAuthVault(normalizedEmail, password, user.uid, {
+                    ...userData,
+                    emailVerified: Boolean(user.emailVerified),
+                }).catch(() => {});
 
                 const isTestEmail = email.endsWith('.test') || email.includes('fundile.test') || email.includes('@example.com');
                 if (!isTestEmail) {

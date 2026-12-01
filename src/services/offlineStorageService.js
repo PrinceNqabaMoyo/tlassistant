@@ -342,6 +342,28 @@ class OfflineStorageService {
   }
 
   /**
+   * POPIA Section 35 Shared-Device Logout Sanitization:
+   * Wipes active learner working-pad drafts and queued telemetry on logout
+   * while keeping non-PII public curriculum packs intact.
+   */
+  async clearSensitiveDraftsOnLogout() {
+    try {
+      const db = await this.getDB();
+      const storeNames = [STORES.DRAFTS, STORES.QUEUE];
+      return await new Promise((resolve) => {
+        const tx = db.transaction(storeNames, 'readwrite');
+        storeNames.forEach((name) => {
+          tx.objectStore(name).clear();
+        });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    } catch {
+      return false;
+    }
+  }
+
+  /**
    * Clears all offline packs and telemetry data.
    */
   async clearAllStorage() {

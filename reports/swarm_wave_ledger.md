@@ -243,15 +243,15 @@
 | `2026-11-30 04:59:57` | Gr 10 | Accounting | Accounting principles | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-30 04:59:56` | Gr 10 | Accounting | Financial Information and GAAP | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-30 04:59:58` | Gr 10 | Accounting | Managing Resources | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-30 04:59:59` | Gr 10 | Accounting | Financial accounting of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-12-01 17:02:24` | Gr 10 | Accounting | Financial accounting of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-30 04:59:58` | Gr 10 | Accounting | Internal control | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-30 04:59:55` | Gr 10 | Accounting | Ethics | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-30 04:59:58` | Gr 10 | Accounting | Salaries and wages journal | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-30 05:00:00` | Gr 10 | Accounting | Valued Added Tax | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-30 04:59:59` | Gr 10 | Accounting | Analysis and Interpretation of financial statements of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-12-01 17:02:24` | Gr 10 | Accounting | Valued Added Tax | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-12-01 17:02:25` | Gr 10 | Accounting | Analysis and Interpretation of financial statements of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-30 04:59:55` | Gr 10 | Accounting | Cost accounting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-30 04:59:56` | Gr 10 | Accounting | Financial accounts and year end adjustments of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-30 05:00:00` | Gr 10 | Accounting | Financial statements of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-12-01 17:02:25` | Gr 10 | Accounting | Financial statements of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-30 04:59:54` | Gr 10 | Accounting | Budgeting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-30 04:59:56` | Gr 10 | Accounting | Difference between financial and managerial accounting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-30 04:59:57` | Gr 10 | Accounting | Informal or indigenous bookkeeping systems | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |

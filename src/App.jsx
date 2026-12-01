@@ -9,9 +9,9 @@ import { BookOpen, User, Target, BarChart2, PenTool, ClipboardEdit, BrainCircuit
 // Local imports
 import { curriculumData } from './curriculumData';
 
-// Import extracted components (lazy-loaded to keep entry bundle < 450 KB)
-const AuthScreen = React.lazy(() => import('./components/auth/AuthScreen'));
-const VerificationScreen = React.lazy(() => import('./components/auth/VerificationScreen'));
+// Import core auth gate screens eagerly so Installed Apps never fail chunk fetches offline
+import AuthScreen from './components/auth/AuthScreen';
+import VerificationScreen from './components/auth/VerificationScreen';
 
 // Import extracted form components
 
@@ -45,7 +45,7 @@ import { useAppSessionReset } from './app/hooks/useAppSessionReset';
 import { useTopLevelRouting } from './app/hooks/useTopLevelRouting';
 import { useWorkspaceSubmissionFlow } from './app/hooks/useWorkspaceSubmissionFlow';
 const RenderRoleContent = React.lazy(() => import('./app/render/renderRoleContent'));
-const AppShell = React.lazy(() => import('./app/shell/AppShell'));
+import AppShell from './app/shell/AppShell';
 
 // Import new UI components
 import SplashScreen from './components/ui/SplashScreen';
@@ -571,6 +571,17 @@ export default function App() {
 
   const handleToggleGlobalChromePeek = React.useCallback(() => {
     setIsGlobalChromePeekOpen((prev) => !prev);
+  }, []);
+
+  // Warm-preload learner & role shell chunks inside Installed Apps so offline sign-in never misses lazy chunks
+  useEffect(() => {
+    if (!isStandaloneApp()) return;
+    import('./components/student/LearnerAppContainer').catch(() => {});
+    import('./app/render/renderRoleContent').catch(() => {});
+    import('./components/parent/ParentDashboard').catch(() => {});
+    import('./components/teacher/TeacherView').catch(() => {});
+    import('./components/admin/SchoolAdminView').catch(() => {});
+    import('./components/simulearn/SimuLearnPlayer').catch(() => {});
   }, []);
   const chat = useChatFunctionality();
   const freeform = useFreeformTopics();
@@ -1487,12 +1498,14 @@ export default function App() {
               onToggleGlobalChromePeek={handleToggleGlobalChromePeek}
             />
           </div>
-          <PersonaSwitcherModal
-            isOpen={showPersonaSwitcher}
-            onClose={() => setShowPersonaSwitcher(false)}
-            currentUser={effectiveCurrentUser}
-            onSwitchPersona={handleSwitchPersona}
-          />
+          {showPersonaSwitcher && (
+            <PersonaSwitcherModal
+              isOpen={showPersonaSwitcher}
+              onClose={() => setShowPersonaSwitcher(false)}
+              currentUser={effectiveCurrentUser}
+              onSwitchPersona={handleSwitchPersona}
+            />
+          )}
         </div>
       );
     }
@@ -1508,12 +1521,14 @@ export default function App() {
           superAdminTier={superAdminTier}
           setSuperAdminTier={setSuperAdminTier}
         />
-        <PersonaSwitcherModal
-          isOpen={showPersonaSwitcher}
-          onClose={() => setShowPersonaSwitcher(false)}
-          currentUser={effectiveCurrentUser}
-          onSwitchPersona={handleSwitchPersona}
-        />
+        {showPersonaSwitcher && (
+          <PersonaSwitcherModal
+            isOpen={showPersonaSwitcher}
+            onClose={() => setShowPersonaSwitcher(false)}
+            currentUser={effectiveCurrentUser}
+            onSwitchPersona={handleSwitchPersona}
+          />
+        )}
       </>
     );
   }
@@ -1632,12 +1647,14 @@ export default function App() {
             onOpenArchetypeWorkbench={handleOpenArchetypeWorkbench}
           />
         </div>
-        <PersonaSwitcherModal
-          isOpen={showPersonaSwitcher}
-          onClose={() => setShowPersonaSwitcher(false)}
-          currentUser={effectiveCurrentUser}
-          onSwitchPersona={handleSwitchPersona}
-        />
+        {showPersonaSwitcher && (
+          <PersonaSwitcherModal
+            isOpen={showPersonaSwitcher}
+            onClose={() => setShowPersonaSwitcher(false)}
+            currentUser={effectiveCurrentUser}
+            onSwitchPersona={handleSwitchPersona}
+          />
+        )}
       </div>
     );
   }
@@ -1651,12 +1668,14 @@ export default function App() {
           children: <RenderRoleContent roleContentProps={roleContentProps} /> 
         }} 
       />
-      <PersonaSwitcherModal
-        isOpen={showPersonaSwitcher}
-        onClose={() => setShowPersonaSwitcher(false)}
-        currentUser={effectiveCurrentUser}
-        onSwitchPersona={handleSwitchPersona}
-      />
+      {showPersonaSwitcher && (
+        <PersonaSwitcherModal
+          isOpen={showPersonaSwitcher}
+          onClose={() => setShowPersonaSwitcher(false)}
+          currentUser={effectiveCurrentUser}
+          onSwitchPersona={handleSwitchPersona}
+        />
+      )}
     </>
   );
 }

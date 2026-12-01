@@ -956,6 +956,15 @@ class StudentStore {
    * and resets in-memory state so no minor PII, selfies, or drafts persist on shared PCs/phones.
    */
   purgeAllClientStorageOnLogout() {
+    const keepInstalledAppVault =
+      typeof window !== 'undefined' &&
+      ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        (window.matchMedia && window.matchMedia('(display-mode: window-controls-overlay)').matches) ||
+        (window.navigator && window.navigator.standalone === true) ||
+        (typeof document !== 'undefined' &&
+          typeof document.referrer === 'string' &&
+          document.referrer.startsWith('android-app://')));
+
     if (typeof localStorage !== 'undefined') {
       try {
         const keys = [];
@@ -964,7 +973,7 @@ class StudentStore {
           if (
             k &&
             k.startsWith('fundile_') &&
-            !k.startsWith('fundile_offline_auth_vault_v1_') &&
+            !(keepInstalledAppVault && k.startsWith('fundile_offline_auth_vault_v2_')) &&
             k !== 'fundile_academic_calendar_v1'
           ) {
             keys.push(k);

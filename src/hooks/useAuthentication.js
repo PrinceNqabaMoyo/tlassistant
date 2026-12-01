@@ -15,7 +15,11 @@ import {
     storage as singletonStorage,
 } from '../firebase-config';
 import { OWNER_EMAILS } from '../app/constants/access';
-import { enrollOfflineAuthVault, verifyOfflineAuthVault } from '../utils/offlineAuthVault';
+import {
+    enrollOfflineAuthVault,
+    purgeOfflineAuthVault,
+    verifyOfflineAuthVault,
+} from '../utils/offlineAuthVault';
 
 const VERIFIED_PROFILE_PREFIX = 'fundile_verified_profile_v1_';
 
@@ -289,9 +293,10 @@ export const useAuthentication = () => {
                                 if (userDoc.exists()) {
                                     const userData = userDoc.data();
 
-                                    // Immediately log out blocked or deleted users
+                                    // Immediately log out blocked or deleted users & shred any offline vault
                                     if (userData.accountStatus === 'blocked' || userData.isDeleted) {
                                         clearVerifiedProfileSnapshot(user.uid);
+                                        await purgeOfflineAuthVault(user.email || userData.email);
                                         await signOut(authInstance);
                                         setCurrentUser(null);
                                         setUserRole(null);
@@ -450,11 +455,13 @@ export const useAuthentication = () => {
         }
     }, []);
 
-    // Keep currentUser.isOfflineSession & Super Admin online gate synchronized on connectivity transitions
+    // Keep currentUser.isOfflineSession & Super Admin online gate synchronized on connectivity transitions.
+    // SECURITY INVARIANT: Tokenless offline_vault sessions NEVER drop offlinePrivilegedLock upon Wi-Fi reconnect.
     useEffect(() => {
         setCurrentUser((prev) => {
             if (!prev) return prev;
-            if (isOffline) {
+            const lacksLiveFirebaseToken = prev.authSource === 'offline_vault' || !auth?.currentUser;
+            if (isOffline || lacksLiveFirebaseToken) {
                 return {
                     ...prev,
                     isOwner: false,
@@ -469,7 +476,7 @@ export const useAuthentication = () => {
                 offlinePrivilegedLock: false,
             };
         });
-    }, [isOffline]);
+    }, [isOffline, auth]);
 
     const signUp = async (email, password, role = 'student') => {
         if (!auth || !db) {
@@ -510,11 +517,18 @@ export const useAuthentication = () => {
     const tryOfflineVaultSignIn = async (email, password) => {
         const res = await verifyOfflineAuthVault(email, password);
         if (!res.ok) {
-            if (res.reason === 'not_enrolled') {
+            if (res.reason === 'browser_requires_online') {
                 return {
                     success: false,
-                    code: 'auth/offline-not-enrolled',
-                    error: 'First-time sign-in on this device requires an internet connection. Once you sign in online once, offline sign-in works automatically.',
+                    code: 'auth/browser-requires-online',
+                    error: 'Web browser sign-in requires an internet connection. Install the Fundile App to stay signed in offline.',
+                };
+            }
+            if (res.reason === 'owner_requires_online') {
+                return {
+                    success: false,
+                    code: 'auth/owner-requires-online',
+                    error: 'Platform Owner / Super Admin accounts strictly require a live online connection.',
                 };
             }
             if (res.reason === 'expired') {
@@ -524,10 +538,11 @@ export const useAuthentication = () => {
                     error: 'Your 14-day offline security lease has expired. Connect briefly to the internet to refresh your sign-in.',
                 };
             }
+            // Uniform non-enumerating error prevents account discovery on shared school PCs
             return {
                 success: false,
-                code: 'auth/invalid-credential',
-                error: 'Incorrect email or password. Please try again.',
+                code: 'auth/offline-auth-failed',
+                error: 'Unable to sign in offline. Check your email and password, or connect to the internet if signing in on this device for the first time.',
             };
         }
 
@@ -542,12 +557,13 @@ export const useAuthentication = () => {
             isSuperAdmin: false,
             isOfflineSession: true,
             offlinePrivilegedLock: true,
+            authSource: 'offline_vault',
             subscriptionExpired: expired,
             paymentReference: resolvedPaymentReference,
             ...subscriptionFields,
         };
 
-        saveVerifiedProfileSnapshot(profile.uid, offlineUser);
+        // POPIA Sec 35: Do NOT call saveVerifiedProfileSnapshot here — keep decrypted PII strictly in RAM!
         setSubscriptionExpired(expired);
         setCurrentUser(offlineUser);
         setUserRole(offlineUser.role || 'student');
@@ -567,15 +583,24 @@ export const useAuthentication = () => {
         try {
             const userCredential = await signInWithEmailAndPassword(auth, normalizedEmail, password);
             const user = userCredential.user;
-            // Enroll encrypted PBKDF2/AES-GCM offline vault asynchronously so future offline logins work
+            // Enroll encrypted PBKDF2/AES-GCM v2 offline vault asynchronously (preserving authentic emailVerified & blocking banned users)
             getDoc(doc(db, 'users', user.uid))
                 .then((snap) => {
                     const data = snap.exists() ? snap.data() : readVerifiedProfileSnapshot(user.uid) || {};
-                    return enrollOfflineAuthVault(normalizedEmail, password, user.uid, data);
+                    if (data?.accountStatus === 'blocked' || data?.isDeleted) {
+                        return purgeOfflineAuthVault(normalizedEmail);
+                    }
+                    return enrollOfflineAuthVault(normalizedEmail, password, user.uid, {
+                        ...data,
+                        emailVerified: Boolean(user.emailVerified),
+                    });
                 })
                 .catch(() => {
                     const cached = readVerifiedProfileSnapshot(user.uid) || {};
-                    return enrollOfflineAuthVault(normalizedEmail, password, user.uid, cached);
+                    return enrollOfflineAuthVault(normalizedEmail, password, user.uid, {
+                        ...cached,
+                        emailVerified: Boolean(user.emailVerified),
+                    });
                 });
             return { success: true, user };
         } catch (error) {
