@@ -4,6 +4,7 @@ import { doc, setDoc } from 'firebase/firestore';
 import { Loader2, Eye, EyeOff } from 'lucide-react';
 import { canBypassSignupGradeRestriction, LIVE_SIGNUP_GRADES } from '../../app/constants/access';
 import { getApprovedSchools, registerSchool, validateMasterPasskey, claimMasterPasskey, validateFacultyPasscode, bindTeacherToSchool } from '../../services/schoolEnrollmentService';
+import { enrollOfflineAuthVault } from '../../utils/offlineAuthVault';
 
 // Curriculum shell structure for the signup form (South African National Curriculum only)
 const curriculumShell = {
@@ -129,7 +130,7 @@ const AuthBackground = () => {
     );
 };
 
-const AuthScreen = ({ auth, db, initialMode = 'signin', onToggleMode, onNavigateHome, onNavigateToSubscription, statusMessage = '' }) => {
+const AuthScreen = ({ auth, db, authService, initialMode = 'signin', onToggleMode, onNavigateHome, onNavigateToSubscription, statusMessage = '' }) => {
     
     const [isLogin, setIsLogin] = useState(() => initialMode !== 'signup');
     const [email, setEmail] = useState('');
@@ -252,7 +253,23 @@ const AuthScreen = ({ auth, db, initialMode = 'signin', onToggleMode, onNavigate
         setLoading(true);
         try {
             if (isLogin) {
-                await signInWithEmailAndPassword(auth, normalizedEmail, password);
+                if (typeof authService?.signIn === 'function') {
+                    const signInResult = await authService.signIn(normalizedEmail, password);
+                    if (!signInResult?.success) {
+                        if (
+                            signInResult?.code === 'auth/offline-not-enrolled' ||
+                            signInResult?.code === 'auth/offline-lease-expired'
+                        ) {
+                            setError(signInResult.error);
+                            return;
+                        }
+                        const authErr = new Error(signInResult?.error || 'Sign-in failed');
+                        authErr.code = signInResult?.code || 'auth/invalid-credential';
+                        throw authErr;
+                    }
+                } else {
+                    await signInWithEmailAndPassword(auth, normalizedEmail, password);
+                }
             } else {
                 const userCredential = await createUserWithEmailAndPassword(auth, normalizedEmail, password);
                 const user = userCredential.user;
@@ -353,6 +370,7 @@ const AuthScreen = ({ auth, db, initialMode = 'signin', onToggleMode, onNavigate
                 }
 
                 await setDoc(doc(db, 'users', user.uid), userData);
+                enrollOfflineAuthVault(normalizedEmail, password, user.uid, userData).catch(() => {});
 
                 const isTestEmail = email.endsWith('.test') || email.includes('fundile.test') || email.includes('@example.com');
                 if (!isTestEmail) {

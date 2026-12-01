@@ -472,5 +472,11 @@ service cloud.firestore {
       allow read: if isAdminUser() || (signedIn() && resource.data.reporterUid == request.auth.uid);
       allow update, delete: if isAdminUser();
     }
+
+    // 15. Public Platform Academic Calendar (Landing Page Countdown Read; Super Admin Write Only)
+    match /platform_config/academic_calendar {
+      allow read: if true;
+      allow write: if isAdminUser();
+    }
   }
 }

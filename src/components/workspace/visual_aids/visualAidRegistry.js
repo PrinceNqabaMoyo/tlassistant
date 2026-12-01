@@ -33,6 +33,7 @@ export const VISUAL_AIDS = {
     id: 'aid_periodic_table',
     title: '118-Element Periodic Table',
     shortTitle: 'Periodic Table',
+    buttonLabel: 'Open Periodic Table & Trends',
     category: 'Chemistry & Matter',
     description: 'Interactive atomic numbers, Bohr/spdf electron configurations, and periodic trend heatmaps.',
     icon: Atom,
@@ -53,6 +54,7 @@ export const VISUAL_AIDS = {
     id: 'aid_atomic_bonding_lattice',
     title: '3D Atomic Structure, Bonding & Crystal Lattices',
     shortTitle: '3D Lattices & VSEPR',
+    buttonLabel: 'Open 3D Lattices & VSEPR Lab',
     category: 'Chemistry & Matter',
     description: '3D Bohr vs. s/p orbitals, NaCl ionic lattice hydration, Diamond sp³ vs. Graphite sp² delocalised electrons, Metallic Cu²⁺ electron sea, and VSEPR shapes.',
     icon: Atom,
@@ -69,6 +71,7 @@ export const VISUAL_AIDS = {
     id: 'aid_kinetic_matter_states',
     title: '3D Kinetic Theory of Matter, States & Gas Laws',
     shortTitle: '3D States of Matter',
+    buttonLabel: 'Open 3D States of Matter Lab',
     category: 'Chemistry & Matter',
     description: '3D Solid lattice vibration, melting/boiling latent-heat plateaus where intermolecular bonds break at constant T, and ideal gas piston P-V collisions.',
     icon: Flame,
@@ -84,6 +87,7 @@ export const VISUAL_AIDS = {
     id: 'aid_circuit_potential_atlas',
     title: '3D Electric Circuit Potential & Resistor Collisions',
     shortTitle: '3D Circuit Voltage',
+    buttonLabel: 'Open 3D Circuit Voltage Lab',
     category: 'Physical & Natural Sciences',
     description: '3D Paper & Ink circuit elevating electric potential y ∝ V(x), showing electron deceleration & lattice collisions inside resistors (P = I²R) and lost volts (Ir).',
     icon: Zap,
@@ -100,6 +104,7 @@ export const VISUAL_AIDS = {
     id: 'aid_newton_mechanics_atlas',
     title: '3D Inclined Plane & Free-Body Vector Resolution',
     shortTitle: '3D Forces & Incline',
+    buttonLabel: 'Open 3D Forces & Incline Lab',
     category: 'Physical Sciences',
     description: 'Interactive 3D inclined plane decomposing weight Fg into Fg∥ = mg sin θ and Fg⊥ = mg cos θ alongside normal force FN and kinetic friction fk.',
     icon: Compass,
@@ -116,6 +121,7 @@ export const VISUAL_AIDS = {
     id: 'aid_kinematics_projectile_atlas',
     title: '3D Projectile Strobe & Doppler Wavefronts',
     shortTitle: '3D Motion & Doppler',
+    buttonLabel: 'Open 3D Motion & Doppler Lab',
     category: 'Physical Sciences',
     description: '3D stroboscopic vertical projectile motion showing why vy = 0 at the apex while g = 9.8 m/s² downwards, plus 3D Doppler wavefront compression.',
     icon: Activity,
@@ -132,6 +138,7 @@ export const VISUAL_AIDS = {
     id: 'aid_electrochemistry_titration_atlas',
     title: '3D Galvanic Cell & Acid-Base Titration Lab',
     shortTitle: '3D Redox & Titration',
+    buttonLabel: 'Open 3D Redox & Titration Lab',
     category: 'Physical Sciences',
     description: '3D Zn-Cu galvanic cell with anode oxidation, cathode plating, and salt bridge migration, plus 3D burette acid-base titration pH equivalence curve.',
     icon: FlaskConical,
@@ -147,6 +154,7 @@ export const VISUAL_AIDS = {
     id: 'aid_unit_circle_trig',
     title: 'Dynamic Unit Circle & Wave Trigonometry',
     shortTitle: 'Unit Circle',
+    buttonLabel: 'Open Unit Circle & Wave Lab',
     category: 'Mathematics & Waves',
     description: 'Cartesian unit circle, ASTC quadrant signs, exact surd ratios, and simultaneous waveform generation.',
     icon: Compass,
@@ -162,6 +170,7 @@ export const VISUAL_AIDS = {
     id: 'aid_trig_3d_elevation',
     title: '3D Trigonometry Height & Bearing Unfolder',
     shortTitle: '3D Trig Planes',
+    buttonLabel: 'Open 3D Trig Elevation Lab',
     category: 'Mathematics',
     description: '3D vertical tower elevation triangle (ΔQPA) hinged to the oblique horizontal bearing triangle (ΔPAB) with Sine, Cosine, and Area Rule popovers.',
     icon: Compass,
@@ -176,6 +185,7 @@ export const VISUAL_AIDS = {
     id: 'aid_calculus_first_principles',
     title: '3D Calculus Optimization & Secant-to-Tangent Limit',
     shortTitle: '3D Calculus Lab',
+    buttonLabel: 'Open 3D Calculus & Limits Lab',
     category: 'Mathematics',
     description: '3D open-top box volume optimization V(x) peaking where V′(x) = 0, plus First Principles secant chord gradient converging as h → 0.',
     icon: TrendingUp,
@@ -191,6 +201,7 @@ export const VISUAL_AIDS = {
     id: 'aid_euclidean_circle_theorem',
     title: '3D-Layered Euclidean Circle Theorem Unfolder',
     shortTitle: '3D Circle Proofs',
+    buttonLabel: 'Open 3D Circle Proofs Lab',
     category: 'Mathematics',
     description: 'Explodes overlapping Euclidean circle theorem triangles (isosceles radii OA = OP = OB and tan-chord) into distinct 3D elevation layers.',
     icon: CircleDot,
@@ -207,6 +218,7 @@ export const VISUAL_AIDS = {
     id: 'aid_polynomial_functions_atlas',
     title: 'Cartesian Functions & Polynomial Coefficient Lab',
     shortTitle: 'Functions & Coefficients',
+    buttonLabel: 'Open Functions & Sliders Lab',
     category: 'Mathematics',
     description: 'Dual-capacity Annotated Master Atlas + Live Coefficient Sliders (a, b, c, d / p, q) with real-time drifting roots, turning points, asymptotes, and derivative tangent scrubber.',
     icon: TrendingUp,
@@ -216,18 +228,15 @@ export const VISUAL_AIDS = {
       'function', 'functions and relationships', 'polynomial', 'parabola',
       'quadratic', 'hyperbola', 'exponential', 'cubic', 'graph', 'intercept',
       'asymptote', 'turning point', 'concavity', 'inflection', 'inverse',
-      'algebraic expressions', 'equations and inequalities', 'equations',
-      'exponents', 'surds', 'logarithm', 'linear programming', 'analytical geometry',
-      'complex numbers', 'algebra', 'relationships between variables', 'statistics',
-      'probability', 'financial mathematics', 'data', 'fractions', 'decimals',
-      'whole numbers', 'ratio', 'rate', 'investigation', 'number sentences',
-      'equalities', 'number systems', 'introduction',
+      'equations and inequalities', 'equations', 'linear programming', 'analytical geometry',
+      'complex numbers', 'relationships between variables',
     ],
   },
   aid_number_patterns_growth: {
     id: 'aid_number_patterns_growth',
     title: 'Number Patterns & Quadratic Sequence Growth Explorer',
     shortTitle: 'Patterns & Sequences',
+    buttonLabel: 'Open Patterns & Sequences Lab',
     category: 'Mathematics',
     description: 'Dual-capacity Finite Difference Atlas (Δ₁ & Δ₂ = 2a) + Live Stage Scrubber (n = 1..10) decomposing core vs. growing perimeter and plotting (n; Tₙ).',
     icon: Layers,
@@ -243,6 +252,7 @@ export const VISUAL_AIDS = {
     id: 'aid_digestive_peristalsis',
     title: '3D Digestive Tract Peristalsis, Enzymes & Villus',
     shortTitle: '3D Peristalsis & Villus',
+    buttonLabel: 'Open 3D Digestive & Villus Lab',
     category: 'Life & Natural Sciences',
     description: '3D cutaway muscular peristalsis wave (with anti-gravity swallow toggle), regional alimentary pH enzyme curves, and 3D intestinal villus lacteal/capillary absorption.',
     icon: Activity,
@@ -258,6 +268,7 @@ export const VISUAL_AIDS = {
     id: 'aid_human_eye_accommodation',
     title: '3D Human Eye Accommodation & Pupillary Reflex',
     shortTitle: '3D Eye Optics',
+    buttonLabel: 'Open 3D Eye Optics Lab',
     category: 'Life Sciences',
     description: '3D ciliary muscle ring contraction, suspensory ligament slackening, and crystalline lens convexity bulging from 6 m to 20 cm, plus iris pupillary reflex.',
     icon: Eye,
@@ -273,6 +284,7 @@ export const VISUAL_AIDS = {
     id: 'aid_plant_transport_transpiration',
     title: 'Xylem Transpiration Pull, Phloem Translocation & Stomata Lab',
     shortTitle: 'Plant Transport & Xylem',
+    buttonLabel: 'Open Plant Transpiration Lab',
     category: 'Life & Natural Sciences',
     description: 'Live upward H₂O cohesion-tension stream in lignified xylem, bidirectional sucrose translocation in phloem, and K⁺ guard-cell stomatal aperture sliders.',
     icon: Wind,
@@ -289,6 +301,7 @@ export const VISUAL_AIDS = {
     id: 'aid_physiology_exchange',
     title: '3D Breathing, Nephron Osmoregulation & Carrying Capacity',
     shortTitle: '3D Breathing & Nephron',
+    buttonLabel: 'Open 3D Breathing & Nephron Lab',
     category: 'Life & Natural Sciences',
     description: '3D thoracic diaphragm Boyle’s Law ventilation, Nephron Loop of Henle counter-current & ADH collecting duct permeability, and logistic carrying capacity K.',
     icon: Wind,
@@ -307,6 +320,7 @@ export const VISUAL_AIDS = {
     id: 'aid_genetics_meiosis',
     title: '3D Meiosis Chiasmata Crossing-Over & Non-Disjunction',
     shortTitle: '3D Meiosis & Chiasma',
+    buttonLabel: 'Open 3D Meiosis & Chiasma Lab',
     category: 'Life Sciences',
     description: '3D homologous bivalent crossing-over at chiasmata in Prophase I, Metaphase I random assortment (2²³), and Anaphase I non-disjunction (Trisomy 21).',
     icon: Dna,
@@ -325,6 +339,7 @@ export const VISUAL_AIDS = {
     id: 'aid_biomolecular_structure',
     title: 'Biomolecular 3D Structure Viewer',
     shortTitle: 'Biomolecules 3D',
+    buttonLabel: 'Open 3D Biomolecules & Ribosome Lab',
     category: 'Life Sciences & Genetics',
     description: 'Interactive 3D molecular conformations for DNA, RNA, hemoglobin, and enzymes with Mol* sidecar link.',
     icon: Layers,
@@ -340,6 +355,7 @@ export const VISUAL_AIDS = {
     id: 'aid_organic_chemistry_3d',
     title: '3D Organic Chemistry CPK Explorer',
     shortTitle: 'Organic 3D',
+    buttonLabel: 'Open 3D Organic Chemistry Lab',
     category: 'Physical Sciences',
     description: 'Interactive 3D molecular models, conformational rotation, chain isomerism, and intermolecular forces.',
     icon: Sparkles,
@@ -355,6 +371,7 @@ export const VISUAL_AIDS = {
     id: 'aid_electrodynamics_motor',
     title: 'Electrodynamics Armature & Oscilloscope',
     shortTitle: '3D Motor & AC/DC',
+    buttonLabel: 'Open 3D Motor & AC/DC Lab',
     category: 'Physical Sciences',
     description: '3D rotating armature simulation, magnetic flux linkage, and AC/DC induced EMF oscilloscope trace.',
     icon: Activity,
@@ -370,6 +387,7 @@ export const VISUAL_AIDS = {
     id: 'aid_geometric_nets_3d',
     title: '3D Geometric Nets Polyhedron Folding',
     shortTitle: '3D Nets',
+    buttonLabel: 'Open 3D Geometric Nets Lab',
     category: 'Mathematics',
     description: 'Interactive polyhedral net folding simulations, face/vertex/edge counts, and Euler’s polyhedron formula.',
     icon: Box,
@@ -384,6 +402,7 @@ export const VISUAL_AIDS = {
     id: 'aid_cardiovascular_atlas',
     title: 'Human Heart & Cardiac Cycle Reference Atlas',
     shortTitle: 'Heart Atlas',
+    buttonLabel: 'Open Live Heart & ECG Lab',
     category: 'Life & Natural Sciences',
     description: 'Interactive reference comparing 3D coronal cross-section, directional blood flow schematic, 2D examination line-art, and 3-phase cardiac cycle states.',
     icon: Activity,
@@ -398,6 +417,7 @@ export const VISUAL_AIDS = {
     id: 'aid_geometry_2d_circle',
     title: '2D Geometry & Circle Parts Explorer',
     shortTitle: 'Circle & 2D Parts',
+    buttonLabel: 'Open 2D Circle Explorer',
     category: 'Mathematics',
     description: 'Interactive radius, diameter, chord, arc, and sector explorer for Geometry of 2D Shapes.',
     icon: CircleDot,
@@ -411,6 +431,7 @@ export const VISUAL_AIDS = {
     id: 'aid_integer_number_line',
     title: 'Integer Number Line Hopper',
     shortTitle: 'Integer Number Line',
+    buttonLabel: 'Open Integer Number Line',
     category: 'Mathematics',
     description: 'Interactive number line showing directional hops for adding and subtracting positive and negative integers.',
     icon: TrendingUp,
@@ -424,6 +445,7 @@ export const VISUAL_AIDS = {
     id: 'aid_acid_base_litmus',
     title: 'Litmus Paper & Acid-Base Indicator Lab',
     shortTitle: 'Litmus & pH Lab',
+    buttonLabel: 'Open Litmus & pH Lab',
     category: 'Chemistry & Matter',
     description: 'Interactive red and blue litmus paper dip test across household acids, bases, and neutrals.',
     icon: FlaskConical,
@@ -437,6 +459,7 @@ export const VISUAL_AIDS = {
     id: 'aid_heat_transfer_thermos',
     title: 'Heat Transfer & Vacuum Flask Simulator',
     shortTitle: 'Heat & Thermos Lab',
+    buttonLabel: 'Open Heat & Thermos Lab',
     category: 'Physical & Natural Sciences',
     description: 'Interactive conduction, convection, radiation, and vacuum flask (Thermos) insulation cutaway.',
     icon: Flame,
@@ -450,6 +473,7 @@ export const VISUAL_AIDS = {
     id: 'aid_earth_seasons_tides',
     title: 'Earth 23,5° Axial Tilt, Seasons & Tides Simulator',
     shortTitle: 'Seasons & Tides',
+    buttonLabel: 'Open Seasons & Tides Lab',
     category: 'Planet Earth & Beyond',
     description: 'Interactive Southern vs Northern Hemisphere solstice tilt, equinoxes, and Spring/Neap tides.',
     icon: Compass,
@@ -465,6 +489,7 @@ export const VISUAL_AIDS = {
     id: 'aid_mathlit_maps_and_plans',
     title: 'Mathematical Literacy: Maps, Scale & Floor Plans Atlas',
     shortTitle: 'Maps & Floor Plans',
+    buttonLabel: 'Open Scale & Floor Plans Lab',
     category: 'Mathematical Literacy',
     description: 'Exploratory visual companion for bar scales, compass bearings, strip maps, elevation views, and architectural floor plans.',
     icon: Compass,
@@ -480,6 +505,7 @@ export const VISUAL_AIDS = {
     id: 'aid_mathlit_tariffs_and_taxation',
     title: 'Mathematical Literacy: Tariffs, Finance & Taxation Companion',
     shortTitle: 'Tariffs & Tax Curves',
+    buttonLabel: 'Open Tariffs & Tax Curves Lab',
     category: 'Mathematical Literacy',
     description: 'Interactive stepped municipal water/electricity blocks, SARS personal income tax brackets, UIF salary ceiling cap, and break-even cost analysis.',
     icon: TrendingUp,
@@ -495,6 +521,7 @@ export const VISUAL_AIDS = {
     id: 'aid_mathlit_measurement_and_packaging',
     title: 'Mathematical Literacy: Measurement, Nets & Packaging Atlas',
     shortTitle: 'Measurement & Packaging',
+    buttonLabel: 'Open Packaging & Volume Lab',
     category: 'Mathematical Literacy',
     description: 'Visual 3D carton packing arrays, perimeter and area tile formulas, volume/capacity liquid conversions, and folding 2D packaging nets.',
     icon: Box,
@@ -508,26 +535,24 @@ export const VISUAL_AIDS = {
   },
   aid_commerce_and_accounting: {
     id: 'aid_commerce_and_accounting',
-    title: 'Commerce & Financial Accounting Atlas',
-    shortTitle: 'Accounting & Business Atlas',
+    title: 'Double-Entry T-Accounts, 15% VAT & Accounting Equation Lab',
+    shortTitle: 'VAT & T-Account Lab',
+    buttonLabel: 'Open VAT, T-Account & Equation Lab',
     category: 'Commerce & Accounting',
-    description: 'Interactive Accounting Equation (A = OE + L), Ledger T-Accounts Architecture (DEAD CLIC), South African VAT 15% calculator, Break-Even & Cost-Volume-Profit live model, and 8-step Accounting Cycle.',
+    description: 'Question-seeded Double-Entry T-Accounts (DEAD CLIC), South African 15% VAT 100/115 & Profit Mark-Up split bar, and Accounting Equation (A = OE + L) & Liquidity Ratio simulator.',
     icon: Landmark,
     testId: 'commerce-accounting-atlas-aid',
     component: React.lazy(() => import('./CommerceAndAccountingAtlasAid')),
     matchKeywords: [
-      'accounting', 'ledger', 'journal', 'trial balance', 'balance sheet',
-      'income statement', 'financial statement', 'asset', 'liability', "owner's equity",
-      'vat', 'cost of sales', 'debtor', 'creditor', 'cash receipts', 'cash payments',
-      'petty cash', 'depreciation', 'bank reconciliation', 'manufacturing', 'budget',
-      'break-even', 'business environment', 'pestle', 'circular flow', 'factors of production',
-      'ems', 'business studies', 'ownership', 'creative thinking', 'quality',
-      'stress', 'crisis', 'ethics', 'professionalism', 'sectors', 'legislation',
-      'entrepreneur', 'management', 'government', 'economy', 'trade union',
-      'reconciliation', 'inventor', 'fixed asset', 'control account', 'sole trader',
-      'partnership', 'compan', 'social responsibility', 'csr', 'csi', 'human resource',
-      'marketing', 'production', 'public relation', 'team', 'conflict', 'investment',
-      'insurance', 'presentation', 'micro environment', 'market environment', 'macro environment',
+      'ledger', 'journal', 'trial balance', 'balance sheet', 'statement of financial position',
+      'income statement', 'statement of comprehensive income', 'financial statement',
+      'accounting equation', 'valued added tax', 'value added tax', 'vat',
+      'cost of sales', 'debtors', 'creditors', 'cash receipts', 'cash payments',
+      'petty cash', 'depreciation', 'bank reconciliation', 'reconciliation',
+      'manufacturing', 'cost accounting', 'cash budget', 'break-even',
+      'analysis and interpretation', 'financial indicators', 'inventory', 'fixed asset',
+      'control account', 'sole trader', 'partnerships', 'companies', 'cash flow',
+      'accounting cycle', 'source documents',
     ],
   },
 };
@@ -595,23 +620,21 @@ export function getAvailableVisualAids(subject = '', topic = '', modality = '', 
     ) {
       results.push(VISUAL_AIDS.aid_mathlit_measurement_and_packaging);
     }
-    // Default dedicated fallback for Data handling / Probability / General
-    if (results.length === 0) {
-      results.push(VISUAL_AIDS.aid_mathlit_tariffs_and_taxation);
-      results.push(VISUAL_AIDS.aid_mathlit_maps_and_plans);
-    }
   }
 
-  // 2. Subject-Isolated Keyword Topic Grounding (Zero Cross-Subject Bleed)
+  // 2. Subject-Isolated Keyword Topic Grounding (Zero Cross-Subject Bleed & Zero Generic Unmatched Fallbacks)
   const isAidAllowedForSubject = (aid) => {
     const cat = String(aid.category || '').toLowerCase();
     if (!normSubject) return true;
-    const isCommerce =
+    if (normSubject.includes('business')) {
+      // Verbal Business Studies case-study topics do not force unrelated accounting/PESTLE sliders
+      return false;
+    }
+    const isAccountingOrEms =
       normSubject.includes('accounting') ||
       normSubject.includes('economic') ||
-      normSubject.includes('ems') ||
-      normSubject.includes('business');
-    if (isCommerce) {
+      normSubject.includes('ems');
+    if (isAccountingOrEms) {
       return cat.includes('commerce') || cat.includes('accounting');
     }
     if (normSubject.includes('mathematical_literacy') || normSubject.includes('math_lit')) {
@@ -654,26 +677,8 @@ export function getAvailableVisualAids(subject = '', topic = '', modality = '', 
     }
   });
 
-  // 3. Subject-Level Contextual Fallbacks ONLY when no topic-specific aid matched (`results.length === 0`).
-  // Never append unrelated organ systems or off-topic models (e.g. never attach Heart Atlas to a Plant Leaf question).
-  if (results.length === 0) {
-    if (normSubject.includes('mathematical_literacy')) {
-      results.push(VISUAL_AIDS.aid_mathlit_maps_and_plans);
-    } else if (normSubject.includes('physical_sciences') || normSubject.includes('natural_sciences')) {
-      results.push(VISUAL_AIDS.aid_periodic_table);
-    } else if (normSubject.includes('mathematics') || normSubject.includes('technical_mathematics')) {
-      results.push(VISUAL_AIDS.aid_polynomial_functions_atlas);
-    } else if (normSubject.includes('life_sciences')) {
-      results.push(VISUAL_AIDS.aid_biomolecular_structure);
-    } else if (
-      normSubject.includes('accounting') ||
-      normSubject.includes('economic') ||
-      normSubject.includes('ems') ||
-      normSubject.includes('business')
-    ) {
-      results.push(VISUAL_AIDS.aid_commerce_and_accounting);
-    }
-  }
-
+  // 3. Strict Topic-Coupled Gate: If no dynamic/spatial companion genuinely matches this topic or modality
+  // (e.g., Business Studies verbal case studies, Accounting Ethics, pure arithmetic without spatial lab),
+  // return [] so the UI stays clean and only shows SimuLearn Worked Examples when needed.
   return results;
 }

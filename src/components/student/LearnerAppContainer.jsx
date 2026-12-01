@@ -61,6 +61,7 @@ export default function LearnerAppContainer({
   onQuestionFocusChange = null,
   isGlobalChromePeekOpen = false,
   onToggleGlobalChromePeek = null,
+  onOpenArchetypeWorkbench = null,
 }) {
   const savedSession = studentStore.getActiveSession();
   const [activeTab, setActiveTab] = useState(initialTab);
@@ -92,7 +93,7 @@ export default function LearnerAppContainer({
   const [showOfflinePackModal, setShowOfflinePackModal] = useState(false);
   const [isOfflineWorkspace, setIsOfflineWorkspace] = useState(() => !offlineStorageService.isOnline());
 
-  const isQuestionFocusActive = activeTab !== 'desk' && Boolean(question);
+  const isQuestionFocusActive = activeTab !== 'desk';
 
   useEffect(() => {
     if (typeof onQuestionFocusChange === 'function') {
@@ -960,6 +961,11 @@ export default function LearnerAppContainer({
               formativeMastery={activeSubData.formativeMastery}
               evaluativeScore={activeSubData.evaluativeScore}
               studentFirstName={String(studentName || '').trim().split(/\s+/)[0] || ''}
+              currentUser={currentUser}
+              onLogout={onLogout}
+              onOpenProfileModal={() => setShowProfilePhotoModal(true)}
+              onOpenPersonaSwitcher={(currentUser?.isSuperAdmin || isSandboxMode) ? onOpenPersonaSwitcher : null}
+              onOpenArchetypeWorkbench={onOpenArchetypeWorkbench}
               isGlobalChromePeekOpen={isGlobalChromePeekOpen}
               onToggleGlobalChromePeek={onToggleGlobalChromePeek}
             />
@@ -970,15 +976,16 @@ export default function LearnerAppContainer({
   );
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // 2. MOBILE DEDICATED WEBAPK VIEW (Dedicated Mobile Design)
+  // 2. MOBILE DEDICATED WEBAPK VIEW (Unified Responsive Cross-Platform Shell)
   // ═══════════════════════════════════════════════════════════════════════════
   const mobileProps = {
     activeTab,
     onSelectTab: handleSelectTab,
-    orientation: 'portrait',
     studentName,
     grade: currentGrade,
     schoolName,
+    currentUser,
+    hasGlobalHeader: Boolean(currentUser),
     question,
     activeTopic,
     isLoadingQuestion: isGenerating,
@@ -1011,7 +1018,11 @@ export default function LearnerAppContainer({
       setShowJoinClassModal(true);
     },
     onOpenPersonaSwitcher: (currentUser?.isSuperAdmin || isSandboxMode) ? onOpenPersonaSwitcher : null,
+    onOpenArchetypeWorkbench,
+    onOpenOfflinePacks: () => setShowOfflinePackModal(true),
     onLogout: onLogout || (() => {}),
+    isGlobalChromePeekOpen,
+    onToggleGlobalChromePeek,
     enabledSubjects,
     onOpenManageSubjects: () => {
       navigationHistoryService.pushModal('manageSubjects');
@@ -1020,7 +1031,7 @@ export default function LearnerAppContainer({
   };
 
   const mobileContent = (
-    <div className="w-full h-[100dvh] max-h-[100dvh] overflow-hidden bg-white">
+    <div className="w-full h-full min-h-0 overflow-hidden bg-slate-50">
       <MobileWebApkView {...mobileProps} />
     </div>
   );
@@ -1064,6 +1075,7 @@ export default function LearnerAppContainer({
         superAdminTier={superAdminTier}
         setSuperAdminTier={setSuperAdminTier}
         onOpenPersonaSwitcher={onOpenPersonaSwitcher}
+        onOpenArchetypeWorkbench={onOpenArchetypeWorkbench}
         onSelectGrade={(g) => studentStore.setGrade(g)}
       />
 
@@ -1150,13 +1162,13 @@ export default function LearnerAppContainer({
   // Otherwise, return responsive layout with desktop on >= md and mobile on < md
   return (
     <ErrorBoundary title="Learner View Error">
-      <div className="w-full h-full min-h-screen">
+      <div className="w-full h-full min-h-0">
         <div className="hidden md:block h-full">
           <ErrorBoundary title="Desktop Workspace Error">
             {desktopContent}
           </ErrorBoundary>
         </div>
-        <div className="block md:hidden h-[100dvh] max-h-[100dvh] overflow-hidden">
+        <div className="block md:hidden h-full min-h-0 overflow-hidden">
           <ErrorBoundary title="Mobile Workspace Error">
             {mobileContent}
           </ErrorBoundary>

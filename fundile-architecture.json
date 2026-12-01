@@ -2,8 +2,8 @@
   "_meta": {
     "app": "Fundile",
     "tagline": "Adaptive learning aligned with South African National Curriculum Standards for Grades 7\u201312",
-    "lastUpdated": "2026-11-30 04:35:00 UTC",
-    "version": "0.9.53",
+    "lastUpdated": "2026-12-01 18:05:00 UTC",
+    "version": "0.9.55",
     "maintainedBy": "owner",
     "updateProtocol": "Update this file when a layer, service, route, data model, or external dependency is added or its build status changes. Do NOT update for internal function changes or bug fixes.",
     "agentInstruction": "Read this file at session start to understand the full system. Do not ask the owner to explain the architecture \u2014 it is here. Cross-reference planning documents for detail on planned items."
@@ -97,7 +97,8 @@
       "planReference": "Simulation-implementation-plan.md \u00a71-13",
       "components": [
         "simulearn_service.py",
-        "SimuLearnPlayer.jsx"
+        "SimuLearnPlayer.jsx",
+        "AccountingTableSimStage.jsx"
       ],
       "dependsOn": [
         "A"
@@ -203,7 +204,11 @@
         "questionIssueService.js",
         "ReportQuestionIssueModal.jsx",
         "SuperAdminIssueReportsView.jsx",
-        "WorkbenchDiagramReviewPanel.jsx"
+        "WorkbenchDiagramReviewPanel.jsx",
+        "learnerHubConfig.js",
+        "academicCalendarService.js",
+        "SuperAdminAcademicCalendarView.jsx",
+        "offlineAuthVault.js"
       ],
       "dependsOn": [
         "A"
@@ -3461,13 +3466,31 @@
       {
         "name": "LandingPage",
         "path": "src/components/ui/LandingPage.jsx",
-        "description": "V9 high-key luminous landing page featuring procedural 3D-lit flowing sapphire & amber silk ribbon (HeroSilkRibbonCanvas.jsx), original #13519C/#FF9100 FundileLogo preservation, compact 2-line 2-week free trial header pill, left-aligned Afacad Hero with upward 9-subject slot machine resting on 'every subject.' with an orange fullstop, Hero-bottom How it works + Pricing exploration pills ending on 'Free trial — No card required. Plans from R80/month', Proof Strip headed by 'Use Fundile, become a top student.', Electric Sapphire SimuLearn stage, and 4-stakeholder luminous cockpits.",
+        "description": "High-key luminous landing page featuring full-scale board-free Graduation Tassel sculpture (HeroSilkRibbonCanvas.jsx) with undiluted silk ends, unclipped original #13519C/#FF9100 FundileLogo (viewBox 112 15 2150 710), compact 2-line 2-week free trial header pill, 'Use seamlessly on mobile & desktop' device line, left-aligned Afacad 'Excel in' Hero with upward 9-subject slot machine resting on 'every subject.' with an orange fullstop, cross-browser 100svh + visualViewport first-fold stage ending cleanly at the 5-pillar Proof Strip (9 Core Subjects, 476+ Topics, 100% Verified, < 2 MB / Week, and live SA Academic Calendar countdown), Electric Sapphire SimuLearn stage, and 4-stakeholder luminous cockpits.",
         "layer": "D"
       },
       {
         "name": "HeroSilkRibbonCanvas",
         "path": "src/components/ui/landing/HeroSilkRibbonCanvas.jsx",
-        "description": "Zero-bandwidth procedural WebGL + 2D fallback 3D-lit translucent sapphire, cobalt, and tangerine-gold silk ribbon sculpture with IntersectionObserver offscreen pause and prefers-reduced-motion support.",
+        "description": "Zero-bandwidth procedural 2D High-DPI full-scale Graduation Tassel sculpture entering from top-centre via a 3-ply braided blue & gold cord (mortarboard out of view), flowing through a gold Turk's-head collar knot, royal-sapphire silk crown dome, and 3D gold signet band into 420 gravity-draped S-curve silk strands with crisp undiluted ends and natural background aura fade.",
+        "layer": "D"
+      },
+      {
+        "name": "academicCalendarService",
+        "path": "src/services/academicCalendarService.js",
+        "description": "Deterministic South African school term and exam countdown resolver (2027 Term 1–4 defaults, automatic final-2-week exam windows, June supplemental/mid-year window, Gr 12 final exam window, and holiday reopen rollover) backed by Firestore platform_config/academic_calendar with instant localStorage caching.",
+        "layer": "D"
+      },
+      {
+        "name": "SuperAdminAcademicCalendarView",
+        "path": "src/components/admin/SuperAdminAcademicCalendarView.jsx",
+        "description": "Platform Owner / Super Admin Academic Calendar & Countdown Adjuster allowing live editing of Term 1–4 opening/closing dates and exam milestone overrides with an interactive date simulator.",
+        "layer": "D"
+      },
+      {
+        "name": "offlineAuthVault",
+        "path": "src/utils/offlineAuthVault.js",
+        "description": "Web Crypto PBKDF2-SHA256 (150k iterations) + AES-256-GCM authenticated offline login vault with 14-day lease, zero plaintext PII at rest, atomic logout preservation, and strict Rule 0d-2 Super Admin offline lock.",
         "layer": "D"
       },
       {
@@ -4234,6 +4257,10 @@
       {
         "collection": "question_issue_reports/{reportId}",
         "description": "POPIA-safe deterministic learner question issue reports storing exact PRNG replay coordinates (grade, subject, topic, generatorKey, subskill, seed), prompt/answer snapshots, offline sync metadata, and Super Admin 1-click Workbench seed replay status."
+      },
+      {
+        "collection": "platform_config/academic_calendar",
+        "description": "Publicly readable South African Term 1–4 academic calendar and exam milestone configuration driving the landing page countdown pillar; write-protected strictly to verified Platform Owners / Super Admins."
       }
     ],
     "planned": []
@@ -4669,7 +4696,8 @@
     "Unified Two-Surface Diagram Doctrine (diagram_doctrine.md): Enforces strict separation between Surface 1 (Static, question-dedicated 2D exam figures on pure white #FFFFFF with zero permanent cross-grade labels and dynamic grade_mask pin isolation) and Surface 2 (Unified 2-Tab Archetype Enhancement Companion in CognitiveSidecarDrawer.jsx housing Tab 1 Annotated Master Atlas and Tab 2 Live Process Simulation & SimuLearn Replay).",
     "Mathematics Dual-Capacity Visual Standard (diagram_doctrine.md Section 2): In Question Cards, Cartesian graphs, Euclidean geometry figures, number patterns, and 3D mensuration solids render as 100% static 2D exam figures so students deduce properties algebraically/geometrically. In the Enhancement Companion, these same concepts unlock both an Annotated Master Atlas and Live Interactive Parameter Sliders (PolynomialFunctionsAtlasAid.jsx for coefficients a, b, c, d / p, q and derivative tangent scrubbing; EuclideanCircleTheoremAtlasAid.jsx for circle proof layers; NumberPatternsGrowthAtlasAid.jsx for stage n growth decomposition).",
     "Holistic Security, Progressive Depth, Live Biological Simulations & SOTA Calm UI Standard (holistic_sota_upgrade HPS-0..HPS-18): Enforces Firebase Bearer token + Firestore role/tier verification on sensitive Flask routes (auth_guard.py), sliding-window IP rate limiting (http_rate_limiter.py), strict CSP/HSTS/X-Frame-Options: DENY headers, HMAC-signed exam_token server-side answer stripping in Exam/Diagnostic modes, atomic shared-device logout storage purge, <450 KB initial JS bundle splitting (244 KB index chunk), calm 4-control Header.jsx + AccountMenuPopover.jsx, real-user empty states (isDemoOrTestPersona.js), progressive 1->6->12 multi-transaction FET Accounting scaling (accounting_multi_tx_builder.py) with authentic 2D Source Document SVGs (accounting_source_docs_svg.py), live Pumping Heart/ECG + Plant Xylem Transpiration (PlantTransportTranspirationAid.jsx) + DNA Transcription/Ribosome Translation simulations, calm 3-stage [Explore Interactive Model] access, and 35/35 pixel-verified diagram anchor calibration (audit_diagram_pin_calibration.py + HumanSkeletonSvg.jsx).",
-    "Concept-DAG v2.0, Grade-Handoff Entry Frontier & Closed-Loop Archetype Regression (concept_dag_handoff CDG-0..CDG-16): Separates Prior-Grade Bridge (01..k), Grade-G Handoff Entry Frontier (k+1..m), and Exam-Level Synthesis (m+1..50) across all 458 topics and 23,533 archetypes so >=60% Diagnostic learners start Practice directly where Grade G-1 left off while <60% consolidate the bridge. Decomposes all 7,010 exam archetypes into 39,863 concrete prerequisite bricks stamped with Expected Grade (7..12) and 0 cross-subject leaks, pairs Science/Commerce quantitative bricks with optional Mathematics Tool Bridges, and tracks repair mastery on a persistent per-subject regressionStack that automatically climbs the learner back up to a fresh seed of the parent Grade-G archetype after 2 consecutive >=75% passes."
+    "Concept-DAG v2.0, Grade-Handoff Entry Frontier & Closed-Loop Archetype Regression (concept_dag_handoff CDG-0..CDG-16): Separates Prior-Grade Bridge (01..k), Grade-G Handoff Entry Frontier (k+1..m), and Exam-Level Synthesis (m+1..50) across all 458 topics and 23,533 archetypes so >=60% Diagnostic learners start Practice directly where Grade G-1 left off while <60% consolidate the bridge. Decomposes all 7,010 exam archetypes into 39,863 concrete prerequisite bricks stamped with Expected Grade (7..12) and 0 cross-subject leaks, pairs Science/Commerce quantitative bricks with optional Mathematics Tool Bridges, and tracks repair mastery on a persistent per-subject regressionStack that automatically climbs the learner back up to a fresh seed of the parent Grade-G archetype after 2 consecutive >=75% passes.",
+    "Cross-Platform Shell Parity, 2-Beat SimuLearn Derivation & 9-Subject Pedagogical Appraisal Standard (manual_appraisal_sota MAS-0..MAS-16): Unifies Desktop Web, Desktop Installed PWA, Mobile Portrait, and Mobile Landscape across all 5 roles onto a single safe-area-aware Header.jsx + AccountMenuPopover.jsx + role-aware UserProfileModal.jsx with persistent compact Account/Sign-Out controls inside UniversalWorkspace.jsx and shared learnerHubConfig.js. Enforces token-boundary FET Accounting routing (zero Franken-question ratio/VAT chimeras, named financial extracts, Grade 10 Sole-Trader purity), single-source human-labeled Memorandums in memo_normalizer.py & PromptMarkdownRenderer.jsx, 2-beat Calculation Scratchpad (derive_cell -> type_cell) in SimuLearnPlayer.jsx & AccountingTableSimStage.jsx, strict topic-coupled Companion Labs with specific button labels, urgent 2-Strike Foundation Booster CTAs, true 3-Stage Guidance Fading (completed 0. Diag hidden, upfront Worked Example in 1. Guided, unassisted Attempt 1 in 2. Practice), and automated 9-subject / 30-track / 458-topic appraisal via scripts/run_pedagogical_ux_appraisal.py --strict."
   ],
   "openQuestions": [],
   "planningDocuments": [
@@ -4746,8 +4774,8 @@
       "sizeKB": 8.1
     }
   ],
-  "lastUpdated": "2026-11-29T12:00:00+02:00",
-  "version": "0.9.52",
+  "lastUpdated": "2026-12-01T18:05:00+02:00",
+  "version": "0.9.55",
   "diagramArchetypesCatalog": {
     "totalDiagramMasters": 48,
     "totalCurriculumTracksTested": 55,

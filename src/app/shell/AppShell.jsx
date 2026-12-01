@@ -46,6 +46,9 @@ export default function AppShell({ shellProps }) {
     superAdminTier,
     setSuperAdminTier,
     onOpenPersonaSwitcher,
+    onNavigateToSubscription,
+    onStartTrial,
+    onOpenArchetypeWorkbench,
   } = shellProps;
 
   return (
@@ -59,6 +62,8 @@ export default function AppShell({ shellProps }) {
         currentUser={currentUser}
         onLogout={onLogout}
         onNavigateHome={shellProps.onNavigateHome}
+        onNavigateToSubscription={onNavigateToSubscription}
+        onStartTrial={onStartTrial || onNavigateToSubscription}
         onMarkAllNotificationsRead={onMarkAllNotificationsRead}
         onMarkNotificationRead={onMarkNotificationRead}
         pendingAssignments={pendingAssignments}
@@ -70,6 +75,7 @@ export default function AppShell({ shellProps }) {
         brandPalette={brandPalette}
         setBrandPalette={setBrandPalette}
         onOpenPersonaSwitcher={onOpenPersonaSwitcher}
+        onOpenArchetypeWorkbench={onOpenArchetypeWorkbench}
       />
       <main className="max-w-7xl mx-auto">
         {children}

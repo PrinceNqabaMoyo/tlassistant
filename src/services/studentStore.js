@@ -961,7 +961,14 @@ class StudentStore {
         const keys = [];
         for (let i = 0; i < localStorage.length; i += 1) {
           const k = localStorage.key(i);
-          if (k && k.startsWith('fundile_')) keys.push(k);
+          if (
+            k &&
+            k.startsWith('fundile_') &&
+            !k.startsWith('fundile_offline_auth_vault_v1_') &&
+            k !== 'fundile_academic_calendar_v1'
+          ) {
+            keys.push(k);
+          }
         }
         keys.forEach((k) => localStorage.removeItem(k));
       } catch {}

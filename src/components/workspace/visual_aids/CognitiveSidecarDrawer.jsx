@@ -93,7 +93,7 @@ export default function CognitiveSidecarDrawer({
         className="fixed top-0 right-0 bottom-0 z-50 w-full sm:w-[540px] md:w-[620px] bg-[#FAF8F3] shadow-2xl border-l border-[#EAE5DC] flex flex-col animate-in slide-in-from-right duration-200"
       >
         {/* Header */}
-        <div className="p-3.5 bg-white border-b border-[#EAE5DC] flex items-center justify-between shrink-0">
+        <div className="px-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] pb-3 bg-white border-b border-[#EAE5DC] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-[#13519C]">
               <CurrentIcon className="w-4 h-4" />
@@ -227,7 +227,7 @@ export default function CognitiveSidecarDrawer({
         </div>
 
         {/* Drawer Footer Notice */}
-        <div className="p-2.5 bg-white border-t border-[#EAE5DC] text-[11px] text-slate-600 flex items-center justify-between shrink-0">
+        <div className="px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] bg-white border-t border-[#EAE5DC] text-[11px] text-slate-600 flex items-center justify-between shrink-0">
           <span className="italic">
             Tip: Keep this companion open alongside your Paper Folio question while working.
           </span>

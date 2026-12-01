@@ -267,10 +267,10 @@ const DEFAULT_SCRIPTS = {
         { cell_id: 'r0_c1', given_value: '4', is_required: false },
         { cell_id: 'r0_c2', given_value: 'Cash Sales', is_required: false },
         { cell_id: 'r0_c3', given_value: 'N1', is_required: false },
-        { cell_id: 'r0_c4', expected: '11500.00', is_required: true, tick: '✓' },
-        { cell_id: 'r0_c5', expected: '10000.00', is_required: true, tick: '✓✓' },
-        { cell_id: 'r0_c6', expected: '1500.00', is_required: true, tick: '☑' },
-        { cell_id: 'r0_c7', given_value: '8000.00', is_required: false },
+        { cell_id: 'r0_c4', expected: '11 500,00', is_required: true, tick: '✓' },
+        { cell_id: 'r0_c5', expected: '10 000,00', is_required: true, tick: '✓✓' },
+        { cell_id: 'r0_c6', expected: '1 500,00', is_required: true, tick: '☑' },
+        { cell_id: 'r0_c7', given_value: '8 000,00', is_required: false },
       ],
     ],
     frames: [
@@ -278,41 +278,71 @@ const DEFAULT_SCRIPTS = {
         time_ms: 0,
         action: 'introduce_ledger',
         operation_badge: 'Step 1: Read Source Document',
-        formula_note: 'Cash Register Roll CRT 01: Total cash received = R11 500 (incl. 15% VAT). Cost of sales = R8 000.',
+        formula_note: 'Cash Register Roll CRT 01: Total cash received = R11 500,00 (incl. 15% VAT). Cost of sales = R8 000,00.',
         narrative: 'Inspect the pre-filled source document details (CRT 01, Day 4, Cash Sales) and identify the required columns.',
       },
       {
         time_ms: 2500,
         action: 'type_cell',
         cell_id: 'r0_c4',
-        value: '11500.00',
+        value: '11 500,00',
         target_header: 'Bank',
         mark_badge: '1 Mark [A] ✓',
         operation_badge: 'Step 2: Post Gross Bank',
-        formula_note: '$\\text{Bank} = R11\\,500{,}00$ (full cash deposited)',
-        narrative: 'Bank always receives the full gross VAT-inclusive cash amount: R11 500,00.',
+        formula_note: 'Direct transfer from CRT 01: Bank = R11 500,00 (full cash deposited)',
+        narrative: 'Bank always receives the full gross VAT-inclusive cash amount directly from the cash register roll: 11 500,00.',
       },
       {
-        time_ms: 5500,
-        action: 'type_cell',
+        time_ms: 5200,
+        action: 'derive_cell',
         cell_id: 'r0_c5',
-        value: '10000.00',
         target_header: 'Sales',
         mark_badge: '2 Marks [M+A] ✓✓',
-        operation_badge: 'Step 3: Extract Exclusive Sales',
-        formula_note: '$\\text{Sales} = R11\\,500 \\times \\frac{100}{115} = R10\\,000{,}00$',
-        narrative: 'Extract VAT using 100/115 to record exclusive Sales of R10 000,00.',
+        operation_badge: 'Step 3a: Calculate Exclusive Sales',
+        working_title: 'Rough Working Pad — Extracting Exclusive Sales (100/115)',
+        working_steps: [
+          'Formula: Exclusive Sales = Inclusive Cash × 100 ÷ 115',
+          'Substitution: R11 500,00 × 100 ÷ 115 = R10 000,00',
+        ],
+        formula_note: 'R11 500,00 × 100 ÷ 115 = R10 000,00',
+        narrative: 'Derive exclusive Sales on the working pad first using the 100/115 VAT fraction before writing into the journal.',
       },
       {
-        time_ms: 8500,
+        time_ms: 7800,
         action: 'type_cell',
+        cell_id: 'r0_c5',
+        value: '10 000,00',
+        target_header: 'Sales',
+        mark_badge: '2 Marks [M+A] ✓✓',
+        operation_badge: 'Step 3b: Post Clean Figure to Sales',
+        formula_note: 'Post clean figure 10 000,00 into Sales (no formulas inside the ledger cell).',
+        narrative: 'Post only the derived exclusive figure (10 000,00) into the Sales column.',
+      },
+      {
+        time_ms: 10200,
+        action: 'derive_cell',
         cell_id: 'r0_c6',
-        value: '1500.00',
         target_header: 'Output VAT',
         mark_badge: '1 Mark [CA] ☑',
-        operation_badge: 'Step 4: Post Output VAT',
-        formula_note: '$\\text{Output VAT} = R11\\,500{,}00 - R10\\,000{,}00 = R1\\,500{,}00$',
-        narrative: 'Record R1 500,00 in Output VAT and verify Bank = Sales + Output VAT.',
+        operation_badge: 'Step 4a: Calculate Output VAT',
+        working_title: 'Rough Working Pad — Deriving 15% Output VAT',
+        working_steps: [
+          'Formula: Output VAT = Gross Bank − Exclusive Sales (or Gross × 15 ÷ 115)',
+          'Substitution: R11 500,00 − R10 000,00 = R1 500,00',
+        ],
+        formula_note: 'R11 500,00 − R10 000,00 = R1 500,00',
+        narrative: 'Calculate the 15% Output VAT payable to SARS on your working pad.',
+      },
+      {
+        time_ms: 12600,
+        action: 'type_cell',
+        cell_id: 'r0_c6',
+        value: '1 500,00',
+        target_header: 'Output VAT',
+        mark_badge: '1 Mark [CA] ☑',
+        operation_badge: 'Step 4b: Post Output VAT & Cross-Cast',
+        formula_note: 'Check: Sales (10 000,00) + Output VAT (1 500,00) = Bank (11 500,00) ✓',
+        narrative: 'Record 1 500,00 in Output VAT and verify that Sales + Output VAT cross-casts to Bank.',
       },
     ],
   },
@@ -435,6 +465,24 @@ const DEFAULT_SCRIPTS = {
   }
 };
 
+function formatSaSimCellValue(raw) {
+  const s = String(raw ?? '').trim();
+  if (!s) return '';
+  if (/^-?\d+\.\d+$/.test(s)) {
+    const [intPart, decPart] = s.split('.');
+    const neg = intPart.startsWith('-') ? '-' : '';
+    const absInt = intPart.replace(/^-/, '');
+    const grouped = absInt.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return `${neg}${grouped},${decPart}`;
+  }
+  if (/^-?\d{4,}$/.test(s)) {
+    const neg = s.startsWith('-') ? '-' : '';
+    const absInt = s.replace(/^-/, '');
+    return `${neg}${absInt.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')}`;
+  }
+  return s;
+}
+
 export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathematics', fallbackGrade = 7, fallbackTopic = '') {
   if (!question || typeof question !== 'object') return null;
 
@@ -538,6 +586,12 @@ export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathema
   const cmap = { ...(journalObj?.correct_map || {}), ...(question.correct_map || {}) };
   const cMarks = { ...(journalObj?.cell_marks || {}), ...(question.cell_marks || {}) };
   const cHints = { ...(journalObj?.cell_hints || {}), ...(question.cell_hints || {}) };
+  const cDerivations = {
+    ...(journalObj?.derivation_map || {}),
+    ...(question.derivation_map || {}),
+    ...(journalObj?.cell_workings || {}),
+    ...(question.cell_workings || {}),
+  };
 
   if (Array.isArray(rawRows) && rawRows.length > 0) {
     const colCount = Math.max(
@@ -554,6 +608,7 @@ export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathema
         if (c && typeof c === 'object') {
           const cid = String(c.cell_id || c.coordinate || `r${rIdx}_c${cIdx}`);
           const expectedVal = cmap[cid] ?? cmap[`r${rIdx}_c${cIdx}`] ?? c.expected ?? c.solution ?? '';
+          const formattedExpected = formatSaSimCellValue(expectedVal);
           const isReq = Boolean(
             c.editable ||
             c.type === 'required' ||
@@ -569,24 +624,27 @@ export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathema
               cell_id: cid,
               rIdx,
               cIdx,
-              val: String(expectedVal),
+              val: formattedExpected,
+              rawVal: String(expectedVal),
               header: headers[cIdx] || `Col ${cIdx + 1}`,
+              rowLabel: String(cellsArr[0]?.value ?? cellsArr[2]?.value ?? `Row ${rIdx + 1}`).trim(),
               weight,
               tick,
               hint: cHints[cid] || '',
+              derivation: cDerivations[cid] || '',
             });
           }
           return {
             cell_id: cid,
-            given_value: isReq ? '' : String(c.value ?? c.val ?? ''),
-            expected: String(expectedVal),
+            given_value: isReq ? '' : formatSaSimCellValue(c.value ?? c.val ?? ''),
+            expected: formattedExpected,
             is_required: isReq && String(expectedVal).trim() !== '',
             tick,
           };
         }
         return {
           cell_id: `r${rIdx}_c${cIdx}`,
-          given_value: String(c ?? ''),
+          given_value: formatSaSimCellValue(c ?? ''),
           expected: '',
           is_required: false,
           tick: '✓',
@@ -623,25 +681,69 @@ export function buildDynamicSimuLearnScript(question, fallbackSubject = 'Mathema
         },
       ];
 
+      let stepClockMs = 2600;
       requiredCells.slice(0, 8).forEach((cell, idx) => {
         const markType = cell.weight >= 2 ? 'M+A' : 'A';
-        frames.push({
-          time_ms: (idx + 1) * 2800,
-          action: 'type_cell',
-          cell_id: cell.cell_id,
-          value: cell.val,
-          target_header: cell.header,
-          mark_badge: `${cell.weight} Mark${cell.weight > 1 ? 's' : ''} [${markType}] ${cell.tick}`,
-          operation_badge: `Step ${idx + 2}: Post ${cell.header}`,
-          formula_note: cell.hint || `${cell.header} = ${cell.val} (${t2})`,
-          narrative: cell.hint
-            ? `Step ${idx + 2} (${cell.header}): ${cell.hint}`
-            : `Step ${idx + 2}: Enter ${cell.val} in the ${cell.header} column. ${t2}`,
-        });
+        const rawWorking = String(cell.derivation || cell.hint || '').trim();
+        const isCalculated =
+          Boolean(rawWorking && /[×÷+−*/%]|\b100\s*\/\s*115\b|\b15\s*\/\s*115\b/.test(rawWorking)) ||
+          cell.weight >= 2;
+
+        if (isCalculated) {
+          const workingLine = rawWorking || `${cell.header}: Apply ${t2} → ${cell.val}`;
+          const ruleStep = cell.hint && cell.derivation && cell.hint !== cell.derivation
+            ? cell.hint
+            : `Rule for ${cell.header}: Work out the derived figure on your calculation pad before posting.`;
+
+          frames.push({
+            time_ms: stepClockMs,
+            action: 'derive_cell',
+            cell_id: cell.cell_id,
+            target_header: cell.header,
+            mark_badge: `${cell.weight} Mark${cell.weight > 1 ? 's' : ''} [${markType}] ${cell.tick}`,
+            operation_badge: `Step ${idx + 2}a: Derive ${cell.header}`,
+            working_title: `Rough Working Pad — ${cell.header}${cell.rowLabel ? ` (${cell.rowLabel})` : ''}`,
+            working_steps: [
+              ruleStep,
+              `Calculation: ${workingLine}`,
+            ],
+            formula_note: workingLine,
+            narrative: `Step ${idx + 2}a (${cell.header}): Derive the figure on the rough working pad first — ${workingLine}.`,
+          });
+          stepClockMs += 2600;
+
+          frames.push({
+            time_ms: stepClockMs,
+            action: 'type_cell',
+            cell_id: cell.cell_id,
+            value: cell.val,
+            target_header: cell.header,
+            mark_badge: `${cell.weight} Mark${cell.weight > 1 ? 's' : ''} [${markType}] ${cell.tick}`,
+            operation_badge: `Step ${idx + 2}b: Post Clean Figure to ${cell.header}`,
+            formula_note: `Post clean derived figure ${cell.val} into ${cell.header} (never write formulas inside a ledger cell).`,
+            narrative: `Step ${idx + 2}b (${cell.header}): Record only the clean final answer (${cell.val}) in the stationery column.`,
+          });
+          stepClockMs += 2400;
+        } else {
+          frames.push({
+            time_ms: stepClockMs,
+            action: 'type_cell',
+            cell_id: cell.cell_id,
+            value: cell.val,
+            target_header: cell.header,
+            mark_badge: `${cell.weight} Mark${cell.weight > 1 ? 's' : ''} [${markType}] ${cell.tick}`,
+            operation_badge: `Step ${idx + 2}: Transfer ${cell.header}`,
+            formula_note: rawWorking || `Direct source transfer: ${cell.header} = ${cell.val}`,
+            narrative: rawWorking
+              ? `Step ${idx + 2} (${cell.header}): ${rawWorking}`
+              : `Step ${idx + 2}: Enter ${cell.val} directly into the ${cell.header} column.`,
+          });
+          stepClockMs += 2600;
+        }
       });
 
       frames.push({
-        time_ms: frames.length * 2800,
+        time_ms: stepClockMs,
         action: 'final_solution',
         operation_badge: 'Final Check: Cross-Cast & Double-Entry Balance',
         formula_note: t3,

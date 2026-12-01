@@ -200,12 +200,32 @@ def pick_surname(*, r: random.Random) -> str:
     return _sa_pick_surname(r)
 
 
+import re
+
+_NON_SOLE_TRADER_SUFFIX_RE = re.compile(
+    r"\s*(?:\(Pty\)\s*Ltd|Pty\s+Ltd|Public\s+Company|\bLtd\b|\bCC\b|\(CC\)|&\s*Partners|&\s*Associates|&\s*Sons|&\s*Co\.?)",
+    re.IGNORECASE,
+)
+
+
+def _ensure_sole_trader_business_name(raw_name: str, r: random.Random) -> str:
+    cleaned = _NON_SOLE_TRADER_SUFFIX_RE.sub("", str(raw_name or "").strip()).strip(" ,&-")
+    if "&" in cleaned:
+        first_owner = cleaned.split("&")[0].strip()
+        suffix = r.choice(["Traders", "Stores", "Outfitters", "Supplies", "Enterprises"])
+        cleaned = f"{first_owner} {suffix}".strip()
+    if not cleaned:
+        cleaned = f"{_sa_pick_surname(r)} Traders"
+    return cleaned
+
+
 def pick_business_name(*, r: random.Random) -> str:
-    return _sa_pick_business_name(r)
+    return _ensure_sole_trader_business_name(_sa_pick_business_name(r), r)
 
 
 def pick_business_names(*, r: random.Random, k: int, unique_surnames: bool = False) -> List[str]:
-    return _sa_pick_business_names(r, k=k, unique_surnames=unique_surnames)
+    raw_list = _sa_pick_business_names(r, k=k, unique_surnames=unique_surnames)
+    return [_ensure_sole_trader_business_name(nm, r) for nm in raw_list]
 
 
 def pick_person_names(*, r: random.Random, k: int) -> List[str]:

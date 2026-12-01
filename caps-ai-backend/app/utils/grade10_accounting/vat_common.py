@@ -12,10 +12,12 @@ from app.utils.sole_trader.names import pick_business_name, pick_person_names
 
 
 def clean_sole_trader_name(biz_name: str) -> str:
-    """Removes corporate suffixes for Grade 10 syllabus compliance."""
-    for suffix in [" (Pty) Ltd", " Pty Ltd", " (Pty)", " Ltd", " CC", " (CC)"]:
+    """Removes corporate and partnership suffixes for Grade 10 Sole Trader compliance."""
+    for suffix in [" (Pty) Ltd", " Pty Ltd", " (Pty)", " Ltd", " CC", " (CC)", " & Partners", " & Associates", " & Co"]:
         if biz_name.endswith(suffix):
             biz_name = biz_name[:-len(suffix)].strip()
+    if "&" in biz_name:
+        biz_name = f"{biz_name.split('&')[0].strip()} Traders"
     return biz_name
 
 

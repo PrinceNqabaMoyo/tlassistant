@@ -4,7 +4,8 @@
 
 export const HERO_COPY = {
   leadLine: 'Grade 7–12 personalized learning management system',
-  titlePrefix: 'Excellence in',
+  deviceLine: 'Use seamlessly on mobile & desktop',
+  titlePrefix: 'Excel in',
   typingSubjects: [
     'Mathematics',
     'Physical Sciences',
@@ -32,25 +33,25 @@ export const PROOF_STRIP_METRICS = [
   {
     key: 'subjects',
     value: '9 Core Subjects',
-    caption: 'Grades 7–12 National Syllabus',
+    caption: 'Grades 7–12 Syllabus',
     accentClass: 'text-[#061B3A]',
   },
   {
     key: 'topics',
     value: '476+ Topics',
-    caption: 'Fresh exam variants every session',
+    caption: 'Fresh exam variants',
     accentClass: 'text-[#061B3A]',
   },
   {
     key: 'verified',
     value: '100% Verified',
-    caption: 'Deterministic marking · Zero AI guessing',
+    caption: 'Zero AI guessing',
     accentClass: 'text-[#FF7A00]',
   },
   {
     key: 'data',
     value: '< 2 MB / Week',
-    caption: 'Ultra-lean data · Phone & laptop ready',
+    caption: 'Ultra-lean data',
     accentClass: 'text-[#061B3A]',
   },
 ];

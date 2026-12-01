@@ -135,9 +135,12 @@ const Header = ({
   const roleSubtitle = formatRoleSubtitle(currentUser);
 
   return (
-    <header data-testid="sota-global-header" className="bg-[#13519C] border-b border-white/10 sticky top-0 z-50 w-full font-sans">
-      <div className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-14">
+    <header
+      data-testid="sota-global-header"
+      className="bg-[#13519C] border-b border-white/10 sticky top-0 z-50 w-full font-sans pt-[env(safe-area-inset-top)]"
+    >
+      <div className="w-full px-3 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-13 sm:h-14">
           {/* Left: Clean Brand Wordmark */}
           <div className="flex items-center shrink-0">
             {!isStandalone && typeof onNavigateHome === 'function' ? (

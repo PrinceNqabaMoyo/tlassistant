@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Custom Fundile Logo Component
-const FundileLogo = ({ className = "h-8 w-8", wordmarkColor = 'white', viewBox = "0 0 2200 800", style = {} }) => (
+const FundileLogo = ({ className = "h-8 w-8", wordmarkColor = 'white', viewBox = "0 0 2260 800", style = {} }) => (
   <svg 
     xmlns="http://www.w3.org/2000/svg" 
     className={className}

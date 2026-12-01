@@ -25,7 +25,9 @@ import {
     PanelTopOpen,
     PanelTopClose,
     Compass,
-    FileSpreadsheet
+    FileSpreadsheet,
+    LogOut,
+    User
 } from 'lucide-react';
 import MathText from './shared/mathx/MathText';
 import DiagramRenderer from './shared/mathx/DiagramRenderer';
@@ -53,6 +55,8 @@ import studentStore from '../../services/studentStore';
 
 import CognitiveSidecarDrawer from './visual_aids/CognitiveSidecarDrawer';
 import { getAvailableVisualAids } from './visual_aids/visualAidRegistry';
+import AccountMenuPopover from '../ui/AccountMenuPopover';
+import { isStandaloneApp } from '../../hooks/useCoreState';
 const SuperAdminProgressResetModal = React.lazy(() => import('../admin/SuperAdminProgressResetModal'));
 const SimuLearnPlayer = React.lazy(() => import('../simulearn/SimuLearnPlayer'));
 const PostExamTriageModal = React.lazy(() => import('../exam/PostExamTriageModal'));
@@ -97,9 +101,16 @@ export default function UniversalWorkspace({
     onProgressionModeChange,
     forceShowMemo = false,
     studentFirstName = '',
+    currentUser = null,
+    onLogout = null,
+    onOpenProfileModal = null,
+    onOpenPersonaSwitcher = null,
+    onOpenArchetypeWorkbench = null,
     isGlobalChromePeekOpen = false,
     onToggleGlobalChromePeek = null,
 }) {
+    const [showWorkspaceAccountMenu, setShowWorkspaceAccountMenu] = useState(false);
+    const [showWorkspaceLogoutModal, setShowWorkspaceLogoutModal] = useState(false);
     const subjectTitle = typeof subject === 'string' ? subject : subject?.name || 'Subject';
     const normalizedSubId = String(subjectTitle).toLowerCase().replace(/\s+/g, '_');
 
@@ -600,7 +611,7 @@ export default function UniversalWorkspace({
         <div className={isEmbedded ? "w-full max-w-full overflow-x-clip h-full relative font-sans" : "min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 relative font-sans"}>
             
             {/* ── UNIFIED DISTRACTION-FREE WORKSPACE HEADER ── */}
-            <div className={`sticky top-0 z-30 backdrop-blur-xs rounded-xl border px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5 shadow-xs text-xs font-sans transition-colors ${
+            <div className={`sticky top-0 z-30 backdrop-blur-xs rounded-xl border px-3 sm:px-3.5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 flex flex-wrap items-center justify-between gap-2 shadow-xs text-xs font-sans transition-colors ${
                 isExamMode
                     ? 'bg-slate-900 border-slate-800 text-white'
                     : 'bg-white/95 border-slate-200/90 text-slate-900'
@@ -680,35 +691,33 @@ export default function UniversalWorkspace({
                     )}
                 </div>
 
-                {/* Center: Progression Mode Switcher (0. Diag, 1. Scaffold, 2. Practice, 3. Exam) */}
+                {/* Center: Progression Mode Switcher (0. Diag only when active/required, then 1. Guided, 2. Practice, 3. Exam) */}
                 <div className={`flex items-center gap-1 p-0.5 rounded-lg border text-[11px] font-bold shadow-2xs max-w-full overflow-x-auto ${
                     isExamMode
                         ? 'bg-slate-800 border-slate-700'
                         : 'bg-slate-100 border-slate-200'
                 } ${isGenerating ? 'opacity-70 pointer-events-none' : ''}`}>
-                    <button
-                        type="button"
-                        disabled={isGenerating}
-                        data-testid="btn-mode-diagnostic"
-                        onClick={() => handleModeSwitch('diagnostic')}
-                        className={`px-2 py-0.5 rounded-md transition cursor-pointer flex items-center gap-1 shrink-0 ${
-                            progressionMode === 'diagnostic'
-                                ? 'bg-[#13519C] text-white shadow-2xs'
-                                : isDiagnosticRequired
-                                ? 'bg-amber-100 text-amber-900'
-                                : isExamMode
-                                ? 'text-slate-300 hover:text-white'
-                                : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                        title="Diagnostic Mode"
-                    >
-                        <span>0. Diag</span>
-                        {isDiagnosticRequired ? (
-                            <span className="text-[8px] bg-[#FF9100] text-white px-1 rounded font-extrabold">Req</span>
-                        ) : (
-                            <span className={isExamMode ? 'text-emerald-400' : 'text-emerald-600'}>✓</span>
-                        )}
-                    </button>
+                    {(isDiagnosticRequired || progressionMode === 'diagnostic') && (
+                        <button
+                            type="button"
+                            disabled={isGenerating}
+                            data-testid="btn-mode-diagnostic"
+                            onClick={() => handleModeSwitch('diagnostic')}
+                            className={`px-2 py-0.5 rounded-md transition cursor-pointer flex items-center gap-1 shrink-0 ${
+                                progressionMode === 'diagnostic'
+                                    ? 'bg-[#13519C] text-white shadow-2xs'
+                                    : 'bg-amber-100 text-amber-900'
+                            }`}
+                            title="Entry Calibration (3-question baseline check)"
+                        >
+                            <span>0. Diag</span>
+                            {isDiagnosticRequired ? (
+                                <span className="text-[8px] bg-[#FF9100] text-white px-1 rounded font-extrabold">Req</span>
+                            ) : (
+                                <span className="text-emerald-300">✓</span>
+                            )}
+                        </button>
+                    )}
 
                     <button
                         type="button"
@@ -723,9 +732,9 @@ export default function UniversalWorkspace({
                                 ? 'text-slate-300 hover:text-white'
                                 : 'text-slate-600 hover:text-slate-900'
                         }`}
-                        title="1. Scaffold Mode: Step-by-step guidance"
+                        title="1. Guided Mode: Worked example & step-by-step hints available upfront"
                     >
-                        <span>1. Scaffold</span>
+                        <span>1. Guided</span>
                         {isDiagnosticRequired && <Lock className="w-2.5 h-2.5 text-slate-400" />}
                     </button>
 
@@ -794,9 +803,17 @@ export default function UniversalWorkspace({
                                         ? 'bg-[#FF9100] text-white shadow-2xs'
                                         : 'bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100'
                                 }`}
-                                title="Toggle 3-Tier Pre-calculated Hints"
+                                title={
+                                    progressionMode === 'practice' && attemptNo === 1 && !practiceRetryMode && !isChecked && !result
+                                        ? 'Practice Mode is unassisted on Attempt 1 (Hints unlock on guided retry)'
+                                        : 'Toggle 3-Tier Pre-calculated Hints'
+                                }
                             >
-                                <Lightbulb className="w-3 h-3 text-amber-600" />
+                                {progressionMode === 'practice' && attemptNo === 1 && !practiceRetryMode && !isChecked && !result ? (
+                                    <Lock className="w-3 h-3 text-amber-700" />
+                                ) : (
+                                    <Lightbulb className="w-3 h-3 text-amber-600" />
+                                )}
                                 <span>{showHints ? 'Hide Hints' : 'Hints'}</span>
                             </button>
                         )
@@ -880,6 +897,65 @@ export default function UniversalWorkspace({
                                 <PanelTopOpen className="w-3.5 h-3.5" />
                             )}
                         </button>
+                    )}
+
+                    {/* Persistent Compact Account & Sign-Out Controls When Global Chrome Is Collapsed */}
+                    {!isGlobalChromePeekOpen && (currentUser || onOpenProfileModal || onLogout) && (
+                        <div className="relative flex items-center gap-1 pl-1 border-l border-slate-200">
+                            {currentUser ? (
+                                <>
+                                    <button
+                                        type="button"
+                                        data-testid="btn-workspace-account"
+                                        onClick={() => setShowWorkspaceAccountMenu((v) => !v)}
+                                        className={`h-7 w-7 rounded-full flex items-center justify-center font-bold text-[11px] border transition cursor-pointer shrink-0 ${
+                                            isExamMode
+                                                ? 'bg-slate-800 border-slate-600 text-white hover:bg-slate-700'
+                                                : 'bg-[#13519C]/10 border-[#13519C]/25 text-[#13519C] hover:bg-[#13519C]/20'
+                                        }`}
+                                        title="Account & Profile Settings"
+                                    >
+                                        {(currentUser.name || currentUser.displayName || studentFirstName || 'L').charAt(0).toUpperCase()}
+                                    </button>
+                                    <AccountMenuPopover
+                                        isOpen={showWorkspaceAccountMenu}
+                                        onClose={() => setShowWorkspaceAccountMenu(false)}
+                                        currentUser={currentUser}
+                                        isStandalone={isStandaloneApp()}
+                                        onOpenProfile={onOpenProfileModal}
+                                        onOpenArchetypeWorkbench={onOpenArchetypeWorkbench}
+                                        onOpenPersonaSwitcher={onOpenPersonaSwitcher}
+                                        onRequestLogout={() => setShowWorkspaceLogoutModal(true)}
+                                    />
+                                </>
+                            ) : onOpenProfileModal ? (
+                                <button
+                                    type="button"
+                                    data-testid="btn-workspace-account"
+                                    onClick={onOpenProfileModal}
+                                    className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+                                    title="Profile & Settings"
+                                >
+                                    <User className="w-3.5 h-3.5" />
+                                </button>
+                            ) : null}
+
+                            {onLogout && (
+                                <button
+                                    type="button"
+                                    data-testid="btn-workspace-logout"
+                                    onClick={() => setShowWorkspaceLogoutModal(true)}
+                                    className={`p-1.5 rounded-lg transition cursor-pointer shrink-0 ${
+                                        isExamMode
+                                            ? 'text-slate-300 hover:text-white hover:bg-slate-800'
+                                            : 'text-slate-500 hover:text-rose-600 hover:bg-rose-50'
+                                    }`}
+                                    title="Sign Out"
+                                >
+                                    <LogOut className="w-3.5 h-3.5" />
+                                </button>
+                            )}
+                        </div>
                     )}
                 </div>
             </div>
@@ -1000,13 +1076,13 @@ export default function UniversalWorkspace({
                 </div>
             )}
 
-            {/* Concept-DAG v2.0 Regression Climb-Back Trail & Prerequisite Brick Banner */}
+            {/* Concept-DAG v2.0 Active Regression Climb-Back Trail */}
             <RegressionClimbBanner
                 regressionStack={regressionStack}
                 climbUpNotice={climbUpNotice}
                 onDismissClimbUpNotice={onDismissClimbUpNotice}
                 onPopRegressionReturn={onPopRegressionReturn}
-                prerequisiteBanner={effectivePrerequisiteBanner}
+                prerequisiteBanner={(!isChecked && !result) ? effectivePrerequisiteBanner : null}
                 onStartMicroDrill={onStartMicroDrill}
                 onStartMathBridgeDrill={onStartMathBridgeDrill}
                 onLaunchSimuLearn={() => setShowSimuLearn(true)}
@@ -1118,6 +1194,18 @@ export default function UniversalWorkspace({
                                             <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-mono tabular-nums text-[11px] font-bold">
                                                 [{question?.marks || 6} Mark{(question?.marks || 6) === 1 ? '' : 's'}]
                                             </span>
+                                            {progressionMode === 'scaffold' && (
+                                                <button
+                                                    type="button"
+                                                    data-testid="btn-inline-worked-example"
+                                                    onClick={() => setShowSimuLearn(true)}
+                                                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-purple-200 bg-purple-50/90 hover:bg-purple-100 text-[11px] font-semibold text-purple-800 transition cursor-pointer"
+                                                    title="Watch step-by-step worked example before attempting this guided question"
+                                                >
+                                                    <Play className="w-3 h-3 fill-current" />
+                                                    <span>Watch Worked Example</span>
+                                                </button>
+                                            )}
                                             {progressionMode === 'scaffold' && availableAids.length > 0 && (
                                                 <button
                                                     type="button"
@@ -1127,10 +1215,10 @@ export default function UniversalWorkspace({
                                                         setIsSidecarOpen(true);
                                                     }}
                                                     className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100 text-[11px] font-semibold text-[#13519C] transition cursor-pointer"
-                                                    title="Open Interactive Reference Model & Live Simulation anytime in Scaffold Mode"
+                                                    title="Open Interactive Reference Lab anytime in Guided Mode"
                                                 >
                                                     <Compass className="w-3 h-3 text-[#13519C]" />
-                                                    <span>Explore Interactive Model</span>
+                                                    <span>{primaryAid?.buttonLabel || primaryAid?.shortTitle || 'Open Interactive Lab'}</span>
                                                 </button>
                                             )}
                                             <button
@@ -1348,6 +1436,8 @@ export default function UniversalWorkspace({
                                         isChecking={isChecking}
                                         showDynamicScaffold={showHints}
                                         onToggleScaffold={() => setShowHints((prev) => !prev)}
+                                        progressionMode={progressionMode}
+                                        practiceRetryMode={practiceRetryMode}
                                     />
                                 )}
                                 {(modality === 'rubric' || modality === 'semantic') && (
@@ -1484,6 +1574,18 @@ export default function UniversalWorkspace({
                                         setIsSidecarOpen(true);
                                     }}
                                 />
+
+                                {/* Urgent 2-Strike Foundation Booster (placed directly at the post-attempt decision zone) */}
+                                {(isChecked || Boolean(result)) && effectivePrerequisiteBanner && (
+                                    <RegressionClimbBanner
+                                        regressionStack={[]}
+                                        climbUpNotice={null}
+                                        prerequisiteBanner={effectivePrerequisiteBanner}
+                                        onStartMicroDrill={onStartMicroDrill}
+                                        onStartMathBridgeDrill={onStartMathBridgeDrill}
+                                        onLaunchSimuLearn={() => setShowSimuLearn(true)}
+                                    />
+                                )}
 
                                 {/* 🎯 Diagnostic Calibration Complete Milestone Card */}
                                 {diagnosticDebrief && (
@@ -1634,13 +1736,19 @@ export default function UniversalWorkspace({
                                                  }
                                                  onNext({ stage: nextStage, diagnosticStep: nextDiagStep });
                                             }}
-                                            className="ml-auto flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#FF9100] text-[#0B2545] hover:bg-amber-500 transition shadow-xs cursor-pointer active:scale-98"
+                                            className={
+                                                (isChecked || Boolean(result)) && effectivePrerequisiteBanner
+                                                    ? 'ml-auto flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition cursor-pointer'
+                                                    : 'ml-auto flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#FF9100] text-[#0B2545] hover:bg-amber-500 transition shadow-xs cursor-pointer active:scale-98'
+                                            }
                                         >
                                             <span>
                                                 {diagnosticDebrief
                                                     ? (diagnosticDebrief.targetMode === 'assessment' ? 'Launch Timed Exam ⏱️' : `Proceed to ${diagnosticDebrief.targetTitle}`)
                                                     : isDiagnosticRequired && diagnosticIndex < 3
                                                     ? `Next Diagnostic Item (${diagnosticIndex + 1} of 3)`
+                                                    : (isChecked || Boolean(result)) && effectivePrerequisiteBanner
+                                                    ? 'Skip booster for now'
                                                     : 'Next Question'}
                                             </span>
                                             <ArrowRight className="w-3.5 h-3.5" />
@@ -1663,7 +1771,7 @@ export default function UniversalWorkspace({
                 )}
             </React.Suspense>
 
-            {/* Interactive CAPS Topic & Exam Scope Modal */}
+            {/* Interactive Topic & Exam Scope Modal */}
             <TopicScopeModal
                 isOpen={showTopicModal}
                 onClose={() => setShowTopicModal(false)}
@@ -1674,6 +1782,10 @@ export default function UniversalWorkspace({
                     if (onSelectTopic) {
                         onSelectTopic(newTopic);
                     }
+                }}
+                onRecalibrateDiagnostic={() => {
+                    setShowTopicModal(false);
+                    handleModeSwitch('diagnostic');
                 }}
             />
 
@@ -1780,6 +1892,38 @@ export default function UniversalWorkspace({
                 progressionMode={progressionMode}
                 isSubmitted={isChecked || Boolean(result)}
             />
+
+            {/* Workspace-Level Sign Out Confirmation Modal */}
+            {showWorkspaceLogoutModal && (
+                <div className="fixed inset-0 bg-slate-950/50 flex items-center justify-center z-[110] px-4">
+                    <div className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-xl border border-slate-200 font-sans">
+                        <h3 className="text-lg font-bold text-slate-900 mb-1.5">Sign Out</h3>
+                        <p className="text-sm text-slate-600 mb-5">
+                            Sign out and clear local session data from this device?
+                        </p>
+                        <div className="flex justify-end gap-2.5">
+                            <button
+                                type="button"
+                                onClick={() => setShowWorkspaceLogoutModal(false)}
+                                className="px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 rounded-xl transition cursor-pointer"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                data-testid="btn-confirm-logout"
+                                onClick={() => {
+                                    setShowWorkspaceLogoutModal(false);
+                                    if (typeof onLogout === 'function') onLogout();
+                                }}
+                                className="px-4 py-2 text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 rounded-xl transition cursor-pointer"
+                            >
+                                Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
         </div>
     );

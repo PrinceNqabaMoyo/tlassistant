@@ -1348,6 +1348,9 @@ export default function App() {
     },
     onLogout: handleAppLogout,
     onNavigateHome: handleNavigateHome,
+    onNavigateToSubscription: handleNavigateToSubscriptionPage,
+    onStartTrial: handleNavigateToSubscriptionPage,
+    onOpenArchetypeWorkbench: handleOpenArchetypeWorkbench,
     onMarkNotificationRead: async (notificationId) => {
       if (!dbService || !effectiveCurrentUser?.uid || !notificationId) {
         return;
@@ -1453,7 +1456,7 @@ export default function App() {
       return (
         <div className="h-[100dvh] md:min-h-screen flex flex-col bg-slate-50 overflow-hidden md:overflow-visible">
           {(!isWorkspaceFocusMode || isGlobalChromePeekOpen) && (
-            <div data-testid="global-header-wrapper" className="hidden md:block">
+            <div data-testid="global-header-wrapper" className="block w-full shrink-0">
               <Header
                 currentUser={effectiveCurrentUser}
                 onLogout={handleAppLogout}
@@ -1546,6 +1549,7 @@ export default function App() {
       <AuthScreen 
         auth={auth} 
         db={db} 
+        authService={authHook.authService}
         initialMode={authMode} 
         onNavigateHome={handleNavigateHome} 
         onToggleMode={() => navigateToRoutePage(authMode === 'signin' ? 'signup' : 'signin')} 
@@ -1590,7 +1594,7 @@ export default function App() {
       <div className="h-[100dvh] md:min-h-screen flex flex-col bg-slate-50 overflow-hidden md:overflow-visible">
         {parentReturnRibbon}
         {(!isWorkspaceFocusMode || isGlobalChromePeekOpen) && (
-          <div data-testid="global-header-wrapper" className="hidden md:block">
+          <div data-testid="global-header-wrapper" className="block w-full shrink-0">
             <Header
               currentUser={effectiveCurrentUser}
               onLogout={handleAppLogout}
@@ -1625,6 +1629,7 @@ export default function App() {
             onQuestionFocusChange={handleQuestionFocusChange}
             isGlobalChromePeekOpen={isGlobalChromePeekOpen}
             onToggleGlobalChromePeek={handleToggleGlobalChromePeek}
+            onOpenArchetypeWorkbench={handleOpenArchetypeWorkbench}
           />
         </div>
         <PersonaSwitcherModal

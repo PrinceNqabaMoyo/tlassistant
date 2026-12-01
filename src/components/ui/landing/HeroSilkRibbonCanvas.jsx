@@ -1,271 +1,458 @@
 import React, { useEffect, useRef } from 'react';
 
-const VERTEX_SHADER_SOURCE = `
-  attribute vec2 a_pos;
-  varying vec2 v_uv;
-  void main() {
-    v_uv = a_pos * 0.5 + 0.5;
-    gl_Position = vec4(a_pos, 0.0, 1.0);
-  }
-`;
-
-const FRAGMENT_SHADER_SOURCE = `
-  precision highp float;
-  varying vec2 v_uv;
-  uniform vec2 u_res;
-  uniform float u_time;
-
-  // Analytic 3D-lit sculptural silk fold evaluator (Stripe-inspired rich pleats & satin highlights)
-  vec4 evalSilkFold(vec2 p, float centerShift, float width, float freq, float phase, vec3 deepCol, vec3 midCol, vec3 specCol, float opacityScale) {
-    float d = (p.x - centerShift) / width;
-    float env = smoothstep(1.22, 0.18, abs(d));
-    if (env < 0.002) return vec4(0.0);
-
-    float theta = d * freq + p.y * 4.6 - phase;
-    float wave1 = sin(theta) + 0.32 * sin(2.0 * theta + 0.7);
-    float wave2 = 0.38 * cos(d * (freq * 1.9) - p.y * 6.2 + phase * 1.25);
-    float h = wave1 + wave2;
-
-    float slope = (cos(theta) + 0.64 * cos(2.0 * theta + 0.7)) * freq
-                - 0.38 * sin(d * (freq * 1.9) - p.y * 6.2 + phase * 1.25) * (freq * 1.9);
-
-    vec3 normal = normalize(vec3(-slope * 0.16, 0.24, 1.0));
-    vec3 lightDir = normalize(vec3(-0.48, 0.55, 0.68));
-    vec3 viewDir = vec3(0.0, 0.0, 1.0);
-    vec3 halfVec = normalize(lightDir + viewDir);
-
-    float ndotv = clamp(dot(normal, viewDir), 0.0, 1.0);
-    float fresnel = pow(1.0 - ndotv, 1.35);
-    float diff = clamp(dot(normal, lightDir), 0.0, 1.0);
-    float spec = pow(clamp(dot(normal, halfVec), 0.0, 1.0), 22.0);
-    float trough = smoothstep(0.45, -0.95, h);
-    float crest = smoothstep(0.35, 1.25, h);
-
-    vec3 col = mix(midCol, deepCol, trough * 0.82);
-    col = mix(col, midCol * 1.12, diff * 0.45);
-    col = mix(col, specCol, clamp(spec * 0.88 + crest * 0.34 + fresnel * 0.24, 0.0, 1.0));
-
-    float alpha = pow(env, 1.25) * (0.58 + 0.42 * fresnel + 0.22 * spec) * opacityScale;
-    return vec4(col, clamp(alpha, 0.0, 0.98));
-  }
-
-  vec4 over(vec4 dst, vec4 src) {
-    float outA = src.a + dst.a * (1.0 - src.a);
-    if (outA < 0.0001) return vec4(0.0);
-    vec3 outRGB = (src.rgb * src.a + dst.rgb * dst.a * (1.0 - src.a)) / outA;
-    return vec4(outRGB, outA);
-  }
-
-  void main() {
-    vec2 p = vec2(v_uv.x, 1.0 - v_uv.y);
-    float isMobile = step(u_res.x, 760.0);
-    float t = u_time;
-
-    float desktopSpine = 0.66 + 0.34 * pow(p.y, 0.72) + 0.042 * sin(p.y * 4.4 - t * 0.52);
-    float mobileSpine  = 0.50 + 0.64 * pow(p.y, 0.52) + 0.038 * sin(p.y * 4.5 - t * 0.52);
-    float baseSpine = mix(desktopSpine, mobileSpine, isMobile);
-    float spread = mix(0.24, 0.27, isMobile) * (1.14 - 0.34 * p.y);
-
-    vec4 acc = vec4(0.0);
-
-    // Soft sky halo right along the silk boundary
-    float haloDist = (p.x - (baseSpine - spread * 0.12)) / (spread * 1.38);
-    float halo = exp(-haloDist * haloDist * 2.4) * 0.20 * smoothstep(1.0, 0.74, p.y);
-    acc = vec4(vec3(0.16, 0.58, 1.0), halo);
-
-    // Layer 1: Deep cobalt-sapphire primary silk drape
-    acc = over(acc, evalSilkFold(
-      p, baseSpine - spread * 0.08, spread * 1.05, 5.2, t * 0.45,
-      vec3(0.01, 0.15, 0.58), vec3(0.05, 0.44, 1.0), vec3(0.62, 0.90, 1.0), 0.96
-    ));
-
-    // Layer 2: Electric royal-azure sculpted silk sheet
-    acc = over(acc, evalSilkFold(
-      p, baseSpine + spread * 0.18 + 0.026 * cos(p.y * 5.0 + t * 0.58), spread * 0.86, 6.6, -t * 0.50 + 1.2,
-      vec3(0.008, 0.11, 0.48), vec3(0.04, 0.38, 0.98), vec3(0.82, 0.95, 1.0), 0.96
-    ));
-
-    // Layer 3: Pure luminous tangerine-gold silk ribbon nestled cleanly between sapphire folds
-    float amberMask = smoothstep(0.11, 0.25, p.y) * smoothstep(0.86, 0.54, p.y);
-    float amberCenter = baseSpine - spread * 0.10 + 0.045 * sin(p.y * 5.2 - t * 0.46 + 0.9);
-    acc = over(acc, evalSilkFold(
-      p, amberCenter, spread * 0.28, 4.4, t * 0.58 + 1.9,
-      vec3(0.95, 0.42, 0.0), vec3(1.0, 0.62, 0.04), vec3(1.0, 0.91, 0.62), 1.18 * amberMask
-    ));
-
-    // Layer 4: Foreground translucent cerulean & specular white fold shifted right of the amber ribbon
-    acc = over(acc, evalSilkFold(
-      p, baseSpine + spread * 0.38 - 0.025 * sin(p.y * 5.8 + t * 0.42), spread * 0.52, 7.0, t * 0.55 + 3.8,
-      vec3(0.02, 0.24, 0.76), vec3(0.10, 0.56, 1.0), vec3(0.96, 0.99, 1.0), 0.90
-    ));
-
-    // Crisp pure-white left reading column protection on both Desktop & Mobile
-    float desktopGuard = smoothstep(0.38, 0.52, p.x + 0.16 * (1.0 - p.y));
-    float mobileTopMask = 1.0 - smoothstep(0.16, 0.34, p.y);
-    float mobileGuard = mix(
-      smoothstep(0.68, 0.86, p.x),
-      smoothstep(0.22, 0.46, p.x),
-      mobileTopMask
-    );
-    float textGuard = mix(desktopGuard, mobileGuard, isMobile);
-    acc.a *= textGuard * smoothstep(1.0, 0.78, p.y);
-
-    gl_FragColor = acc;
-  }
-`;
-
-function compileShader(gl, type, source) {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    gl.deleteShader(shader);
-    return null;
-  }
-  return shader;
+function quadBez(p0, p1, p2, t) {
+  const mt = 1 - t;
+  return {
+    x: mt * mt * p0.x + 2 * mt * t * p1.x + t * t * p2.x,
+    y: mt * mt * p0.y + 2 * mt * t * p1.y + t * t * p2.y,
+  };
 }
 
+function quadTangent(p0, p1, p2, t) {
+  return {
+    x: 2 * (1 - t) * (p1.x - p0.x) + 2 * t * (p2.x - p1.x),
+    y: 2 * (1 - t) * (p1.y - p0.y) + 2 * t * (p2.y - p1.y),
+  };
+}
+
+function buildDeterministicStrands() {
+  let seed = 7319;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+
+  const strands = [];
+  const total = 420;
+  for (let i = 0; i < total; i += 1) {
+    const u = i / (total - 1);
+    const spread = (u - 0.5) * 2;
+    const depth = rand();
+    const lockWave = Math.sin(spread * Math.PI * 4.5 + (depth - 0.5) * 0.6);
+
+    const lockA = Math.exp(-(((spread + 0.22) / 0.16) ** 2));
+    const lockB = Math.exp(-(((spread - 0.24) / 0.11) ** 2));
+    const goldWeight = Math.max(lockA, lockB * 0.85);
+    const isGoldLock = depth > 0.24 && goldWeight + (rand() - 0.5) * 0.38 > 0.56;
+
+    let color;
+    if (depth < 0.2) {
+      color = rand() > 0.5 ? '#051636' : '#092456';
+    } else if (isGoldLock) {
+      const r = rand() + lockWave * 0.12;
+      color = r < 0.24 ? '#D96500' : r < 0.62 ? '#FF8A00' : r < 0.88 ? '#FFA726' : '#FFE58F';
+    } else {
+      const r = rand() + lockWave * 0.15;
+      color =
+        r < 0.25
+          ? '#0B357A'
+          : r < 0.58
+          ? '#13519C'
+          : r < 0.84
+          ? '#1D6BF3'
+          : r < 0.95
+          ? '#4BA3FF'
+          : '#B8E1FF';
+    }
+
+    strands.push({
+      spread,
+      depth,
+      color,
+      lenScale: 0.9 + rand() * 0.14,
+      widthPx: 1.45 + depth * 1.85,
+      lockOffset: lockWave * 0.055 + (rand() - 0.5) * 0.035,
+      curlBias: Math.sin(spread * Math.PI * 2.6 + rand() * 0.7),
+      phase: rand() * Math.PI * 2,
+      alpha: 0.92 + depth * 0.08,
+    });
+  }
+
+  strands.sort((a, b) => a.depth - b.depth);
+  return strands;
+}
+
+const STRANDS = buildDeterministicStrands();
+
+/**
+ * Full-Scale Board-Free Graduation Tassel Sculpture
+ * - Braided 3-ply blue & gold suspension cord enters from top-centre edge (mortarboard out of view).
+ * - Sweeps diagonally down-right through a Turk's-head collar knot, silk crown dome, and 3D gold signet band.
+ * - Background radial aura fades naturally into #FFFFFF while all 420 silk thread ends remain 100% crisp and undiluted.
+ */
 export default function HeroSilkRibbonCanvas() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return undefined;
 
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const gl = canvas.getContext('webgl', {
-      alpha: true,
-      antialias: true,
-      premultipliedAlpha: false,
-    });
+    let visible = true;
+    let disposed = false;
+    let rafId = 0;
 
-    if (gl) {
-      const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER_SOURCE);
-      const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER_SOURCE);
-      const prog = gl.createProgram();
+    const drawMacroTwistedCord = (p0, p1, p2, radius) => {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y + 10);
+      ctx.quadraticCurveTo(p1.x, p1.y + 12, p2.x, p2.y + 10);
+      ctx.lineWidth = radius * 2.2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(11, 46, 90, 0.12)';
+      ctx.filter = 'blur(8px)';
+      ctx.stroke();
+      ctx.restore();
 
-      if (vs && fs && prog) {
-        gl.attachShader(prog, vs);
-        gl.attachShader(prog, fs);
-        gl.linkProgram(prog);
-      }
+      const steps = 88;
+      for (let i = 0; i < steps; i += 1) {
+        const t = i / steps;
+        const p = quadBez(p0, p1, p2, t);
+        const tan = quadTangent(p0, p1, p2, t);
+        const tl = Math.hypot(tan.x, tan.y) || 1;
+        const nx = -tan.y / tl;
+        const ny = tan.x / tl;
 
-      if (prog && gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-        const buf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-        gl.bufferData(
-          gl.ARRAY_BUFFER,
-          new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-          gl.STATIC_DRAW
-        );
+        const angle = t * Math.PI * 13;
+        const offA = Math.sin(angle) * (radius * 0.46);
+        const offB = Math.sin(angle + 2.094) * (radius * 0.46);
+        const offC = Math.sin(angle + 4.188) * (radius * 0.46);
 
-        const aPos = gl.getAttribLocation(prog, 'a_pos');
-        const uRes = gl.getUniformLocation(prog, 'u_res');
-        const uTime = gl.getUniformLocation(prog, 'u_time');
+        const plies = [
+          { off: offA, z: Math.cos(angle), base: '#13519C', hi: '#4BA3FF', dark: '#082454' },
+          { off: offB, z: Math.cos(angle + 2.094), base: '#FF8F00', hi: '#FFE082', dark: '#B45309' },
+          { off: offC, z: Math.cos(angle + 4.188), base: '#155EEF', hi: '#7CC4FA', dark: '#0A2E6E' },
+        ].sort((a, b) => a.z - b.z);
 
-        let visible = true;
-        let disposed = false;
-        let rafId = 0;
-
-        const resize = () => {
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const w = Math.max(1, Math.floor((canvas.clientWidth || 1200) * dpr));
-          const h = Math.max(1, Math.floor((canvas.clientHeight || 700) * dpr));
-          if (canvas.width !== w || canvas.height !== h) {
-            canvas.width = w;
-            canvas.height = h;
-            gl.viewport(0, 0, w, h);
-          }
-        };
-
-        const draw = (now) => {
-          if (disposed) return;
-          resize();
-          gl.clearColor(0, 0, 0, 0);
-          gl.clear(gl.COLOR_BUFFER_BIT);
-          gl.useProgram(prog);
-          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-          gl.enableVertexAttribArray(aPos);
-          gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-          gl.uniform2f(uRes, canvas.clientWidth || 1200, canvas.clientHeight || 700);
-          gl.uniform1f(uTime, prefersReducedMotion ? 1.35 : now * 0.001);
-          gl.drawArrays(gl.TRIANGLES, 0, 6);
-          if (!prefersReducedMotion && visible) {
-            rafId = requestAnimationFrame(draw);
-          }
-        };
-
-        const handleResize = () => draw(performance.now());
-        window.addEventListener('resize', handleResize, { passive: true });
-
-        let io = null;
-        if ('IntersectionObserver' in window) {
-          io = new IntersectionObserver((entries) => {
-            visible = entries[0] ? entries[0].isIntersecting : true;
-            if (visible && !prefersReducedMotion && !disposed) {
-              cancelAnimationFrame(rafId);
-              rafId = requestAnimationFrame(draw);
-            }
-          });
-          io.observe(canvas);
+        for (let k = 0; k < 3; k += 1) {
+          const ply = plies[k];
+          const cx = p.x + nx * ply.off;
+          const cy = p.y + ny * ply.off;
+          const rPly = radius * 0.66;
+          const g = ctx.createRadialGradient(
+            cx - rPly * 0.3,
+            cy - rPly * 0.3,
+            rPly * 0.1,
+            cx,
+            cy,
+            rPly
+          );
+          g.addColorStop(0, ply.hi);
+          g.addColorStop(0.55, ply.base);
+          g.addColorStop(1, ply.dark);
+          ctx.beginPath();
+          ctx.arc(cx, cy, rPly, 0, Math.PI * 2);
+          ctx.fillStyle = g;
+          ctx.fill();
         }
-
-        draw(1350);
-
-        return () => {
-          disposed = true;
-          cancelAnimationFrame(rafId);
-          window.removeEventListener('resize', handleResize);
-          if (io) io.disconnect();
-          if (buf) gl.deleteBuffer(buf);
-          if (vs) gl.deleteShader(vs);
-          if (fs) gl.deleteShader(fs);
-          gl.deleteProgram(prog);
-        };
       }
-    }
-
-    // High-DPI 2D multi-fold fallback when WebGL is unavailable
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return undefined;
-
-    const draw2DFallback = () => {
-      const w = (canvas.width = canvas.clientWidth || 1200);
-      const h = (canvas.height = canvas.clientHeight || 700);
-      ctx.clearRect(0, 0, w, h);
-
-      const gBlue = ctx.createLinearGradient(w * 0.45, 0, w, h * 0.85);
-      gBlue.addColorStop(0, 'rgba(10, 102, 255, 0.84)');
-      gBlue.addColorStop(0.5, 'rgba(21, 94, 239, 0.68)');
-      gBlue.addColorStop(1, 'rgba(56, 189, 248, 0)');
-      ctx.fillStyle = gBlue;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.38, 0);
-      ctx.bezierCurveTo(w * 0.64, h * 0.25, w * 0.76, h * 0.5, w, h * 0.82);
-      ctx.lineTo(w, 0);
-      ctx.closePath();
-      ctx.fill();
-
-      const gAmber = ctx.createLinearGradient(w * 0.58, h * 0.14, w * 0.96, h * 0.56);
-      gAmber.addColorStop(0, 'rgba(255, 138, 0, 0.85)');
-      gAmber.addColorStop(1, 'rgba(255, 193, 7, 0)');
-      ctx.fillStyle = gAmber;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.56, h * 0.14);
-      ctx.bezierCurveTo(w * 0.72, h * 0.26, w * 0.84, h * 0.36, w, h * 0.52);
-      ctx.lineTo(w, h * 0.36);
-      ctx.closePath();
-      ctx.fill();
     };
 
-    draw2DFallback();
-    window.addEventListener('resize', draw2DFallback, { passive: true });
-    return () => window.removeEventListener('resize', draw2DFallback);
+    const render = (now) => {
+      if (disposed) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth || 1200;
+      const h = canvas.clientHeight || 680;
+      const pw = Math.max(1, Math.floor(w * dpr));
+      const ph = Math.max(1, Math.floor(h * dpr));
+      if (canvas.width !== pw || canvas.height !== ph) {
+        canvas.width = pw;
+        canvas.height = ph;
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const isMobile = w < 760;
+      const t = prefersReducedMotion ? 1.1 : now * 0.001;
+      const breeze = Math.sin(t * 0.95) * (isMobile ? 0.028 : 0.036) + Math.sin(t * 0.47) * 0.014;
+
+      // Ambient sapphire & amber background aura — merges seamlessly into #FFFFFF before bottom edge
+      const auraX = isMobile ? w * 0.82 : w * 0.76;
+      const auraY = isMobile ? h * 0.34 : h * 0.38;
+      const auraR = isMobile ? Math.min(w * 0.68, h * 0.54) : Math.min(w * 0.42, h * 0.54);
+      const aura = ctx.createRadialGradient(auraX, auraY, 18, auraX, auraY, auraR);
+      aura.addColorStop(0, 'rgba(21, 94, 239, 0.15)');
+      aura.addColorStop(0.46, 'rgba(255, 145, 0, 0.08)');
+      aura.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, w, h);
+
+      // 1. Top-Centre Suspension Cord -> Sweeping Down-Right into Clasp
+      const cordStart = isMobile ? { x: w * 0.43, y: -20 } : { x: w * 0.5, y: -28 };
+      const claspPos = isMobile
+        ? { x: w * 0.735 + Math.sin(t * 0.95) * 4, y: h * 0.215 }
+        : { x: w * 0.615 + Math.sin(t * 0.95) * 7, y: h * 0.175 };
+      const cordCtrl = isMobile
+        ? { x: w * 0.455, y: h * 0.13 }
+        : { x: w * 0.538, y: h * 0.112 };
+
+      const cordRadius = isMobile ? 6.6 : 10.2;
+      drawMacroTwistedCord(cordStart, cordCtrl, claspPos, cordRadius);
+
+      const endTan = quadTangent(cordStart, cordCtrl, claspPos, 1.0);
+      const rawAngle = Math.atan2(endTan.x, endTan.y);
+      const flowAngleFromDown = Math.min(rawAngle * 0.66, isMobile ? 0.62 : 0.68) + breeze;
+      const dirX = Math.sin(flowAngleFromDown);
+      const dirY = Math.cos(flowAngleFromDown);
+      const perpX = dirY;
+      const perpY = -dirX;
+
+      const neckW = isMobile ? 46 : 78;
+      const ferruleH = isMobile ? 30 : 46;
+      const skirtLen = isMobile
+        ? Math.min(Math.max(h * 0.48, 195), 305)
+        : Math.min(Math.max(h * 0.58, 250), 395);
+      const fanWidth = isMobile ? 175 : 350;
+
+      const mouthCenter = {
+        x: claspPos.x + dirX * (ferruleH + 4),
+        y: claspPos.y + dirY * (ferruleH + 4),
+      };
+
+      // 2. Soft Ambient Shadow Behind Silk Cascade
+      ctx.save();
+      const shEnd = {
+        x: mouthCenter.x + dirX * (skirtLen * 0.64) + skirtLen * 0.08,
+        y: mouthCenter.y + dirY * (skirtLen * 0.74) + skirtLen * 0.24,
+      };
+      const shGrad = ctx.createLinearGradient(mouthCenter.x, mouthCenter.y, shEnd.x, shEnd.y);
+      shGrad.addColorStop(0, 'rgba(11, 46, 90, 0.15)');
+      shGrad.addColorStop(0.65, 'rgba(21, 94, 239, 0.07)');
+      shGrad.addColorStop(1, 'rgba(21, 94, 239, 0)');
+      ctx.fillStyle = shGrad;
+      ctx.beginPath();
+      ctx.moveTo(
+        mouthCenter.x - perpX * (neckW * 0.45),
+        mouthCenter.y - perpY * (neckW * 0.45)
+      );
+      ctx.quadraticCurveTo(
+        mouthCenter.x + dirX * (skirtLen * 0.36) - perpX * (fanWidth * 0.34),
+        mouthCenter.y + dirY * (skirtLen * 0.48) + skirtLen * 0.1 - perpY * (fanWidth * 0.34),
+        shEnd.x - perpX * (fanWidth * 0.44),
+        shEnd.y - perpY * (fanWidth * 0.44)
+      );
+      ctx.lineTo(shEnd.x + perpX * (fanWidth * 0.46), shEnd.y + perpY * (fanWidth * 0.46));
+      ctx.quadraticCurveTo(
+        mouthCenter.x + dirX * (skirtLen * 0.4) + perpX * (fanWidth * 0.4),
+        mouthCenter.y + dirY * (skirtLen * 0.44) + skirtLen * 0.08 + perpY * (fanWidth * 0.4),
+        mouthCenter.x + perpX * (neckW * 0.45),
+        mouthCenter.y + perpY * (neckW * 0.45)
+      );
+      ctx.closePath();
+      ctx.filter = 'blur(16px)';
+      ctx.fill();
+      ctx.restore();
+
+      // Deep Sapphire Inner Core Under Clasp Mouth
+      ctx.save();
+      const coreEnd = {
+        x: mouthCenter.x + dirX * (skirtLen * 0.5) + skirtLen * 0.03,
+        y: mouthCenter.y + dirY * (skirtLen * 0.56) + skirtLen * 0.12,
+      };
+      const coreGrad = ctx.createLinearGradient(mouthCenter.x, mouthCenter.y, coreEnd.x, coreEnd.y);
+      coreGrad.addColorStop(0, '#051638');
+      coreGrad.addColorStop(0.48, '#0D3B86');
+      coreGrad.addColorStop(1, 'rgba(19, 81, 156, 0)');
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath();
+      ctx.moveTo(
+        mouthCenter.x - perpX * (neckW * 0.43),
+        mouthCenter.y - perpY * (neckW * 0.43)
+      );
+      ctx.quadraticCurveTo(
+        coreEnd.x - perpX * (fanWidth * 0.24),
+        coreEnd.y - perpY * (fanWidth * 0.24),
+        coreEnd.x,
+        coreEnd.y
+      );
+      ctx.quadraticCurveTo(
+        coreEnd.x + perpX * (fanWidth * 0.28),
+        coreEnd.y + perpY * (fanWidth * 0.28),
+        mouthCenter.x + perpX * (neckW * 0.43),
+        mouthCenter.y + perpY * (neckW * 0.43)
+      );
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Render all 420 gravity-draped S-curve silk strands with crisp, undiluted ends
+      for (let i = 0; i < STRANDS.length; i += 1) {
+        const st = STRANDS[i];
+        const sNorm = st.spread + st.lockOffset;
+
+        const x0 = mouthCenter.x + perpX * (st.spread * neckW * 0.41);
+        const y0 = mouthCenter.y + perpY * (st.spread * neckW * 0.41);
+        const len = skirtLen * st.lenScale * (1 - st.spread * st.spread * 0.05);
+
+        const wave = prefersReducedMotion
+          ? st.curlBias * (isMobile ? 6 : 12)
+          : Math.sin(t * 1.55 - st.spread * 1.6 + st.phase * 0.35) * (isMobile ? 9 : 18) +
+            st.curlBias * (isMobile ? 5 : 10);
+
+        const cp1x = x0 + dirX * (len * 0.27) + perpX * (sNorm * fanWidth * 0.06);
+        const cp1y = y0 + dirY * (len * 0.27) + perpY * (sNorm * fanWidth * 0.06);
+
+        const cp2x =
+          x0 + dirX * (len * 0.5) + perpX * (sNorm * fanWidth * 0.26 - wave * 0.35) - len * 0.02;
+        const cp2y =
+          y0 + dirY * (len * 0.54) + perpY * (sNorm * fanWidth * 0.26 - wave * 0.35) + len * 0.19;
+
+        const xEnd =
+          x0 + dirX * (len * 0.76) + perpX * (sNorm * fanWidth * 0.47 + wave) + len * 0.11;
+        const yEnd =
+          y0 + dirY * (len * 0.78) + perpY * (sNorm * fanWidth * 0.47 + wave) + len * 0.3;
+
+        ctx.save();
+        ctx.globalAlpha = st.alpha;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, xEnd, yEnd);
+        ctx.lineWidth = st.widthPx * (isMobile ? 0.78 : 1.05);
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = st.color;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Macro Turk's-Head Collar Knot, Silk Crown Dome & 3D Gold Signet Band
+      ctx.save();
+      ctx.translate(claspPos.x, claspPos.y);
+      ctx.rotate(-flowAngleFromDown);
+
+      const crownR = neckW * 0.49;
+      const knotR = cordRadius * 1.38;
+      const knotGrad = ctx.createRadialGradient(
+        -knotR * 0.3,
+        -crownR - knotR * 0.25,
+        2,
+        0,
+        -crownR,
+        knotR * 1.2
+      );
+      knotGrad.addColorStop(0, '#FFE082');
+      knotGrad.addColorStop(0.55, '#FF9100');
+      knotGrad.addColorStop(1, '#9A3412');
+      ctx.beginPath();
+      ctx.ellipse(0, -crownR + 2, knotR * 1.12, knotR * 0.72, 0, 0, Math.PI * 2);
+      ctx.fillStyle = knotGrad;
+      ctx.fill();
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(6, 27, 58, 0.28)';
+      ctx.shadowBlur = isMobile ? 16 : 24;
+      ctx.shadowOffsetY = 8;
+
+      ctx.beginPath();
+      ctx.arc(0, 2, crownR, Math.PI, 0, false);
+      ctx.lineTo(crownR * 0.96, 10);
+      ctx.lineTo(-crownR * 0.96, 10);
+      ctx.closePath();
+      const crownGrad = ctx.createRadialGradient(
+        -crownR * 0.32,
+        -crownR * 0.35,
+        3,
+        0,
+        0,
+        crownR * 1.15
+      );
+      crownGrad.addColorStop(0, '#4BA3FF');
+      crownGrad.addColorStop(0.45, '#155EEF');
+      crownGrad.addColorStop(0.82, '#0D3B82');
+      crownGrad.addColorStop(1, '#051638');
+      ctx.fillStyle = crownGrad;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.strokeStyle = 'rgba(184, 225, 255, 0.32)';
+      ctx.lineWidth = isMobile ? 1.2 : 1.8;
+      for (let a = -3; a <= 3; a += 1) {
+        ctx.beginPath();
+        ctx.moveTo(
+          a * (crownR * 0.22),
+          -crownR * Math.sqrt(Math.max(0, 1 - (a * 0.22) ** 2)) + 2
+        );
+        ctx.quadraticCurveTo(a * (crownR * 0.28), -crownR * 0.35, a * (crownR * 0.25), 7);
+        ctx.stroke();
+      }
+
+      const halfBand = neckW * 0.54;
+      const bandTop = 5;
+      const bandBot = bandTop + ferruleH;
+      const ellipseRy = isMobile ? 5.5 : 8.5;
+
+      ctx.beginPath();
+      ctx.moveTo(-halfBand, bandTop);
+      ctx.ellipse(0, bandTop, halfBand, ellipseRy, 0, Math.PI, 0, true);
+      ctx.lineTo(halfBand, bandBot);
+      ctx.ellipse(0, bandBot, halfBand, ellipseRy, 0, 0, Math.PI, false);
+      ctx.closePath();
+
+      const goldGrad = ctx.createLinearGradient(-halfBand, 0, halfBand, 0);
+      goldGrad.addColorStop(0.0, '#7C2D12');
+      goldGrad.addColorStop(0.16, '#D97706');
+      goldGrad.addColorStop(0.36, '#FFB300');
+      goldGrad.addColorStop(0.5, '#FFF5B8');
+      goldGrad.addColorStop(0.66, '#FF9100');
+      goldGrad.addColorStop(0.86, '#C25E00');
+      goldGrad.addColorStop(1.0, '#6B240C');
+      ctx.fillStyle = goldGrad;
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(120, 40, 12, 0.46)';
+      ctx.lineWidth = isMobile ? 1.3 : 2.0;
+      ctx.beginPath();
+      ctx.ellipse(0, bandTop + ferruleH * 0.22, halfBand * 0.99, ellipseRy * 0.92, 0, 0, Math.PI, false);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(0, bandTop + ferruleH * 0.78, halfBand * 0.99, ellipseRy * 0.92, 0, 0, Math.PI, false);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 249, 204, 0.78)';
+      ctx.lineWidth = isMobile ? 1.2 : 1.8;
+      ctx.beginPath();
+      ctx.ellipse(0, bandTop + 1, halfBand * 0.96, ellipseRy * 0.85, 0, 0.12 * Math.PI, 0.88 * Math.PI, false);
+      ctx.stroke();
+
+      ctx.restore();
+      ctx.restore();
+
+      if (!prefersReducedMotion && visible && !disposed) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    const handleResize = () => render(performance.now());
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    let io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver((entries) => {
+        visible = entries[0] ? entries[0].isIntersecting : true;
+        if (visible && !prefersReducedMotion && !disposed) {
+          cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(render);
+        }
+      });
+      io.observe(canvas);
+    }
+
+    render(800);
+
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', handleResize);
+      if (io) io.disconnect();
+    };
   }, []);
 
   return (
@@ -274,10 +461,6 @@ export default function HeroSilkRibbonCanvas() {
         ref={canvasRef}
         data-testid="hero-silk-ribbon-canvas"
         className="absolute inset-0 w-full h-full block"
-      />
-      <div
-        className="absolute inset-x-0 bottom-0 h-20"
-        style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0) 0%, #FFFFFF 100%)' }}
       />
     </div>
   );

@@ -14,7 +14,9 @@ import {
   Link2, 
   AlertCircle,
   RotateCcw,
-  Sparkles
+  Sparkles,
+  Building2,
+  Home
 } from 'lucide-react';
 import studentStore from '../../services/studentStore';
 
@@ -66,6 +68,8 @@ export default function UserProfileModal({
   // Teacher join code
   const [teacherCode, setTeacherCode] = useState('');
   const [teacherJoinMessage, setTeacherJoinMessage] = useState(null);
+  const [confirmSignOut, setConfirmSignOut] = useState(false);
+  const [resetSuccessBanner, setResetSuccessBanner] = useState(false);
 
   const videoRef = useRef(null);
   const streamRef = useRef(null);
@@ -106,6 +110,8 @@ export default function UserProfileModal({
       setShowAddParent(false);
       setTeacherCode('');
       setTeacherJoinMessage(null);
+      setConfirmSignOut(false);
+      setResetSuccessBanner(false);
     }
   }, [isOpen, currentUser]);
 
@@ -269,10 +275,28 @@ export default function UserProfileModal({
   if (!isOpen) return null;
 
   const currentPhoto = capturedPhoto || storeState.photoURL || currentUser?.photoURL;
-  const isSuperAdmin = Boolean(
-    currentUser?.isSuperAdmin || 
-    (currentUser?.email && (currentUser.email.includes('princ') || currentUser.email.includes('admin')))
-  );
+  const isSuperAdmin = Boolean(currentUser?.isSuperAdmin || currentUser?.isOwner);
+
+  const normalizedRole = String(currentUser?.role || 'student').toLowerCase();
+  const profileRoleTitle = normalizedRole === 'admin'
+    ? 'Platform Owner Profile & Settings'
+    : normalizedRole === 'teacher'
+    ? 'Educator Profile & Settings'
+    : normalizedRole === 'parent'
+    ? 'Guardian Profile & Settings'
+    : (normalizedRole === 'school' || normalizedRole === 'school_admin' || normalizedRole === 'principal')
+    ? 'School Admin Profile & Settings'
+    : 'Learner Profile & Settings';
+
+  const profileRoleSubtitle = normalizedRole === 'admin'
+    ? 'Manage owner credentials, perspective switcher, and oversight tools'
+    : normalizedRole === 'teacher'
+    ? 'Manage educator profile, school affiliation, and account security'
+    : normalizedRole === 'parent'
+    ? 'Manage guardian account details and household settings'
+    : (normalizedRole === 'school' || normalizedRole === 'school_admin' || normalizedRole === 'principal')
+    ? 'Manage institutional administrator profile and security'
+    : 'Manage your credentials, parent linkages, and school settings';
 
   const phaseLabel = Number(grade) >= 10 ? 'FET Phase (Gr 10–12)' : 'Senior Phase (Gr 7–9)';
   const parentLinks = storeState.parentLinks || [];
@@ -280,7 +304,7 @@ export default function UserProfileModal({
 
   return (
     <div 
-      className="fixed inset-0 z-[120] flex items-stretch justify-end bg-black/50 backdrop-blur-xs select-none animate-in fade-in duration-200 overflow-hidden"
+      className="fixed inset-0 z-[9999] flex items-stretch justify-end bg-black/50 backdrop-blur-xs select-none animate-in fade-in duration-200 overflow-hidden"
       onClick={onClose}
     >
       <div 
@@ -288,17 +312,17 @@ export default function UserProfileModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Ribbon */}
-        <div className="bg-[#13519C] text-white px-6 py-4 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center border border-white/20 p-2">
+        <div className="bg-[#13519C] text-white px-5 sm:px-6 pt-[max(1rem,env(safe-area-inset-top))] pb-4 flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center border border-white/20 p-2 shrink-0">
               <img src="/fundile-favicon.svg" alt="Fundile" className="w-full h-full object-contain" />
             </div>
-            <div>
-              <h3 className="text-lg font-bold text-white leading-tight" style={{ fontFamily: 'Afacad, sans-serif' }}>
-                Learner Profile &amp; Settings
+            <div className="min-w-0">
+              <h3 data-testid="profile-modal-role-title" className="text-base sm:text-lg font-bold text-white leading-tight truncate" style={{ fontFamily: 'Afacad, sans-serif' }}>
+                {profileRoleTitle}
               </h3>
-              <p className="text-xs text-blue-200">
-                Manage your credentials, parent linkages, and school settings
+              <p className="text-xs text-blue-200 truncate">
+                {profileRoleSubtitle}
               </p>
             </div>
           </div>
@@ -555,8 +579,9 @@ export default function UserProfileModal({
                     placeholder="e.g. Westville High School"
                   />
                 ) : (
-                  <div className="p-2.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-900 font-medium">
-                    🏡 Independent Account active: you receive self-paced study with zero school homework deadlines.
+                  <div className="p-2.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-900 font-medium flex items-center gap-2">
+                    <Home className="w-4 h-4 text-purple-700 shrink-0" />
+                    <span>Independent Account active: you receive self-paced study with zero school homework deadlines.</span>
                   </div>
                 )}
               </div>
@@ -833,13 +858,14 @@ export default function UserProfileModal({
                           setSchool('Westville High School');
                           studentStore.setEnrolmentType(false);
                         }}
-                        className={`py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer text-center ${
+                        className={`py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 ${
                           !isIndependent
                             ? 'bg-[#13519C] text-white shadow-xs'
                             : 'bg-white text-slate-700 hover:bg-amber-100 border border-amber-200'
                         }`}
                       >
-                        🏛️ Institutional (School)
+                        <Building2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>Institutional (School)</span>
                       </button>
                       <button
                         type="button"
@@ -849,27 +875,26 @@ export default function UserProfileModal({
                           setSchool('Independent Homeschool');
                           studentStore.setEnrolmentType(true);
                         }}
-                        className={`py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer text-center ${
+                        className={`py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 ${
                           isIndependent
                             ? 'bg-[#13519C] text-white shadow-xs'
                             : 'bg-white text-slate-700 hover:bg-amber-100 border border-amber-200'
                         }`}
                       >
-                        🏡 Independent (Homeschool)
+                        <Home className="w-3.5 h-3.5 shrink-0" />
+                        <span>Independent (Homeschool)</span>
                       </button>
                     </div>
                   </div>
 
                   {/* Super Admin 1-Click Progression Reset (Item 7) */}
-                  <div className="pt-2 border-t border-amber-200/60">
+                  <div className="pt-2 border-t border-amber-200/60 space-y-1.5">
                     <button
                       type="button"
                       data-testid="btn-admin-reset-all-progress"
                       onClick={() => {
-                        if (window.confirm('Reset all topic mastery, diagnostic statuses, and session progress back to 0% baseline?')) {
-                          studentStore.resetAllProgress();
-                          alert('All progressions and diagnostics reset to 0% baseline successfully.');
-                        }
+                        studentStore.resetAllProgress();
+                        setResetSuccessBanner(true);
                       }}
                       className="w-full py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5"
                       title="Reset all learner progress back to baseline 0% for testing"
@@ -877,6 +902,11 @@ export default function UserProfileModal({
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Reset All Progressions to Baseline (0%)</span>
                     </button>
+                    {resetSuccessBanner && (
+                      <p className="text-[11px] text-emerald-800 font-semibold text-center">
+                        All progressions and diagnostics reset to 0% baseline.
+                      </p>
+                    )}
                   </div>
                 </div>
               )}
@@ -930,37 +960,58 @@ export default function UserProfileModal({
 
         </div>
 
-        {/* Footer Actions: Save Profile + Log Out Button (Item 2) */}
-        <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
-          {/* Prominent Log Out Button (Item 2) */}
-          <button
-            type="button"
-            data-testid="btn-user-sign-out"
-            onClick={() => {
-              onClose();
-              if (typeof onLogout === 'function') {
-                onLogout();
-              }
-            }}
-            className="px-4 py-2.5 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 active:bg-rose-100 font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer"
-            title="Log out of Fundile on this device"
-          >
-            <LogOut className="w-4 h-4" />
-            <span>Sign Out</span>
-          </button>
+        {/* Footer Actions: Save Profile + Confirmed Sign Out (Protected against accidental thumb taps) */}
+        <div className="px-4 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+          {!confirmSignOut ? (
+            <button
+              type="button"
+              data-testid="btn-user-sign-out"
+              onClick={() => setConfirmSignOut(true)}
+              className="px-3.5 py-2 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 active:bg-rose-100 font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer"
+              title="Sign out of Fundile on this device"
+            >
+              <LogOut className="w-4 h-4" />
+              <span>Sign Out</span>
+            </button>
+          ) : (
+            <div className="flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-2.5 py-1.5 rounded-xl">
+              <span className="text-[11px] font-semibold text-rose-900">Clear device session?</span>
+              <button
+                type="button"
+                data-testid="btn-confirm-profile-sign-out"
+                onClick={() => {
+                  setConfirmSignOut(false);
+                  onClose();
+                  if (typeof onLogout === 'function') {
+                    onLogout();
+                  }
+                }}
+                className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer transition"
+              >
+                Confirm
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmSignOut(false)}
+                className="px-2 py-1 rounded-lg text-slate-600 hover:bg-slate-200 font-semibold text-xs cursor-pointer transition"
+              >
+                No
+              </button>
+            </div>
+          )}
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 ml-auto">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs sm:text-sm transition cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs sm:text-sm transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleSaveProfileDetails}
-              className="px-5 py-2.5 rounded-xl bg-[#13519C] hover:bg-[#0b376b] text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-900/20 transition cursor-pointer"
+              className="px-4 sm:px-5 py-2 rounded-xl bg-[#13519C] hover:bg-[#0b376b] text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-900/20 transition cursor-pointer"
               style={{ fontFamily: 'Afacad, sans-serif' }}
             >
               Save Profile

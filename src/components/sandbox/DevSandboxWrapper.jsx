@@ -13,6 +13,7 @@ import {
 import MobileWebApkView from '../mobile/MobileWebApkView';
 import SuperAdminProgressResetModal from '../admin/SuperAdminProgressResetModal';
 import FundileLogo from '../ui/FundileLogo';
+import Header from '../ui/Header';
 import studentStore from '../../services/studentStore';
 
 /**
@@ -48,6 +49,20 @@ export default function DevSandboxWrapper({
   onNextQuestion = () => {},
   onOpenProfilePhoto = () => {},
   onOpenLinkGuardian = () => {},
+  onOpenJoinClassModal = () => {},
+  onOpenPersonaSwitcher = null,
+  onOpenArchetypeWorkbench = null,
+  onOpenOfflinePacks = null,
+  onLogout = () => {},
+  currentUser = null,
+  onStartMicroDrill = null,
+  onStartMathBridgeDrill = null,
+  onPopRegressionReturn = null,
+  onDismissClimbUpNotice = null,
+  prerequisiteBanner = null,
+  regressionStack = [],
+  climbUpNotice = null,
+  result = null,
   enabledSubjects = null,
   onOpenManageSubjects = null,
 }) {
@@ -193,37 +208,22 @@ export default function DevSandboxWrapper({
               </div>
             </div>
 
-            {/* Level 2: User Profile Ribbon */}
-            <div className="px-6 py-2.5 bg-[#13519C] text-white flex flex-wrap items-center justify-between gap-3 shadow-inner">
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2.5">
-                  <FundileLogo className="h-7 w-auto shrink-0" wordmarkColor="white" />
-                </div>
-
-                <div className="h-6 w-px bg-white/20 hidden sm:block" />
-
-                <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-full bg-white text-[#13519C] flex items-center justify-center font-extrabold text-xs shadow-xs">
-                    {studentName ? studentName.charAt(0) : 'N'}
-                  </div>
-                  <div>
-                    <span className="font-bold text-white text-xs block leading-tight" style={{ fontFamily: 'Afacad, sans-serif' }}>{studentName}</span>
-                    <span className="text-[11px] text-blue-100/90 leading-tight">Grade {currentGrade} FET • {schoolName}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/25 border border-amber-300/40 text-amber-200 font-bold text-xs shadow-xs">
-                  <Flame className="w-3.5 h-3.5 text-[#FF9100] fill-[#FF9100]" />
-                  <span>{effectiveStreak}-Day Streak</span>
-                </div>
-                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-900/60 border border-blue-300/40 text-blue-100 font-bold text-xs shadow-xs">
-                  <Zap className="w-3.5 h-3.5 text-blue-300" />
-                  <span>{effectiveXp.toLocaleString()} XP</span>
-                </div>
-              </div>
-            </div>
+            {/* Level 2: Unified Single-Source Global Header */}
+            <Header
+              currentUser={
+                currentUser || {
+                  uid: 'sandbox_learner',
+                  name: studentName,
+                  role: 'student',
+                  grade: currentGrade,
+                  schoolName,
+                  paymentStatus: 'approved',
+                }
+              }
+              onLogout={onLogout}
+              onOpenPersonaSwitcher={onOpenPersonaSwitcher}
+              onOpenArchetypeWorkbench={onOpenArchetypeWorkbench}
+            />
 
             {/* Level 3 & 4: Content Injection (PhysicalFolderTabs & Workspace) */}
             <div className="bg-white min-h-[580px]">
@@ -320,22 +320,33 @@ export default function DevSandboxWrapper({
                 <MobileWebApkView
                   activeTab={activeTab}
                   onSelectTab={onSelectTab}
-                  orientation={mobileOrientation}
                   studentName={studentName}
                   grade={currentGrade}
                   schoolName={schoolName}
-                  streakDays={streakDays}
-                  xp={xp}
+                  currentUser={currentUser}
+                  hasGlobalHeader={false}
                   question={question}
                   activeTopic={activeTopic}
                   isLoadingQuestion={isLoadingQuestion}
                   isMarking={isMarking}
                   onSelectTopic={onSelectTopic}
-                  onOpenTopicScope={onOpenTopicScope}
                   onCheckAnswer={onCheckAnswer}
                   onNextQuestion={onNextQuestion}
+                  onStartMicroDrill={onStartMicroDrill}
+                  onStartMathBridgeDrill={onStartMathBridgeDrill}
+                  onPopRegressionReturn={onPopRegressionReturn}
+                  onDismissClimbUpNotice={onDismissClimbUpNotice}
+                  prerequisiteBanner={prerequisiteBanner}
+                  regressionStack={regressionStack}
+                  climbUpNotice={climbUpNotice}
+                  result={result}
                   onOpenProfilePhoto={onOpenProfilePhoto}
                   onOpenLinkGuardian={onOpenLinkGuardian}
+                  onOpenJoinClassModal={onOpenJoinClassModal}
+                  onOpenPersonaSwitcher={onOpenPersonaSwitcher}
+                  onOpenArchetypeWorkbench={onOpenArchetypeWorkbench}
+                  onOpenOfflinePacks={onOpenOfflinePacks}
+                  onLogout={onLogout}
                   enabledSubjects={enabledSubjects}
                   onOpenManageSubjects={onOpenManageSubjects}
                 />
@@ -344,7 +355,7 @@ export default function DevSandboxWrapper({
             </div>
 
             <p className="text-center text-xs text-slate-400 mt-3 select-none">
-              📱 Android WebAPK View: 1-Tap Home Screen Launch • &lt; 1.4 MB Data • Works 100% Offline
+              Android WebAPK View: 1-Tap Home Screen Launch • Offline Study Packs Ready
             </p>
 
           </div>
@@ -365,21 +376,35 @@ export default function DevSandboxWrapper({
               <MobileWebApkView
                 activeTab={activeTab}
                 onSelectTab={onSelectTab}
-                orientation="portrait"
                 studentName={studentName}
                 grade={currentGrade}
                 schoolName={schoolName}
-                streakDays={streakDays}
-                xp={xp}
+                currentUser={currentUser}
+                hasGlobalHeader={Boolean(currentUser)}
                 question={question}
                 activeTopic={activeTopic}
                 isLoadingQuestion={isLoadingQuestion}
                 isMarking={isMarking}
                 onSelectTopic={onSelectTopic}
-                onOpenTopicScope={onOpenTopicScope}
                 onCheckAnswer={onCheckAnswer}
                 onNextQuestion={onNextQuestion}
+                onStartMicroDrill={onStartMicroDrill}
+                onStartMathBridgeDrill={onStartMathBridgeDrill}
+                onPopRegressionReturn={onPopRegressionReturn}
+                onDismissClimbUpNotice={onDismissClimbUpNotice}
+                prerequisiteBanner={prerequisiteBanner}
+                regressionStack={regressionStack}
+                climbUpNotice={climbUpNotice}
+                result={result}
                 onOpenProfilePhoto={onOpenProfilePhoto}
+                onOpenLinkGuardian={onOpenLinkGuardian}
+                onOpenJoinClassModal={onOpenJoinClassModal}
+                onOpenPersonaSwitcher={onOpenPersonaSwitcher}
+                onOpenArchetypeWorkbench={onOpenArchetypeWorkbench}
+                onOpenOfflinePacks={onOpenOfflinePacks}
+                onLogout={onLogout}
+                enabledSubjects={enabledSubjects}
+                onOpenManageSubjects={onOpenManageSubjects}
               />
             </div>
           </div>

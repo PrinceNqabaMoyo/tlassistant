@@ -132,6 +132,43 @@ def _build_completed_markdown_table(q: Dict[str, Any]) -> str:
     return "\n".join(md_lines)
 
 
+def _human_cell_label(cid: str, q: Dict[str, Any]) -> str:
+    """Resolves a raw coordinate like `r0_c2` or `t0_r1_c3` into a human-readable column/row label."""
+    table_schema = q.get("table_schema") if isinstance(q.get("table_schema"), dict) else {}
+    journal = q.get("journal") if isinstance(q.get("journal"), dict) else {}
+    headers = (
+        q.get("headers")
+        or table_schema.get("headers")
+        or table_schema.get("columns")
+        or journal.get("headers")
+        or []
+    )
+    rows = q.get("rows") or table_schema.get("rows") or journal.get("rows") or []
+
+    m = re.search(r"r(\d+)_c(\d+)", str(cid or ""))
+    if m:
+        r_idx, c_idx = int(m.group(1)), int(m.group(2))
+        col_name = (
+            str(headers[c_idx]).strip()
+            if isinstance(headers, list) and c_idx < len(headers) and str(headers[c_idx]).strip()
+            else f"Column {c_idx + 1}"
+        )
+        row_label = f"Row {r_idx + 1}"
+        if isinstance(rows, list) and r_idx < len(rows) and isinstance(rows[r_idx], list):
+            for probe_c in (0, 2, 1):
+                if probe_c != c_idx and probe_c < len(rows[r_idx]):
+                    cell_obj = rows[r_idx][probe_c]
+                    raw_v = cell_obj.get("value") if isinstance(cell_obj, dict) else cell_obj
+                    s_v = str(raw_v or "").strip()
+                    if s_v and len(s_v) <= 42:
+                        row_label = s_v
+                        break
+        return f"{row_label} — {col_name}"
+
+    cleaned = re.sub(r"^title_", "", str(cid or "")).replace("_", " ").strip()
+    return cleaned.title() if cleaned else "Entry"
+
+
 def normalize_memo(q: Dict[str, Any]) -> str:
     """Normalizes the question's memorandum to strictly comply with the GP-4 contract."""
     if not isinstance(q, dict):
@@ -177,10 +214,13 @@ def normalize_memo(q: Dict[str, Any]) -> str:
 
     if md_table:
         mark_tag = f"[{marks} mark{'s' if marks != 1 else ''}]"
-        if existing_ws and "Official Marking Memorandum & Completed Table" in existing_ws:
+        if existing_ws and (
+            "Official Marking Memorandum & Completed Table" in existing_ws
+            or "Memorandum & Worked Solution" in existing_ws
+        ):
             return existing_ws
 
-        table_header = f"**Completed Memorandum Table** {mark_tag}"
+        table_header = f"**Official Marking Memorandum & Completed Table** {mark_tag}"
         rule_text = ""
         hints_obj = q.get("hints") if isinstance(q.get("hints"), dict) else {}
         t1 = _clean_str(hints_obj.get("tier_1") or hints_obj.get("tier1") or "")
@@ -188,28 +228,47 @@ def normalize_memo(q: Dict[str, Any]) -> str:
         if t1 or t2:
             rule_text = " ".join(x for x in (t1, t2) if x)
 
+        derivation_map = (
+            q.get("derivation_map")
+            or journal_obj.get("derivation_map")
+            or q.get("cell_workings")
+            or journal_obj.get("cell_workings")
+            or {}
+        )
         calc_lines: List[str] = []
-        if isinstance(cell_hints, dict) and cell_hints:
-            for cid, ch in list(cell_hints.items())[:8]:
-                calc_lines.append(f"• `{cid}`: {_clean_str(ch)}")
+        source_hints = derivation_map if (isinstance(derivation_map, dict) and derivation_map) else cell_hints
+        if isinstance(source_hints, dict) and source_hints:
+            for cid, ch in list(source_hints.items())[:8]:
+                if str(cid).startswith("title_"):
+                    continue
+                lbl = _human_cell_label(str(cid), q)
+                cm = int(cell_marks.get(cid, 1)) if isinstance(cell_marks, dict) else 1
+                tick = "✓✓" if cm >= 2 else "✓"
+                badge = "[1M + 1A]" if cm >= 2 else "[1A]"
+                clean_ch = re.sub(r"\(r\d+_c\d+\)|\br\d+_c\d+\b", "", _clean_str(ch)).strip()
+                calc_lines.append(f"- **{lbl}:** {clean_ch} {tick} {badge}")
         elif isinstance(correct_map, dict) and correct_map:
             for cid, val in list(correct_map.items())[:8]:
                 if str(cid).startswith("title_"):
                     continue
+                lbl = _human_cell_label(str(cid), q)
                 cm = int(cell_marks.get(cid, 1)) if isinstance(cell_marks, dict) else 1
                 tick = "✓✓" if cm >= 2 else "✓"
-                calc_lines.append(f"• `{cid}` → **{val}** {tick} `[{cm} mark{'s' if cm != 1 else ''}]`")
+                badge = "[1M + 1A]" if cm >= 2 else "[1A]"
+                calc_lines.append(f"- **{lbl}:** **{val}** {tick} {badge}")
 
         sections_out = [table_header]
         if rule_text:
-            sections_out.append(f"**1. Accounting Rule & Double-Entry Principle:**\n{rule_text}")
-        if existing_ws and "Completed Accounting" not in existing_ws and "Completed Memorandum Table" not in existing_ws:
-            sections_out.append(f"**2. Step-by-Step Calculations & Procedural Working:**\n{existing_ws}")
+            sections_out.append(f"**Accounting Principle & Double-Entry Rule:**\n{rule_text}")
+
+        clean_existing = re.sub(r"\(r\d+_c\d+\)|\br\d+_c\d+\b", "", existing_ws).strip() if existing_ws else ""
+        has_inline_md_table = bool(re.search(r"\|\s*:?-{3,}:?\s*\|", clean_existing))
+        if clean_existing and not has_inline_md_table:
+            sections_out.append(f"**Step-by-Step Working & Calculations:**\n{clean_existing}")
         elif calc_lines:
-            sections_out.append("**2. Step-by-Step Calculations & Cell Derivations:**\n" + "\n".join(calc_lines))
-        sections_out.append(f"**3. Completed Official Stationery Table:**\n\n{md_table}")
-        if calc_lines and existing_ws:
-            sections_out.append("**4. Cell-by-Cell Mark Allocation:**\n" + "\n".join(calc_lines))
+            sections_out.append("**Step-by-Step Working & Calculations:**\n" + "\n".join(calc_lines))
+
+        sections_out.append(f"**Completed Official Stationery Table:**\n\n{md_table}")
         return "\n\n".join(sections_out)
 
     if isinstance(correct_map, dict) and correct_map:
@@ -219,12 +278,14 @@ def normalize_memo(q: Dict[str, Any]) -> str:
             if str(k).startswith("title_") or not str(v).strip():
                 continue
             part_letter = chr(97 + (part_idx % 26))
-            entries.append(f"({part_letter}) **{k}: {v}** [1 mark]")
+            lbl = _human_cell_label(str(k), q)
+            entries.append(f"({part_letter}) **{lbl}: {v}** [1A]")
             part_idx += 1
         if entries:
             header = "\n".join(entries[:12])
             if existing_ws and "Completed Accounting" not in existing_ws:
-                return f"{header}\n\n**Journal Derivations & Ledger Rules:**\n{existing_ws}"
+                clean_existing = re.sub(r"\(r\d+_c\d+\)|\br\d+_c\d+\b", "", existing_ws).strip()
+                return f"{header}\n\n**Journal Derivations & Ledger Rules:**\n{clean_existing}"
             return header
 
     # -------------------------------------------------------------

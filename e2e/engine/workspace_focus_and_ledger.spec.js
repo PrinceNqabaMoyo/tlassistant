@@ -195,13 +195,18 @@ test.describe('Workspace UX, Ledger Grading, 4-Layer Memo & Paper-Light SimuLear
     await expect(page.locator('[data-testid="simulearn-accounting-table-stage"]:visible')).toBeVisible();
     await expect(page.locator('[data-testid="simulearn-cell-callout"]:visible')).toBeVisible();
 
-    // Step 1 -> Step 2 fills r1_c4 ('11500.00') -> Step 3 fills r1_c5 ('10000.00') -> Step 4 fills r1_c6 ('1500.00')
+    // Step 1 -> Step 2 transfers r1_c4 ('11 500,00') -> Step 3a shows Rough Working Pad for r1_c5 -> Step 3b posts clean '10 000,00'
     await page.locator('[data-testid="btn-simulearn-next"]:visible').click();
-    await expect(page.locator('[data-testid="sim-cell-r1_c4"]:visible')).toContainText('11500.00');
+    await expect(page.locator('[data-testid="sim-cell-r1_c4"]:visible')).toContainText('11 500,00');
     await page.locator('[data-testid="btn-simulearn-next"]:visible').click();
-    await expect(page.locator('[data-testid="sim-cell-r1_c5"]:visible')).toContainText('10000.00');
+    await expect(page.locator('[data-testid="simulearn-working-scratchpad"]:visible')).toBeVisible();
+    await expect(page.locator('[data-testid="sim-cell-r1_c5"]:visible')).toContainText('Calculating');
     await page.locator('[data-testid="btn-simulearn-next"]:visible').click();
-    await expect(page.locator('[data-testid="sim-cell-r1_c6"]:visible')).toContainText('1500.00');
+    await expect(page.locator('[data-testid="sim-cell-r1_c5"]:visible')).toContainText('10 000,00');
+    await page.locator('[data-testid="btn-simulearn-next"]:visible').click();
+    await expect(page.locator('[data-testid="simulearn-working-scratchpad"]:visible')).toBeVisible();
+    await page.locator('[data-testid="btn-simulearn-next"]:visible').click();
+    await expect(page.locator('[data-testid="sim-cell-r1_c6"]:visible')).toContainText('1 500,00');
     await page.screenshot({ path: 'C:/Users/princ/.gemini/antigravity/brain/e158703d-eb5e-4677-9c37-405c0716674f/scratch/simulearn_crj_paper_light.png' });
     await page.locator('[data-testid="btn-simulearn-close"]:visible').click();
   });

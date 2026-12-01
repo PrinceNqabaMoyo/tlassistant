@@ -124,7 +124,8 @@ export default function TopicScopeModal({
   subject = 'mathematics',
   grade = 10,
   currentTopic = '',
-  onSelectTopic = () => {}
+  onSelectTopic = () => {},
+  onRecalibrateDiagnostic = null,
 }) {
   const [selectedTerm, setSelectedTerm] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
@@ -512,18 +513,30 @@ export default function TopicScopeModal({
         </div>
 
         {/* Footer Note */}
-        <div className="bg-slate-50 px-5 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <div className="bg-slate-50 px-5 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
           <div className="flex items-center gap-1.5">
             <GraduationCap className="w-4 h-4 text-[#13519C]" />
-            <span>100% Aligned with South African Curriculum Standards</span>
+            <span>100% Aligned with South African National Curriculum Standards</span>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer"
-          >
-            Cancel
-          </button>
+          <div className="flex items-center gap-2">
+            {typeof onRecalibrateDiagnostic === 'function' && subData?.status !== 'diagnostic_required' && (
+              <button
+                type="button"
+                data-testid="btn-recalibrate-diagnostic"
+                onClick={onRecalibrateDiagnostic}
+                className="px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#13519C] text-xs font-bold transition cursor-pointer"
+              >
+                Recalibrate Baseline
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer"
+            >
+              Cancel
+            </button>
+          </div>
         </div>
       </div>
     </div>

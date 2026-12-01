@@ -15,6 +15,7 @@ import {
     storage as singletonStorage,
 } from '../firebase-config';
 import { OWNER_EMAILS } from '../app/constants/access';
+import { enrollOfflineAuthVault, verifyOfflineAuthVault } from '../utils/offlineAuthVault';
 
 const VERIFIED_PROFILE_PREFIX = 'fundile_verified_profile_v1_';
 
@@ -250,10 +251,13 @@ export const useAuthentication = () => {
                     const onlineAtAuth = isBrowserOnline();
                     let verifiedOnlineOwnerToken = false;
 
-                    // Skip blocking network reload when device is offline so PWA opens in <20ms
+                    // Skip blocking network reload when offline, and cap online reload at 3.5s for flaky mobile links
                     if (onlineAtAuth) {
                         try {
-                            await user.reload();
+                            await Promise.race([
+                                user.reload(),
+                                new Promise((resolve) => setTimeout(resolve, 3500)),
+                            ]);
                         } catch (reloadErr) {
                             console.warn('User auth reload skipped:', reloadErr);
                         }
@@ -503,23 +507,83 @@ export const useAuthentication = () => {
         }
     };
 
+    const tryOfflineVaultSignIn = async (email, password) => {
+        const res = await verifyOfflineAuthVault(email, password);
+        if (!res.ok) {
+            if (res.reason === 'not_enrolled') {
+                return {
+                    success: false,
+                    code: 'auth/offline-not-enrolled',
+                    error: 'First-time sign-in on this device requires an internet connection. Once you sign in online once, offline sign-in works automatically.',
+                };
+            }
+            if (res.reason === 'expired') {
+                return {
+                    success: false,
+                    code: 'auth/offline-lease-expired',
+                    error: 'Your 14-day offline security lease has expired. Connect briefly to the internet to refresh your sign-in.',
+                };
+            }
+            return {
+                success: false,
+                code: 'auth/invalid-credential',
+                error: 'Incorrect email or password. Please try again.',
+            };
+        }
+
+        const profile = res.profile;
+        const subscriptionFields = buildSubscriptionFields(false, profile);
+        const expired = checkSubscriptionExpiry(profile.subscriptionExpiry, false);
+        const resolvedPaymentReference = profile.paymentReference || buildPaymentReference(profile.uid);
+
+        const offlineUser = {
+            ...profile,
+            isOwner: false,
+            isSuperAdmin: false,
+            isOfflineSession: true,
+            offlinePrivilegedLock: true,
+            subscriptionExpired: expired,
+            paymentReference: resolvedPaymentReference,
+            ...subscriptionFields,
+        };
+
+        saveVerifiedProfileSnapshot(profile.uid, offlineUser);
+        setSubscriptionExpired(expired);
+        setCurrentUser(offlineUser);
+        setUserRole(offlineUser.role || 'student');
+        setAuthLoading(false);
+        return { success: true, user: offlineUser, isOfflineVault: true };
+    };
+
     const signIn = async (email, password) => {
         if (!auth || !db) {
             return { success: false, error: 'Firebase services not available' };
         }
+        const normalizedEmail = String(email || '').trim().toLowerCase();
         if (!isBrowserOnline()) {
-            return {
-                success: false,
-                error: 'First-time sign-in requires an internet connection. Once signed in, Fundile opens offline automatically.',
-            };
+            return tryOfflineVaultSignIn(normalizedEmail, password);
         }
 
         try {
-            const userCredential = await signInWithEmailAndPassword(auth, email, password);
-            return { success: true, user: userCredential.user };
+            const userCredential = await signInWithEmailAndPassword(auth, normalizedEmail, password);
+            const user = userCredential.user;
+            // Enroll encrypted PBKDF2/AES-GCM offline vault asynchronously so future offline logins work
+            getDoc(doc(db, 'users', user.uid))
+                .then((snap) => {
+                    const data = snap.exists() ? snap.data() : readVerifiedProfileSnapshot(user.uid) || {};
+                    return enrollOfflineAuthVault(normalizedEmail, password, user.uid, data);
+                })
+                .catch(() => {
+                    const cached = readVerifiedProfileSnapshot(user.uid) || {};
+                    return enrollOfflineAuthVault(normalizedEmail, password, user.uid, cached);
+                });
+            return { success: true, user };
         } catch (error) {
+            if (error?.code === 'auth/network-request-failed' || !isBrowserOnline()) {
+                return tryOfflineVaultSignIn(normalizedEmail, password);
+            }
             console.error('Sign in error:', error);
-            return { success: false, error: error.message };
+            return { success: false, code: error?.code, error: error.message };
         }
     };
 
@@ -626,21 +690,42 @@ export const useAuthentication = () => {
     };
 
     const handleLogout = async () => {
-        if (!auth) {
-            return { success: false, error: 'Firebase services not available' };
+        const uid = auth?.currentUser?.uid || currentUser?.uid;
+        if (uid) {
+            clearVerifiedProfileSnapshot(uid);
+        }
+        // Clear any lingering verified-profile snapshots while preserving AES-GCM offline auth vaults
+        if (typeof window !== 'undefined' && window.localStorage) {
+            try {
+                for (let i = window.localStorage.length - 1; i >= 0; i -= 1) {
+                    const k = window.localStorage.key(i);
+                    if (k && k.startsWith(VERIFIED_PROFILE_PREFIX)) {
+                        window.localStorage.removeItem(k);
+                    }
+                }
+            } catch {
+                // Ignore storage errors
+            }
         }
 
-        try {
-            const uid = auth.currentUser?.uid || currentUser?.uid;
-            if (uid) {
-                clearVerifiedProfileSnapshot(uid);
+        // Immediately clear React auth state so logout is instant both online and offline
+        setCurrentUser(null);
+        setUserRole(null);
+        setSubscriptionExpired(false);
+        setAuthLoading(false);
+
+        if (auth) {
+            try {
+                await Promise.race([
+                    signOut(auth),
+                    new Promise((resolve) => setTimeout(resolve, 2500)),
+                ]);
+            } catch (error) {
+                console.warn('Firebase signOut completed with offline warning:', error);
             }
-            await signOut(auth);
-            return { success: true };
-        } catch (error) {
-            console.error('Logout error:', error);
-            return { success: false, error: error.message };
         }
+
+        return { success: true };
     };
 
     return {
@@ -648,6 +733,7 @@ export const useAuthentication = () => {
         db,
         storage,
         isOffline,
+        handleLogout,
         authService: { signUp, signIn, signInAsAnonymous, handleLogout },
         dbService: db,
         currentUser,

@@ -1342,7 +1342,7 @@ def print_table(results):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--plan', type=str, default='gp', choices=['gp', 'mathlit_audit', 'mathlit_remediation', 'universal_50', 'workspace_fet_remediation', 'holistic_sota_upgrade', 'concept_dag_handoff'], help='Plan to verify')
+    ap.add_argument('--plan', type=str, default='gp', choices=['gp', 'mathlit_audit', 'mathlit_remediation', 'universal_50', 'workspace_fet_remediation', 'holistic_sota_upgrade', 'concept_dag_handoff', 'manual_appraisal_sota'], help='Plan to verify')
     ap.add_argument('--list', action='store_true', help='List all plan items and exit 0')
     ap.add_argument('--batch', type=int, help='Run all items in specified batch')
     ap.add_argument('--item', type=str, help='Run specific item (e.g. GP-0, AUD-0, REM-0, U50-0, WFR-0, HPS-0, or CDG-0)')
@@ -1370,6 +1370,10 @@ def main():
         from verify_concept_dag_plan import CDG_ITEMS
         active_items = CDG_ITEMS
         title = "Curriculum Concept-DAG v2.0, Grade-Handoff Entry Frontier & Closed-Loop Archetype Regression Plan Items"
+    elif args.plan == 'manual_appraisal_sota':
+        from verify_manual_appraisal_plan import MAS_ITEMS
+        active_items = MAS_ITEMS
+        title = "Manual Appraisal, Cross-Platform Parity & 9-Subject SOTA Pedagogy Plan Items"
     else:
         active_items = ITEMS
         title = "Grade 8 Remediation Plan Items"

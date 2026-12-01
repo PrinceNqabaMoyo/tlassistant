@@ -4,6 +4,7 @@ import { AdminDashboard, PendingPayments, UserManagement, InterestSubmissions } 
 import SchoolAdminView from './SchoolAdminView';
 import SuperAdminArchetypeWorkbench from './SuperAdminArchetypeWorkbench';
 import SuperAdminIssueReportsView from './SuperAdminIssueReportsView';
+import SuperAdminAcademicCalendarView from './SuperAdminAcademicCalendarView';
 import {
   SystemAnalyticsView,
   ContentManagementView,
@@ -85,8 +86,20 @@ const AdminView = ({ view, setView, db, currentUser }) => {
         return <ContentManagementView onBack={handleNavigateDashboard} />;
       case 'competitionSetup':
         return <CompetitionSetupView onBack={handleNavigateDashboard} />;
+      case 'academicCalendar':
+      case 'academic_calendar':
+        if (!canManageSubscribers) {
+          return <AdminDashboard setView={setView} onSelect={handleSelectView} currentUser={currentUser} db={db} />;
+        }
+        return (
+          <SuperAdminAcademicCalendarView
+            currentUser={currentUser}
+            db={db}
+            onBack={handleNavigateDashboard}
+          />
+        );
       case 'systemSettings':
-        return <SystemSettingsView onBack={handleNavigateDashboard} />;
+        return <SystemSettingsView onBack={handleNavigateDashboard} onOpenAcademicCalendar={() => handleSelectView('academicCalendar')} />;
       case 'securityAccess':
         return <SecurityAccessView onBack={handleNavigateDashboard} />;
       case 'eftApprovals':

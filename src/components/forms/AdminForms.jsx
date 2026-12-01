@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { getAuth } from 'firebase/auth';
 import { collection, getDocs, getDoc, doc, updateDoc, setDoc, query, where, Timestamp } from 'firebase/firestore';
-import { Users, Settings, BarChart3, Shield, Database, Activity, FileText, Plus, Edit, Trash2, Eye, CheckCircle, XCircle, ChevronLeft, School, Sparkles, Flag } from 'lucide-react';
+import { Users, Settings, BarChart3, Shield, Database, Activity, FileText, Plus, Edit, Trash2, Eye, CheckCircle, XCircle, ChevronLeft, School, Sparkles, Flag, Calendar } from 'lucide-react';
 import { buildApiUrl } from '../../utils/apiBaseUrl';
 
 const getDateValue = (value) => {
@@ -286,6 +286,27 @@ export const AdminDashboard = ({ currentUser, db, onSelect }) => {
                         Event management
                     </div>
                 </div>
+
+                {canManageSubscribers && (
+                    <div className="bg-white rounded-lg shadow-md p-6 border-2 border-blue-200" data-testid="card-academic-calendar-adjuster">
+                        <div className="flex items-center justify-between mb-4">
+                            <h3 className="text-xl font-semibold text-gray-800">Academic Calendar &amp; Countdown</h3>
+                            <Calendar className="h-6 w-6 text-[#13519C]" />
+                        </div>
+                        <p className="text-gray-600 mb-4">Adjust Term 1–4 opening/closing dates and exam countdown windows shown on the landing page</p>
+                        <button
+                            type="button"
+                            data-testid="btn-open-academic-calendar"
+                            onClick={() => onSelect('academicCalendar')}
+                            className="w-full bg-[#13519C] text-white py-2 px-4 rounded-lg hover:bg-[#0F4280] transition-colors font-medium shadow-xs cursor-pointer"
+                        >
+                            Adjust Term &amp; Exam Dates
+                        </button>
+                        <div className="mt-3 text-sm text-[#13519C] font-medium">
+                            2027 Term 1–4 Live Countdown
+                        </div>
+                    </div>
+                )}
 
                 {/* System Settings */}
                 <div className="bg-white rounded-lg shadow-md p-6">

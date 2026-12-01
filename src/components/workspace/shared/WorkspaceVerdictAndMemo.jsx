@@ -310,10 +310,10 @@ export default function WorkspaceVerdictAndMemo({
                                     data-testid="btn-verdict-explore-model"
                                     onClick={onExploreInteractiveModel}
                                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#13519C] border border-indigo-200 text-xs font-bold shadow-2xs transition cursor-pointer"
-                                    title="Open Interactive Reference Model & Simulation (Available whether right or wrong)"
+                                    title="Open Interactive Reference Lab & Simulation (Available whether right or wrong)"
                                 >
                                     <Compass className="w-3.5 h-3.5 text-[#13519C]" />
-                                    <span>Explore Interactive Model</span>
+                                    <span>{availableAids[0]?.buttonLabel || availableAids[0]?.shortTitle || 'Open Interactive Lab'}</span>
                                 </button>
                             )}
 
@@ -325,7 +325,7 @@ export default function WorkspaceVerdictAndMemo({
                                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer"
                                 >
                                     <Play className="w-3 h-3 fill-white" />
-                                    <span>Watch SimuLearn</span>
+                                    <span>Watch Worked Example</span>
                                 </button>
                             )}
 

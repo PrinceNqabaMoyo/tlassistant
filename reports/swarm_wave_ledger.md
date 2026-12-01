@@ -240,55 +240,55 @@
 | `2026-11-27 16:11:09` | Gr 12 | Life Sciences | Human responses to the environment | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:11:11` | Gr 12 | Life Sciences | Human evolution | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:11:10` | Gr 12 | Life Sciences | Evolution by natural selection | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:00` | Gr 10 | Accounting | Accounting principles | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:00` | Gr 10 | Accounting | Financial Information and GAAP | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:01` | Gr 10 | Accounting | Managing Resources | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:00` | Gr 10 | Accounting | Financial accounting of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:01` | Gr 10 | Accounting | Internal control | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:01` | Gr 10 | Accounting | Ethics | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:02` | Gr 10 | Accounting | Salaries and wages journal | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:02` | Gr 10 | Accounting | Valued Added Tax | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:02` | Gr 10 | Accounting | Analysis and Interpretation of financial statements of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:02` | Gr 10 | Accounting | Cost accounting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:03` | Gr 10 | Accounting | Financial accounts and year end adjustments of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:03` | Gr 10 | Accounting | Financial statements of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:03` | Gr 10 | Accounting | Budgeting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:03` | Gr 10 | Accounting | Difference between financial and managerial accounting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:04` | Gr 10 | Accounting | Informal or indigenous bookkeeping systems | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:31` | Gr 11 | Accounting | Bank reconciliation | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:31` | Gr 11 | Accounting | Control accounts | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:31` | Gr 11 | Accounting | Debtors age analysis | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:31` | Gr 11 | Accounting | Reconciliations | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:32` | Gr 11 | Accounting | Fixed Tangible Assets | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:57` | Gr 10 | Accounting | Accounting principles | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:56` | Gr 10 | Accounting | Financial Information and GAAP | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:58` | Gr 10 | Accounting | Managing Resources | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:59` | Gr 10 | Accounting | Financial accounting of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:58` | Gr 10 | Accounting | Internal control | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:55` | Gr 10 | Accounting | Ethics | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:58` | Gr 10 | Accounting | Salaries and wages journal | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:00` | Gr 10 | Accounting | Valued Added Tax | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:59` | Gr 10 | Accounting | Analysis and Interpretation of financial statements of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:55` | Gr 10 | Accounting | Cost accounting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:56` | Gr 10 | Accounting | Financial accounts and year end adjustments of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:00` | Gr 10 | Accounting | Financial statements of a sole trader | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:54` | Gr 10 | Accounting | Budgeting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:56` | Gr 10 | Accounting | Difference between financial and managerial accounting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 04:59:57` | Gr 10 | Accounting | Informal or indigenous bookkeeping systems | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:02` | Gr 11 | Accounting | Bank reconciliation | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:03` | Gr 11 | Accounting | Control accounts | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:04` | Gr 11 | Accounting | Debtors age analysis | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:04` | Gr 11 | Accounting | Reconciliations | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:06` | Gr 11 | Accounting | Fixed Tangible Assets | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:32` | Gr 11 | Accounting | Disposal of tangible assets | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:32` | Gr 11 | Accounting | The accounting equation | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:33` | Gr 11 | Accounting | Value added tax | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:33` | Gr 11 | Accounting | Partnerships: Income Statement | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:33` | Gr 11 | Accounting | Analysis and Intepretation of financial statements | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:34` | Gr 11 | Accounting | Ethics | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:34` | Gr 11 | Accounting | Internal Control | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:34` | Gr 11 | Accounting | Partnerships | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:35` | Gr 11 | Accounting | Cost accounting Manufacturing | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:34` | Gr 11 | Accounting | Budgeting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:35` | Gr 11 | Accounting | Inventory systems | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:35` | Gr 11 | Accounting | Non profit Organisations or Clubs | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:57` | Gr 12 | Accounting | Basic concepts of accounting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:57` | Gr 12 | Accounting | Companies | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:58` | Gr 12 | Accounting | Companies: Financial Statements and Notes | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:58` | Gr 12 | Accounting | The accounting equation | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:02` | Gr 11 | Accounting | The accounting equation | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:09` | Gr 11 | Accounting | Value added tax | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:08` | Gr 11 | Accounting | Partnerships: Income Statement | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:08` | Gr 11 | Accounting | Analysis and Intepretation of financial statements | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:06` | Gr 11 | Accounting | Ethics | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:07` | Gr 11 | Accounting | Internal Control | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:08` | Gr 11 | Accounting | Partnerships | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:04` | Gr 11 | Accounting | Cost accounting Manufacturing | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:03` | Gr 11 | Accounting | Budgeting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:07` | Gr 11 | Accounting | Inventory systems | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:03` | Gr 11 | Accounting | Non profit Organisations or Clubs | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:14` | Gr 12 | Accounting | Basic concepts of accounting | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:13` | Gr 12 | Accounting | Companies | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:17` | Gr 12 | Accounting | Companies: Financial Statements and Notes | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:11` | Gr 12 | Accounting | The accounting equation | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:58` | Gr 12 | Accounting | Analysis and Intepretation of financial statements | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:59` | Gr 12 | Accounting | Bank reconciliation | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:59` | Gr 12 | Accounting | Cash flow statement | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:59` | Gr 12 | Accounting | Control accounts | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:11:00` | Gr 12 | Accounting | Debtors age analysis | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:17` | Gr 12 | Accounting | Bank reconciliation | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:13` | Gr 12 | Accounting | Cash flow statement | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:14` | Gr 12 | Accounting | Control accounts | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:16` | Gr 12 | Accounting | Debtors age analysis | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:11:00` | Gr 12 | Accounting | Reconciliations | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:11:00` | Gr 12 | Accounting | Budgets | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:11:00` | Gr 12 | Accounting | Cash Budget Variance Analysis | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:11:01` | Gr 12 | Accounting | Inventories | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:11:01` | Gr 12 | Accounting | Manufacturing | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:11:01` | Gr 12 | Accounting | Value added tax | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:11:01` | Gr 12 | Accounting | Disposal of tangible assets | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:11:02` | Gr 12 | Accounting | Fixed Assets | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:11` | Gr 12 | Accounting | Budgets | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:12` | Gr 12 | Accounting | Cash Budget Variance Analysis | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:18` | Gr 12 | Accounting | Inventories | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:14` | Gr 12 | Accounting | Manufacturing | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:18` | Gr 12 | Accounting | Value added tax | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:16` | Gr 12 | Accounting | Disposal of tangible assets | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:18` | Gr 12 | Accounting | Fixed Assets | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:05` | Gr 10 | Business Studies | The macro environment | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:04` | Gr 10 | Business Studies | Micro environment | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:05` | Gr 10 | Business Studies | The interrelationship of the micro market & macro environments | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
@@ -318,7 +318,7 @@
 | `2026-11-27 16:10:37` | Gr 11 | Business Studies | Benefits of a company over other forms of ownership | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:38` | Gr 11 | Business Studies | Stress crisis & change management | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:39` | Gr 11 | Business Studies | Transformation of a business plan into an action plan | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
-| `2026-11-27 16:10:38` | Gr 11 | Business Studies | Ethics and professionalism | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
+| `2026-11-30 05:00:06` | Gr 11 | Business Studies | Ethics and professionalism | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:39` | Gr 11 | Business Studies | A business venture based on a business plan | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:40` | Gr 11 | Business Studies | The marketing function | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |
 | `2026-11-27 16:10:39` | Gr 11 | Business Studies | Presentation of business information | `50/50` | `50/50` | `VECTOR_2D_OR_GRAPH` | `PASS (Exit Code 0)` |

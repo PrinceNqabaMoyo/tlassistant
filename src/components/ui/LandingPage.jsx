@@ -14,6 +14,9 @@ import {
   Zap,
   Play,
   Tag,
+  Smartphone,
+  Laptop,
+  Calendar,
 } from 'lucide-react';
 import FundileLogo from './FundileLogo';
 import DemandCaptureForm from './DemandCaptureForm';
@@ -22,6 +25,12 @@ import HeroSilkRibbonCanvas from './landing/HeroSilkRibbonCanvas';
 import WorkspaceSimuLearnShowcase from './landing/WorkspaceSimuLearnShowcase';
 import PerspectiveShowcase from './landing/PerspectiveShowcase';
 import InstallAppModal from './InstallAppModal';
+import {
+  ACADEMIC_CALENDAR_EVENT,
+  fetchAcademicCalendar,
+  getCachedAcademicCalendar,
+  resolveAcademicCountdown,
+} from '../../services/academicCalendarService';
 import {
   HERO_COPY,
   PROOF_STRIP_METRICS,
@@ -73,6 +82,32 @@ const LANDING_V9_STYLES = `
     background:
       radial-gradient(52% 48% at 12% 38%, rgba(21, 94, 239, 0.075) 0%, transparent 72%),
       radial-gradient(46% 44% at 88% 62%, rgba(255, 138, 0, 0.08) 0%, transparent 72%);
+  }
+  .first-fold-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: var(--first-fold-svh, 100svh);
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
+  .hero-fold-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(4.5rem, 10.2svh, 8.25rem);
+    padding-bottom: clamp(0.5rem, 1.8svh, 1.75rem);
+  }
+  .hero-fluid-h1 {
+    font-size: clamp(2.2rem, min(8.6vw, 7.2svh), 4.4rem);
+  }
+  @media (max-height: 760px) and (min-width: 640px) {
+    .proof-card-shell { padding-top: 0.85rem !important; padding-bottom: 0.85rem !important; }
+    .proof-icon-box { width: 1.85rem !important; height: 1.85rem !important; margin-bottom: 0.25rem !important; }
+    .proof-metric-val { font-size: 1.5rem !important; line-height: 1.1 !important; }
+    #proof-strip h2 { font-size: 1.55rem !important; margin-bottom: 0.55rem !important; }
   }
   .sapphire-showcase-stage {
     position: relative;
@@ -164,12 +199,58 @@ const LANDING_V9_STYLES = `
 const SLOT_ITEMS_BASE = HERO_COPY.typingSubjects;
 const SLOT_ITEMS = [...SLOT_ITEMS_BASE, SLOT_ITEMS_BASE[0]];
 
-const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePrivacy }) => {
+const LandingPage = ({ db, onGetStarted, onSignIn, onViewSubscription, onNavigatePrivacy }) => {
   const [showInstallModal, setShowInstallModal] = useState(false);
   const [activePerspective, setActivePerspective] = useState('learners');
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showFloatingInstall, setShowFloatingInstall] = useState(false);
+  const [calendarCfg, setCalendarCfg] = useState(() => getCachedAcademicCalendar());
+  const [nowTick, setNowTick] = useState(() => Date.now());
+
+  // Cross-browser 100svh + visualViewport synchronization (Samsung Internet, iOS Safari, Chrome, Firefox)
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    let lastW = 0;
+    const syncFold = () => {
+      const w = window.innerWidth || document.documentElement.clientWidth || 0;
+      if (w >= 768 || Math.abs(w - lastW) > 24 || !lastW) {
+        lastW = w;
+        const h = window.visualViewport && w < 768 ? window.visualViewport.height : window.innerHeight;
+        if (h > 420) {
+          document.documentElement.style.setProperty('--first-fold-svh', `${Math.round(h)}px`);
+        }
+      }
+    };
+    const handleOrientation = () => setTimeout(syncFold, 120);
+    syncFold();
+    window.addEventListener('resize', syncFold, { passive: true });
+    window.addEventListener('orientationchange', handleOrientation, { passive: true });
+    return () => {
+      window.removeEventListener('resize', syncFold);
+      window.removeEventListener('orientationchange', handleOrientation);
+    };
+  }, []);
+
+  // Load Super Admin Academic Calendar from Firestore + live minute countdown tick
+  useEffect(() => {
+    let active = true;
+    fetchAcademicCalendar(db).then((loaded) => {
+      if (active) setCalendarCfg(loaded);
+    });
+    const onCalendarEvent = (e) => {
+      setCalendarCfg(e?.detail || getCachedAcademicCalendar());
+    };
+    window.addEventListener(ACADEMIC_CALENDAR_EVENT, onCalendarEvent);
+    const interval = setInterval(() => setNowTick(Date.now()), 60000);
+    return () => {
+      active = false;
+      window.removeEventListener(ACADEMIC_CALENDAR_EVENT, onCalendarEvent);
+      clearInterval(interval);
+    };
+  }, [db]);
+
+  const academicCountdown = resolveAcademicCountdown(calendarCfg, nowTick);
 
   // Super Admin Landing CTA Posture Sync
   const [landingCtaMode, setLandingCtaMode] = useState(() =>
@@ -274,7 +355,7 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
             className="text-[#13519C] flex items-center pointer-events-auto -ml-1 sm:-ml-2 shrink-0 cursor-pointer drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)]"
           >
             <FundileLogo
-              viewBox="112 15 2010 710"
+              viewBox="112 15 2150 710"
               wordmarkColor="#13519C"
               className="h-11 sm:h-16 md:h-[4.5rem] w-auto transition-transform duration-200"
               style={{
@@ -327,193 +408,231 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
 
       <main>
         {/* ===================================================================== */}
-        {/* 1. HERO STAGE: Flowing 3D Silk Ribbon + Left-Aligned Afacad Headline  */}
-        {/*    + Iterating Slot Machine (Orange Fullstop on 'every subject.')     */}
+        {/* FIRST-FOLD STAGE (100svh across Samsung Internet, Safari, Chrome, FF) */}
         {/* ===================================================================== */}
-        <section
-          id="learner-screen-top"
-          className="relative overflow-hidden bg-white pt-28 sm:pt-36 lg:pt-40 pb-10 sm:pb-14 scroll-mt-28"
-        >
-          <HeroSilkRibbonCanvas />
+        <div id="first-fold-stage" className="first-fold-stage bg-white">
+          {/* 1. HERO STAGE: Sweeping Graduation Tassel + Left-Aligned Afacad H1 */}
+          <section
+            id="learner-screen-top"
+            className="hero-fold-body relative overflow-hidden bg-white scroll-mt-28"
+          >
+            <HeroSilkRibbonCanvas />
 
-          <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
-            <div className="max-w-2xl text-left">
-              {/* Eyebrow + Short Orange Accent Bar */}
-              <p className="text-sm sm:text-lg font-semibold text-[#155EEF] leading-snug tracking-tight">
-                Grade 7–12 personalized
-                <br className="sm:hidden" /> learning management system
-              </p>
-              <div className="mt-2.5 mb-5 sm:mb-6 w-14 h-1 rounded-full bg-gradient-to-r from-[#FFA000] to-[#FF7300]" />
-
-              {/* Left-Aligned Afacad H1 + Upward Slot Machine */}
-              <h1
-                style={{ fontFamily: 'Afacad, sans-serif' }}
-                className="font-bold tracking-tight text-[#061B3A]"
-              >
-                <span className="block text-[2.85rem] sm:text-6xl lg:text-[4.5rem] leading-[1.04] text-[#061B3A]">
-                  {HERO_COPY.titlePrefix}
-                </span>
-
-                <span
-                  className="block overflow-hidden text-[2.75rem] sm:text-6xl lg:text-[4.5rem] mt-0.5"
-                  style={{ height: '1.15em', lineHeight: '1.15' }}
-                  aria-live="polite"
-                  aria-label={SLOT_ITEMS[slotIdx]}
-                >
-                  <span
-                    className="relative block"
-                    style={{
-                      transform: `translateY(calc(${-slotIdx} * 1.15em))`,
-                      transition: isReelResetting
-                        ? 'none'
-                        : 'transform 0.35s cubic-bezier(0.4,0,0.2,1)',
-                      lineHeight: '1.15',
-                      willChange: 'transform',
-                    }}
-                  >
-                    {SLOT_ITEMS.map((item, i) => {
-                      const isEverySubject = item === 'every subject.';
-                      const isLongTitle =
-                        item === 'Mathematical Literacy' || item === 'Technical Mathematics';
-                      return (
-                        <span
-                          key={`${item}-${i}`}
-                          data-testid={
-                            isEverySubject && i === SLOT_ITEMS_BASE.length - 1
-                              ? 'slot-every-subject'
-                              : undefined
-                          }
-                          className="flex items-center whitespace-nowrap"
-                          style={{ height: '1.15em' }}
-                        >
-                          {isEverySubject ? (
-                            <>
-                              <span className="text-[#155EEF]">every subject</span>
-                              <span className="text-[#FF8A00]">.</span>
-                            </>
-                          ) : isLongTitle ? (
-                            <span className="text-[#FF8A00] text-[0.78em] sm:text-[0.86em] leading-none">
-                              {item}
-                            </span>
-                          ) : (
-                            <span className="text-[#FF8A00]">{item}</span>
-                          )}
-                        </span>
-                      );
-                    })}
-                  </span>
-                </span>
-              </h1>
-
-              {/* High-Contrast Summary Copy */}
-              <p className="mt-4 sm:mt-5 text-base sm:text-xl text-[#243B5A] max-w-xl leading-relaxed font-medium">
-                {HERO_COPY.summary}
-              </p>
-
-              {/* Hero Bottom Exploration Pills: ONLY [How it works ↓] + [Pricing] */}
-              <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-                <button
-                  type="button"
-                  data-testid="btn-landing-how-it-works"
-                  onClick={() => scrollToSection('glimpse')}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-white px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base font-bold text-[#061B3A] border border-[#CFE2FF] shadow-[0_14px_30px_-10px_rgba(21,94,239,0.24)] hover:border-[#155EEF] hover:bg-[#EEF5FF]/70 hover:-translate-y-0.5 transition cursor-pointer"
-                >
-                  <span className="w-6 h-6 rounded-full bg-[#155EEF] text-white inline-flex items-center justify-center shrink-0 shadow-[0_4px_10px_rgba(21,94,239,0.38)]">
-                    <Play className="w-3 h-3 ml-0.5 fill-current" />
-                  </span>
-                  <span>{HERO_COPY.secondaryCta}</span>
-                </button>
-
-                <button
-                  type="button"
-                  data-testid="btn-landing-pricing"
-                  onClick={() => scrollToSection('pricing')}
-                  className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-sm px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base font-bold text-[#061B3A] border-[1.5px] border-[#155EEF]/65 shadow-[0_12px_26px_-10px_rgba(21,94,239,0.18)] hover:bg-[#EEF5FF] hover:border-[#155EEF] hover:-translate-y-0.5 transition cursor-pointer"
-                >
-                  <Tag className="w-4 h-4 text-[#155EEF] shrink-0" />
-                  <span>{HERO_COPY.pricingPillCta}</span>
-                </button>
-              </div>
-
-              {/* Hero Closing Line: Free trial — No card required. Plans from R80/month */}
-              <div className="mt-7 sm:mt-8 flex items-center gap-3 max-w-lg">
-                <span className="h-px w-8 sm:w-12 bg-[#CFE2FF] shrink-0" />
-                <p className="text-xs sm:text-sm font-medium text-[#476082]">
-                  <button
-                    type="button"
-                    data-testid="btn-hero-primary-cta"
-                    onClick={onGetStarted}
-                    className="font-bold text-[#FF7A00] hover:underline underline-offset-4 cursor-pointer"
-                  >
-                    {isDirectAuthMode ? 'Create account' : 'Free trial'}
-                  </button>
-                  {!isDirectAuthMode && <span> — {HERO_COPY.trialNote} </span>}
-                  {isDirectAuthMode && <span> · </span>}
-                  <button
-                    type="button"
-                    data-testid="hero-pricing-anchor"
-                    onClick={() => scrollToSection('pricing')}
-                    className="font-bold text-[#155EEF] hover:underline underline-offset-4 cursor-pointer"
-                  >
-                    {HERO_COPY.pricingAnchorLabel}
-                  </button>
+            <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8">
+              <div className="max-w-2xl text-left">
+                {/* Eyebrow + Short Orange Accent Bar + Mobile & Desktop Availability Line */}
+                <p className="text-xs sm:text-lg font-semibold text-[#155EEF] leading-snug tracking-tight">
+                  Grade 7–12 personalized
+                  <br className="sm:hidden" /> learning management system
                 </p>
-                <span className="h-px flex-1 bg-[#CFE2FF] hidden sm:block" />
+                <div className="mt-1.5 sm:mt-2 w-14 h-1 rounded-full bg-gradient-to-r from-[#FFA000] to-[#FF7300]" />
+                <p
+                  data-testid="hero-device-line"
+                  className="mt-1.5 sm:mt-2 mb-2 sm:mb-4 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-[#476082] tracking-tight"
+                >
+                  <Smartphone className="w-3.5 h-3.5 text-[#155EEF] shrink-0" />
+                  <Laptop className="w-4 h-4 text-[#155EEF] shrink-0" />
+                  <span>{HERO_COPY.deviceLine}</span>
+                </p>
+
+                {/* Left-Aligned Afacad H1 + Upward Slot Machine */}
+                <h1
+                  style={{ fontFamily: 'Afacad, sans-serif' }}
+                  className="font-bold tracking-tight text-[#061B3A]"
+                >
+                  <span className="hero-fluid-h1 block leading-[1.03] text-[#061B3A]">
+                    {HERO_COPY.titlePrefix}
+                  </span>
+
+                  <span
+                    className="hero-fluid-h1 block overflow-hidden mt-0.5"
+                    style={{ height: '1.15em', lineHeight: '1.15' }}
+                    aria-live="polite"
+                    aria-label={SLOT_ITEMS[slotIdx]}
+                  >
+                    <span
+                      className="relative block"
+                      style={{
+                        transform: `translateY(calc(${-slotIdx} * 1.15em))`,
+                        transition: isReelResetting
+                          ? 'none'
+                          : 'transform 0.35s cubic-bezier(0.4,0,0.2,1)',
+                        lineHeight: '1.15',
+                        willChange: 'transform',
+                      }}
+                    >
+                      {SLOT_ITEMS.map((item, i) => {
+                        const isEverySubject = item === 'every subject.';
+                        const isLongTitle =
+                          item === 'Mathematical Literacy' || item === 'Technical Mathematics';
+                        return (
+                          <span
+                            key={`${item}-${i}`}
+                            data-testid={
+                              isEverySubject && i === SLOT_ITEMS_BASE.length - 1
+                                ? 'slot-every-subject'
+                                : undefined
+                            }
+                            className="flex items-center whitespace-nowrap"
+                            style={{ height: '1.15em' }}
+                          >
+                            {isEverySubject ? (
+                              <>
+                                <span className="text-[#155EEF]">every subject</span>
+                                <span className="text-[#FF8A00]">.</span>
+                              </>
+                            ) : isLongTitle ? (
+                              <span className="text-[#FF8A00] text-[0.78em] sm:text-[0.86em] leading-none">
+                                {item}
+                              </span>
+                            ) : (
+                              <span className="text-[#FF8A00]">{item}</span>
+                            )}
+                          </span>
+                        );
+                      })}
+                    </span>
+                  </span>
+                </h1>
+
+                {/* High-Contrast Summary Copy */}
+                <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg lg:text-xl text-[#243B5A] max-w-[18rem] sm:max-w-xl leading-snug sm:leading-relaxed font-medium">
+                  {HERO_COPY.summary}
+                </p>
+
+                {/* Hero Bottom Exploration Pills: ONLY [How it works ↓] + [Pricing] */}
+                <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-4">
+                  <button
+                    type="button"
+                    data-testid="btn-landing-how-it-works"
+                    onClick={() => scrollToSection('glimpse')}
+                    className="inline-flex items-center gap-2 sm:gap-2.5 rounded-full bg-white px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-base font-bold text-[#061B3A] border border-[#CFE2FF] shadow-[0_14px_30px_-10px_rgba(21,94,239,0.24)] hover:border-[#155EEF] hover:bg-[#EEF5FF]/70 hover:-translate-y-0.5 transition cursor-pointer"
+                  >
+                    <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#155EEF] text-white inline-flex items-center justify-center shrink-0 shadow-[0_4px_10px_rgba(21,94,239,0.38)]">
+                      <Play className="w-2.5 h-2.5 sm:w-3 sm:h-3 ml-0.5 fill-current" />
+                    </span>
+                    <span>{HERO_COPY.secondaryCta}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-testid="btn-landing-pricing"
+                    onClick={() => scrollToSection('pricing')}
+                    className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/95 backdrop-blur-sm px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-base font-bold text-[#061B3A] border-[1.5px] border-[#155EEF]/65 shadow-[0_12px_26px_-10px_rgba(21,94,239,0.18)] hover:bg-[#EEF5FF] hover:border-[#155EEF] hover:-translate-y-0.5 transition cursor-pointer"
+                  >
+                    <Tag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#155EEF] shrink-0" />
+                    <span>{HERO_COPY.pricingPillCta}</span>
+                  </button>
+                </div>
+
+                {/* Hero Closing Line: Free trial — No card required. Plans from R80/month */}
+                <div className="mt-3.5 sm:mt-6 flex items-center gap-2.5 sm:gap-3 max-w-lg">
+                  <span className="h-px w-6 sm:w-12 bg-[#CFE2FF] shrink-0" />
+                  <p className="text-[11px] sm:text-sm font-medium text-[#476082]">
+                    <button
+                      type="button"
+                      data-testid="btn-hero-primary-cta"
+                      onClick={onGetStarted}
+                      className="font-bold text-[#FF7A00] hover:underline underline-offset-4 cursor-pointer"
+                    >
+                      {isDirectAuthMode ? 'Create account' : 'Free trial'}
+                    </button>
+                    {!isDirectAuthMode && <span> — {HERO_COPY.trialNote} </span>}
+                    {isDirectAuthMode && <span> · </span>}
+                    <button
+                      type="button"
+                      data-testid="hero-pricing-anchor"
+                      onClick={() => scrollToSection('pricing')}
+                      className="font-bold text-[#155EEF] hover:underline underline-offset-4 cursor-pointer"
+                    >
+                      {HERO_COPY.pricingAnchorLabel}
+                    </button>
+                  </p>
+                  <span className="h-px flex-1 bg-[#CFE2FF] hidden sm:block" />
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ===================================================================== */}
-        {/* 2. PROOF STRIP HEADED BY "Use Fundile, become a top student."         */}
-        {/* ===================================================================== */}
-        <ScrollReveal delay={0.05}>
-          <section id="proof-strip" className="pt-4 pb-10 px-5 sm:px-6">
-            <div className="max-w-5xl mx-auto">
+          {/* ===================================================================== */}
+          {/* 2. PROOF STRIP HEADED BY "Use Fundile, become a top student."         */}
+          {/* ===================================================================== */}
+          <section id="proof-strip" className="shrink-0 pt-1 sm:pt-2 pb-1 sm:pb-3 px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto">
               <h2
                 data-testid="proof-strip-heading"
                 style={{ fontFamily: 'Afacad, sans-serif' }}
-                className="text-2xl sm:text-4xl font-bold tracking-tight text-center text-[#061B3A] mb-5 sm:mb-6"
+                className="text-lg sm:text-3xl lg:text-[2.15rem] font-bold tracking-tight text-center text-[#061B3A] mb-2 sm:mb-3.5"
               >
                 Use Fundile, <span className="text-brand-gradient">become a top student</span>
                 <span className="text-[#FF8A00]">.</span>
               </h2>
 
-              <div className="card-ice-luminous rounded-[26px] px-5 sm:px-8 py-6 sm:py-7">
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-4 lg:gap-0 lg:divide-x lg:divide-[#CFE2FF] text-center">
+              <div className="proof-card-shell card-ice-luminous rounded-[20px] sm:rounded-[26px] px-3.5 sm:px-6 py-2.5 sm:py-5">
+                <div className="grid grid-cols-2 lg:grid-cols-5 gap-y-2.5 gap-x-3 sm:gap-y-4 sm:gap-x-4 lg:gap-0 lg:divide-x lg:divide-[#CFE2FF]">
                   {PROOF_STRIP_METRICS.map((metric) => {
                     const isAmber = metric.key === 'verified';
                     return (
-                      <div key={metric.value} className="px-3 flex flex-col items-center">
+                      <div
+                        key={metric.value}
+                        className="px-1 sm:px-2.5 flex items-center sm:flex-col gap-2 sm:gap-0 text-left sm:text-center"
+                      >
                         <div
-                          className={`w-9 h-9 rounded-xl bg-white flex items-center justify-center mb-2.5 ${
+                          className={`proof-icon-box w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white flex items-center justify-center shrink-0 sm:mb-2 ${
                             isAmber
                               ? 'text-[#FF7A00] border border-[#FFE0B2] shadow-[0_6px_16px_-4px_rgba(255,122,0,0.25)]'
                               : 'text-[#155EEF] border border-[#D6E6FF] shadow-[0_6px_16px_-4px_rgba(21,94,239,0.22)]'
                           }`}
                         >
-                          {metric.key === 'subjects' && <BookOpen className="w-5 h-5" />}
-                          {metric.key === 'topics' && <Trophy className="w-5 h-5" />}
-                          {metric.key === 'verified' && <ShieldCheck className="w-5 h-5" />}
-                          {metric.key === 'data' && <Zap className="w-5 h-5" />}
+                          {metric.key === 'subjects' && <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />}
+                          {metric.key === 'topics' && <Trophy className="w-4 h-4 sm:w-5 sm:h-5" />}
+                          {metric.key === 'verified' && <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />}
+                          {metric.key === 'data' && <Zap className="w-4 h-4 sm:w-5 sm:h-5" />}
                         </div>
-                        <div
-                          style={{ fontFamily: 'Afacad, sans-serif' }}
-                          className={`text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight ${metric.accentClass}`}
-                        >
-                          {metric.value}
-                        </div>
-                        <div className="mt-0.5 text-xs text-[#476082] font-medium">
-                          {metric.caption}
+                        <div className="min-w-0">
+                          <div
+                            style={{ fontFamily: 'Afacad, sans-serif' }}
+                            className={`proof-metric-val text-[15px] sm:text-2xl lg:text-[1.7rem] font-bold tracking-tight leading-tight whitespace-nowrap ${metric.accentClass}`}
+                          >
+                            {metric.value}
+                          </div>
+                          <div className="text-[10px] sm:text-xs text-[#476082] font-medium leading-tight">
+                            {metric.caption}
+                          </div>
                         </div>
                       </div>
                     );
                   })}
+
+                  {/* 5th Pillar: Live South African Academic Calendar Countdown */}
+                  <div
+                    data-testid="proof-academic-countdown"
+                    className="col-span-2 lg:col-span-1 pt-2 lg:pt-0 border-t border-[#CFE2FF]/80 lg:border-t-0 px-1 sm:px-2.5 flex items-center justify-center lg:flex-col gap-2 lg:gap-0 text-left lg:text-center"
+                  >
+                    <div className="proof-icon-box w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-[#FF7A00] border border-[#FFE0B2] shadow-[0_6px_16px_-4px_rgba(255,122,0,0.25)] flex items-center justify-center shrink-0 lg:mb-2">
+                      <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
+                    </div>
+                    <div className="min-w-0 flex items-baseline gap-2 lg:block">
+                      <div
+                        data-testid="academic-countdown-value"
+                        style={{ fontFamily: 'Afacad, sans-serif' }}
+                        className="proof-metric-val text-[15px] sm:text-2xl lg:text-[1.7rem] font-bold text-[#FF7A00] tracking-tight leading-tight whitespace-nowrap"
+                      >
+                        {academicCountdown.value}
+                      </div>
+                      <div
+                        data-testid="academic-countdown-caption"
+                        className="text-[10px] sm:text-xs text-[#476082] font-medium leading-tight whitespace-nowrap"
+                      >
+                        {academicCountdown.caption}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </section>
-        </ScrollReveal>
+        </div>
 
         {/* ===================================================================== */}
         {/* 3. CENTERPIECE: SELF-CONTAINED SUBJECT SCREENS + SIMULEARN STAGE      */}
@@ -897,7 +1016,7 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
         {/* ===================================================================== */}
         <ScrollReveal delay={0.08}>
           <section id="interest-form" className="py-8 px-6 max-w-6xl mx-auto scroll-mt-28">
-            <DemandCaptureForm isLightPalette={true} />
+            <DemandCaptureForm db={db} isLightPalette={true} />
           </section>
         </ScrollReveal>
 
@@ -951,7 +1070,7 @@ const LandingPage = ({ onGetStarted, onSignIn, onViewSubscription, onNavigatePri
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-10">
             <div className="space-y-4">
               <FundileLogo
-                viewBox="112 15 2010 710"
+                viewBox="112 15 2150 710"
                 wordmarkColor="#13519C"
                 className="h-12 sm:h-14 w-auto"
               />

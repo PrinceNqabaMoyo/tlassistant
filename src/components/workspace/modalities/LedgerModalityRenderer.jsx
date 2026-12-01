@@ -1,5 +1,26 @@
 import React, { useState, useEffect } from 'react';
-import { Lightbulb, BookOpen, ChevronDown, ChevronUp, Loader2 } from 'lucide-react';
+import { Lightbulb, BookOpen, ChevronDown, ChevronUp, Loader2, Eye, RotateCcw } from 'lucide-react';
+
+function formatSaModelCellValue(rawVal) {
+    if (rawVal === undefined || rawVal === null) return '';
+    const trimmed = String(rawVal).trim();
+    if (!trimmed) return '';
+    if (/^-?\d+(?:\.\d+)?$/.test(trimmed)) {
+        const num = Number(trimmed);
+        if (!Number.isFinite(num)) return trimmed;
+        const neg = num < 0;
+        const absVal = Math.abs(num);
+        if (trimmed.includes('.')) {
+            const decLen = Math.min(2, Math.max(2, (trimmed.split('.')[1] || '').length));
+            const [intPart, decPart] = absVal.toFixed(decLen).split('.');
+            const spacedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            return `${neg ? '-' : ''}${spacedInt},${decPart}`;
+        }
+        const spacedInt = String(Math.round(absVal)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return `${neg ? '-' : ''}${spacedInt}`;
+    }
+    return trimmed;
+}
 
 export default function LedgerModalityRenderer({
     question,
@@ -9,8 +30,15 @@ export default function LedgerModalityRenderer({
     isChecking,
     showDynamicScaffold,
     onToggleScaffold,
+    progressionMode = 'scaffold',
+    practiceRetryMode = false,
 }) {
     if (!question) return null;
+
+    // Pre-submit inline cell hints and transaction rules are unlocked in 1. Guided (scaffold) and Practice Retry,
+    // and locked during 2. Practice Attempt 1, 0. Diagnostic, and 3. Exam (assessment).
+    const areInlineCellHintsUnlocked =
+        progressionMode === 'scaffold' || Boolean(practiceRetryMode) || Boolean(result);
 
     const questionStorageKey = question?.id ? `fundile_draft_cells_${question.id}` : null;
     const offlineStorageKey = question?.id ? `fundile_offline_draft_cells_${question.id}` : null;
@@ -349,10 +377,16 @@ export default function LedgerModalityRenderer({
                 });
             }
 
-            setCellValues((prev) => ({
-                ...prev,
-                ...expected,
-            }));
+            setCellValues((prev) => {
+                const formattedExpected = {};
+                Object.entries(expected).forEach(([k, v]) => {
+                    formattedExpected[k] = formatSaModelCellValue(v);
+                });
+                return {
+                    ...prev,
+                    ...formattedExpected,
+                };
+            });
             setRevealedMemo(true);
         } else {
             if (savedLearnerValues) {
@@ -362,29 +396,23 @@ export default function LedgerModalityRenderer({
         }
     };
 
-    const activeHint = activeCellId ? getCellHint(activeCellId) : null;
+    const activeHint = areInlineCellHintsUnlocked && activeCellId ? getCellHint(activeCellId) : null;
 
     return (
         <div className="space-y-4 font-sans">
-            {/* Model Solution Populated Banner */}
+            {/* Read-Only Model Solution Status Strip (Single Restore CTA lives next to Check Table below) */}
             {revealedMemo && (
-                <div data-testid="banner-ledger-memo-active" className="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900 flex items-center justify-between shadow-2xs font-sans">
-                    <div className="flex items-center gap-2">
-                        <span className="font-bold">📖 Model Solution Populated in Table:</span>
-                        <span>Studying expected journal values. Click &quot;Restore My Entries&quot; to continue your attempt.</span>
-                    </div>
-                    <button
-                        type="button"
-                        onClick={handleToggleRevealExpectedAnswers}
-                        className="text-amber-800 font-bold underline cursor-pointer text-xs shrink-0 ml-2"
-                    >
-                        Restore My Entries
-                    </button>
+                <div data-testid="banner-ledger-memo-active" className="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 flex items-center gap-2 shadow-2xs font-sans">
+                    <BookOpen className="w-4 h-4 text-amber-700 shrink-0" />
+                    <span>
+                        <strong>Model Solution Shown in Table:</strong> Review the South African formatted figures below, then use the button next to Check Table to return to your own entries.
+                    </span>
                 </div>
             )}
 
-            {/* Dynamic Ledger Scaffold Guidance */}
-            <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-3.5 transition-all">
+            {/* Dynamic Ledger Scaffold Guidance (Unlocked in 1. Guided & Practice Retry; hidden in unassisted Practice Attempt 1 & Exam) */}
+            {areInlineCellHintsUnlocked && (
+                <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-3.5 transition-all">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                         <span className="grid place-items-center h-6 w-6 rounded-lg bg-[#13519C] text-white text-xs font-bold">
@@ -422,7 +450,8 @@ export default function LedgerModalityRenderer({
                         </div>
                     </div>
                 )}
-            </div>
+                </div>
+            )}
 
             {/* Statement Header Bar (Business Name, Period, Statement Title) */}
             {titleFields && titleFields.length > 0 && (
@@ -610,7 +639,7 @@ export default function LedgerModalityRenderer({
                                                         data-testid={`ledger-cell-${cellId}`}
                                                         value={cellVal}
                                                         onChange={(e) => handleCellChange(cellId, e.target.value)}
-                                                        className={`w-full px-2 py-1.5 ${cellHint ? 'pr-6' : 'pr-1.5'} rounded-md border text-xs transition outline-none ${
+                                                        className={`w-full px-2 py-1.5 ${(cellHint && areInlineCellHintsUnlocked) ? 'pr-6' : 'pr-1.5'} rounded-md border text-xs transition outline-none ${
                                                             colMeta.isNumeric
                                                                 ? 'text-right font-mono font-bold'
                                                                 : colMeta.isCenter
@@ -629,14 +658,14 @@ export default function LedgerModalityRenderer({
                                                         }`}
                                                         placeholder="..."
                                                     />
-                                                    {cellHint && (
+                                                    {cellHint && areInlineCellHintsUnlocked && (
                                                         <button
                                                             type="button"
                                                             onClick={() => setActiveCellId((prev) => prev === cellId ? null : cellId)}
                                                             title="Hint available"
-                                                            className="absolute right-1 text-[11px] opacity-75 hover:opacity-100 cursor-pointer"
+                                                            className="absolute right-1 text-amber-600 hover:text-amber-800 cursor-pointer p-0.5"
                                                         >
-                                                            💡
+                                                            <Lightbulb className="w-3.5 h-3.5" />
                                                         </button>
                                                     )}
                                                 </div>
@@ -741,7 +770,17 @@ export default function LedgerModalityRenderer({
                                     : 'bg-white text-[#13519C] border border-[#13519C]/40 hover:bg-blue-50'
                             }`}
                         >
-                            <span>{revealedMemo ? '↩ Restore My Entries' : '👁️ Show Model Answer'}</span>
+                            {revealedMemo ? (
+                                <>
+                                    <RotateCcw className="w-3.5 h-3.5" />
+                                    <span>Restore My Entries</span>
+                                </>
+                            ) : (
+                                <>
+                                    <Eye className="w-3.5 h-3.5" />
+                                    <span>Show Model Answer</span>
+                                </>
+                            )}
                         </button>
                     )}
                     <button

@@ -1,13 +1,13 @@
-"""Deterministic 2D South African Accounting Source Document SVG Stimulus Builder.
+"""Deterministic 2D South African Accounting Source Document & Financial Extract SVG Builder.
 
-Replaces generic conceptual boxes on Accounting questions with authentic, seed-varied
-examination source document stimuli (Tax Invoices, Cash Register Rolls, Bank Statement
-Extracts, Payslip Advices, Stock Cards & Trial Balance Extracts).
+Renders authentic, seed-varied examination source documents and named financial statement
+extracts (Tax Invoices, Cash Register Rolls, Bank Statement Extracts, Payslip Advices,
+Stock Count Cards, Trial Balance Extracts & Named Financial Statement Extracts).
 
-Strict Stage D6 Compliance:
-  - Explicit `viewBox="0 0 600 260"`
+Strict Stage D6 & Curriculum Authenticity Compliance:
+  - Explicit `viewBox="0 0 600 <height>"`
   - >= 12 SVG vector primitives (`<rect>`, `<line>`, `<path>`, `<circle>`, `<text>`)
-  - Seed-varied document numbers, dates, and given source amounts
+  - Named curriculum line-item labels (zero 'Source Extract Figure 1' or raw 'AFS EXTRACT')
   - Zero Answer Leak: prints ONLY given source figures already stated in the prompt;
     computed target cell values in `correct_map` are never rendered inside `<svg>`.
 """
@@ -31,12 +31,12 @@ def build_source_document_svg(
     given_lines: List[Tuple[str, str]],
     footnote: str = "",
 ) -> Dict[str, str]:
-    """Render an archival-paper South African accounting source document SVG."""
-    header_fill = "#13519C" if "INVOICE" in doc_type.upper() or "STATEMENT" in doc_type.upper() else "#1E293B"
+    """Render an archival-paper South African accounting source document or named financial extract SVG."""
+    header_fill = "#13519C" if "INVOICE" in doc_type.upper() or "STATEMENT" in doc_type.upper() or "EXTRACT" in doc_type.upper() else "#1E293B"
     accent_fill = "#D97706"
     rows_y_start = 104
     row_step = 24
-    visible_lines = given_lines[:5]
+    visible_lines = given_lines[:6]
     height = max(250, rows_y_start + len(visible_lines) * row_step + 56)
 
     line_svg_parts: List[str] = []
@@ -59,15 +59,15 @@ def build_source_document_svg(
         f'<path d="M36 38 L39 41 L45 35" stroke="#FFFFFF" stroke-width="2" fill="none" />'
         f'<text x="58" y="34" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">{_esc(biz_name)}</text>'
         f'<text x="58" y="51" font-family="system-ui, sans-serif" font-size="10.5" fill="#DBEAFE">{_esc(subtitle)}</text>'
-        f'<rect x="430" y="22" width="138" height="32" rx="6" fill="#0F172A" fill-opacity="0.35" stroke="#93C5FD" stroke-width="0.8" />'
-        f'<text x="499" y="35" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#FDE68A">{_esc(doc_type)}</text>'
-        f'<text x="499" y="48" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFFFF">{_esc(doc_ref)} · {_esc(date_label)}</text>'
+        f'<rect x="386" y="21" width="182" height="34" rx="6" fill="#0F172A" fill-opacity="0.35" stroke="#93C5FD" stroke-width="0.8" />'
+        f'<text x="477" y="35" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#FDE68A">{_esc(doc_type)}</text>'
+        f'<text x="477" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#FFFFFF">{_esc(doc_ref)} · {_esc(date_label)}</text>'
         f'<line x1="36" y1="82" x2="564" y2="82" stroke="#CBD5E1" stroke-width="1" />'
-        f'<text x="48" y="77" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#64748B">SOURCE PARTICULAR / EXTRACT</text>'
-        f'<text x="552" y="77" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#64748B">SOURCE FIGURE</text>'
+        f'<text x="48" y="77" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#64748B">ACCOUNTING LINE ITEM / SOURCE DETAIL</text>'
+        f'<text x="552" y="77" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#64748B">GIVEN AMOUNT / RATE</text>'
         + "".join(line_svg_parts)
         + f'<line x1="36" y1="{foot_y - 16}" x2="564" y2="{foot_y - 16}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 3" />'
-        f'<text x="48" y="{foot_y}" font-family="system-ui, sans-serif" font-size="10" fill="#475569">{_esc(footnote or "Complete all unshaded accounting stationery cells below using the source extract above.")}</text>'
+        f'<text x="48" y="{foot_y}" font-family="system-ui, sans-serif" font-size="10" fill="#475569">{_esc(footnote or "Complete all unshaded accounting stationery cells below using the source information above.")}</text>'
         f'</svg>'
     )
     return {

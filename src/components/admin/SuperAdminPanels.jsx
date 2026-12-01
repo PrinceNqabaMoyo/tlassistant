@@ -441,7 +441,7 @@ export function CompetitionSetupView({ onBack }) {
 /**
  * 4. System Settings View
  */
-export function SystemSettingsView({ onBack }) {
+export function SystemSettingsView({ onBack, onOpenAcademicCalendar }) {
   const [settings, setSettings] = useState(() => ({
     defaultTerm: '1',
     dataSavingMode: true,
@@ -536,6 +536,24 @@ export function SystemSettingsView({ onBack }) {
                 Strict &lt; 2 MB data budget per learner session
               </label>
             </div>
+          </div>
+
+          <div className="sm:col-span-2 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-bold text-slate-800">Academic Calendar &amp; Landing Countdown Dates</div>
+              <p className="text-[11px] text-slate-500 mt-0.5">
+                Configure Term 1–4 start/close dates, June supplemental window, and Gr 12 final exam countdowns.
+              </p>
+            </div>
+            {onOpenAcademicCalendar && (
+              <button
+                type="button"
+                onClick={onOpenAcademicCalendar}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-[#13519C]/30 bg-blue-50 hover:bg-blue-100 text-[#13519C] text-xs font-bold transition shrink-0 cursor-pointer"
+              >
+                <span>Adjust Term &amp; Exam Dates →</span>
+              </button>
+            )}
           </div>
 
           <div className="sm:col-span-2 pt-3 border-t border-slate-100">

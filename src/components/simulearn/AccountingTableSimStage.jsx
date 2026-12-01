@@ -20,6 +20,8 @@ export default function AccountingTableSimStage({
   const headers = Array.isArray(script?.headers) ? script.headers : [];
   const initialRows = Array.isArray(script?.initial_rows) ? script.initial_rows : [];
   const businessTitle = script?.business_title || '';
+  const isDeriveStep = currentFrame?.action === 'derive_cell';
+  const workingSteps = Array.isArray(currentFrame?.working_steps) ? currentFrame.working_steps : [];
 
   return (
     <div
@@ -47,13 +49,52 @@ export default function AccountingTableSimStage({
               </span>
             )}
           </div>
-          {currentFrame?.formula_note && (
+          {currentFrame?.formula_note && !isDeriveStep && (
             <div className="text-xs sm:text-sm font-semibold text-slate-800 pt-0.5">
               <MathText text={currentFrame.formula_note} />
             </div>
           )}
         </div>
       </div>
+
+      {/* Dedicated Rough Calculation Scratchpad (shown BEFORE posting derived figures into stationery) */}
+      {isDeriveStep && (
+        <div
+          data-testid="simulearn-working-scratchpad"
+          className="rounded-xl border-2 border-amber-300 bg-amber-50/95 px-4 py-3 shadow-2xs space-y-1.5"
+        >
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-950 font-mono">
+              {currentFrame?.working_title || 'Rough Calculation Scratchpad'}
+            </span>
+            <span className="text-[10px] font-semibold text-amber-800 bg-white/80 px-2 py-0.5 rounded border border-amber-200">
+              Derive first → Post clean figure next
+            </span>
+          </div>
+          {workingSteps.length > 0 ? (
+            <div className="space-y-1">
+              {workingSteps.map((stepLine, idx) => (
+                <div
+                  key={idx}
+                  className={`text-xs sm:text-sm ${
+                    idx === workingSteps.length - 1
+                      ? 'font-mono font-bold text-slate-950 bg-white px-2.5 py-1.5 rounded-lg border border-amber-200'
+                      : 'text-slate-700 font-medium'
+                  }`}
+                >
+                  <MathText text={stepLine} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            currentFrame?.formula_note && (
+              <div className="text-xs sm:text-sm font-mono font-bold text-slate-950 bg-white px-2.5 py-1.5 rounded-lg border border-amber-200">
+                <MathText text={currentFrame.formula_note} />
+              </div>
+            )
+          )}
+        </div>
+      )}
 
       {/* Authentic Paper-Light Accounting Stationery Sheet */}
       <div className="rounded-xl border-2 border-slate-300 bg-white shadow-xs overflow-hidden">
@@ -95,7 +136,9 @@ export default function AccountingTableSimStage({
                       ? isFilled
                         ? filledValue
                         : isActive
-                        ? '✎ ...'
+                        ? isDeriveStep
+                          ? '✎ Calculating...'
+                          : '✎ ...'
                         : ''
                       : cell.given_value || '';
 

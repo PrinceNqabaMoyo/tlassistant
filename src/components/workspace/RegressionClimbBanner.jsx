@@ -31,12 +31,15 @@ export default function RegressionClimbBanner({
     prerequisiteBanner?.target_grade ||
     null;
 
-  const conceptLabel =
+  const rawConceptLabel =
     prerequisiteBanner?.concept_label ||
     prerequisiteBanner?.prerequisite?.concept_label ||
     prerequisiteBanner?.gap_title ||
     prerequisiteBanner?.target_topic ||
     'Foundational Concept';
+  const conceptLabel = String(rawConceptLabel)
+    .replace(/\s*\(Expected in Grade\s*\d+\)\s*$/i, '')
+    .trim();
 
   const mathBridge =
     prerequisiteBanner?.math_tool_bridge ||
@@ -100,32 +103,35 @@ export default function RegressionClimbBanner({
       {prerequisiteBanner && (
         <div
           data-testid="banner-prerequisite-gap"
-          className="mt-2 rounded-2xl border border-amber-300 bg-amber-50/85 p-4 space-y-2.5 text-xs shadow-xs font-sans"
+          className="mt-2 rounded-2xl border-2 border-[#13519C] bg-gradient-to-r from-blue-50 via-indigo-50/80 to-amber-50/70 p-4 sm:p-5 space-y-3 text-xs shadow-sm font-sans"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <GitBranch className="w-4 h-4 text-amber-600 shrink-0" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FF9100] text-slate-950 font-extrabold text-[10px] uppercase tracking-wider font-mono">
+                <GitBranch className="w-3 h-3" />
+                2-Step Foundation Booster
+              </span>
               <span
-                className="font-bold text-slate-900 text-sm"
+                className="font-bold text-slate-950 text-sm sm:text-base"
                 style={{ fontFamily: 'Afacad, sans-serif' }}
               >
-                Prerequisite Concept Brick: {conceptLabel}
+                Foundation Booster Needed: {conceptLabel}
               </span>
             </div>
 
             {expectedGrade && (
               <span
                 data-testid="badge-expected-grade"
-                className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-200/80 border border-amber-400 text-amber-950 font-bold text-[11px] font-mono shrink-0"
+                className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-200/90 border border-amber-400 text-amber-950 font-bold text-[11px] font-mono shrink-0"
               >
                 Expected in Grade {expectedGrade}
               </span>
             )}
           </div>
 
-          <p className="text-slate-700 leading-relaxed">
+          <p className="text-slate-700 leading-relaxed text-xs sm:text-sm">
             {prerequisiteBanner.explanation ||
-              'Master 2 quick prerequisite questions in a row to climb straight back up to your current topic.'}
+              `Pause here for ~2 minutes to lock in this Grade ${expectedGrade || 'prior'} building block. Get 2 quick steps right in a row and you will return automatically to a fresh variant of this question.`}
           </p>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -133,9 +139,9 @@ export default function RegressionClimbBanner({
               type="button"
               data-testid="btn-start-micro-drill"
               onClick={() => onStartMicroDrill && onStartMicroDrill(prerequisiteBanner)}
-              className="px-3 py-1.5 rounded-lg bg-[#13519C] hover:bg-[#0f3f7a] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition shadow-2xs"
+              className="px-4 py-2.5 rounded-xl bg-[#13519C] hover:bg-[#0f3f7a] text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer transition shadow-xs"
             >
-              <span>Start 5-Min Prerequisite Drill &rarr;</span>
+              <span>Master 2-Step Foundation Booster (~2 min) &rarr;</span>
             </button>
 
             {mathBridge && onStartMathBridgeDrill && (
@@ -143,7 +149,7 @@ export default function RegressionClimbBanner({
                 type="button"
                 data-testid="btn-start-math-bridge-drill"
                 onClick={() => onStartMathBridgeDrill(mathBridge)}
-                className="px-3 py-1.5 rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-900 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition shadow-2xs"
+                className="px-3.5 py-2 rounded-xl border border-teal-300 bg-white hover:bg-teal-50 text-teal-900 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition shadow-2xs"
                 title={mathBridge.reason || 'Practice the underlying Mathematics skill'}
               >
                 <Calculator className="w-3.5 h-3.5 text-teal-700" />
@@ -158,10 +164,10 @@ export default function RegressionClimbBanner({
                 type="button"
                 data-testid="btn-launch-simulearn"
                 onClick={onLaunchSimuLearn}
-                className="text-xs font-bold text-indigo-700 bg-indigo-100/90 hover:bg-indigo-200/90 px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1 cursor-pointer transition shadow-2xs"
+                className="text-xs font-bold text-indigo-800 bg-white hover:bg-indigo-50 border border-indigo-200 px-3 py-2 rounded-xl inline-flex items-center gap-1.5 cursor-pointer transition shadow-2xs"
               >
                 <Play className="w-3 h-3 fill-current" />
-                <span>Watch SimuLearn Worked Solution</span>
+                <span>Watch Worked Example</span>
               </button>
             )}
           </div>

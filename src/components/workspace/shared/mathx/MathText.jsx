@@ -45,11 +45,12 @@ const INLINE_SYMBOL_REPLACEMENTS = [
     [/\\rightarrow\b|\\to\b/g, '→'],
     [/\\leftarrow\b/g, '←'],
     [/\bSS\[(M|A|CA)\]/g, '[$1]'],
+    [/\\%|%%/g, '%'],
     [/~/g, ' ']
 ];
 
-// Matches undelimited LaTeX fractions/roots or tokens with ^ / _ (exponents, units, chemical formulas, subscripts)
-const UNDELIMITED_MATH_TOKEN_REGEX = /(\\(?:frac\{[^{}]+\}\{[^{}]+\}|sqrt\{[^{}]+\})|[A-Za-z0-9)\]}]+(?:[\^_](?:\{[^{}]+\}|[+-]?\d+[+-]?|[a-zA-Z]))+)/g;
+// Matches undelimited LaTeX fractions/roots or genuine math/chemical exponents & subscripts (excluding snake_case identifiers like r0_c2)
+const UNDELIMITED_MATH_TOKEN_REGEX = /(\\(?:frac\{[^{}]+\}\{[^{}]+\}|sqrt\{[^{}]+\})|(?![rR]\d+_[cC]\d+\b)[A-Za-z0-9)\]}]+(?:[\^_](?:\{[^{}]+\}|[+-]?\d+[+-]?|[a-zA-Z](?![a-zA-Z0-9_])))+)/g;
 
 function renderKatexToString(mathStr, displayMode) {
     try {

@@ -15,233 +15,84 @@
       theme: {
         extend: {
           colors: {
-            blue: {
-              brand: '#155EEF',
-              vivid: '#0A66FF',
-              ink: '#061B3A',
-              slate: '#243B5A',
-              mist: '#EEF5FF',
-              ice: '#E5EFFF',
-              line: '#CFE2FF',
-            },
-            orange: {
-              brand: '#FF8A00',
-              vivid: '#FF7A00',
-              soft: '#FFF4E5',
-            }
+            blue: { brand: '#155EEF', vivid: '#0A66FF', ink: '#061B3A', slate: '#243B5A', mist: '#EEF5FF', ice: '#E5EFFF', line: '#CFE2FF' },
+            orange: { brand: '#FF8A00', vivid: '#FF7A00', soft: '#FFF4E5' }
           },
-          fontFamily: {
-            display: ['Afacad', 'sans-serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-        },
-      },
+          fontFamily: { display: ['Afacad', 'sans-serif'], sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
     };
   </script>
-
   <style>
-    .font-display,
-    .logo-wordmark {
-      font-family: 'Afacad', sans-serif !important;
-    }
+    .font-display, .logo-wordmark { font-family: 'Afacad', sans-serif !important; }
+    html { scroll-behavior: smooth; background-color: #FFFFFF; }
+    .text-brand-gradient { background: linear-gradient(92deg, #0A58EB 0%, #1B6EF3 52%, #FF7B00 64%, #FFA000 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; }
+    .btn-luminous-orange { background: linear-gradient(135deg, #FFA000 0%, #FF7700 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 12px 28px -6px rgba(255, 122, 0, 0.52); }
+    .btn-luminous-orange:hover { filter: brightness(1.04); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 16px 34px -6px rgba(255, 122, 0, 0.62); }
+    .btn-luminous-blue { background: linear-gradient(135deg, #1E70FF 0%, #0D4ED8 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 12px 28px -8px rgba(21, 94, 239, 0.48); }
+    .card-ice-luminous { background: linear-gradient(180deg, #F3F8FF 0%, #E7F1FF 100%); border: 1px solid #CFE2FF; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 20px 50px -24px rgba(21, 94, 239, 0.20); }
+    .card-white-pop { background: #FFFFFF; border: 1px solid #D6E6FF; box-shadow: 0 22px 56px -26px rgba(15, 75, 206, 0.18); }
+    .header-scroll-veil { opacity: 0; pointer-events: none; transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1); background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.93) 64%, rgba(255, 255, 255, 0.62) 84%, rgba(255, 255, 255, 0) 100%); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 100%); mask-image: linear-gradient(to bottom, #000 66%, transparent 100%); }
+    .header-scroll-veil.is-scrolled { opacity: 1; }
+    .sapphire-showcase-stage { position: relative; overflow: hidden; background: radial-gradient(56% 64% at 86% 18%, rgba(56, 189, 248, 0.42) 0%, transparent 66%), radial-gradient(48% 58% at 16% 86%, rgba(255, 145, 0, 0.36) 0%, transparent 66%), linear-gradient(128deg, #072563 0%, #1050D8 52%, #1D72FA 100%); box-shadow: 0 34px 85px -28px rgba(13, 78, 216, 0.46); }
+    .royal-chapter-band { position: relative; overflow: hidden; background: radial-gradient(45% 65% at 92% 16%, rgba(56, 189, 248, 0.34) 0%, transparent 68%), radial-gradient(42% 58% at 10% 90%, rgba(255, 148, 0, 0.28) 0%, transparent 66%), linear-gradient(118deg, #062158 0%, #1150D4 55%, #2278FF 100%); }
+    .royal-chapter-band::before { content: ""; position: absolute; width: 580px; height: 580px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); right: -190px; top: -220px; box-shadow: 0 0 0 56px rgba(255, 255, 255, 0.04), 0 0 0 116px rgba(255, 255, 255, 0.025); pointer-events: none; }
+    .section-ice-glow { background: radial-gradient(52% 48% at 12% 38%, rgba(21, 94, 239, 0.075) 0%, transparent 72%), radial-gradient(46% 44% at 88% 62%, rgba(255, 138, 0, 0.08) 0%, transparent 72%); }
 
-    html {
-      scroll-behavior: smooth;
-      background-color: #FFFFFF;
+    /* Cross-Browser First-Fold Viewport Frame (Samsung Internet, iOS Safari, Chrome, Firefox) */
+    .first-fold-stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100vh;
+      min-height: 100svh;
+      min-height: var(--first-fold-svh, 100svh);
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
     }
-
-    /* High-Key Luminous Brand Gradient Text (Crisp transition — zero muddy RGB grey midpoint) */
-    .text-brand-gradient {
-      background: linear-gradient(92deg, #0A58EB 0%, #1B6EF3 52%, #FF7B00 64%, #FFA000 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      color: transparent;
+    .hero-fold-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: clamp(4.5rem, 10.2svh, 8.25rem);
+      padding-bottom: clamp(0.5rem, 1.8svh, 1.75rem);
     }
-
-    /* Luminous Tangerine CTA Pill */
-    .btn-luminous-orange {
-      background: linear-gradient(135deg, #FFA000 0%, #FF7700 100%);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.38),
-        0 12px 28px -6px rgba(255, 122, 0, 0.52);
+    .hero-fluid-h1 {
+      font-size: clamp(2.2rem, min(8.6vw, 7.2svh), 4.4rem);
     }
-    .btn-luminous-orange:hover {
-      filter: brightness(1.04);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.48),
-        0 16px 34px -6px rgba(255, 122, 0, 0.62);
-    }
-
-    /* Luminous Cobalt Pill */
-    .btn-luminous-blue {
-      background: linear-gradient(135deg, #1E70FF 0%, #0D4ED8 100%);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.32),
-        0 12px 28px -8px rgba(21, 94, 239, 0.48);
-    }
-
-    /* Ice-Blue Luminous Surface Cards */
-    .card-ice-luminous {
-      background: linear-gradient(180deg, #F3F8FF 0%, #E7F1FF 100%);
-      border: 1px solid #CFE2FF;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 20px 50px -24px rgba(21, 94, 239, 0.20);
-    }
-
-    .card-white-pop {
-      background: #FFFFFF;
-      border: 1px solid #D6E6FF;
-      box-shadow: 0 22px 56px -26px rgba(15, 75, 206, 0.18);
-    }
-
-    /* Option C: Borderless Top-Fade Frosted Veil on Scroll */
-    .header-scroll-veil {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.98) 0%,
-        rgba(255, 255, 255, 0.93) 64%,
-        rgba(255, 255, 255, 0.62) 84%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
-    }
-    .header-scroll-veil.is-scrolled {
-      opacity: 1;
-    }
-
-    /* Electric Sapphire SimuLearn Showcase Stage (Replaces dark black slab) */
-    .sapphire-showcase-stage {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(56% 64% at 86% 18%, rgba(56, 189, 248, 0.42) 0%, transparent 66%),
-        radial-gradient(48% 58% at 16% 86%, rgba(255, 145, 0, 0.36) 0%, transparent 66%),
-        linear-gradient(128deg, #072563 0%, #1050D8 52%, #1D72FA 100%);
-      box-shadow: 0 34px 85px -28px rgba(13, 78, 216, 0.46);
-    }
-
-    /* Electric Royal-Cobalt Chapter Band */
-    .royal-chapter-band {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(45% 65% at 92% 16%, rgba(56, 189, 248, 0.34) 0%, transparent 68%),
-        radial-gradient(42% 58% at 10% 90%, rgba(255, 148, 0, 0.28) 0%, transparent 66%),
-        linear-gradient(118deg, #062158 0%, #1150D4 55%, #2278FF 100%);
-    }
-    .royal-chapter-band::before {
-      content: "";
-      position: absolute;
-      width: 580px;
-      height: 580px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      right: -190px;
-      top: -220px;
-      box-shadow: 0 0 0 56px rgba(255, 255, 255, 0.04), 0 0 0 116px rgba(255, 255, 255, 0.025);
-      pointer-events: none;
-    }
-
-    /* Subtle Luminous Section Ambient Wash */
-    .section-ice-glow {
-      background:
-        radial-gradient(52% 48% at 12% 38%, rgba(21, 94, 239, 0.075) 0%, transparent 72%),
-        radial-gradient(46% 44% at 88% 62%, rgba(255, 138, 0, 0.08) 0%, transparent 72%);
+    @media (max-height: 760px) and (min-width: 640px) {
+      .proof-card-shell { padding-top: 0.85rem !important; padding-bottom: 0.85rem !important; }
+      .proof-icon-box { width: 1.85rem !important; height: 1.85rem !important; margin-bottom: 0.25rem !important; }
+      .proof-metric-val { font-size: 1.55rem !important; line-height: 1.1 !important; }
+      #proof-strip h2 { font-size: 1.6rem !important; margin-bottom: 0.6rem !important; }
     }
 
     /* Scroll Reveal Motion */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-on-scroll {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-    }
+    .reveal-on-scroll { opacity: 0; transform: translateY(14px); transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .reveal-on-scroll { opacity: 1; transform: none; transition: none; } }
 
     /* Simulated Typing Caret & Click Pulse */
-    @keyframes caretBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    .typing-caret {
-      display: inline-block;
-      width: 2px;
-      height: 1.05em;
-      background-color: #155EEF;
-      vertical-align: -0.15em;
-      margin-left: 2px;
-      animation: caretBlink 0.9s infinite;
-    }
+    @keyframes caretBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .typing-caret { display: inline-block; width: 2px; height: 1.05em; background-color: #155EEF; vertical-align: -0.15em; margin-left: 2px; animation: caretBlink 0.9s infinite; }
     @keyframes submitClickPulse {
       0%, 55% { transform: scale(1); box-shadow: 0 2px 10px rgba(21, 94, 239, 0.28); }
       68% { transform: scale(0.96); box-shadow: 0 0 0 6px rgba(255, 138, 0, 0.34); }
       82%, 100% { transform: scale(1); box-shadow: 0 4px 16px rgba(21, 94, 239, 0.36); }
     }
-    .btn-simulated-click {
-      animation: submitClickPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes pointerTap {
-      0%, 55% { transform: translate(6px, 6px) scale(1); }
-      68% { transform: translate(0px, 0px) scale(0.88); }
-      85%, 100% { transform: translate(3px, 3px) scale(1); }
-    }
-    .simu-pointer {
-      display: inline-block;
-      animation: pointerTap 1.8s ease-in-out infinite;
-    }
-    @keyframes beatFill {
-      from { width: 0%; }
-      to { width: 100%; }
-    }
-    .beat-progress-active {
-      animation: beatFill var(--beat-duration, 3200ms) linear forwards;
-    }
-
-    /* Self-Contained Subject Screen Transition */
-    @keyframes screenSlideIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .simu-screen-enter {
-      animation: screenSlideIn 380ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .btn-simulated-click { animation: submitClickPulse 1.8s ease-in-out infinite; }
+    @keyframes pointerTap { 0%, 55% { transform: translate(6px, 6px) scale(1); } 68% { transform: translate(0px, 0px) scale(0.88); } 85%, 100% { transform: translate(3px, 3px) scale(1); } }
+    .simu-pointer { display: inline-block; animation: pointerTap 1.8s ease-in-out infinite; }
+    @keyframes beatFill { from { width: 0%; } to { width: 100%; } }
+    .beat-progress-active { animation: beatFill var(--beat-duration, 3200ms) linear forwards; }
+    @keyframes screenSlideIn { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .simu-screen-enter { animation: screenSlideIn 380ms cubic-bezier(0.22, 1, 0.36, 1); }
 
     /* FAQ Accordion */
-    .faq-body {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .faq-item[data-open="true"] .faq-body {
-      grid-template-rows: 1fr;
-    }
-    .faq-item[data-open="true"] .faq-chevron {
-      transform: rotate(180deg);
-    }
-    .faq-item[data-open="true"] {
-      background: linear-gradient(90deg, rgba(238, 245, 255, 0.78) 0%, rgba(255, 255, 255, 0) 100%);
-      border-radius: 16px;
-      padding-left: 16px;
-      padding-right: 16px;
-    }
+    .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .faq-item[data-open="true"] .faq-body { grid-template-rows: 1fr; }
+    .faq-item[data-open="true"] .faq-chevron { transform: rotate(180deg); }
+    .faq-item[data-open="true"] { background: linear-gradient(90deg, rgba(238, 245, 255, 0.78) 0%, rgba(255, 255, 255, 0) 100%); border-radius: 16px; padding-left: 16px; padding-right: 16px; }
   </style>
 </head>
 
@@ -249,7 +100,7 @@
 
   <!-- Reusable Fundile Logo & Cap Symbols -->
   <svg width="0" height="0" class="absolute" aria-hidden="true">
-    <symbol id="fundile-logo" viewBox="112 15 2010 710">
+    <symbol id="fundile-logo" viewBox="112 15 2150 710">
       <g transform="translate(23, -76)">
         <g transform="translate(150, 101.77) scale(0.75)">
           <path fill="#FF9100" d="M281.1,82.43 C296.86,82.43 312.14,82.43 327.59,82.43 C327.59,101.16 327.59,119.22 327.59,137.6 C309.23,137.6 291.15,137.6 272.61,137.6 C272.61,119.53 272.61,101.48 272.61,82.43 C275.16,82.43 277.89,82.43 281.1,82.43 z"/>
@@ -285,7 +136,7 @@
 
     <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-3.5 sm:pt-5 flex items-center justify-between gap-2">
       <a href="#top" aria-label="Fundile home" class="text-blue-brand flex items-center pointer-events-auto -ml-1 sm:-ml-2 shrink-0 drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)]">
-        <svg id="header-logo" class="h-11 sm:h-16 md:h-[4.5rem] w-auto transition-transform duration-200" viewBox="112 15 2010 710">
+        <svg id="header-logo" class="h-11 sm:h-16 md:h-[4.5rem] w-auto transition-transform duration-200" viewBox="112 15 2150 710">
           <use href="#fundile-logo"/>
         </svg>
       </a>
@@ -316,45 +167,47 @@
   <main id="top">
 
     <!-- ===================================================================== -->
-    <!-- 1. HERO STAGE: Stripe-Inspired Flowing 3D Silk Ribbon + Left-Aligned  -->
-    <!--    Typography + Upward Slot Machine (Orange Fullstop on Rest)         -->
+    <!-- FIRST-FOLD VIEWPORT STAGE (100svh across Samsung, Safari, Chrome, FF) -->
+    <!-- Always ends cleanly right below the 4-Metric Proof Strip              -->
     <!-- ===================================================================== -->
-    <section id="learner-screen-top" class="relative overflow-hidden bg-white pt-28 sm:pt-36 lg:pt-40 pb-10 sm:pb-14">
+    <div id="first-fold-stage" class="first-fold-stage bg-white">
 
-      <!-- Procedural 3D-Lit Translucent Sapphire & Amber Silk Sculpture -->
+    <!-- 1. HERO STAGE: Sweeping Graduation Tassel + Upward Slot Machine -->
+    <section id="learner-screen-top" class="hero-fold-body relative overflow-hidden bg-white">
+
+      <!-- Procedural 3D-Lit Graduation Tassel Sculpture (Background aura fades naturally; tassel ends stay 100% solid) -->
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
         <canvas
           id="hero-silk-ribbon-canvas"
           data-testid="hero-silk-ribbon-canvas"
           class="absolute inset-0 w-full h-full block"
         ></canvas>
-
-        <!-- Clean bottom-only taper into pure white (zero milky wash over the upper-right silk) -->
-        <div
-          class="absolute inset-x-0 bottom-0 h-20"
-          style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #FFFFFF 100%);"
-        ></div>
       </div>
 
-      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8">
         <div class="max-w-2xl text-left">
 
-          <!-- Eyebrow + Luminous Orange Accent Bar -->
-          <p class="text-sm sm:text-lg font-semibold text-blue-brand leading-snug tracking-tight">
+          <!-- Eyebrow + Luminous Orange Accent Bar + Mobile & Desktop Availability Line -->
+          <p class="text-xs sm:text-lg font-semibold text-blue-brand leading-snug tracking-tight">
             Grade 7–12 personalized<br class="sm:hidden" /> learning management system
           </p>
-          <div class="mt-2.5 mb-5 sm:mb-6 w-14 h-1 rounded-full bg-gradient-to-r from-[#FFA000] to-[#FF7300]"></div>
+          <div class="mt-1.5 sm:mt-2 w-14 h-1 rounded-full bg-gradient-to-r from-[#FFA000] to-[#FF7300]"></div>
+          <p data-testid="hero-device-line" class="mt-1.5 sm:mt-2 mb-2 sm:mb-4 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-[#476082] tracking-tight">
+            <svg class="w-3.5 h-3.5 text-blue-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path stroke-linecap="round" d="M11 18h2"/></svg>
+            <svg class="w-4 h-4 text-blue-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path stroke-linecap="round" d="M2 20h20"/></svg>
+            <span>Use seamlessly on mobile &amp; desktop</span>
+          </p>
 
           <!-- Left-Aligned H1 + Upward Iterating Slot Machine + Orange Fullstop on 'every subject.' -->
           <h1 class="font-display font-bold tracking-tight text-blue-ink">
-            <span class="block text-[2.85rem] sm:text-6xl lg:text-[4.5rem] leading-[1.04] text-blue-ink">
-              Excellence in
+            <span class="hero-fluid-h1 block leading-[1.03] text-blue-ink">
+              Excel in
             </span>
 
             <!-- Upward Slot Machine Window: uniform 1.15em row height across all 11 items -->
             <span
               id="slot-window"
-              class="block overflow-hidden text-[2.75rem] sm:text-6xl lg:text-[4.5rem] mt-0.5"
+              class="hero-fluid-h1 block overflow-hidden mt-0.5"
               style="height: 1.15em; line-height: 1.15;"
               aria-live="polite"
             >
@@ -379,19 +232,19 @@
           </h1>
 
           <!-- Crisp High-Contrast Subtitle -->
-          <p class="mt-4 sm:mt-5 text-base sm:text-xl text-blue-slate max-w-xl leading-relaxed font-medium">
+          <p class="mt-2.5 sm:mt-4 text-sm sm:text-lg lg:text-xl text-blue-slate max-w-[18rem] sm:max-w-xl leading-snug sm:leading-relaxed font-medium">
             Personalised learning. Unlimited practice. Step-by-step progression and weakness remediation.
           </p>
 
           <!-- Bottom of Hero: ONLY [How it works ↓] + [Pricing] Pills -->
-          <div class="mt-7 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+          <div class="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-4">
             <a
               href="#glimpse"
               data-testid="btn-landing-how-it-works"
-              class="inline-flex items-center gap-2.5 rounded-full bg-white px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base font-bold text-blue-ink border border-[#CFE2FF] shadow-[0_14px_30px_-10px_rgba(21,94,239,0.24)] hover:border-blue-brand hover:bg-blue-mist/60 hover:-translate-y-0.5 transition"
+              class="inline-flex items-center gap-2 sm:gap-2.5 rounded-full bg-white px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-base font-bold text-blue-ink border border-[#CFE2FF] shadow-[0_14px_30px_-10px_rgba(21,94,239,0.24)] hover:border-blue-brand hover:bg-blue-mist/60 hover:-translate-y-0.5 transition"
             >
-              <span class="w-6 h-6 rounded-full bg-blue-brand text-white inline-flex items-center justify-center shrink-0 shadow-[0_4px_10px_rgba(21,94,239,0.38)]">
-                <svg class="w-3 h-3 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-blue-brand text-white inline-flex items-center justify-center shrink-0 shadow-[0_4px_10px_rgba(21,94,239,0.38)]">
+                <svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M8 5v14l11-7z"/>
                 </svg>
               </span>
@@ -401,9 +254,9 @@
             <a
               href="#pricing"
               data-testid="btn-landing-pricing"
-              class="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-sm px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base font-bold text-blue-ink border-[1.5px] border-blue-brand/65 shadow-[0_12px_26px_-10px_rgba(21,94,239,0.18)] hover:bg-blue-mist hover:border-blue-brand hover:-translate-y-0.5 transition"
+              class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/95 backdrop-blur-sm px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-base font-bold text-blue-ink border-[1.5px] border-blue-brand/65 shadow-[0_12px_26px_-10px_rgba(21,94,239,0.18)] hover:bg-blue-mist hover:border-blue-brand hover:-translate-y-0.5 transition"
             >
-              <svg class="w-4 h-4 text-blue-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M3 11l8.586 8.586a2 2 0 002.828 0l6.172-6.172a2 2 0 000-2.828L12 2H5a2 2 0 00-2 2v7z"/>
               </svg>
               <span>Pricing</span>
@@ -411,9 +264,9 @@
           </div>
 
           <!-- Hero Closing Reassurance Line (The End of the Hero) -->
-          <div class="mt-7 sm:mt-8 flex items-center gap-3 max-w-lg">
-            <span class="h-px w-8 sm:w-12 bg-[#CFE2FF] shrink-0"></span>
-            <p class="text-xs sm:text-sm font-medium text-[#476082]">
+          <div class="mt-3.5 sm:mt-6 flex items-center gap-2.5 sm:gap-3 max-w-lg">
+            <span class="h-px w-6 sm:w-12 bg-[#CFE2FF] shrink-0"></span>
+            <p class="text-[11px] sm:text-sm font-medium text-[#476082]">
               <a href="#pricing" data-testid="btn-hero-primary-cta" class="font-bold text-orange-vivid hover:underline underline-offset-4">Free trial</a>
               <span> — No card required. </span>
               <a href="#pricing" data-testid="hero-pricing-anchor" class="font-bold text-blue-brand hover:underline underline-offset-4">Plans from R80/month</a>
@@ -429,57 +282,78 @@
     <!-- ===================================================================== -->
     <!-- 2. PROOF STRIP HEADED BY "Use Fundile, become a top student."         -->
     <!-- ===================================================================== -->
-    <section id="proof-strip" class="pt-4 pb-10 px-5 sm:px-6 reveal-on-scroll">
-      <div class="max-w-5xl mx-auto">
+    <section id="proof-strip" class="shrink-0 pt-1 sm:pt-2 pb-1 sm:pb-3 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
 
-        <!-- Relocated Tagline Heading for the 4 Credibility Pillars -->
+        <!-- Relocated Tagline Heading for the 5 Credibility & Calendar Pillars -->
         <h2
           data-testid="proof-strip-heading"
-          class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-center text-blue-ink mb-5 sm:mb-6"
+          class="font-display text-lg sm:text-3xl lg:text-[2.15rem] font-bold tracking-tight text-center text-blue-ink mb-2 sm:mb-3.5"
         >
           Use Fundile, <span class="text-brand-gradient">become a top student</span><span class="text-orange-brand">.</span>
         </h2>
 
-        <!-- Ice-Blue Luminous Card Inspired by Mockup -->
-        <div class="card-ice-luminous rounded-[26px] px-5 sm:px-8 py-6 sm:py-7">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-4 lg:gap-0 lg:divide-x lg:divide-[#CFE2FF] text-center">
+        <!-- Ice-Blue Luminous Card: Compact 2x2 + Live Countdown Bar on Phones, 5-Column on Desktop -->
+        <div class="proof-card-shell card-ice-luminous rounded-[20px] sm:rounded-[26px] px-3.5 sm:px-6 py-2.5 sm:py-5">
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-y-2.5 gap-x-3 sm:gap-y-4 sm:gap-x-4 lg:gap-0 lg:divide-x lg:divide-[#CFE2FF]">
 
-            <div class="px-3 flex flex-col items-center">
-              <div class="w-9 h-9 rounded-xl bg-white text-blue-brand shadow-[0_6px_16px_-4px_rgba(21,94,239,0.22)] border border-[#D6E6FF] flex items-center justify-center mb-2.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <div class="px-1 sm:px-2.5 flex items-center sm:flex-col gap-2 sm:gap-0 text-left sm:text-center">
+              <div class="proof-icon-box w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-blue-brand shadow-[0_6px_16px_-4px_rgba(21,94,239,0.22)] border border-[#D6E6FF] flex items-center justify-center shrink-0 sm:mb-2">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
               </div>
-              <div class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-blue-ink tracking-tight">9 Core Subjects</div>
-              <div class="mt-0.5 text-xs text-[#476082] font-medium">Grades 7–12 National Syllabus</div>
+              <div class="min-w-0">
+                <div class="proof-metric-val font-display text-[15px] sm:text-2xl lg:text-[1.7rem] font-bold text-blue-ink tracking-tight leading-tight whitespace-nowrap">9 Core Subjects</div>
+                <div class="text-[10px] sm:text-xs text-[#476082] font-medium leading-tight">Grades 7–12 Syllabus</div>
+              </div>
             </div>
 
-            <div class="px-3 flex flex-col items-center">
-              <div class="w-9 h-9 rounded-xl bg-white text-blue-brand shadow-[0_6px_16px_-4px_rgba(21,94,239,0.22)] border border-[#D6E6FF] flex items-center justify-center mb-2.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5.2-9.6A6 6 0 016 6V4h12v2a6 6 0 01-.8 5.4M6 6H4a1 1 0 00-1 1v1a4 4 0 004 4m11-6h2a1 1 0 011 1v1a4 4 0 01-4 4"/></svg>
+            <div class="px-1 sm:px-2.5 flex items-center sm:flex-col gap-2 sm:gap-0 text-left sm:text-center">
+              <div class="proof-icon-box w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-blue-brand shadow-[0_6px_16px_-4px_rgba(21,94,239,0.22)] border border-[#D6E6FF] flex items-center justify-center shrink-0 sm:mb-2">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5.2-9.6A6 6 0 016 6V4h12v2a6 6 0 01-.8 5.4M6 6H4a1 1 0 00-1 1v1a4 4 0 004 4m11-6h2a1 1 0 011 1v1a4 4 0 01-4 4"/></svg>
               </div>
-              <div class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-blue-ink tracking-tight">476+ Topics</div>
-              <div class="mt-0.5 text-xs text-[#476082] font-medium">Fresh exam variants every session</div>
+              <div class="min-w-0">
+                <div class="proof-metric-val font-display text-[15px] sm:text-2xl lg:text-[1.7rem] font-bold text-blue-ink tracking-tight leading-tight whitespace-nowrap">476+ Topics</div>
+                <div class="text-[10px] sm:text-xs text-[#476082] font-medium leading-tight">Fresh exam variants</div>
+              </div>
             </div>
 
-            <div class="px-3 flex flex-col items-center">
-              <div class="w-9 h-9 rounded-xl bg-white text-orange-vivid shadow-[0_6px_16px_-4px_rgba(255,122,0,0.25)] border border-[#FFE0B2] flex items-center justify-center mb-2.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <div class="px-1 sm:px-2.5 flex items-center sm:flex-col gap-2 sm:gap-0 text-left sm:text-center">
+              <div class="proof-icon-box w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-orange-vivid shadow-[0_6px_16px_-4px_rgba(255,122,0,0.25)] border border-[#FFE0B2] flex items-center justify-center shrink-0 sm:mb-2">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
               </div>
-              <div class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-orange-vivid tracking-tight">100% Verified</div>
-              <div class="mt-0.5 text-xs text-[#476082] font-medium">Deterministic marking · Zero AI guessing</div>
+              <div class="min-w-0">
+                <div class="proof-metric-val font-display text-[15px] sm:text-2xl lg:text-[1.7rem] font-bold text-orange-vivid tracking-tight leading-tight whitespace-nowrap">100% Verified</div>
+                <div class="text-[10px] sm:text-xs text-[#476082] font-medium leading-tight">Zero AI guessing</div>
+              </div>
             </div>
 
-            <div class="px-3 flex flex-col items-center">
-              <div class="w-9 h-9 rounded-xl bg-white text-blue-brand shadow-[0_6px_16px_-4px_rgba(21,94,239,0.22)] border border-[#D6E6FF] flex items-center justify-center mb-2.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <div class="px-1 sm:px-2.5 flex items-center sm:flex-col gap-2 sm:gap-0 text-left sm:text-center">
+              <div class="proof-icon-box w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-blue-brand shadow-[0_6px_16px_-4px_rgba(21,94,239,0.22)] border border-[#D6E6FF] flex items-center justify-center shrink-0 sm:mb-2">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
               </div>
-              <div class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-blue-ink tracking-tight">&lt; 2 MB / Week</div>
-              <div class="mt-0.5 text-xs text-[#476082] font-medium">Ultra-lean data · Phone &amp; laptop ready</div>
+              <div class="min-w-0">
+                <div class="proof-metric-val font-display text-[15px] sm:text-2xl lg:text-[1.7rem] font-bold text-blue-ink tracking-tight leading-tight whitespace-nowrap">&lt; 2 MB / Week</div>
+                <div class="text-[10px] sm:text-xs text-[#476082] font-medium leading-tight">Ultra-lean data</div>
+              </div>
+            </div>
+
+            <!-- 5th Pillar: Automatic SA Academic Calendar Countdown -->
+            <div data-testid="proof-academic-countdown" class="col-span-2 lg:col-span-1 pt-2 lg:pt-0 border-t border-[#CFE2FF]/80 lg:border-t-0 px-1 sm:px-2.5 flex items-center justify-center lg:flex-col gap-2 lg:gap-0 text-left lg:text-center">
+              <div class="proof-icon-box w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-orange-vivid shadow-[0_6px_16px_-4px_rgba(255,122,0,0.25)] border border-[#FFE0B2] flex items-center justify-center shrink-0 lg:mb-2">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </div>
+              <div class="min-w-0 flex items-baseline gap-2 lg:block">
+                <div id="academic-countdown-val" class="proof-metric-val font-display text-[15px] sm:text-2xl lg:text-[1.7rem] font-bold text-orange-vivid tracking-tight leading-tight whitespace-nowrap">41 Days</div>
+                <div id="academic-countdown-cap" class="text-[10px] sm:text-xs text-[#476082] font-medium leading-tight whitespace-nowrap">Opens 11 Jan · Term 1</div>
+              </div>
             </div>
 
           </div>
         </div>
       </div>
     </section>
+
+    </div><!-- /#first-fold-stage -->
 
 
     <!-- ===================================================================== -->
@@ -1272,7 +1146,7 @@
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-10">
         <div class="space-y-4">
           <div class="text-blue-brand">
-            <svg class="h-12 sm:h-14 w-auto" viewBox="112 15 2010 710">
+            <svg class="h-12 sm:h-14 w-auto" viewBox="112 15 2150 710">
               <use href="#fundile-logo"/>
             </svg>
           </div>
@@ -1371,228 +1245,416 @@
   <!-- ===================================================================== -->
   <script>
     // ─────────────────────────────────────────────────────────────────────
-    // 1. STRIPE-INSPIRED 3D-LIT TRANSLUCENT SILK RIBBON ENGINE
-    //    Renders overlapping cobalt, sapphire, sky-cyan & glowing amber
-    //    organza/silk folds sweeping diagonally down the upper-right Hero.
+    // 1. MACRO FULL-SCALE GRADUATION TASSEL HERO ENGINE (Board Out of View)
+    //    Starts at the centre of the top edge (x ~ 50%, y = 0) with a macro
+    //    twisted silk cord, angled 3D brushed-gold signet clasp, and 420+
+    //    individual royal-blue & honours-gold silk threads flowing down-right.
     // ─────────────────────────────────────────────────────────────────────
-    (function initHeroSilkRibbon() {
+    (function initHeroGraduationTassel() {
       const canvas = document.getElementById('hero-silk-ribbon-canvas');
       if (!canvas) return;
-
-      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
-
-      if (gl) {
-        const vsSource = `
-          attribute vec2 a_pos;
-          varying vec2 v_uv;
-          void main() {
-            v_uv = a_pos * 0.5 + 0.5;
-            gl_Position = vec4(a_pos, 0.0, 1.0);
-          }
-        `;
-
-        const fsSource = `
-          precision highp float;
-          varying vec2 v_uv;
-          uniform vec2 u_res;
-          uniform float u_time;
-
-          // Analytic 3D-lit sculptural silk fold evaluator (Rich Stripe-style saturation & crisp pleats)
-          vec4 evalSilkFold(vec2 p, float centerShift, float width, float freq, float phase, vec3 deepCol, vec3 midCol, vec3 specCol, float opacityScale) {
-            float d = (p.x - centerShift) / width;
-            // Smooth bounded ribbon envelope so left reading column stays pure #FFFFFF without milky haze
-            float env = smoothstep(1.22, 0.18, abs(d));
-            if (env < 0.002) return vec4(0.0);
-
-            // Sculpted trochoidal-like silk folds (sharper crests, deeper sapphire troughs)
-            float theta = d * freq + p.y * 4.6 - phase;
-            float wave1 = sin(theta) + 0.32 * sin(2.0 * theta + 0.7);
-            float wave2 = 0.38 * cos(d * (freq * 1.9) - p.y * 6.2 + phase * 1.25);
-            float h = wave1 + wave2;
-
-            float slope = (cos(theta) + 0.64 * cos(2.0 * theta + 0.7)) * freq
-                        - 0.38 * sin(d * (freq * 1.9) - p.y * 6.2 + phase * 1.25) * (freq * 1.9);
-
-            vec3 normal = normalize(vec3(-slope * 0.16, 0.24, 1.0));
-            vec3 lightDir = normalize(vec3(-0.48, 0.55, 0.68));
-            vec3 viewDir = vec3(0.0, 0.0, 1.0);
-            vec3 halfVec = normalize(lightDir + viewDir);
-
-            float ndotv = clamp(dot(normal, viewDir), 0.0, 1.0);
-            float fresnel = pow(1.0 - ndotv, 1.35);
-            float diff = clamp(dot(normal, lightDir), 0.0, 1.0);
-            float spec = pow(clamp(dot(normal, halfVec), 0.0, 1.0), 22.0);
-            float trough = smoothstep(0.45, -0.95, h);
-            float crest = smoothstep(0.35, 1.25, h);
-
-            vec3 col = mix(midCol, deepCol, trough * 0.82);
-            col = mix(col, midCol * 1.12, diff * 0.45);
-            col = mix(col, specCol, clamp(spec * 0.88 + crest * 0.34 + fresnel * 0.24, 0.0, 1.0));
-
-            float alpha = pow(env, 1.25) * (0.58 + 0.42 * fresnel + 0.22 * spec) * opacityScale;
-            return vec4(col, clamp(alpha, 0.0, 0.98));
-          }
-
-          vec4 over(vec4 dst, vec4 src) {
-            float outA = src.a + dst.a * (1.0 - src.a);
-            if (outA < 0.0001) return vec4(0.0);
-            vec3 outRGB = (src.rgb * src.a + dst.rgb * dst.a * (1.0 - src.a)) / outA;
-            return vec4(outRGB, outA);
-          }
-
-          void main() {
-            // p.x: 0 left -> 1 right, p.y: 0 top -> 1 bottom
-            vec2 p = vec2(v_uv.x, 1.0 - v_uv.y);
-            float isMobile = step(u_res.x, 760.0);
-            float t = u_time;
-
-            // Desktop sweeps diagonally across upper-right; Mobile sweeps across top-right then hugs right margin so text stays on pure #FFFFFF
-            float desktopSpine = 0.66 + 0.34 * pow(p.y, 0.72) + 0.042 * sin(p.y * 4.4 - t * 0.52);
-            float mobileSpine  = 0.50 + 0.64 * pow(p.y, 0.52) + 0.038 * sin(p.y * 4.5 - t * 0.52);
-            float baseSpine = mix(desktopSpine, mobileSpine, isMobile);
-            float spread = mix(0.24, 0.27, isMobile) * (1.14 - 0.34 * p.y);
-
-            vec4 acc = vec4(0.0);
-
-            // Soft sky halo right along the silk edge
-            float haloDist = (p.x - (baseSpine - spread * 0.12)) / (spread * 1.38);
-            float halo = exp(-haloDist * haloDist * 2.4) * 0.20 * smoothstep(1.0, 0.74, p.y);
-            acc = vec4(vec3(0.16, 0.58, 1.0), halo);
-
-            // Layer 1: Deep cobalt-sapphire primary silk drape
-            acc = over(acc, evalSilkFold(
-              p, baseSpine - spread * 0.08, spread * 1.05, 5.2, t * 0.45,
-              vec3(0.01, 0.15, 0.58), vec3(0.05, 0.44, 1.0), vec3(0.62, 0.90, 1.0), 0.96
-            ));
-
-            // Layer 2: Electric royal-azure sculpted silk sheet
-            acc = over(acc, evalSilkFold(
-              p, baseSpine + spread * 0.18 + 0.026 * cos(p.y * 5.0 + t * 0.58), spread * 0.86, 6.6, -t * 0.50 + 1.2,
-              vec3(0.008, 0.11, 0.48), vec3(0.04, 0.38, 0.98), vec3(0.82, 0.95, 1.0), 0.96
-            ));
-
-            // Layer 3: Pure luminous tangerine-gold silk ribbon nestled cleanly between sapphire folds (unmuddied!)
-            float amberMask = smoothstep(0.11, 0.25, p.y) * smoothstep(0.86, 0.54, p.y);
-            float amberCenter = baseSpine - spread * 0.10 + 0.045 * sin(p.y * 5.2 - t * 0.46 + 0.9);
-            acc = over(acc, evalSilkFold(
-              p, amberCenter, spread * 0.28, 4.4, t * 0.58 + 1.9,
-              vec3(0.95, 0.42, 0.0), vec3(1.0, 0.62, 0.04), vec3(1.0, 0.91, 0.62), 1.18 * amberMask
-            ));
-
-            // Layer 4: Foreground translucent cerulean & specular white fold shifted right of the amber ribbon (zero muddy overlap)
-            acc = over(acc, evalSilkFold(
-              p, baseSpine + spread * 0.38 - 0.025 * sin(p.y * 5.8 + t * 0.42), spread * 0.52, 7.0, t * 0.55 + 3.8,
-              vec3(0.02, 0.24, 0.76), vec3(0.10, 0.56, 1.0), vec3(0.96, 0.99, 1.0), 0.90
-            ));
-
-            // Crisp pure-white left reading column protection on both Desktop & Mobile
-            float desktopGuard = smoothstep(0.38, 0.52, p.x + 0.16 * (1.0 - p.y));
-            float mobileTopMask = 1.0 - smoothstep(0.16, 0.34, p.y);
-            float mobileGuard = mix(
-              smoothstep(0.68, 0.86, p.x),
-              smoothstep(0.22, 0.46, p.x),
-              mobileTopMask
-            );
-            float textGuard = mix(desktopGuard, mobileGuard, isMobile);
-            acc.a *= textGuard * smoothstep(1.0, 0.78, p.y);
-
-            gl_FragColor = acc;
-          }
-        `;
-
-        function compile(type, src) {
-          const sh = gl.createShader(type);
-          gl.shaderSource(sh, src);
-          gl.compileShader(sh);
-          return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
-        }
-
-        const vs = compile(gl.VERTEX_SHADER, vsSource);
-        const fs = compile(gl.FRAGMENT_SHADER, fsSource);
-        const prog = gl.createProgram();
-        if (vs && fs) {
-          gl.attachShader(prog, vs);
-          gl.attachShader(prog, fs);
-          gl.linkProgram(prog);
-        }
-
-        if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-          const buf = gl.createBuffer();
-          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
-
-          const aPos = gl.getAttribLocation(prog, 'a_pos');
-          const uRes = gl.getUniformLocation(prog, 'u_res');
-          const uTime = gl.getUniformLocation(prog, 'u_time');
-
-          let visible = true;
-          let rafId = 0;
-
-          function resize() {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-            const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
-            if (canvas.width !== w || canvas.height !== h) {
-              canvas.width = w;
-              canvas.height = h;
-              gl.viewport(0, 0, w, h);
-            }
-          }
-
-          function draw(now) {
-            resize();
-            gl.clearColor(0, 0, 0, 0);
-            gl.clear(gl.COLOR_BUFFER_BIT);
-            gl.useProgram(prog);
-            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-            gl.enableVertexAttribArray(aPos);
-            gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-            gl.uniform2f(uRes, canvas.clientWidth || 1200, canvas.clientHeight || 700);
-            gl.uniform1f(uTime, prefersReducedMotion ? 1.35 : now * 0.001);
-            gl.drawArrays(gl.TRIANGLES, 0, 6);
-            if (!prefersReducedMotion && visible) {
-              rafId = requestAnimationFrame(draw);
-            }
-          }
-
-          window.addEventListener('resize', () => draw(performance.now()), { passive: true });
-          if ('IntersectionObserver' in window) {
-            const io = new IntersectionObserver((entries) => {
-              visible = entries[0] ? entries[0].isIntersecting : true;
-              if (visible && !prefersReducedMotion) {
-                cancelAnimationFrame(rafId);
-                rafId = requestAnimationFrame(draw);
-              }
-            });
-            io.observe(canvas);
-          }
-          draw(1350);
-          return;
-        }
-      }
-
-      // 2D High-DPI Multi-Fold Fallback if WebGL is unavailable
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
-      function draw2DFallback() {
-        const w = (canvas.width = canvas.clientWidth || 1200);
-        const h = (canvas.height = canvas.clientHeight || 700);
-        ctx.clearRect(0, 0, w, h);
-        const gBlue = ctx.createLinearGradient(w * 0.45, 0, w, h * 0.85);
-        gBlue.addColorStop(0, 'rgba(10, 102, 255, 0.82)');
-        gBlue.addColorStop(0.5, 'rgba(21, 94, 239, 0.68)');
-        gBlue.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
-        ctx.fillStyle = gBlue;
+
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let seed = 7319;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+
+      // 420 crisp individual silk threads organized into natural layered locks
+      const STRANDS = [];
+      const TOTAL_STRANDS = 420;
+      for (let i = 0; i < TOTAL_STRANDS; i++) {
+        const u = i / (TOTAL_STRANDS - 1);
+        const spread = (u - 0.5) * 2; // -1 (lower/left edge) .. +1 (upper/right edge)
+        const depth = rand();         // 0 (deep inner shadow) .. 1 (sunlit surface)
+        const lockWave = Math.sin(spread * Math.PI * 4.5 + (depth - 0.5) * 0.6);
+
+        // Two interwoven Honours Gold silk locks blended naturally through the Royal Sapphire fringe
+        const lockA = Math.exp(-(((spread + 0.22) / 0.16) ** 2));
+        const lockB = Math.exp(-(((spread - 0.24) / 0.11) ** 2));
+        const goldWeight = Math.max(lockA, lockB * 0.85);
+        const isGoldLock = depth > 0.24 && (goldWeight + (rand() - 0.5) * 0.38) > 0.56;
+
+        let color;
+        if (depth < 0.20) {
+          color = rand() > 0.5 ? '#051636' : '#092456';
+        } else if (isGoldLock) {
+          const r = rand() + lockWave * 0.12;
+          color = r < 0.24 ? '#D96500' : r < 0.62 ? '#FF8A00' : r < 0.88 ? '#FFA726' : '#FFE58F';
+        } else {
+          const r = rand() + lockWave * 0.15;
+          color = r < 0.25 ? '#0B357A' : r < 0.58 ? '#13519C' : r < 0.84 ? '#1D6BF3' : r < 0.95 ? '#4BA3FF' : '#B8E1FF';
+        }
+
+        STRANDS.push({
+          spread,
+          depth,
+          isGoldLock,
+          color,
+          lenScale: 0.90 + rand() * 0.14,
+          widthPx: 1.45 + depth * 1.85,
+          lockOffset: lockWave * 0.055 + (rand() - 0.5) * 0.035,
+          curlBias: Math.sin(spread * Math.PI * 2.6 + rand() * 0.7),
+          phase: rand() * Math.PI * 2,
+          alpha: 0.92 + depth * 0.08,
+        });
+      }
+      STRANDS.sort((a, b) => a.depth - b.depth);
+
+      function quadBez(p0, p1, p2, t) {
+        const mt = 1 - t;
+        return {
+          x: mt * mt * p0.x + 2 * mt * t * p1.x + t * t * p2.x,
+          y: mt * mt * p0.y + 2 * mt * t * p1.y + t * t * p2.y,
+        };
+      }
+
+      function quadTangent(p0, p1, p2, t) {
+        return {
+          x: 2 * (1 - t) * (p1.x - p0.x) + 2 * t * (p2.x - p1.x),
+          y: 2 * (1 - t) * (p1.y - p0.y) + 2 * t * (p2.y - p1.y),
+        };
+      }
+
+      // Macro 3-ply twisted graduation silk rope (entering from top-centre, board out of view)
+      function drawMacroTwistedCord(p0, p1, p2, radius) {
+        // Soft drop shadow beneath the thick braided cord
+        ctx.save();
         ctx.beginPath();
-        ctx.moveTo(w * 0.36, 0);
-        ctx.bezierCurveTo(w * 0.62, h * 0.26, w * 0.72, h * 0.48, w, h * 0.82);
-        ctx.lineTo(w, 0);
+        ctx.moveTo(p0.x, p0.y + 10);
+        ctx.quadraticCurveTo(p1.x, p1.y + 12, p2.x, p2.y + 10);
+        ctx.lineWidth = radius * 2.2;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(11, 46, 90, 0.12)';
+        ctx.filter = 'blur(8px)';
+        ctx.stroke();
+        ctx.restore();
+
+        const steps = 88;
+        for (let i = 0; i < steps; i++) {
+          const t = i / steps;
+          const p = quadBez(p0, p1, p2, t);
+          const tan = quadTangent(p0, p1, p2, t);
+          const tl = Math.hypot(tan.x, tan.y) || 1;
+          const nx = -tan.y / tl;
+          const ny = tan.x / tl;
+
+          const angle = t * Math.PI * 13;
+          const offA = Math.sin(angle) * (radius * 0.46);
+          const offB = Math.sin(angle + 2.094) * (radius * 0.46);
+          const offC = Math.sin(angle + 4.188) * (radius * 0.46);
+
+          const plies = [
+            { off: offA, z: Math.cos(angle), base: '#13519C', hi: '#4BA3FF', dark: '#082454' },
+            { off: offB, z: Math.cos(angle + 2.094), base: '#FF8F00', hi: '#FFE082', dark: '#B45309' },
+            { off: offC, z: Math.cos(angle + 4.188), base: '#155EEF', hi: '#7CC4FA', dark: '#0A2E6E' },
+          ].sort((a, b) => a.z - b.z);
+
+          for (let k = 0; k < 3; k++) {
+            const ply = plies[k];
+            const cx = p.x + nx * ply.off;
+            const cy = p.y + ny * ply.off;
+            const rPly = radius * 0.66;
+            const g = ctx.createRadialGradient(cx - rPly * 0.3, cy - rPly * 0.3, rPly * 0.1, cx, cy, rPly);
+            g.addColorStop(0, ply.hi);
+            g.addColorStop(0.55, ply.base);
+            g.addColorStop(1, ply.dark);
+            ctx.beginPath();
+            ctx.arc(cx, cy, rPly, 0, Math.PI * 2);
+            ctx.fillStyle = g;
+            ctx.fill();
+          }
+        }
+      }
+
+      let visible = true;
+      let rafId = 0;
+
+      function render(now) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth || 1200;
+        const h = canvas.clientHeight || 680;
+        const pw = Math.max(1, Math.floor(w * dpr));
+        const ph = Math.max(1, Math.floor(h * dpr));
+        if (canvas.width !== pw || canvas.height !== ph) {
+          canvas.width = pw;
+          canvas.height = ph;
+        }
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        const isMobile = w < 760;
+        const t = prefersReducedMotion ? 1.1 : now * 0.001;
+        const breeze = Math.sin(t * 0.95) * (isMobile ? 0.028 : 0.036) + Math.sin(t * 0.47) * 0.014;
+
+        // Luminous ambient sapphire & warm-amber aura behind the tassel (fades into pure #FFFFFF before bottom edge)
+        const auraX = isMobile ? w * 0.82 : w * 0.76;
+        const auraY = isMobile ? h * 0.34 : h * 0.38;
+        const auraR = isMobile ? Math.min(w * 0.68, h * 0.54) : Math.min(w * 0.42, h * 0.54);
+        const aura = ctx.createRadialGradient(auraX, auraY, 18, auraX, auraY, auraR);
+        aura.addColorStop(0, 'rgba(21, 94, 239, 0.15)');
+        aura.addColorStop(0.46, 'rgba(255, 145, 0, 0.08)');
+        aura.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, w, h);
+
+        // ── 1. Top-Centre Suspension Cord Entry -> Sweeping Down-Right into Clasp ──
+        // Mortarboard is completely above the top edge (out of view); mobile cord passes cleanly between logo and 'Sign in'
+        const cordStart = isMobile
+          ? { x: w * 0.43, y: -20 }
+          : { x: w * 0.50, y: -28 };
+
+        const claspPos = isMobile
+          ? { x: w * 0.735 + Math.sin(t * 0.95) * 4, y: h * 0.215 }
+          : { x: w * 0.615 + Math.sin(t * 0.95) * 7, y: h * 0.175 };
+
+        const cordCtrl = isMobile
+          ? { x: w * 0.455, y: h * 0.13 }
+          : { x: w * 0.538, y: h * 0.112 };
+
+        const cordRadius = isMobile ? 6.6 : 10.2;
+        drawMacroTwistedCord(cordStart, cordCtrl, claspPos, cordRadius);
+
+        // Compute natural axial flow angle at clasp (graceful ~36-42 deg academic drape)
+        const endTan = quadTangent(cordStart, cordCtrl, claspPos, 1.0);
+        const rawAngle = Math.atan2(endTan.x, endTan.y);
+        const flowAngleFromDown = Math.min(rawAngle * 0.66, isMobile ? 0.62 : 0.68) + breeze;
+        const dirX = Math.sin(flowAngleFromDown);
+        const dirY = Math.cos(flowAngleFromDown);
+        const perpX = dirY;
+        const perpY = -dirX;
+
+        const neckW = isMobile ? 46 : 78;
+        const ferruleH = isMobile ? 30 : 46;
+        // Sized so 100% of cut silk strand ends remain crisp and undiluted inside the hero frame
+        const skirtLen = isMobile
+          ? Math.min(Math.max(h * 0.48, 195), 305)
+          : Math.min(Math.max(h * 0.58, 250), 395);
+        const fanWidth = isMobile ? 175 : 350;
+
+        const mouthCenter = {
+          x: claspPos.x + dirX * (ferruleH + 4),
+          y: claspPos.y + dirY * (ferruleH + 4),
+        };
+
+        // ── 2. Grand Sweeping Silk Tassel Fringe (Supple Gravity-Draped S-Curve) ──
+        // Soft ambient shadow cast by the billowing silk cascade
+        ctx.save();
+        const shEnd = {
+          x: mouthCenter.x + dirX * (skirtLen * 0.64) + skirtLen * 0.08,
+          y: mouthCenter.y + dirY * (skirtLen * 0.74) + skirtLen * 0.24,
+        };
+        const shGrad = ctx.createLinearGradient(mouthCenter.x, mouthCenter.y, shEnd.x, shEnd.y);
+        shGrad.addColorStop(0, 'rgba(11, 46, 90, 0.16)');
+        shGrad.addColorStop(0.65, 'rgba(21, 94, 239, 0.08)');
+        shGrad.addColorStop(1, 'rgba(21, 94, 239, 0)');
+        ctx.fillStyle = shGrad;
+        ctx.beginPath();
+        ctx.moveTo(mouthCenter.x - perpX * (neckW * 0.45), mouthCenter.y - perpY * (neckW * 0.45));
+        ctx.quadraticCurveTo(
+          mouthCenter.x + dirX * (skirtLen * 0.36) - perpX * (fanWidth * 0.34),
+          mouthCenter.y + dirY * (skirtLen * 0.48) + skirtLen * 0.10 - perpY * (fanWidth * 0.34),
+          shEnd.x - perpX * (fanWidth * 0.44),
+          shEnd.y - perpY * (fanWidth * 0.44)
+        );
+        ctx.lineTo(shEnd.x + perpX * (fanWidth * 0.46), shEnd.y + perpY * (fanWidth * 0.46));
+        ctx.quadraticCurveTo(
+          mouthCenter.x + dirX * (skirtLen * 0.40) + perpX * (fanWidth * 0.40),
+          mouthCenter.y + dirY * (skirtLen * 0.44) + skirtLen * 0.08 + perpY * (fanWidth * 0.40),
+          mouthCenter.x + perpX * (neckW * 0.45),
+          mouthCenter.y + perpY * (neckW * 0.45)
+        );
+        ctx.closePath();
+        ctx.filter = 'blur(16px)';
+        ctx.fill();
+        ctx.restore();
+
+        // Deep sapphire inner silk core right beneath the clasp mouth (prevents hollow gaps at the neck)
+        ctx.save();
+        const coreEnd = {
+          x: mouthCenter.x + dirX * (skirtLen * 0.50) + skirtLen * 0.03,
+          y: mouthCenter.y + dirY * (skirtLen * 0.56) + skirtLen * 0.12,
+        };
+        const coreGrad = ctx.createLinearGradient(mouthCenter.x, mouthCenter.y, coreEnd.x, coreEnd.y);
+        coreGrad.addColorStop(0, '#051638');
+        coreGrad.addColorStop(0.48, '#0D3B86');
+        coreGrad.addColorStop(1, 'rgba(19, 81, 156, 0)');
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath();
+        ctx.moveTo(mouthCenter.x - perpX * (neckW * 0.43), mouthCenter.y - perpY * (neckW * 0.43));
+        ctx.quadraticCurveTo(
+          coreEnd.x - perpX * (fanWidth * 0.24),
+          coreEnd.y - perpY * (fanWidth * 0.24),
+          coreEnd.x,
+          coreEnd.y
+        );
+        ctx.quadraticCurveTo(
+          coreEnd.x + perpX * (fanWidth * 0.28),
+          coreEnd.y + perpY * (fanWidth * 0.28),
+          mouthCenter.x + perpX * (neckW * 0.43),
+          mouthCenter.y + perpY * (neckW * 0.43)
+        );
         ctx.closePath();
         ctx.fill();
+        ctx.restore();
+
+        // Render all 420 individual silk threads with supple gravity-draped S-curves
+        for (let i = 0; i < STRANDS.length; i++) {
+          const st = STRANDS[i];
+          const sNorm = st.spread + st.lockOffset;
+
+          // Origin tightly bundled inside the circular gold ferrule mouth
+          const x0 = mouthCenter.x + perpX * (st.spread * neckW * 0.41);
+          const y0 = mouthCenter.y + perpY * (st.spread * neckW * 0.41);
+
+          const len = skirtLen * st.lenScale * (1 - st.spread * st.spread * 0.05);
+
+          // Traveling silk ripple + supple lock wave
+          const wave = prefersReducedMotion
+            ? st.curlBias * (isMobile ? 6 : 12)
+            : Math.sin(t * 1.55 - st.spread * 1.6 + st.phase * 0.35) * (isMobile ? 9 : 18) + st.curlBias * (isMobile ? 5 : 10);
+
+          // Control Point 1: Exits cleanly along the angled gold clasp axis (zero kink at ferrule)
+          const cp1x = x0 + dirX * (len * 0.27) + perpX * (sNorm * fanWidth * 0.06);
+          const cp1y = y0 + dirY * (len * 0.27) + perpY * (sNorm * fanWidth * 0.06);
+
+          // Control Point 2: Heavy silk yields to gravity (+Y droop) before sweeping outward into an S-drape
+          const cp2x = x0 + dirX * (len * 0.50) + perpX * (sNorm * fanWidth * 0.26 - wave * 0.35) - len * 0.02;
+          const cp2y = y0 + dirY * (len * 0.54) + perpY * (sNorm * fanWidth * 0.26 - wave * 0.35) + len * 0.19;
+
+          // Tip: Supple flowing silk cascade sweeping down-right with natural S-curve tail flare
+          const xEnd = x0 + dirX * (len * 0.76) + perpX * (sNorm * fanWidth * 0.47 + wave) + len * 0.11;
+          const yEnd = y0 + dirY * (len * 0.78) + perpY * (sNorm * fanWidth * 0.47 + wave) + len * 0.30;
+
+          ctx.save();
+          ctx.globalAlpha = st.alpha;
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, xEnd, yEnd);
+          ctx.lineWidth = st.widthPx * (isMobile ? 0.78 : 1.05);
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = st.color;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // ── 3. Macro Turk's-Head Top Knot, Silk Crown Dome & 3D Gold Signet Band ──
+        ctx.save();
+        ctx.translate(claspPos.x, claspPos.y);
+        // Align local +Y axis with (dirX, dirY)
+        ctx.rotate(-flowAngleFromDown);
+
+        // Classic braided Turk's-head collar knot where the cord enters the tassel crown
+        const crownR = neckW * 0.49;
+        const knotR = cordRadius * 1.38;
+        const knotGrad = ctx.createRadialGradient(-knotR * 0.3, -crownR - knotR * 0.25, 2, 0, -crownR, knotR * 1.2);
+        knotGrad.addColorStop(0, '#FFE082');
+        knotGrad.addColorStop(0.55, '#FF9100');
+        knotGrad.addColorStop(1, '#9A3412');
+        ctx.beginPath();
+        ctx.ellipse(0, -crownR + 2, knotR * 1.12, knotR * 0.72, 0, 0, Math.PI * 2);
+        ctx.fillStyle = knotGrad;
+        ctx.fill();
+
+        // Soft elevation shadow under the crown & gold clasp
+        ctx.save();
+        ctx.shadowColor = 'rgba(6, 27, 58, 0.28)';
+        ctx.shadowBlur = isMobile ? 16 : 24;
+        ctx.shadowOffsetY = 8;
+
+        // Domed Silk-Wrapped Crown Knot above the Gold Band
+        ctx.beginPath();
+        ctx.arc(0, 2, crownR, Math.PI, 0, false);
+        ctx.lineTo(crownR * 0.96, 10);
+        ctx.lineTo(-crownR * 0.96, 10);
+        ctx.closePath();
+        const crownGrad = ctx.createRadialGradient(-crownR * 0.32, -crownR * 0.35, 3, 0, 0, crownR * 1.15);
+        crownGrad.addColorStop(0, '#4BA3FF');
+        crownGrad.addColorStop(0.45, '#155EEF');
+        crownGrad.addColorStop(0.82, '#0D3B82');
+        crownGrad.addColorStop(1, '#051638');
+        ctx.fillStyle = crownGrad;
+        ctx.fill();
+        ctx.restore();
+
+        // Subtle silk cord-wrap texture arcs across the crown dome
+        ctx.strokeStyle = 'rgba(184, 225, 255, 0.32)';
+        ctx.lineWidth = isMobile ? 1.2 : 1.8;
+        for (let a = -3; a <= 3; a++) {
+          ctx.beginPath();
+          ctx.moveTo(a * (crownR * 0.22), -crownR * Math.sqrt(Math.max(0, 1 - (a * 0.22) ** 2)) + 2);
+          ctx.quadraticCurveTo(a * (crownR * 0.28), -crownR * 0.35, a * (crownR * 0.25), 7);
+          ctx.stroke();
+        }
+
+        // 3D Cylindrical Brushed-Gold Academic Signet Band (Ferrule)
+        const halfBand = neckW * 0.54;
+        const bandTop = 5;
+        const bandBot = bandTop + ferruleH;
+        const ellipseRy = isMobile ? 5.5 : 8.5;
+
+        ctx.beginPath();
+        ctx.moveTo(-halfBand, bandTop);
+        ctx.ellipse(0, bandTop, halfBand, ellipseRy, 0, Math.PI, 0, true);
+        ctx.lineTo(halfBand, bandBot);
+        ctx.ellipse(0, bandBot, halfBand, ellipseRy, 0, 0, Math.PI, false);
+        ctx.closePath();
+
+        const goldGrad = ctx.createLinearGradient(-halfBand, 0, halfBand, 0);
+        goldGrad.addColorStop(0.0, '#7C2D12');
+        goldGrad.addColorStop(0.16, '#D97706');
+        goldGrad.addColorStop(0.36, '#FFB300');
+        goldGrad.addColorStop(0.50, '#FFF5B8');
+        goldGrad.addColorStop(0.66, '#FF9100');
+        goldGrad.addColorStop(0.86, '#C25E00');
+        goldGrad.addColorStop(1.0, '#6B240C');
+        ctx.fillStyle = goldGrad;
+        ctx.fill();
+
+        // Curved embossed twin academic rings following the cylinder perspective
+        ctx.strokeStyle = 'rgba(120, 40, 12, 0.46)';
+        ctx.lineWidth = isMobile ? 1.3 : 2.0;
+        ctx.beginPath();
+        ctx.ellipse(0, bandTop + ferruleH * 0.22, halfBand * 0.99, ellipseRy * 0.92, 0, 0, Math.PI, false);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(0, bandTop + ferruleH * 0.78, halfBand * 0.99, ellipseRy * 0.92, 0, 0, Math.PI, false);
+        ctx.stroke();
+
+        // Crisp specular rim highlight on top lip of gold clasp
+        ctx.strokeStyle = 'rgba(255, 249, 204, 0.78)';
+        ctx.lineWidth = isMobile ? 1.2 : 1.8;
+        ctx.beginPath();
+        ctx.ellipse(0, bandTop + 1, halfBand * 0.96, ellipseRy * 0.85, 0, 0.12 * Math.PI, 0.88 * Math.PI, false);
+        ctx.stroke();
+
+        ctx.restore();
+        ctx.restore();
+
+        if (!prefersReducedMotion && visible) {
+          rafId = requestAnimationFrame(render);
+        }
       }
-      draw2DFallback();
-      window.addEventListener('resize', draw2DFallback, { passive: true });
+
+      window.addEventListener('resize', () => render(performance.now()), { passive: true });
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          visible = entries[0] ? entries[0].isIntersecting : true;
+          if (visible && !prefersReducedMotion) {
+            cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(render);
+          }
+        });
+        io.observe(canvas);
+      }
+      render(800);
     })();
 
 
@@ -1829,146 +1891,86 @@
     scheduleSimu();
 
 
-    // ─────────────────────────────────────────────────────────────────────
     // 4. ROLE STAGE, FAQ & SCROLL VEIL
-    // ─────────────────────────────────────────────────────────────────────
     function selectRole(role) {
       ['students', 'parents', 'teachers', 'schools'].forEach((r) => {
-        const tab = document.getElementById(`role-tab-${r}`);
-        const panel = document.getElementById(`role-panel-${r}`);
-        if (r === role) {
-          tab.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer btn-luminous-blue text-white';
-          panel.classList.remove('hidden');
-        } else {
-          tab.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer bg-blue-mist text-blue-ink border border-blue-line hover:border-blue-brand';
-          panel.classList.add('hidden');
-        }
+        document.getElementById(`role-tab-${r}`).className = (r === role)
+          ? 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer btn-luminous-blue text-white'
+          : 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer bg-blue-mist text-blue-ink border border-blue-line hover:border-blue-brand';
+        document.getElementById(`role-panel-${r}`).classList.toggle('hidden', r !== role);
       });
     }
-
     let activeParentChild = 'phindile';
+    const CHILD_DATA = {
+      phindile: ['Phindile Mncube (Gr 10)', '42 exam-standard questions', 'Mathematics &amp; Accounting', '(Tue): Confused 15/100 exclusive vs 15/115 inclusive VAT formula.', '(Wed): Passed 5-min Focus Fix with 100% accuracy. Now at <strong>84% (Level 7)</strong>.', 'Accounting Test · Fri'],
+      sipho: ['Sipho Mncube (Gr 8)', '35 practice questions', 'Mathematics &amp; Natural Sciences', '(Mon): Sign inversion when expanding negative brackets.', '(Thu): Completed 5-min Focus Fix and moved up to <strong>81% (Level 7)</strong>.', 'Algebra Checkpoint · Wed']
+    };
     function selectParentChild(child) {
       activeParentChild = child;
-      const pBtn = document.getElementById('child-btn-phindile');
-      const sBtn = document.getElementById('child-btn-sipho');
-      const card = document.getElementById('parent-inbox-card');
-
-      if (child === 'phindile') {
-        pBtn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-blue-brand bg-blue-mist transition cursor-pointer shadow-xs';
-        sBtn.className = 'w-full text-left p-3.5 rounded-2xl border border-blue-line bg-white hover:border-blue-brand transition cursor-pointer';
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <p class="font-bold text-blue-ink">Weekly Academic Pulse · Phindile Mncube (Gr 10)</p>
-            <span class="text-[10px] font-mono text-[#476082]">Sun 18:00</span>
-          </div>
-          <p>Completed <strong>42 exam-standard questions</strong> this week across Mathematics &amp; Accounting.</p>
-          <p><span class="text-orange-vivid font-bold">Gap Caught (Tue):</span> Confused 15/100 exclusive vs 15/115 inclusive VAT formula.</p>
-          <p><span class="text-emerald-700 font-bold">Gap Repaired (Wed):</span> Passed 5-min Focus Fix with 100% accuracy. Now at <strong>84% (Level 7)</strong>.</p>
-          <div class="pt-2.5 border-t border-blue-mist flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] text-blue-brand font-semibold">Teacher Notice: Accounting Test · Fri</span>
-            <button type="button" id="btn-ack-parent-pulse" onclick="acknowledgeParentPulse()" class="px-3 py-1.5 rounded-full btn-luminous-blue text-white text-[11px] font-bold transition cursor-pointer">✓ Acknowledge &amp; Encourage</button>
-          </div>
-        `;
-      } else {
-        sBtn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-blue-brand bg-blue-mist transition cursor-pointer shadow-xs';
-        pBtn.className = 'w-full text-left p-3.5 rounded-2xl border border-blue-line bg-white hover:border-blue-brand transition cursor-pointer';
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <p class="font-bold text-blue-ink">Weekly Academic Pulse · Sipho Mncube (Gr 8)</p>
-            <span class="text-[10px] font-mono text-[#476082]">Sun 18:00</span>
-          </div>
-          <p>Completed <strong>35 practice questions</strong> this week across Mathematics &amp; Natural Sciences.</p>
-          <p><span class="text-orange-vivid font-bold">Gap Caught (Mon):</span> Sign inversion when expanding negative brackets.</p>
-          <p><span class="text-emerald-700 font-bold">Gap Repaired (Thu):</span> Completed 5-min Focus Fix and moved up to <strong>81% (Level 7)</strong>.</p>
-          <div class="pt-2.5 border-t border-blue-mist flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] text-blue-brand font-semibold">Teacher Notice: Algebra Checkpoint · Wed</span>
-            <button type="button" id="btn-ack-parent-pulse" onclick="acknowledgeParentPulse()" class="px-3 py-1.5 rounded-full btn-luminous-blue text-white text-[11px] font-bold transition cursor-pointer">✓ Acknowledge &amp; Encourage</button>
-          </div>
-        `;
-      }
+      const d = CHILD_DATA[child];
+      document.getElementById('child-btn-phindile').className = child === 'phindile' ? 'w-full text-left p-3.5 rounded-2xl border-2 border-blue-brand bg-blue-mist transition cursor-pointer shadow-xs' : 'w-full text-left p-3.5 rounded-2xl border border-blue-line bg-white hover:border-blue-brand transition cursor-pointer';
+      document.getElementById('child-btn-sipho').className = child === 'sipho' ? 'w-full text-left p-3.5 rounded-2xl border-2 border-blue-brand bg-blue-mist transition cursor-pointer shadow-xs' : 'w-full text-left p-3.5 rounded-2xl border border-blue-line bg-white hover:border-blue-brand transition cursor-pointer';
+      document.getElementById('parent-inbox-card').innerHTML = `<div class="flex items-center justify-between gap-2"><p class="font-bold text-blue-ink">Weekly Academic Pulse · ${d[0]}</p><span class="text-[10px] font-mono text-[#476082]">Sun 18:00</span></div><p>Completed <strong>${d[1]}</strong> this week across ${d[2]}.</p><p><span class="text-orange-vivid font-bold">Gap Caught ${d[3]}</span></p><p><span class="text-emerald-700 font-bold">Gap Repaired ${d[4]}</span></p><div class="pt-2.5 border-t border-blue-mist flex flex-wrap items-center justify-between gap-2"><span class="text-[11px] text-blue-brand font-semibold">Teacher Notice: ${d[5]}</span><button type="button" id="btn-ack-parent-pulse" onclick="acknowledgeParentPulse()" class="px-3 py-1.5 rounded-full btn-luminous-blue text-white text-[11px] font-bold transition cursor-pointer">✓ Acknowledge &amp; Encourage</button></div>`;
     }
-
     function acknowledgeParentPulse() {
       const btn = document.getElementById('btn-ack-parent-pulse');
-      if (!btn) return;
-      btn.textContent = `✓ Encouragement Sent to ${activeParentChild === 'phindile' ? 'Phindile' : 'Sipho'}`;
-      btn.className = 'px-3 py-1.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold transition cursor-pointer';
+      if (btn) { btn.textContent = `✓ Encouragement Sent to ${activeParentChild === 'phindile' ? 'Phindile' : 'Sipho'}`; btn.className = 'px-3 py-1.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold transition cursor-pointer'; }
     }
-
     function selectTeacherSubTab(view) {
-      const hBtn = document.getElementById('teacher-sub-heatmap');
-      const mBtn = document.getElementById('teacher-sub-memo');
-      const hView = document.getElementById('teacher-view-heatmap');
-      const mView = document.getElementById('teacher-view-memo');
-      if (view === 'heatmap') {
-        hBtn.className = 'px-3 py-1 rounded-md bg-blue-brand text-white cursor-pointer transition';
-        mBtn.className = 'px-3 py-1 rounded-md text-blue-slate hover:text-blue-brand cursor-pointer transition';
-        hView.classList.remove('hidden');
-        mView.classList.add('hidden');
-      } else {
-        mBtn.className = 'px-3 py-1 rounded-md bg-blue-brand text-white cursor-pointer transition';
-        hBtn.className = 'px-3 py-1 rounded-md text-blue-slate hover:text-blue-brand cursor-pointer transition';
-        mView.classList.remove('hidden');
-        hView.classList.add('hidden');
+      document.getElementById('teacher-sub-heatmap').className = view === 'heatmap' ? 'px-3 py-1 rounded-md bg-blue-brand text-white cursor-pointer transition' : 'px-3 py-1 rounded-md text-blue-slate hover:text-blue-brand cursor-pointer transition';
+      document.getElementById('teacher-sub-memo').className = view === 'memo' ? 'px-3 py-1 rounded-md bg-blue-brand text-white cursor-pointer transition' : 'px-3 py-1 rounded-md text-blue-slate hover:text-blue-brand cursor-pointer transition';
+      document.getElementById('teacher-view-heatmap').classList.toggle('hidden', view !== 'heatmap');
+      document.getElementById('teacher-view-memo').classList.toggle('hidden', view !== 'memo');
+    }
+    function dispatchTeacherDrill() { const b = document.getElementById('btn-dispatch-drill'); b.textContent = '✓ Dispatched to 16 Learners'; b.className = 'px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold transition cursor-pointer'; }
+    function exportDemoCsv() { const b = document.getElementById('btn-export-csv'); b.textContent = '✓ Grade10_Mark_Ledger.csv Ready'; b.className = 'px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold transition cursor-pointer'; }
+    function toggleFaq(btn) { const it = btn.closest('.faq-item'); it.setAttribute('data-open', it.getAttribute('data-open') === 'true' ? 'false' : 'true'); }
+    (function initHeaderAndFirstFold() {
+      const veil = document.getElementById('header-scroll-veil'), logo = document.getElementById('header-logo'), fab = document.getElementById('floating-install-btn');
+      let lastW = 0;
+      function syncFold() {
+        const w = window.innerWidth || document.documentElement.clientWidth || 0;
+        if (w >= 768 || Math.abs(w - lastW) > 24 || !lastW) { lastW = w; const h = (window.visualViewport && w < 768) ? window.visualViewport.height : window.innerHeight; if (h > 420) document.documentElement.style.setProperty('--first-fold-svh', `${Math.round(h)}px`); }
       }
-    }
-
-    function dispatchTeacherDrill() {
-      const btn = document.getElementById('btn-dispatch-drill');
-      btn.textContent = '✓ Dispatched to 16 Learners';
-      btn.className = 'px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold transition cursor-pointer';
-    }
-
-    function exportDemoCsv() {
-      const btn = document.getElementById('btn-export-csv');
-      btn.textContent = '✓ Grade10_Mark_Ledger.csv Ready';
-      btn.className = 'px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold transition cursor-pointer';
-    }
-
-    function toggleFaq(btn) {
-      const item = btn.closest('.faq-item');
-      item.setAttribute('data-open', item.getAttribute('data-open') === 'true' ? 'false' : 'true');
-    }
-
-    (function initHeaderScrollVeil() {
-      const veil = document.getElementById('header-scroll-veil');
-      const logo = document.getElementById('header-logo');
-      const fab = document.getElementById('floating-install-btn');
       function syncScroll() {
         const y = window.scrollY || window.pageYOffset || 0;
         if (veil) veil.classList.toggle('is-scrolled', y > 24);
-        if (logo) {
-          logo.style.transform = y > 24 ? 'scale(0.92)' : 'scale(1)';
-          logo.style.transformOrigin = 'left center';
-        }
-        if (fab) {
-          if (y > 320) {
-            fab.classList.remove('translate-y-12', 'opacity-0', 'pointer-events-none');
-            fab.classList.add('translate-y-0', 'opacity-100');
-          } else {
-            fab.classList.add('translate-y-12', 'opacity-0', 'pointer-events-none');
-            fab.classList.remove('translate-y-0', 'opacity-100');
-          }
-        }
+        if (logo) { logo.style.transform = y > 24 ? 'scale(0.92)' : 'scale(1)'; logo.style.transformOrigin = 'left center'; }
+        if (fab) { fab.classList.toggle('translate-y-12', y <= 320); fab.classList.toggle('opacity-0', y <= 320); fab.classList.toggle('pointer-events-none', y <= 320); fab.classList.toggle('translate-y-0', y > 320); fab.classList.toggle('opacity-100', y > 320); }
       }
+      syncFold(); syncScroll();
+      window.addEventListener('resize', syncFold, { passive: true });
+      window.addEventListener('orientationchange', () => setTimeout(syncFold, 120), { passive: true });
       window.addEventListener('scroll', syncScroll, { passive: true });
-      syncScroll();
     })();
-
+    (function initAcademicCountdown() {
+      const DEF = { academicYear: 2027, term1Start: '2027-01-11', term1End: '2027-03-19', term1ExamStart: '', term2Start: '2027-04-06', term2End: '2027-06-25', term2ExamStart: '2027-05-24', term3Start: '2027-07-20', term3End: '2027-09-22', term3ExamStart: '', term4Start: '2027-10-05', term4End: '2027-12-10', term4ExamStart: '2027-10-25', nextYearTerm1Start: '2028-01-12' };
+      const pStart = (s) => new Date(`${s}T07:30:00+02:00`);
+      const pEnd = (s) => new Date(`${s}T17:00:00+02:00`);
+      const subDays = (s, n) => { const d = new Date(pStart(s).getTime() - n * 86400000); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; };
+      const fmt = (s) => pStart(s).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', timeZone: 'Africa/Johannesburg' });
+      const fmtDiff = (target, now) => { const hTot = Math.floor(Math.max(0, target.getTime() - now) / 3600000), d = Math.floor(hTot / 24), h = hTot % 24; return d >= 2 ? `${d} Days` : d === 1 ? `1d ${h}h` : `${Math.max(1, h)}h`; };
+      function tick() {
+        let c = DEF;
+        try { const raw = localStorage.getItem('fundile_academic_calendar_v1'); if (raw) c = { ...DEF, ...JSON.parse(raw) }; } catch {}
+        const now = Date.now(), e1 = c.term1ExamStart || subDays(c.term1End, 14), e2 = c.term2ExamStart || subDays(c.term2End, 21), e3 = c.term3ExamStart || subDays(c.term3End, 14), e4 = c.term4ExamStart || subDays(c.term4End, 35);
+        const seq = [
+          [pStart(c.term1Start), null, `Opens ${fmt(c.term1Start)} · Term 1`], [pStart(e1), null, `Term 1 Exams · ${fmt(e1)}`], [pEnd(c.term1End), 'Exams Live', `Term 1 Window`],
+          [pStart(c.term2Start), null, `Reopens ${fmt(c.term2Start)} · Term 2`], [pStart(e2), null, `June Exams · ${fmt(e2)}`], [pEnd(c.term2End), 'June Exams Live', `June Exam Window`],
+          [pStart(c.term3Start), null, `Reopens ${fmt(c.term3Start)} · Term 3`], [pStart(e3), null, `Term 3 Exams · ${fmt(e3)}`], [pEnd(c.term3End), 'Trials Live', `Term 3 Window`],
+          [pStart(c.term4Start), null, `Reopens ${fmt(c.term4Start)} · Term 4`], [pStart(e4), null, `Gr 12 Finals · ${fmt(e4)}`], [pEnd(c.term4End), 'Finals Live', `Gr 12 & Year-End`],
+        ];
+        const hit = seq.find(([dt]) => now <= dt.getTime()) || [pStart(c.nextYearTerm1Start), null, `Opens ${fmt(c.nextYearTerm1Start)} · Term 1`];
+        const vEl = document.getElementById('academic-countdown-val'), cEl = document.getElementById('academic-countdown-cap');
+        if (vEl) vEl.textContent = hit[1] || fmtDiff(hit[0], now);
+        if (cEl) cEl.textContent = hit[2];
+      }
+      tick(); setInterval(tick, 60000);
+    })();
     (function initScrollReveal() {
       const els = document.querySelectorAll('.reveal-on-scroll');
-      if (!('IntersectionObserver' in window)) {
-        els.forEach((el) => el.classList.add('is-visible'));
-        return;
-      }
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
+      if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-visible')); return; }
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.08 });
       els.forEach((el) => io.observe(el));
     })();
   </script>

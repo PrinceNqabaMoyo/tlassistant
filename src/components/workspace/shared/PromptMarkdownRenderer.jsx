@@ -42,6 +42,8 @@ export function formatTextWithMarkBadges(text) {
     if (!text || typeof text !== 'string') return text;
     const cleanedText = text
         .replace(/\bSS\[(M|A|CA)\]/g, '[$1]')
+        .replace(/`(\[(?:(?:\d+\s*)?(?:M|A|CA)(?:\s*\+\s*(?:\d+\s*)?(?:M|A|CA))*|\d+\s*(?:marks?|mark)?)\])`/gi, '$1')
+        .replace(/\s*\(r\d+_c\d+\)/gi, '')
         .replace(/\*\*([^*\n]*?(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\$[^\$\n]+?\$|\\\([\s\S]*?\\\))[^*\n]*?)\*\*/g, '$1');
 
     const MATH_REGEX = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\$[^\$\n]+?\$|\\\([\s\S]*?\\\))/g;
@@ -53,26 +55,33 @@ export function formatTextWithMarkBadges(text) {
                 if (segment.match(/^(\$\$|\\\[|\$|\\\()/)) {
                     return <MathText key={`m-${sIdx}`} text={segment} />;
                 }
-                const parts = segment.split(/(\[(?:M|A|CA|\d+\s*(?:marks?|mark)?)\])/g);
+                const parts = segment.split(/(\[(?:(?:\d+\s*)?(?:M|A|CA)(?:\s*\+\s*(?:\d+\s*)?(?:M|A|CA))*|\d+\s*(?:marks?|mark)?)\])/g);
                 return parts.map((part, pIdx) => {
-                    if (part === '[M]') {
+                    if (part === '[M]' || /^\[(\d+)M\]$/.test(part)) {
                         return (
                             <span key={`${sIdx}-${pIdx}`} className="inline-flex items-center px-1.5 py-0.2 mx-1 rounded bg-indigo-100 text-indigo-800 text-[11px] font-mono font-bold border border-indigo-200">
-                                [M] Method
+                                {part} Method
                             </span>
                         );
                     }
-                    if (part === '[A]') {
+                    if (part === '[A]' || /^\[(\d+)A\]$/.test(part)) {
                         return (
                             <span key={`${sIdx}-${pIdx}`} className="inline-flex items-center px-1.5 py-0.2 mx-1 rounded bg-emerald-100 text-emerald-800 text-[11px] font-mono font-bold border border-emerald-200">
-                                [A] Accuracy
+                                {part} Accuracy
                             </span>
                         );
                     }
-                    if (part === '[CA]') {
+                    if (part === '[CA]' || /^\[(\d+)CA\]$/.test(part)) {
                         return (
                             <span key={`${sIdx}-${pIdx}`} className="inline-flex items-center px-1.5 py-0.2 mx-1 rounded bg-purple-100 text-purple-800 text-[11px] font-mono font-bold border border-purple-200">
-                                [CA] Consequential
+                                {part} Consequential
+                            </span>
+                        );
+                    }
+                    if (/^\[(?:\d+\s*)?(?:M|A|CA)\s*\+\s*(?:\d+\s*)?(?:M|A|CA)\]$/i.test(part)) {
+                        return (
+                            <span key={`${sIdx}-${pIdx}`} className="inline-flex items-center px-1.5 py-0.2 mx-1 rounded bg-teal-100 text-teal-900 text-[11px] font-mono font-bold border border-teal-200">
+                                {part}
                             </span>
                         );
                     }
@@ -362,7 +371,18 @@ export function extractMemorandumContent(question) {
         }
     }
 
-    if (question.canonical_solution && typeof question.canonical_solution === 'object') {
+    const rawWorkedPrimary = (
+        (typeof question.worked_solution === 'string' && question.worked_solution.trim() && question.worked_solution) ||
+        (typeof question.solution === 'string' && question.solution.trim() && question.solution) ||
+        (typeof question.model_answer === 'string' && question.model_answer.trim() && question.model_answer) ||
+        (typeof question.ideal_answer === 'string' && question.ideal_answer.trim() && question.ideal_answer) ||
+        (typeof question.memo === 'string' && question.memo.trim() && question.memo) ||
+        (typeof question.explanation === 'string' && question.explanation.trim() && question.explanation) ||
+        ''
+    );
+    const workedAlreadyHasSteps = /step-by-step|worked\s+calculations|working\s*&\s*formulas/i.test(rawWorkedPrimary);
+
+    if (question.canonical_solution && typeof question.canonical_solution === 'object' && !workedAlreadyHasSteps) {
         const cs = question.canonical_solution;
         const steps = [];
         if (Array.isArray(cs.steps) && cs.steps.length > 0) {
@@ -372,15 +392,18 @@ export function extractMemorandumContent(question) {
                 const hasMathTokens = /\\|\^|_/.test(String(body)) && !String(body).includes('$') && !String(body).includes(' ');
                 const formattedBody = hasMathTokens ? `$${body}$` : String(body);
                 const opDesc = st.op ? ` *(${st.op})*` : '';
-                const markTag = st.mark_type ? ` [${st.mark_type}]` : (idx === cs.steps.length - 1 ? ' [A]' : ' [M]');
-                steps.push(`${idx + 1}. ${formattedBody}${opDesc} ${markTag}`);
+                const alreadyTagged = /\[(?:\d+\s*)?(?:M|A|CA)(?:\s*\+\s*(?:\d+\s*)?(?:M|A|CA))*\]/i.test(formattedBody);
+                const markTag = alreadyTagged
+                    ? ''
+                    : (st.mark_type ? ` [${st.mark_type}]` : (idx === cs.steps.length - 1 ? ' [A]' : ' [M]'));
+                steps.push(`${idx + 1}. ${formattedBody}${opDesc}${markTag}`);
             });
         }
         if (cs.final_latex) {
             steps.push(`**Final Evaluated Answer:** $${cs.final_latex}$ [A]`);
         }
         if (steps.length > 0) sections.push(steps.join('\n\n'));
-    } else if (Array.isArray(question.steps) && question.steps.length > 0) {
+    } else if (Array.isArray(question.steps) && question.steps.length > 0 && !workedAlreadyHasSteps) {
         const formattedSteps = question.steps.map((s, idx) => {
             if (typeof s === 'string') return `${idx + 1}. ${s}`;
             return `${idx + 1}. ${s.explanation || s.justification || s.step || s.rule || JSON.stringify(s)}`;
@@ -419,7 +442,9 @@ export function extractMemorandumContent(question) {
         sections.push(primarySolution);
     }
 
-    if (!mcqOpts && !question.canonical_solution?.final_latex) {
+    const workedHasCompleteLedgerMemo = workedAlreadyHasSteps && /\|\s*:?-{3,}:?\s*\|/.test(rawWorkedPrimary);
+
+    if (!mcqOpts && !question.canonical_solution?.final_latex && !workedHasCompleteLedgerMemo) {
         const explicitFinal = question.answer_latex || question.correct_answer || question.expected_answer || question.sample_answer;
         if (explicitFinal && typeof explicitFinal !== 'object') {
             const finalStr = String(explicitFinal).trim();
@@ -435,7 +460,7 @@ export function extractMemorandumContent(question) {
         (Array.isArray(question.marking_points) && question.marking_points) ||
         null
     );
-    if (markingPoints && markingPoints.length > 0) {
+    if (markingPoints && markingPoints.length > 0 && !workedHasCompleteLedgerMemo) {
         const schemaLines = ['**Official Marking Points Allocation:**'];
         markingPoints.forEach((mp, idx) => {
             if (typeof mp === 'string') {
@@ -470,7 +495,9 @@ export function extractMemorandumContent(question) {
     const ledgerMap = question.correct_map || journalObj?.correct_map || {};
     const joinedCheck = sections.join('\n');
 
-    if (Array.isArray(ledgerRows) && ledgerRows.length > 0 && !joinedCheck.includes('| ---')) {
+    const hasExistingTable = /\|\s*:?-{3,}:?\s*\|/.test(joinedCheck);
+
+    if (Array.isArray(ledgerRows) && ledgerRows.length > 0 && !hasExistingTable) {
         const colCount = Math.max(
             Array.isArray(ledgerHeaders) ? ledgerHeaders.length : 0,
             ...ledgerRows.map((r) => (Array.isArray(r) ? r.length : 0))
@@ -511,5 +538,6 @@ export function extractMemorandumContent(question) {
         }
     }
 
-    return sections.length > 0 ? sections.join('\n\n---\n\n') : 'Complete standard marking steps.';
+    const rawOut = sections.length > 0 ? sections.join('\n\n---\n\n') : 'Complete standard marking steps.';
+    return rawOut.replace(/(#+\s*Memorandum\s*&\s*Worked\s*Solution\s*\n+){2,}/gi, '### Memorandum & Worked Solution\n\n');
 }
